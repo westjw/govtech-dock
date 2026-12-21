@@ -1,8 +1,53 @@
 {
  "news": [
   {
-   "date": "2026-11-16",
+   "date": "2026-12-17",
    "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Year-End Legal Reporting: Connecting Spend, Performance and Business Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/year-end-legal-reporting/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "og:published",
+   "first_seen": "2026-12-09",
+   "headline": "Is Procurement Holding Up Your Outside Counsel RFP Process?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/procurement-outside-counsel-rfp/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "The January Pile-Up: Why the Best Time to Run Your Outside Counsel RFPs Is Before the Year Ends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/q4-outside-counsel-rfp-timing/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "og:published",
+   "first_seen": "2026-12-02",
+   "headline": "Onit ELM Earns Nine G2 Winter 2027 Badges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/onit-elm-g2-winter-2027-badges/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "What $71.9M in Outside Counsel Invoices Reveals About Billing Guideline Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/outside-counsel-billing-guideline-compliance/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Why a Lower Hourly Rate Doesn\u2019t Always Mean Lower Legal Spend",
    "kind": "press",
@@ -11,7 +56,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How Should In-House Legal Teams Prepare for Rising Consumer Protection Litigation?",
    "kind": "press",
@@ -62,51 +107,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/6-tips-for-secure-contract-document-repository-in-2026/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "Board-Ready Legal Reporting: Why University Legal Teams Still Build Reports by Hand",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/board-ready-legal-reporting/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "The Hidden Cost of Disconnected Legal Operations in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/the-hidden-cost-of-disconnected-legal-ops/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Demo - From Notice to Resolution: Simplify Legal Holds with Unity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/resources/simplify-legal-holds-with-unity/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "What Is a Legal Hold, and Why a Defensible Process Matters More Than Ever",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/what-is-a-legal-hold/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Better Bill GPT: What Happens When AI Outperforms Human Invoice Reviewers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/resources/when-ai-outperforms-human-invoice-reviewers/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Onit provides a connected platform for legal teams to manage spend, matters, contracts, workflows, and AI-driven reviews. Its spend management tools unify vendor and spend data, automate eBilling and invoice approvals, and flag billing irregularities. The same solution set supports vendor benchmarking and automated budget alerts to prevent overspending.",
+   "Onit also offers a contract lifecycle management product covering intake through renewal. It captures contract data using OCR, builds a searchable repository, and provides milestone alerts and automated workflows for approvals and signing. The platform also includes AI-powered risk detection to identify unfavorable contract terms and generate compliant pre-approved agreements."
+  ],
+  "quote": {
+   "text": "Onit gives legal teams everything they need to manage spend, matters, contracts, workflows, and AI-driven reviews in one connected platform.",
+   "url": "https://www.onit.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.onit.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onit.com/solutions/enterprise-legal-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onit.com/solutions/contract-lifecycle-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.onit.com/",
+    "https://www.onit.com/solutions/enterprise-legal-management/"
+   ],
+   [
+    "https://www.onit.com/solutions/contract-lifecycle-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

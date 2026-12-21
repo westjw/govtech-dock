@@ -718,5 +718,21 @@
   "why": "securities litigation law firm",
   "by": "agent:reader",
   "on": "2026-10-20"
+ },
+ {
+  "file": "exhibitors_NCPERS_2026.json",
+  "name": "Event Registration",
+  "verdict": "not_a_company",
+  "why": "association's own registration navigation item",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_NCPERS_2026.json",
+  "name": "Future In-Person Events",
+  "verdict": "not_a_company",
+  "why": "association's own navigation item (future events)",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

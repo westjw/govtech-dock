@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Anthropic announces closing of initial public offering, including full exercise of underwriters\u2019 option to purchase additional shares, and closing of concurrent private placement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/ipo-close"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Anthropic prices initial public offering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Anthropic launches roadshow for proposed initial public offering",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://www.anthropic.com/news/roadshow-launch"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "AI for Science expands to foundations and research institutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
-  },
-  {
-   "date": "2026-10-27",
+   "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
-   "headline": "Expanding our partnership with GSA to bring Claude to all levels of government",
+   "headline": "Expanding our safeguards on AI research",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/partnerships"
+   "url": "https://www.anthropic.com/news/safeguards"
   },
   {
-   "date": "2026-10-27",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Expanding our partnership with GSA to bring Claude to all levels of government",
+   "first_seen": "2026-12-19",
+   "headline": "Expanding our safeguards on AI research",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/expanding-partnership-gsa"
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
   },
   {
-   "date": "2026-10-26",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Anthropic files S-1 with the SEC for proposed initial public offering",
+   "first_seen": "2026-12-19",
+   "headline": "Advancing the Model Hardware Standard with Arm",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/s1-sec"
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
   },
   {
-   "date": "2026-10-26",
+   "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
-   "headline": "Anthropic files S-1 with the SEC for proposed initial public offering",
+   "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/security"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Policy principles for embedding independent evaluators in frontier AI companies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/policy"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Policy principles for embedding independent evaluators in frontier AI companies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/announcements"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-12-05",
    "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Donating Agent Skills to the Agentic AI Foundation",
+   "first_seen": "2026-12-06",
+   "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography"
   },
   {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Donating Agent Skills to the Agentic AI Foundation",
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Joint statement on transition to post-quantum cryptography",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/product"
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-11-20",
    "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Open call for guest investigators in the life sciences",
+   "first_seen": "2026-11-21",
+   "headline": "Anthropic announces closing of initial public offering, including full exercise of underwriters\u2019 option to purchase additional shares, and closing of concurrent private placement",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust"
+   "url": "https://www.anthropic.com/news/ipo-close"
   }
  ],
  "profile": {

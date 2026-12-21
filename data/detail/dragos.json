@@ -1,0 +1,148 @@
+{
+ "news": [
+  {
+   "date": "2026-06-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Dragos EmberAI: AI Built for OT Security",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.dragos.com/blog/introducing-dragos-emberai"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Extended Operational Technology (xOT)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/extended-operational-technology"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Defining xOT: What Is Extended Operational Technology?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/blog/xot-extended-operational-technology"
+  },
+  {
+   "date": "2026-05-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI for xOT Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/ai-for-ot-security"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What\u2019s New in the Dragos Platform: Advancing OT Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/blog/dragos-platform-ai-ot-security-visibility"
+  },
+  {
+   "date": "2026-02-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Launched: 9th Annual Dragos OT Cybersecurity Year in Review",
+   "kind": "product",
+   "kind_rule": "Launched",
+   "url": "https://www.dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review"
+  },
+  {
+   "date": "2026-02-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Preparing Critical Infrastructure for the AI Revolution: Reflections from Davos 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/blog/robert-lee-on-ai-risks-to-ot-cybersecurity"
+  },
+  {
+   "date": "2025-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Cyber Assessment Framework (CAF) 4.0 Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/cyber-assessment-framework"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NIS2 Compliance with Dragos",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/nis2-compliance"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Align with IEC 62443",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/iec-62443"
+  },
+  {
+   "date": "2025-09-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Building AI for OT Security: The Dragos Analyst-First Approach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/blog/building-ai-for-ot-security-the-dragos-analyst-first-approach"
+  },
+  {
+   "date": "2025-09-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Risk and Resilience in Industrial Environments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dragos.com/insights/industrial-cyber-risk-management/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Dragos makes a cybersecurity platform for Extended Operational Technology, giving customers visibility, monitoring, and threat management for the OT, IT, and IoT assets within industrial environments. The platform includes asset inventory and network monitoring, risk-based vulnerability prioritization, and threat detection and response with playbooks and expert insights. It also includes an anonymized threat intelligence sharing network for the ICS and critical infrastructure community.",
+   "Case studies span electric, water and wastewater, manufacturing, metals and mining, oil and gas, and transportation sectors. Named customers in these materials include utilities, a beverage manufacturer, mining and industrial conglomerates, and an airport. A Community Defense Program offers free technology to smaller water, electric, and natural gas providers, and a Public Sector subsidiary addresses government agency needs."
+  ],
+  "quote": {
+   "text": "SECURING THE SYSTEMS THAT MOVE THE WORLD",
+   "url": "https://www.dragos.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.dragos.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dragos.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dragos.com/resources/case-study",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.dragos.com/about",
+    "https://www.dragos.com/"
+   ],
+   [
+    "https://www.dragos.com/resources/case-study",
+    "https://www.dragos.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

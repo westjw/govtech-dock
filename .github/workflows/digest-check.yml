@@ -17,6 +17,13 @@ name: digest-check
 # RESEND_KEY IS DELIBERATELY NOT PASSED. Not as a convention - as a property.
 # send_digests refuses a --send with no key, so this job cannot mail anybody
 # even if the flag were added to the line below by mistake.
+#
+# IT GOES RED WHEN IT CANNOT SEE THE LIST (review, 2026-12-14). With no
+# --sender this is a person's run, and send_digests.kv_trouble fails a
+# person's run, dry or not, when the list of subscriptions or any one of them
+# cannot be read (a revoked CF_API_TOKEN answers /keys with a 403). From
+# 8de68e8b it finished green then, because a dry run failed nothing. Never
+# add --sender here: the nightly's rule is "said, never failed".
 on:
   workflow_dispatch: {}
 

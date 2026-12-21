@@ -99,5 +99,39 @@
    "kind_rule": null,
    "url": "https://www.maptionnaire.com/blog/a-comprehensive-guide-to-digital-tools-for-community-engagement"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Maptionnaire is a map-based community engagement platform for planners that collects spatially referenced public input on interactive maps and analyzes it in the same platform. The platform covers design, collection, analysis, reporting and communication of public input, including map-based and standard question types, online, mobile, kiosk and QR-code input, and live dashboards. It is used for projects such as comprehensive plans, transportation corridor studies, neighborhood and district plans, campus planning, environmental review, and active transportation and mobility planning.",
+   "The customer base includes smart cities, researchers, urban planners, and consultancies seeking to improve public participation practices."
+  ],
+  "quote": {
+   "text": "Turn community input into defensible insights.",
+   "url": "https://www.maptionnaire.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.maptionnaire.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.maptionnaire.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.maptionnaire.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.maptionnaire.com/product"
+   ],
+   [
+    "https://www.maptionnaire.com/company"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

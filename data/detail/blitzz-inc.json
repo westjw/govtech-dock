@@ -1,112 +1,142 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-19",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Cut Truck Rolls for Mould Inspections and Document Every Report With Blitzz",
+   "first_seen": "2026-12-20",
+   "headline": "Holiday Light and Decoration Damage Claims: Documenting Roof, Gutter and Electrical Issues",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/cut-truck-rolls-for-mould-inspections-and-document-every-report-with-blitzz"
+   "url": "https://blitzz.co/blog/holiday-light-and-decoration-damage-claims-documenting-roof-gutter-and-electrical-issues"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "How to Settle HVAC Callbacks and Disputes With Timestamped, GPS-Verified Photos",
+   "first_seen": "2026-12-19",
+   "headline": "Gift Setup Day: Guiding Customers Through New Electronics on Video",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/how-to-settle-hvac-callbacks-and-disputes-with-timestamped-gps-verified-photos"
+   "url": "https://blitzz.co/blog/gift-setup-day-guiding-customers-through-new-electronics-on-video"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Compare TechSee Alternatives for Support Teams",
+   "first_seen": "2026-12-16",
+   "headline": "Remote Video Inspections for Roofers: Dry-In and Final Inspection Checklist",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/techsee-vs-remote-visual-support-platforms"
+   "url": "https://blitzz.co/blog/remote-video-inspections-for-roofers-dry-in-and-final-inspection-checklist"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "BlitzzCam CRM Integration for Job Photos: A Setup Guide for Contractors",
+   "first_seen": "2026-12-19",
+   "headline": "Frozen Pipes and Roof Collapse: What Policyholders Should Capture on Video Before Repairs",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/blitzzcam-crm-integration-for-job-photos-a-setup-guide-for-contractors"
+   "url": "https://blitzz.co/blog/frozen-pipes-and-roof-collapse-what-policyholders-should-capture-on-video-before-repairs"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Cut Truck Rolls for Property Damage Surveys and Triage Repairs Before Sending a Surveyor",
+   "first_seen": "2026-12-16",
+   "headline": "Agentic AI for Telecom and Broadband: Self-Install Support Through Live Video",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/cut-truck-rolls-for-property-damage-surveys-and-triage-repairs-before-sending-a-surveyor"
+   "url": "https://blitzz.co/blog/agentic-ai-for-telecom-and-broadband-self-install-support-through-live-video"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Inspection reports that keep working offline",
+   "first_seen": "2026-12-15",
+   "headline": "Simplify Inspections for Rental Turnovers with Remote Video Inspections",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/inspection-reports-offline-mode"
+   "url": "https://blitzz.co/blog/simplify-inspections-for-rental-turnovers-with-remote-video-inspections"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "12 Questions to Ask Before Choosing a Jobsite Photo Documentation App for Your Crews",
+   "first_seen": "2026-12-15",
+   "headline": "How to Keep Support Teams Holiday-Ready Without Burning Out Agents",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/12-questions-to-ask-before-choosing-a-jobsite-photo-documentation-app-for-your-crews"
+   "url": "https://blitzz.co/blog/how-to-keep-support-teams-holiday-ready-without-burning-out-agents"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "Jobsite Photo App Comparison Guide: How to Choose the Right App for Your Crew",
+   "first_seen": "2026-12-12",
+   "headline": "Integrate Blitzz with NICE CXone: Add Live Video Support to Your Contact Center Workflow",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/jobsite-photo-app-comparison-guide-how-to-choose-the-right-app-for-your-crew"
+   "url": "https://blitzz.co/blog/integrate-blitzz-with-nice-cxone-add-live-video-support-to-your-contact-center-workflow"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "How to Document Flooring Installation with Photos: Installer\u2019s Guide",
+   "first_seen": "2026-12-12",
+   "headline": "Holiday Truck Roll Freeze: Resolving Router and Modem Issues Without a Technician Visit",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/how-to-document-flooring-installation-with-photos-installers-guide"
+   "url": "https://blitzz.co/blog/holiday-truck-roll-freeze-resolving-router-and-modem-issues-without-a-technician-visit"
   },
   {
-   "date": "2026-11-15",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-15",
-   "headline": "Banking: How Banks and Credit Unions Use Live Video to Serve Members",
+   "first_seen": "2026-12-12",
+   "headline": "AI-Guided AR Annotation: How AI Marks Up the Live Camera For Faster Issue Resolution",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/video-banking-how-banks-and-credit-unions-use-live-video-to-serve-members"
+   "url": "https://blitzz.co/blog/ai-guided-ar-annotation-how-ai-marks-up-the-live-camera-for-faster-issue-resolution"
   },
   {
-   "date": "2026-11-15",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-15",
-   "headline": "Customer Support Software: Types, Must-Have Features and How to Choose",
+   "first_seen": "2026-12-12",
+   "headline": "Agentic AI for Field Service: Fewer Dispatches and Faster First-Visit Fixes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/customer-support-software-types-must-have-features-and-how-to-choose"
+   "url": "https://blitzz.co/blog/agentic-ai-for-field-service-fewer-dispatches-and-faster-first-visit-fixes"
   },
   {
-   "date": "2026-11-15",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-15",
-   "headline": "Remote Assistance Service: How a Visual Support App Helps Customers and Technicians",
+   "first_seen": "2026-12-10",
+   "headline": "Call Centre Metrics Industry Standards: Example",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://blitzz.co/blog/remote-assistance-service-how-a-visual-support-app-helps-customers-and-technicians"
+   "url": "https://blitzz.co/blog/call-centre-metrics-industry-standards-example"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Blitzz sells remote visual assistance software that lets support agents and inspectors see through a customer's or crew's phone camera from a single link, with no app required for the customer. The company offers five products: Concierge for live video support, Inspect for remote inspections, BlitzzCam for jobsite photos, Co-Browse for guiding website visitors, and ScreenShare for viewing a customer's screen. Inspect and BlitzzCam are aimed at building departments, insurers and contractors who need to run inspections and document jobsites remotely.",
+   "Every product includes Owlbert AI, which writes session summaries, recognizes equipment, reads serial numbers and tags jobsite photos. Pricing is tiered by product, with Concierge starting at $175 per month, Inspect at $334 per month including 600 inspection credits a year, and BlitzzCam free to start."
+  ],
+  "quote": {
+   "text": "Visual AI for every support call, inspection and jobsite.",
+   "url": "https://blitzz.co/"
+  },
+  "sources": [
+   {
+    "url": "https://blitzz.co/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://blitzz.co/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://blitzz.co/"
+   ],
+   [
+    "https://blitzz.co/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

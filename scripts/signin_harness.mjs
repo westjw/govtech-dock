@@ -27,6 +27,13 @@ const me = await M("api/me.js");
 const alerts = await M("api/alerts.js");
 const who = await M("api/whoami.js");
 const csp = await M("_csp.js");
+const { BOARDS_OPEN } = await M("_gate.js");
+// A DOOR THAT KEEPS ITS SIGN-IN, for every case below that asks whether the
+// gate took something for one: the board itself until launch, and once
+// BOARDS_OPEN lets anyone read the board (option C, 2026-12-11), a door it
+// leaves signed-in. selftest runs this file on a copy of functions/ with
+// the switch each way (selftest._harness_with) and checks each run.
+const SHUT = BOARDS_OPEN ? "/claim?co=acme" : "/?tab=jobs";
 
 const SITE = "https://sledjobs.com";
 const SECRET = "x".repeat(40) + "-harness-secret";
@@ -155,7 +162,7 @@ async function useLink(tok, { cookies = {}, origin = "same" } = {}) {
   const pressed = await call(link, "onRequestPost", req("/signin/link", { method: "POST", origin, cookies, form: { t: tok } }));
   return { opened, pressed };
 }
-const out = {};
+const out = { boards_open: BOARDS_OPEN };
 
 /* --- not set up: nothing verifies --------------------------------------- */
 {
@@ -165,17 +172,17 @@ const out = {};
   out.unset_email = await call(email, "onRequestPost", req("/signin/email", { method: "POST", form: { email: "a@example.org" } }), bare);
   out.unset_mailed = mails.length - before;
   const sealed = (await S.sessionCookie(ENV, "jane@example.org", "email")).split(";")[0].split("=").slice(1).join("=");
-  out.unset_gate = await gate("/?tab=jobs", { [S.SESSION]: sealed }, bare);
+  out.unset_gate = await gate(SHUT, { [S.SESSION]: sealed }, bare);
   // a cookie sealed UNDER the short secret itself, so only the length rule
   // can refuse it
   const body = Buffer.from(JSON.stringify({ v: 1, e: "jane@example.org", m: "email", iat: 1,
     exp: Math.floor(Date.now() / 1000) + 600 })).toString("base64url");
   const forge = (secret) => `${body}.${createHmac("sha256", secret).update(`session.${body}`).digest("base64url")}`;
   const s31 = "k".repeat(31), s32 = "k".repeat(32);
-  out.short_secret_gate = await gate("/?tab=jobs", { [S.SESSION]: forge(s31) }, { ...bare, SESSION_SECRET: s31 });
+  out.short_secret_gate = await gate(SHUT, { [S.SESSION]: forge(s31) }, { ...bare, SESSION_SECRET: s31 });
   // the same forging, one character longer, must open: so the length rule
   // is the only difference between the two
-  out.short_secret_control = await gate("/?tab=jobs", { [S.SESSION]: forge(s32) }, { ...bare, SESSION_SECRET: s32 });
+  out.short_secret_control = await gate(SHUT, { [S.SESSION]: forge(s32) }, { ...bare, SESSION_SECRET: s32 });
 }
 
 /* --- the page ------------------------------------------------------------ */
@@ -211,10 +218,10 @@ const t = new URL(linkOf(first.mail) || `${SITE}/signin/link`).searchParams.get(
 }
 const sess = out.link.jar[S.SESSION];
 out.session_attrs = out.link.set.find((c) => c.startsWith(`${S.SESSION}=`)) || "";
-out.gate_board = await gate("/?tab=jobs", { [S.SESSION]: sess });
+out.gate_board = await gate(SHUT, { [S.SESSION]: sess });
 out.gate_data = await gate("/data/board.json", { [S.SESSION]: sess });
 out.gate_alias = await gate("/c/verkada.html", { [S.SESSION]: sess }, ENV, "solesource-c6g.pages.dev");
-out.gate_none = await gate("/?tab=jobs");
+out.gate_none = await gate(SHUT);
 out.whoami_email = await whoami({ [S.SESSION]: sess });
 out.whoami_none = await whoami({});
 out.link_again = (await useLink(t)).pressed;
@@ -229,18 +236,18 @@ const flip = (s) => s.slice(0, 10) + (s[10] === "A" ? "B" : "A") + s.slice(11);
   const pal = await useLink(first.jar[S.PENDING]);
   out.link_pending_as_link = pal.pressed; out.link_pending_as_link_open = pal.opened;
 }
-out.gate_link_as_session = await gate("/?tab=jobs", { [S.SESSION]: t });
-out.gate_pending_as_session = await gate("/?tab=jobs", { [S.SESSION]: first.jar[S.PENDING] });
+out.gate_link_as_session = await gate(SHUT, { [S.SESSION]: t });
+out.gate_pending_as_session = await gate(SHUT, { [S.SESSION]: first.jar[S.PENDING] });
 {
   const other = envOf({ SESSION_SECRET: "y".repeat(48) });
   const foreign = (await S.sessionCookie(other, "jane@example.org", "email")).split(";")[0].split("=").slice(1).join("=");
-  out.gate_other_secret = await gate("/?tab=jobs", { [S.SESSION]: foreign });
+  out.gate_other_secret = await gate(SHUT, { [S.SESSION]: foreign });
   const past = await S.seal(ENV, "session", { v: 1, e: "jane@example.org", m: "email", iat: 1, exp: S.now() - 5 });
-  out.gate_expired = await gate("/?tab=jobs", { [S.SESSION]: past });
+  out.gate_expired = await gate(SHUT, { [S.SESSION]: past });
   const odd = await S.seal(ENV, "session", { v: 1, e: "jane@example.org", m: "admin", iat: 1, exp: S.now() + 60 });
-  out.gate_odd_method = await gate("/?tab=jobs", { [S.SESSION]: odd });
+  out.gate_odd_method = await gate(SHUT, { [S.SESSION]: odd });
   const noaddr = await S.seal(ENV, "session", { v: 1, e: "not-an-address", m: "email", iat: 1, exp: S.now() + 60 });
-  out.gate_bad_address = await gate("/?tab=jobs", { [S.SESSION]: noaddr });
+  out.gate_bad_address = await gate(SHUT, { [S.SESSION]: noaddr });
   const oldlink = await S.seal(ENV, "link", { e: "jane@example.org", n: "x", to: "/", exp: S.now() - 1 });
   out.link_expired = (await useLink(oldlink)).pressed;
   // somebody else's link opened on a device signed in as jane: it says so
@@ -474,7 +481,7 @@ out.page_signed_in = await call(page, "onRequestGet", req("/signin?to=%2F%3Ftab%
     secret_sent: tokenCalls[0].client_secret === "secret-456-abcdef", client: tokenCalls[0].client_id,
     redirect_uri: tokenCalls[0].redirect_uri, grant: tokenCalls[0].grant_type } : null;
   out.g_whoami = await whoami({ [S.SESSION]: out.g_ok.jar[S.SESSION] });
-  out.g_gate = await gate("/?tab=jobs", { [S.SESSION]: out.g_ok.jar[S.SESSION] });
+  out.g_gate = await gate(SHUT, { [S.SESSION]: out.g_ok.jar[S.SESSION] });
   const wrongVerifier = (await call(google, "onRequestGet", req("/signin/google?to=%2F", { origin: null }))).jar[S.OAUTH];
   out.g_fail = {
     no_cookie: await finish(good(), { v: null }),
@@ -533,9 +540,9 @@ for (const p of ["/signin/other", "/signin/other/", "/signin//", "/signin/google
     slot: r.body.includes("<!--sj-theme-switch-->"),
     back: (r.body.match(/\/signin\/theme\?set=\w+&amp;to=([^"]+)"/) || [])[1] || "" });
   out.theme_signin = { dark: pick(dark), light: pick(light), odd: pick(odd), posted: pick(posted) };
-  const gL = await onRequest({ request: req("/?tab=jobs", { origin: null, cookies: { "sled-theme": "light" } }), env: ENV, data: {},
+  const gL = await onRequest({ request: req(SHUT, { origin: null, cookies: { "sled-theme": "light" } }), env: ENV, data: {},
     next: async () => new Response("board") });
-  const gD = await onRequest({ request: req("/?tab=jobs", { origin: null }), env: ENV, data: {}, next: async () => new Response("board") });
+  const gD = await onRequest({ request: req(SHUT, { origin: null }), env: ENV, data: {}, next: async () => new Response("board") });
   out.theme_card = { light: pick(await see(gL)), dark: pick(await see(gD)) };
   const sw = await call(themeSw, "onRequestGet", req("/signin/theme?set=light&to=%2F%3Ftab%3Djobs", { origin: null }));
   const swEvil = await call(themeSw, "onRequestGet", req("/signin/theme?set=light&to=%2F%2Fx.example", { origin: null }));
@@ -604,10 +611,10 @@ for (const p of ["/signin/other", "/signin/other/", "/signin//", "/signin/google
     const r = await see(res);
     return { ...r, xfo: res.headers.get("x-frame-options") || "" };
   };
-  const card = await viaGate("/?tab=jobs");
+  const card = await viaGate(SHUT);
   const landing = await viaGate("/");
   const a = await ask("pending@example.org", "/?tab=jobs");
-  const withPending = await viaGate("/?tab=jobs", { [S.PENDING]: a.jar[S.PENDING] });
+  const withPending = await viaGate(SHUT, { [S.PENDING]: a.jar[S.PENDING] });
   out.card_frame = { card: card.xfo, card_status: card.status, landing: landing.xfo, landing_status: landing.status,
     card_has_form: card.body.includes('action="/signin/email"'),
     pending_offers_code: withPending.body.includes('href="/signin/check"'),

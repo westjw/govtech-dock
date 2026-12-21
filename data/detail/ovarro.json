@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2023-10-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-20",
+   "headline": "Finding an efficient route to improved leakage performance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ovarro.com/en/global/news/finding-an-efficient-route-to-improved-leakage-performance/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ovarro builds monitoring, control and data technology for organizations managing critical assets across water, oil and gas, broadcast, process, energy and transportation. The hardware range runs to remote telemetry units, acoustic microphones, data loggers, leak noise loggers, correlators and flow meters.",

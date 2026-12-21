@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Thinkverse is an AI math tutor paired with a teacher dashboard built for K-12 schools and districts. The platform aligns with widely used curricula and assessments so practice matches what is happening in class. It reports progress using the same metrics districts already track, including NWEA MAP Growth and Renaissance STAR Math.",
+   "Teachers get a dashboard to monitor mastery, identify learning gaps, and form targeted small groups. The company describes itself as an AI-first K-12 learning platform meant to serve schools, teachers, and families, while also functioning as a teaching assistant. It aims to help math teachers save time while improving student proficiency."
+  ],
+  "quote": {
+   "text": "The AI Math Co-teacher to drive better outcomes .",
+   "url": "https://www.thinkverse.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.thinkverse.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.thinkverse.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.thinkverse.com"
+   ],
+   [
+    "https://www.thinkverse.com",
+    "https://www.thinkverse.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

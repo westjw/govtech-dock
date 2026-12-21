@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Label Was on the Jar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accounttree.com/post/the-label-was-on-the-jar"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Nobody Ever Won a Game With a Cleaner Box Score",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accounttree.com/post/nobody-ever-won-a-game-with-a-cleaner-box-score"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -89,24 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/preventing-student-activity-fund-theft"
-  },
-  {
-   "date": "2025-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Students Belong in the Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.accounttree.com/post/students-belong-in-the-process"
-  },
-  {
-   "date": "2025-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Software that Needs Lots of Tech Support Isn\u2019t Simple",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.accounttree.com/post/software-that-needs-lots-of-tech-support-isn-t-simple"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Account Tree is software for managing student activity funds in K-12 school districts, automating the approval process for requests like yearbook funds and athletic accounts. The system ties requests, approvals, backup documentation and payment together so that the audit trail exists from the start rather than being reconstructed later. A request is submitted with backup attached, a named person approves it with a timestamp, and only then can money move, producing a record that is already audit ready.",
+   "The product serves several roles within a district, including the person who manages funds daily, the business official who oversees spending across schools, the club advisor submitting requests, and the auditor reviewing the trail."
+  ],
+  "quote": {
+   "text": "One approval process, defined by your district and followed by every school",
+   "url": "https://www.accounttree.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.accounttree.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.accounttree.com/"
+   ],
+   [
+    "https://www.accounttree.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

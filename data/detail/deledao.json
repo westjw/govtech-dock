@@ -1,19 +1,37 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Internet Safety Policy Clauses to Add In Before Next Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.deledao.com/post/internet-safety-policy-for-schools-clauses"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
-   "headline": "Lose Google Search or Allow AI? Here's a Better Option for Schools",
+   "headline": "Lose Google Search or Allow AI? Here\u2019s the Better Option for K12 Districts",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/lose-google-search-or-allow-ai-what-admins-should-do"
   },
   {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How to Block Google's AI Overview and AI Mode for Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.deledao.com/post/how-to-block-google-ai-overview-ai-mode-for-students"
+  },
+  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
-   "headline": "The 2026 Student Data Crackdown: 3 Changes Every K\u201312 IT Admin Should Know",
+   "headline": "The 2026 AI Crackdown on Student Data: 3 Changes Every K12 IT Admin Should Know",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/ai-crackdown-ai-tools-danger-student-data-privacy"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.deledao.com/post/ai-web-filters-comply-k12-privacy-laws"
-  },
-  {
-   "date": "2026-05-18",
-   "date_source": "og:published",
-   "first_seen": "2026-09-05",
-   "headline": "Tracking Social-Emotional Learning Goals With K12 Content Filters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.deledao.com/post/k12-content-filters-social-emotional-learning"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Do We Measure Ed-Tech Success in Device Use?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.deledao.com/post/how-do-we-measure-ed-tech-success-in-device-use"
   }
  ],
  "profile": {

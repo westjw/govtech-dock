@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Continuous Innovation, Built for the Courts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/continuous-innovation-built-for-the-courts/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What\u2019s New and What\u2019s Next at For The Record",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/whats-new-and-whats-next-at-for-the-record/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Technology Alone Doesn\u2019t Modernize Courts\u2014Optimized Processes Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/technology-alone-doesnt-modernize-courts-optimized-processes-do/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Momentous Step for Equitable Access to Justice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/a-momentous-step-for-equitable-access-to-justice/"
+  },
+  {
+   "date": "2026-07-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Recording: Building Resilient Courts Through a Modern Official Record",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/beyond-recording-building-resilient-courts-through-a-modern-official-record/"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ADA Title II Updates: What Courts Need to Know About Digital Accessibility Deadlines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/ada-title-ii-updates/"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "For The Record Joins Tyler Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/for-the-record-joins-tyler-technologies/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Modernizing the Court Record in New Mexico: From Microphones to Managing Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/modernizing-court-record-panel-ftr-aws-new-mexico-judges-2/"
+  },
+  {
+   "date": "2026-03-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "UN Commission on the Status of Women (CSW70) and the Reality of Access to Justice in Modern Courts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/un-commission-status-women-access-to-justice-in-modern-courts-2/"
+  },
+  {
+   "date": "2026-02-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "For The Record Will Be Acquired by Tyler Technologies",
+   "kind": "funding",
+   "kind_rule": "Acquired by",
+   "url": "https://fortherecord.com/resource/for-the-record-will-be-acquired-by-tyler-technologies/"
+  },
+  {
+   "date": "2023-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "For The Record Unveils Reimagined Cloud Platform for Managing Court Records at CTC 2023",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://fortherecord.com/resource/for-the-record-unveils-ftr-justice-cloud/"
+  },
+  {
+   "date": "2023-07-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "For The Record Announces SOC 2 Type 1 Compliance, Signifying Longstanding Commitment to Justice Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fortherecord.com/resource/for-the-record-announces-soc-2-type-1-compliance/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "For The Record makes recording technology for courts, capturing what is said in a proceeding and turning it into text that can be searched. One audience is court administrators trying to keep operations running at lower cost. Judges are a second audience, able to pull up audio, video, and speech-to-text without leaving the bench.",

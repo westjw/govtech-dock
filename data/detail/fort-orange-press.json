@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-04-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fort Orange Press Invests $4 Million to Expand Digital Printing Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fortorangepress.com/571-2/"
+  },
+  {
+   "date": "2025-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Melissa Sabine Joins Fort Orange Press as an Election Services Project Manager",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fortorangepress.com/melissa-sabine-joins-fort-orange-press-as-an-election-services-project-manager/"
+  },
+  {
+   "date": "2022-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fort Orange Press Adds Envelope Conversion Equipment to its Vote-by-Mail Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fortorangepress.com/fort-orange-press-adds-envelope-conversion-equipment-to-its-vote-by-mail-operations/"
+  },
+  {
+   "date": "2020-09-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fort Orange Press Invests $4.5 Million to Expand Vote-by-Mail Print and Direct Mail Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fortorangepress.com/fort-orange-press-invests-4-5-million-to-expandvote-by-mail-print-and-direct-mail-services/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Fort Orange Press is a printing and mailing company, family-owned and operated since 1905. It handles the production, printing, and mailing of essential documents for federal, state, county, and local governments. Election ballot printing and mailing services are a central part of that work.",

@@ -1,0 +1,142 @@
+{
+ "news": [
+  {
+   "date": "2026-09-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "BOSSDesk Introduces Project Management Capabilities to Help Teams Plan, Track, and Deliver Projects More Effectively",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.boss-solutions.com/post/bossdesk-introduces-project-management-capabilities-to-help-teams-plan-track-and-deliver-projects"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating Mid-Market IT Support: Why Choosing Between Help Desk and ITSM is a False Dilemma",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/navigating-mid-market-it-support-why-choosing-between-help-desk-and-itsm-is-a-false-dilemma"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "IT Asset Lifecycle Management: Modern Asset Tagging and Labeling Solutions for the Public Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/it-asset-lifecycle-management-modern-asset-tagging-and-labeling-solutions-for-the-public-sector"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Excavators Can Take Control of Locate Requests with BOSSDig\u2122",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/how-excavators-can-take-control-of-locate-requests-with-boss-dig"
+  },
+  {
+   "date": "2026-06-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Responding Faster: Why Quick 811 Ticket Turnaround Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/responding-faster-why-quick-811-ticket-turnaround-matters-1"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hospitality Meets ITSM: Enhancing Guest Experience with a Service Desk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/hospitality-meets-itsm-enhancing-guest-experience-with-a-service-desk"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "BOSSDig\u2122 Debuts as New Utility Locate Ticket Management Solution for Excavators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/boss811-dig-debuts-as-new-utility-locate-ticket-management-solution-for-excavators"
+  },
+  {
+   "date": "2026-05-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Responding Faster: Why Quick 811 Ticket Turnaround Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/responding-faster-why-quick-811-ticket-turnaround-matters"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Manual vs. Digital: Why It\u2019s Time to Upgrade Your 811 Ticketing Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/manual-vs-digital-why-it-s-time-to-upgrade-your-811-ticketing-process"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Support on the Move: Managing Help Desk Challenges in Transportation &#38; Logistics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/support-on-the-move-managing-help-desk-challenges-in-transportation-logistics"
+  },
+  {
+   "date": "2026-04-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Inside Our Corporate Retreat at Lake Lanier: How Collaboration Drives Better Customer Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/inside-our-corporate-retreat-at-lake-lanier-how-collaboration-drives-better-customer-solutions"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Top 5 Lansweeper and Asset Panda Alternatives for IT Asset Management in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boss-solutions.com/post/top-5-lansweeper-and-asset-panda-alternatives-for-it-asset-management-in-2026"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "BOSSDesk includes a help desk ticketing system, incident, change and problem management, a service catalog, asset management and a self-service portal, offered cloud-hosted or on-premise. BOSS811 covers call-before-you-dig ticket management with One Call Center integration, risk identification, damage investigation tools, map views of tickets, and mobile apps for locators in the field.",
+   "BOSSDesk is built for internal service management such as IT help desks, facilities and HR, while BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities and locators. The products serve a range of organizations, including city and county governments, utilities, universities and enterprises, from IT departments managing service requests to utility companies tracking dig tickets."
+  ],
+  "quote": {
+   "text": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators.",
+   "url": "https://www.boss-solutions.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.boss-solutions.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.boss-solutions.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.boss-solutions.com"
+   ],
+   [
+    "https://www.boss-solutions.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

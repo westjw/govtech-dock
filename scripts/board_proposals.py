@@ -31,6 +31,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -391,7 +392,35 @@ _ZOHO = re.compile(r"([^/?#]+\.zohorecruit\.[a-z]+)/jobs/([^/?#]+)")
 # "<UID>|<TOKEN>" or the hosted board comeet.com/jobs/<slug>/<UID> - and a
 # posting under the hosted board is the same board
 _COMEET = re.compile(r"(?:^|comeet\.com/jobs/[^/?#]+/)([0-9a-f]{2}\.[0-9a-f]{3})(?=$|[|/?#])")
-# the platforms whose board is a whole host: any address on it is the board
+# a Trakstar Hire board is its tenant's slug, whichever address names it: the
+# slug alone, any address on <slug>.hire.trakstar.com (home, posting, feed) or
+# on the old name's <slug>.recruiterbox.com, or the feed's channel link
+# recruiterbox.com/jobfeeds/<slug> (2026-12-02)
+_TRAKSTAR = re.compile(r"(?:([a-z0-9][a-z0-9-]*)\.(?:hire\.trakstar|recruiterbox)\.com"
+                       r"|recruiterbox\.com/jobfeeds/([a-z0-9][a-z0-9-]*))(?=$|[/?#:])")
+# a TriNet Hire board is its company number, which alone selects it: one
+# board is found as 5502-fraudscope and as 5502-codoxo (2026-11-23)
+_TRINETHIRE = re.compile(r"(?:app\.trinethire\.com/companies/)?0*([0-9]{1,12})(?=$|[-/?#])")
+# an Eightfold board is its group, whichever host it is asked at: a career
+# site on the employer's own host (https://<host>/careers?domain=<group>) and
+# the shared host asked with the same group answer as one tenant (measured
+# 2026-11-27: app.eightfold.ai/careers?domain=ukg.com is 'Careers at UKG',
+# branding UKG, PCSX on), so keyed on the whole address a holder, a twin, a
+# hold or a refusal written in one spelling missed the other (blind review
+# of the identity, 2026-11-27)
+_EIGHTFOLD = re.compile(r"[^/?#]+/careers\?domain=([a-z0-9][a-z0-9.-]{0,252})")
+EIGHTFOLD_SHARED_HOST = "app.eightfold.ai"
+# an ADP board is its career centre - the cid and the ccId, the default
+# ccId when the ref names none - in whatever language: "cid",
+# "cid|19000101_000001" and "cid|19000101_000001|en_CA" are one board
+# (ats.adp_ref, whose default this is: ats.ADP_CCID; 2026-11-27)
+_ADP = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+                  r"(?:\|([0-9]{0,20}(?:_[0-9]{1,20})?))?(?:\|[a-z]{2}_[a-z]{2})?")
+ADP_DEFAULT_CC = "19000101_000001"
+# the platforms whose board is a whole host: any address on it is the board.
+# (An Oracle board is its host AND its site number, "<host>|<site number>"
+# - two sites of one host are two boards - which this split at the first
+# slash keeps whole, since the ref has none; a bare host is the old form.)
 HOST_BOARDS = ("jibe", "oracle", "applicantpro", "teamtailor", "successfactors")
 # the words wire_found.py writes on a wired record's note and a held row's
 # doubt when a site asks for a Workable board by its account number (its
@@ -415,10 +444,18 @@ def board_key(kind, ref) -> str:
     after it (keyed on the whole address, a board already on file as
     .../<uuid>/<Tenant> was not seen to be the board found as .../<uuid>, and
     would have been wired to a second company); an iCIMS portal is its slug,
-    bare or inside its address; a Jibe, Oracle, ApplicantPro, Teamtailor or
-    SuccessFactors board is its host; a Zoho Recruit career site is its host and its page's
+    bare or inside its address; a Jibe, ApplicantPro, Teamtailor or
+    SuccessFactors board is its host; an Oracle Recruiting Cloud board is its
+    host AND its site number, '<host>|<site number>' (2026-11-29: two sites of
+    one host are two boards; a bare host is the old form, its own key); a Zoho Recruit career site is its host and its page's
     name (a posting's address is under it); a Comeet board is its company
-    uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address.
+    uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address;
+    a Trakstar Hire board is its tenant's slug, whether the ref is the slug or
+    an address on the tenant's host (2026-12-02); a TriNet Hire board is its
+    company number, whatever slug follows it; an
+    Eightfold board is its group, on the employer's own host or the shared
+    one (2026-11-27); an ADP board is its career centre (its cid and ccId,
+    the default where the ref names none) in any language (2026-11-27).
     (The last four were read since 2026-11-19 and keyed on the whole ref, so
     a hold or a refusal written in one spelling missed the other: test
     review of the door, 2026-11-21. Hirebridge's number and Pinpoint's slug
@@ -448,7 +485,64 @@ def board_key(kind, ref) -> str:
     elif kind == "comeet":
         m = _COMEET.search(r)
         r = m.group(1) if m else r
+    elif kind == "trakstar":
+        m = _TRAKSTAR.match(r)
+        r = (m.group(1) or m.group(2)) if m else r
+    elif kind == "trinethire":
+        m = _TRINETHIRE.match(r)
+        r = (m.group(1) or "0") if m else r
+    elif kind == "eightfold":
+        m = _EIGHTFOLD.fullmatch(r)
+        r = m.group(1) if m else r
+    elif kind == "adp":
+        # each part stripped, as ats.adp_ref reads them: '<cid> | <ccId>' is
+        # read as the same career centre, and keyed apart it walked past every
+        # hold kept by board (identity review, 2026-11-28)
+        m = _ADP.fullmatch("|".join(p.strip() for p in r.split("|")))
+        r = f"{m.group(1)}|{m.group(2) or ADP_DEFAULT_CC}" if m else r
     return f"{kind}:{json.dumps(r)}"
+
+
+def eightfold_sites(companies) -> dict:
+    """{host: board_key} for each Eightfold career site on file on an
+    employer's OWN host - never the shared host, which serves every tenant -
+    where one group is on file at that host (share_key)."""
+    seen: dict = collections.defaultdict(set)
+    for c in companies or []:
+        a = (c.get("ats") or {}) if isinstance(c, dict) else {}
+        if a.get("type") != "eightfold" or not isinstance(a.get("ref"), str):
+            continue
+        r = a["ref"].strip().lower()
+        for lead in ("https://", "http://"):
+            r = r.removeprefix(lead)
+        r = r.removeprefix("www.").rstrip("/")
+        host = r.split("/", 1)[0]
+        if _EIGHTFOLD.fullmatch(r) and host != EIGHTFOLD_SHARED_HOST:
+            seen[host].add(board_key("eightfold", a["ref"]))
+    return {h: next(iter(ks)) for h, ks in seen.items() if len(ks) == 1}
+
+
+def share_key(kind, ref, sites: dict) -> str:
+    """What build_board.board_owners groups a record's board by: board_key,
+    except that a careers page on file (type html) on the host of an
+    Eightfold career site on file (`sites`, eightfold_sites), at /careers or
+    under it, is that board. The career site IS that page: UKG Telestaff is
+    on file with UKG's careers page, https://apply.ukg.com/careers, and once
+    UKG reads its Eightfold board (https://apply.ukg.com/careers?domain=
+    ukg.com) keyed apart the product line would hold UKG's page alone and
+    publish its rows as its own (blind review of the identity, 2026-11-27).
+    Never on the shared host: a page there without ?domain= is its default
+    tenant's."""
+    if kind == "html" and isinstance(ref, str) and sites:
+        try:
+            parts = urllib.parse.urlsplit(ref.strip())
+        except ValueError:
+            parts = None
+        host = ((parts.hostname or "") if parts else "").lower().removeprefix("www.")
+        path = (parts.path or "") if parts else ""
+        if host in sites and (path.rstrip("/") == "/careers" or path.startswith("/careers/")):
+            return sites[host]
+    return board_key(kind, ref)
 
 
 # the tenant's name a Paylocity address ends in, after its /All/ or /List/ id
@@ -636,6 +730,31 @@ def paylocity_ids_agree(a_refs, b_refs) -> bool:
 def paylocity_tenants(refs) -> set:
     """The tenants' names these Paylocity addresses end in, lowercased."""
     return _paylocity_sides(refs)[2]
+
+
+# A PAYLOCITY POSTING IS ONE JOB, NOT A BOARD (owner, 2026-11-23).
+# find_site_boards writes a link to one - .../recruiting/jobs/Details/<id>... -
+# as a candidate of its own type, and only the wiring door asks the posting's
+# page which board it names (wire_found.resolved_by_posting) and holds that
+# board to both checks. No door writes, files or wires a posting as a board:
+# discovery does not follow one, nor read a page its fetch landed on that is
+# one (it read the board off the posting's page and held it to a tenant's name
+# alone), nor does find_embedded_ats read one its fetch landed on or passed
+# through, wire_embedded leaves a row of one in no pile, and the queue's own
+# door files none.
+POSTING_TYPE = "paylocity-posting"
+_PAYLOCITY_POSTING = re.compile(
+    r"(?<![a-z0-9.-])recruiting\.paylocity\.com/recruiting/jobs/details/", re.I)
+
+
+def paylocity_posting(kind, ref) -> bool:
+    """Is (type, ref) a Paylocity posting - the finder's posting type, or a
+    Paylocity ref on one job's address - and so no board to wire, file or
+    read as one?"""
+    if kind == POSTING_TYPE:
+        return True
+    return kind in ("paylocity", None) and isinstance(ref, str) \
+        and bool(_PAYLOCITY_POSTING.search(ref.strip()))
 
 
 def paylocity_conflict(a_refs, b_refs) -> bool:
@@ -1143,7 +1262,17 @@ def when(stamp):
         t = dt.datetime.fromisoformat(str(stamp))
     except (TypeError, ValueError):
         return None
-    return t if t.tzinfo else t.astimezone()
+    if t.tzinfo:
+        return t
+    try:
+        return t.astimezone()
+    except (OverflowError, ValueError, OSError):
+        # A stamp at the edge of the calendar (9999-12-31) has no local time on
+        # some Pythons (3.12 raised "year 10000 is out of range" on CI, and a
+        # results file dated 9999 crashed file_careers_pages.stale_why instead
+        # of being refused as the future it is). It is a moment all the same:
+        # read it as UTC.
+        return t.replace(tzinfo=dt.timezone.utc)
 
 
 def stale_read(stamp, now=None) -> str | None:
@@ -1232,6 +1361,9 @@ def _row_problem(r) -> str | None:
     if kind not in ats.FETCHERS or kind == "html":
         return (f"{kind!r} is not a board the crawl can read (html is another "
                 f"page we cannot enumerate, not a board found)")
+    if paylocity_posting(kind, ref):
+        return ("a Paylocity posting is one job, not a board: the wiring door asks its page "
+                "which board it names, and files that board")
     ref_ok = (isinstance(ref, str) and ref.strip()) or (
         isinstance(ref, list) and ref
         and all(isinstance(x, str) and x.strip() for x in ref))

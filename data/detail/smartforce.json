@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SmartForce connects the CAD, RMS and other operational systems police departments and sheriff's offices already run, turning the reports officers already write into data command can use. The platform is organized into three modules: Know, which makes agency activity countable from existing systems without re-keying; Brief, which builds a daily brief from that same data; and Work, where sergeants, lieutenants and the chief run initiatives and compliance review. It also includes a compliance workspace built for state mandates requiring officers to record data on the people they stop.",
+   "The company positions the platform for police chiefs who must answer to city councils, mayors and reporters about department activity and patterns. The pages describe deployment as fitting agencies ranging from a department with around forty sworn officers up to a state police agency, going live without replacing existing CAD or RMS systems."
+  ],
+  "quote": {
+   "text": "The command layer for modern policing",
+   "url": "https://smartforce.com"
+  },
+  "sources": [
+   {
+    "url": "https://smartforce.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://smartforce.com/platform/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://smartforce.com/solutions/for-chiefs",
+    "fetched_on": null
+   },
+   {
+    "url": "https://smartforce.com/solutions/for-supervisors",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://smartforce.com/platform/overview",
+    "https://smartforce.com"
+   ],
+   [
+    "https://smartforce.com/solutions/for-chiefs",
+    "https://smartforce.com/platform/overview"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "5 Must Have Youth Sports Safety Policies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ankored.com/blog/5-must-have-youth-sports-safety-policies"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "What Concussion Training Do Youth Sports Coaches Need?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ankored.com/blog/concussion-training-youth-sports-coach"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "How to Recruit Volunteers for Youth Sports Teams and Keep Them Coming Back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ankored.com/blog/recruiting-and-retaining-youth-sports-volunteers"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "time",
+   "first_seen": "2026-11-23",
+   "headline": "How Long to Keep Youth Sports Waivers and Compliance Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ankored.com/blog/youth-sports-waivers-and-compliance-record-retention"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "time",
    "first_seen": "2026-11-16",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ankored.com/blog/running-youth-sports-organization-guide"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "time",
-   "first_seen": "2026-10-28",
-   "headline": "What Certifications Does a Youth Sports Coach Need?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ankored.com/blog/youth-sports-coach-certifications"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "Junior Volleyball Association Selects Ankored to Manage Background Screens and Coaches' Training",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.ankored.com/blog/junior-volleyball-association-selects-ankored-to-manage-background-screens-and-coaches-training"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "time",
-   "first_seen": "2026-10-24",
-   "headline": "Understanding the Difference Between PA Act 33, Act 34 and Act 153 Clearances for Youth Sports",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ankored.com/blog/pa-act-33-34-151-153-clearances"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "time",
-   "first_seen": "2026-10-22",
-   "headline": "Who Needs to Complete SafeSport Training? A Guide for Coaches, Staff, and Volunteers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ankored.com/blog/who-needs-safesport-training"
   }
  ],
  "profile": {

@@ -1,7 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-11-03",
+   "date": "2026-11-01",
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Introducing Voicemail Hotline: More Ways For Your Community To Be Heard",
@@ -26,6 +26,51 @@
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.openpoint.com/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Open Point Acquires Converlens to Expand Engagement Intelligence Capabilities",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.openpoint.com/ca/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Open Point Acquires Converlens to Expand Engagement Intelligence Capabilities",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.openpoint.com/nz/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Open Point Acquires Converlens to Expand Engagement Intelligence Capabilities",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.openpoint.com/gb/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Open Point Acquires Converlens to Expand Engagement Intelligence Capabilities",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.openpoint.com/au/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Open Point Acquires Converlens to Expand Engagement Intelligence Capabilities",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.openpoint.com/uk/resources/news/open-point-acquires-converlens-to-expand-engagement-intelligence-capabilities/"
   },
   {
    "date": "2025-10-24",

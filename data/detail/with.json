@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BeWith provides a community events calendar platform that connects planning, coordination, and publishing into one system powered by a set of AI assistants. The platform includes scheduling tools that flag conflicts, a vendor and sponsor management hub, facility booking with payment processing, a mobile app, a resident loyalty program, and embeddable widgets. It also offers built-in ticketing and registration, smart questionnaires, and a messaging platform that reaches residents by WhatsApp, SMS, or email.",
+   "Case studies describe cities such as Manassas Park, Seguin, and Winter Haven using the platform to centralize events from city departments, libraries, schools, nonprofits, and chambers of commerce. Departments such as Police, Fire and Rescue, and Parks embed the calendar on their own pages while sharing a single centralized hub with the library and school system through API integrations."
+  ],
+  "quote": {
+   "text": "BeWith connects planning, coordination, and publishing into one calendar - powered by a Municipal Agent Fleet , so every department can move fast, stay aligned, and engage their community.",
+   "url": "https://bewith.io"
+  },
+  "sources": [
+   {
+    "url": "https://bewith.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bewith.io/case-studies/manassas-park",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bewith.io/case-studies/seguin",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bewith.io/case-studies/winter-haven",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://bewith.io"
+   ],
+   [
+    "https://bewith.io/case-studies/seguin",
+    "https://bewith.io/case-studies/manassas-park"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

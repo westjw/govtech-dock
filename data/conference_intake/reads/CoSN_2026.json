@@ -88,5 +88,241 @@
   "disputed": "vendor",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Acer America Corporation",
+  "verdict": "supplier",
+  "why": "PC and Chromebook hardware maker selling devices to schools; equipment maker, the OS is Google's/Microsoft's",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Arista",
+  "verdict": "vendor",
+  "why": "Arista Networks: campus/data-center networking with its own EOS and CloudVision software, AGNI NAC SaaS; sells to K-12, higher ed and state IT",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Camcor",
+  "verdict": "supplier",
+  "why": "Education AV and classroom technology distributor (document cameras, headphones, displays); a reseller",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "CDW Education",
+  "verdict": "supplier",
+  "why": "CDW's K-12 arm, an IT hardware/software reseller; resellers are not vendors",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Cisco",
+  "verdict": "vendor",
+  "why": "Networking, security (Duo, Meraki cloud management), Webex and Splunk software sold to K-12 and state/local government with dedicated SLED sales",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "CTL Corporation",
+  "verdict": "supplier",
+  "why": "Chromebook/PC hardware maker for education (ctl.net); devices run Google's ChromeOS; equipment maker",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Five Star Technology Solutions",
+  "verdict": "supplier",
+  "why": "K-12 IT solutions provider: hardware reselling, integration and managed services (fivestartech.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Funds for Learning",
+  "verdict": "supplier",
+  "why": "Site calls itself an E-rate compliance consulting firm; its E-rate Manager tool supports that service; consulting",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Get Set Tech",
+  "verdict": "vendor",
+  "why": "Site: Google Workspace tools for K-12 with its own paid software (Automator, Audit Watch, Chrome Clock, Chrome Coyote) plus licensing and support; serves public districts and county offices of education",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Hovercam / eGlass / Pathway Innovations, Inc.",
+  "verdict": "unsure",
+  "why": "readers split (supplier / vendor); skeptic: supplier: Site read: document cameras, casting devices, teaching stations and lightboards sold through a dealer portal; its software page lists free companion viewer downloads for its cameras. A hardware maker like Acer and Logitech here, and it is already filed as a supplier",
+  "disputed": true,
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "HPE",
+  "verdict": "vendor",
+  "why": "Hewlett Packard Enterprise: Aruba/Juniper networking with cloud management software, GreenLake cloud services, servers; sells to K-12 and state/local IT",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "InfoCase",
+  "verdict": "supplier",
+  "why": "Maker of protective cases for student Chromebooks and laptops (infocase.com); hardware accessory",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "JAR Systems",
+  "verdict": "supplier",
+  "why": "Device charging carts and lockers maker for schools (jar-systems.com); equipment",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "K12 Tech",
+  "verdict": "supplier",
+  "why": "Student device repair service for schools (k12techrepairs.com); services",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Learn21",
+  "verdict": "unsure",
+  "why": "readers: supplier; skeptic: vendor: Site read: although it is a nonprofit, it sells its own K-12 software (TDT-Asset device management, TDT-Helpdesk ticketing, TDT-Identity, edWise CTE analytics) with demos. It names 7,000+ schools, many of them public districts",
+  "disputed": true,
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Logitech",
+  "verdict": "supplier",
+  "why": "Peripherals maker (education keyboards, styluses, headsets, video bars); hardware",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Mac of all Trades",
+  "verdict": "supplier",
+  "why": "Refurbished Apple device reseller to schools; hardware reseller",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Mission Telecom",
+  "verdict": "supplier",
+  "why": "Nonprofit providing low-cost mobile hotspots and internet service to schools and nonprofits (missiontelecom.org)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Nextivity",
+  "verdict": "supplier",
+  "why": "Cel-Fi cellular signal booster hardware maker; equipment for in-building coverage",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "PowerGistics",
+  "verdict": "supplier",
+  "why": "Device charging towers and lockers maker for schools; equipment",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Prime Systems",
+  "verdict": "supplier",
+  "why": "Site: Houston K-12 and government computer reseller and system integrator since 1985; hardware reseller",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Second Life Mac",
+  "verdict": "supplier",
+  "why": "Refurbished Mac reseller; hardware reseller",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "United Data Technologies",
+  "verdict": "supplier",
+  "why": "Florida IT solutions integrator and reseller with managed services (udtonline.com)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Vivacity Tech",
+  "verdict": "supplier",
+  "why": "Site: K-12 device lifecycle partner - authorized reseller, repair and warranty, deployment services; its Dream platform is a $0-fee add-on, so primarily hardware/services",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Vivi",
+  "verdict": "vendor",
+  "why": "Classroom wireless screen-sharing and student engagement platform sold to schools by subscription with a Vivi box (vivi.io)",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_CoSN_2026.json",
+  "event": "CoSN 2026",
+  "name": "Zayo",
+  "verdict": "supplier",
+  "why": "Fiber network and connectivity carrier (zayo.com); telecom infrastructure service, not a software product",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
  }
 ]

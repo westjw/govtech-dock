@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-08-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "California IOU Grid Capacity to Fully Serve Local Load with Distributed Solar+Storage Systems during Summer Peak/Net Peak Hours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kevala.com/resources/grid-capacity-to-serve-local-load"
+  },
+  {
+   "date": "2024-09-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Driving Affordable Decarbonization: Inclusive Utility Program Designs for Disadvantaged Communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/driving-affordable-decarbonization-inclusive-utility-program-designs-for-disadvantaged-communities"
+  },
+  {
+   "date": "2024-08-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "An Atlas of Current Customer-Facing Utility Program Designs and Pricing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/an-atlas-of-current-customer-facing-utility-program-designs-and-pricing"
+  },
+  {
+   "date": "2024-07-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Powering the edge: Virtual power plants, the grid\u2019s decentralized powerhouse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/powering-the-edge-virtual-power-plants-the-grids-decentralized-powerhouse"
+  },
+  {
+   "date": "2024-03-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "DOE Multi-State Transportation Electrification Impact Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kevala.com/resources/multi-state-transportation-electrification-impact-study"
+  },
+  {
+   "date": "2023-05-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "CPUC Electrification Impacts Study Part 1: Bottom-Up Load Forecasting and System-Level Electrification Impacts Cost Estimates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/electrification-impacts-study-part-1"
+  },
+  {
+   "date": "2023-05-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "From Gridlock to Grid Connections: How Kevala Streamlines Interconnection for Community Solar Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/community-solar-interconnection"
+  },
+  {
+   "date": "2023-02-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Integrated Grid Planning: An Essential Capability to Decarbonize the Economy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/integrated-grid-planning-an-essential-capability-to-decarbonize-the-economy"
+  },
+  {
+   "date": "2022-11-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Distribution Capacity Expansion Planning: Current Practice, Opportunities, and Decision Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/distribution-capacity-expansion-planning"
+  },
+  {
+   "date": "2022-08-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How EVSE Developers Can Simplify Site Selection with Kevala",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/evse-charging-site-selection"
+  },
+  {
+   "date": "2022-06-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Kevala Joins DOE Initiative to Improve Clean Energy Interconnection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/kevala-doe-initiative-improve-clean-energy-interconnection"
+  },
+  {
+   "date": "2021-12-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Kevala and Verdant Announce Partnership with the California Public Utilities Commission to Optimize Distributed Energy Resource Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.kevala.com/resources/kevala-verdant-partnership-california-public-utilities-commission-distributed-energy-resource-planning"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kevala provides a cloud-based platform that uses energy data analytics to support investment decisions in electrical grid infrastructure. The platform combines modeling with data science, engineering and economics to produce insights for grid planning. Core capabilities include searching grid data on an interactive map, analyzing distributed energy resource adoption trends, locating development sites, running power flow analyses, and determining locational carbon intensity.",
+   "For utilities, the platform forecasts and plans for distributed energy resources, capacity expansion and electrification while helping communicate plans to decision makers. It also supports rate design and evaluation and tracking of building and transportation electrification for utility planning teams."
+  ],
+  "quote": {
+   "text": "Grid Intelligence Delivered",
+   "url": "https://www.kevala.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kevala.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/customers/utilities",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/customers/regulators-government",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kevala.com/",
+    "https://www.kevala.com/platform"
+   ],
+   [
+    "https://www.kevala.com/customers/utilities"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

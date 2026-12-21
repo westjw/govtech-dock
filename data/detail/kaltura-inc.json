@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://corp.kaltura.com/blog/agentic-experience/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kaltura presents itself as an AI platform built around video that combines real-time intelligence with interaction, powering agent-led digital experiences. The platform includes video content management with workflow control, security, and analytics, alongside tools for hosting virtual events and webinars with built-in AI engagement. It also offers Agentic Avatars that generate personalized responses using video and content elements, grounded in an organization's approved content library.",
+   "A dedicated solution turns buyer signals into guided experiences for revenue teams, using conversational agents and AI-generated assets across campaigns and landing pages. Another offering targets enterprise learning and enablement, turning company content into personalized learning paths, role-play simulations, and skill tracking for employees and sales teams."
+  ],
+  "quote": {
+   "text": "Kaltura brings real-time intelligence into video, so interaction doesn\u2019t stop at watching.",
+   "url": "https://corp.kaltura.com/"
+  },
+  "sources": [
+   {
+    "url": "https://corp.kaltura.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://corp.kaltura.com/solutions/agentic-revenue-engagement/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://corp.kaltura.com/solutions/enterprise-learning-and-enablement/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://corp.kaltura.com/"
+   ],
+   [
+    "https://corp.kaltura.com/solutions/agentic-revenue-engagement/",
+    "https://corp.kaltura.com/solutions/enterprise-learning-and-enablement/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

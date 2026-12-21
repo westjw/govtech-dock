@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HDS delivers affordable housing software designed for Housing Finance Agencies and public housing sectors, supporting multifamily housing management, Section 8 contract administration, single-family programs, loan servicing, fund management, compliance and reporting. Its NextGen product is a web-based application built to simplify multifamily housing and Section 8 contract administration for Housing Finance Agencies. HDS Enterprise extends this with funds and grant management software, single-family housing program management, loan servicing systems, and reporting and compliance tools for agencies managing complex portfolios.",
+   "HDS also provides professional services covering onboarding, configuration, training and ongoing support to help agencies get value from the software. Since 1998 the company has specialized in software and services exclusively for the affordable housing industry and has partnered with state and local housing agencies. A related offering, HDS Allita, serves teams at HFAs, non-profits, and local organizations working on housing stabilization, workforce development, blight and grants programs, and homelessness prevention."
+  ],
+  "quote": {
+   "text": "Built specifically for Housing Finance Agencies (HFAs)",
+   "url": "https://www.hdsoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hdsoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hdsoftware.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hdsoftware.com/"
+   ],
+   [
+    "https://www.hdsoftware.com/",
+    "https://www.hdsoftware.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

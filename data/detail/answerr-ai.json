@@ -1,112 +1,138 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-18",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "AI talent assessment: how to evaluate how people work with AI",
+   "first_seen": "2026-12-19",
+   "headline": "Technical Skills Assessment: Types, Examples and How to Run One",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-talent-assessment"
+   "url": "https://answerr.ai/blog/technical-skills-assessment"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Technology capability assessment: what it covers and where AI capability fits",
+   "first_seen": "2026-12-19",
+   "headline": "Adverse Impact in Hiring: Definition, Four-Fifths Rule and Example",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/technology-capability-assessment"
+   "url": "https://answerr.ai/blog/adverse-impact-in-hiring"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "AI in hiring: what changes when every candidate uses AI",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Vervoe (2026): AI skills assessment compared",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-in-hiring"
+   "url": "https://answerr.ai/blog/answerr-vs-vervoe-ai-skills-assessment"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "AI Capability Assessment: What It Is and How to Measure It",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Canditech (2026): AI skills assessment compared",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-assessment"
+   "url": "https://answerr.ai/blog/answerr-vs-canditech-ai-skills-assessment"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "AI at Work: Key Statistics on How People Use AI (2026)",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs Workera (2026): AI skills assessment compared",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-at-work-statistics"
+   "url": "https://answerr.ai/blog/answerr-vs-workera-ai-skills-assessment"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "The AI Capability Framework: The Five Dimensions of Working Well With AI",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs HackerRank (2026): AI skills assessment compared",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-framework"
+   "url": "https://answerr.ai/blog/answerr-vs-hackerrank-ai-skills-assessment"
   },
   {
-   "date": "2026-10-27",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "AI capability assessment: how to measure how well your team works with AI",
+   "first_seen": "2026-12-19",
+   "headline": "Answerr vs CodeSignal (2026): AI skills assessment compared",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-assessment-how-to-measure"
+   "url": "https://answerr.ai/blog/answerr-vs-codesignal-ai-skills-assessment"
   },
   {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "AI readiness assessment: how to tell if your team is actually ready to work with AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-readiness-assessment-is-your-team-ready"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "How to prove your AI capability to employers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/prove-ai-capability-to-employers"
-  },
-  {
-   "date": "2026-10-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "How to Assess a Candidate's AI Skills Before You Hire",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-assess-candidate-ai-skills-before-hiring"
-  },
-  {
-   "date": "2026-10-25",
+   "date": "2026-12-14",
    "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "How to Choose an AI Skills Assessment Tool",
+   "first_seen": "2026-12-15",
+   "headline": "AI Skills Taxonomy: Starter Template and Directory of Public Sources",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-choose-ai-skills-assessment-tool"
+   "url": "https://answerr.ai/blog/ai-skills-taxonomy"
   },
   {
-   "date": "2026-10-25",
+   "date": "2026-12-13",
    "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "What Is AI Capability, and How Do You Measure It?",
+   "first_seen": "2026-12-15",
+   "headline": "Skills-Based Hiring: 6 Steps, a Scorecard and What AI Changes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://answerr.ai/blog/what-is-ai-capability"
+   "url": "https://answerr.ai/blog/skills-based-hiring"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Skills Gap Analysis: Template, Example and 6 Steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/skills-gap-analysis"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "How to Benchmark Your Workforce's AI Skills",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-benchmark-workforce-ai-skills"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "AI Skills Matrix Template for Teams, With Levels and Gap Analysis",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-matrix-template"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Answerr.ai provides a platform that gives institutions governed access to AI models alongside tools to measure how well people work with AI. The product integrates with learning management systems and includes usage controls and audit trails. It also offers an AIQ credential that measures capability through dimensions like judgement, reasoning and learning velocity.",
+   "The platform serves both higher education institutions and enterprises, giving each a way to govern AI use and assess readiness across their people. For employers, it allows assessment of candidates and teams using a shared capability rubric. For institutions, it supports oversight of AI policies, adoption and compliance across campus."
+  ],
+  "quote": {
+   "text": "Everyone's measuring AI adoption. Nobody's measuring AI capability.",
+   "url": "https://answerr.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://answerr.ai/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://answerr.ai/"
+   ],
+   [
+    "https://answerr.ai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

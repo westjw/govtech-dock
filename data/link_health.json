@@ -1,9 +1,10 @@
 {
- "checked_on": "2026-11-18",
+ "checked_on": "2026-12-16",
  "counts": {
-  "moved": 141,
-  "ok": 3121,
-  "unread": 273
+  "moved": 151,
+  "ok": 2992,
+  "spam": 1,
+  "unread": 277
  },
  "links": {
   "365labs": [
@@ -64,16 +65,6 @@
     "url": "https://www.aclara.com"
    }
   ],
-  "active-network": [
-   {
-    "field": "board",
-    "final": "https://jobs.globalpayments.com/en/jobs/?search=account+executive",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://jobs.globalpayments.com/en/jobs/?search=account+executive"
-   }
-  ],
   "actuate-ai": [
    {
     "field": "board",
@@ -92,14 +83,6 @@
     "status": 403,
     "title": "",
     "url": "https://www.acuitybrands.com"
-   },
-   {
-    "field": "board",
-    "final": "https://acuityinc.com/careers",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://acuityinc.com/careers"
    }
   ],
   "adf-solutions": [
@@ -169,7 +152,7 @@
     "status": null,
     "title": "",
     "url": "https://alcherax.com",
-    "why": "secure connection failed"
+    "why": "connection dropped"
    }
   ],
   "alertsense": [
@@ -186,21 +169,11 @@
   "almaviva": [
    {
     "field": "website",
-    "final": "https://www.almavivagroup.com",
+    "final": "https://www.almavivagroup.com/it",
     "kind": "moved",
     "status": 200,
     "title": "Almaviva - Home page",
     "url": "https://www.almaviva.it"
-   }
-  ],
-  "altumint-inc": [
-   {
-    "field": "board",
-    "final": "https://altumint.com/careers/",
-    "kind": "unread",
-    "status": 404,
-    "title": "",
-    "url": "https://altumint.com/careers/"
    }
   ],
   "am": [
@@ -298,24 +271,6 @@
     "url": "https://www.aquarius-spectrum.com"
    }
   ],
-  "archistar": [
-   {
-    "field": "website",
-    "final": "https://www.archistar.ai",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.archistar.ai"
-   },
-   {
-    "field": "board",
-    "final": "https://www.archistar.ai/careers/",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.archistar.ai/careers/"
-   }
-  ],
   "armis": [
    {
     "field": "website",
@@ -339,7 +294,7 @@
     "field": "website",
     "final": "https://www.aspentech.com/en/products/digital-grid-management",
     "kind": "unread",
-    "status": 403,
+    "status": 500,
     "title": "",
     "url": "https://www.aspentech.com/en/products/digital-grid-management"
    }
@@ -373,6 +328,24 @@
     "status": 403,
     "title": "",
     "url": "https://www.atozdatabases.com"
+   }
+  ],
+  "attenti": [
+   {
+    "field": "website",
+    "final": "https://attentigroup.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://attentigroup.com"
+   },
+   {
+    "field": "board",
+    "final": "https://attentigroup.com/careers",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://attentigroup.com/careers"
    }
   ],
   "aurelian": [
@@ -413,7 +386,7 @@
     "status": null,
     "title": "",
     "url": "https://www.avuetech.com",
-    "why": "secure connection failed"
+    "why": "connection dropped"
    }
   ],
   "axiom-cemetery-management-solutions": [
@@ -440,14 +413,6 @@
     "status": 403,
     "title": "",
     "url": "https://www.axon.com"
-   },
-   {
-    "field": "board",
-    "final": "https://www.axon.com/careers/all",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.axon.com/careers/all"
    }
   ],
   "badger-meter": [
@@ -521,16 +486,6 @@
     "why": "connection dropped"
    }
   ],
-  "blyncsy": [
-   {
-    "field": "board",
-    "final": "https://bentleysystems.wd5.myworkdayjobs.com/bentley",
-    "kind": "moved",
-    "status": 200,
-    "title": "",
-    "url": "https://jobs.bentley.com"
-   }
-  ],
   "bonfire-interactive": [
    {
     "field": "website",
@@ -544,28 +499,28 @@
   "brainfreeze": [
    {
     "field": "website",
-    "final": "https://brainfreeze.ai",
-    "kind": "unread",
-    "status": 521,
-    "title": "",
+    "final": "https://airia.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Airia | AI Security & Governance Platform",
     "url": "https://brainfreeze.ai"
    }
   ],
   "briefcam": [
    {
     "field": "website",
-    "final": "https://www.milestonesys.com/products/briefcam/",
+    "final": "https://www.milestonesys.com/products/briefcam",
     "kind": "moved",
     "status": 200,
-    "title": "BriefCam video analytics software | Milestone Systems",
+    "title": "BriefCam video analytics software | Milestone Systems | Milestone Systems",
     "url": "https://www.briefcam.com"
    },
    {
     "field": "board",
-    "final": "https://www.milestonesys.com/careers/",
+    "final": "https://www.milestonesys.com/careers",
     "kind": "moved",
     "status": 200,
-    "title": "Careers",
+    "title": "Careers at Milestone | Grow with a Global Tech Leader | Milestone Systems",
     "url": "https://www.briefcam.com/careers"
    }
   ],
@@ -608,24 +563,6 @@
     "title": "",
     "url": "https://www.bulkhandlingsystems.com",
     "why": "connection dropped"
-   }
-  ],
-  "bullard": [
-   {
-    "field": "website",
-    "final": "https://www.bullard.com",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.bullard.com"
-   },
-   {
-    "field": "board",
-    "final": "https://www.bullard.com/careers/",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.bullard.com/careers/"
    }
   ],
   "calamp": [
@@ -688,16 +625,6 @@
     "status": 200,
     "title": "Asset Management Software for Government & Public Works | OpenGov",
     "url": "https://www.cartegraph.com"
-   }
-  ],
-  "caselle": [
-   {
-    "field": "board",
-    "final": "https://casellejobs.applicantpro.com/jobs/",
-    "kind": "moved",
-    "status": 200,
-    "title": "Job Listings - Caselle Jobs",
-    "url": "https://www.caselle.com/careers"
    }
   ],
   "castus": [
@@ -896,6 +823,26 @@
     "url": "https://www.comsof.com"
    }
   ],
+  "concourse-tech": [
+   {
+    "field": "website",
+    "final": "https://concoursetech.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://concoursetech.com"
+   }
+  ],
+  "connx": [
+   {
+    "field": "board",
+    "final": "https://connxai.com/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://connxai.com/careers"
+   }
+  ],
   "consat": [
    {
     "field": "board",
@@ -924,6 +871,16 @@
     "status": 200,
     "title": "Pavilion | Government Purchasing Made Simple - Free for Public Agencies",
     "url": "https://coprocure.us"
+   }
+  ],
+  "cotiviti": [
+   {
+    "field": "website",
+    "final": "https://www.structurehealth.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Structure Health I The Healthcare Infrastructure Company",
+    "url": "https://www.cotiviti.com/"
    }
   ],
   "courbanize": [
@@ -983,6 +940,16 @@
     "url": "https://www.daifuku.com/airport/"
    }
   ],
+  "datacampus": [
+   {
+    "field": "website",
+    "final": "https://www.datacampus.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "DataCampus - The Data Platform for Higher Education",
+    "url": "https://hidatacampus.com"
+   }
+  ],
   "daxko": [
    {
     "field": "website",
@@ -1009,16 +976,6 @@
     "status": 200,
     "title": "Recreation Facility Management Software - Dash",
     "url": "https://www.daysmart.com/recreation"
-   }
-  ],
-  "dedrone-by-axon": [
-   {
-    "field": "board",
-    "final": "https://www.axon.com/careers/all",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://www.axon.com/careers/all"
    }
   ],
   "demosphere-international": [
@@ -1135,7 +1092,7 @@
     "final": "https://zhone.com/",
     "kind": "moved",
     "status": 200,
-    "title": "Gigabit Connectivity Everywhere - Zhone",
+    "title": "Powering the Future of Connectivity - Zhone",
     "url": "https://www.dzsi.com"
    }
   ],
@@ -1194,7 +1151,7 @@
     "final": "https://caseworthy.com/?utm_source=eccovia",
     "kind": "moved",
     "status": 200,
-    "title": "CaseWorthy | Case Management Software for Non-profits",
+    "title": "CaseWorthy | Case Management Software for Human Services",
     "url": "https://eccovia.com"
    },
    {
@@ -1234,17 +1191,6 @@
     "status": 200,
     "title": "Careers - ESO",
     "url": "https://www.emergencyreporting.com/careers"
-   }
-  ],
-  "enghouse-transportation": [
-   {
-    "field": "board",
-    "final": "https://www.enghouse.com/careers",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.enghouse.com/careers",
-    "why": "connection dropped"
    }
   ],
   "enhanced-voting": [
@@ -1311,6 +1257,16 @@
     "url": "https://www.evolvtechnology.com/careers"
    }
   ],
+  "exodigo": [
+   {
+    "field": "website",
+    "final": "https://www.exodigo.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://www.exodigo.com"
+   }
+  ],
   "faster": [
    {
     "field": "board",
@@ -1331,6 +1287,16 @@
     "url": "https://www.federatedwireless.com"
    }
   ],
+  "finalsite": [
+   {
+    "field": "website",
+    "final": "https://www.finalsite.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.finalsite.com"
+   }
+  ],
   "findhelp": [
    {
     "field": "website",
@@ -1341,16 +1307,6 @@
     "url": "https://www.findhelp.com"
    }
   ],
-  "first-due": [
-   {
-    "field": "board",
-    "final": "https://firstdue.zohorecruit.com/jobs/Careers",
-    "kind": "moved",
-    "status": 200,
-    "title": "Page does not exist",
-    "url": "https://www.firstdue.com/careers"
-   }
-  ],
   "firstwatch": [
    {
     "field": "website",
@@ -1359,6 +1315,36 @@
     "status": 403,
     "title": "",
     "url": "https://www.firstwatch.net"
+   }
+  ],
+  "fmx": [
+   {
+    "field": "website",
+    "final": "https://www.gofmx.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.gofmx.com"
+   }
+  ],
+  "fortem-technologies": [
+   {
+    "field": "board",
+    "final": "https://www.linkedin.com/jobs/search/?currentJobId=2980017271&f_C=10640207&geoId=92000000",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://www.linkedin.com/jobs/search/?currentJobId=2980017271&f_C=10640207&geoId=92000000"
+   }
+  ],
+  "frequentis": [
+   {
+    "field": "board",
+    "final": "https://www.frequentis.com/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.frequentis.com/careers"
    }
   ],
   "frogparking": [
@@ -1381,6 +1367,16 @@
     "url": "https://careers.frontlineeducation.com/search/sales/jobs"
    }
   ],
+  "galaxy-digital": [
+   {
+    "field": "website",
+    "final": "https://www.betterimpact.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Better Impact Volunteer Management Software",
+    "url": "https://www.galaxydigital.com"
+   }
+  ],
   "garage": [
    {
     "field": "website",
@@ -1394,7 +1390,7 @@
   "gatekeeper-security": [
    {
     "field": "website",
-    "final": "https://www.rapiscan-ase.com/",
+    "final": "https://www.rapiscan-ase.com/?utm_source=gatekeepersecurity.com&utm_medium=redirect",
     "kind": "moved",
     "status": 200,
     "title": "Homepage | Rapiscan AS&E",
@@ -1402,7 +1398,7 @@
    },
    {
     "field": "board",
-    "final": "https://www.rapiscan-ase.com/company/careers",
+    "final": "https://www.rapiscan-ase.com/company/careers?utm_source=gatekeepersecurity.com&utm_medium=redirect",
     "kind": "moved",
     "status": 200,
     "title": "Join our team | Rapiscan AS&E",
@@ -1477,16 +1473,6 @@
     "url": "https://www.gtt.com"
    }
   ],
-  "gmv": [
-   {
-    "field": "board",
-    "final": "https://www.gmv.com/en/careers",
-    "kind": "unread",
-    "status": 404,
-    "title": "",
-    "url": "https://www.gmv.com/en/careers"
-   }
-  ],
   "gogov": [
    {
     "field": "posts_at",
@@ -1528,6 +1514,16 @@
     "url": "https://www.govdeals.com"
    }
   ],
+  "government-window": [
+   {
+    "field": "board",
+    "final": "https://www.governmentwindow.com/careers.html",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.governmentwindow.com/careers.html"
+   }
+  ],
   "govos": [
    {
     "field": "website",
@@ -1544,6 +1540,24 @@
     "status": 200,
     "title": "Join Our Mission-Driven Team | Neumo",
     "url": "https://govos.com/about/careers"
+   }
+  ],
+  "greencourt-legal-technologies-inc": [
+   {
+    "field": "website",
+    "final": "https://greencourt.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://greencourt.com"
+   },
+   {
+    "field": "board",
+    "final": "https://greencourt.com/join-our-team/",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://greencourt.com/join-our-team/"
    }
   ],
   "greenq": [
@@ -1637,18 +1651,10 @@
   ],
   "harris-local-government": [
    {
-    "field": "website",
-    "final": "https://harrislocalgov.com",
-    "kind": "unread",
-    "status": 503,
-    "title": "",
-    "url": "https://harrislocalgov.com"
-   },
-   {
     "field": "board",
     "final": "https://harrislocalgov.com/careers",
     "kind": "unread",
-    "status": 503,
+    "status": 404,
     "title": "",
     "url": "https://harrislocalgov.com/careers"
    }
@@ -1733,6 +1739,14 @@
     "status": 403,
     "title": "",
     "url": "https://hotbsoftware.com/"
+   },
+   {
+    "field": "board",
+    "final": "https://hotbsoftware.com/career/",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://hotbsoftware.com/career/"
    }
   ],
   "hunter-industries": [
@@ -1765,17 +1779,6 @@
     "url": "https://identakid.com"
    }
   ],
-  "ier": [
-   {
-    "field": "website",
-    "final": "https://www.ier.com",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.ier.com",
-    "why": "timed out"
-   }
-  ],
   "ifs": [
    {
     "field": "website",
@@ -1789,10 +1792,10 @@
   "imagesoft": [
    {
     "field": "website",
-    "final": "https://partners.i3verticals.com/",
+    "final": "https://www.i3verticals.com/",
     "kind": "moved",
     "status": 200,
-    "title": "i3 Verticals Partners",
+    "title": "Software Solutions at i3 Verticals",
     "url": "https://imagesoftinc.com"
    }
   ],
@@ -1842,17 +1845,6 @@
     "status": 200,
     "title": "Command and Planning Solution | Omnigo",
     "url": "https://www.irtsoftware.com"
-   }
-  ],
-  "indra-group": [
-   {
-    "field": "website",
-    "final": "https://www.indragroup.com/es",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.indragroup.com/es",
-    "why": "network error"
    }
   ],
   "infrahub": [
@@ -2027,6 +2019,16 @@
     "why": "connection dropped"
    }
   ],
+  "kaizen-labs": [
+   {
+    "field": "website",
+    "final": "https://kaizenlabs.com:443/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Kaizen",
+    "url": "https://www.kaizenlabs.co"
+   }
+  ],
   "kaltura-inc": [
    {
     "field": "website",
@@ -2035,14 +2037,6 @@
     "status": 403,
     "title": "",
     "url": "https://corp.kaltura.com/"
-   },
-   {
-    "field": "board",
-    "final": "https://corp.kaltura.com/company/careers/",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://corp.kaltura.com/company/careers/"
    }
   ],
   "kamstrup": [
@@ -2076,16 +2070,6 @@
     "url": "https://knowink.com/careers"
    }
   ],
-  "konnech": [
-   {
-    "field": "website",
-    "final": "https://konnech.com",
-    "kind": "unread",
-    "status": 503,
-    "title": "",
-    "url": "https://konnech.com"
-   }
-  ],
   "lambent": [
    {
     "field": "website",
@@ -2108,13 +2092,41 @@
     "why": "no such domain"
    }
   ],
+  "lexisnexis-risk-solutions": [
+   {
+    "field": "website",
+    "final": "https://lexisnexisrisk.com/en-us",
+    "kind": "moved",
+    "status": 200,
+    "title": "LexisNexis Risk Solutions | Transform Your Risk Decision Making",
+    "url": "https://risk.lexisnexis.com"
+   },
+   {
+    "field": "board",
+    "final": "https://lexisnexisrisk.com/en-us/contact#career",
+    "kind": "moved",
+    "status": 200,
+    "title": "Contact Us",
+    "url": "https://risk.lexisnexis.com/contact-us#career"
+   }
+  ],
+  "lexisnexis-risk-solutions-government": [
+   {
+    "field": "website",
+    "final": "https://lexisnexisrisk.com/en-us/government",
+    "kind": "moved",
+    "status": 200,
+    "title": "Government Data, Analytics & Linking Technology",
+    "url": "https://risk.lexisnexis.com/government"
+   }
+  ],
   "limble": [
    {
     "field": "website",
     "final": "https://limble.com/",
     "kind": "moved",
     "status": 200,
-    "title": "Limble CMMS | Maintenance Software Technicians Actually Use | Limble",
+    "title": "Limble CMMS | Maintenance Software Technicians Actually Use",
     "url": "https://limblecmms.com"
    }
   ],
@@ -2379,6 +2391,16 @@
     "url": "https://www.mprest.com/"
    }
   ],
+  "mtw-solutions-llc": [
+   {
+    "field": "board",
+    "final": "https://www.mtwsolutions.com/about/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.mtwsolutions.com/about/careers"
+   }
+  ],
   "mutualink": [
    {
     "field": "website",
@@ -2399,14 +2421,31 @@
     "url": "https://www.mygovernmentonline.org"
    }
   ],
+  "myvolunteer": [
+   {
+    "field": "website",
+    "final": "https://myvolunteer.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://myvolunteer.com",
+    "why": "timed out"
+   }
+  ],
   "navblue": [
    {
     "field": "website",
-    "final": "https://www.skywise.com/en",
-    "kind": "moved",
-    "status": 200,
-    "title": "Skywise | An Airbus Digital Services Company | Airbus",
-    "url": "https://www.navblue.aero"
+    "final": "https://www.navblue.aero",
+    "kind": "unread",
+    "plain_http": {
+     "final": "https://www.skywise.com/en",
+     "kind": "moved",
+     "title": "Skywise | An Airbus Digital Services Company | Airbus"
+    },
+    "status": null,
+    "title": "",
+    "url": "https://www.navblue.aero",
+    "why": "certificate expired"
    }
   ],
   "ncourt": [
@@ -2467,6 +2506,16 @@
     "url": "https://www.neptunetg.com/careers"
    }
   ],
+  "netfile": [
+   {
+    "field": "website",
+    "final": "https://netfile.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://netfile.com"
+   }
+  ],
   "neuralguard": [
    {
     "field": "website",
@@ -2478,16 +2527,6 @@
     "why": "connection dropped"
    }
   ],
-  "nexsos": [
-   {
-    "field": "website",
-    "final": "https://nexsos.app",
-    "kind": "unread",
-    "status": 404,
-    "title": "",
-    "url": "https://nexsos.app"
-   }
-  ],
   "nice": [
    {
     "field": "website",
@@ -2496,6 +2535,16 @@
     "status": 200,
     "title": "NiCE Evidencentral Digital Evidence Management Platform",
     "url": "https://www.nice.com/public-safety"
+   }
+  ],
+  "niche": [
+   {
+    "field": "website",
+    "final": "https://www.niche.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.niche.com"
    }
   ],
   "nimble-energy": [
@@ -2556,7 +2605,17 @@
     "status": null,
     "title": "",
     "url": "https://numina.co",
-    "why": "certificate is for another address"
+    "why": "timed out"
+   }
+  ],
+  "nuvei": [
+   {
+    "field": "website",
+    "final": "https://www.nuvei.com/",
+    "kind": "spam",
+    "status": 200,
+    "title": "Nuvei | The infrastructure for every payment, everywhere",
+    "url": "https://www.nuvei.com"
    }
   ],
   "nwave-technologies": [
@@ -2570,32 +2629,47 @@
     "why": "connection dropped"
    }
   ],
+  "omnilert": [
+   {
+    "field": "website",
+    "final": "https://omnilert.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://omnilert.com",
+    "why": "timed out"
+   },
+   {
+    "field": "board",
+    "final": "https://omnilert.com/about/careers",
+    "kind": "unread",
+    "plain_http": {
+     "final": "https://www.omnilert.com/company-careers",
+     "kind": "ok",
+     "title": "Bot Verification"
+    },
+    "status": null,
+    "title": "",
+    "url": "https://omnilert.com/about/careers",
+    "why": "timed out"
+   }
+  ],
   "onsolve": [
    {
     "field": "website",
-    "final": "https://www.onsolve.com",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
+    "final": "https://www.crisis24.com/lp/onsolve",
+    "kind": "moved",
+    "status": 200,
+    "title": "OnSolve | Crisis24",
     "url": "https://www.onsolve.com"
    },
    {
     "field": "board",
-    "final": "https://www.onsolve.com/careers",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
+    "final": "https://www.crisis24.com/lp/onsolve",
+    "kind": "moved",
+    "status": 200,
+    "title": "OnSolve | Crisis24",
     "url": "https://www.onsolve.com/careers"
-   }
-  ],
-  "openai": [
-   {
-    "field": "website",
-    "final": "https://openai.com",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://openai.com"
    }
   ],
   "opendatasoft": [
@@ -2659,6 +2733,16 @@
     "url": "https://www.ospinsight.com"
    }
   ],
+  "paradigm-software-llc": [
+   {
+    "field": "board",
+    "final": "https://www.paradigmsoftware.com/Company/Careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.paradigmsoftware.com/Company/Careers"
+   }
+  ],
   "park-assist": [
    {
     "field": "website",
@@ -2672,10 +2756,10 @@
   "parkhub": [
    {
     "field": "website",
-    "final": "https://www.justpark.com/business/",
+    "final": "https://www.justpark.com/us/business",
     "kind": "moved",
     "status": 200,
-    "title": "JustPark Business Solutions | Smart Parking Management for Enterprises",
+    "title": "JustPark Business Solutions | Smart Parking Management for Enterprises\u200b",
     "url": "https://parkhub.com"
    }
   ],
@@ -2731,7 +2815,7 @@
   "planit-schedule": [
    {
     "field": "website",
-    "final": "https://www.powerdms.com/power-time",
+    "final": "https://www.powerdms.com/products/personnel-scheduling",
     "kind": "moved",
     "status": 200,
     "title": "Public Safety Scheduling Software | PowerTime",
@@ -2747,6 +2831,16 @@
     "title": "",
     "url": "https://www.platinumtr.com",
     "why": "timed out"
+   }
+  ],
+  "playeasy": [
+   {
+    "field": "website",
+    "final": "https://www.playeasy.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.playeasy.com"
    }
   ],
   "point": [
@@ -2765,29 +2859,19 @@
     "field": "website",
     "final": "https://www.pom.com",
     "kind": "unread",
-    "plain_http": {
-     "final": "http://www.pom.com/",
-     "kind": "ok",
-     "title": "POM Parking Meters"
-    },
     "status": null,
     "title": "",
     "url": "https://www.pom.com",
-    "why": "certificate expired"
+    "why": "no such domain"
    },
    {
     "field": "board",
     "final": "https://www.pom.com/contact-us/careers",
     "kind": "unread",
-    "plain_http": {
-     "final": "http://www.pom.com/contact-us/careers",
-     "kind": "ok",
-     "title": "Careers | POM Parking Meters"
-    },
     "status": null,
     "title": "",
     "url": "https://www.pom.com/contact-us/careers",
-    "why": "certificate expired"
+    "why": "no such domain"
    }
   ],
   "pondera-solutions": [
@@ -2855,26 +2939,6 @@
     "status": 403,
     "title": "",
     "url": "https://proactis.com"
-   }
-  ],
-  "prodata-ptexcellence": [
-   {
-    "field": "website",
-    "final": "https://www.pptexcellence.com",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.pptexcellence.com",
-    "why": "network error"
-   },
-   {
-    "field": "board",
-    "final": "https://www.pptexcellence.com/jobs",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.pptexcellence.com/jobs",
-    "why": "network error"
    }
   ],
   "prodigy-solutions": [
@@ -2987,6 +3051,24 @@
     "url": "https://www.ravemobilesafety.com"
    }
   ],
+  "reach-media-network": [
+   {
+    "field": "website",
+    "final": "https://reachdigitalsignage.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "REACH Digital Signage | Formerly REACH Media Network",
+    "url": "https://reachmedianetwork.com"
+   },
+   {
+    "field": "board",
+    "final": "https://reachdigitalsignage.com/career/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Career Opportunities with REACH Media Network",
+    "url": "https://reachmedianetwork.com/career"
+   }
+  ],
   "readspeaker": [
    {
     "field": "board",
@@ -3031,14 +3113,6 @@
   ],
   "rehrig-pacific": [
    {
-    "field": "board",
-    "final": "https://apply.clearcompany.com/rehrig?noheader=False",
-    "kind": "moved",
-    "status": 200,
-    "title": "Rehrig Pacific Company \u2013 Careers",
-    "url": "https://rehrig.hrmdirect.com/employment/job-openings.php?search=true"
-   },
-   {
     "field": "posts_at",
     "final": "https://apply.clearcompany.com/rehrig?noheader=False",
     "kind": "moved",
@@ -3073,6 +3147,16 @@
     "status": 403,
     "title": "",
     "url": "https://www.revize.com/careers/index.php"
+   }
+  ],
+  "rhetorixlab": [
+   {
+    "field": "website",
+    "final": "https://rhetorixlab.io",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://rhetorixlab.io"
    }
   ],
   "rideshark": [
@@ -3172,24 +3256,6 @@
     "url": "https://www.sandata.com/careers"
    }
   ],
-  "sap-concur": [
-   {
-    "field": "board",
-    "final": "https://jobs.sap.com/en/jobs/",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://jobs.sap.com/en/jobs/"
-   },
-   {
-    "field": "posts_at",
-    "final": "https://jobs.sap.com/search/",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://jobs.sap.com/search/"
-   }
-  ],
   "scheidt-bachmann": [
    {
     "field": "board",
@@ -3234,7 +3300,7 @@
     "final": "https://www.parchment.com:443/",
     "kind": "moved",
     "status": 200,
-    "title": "Secure & Reliable End-To-End Credentials Support | Parchment",
+    "title": "Send & Receive Transcripts | Parchment",
     "url": "https://scribsoft.com"
    }
   ],
@@ -3288,6 +3354,17 @@
     "status": 200,
     "title": "Securus Technologies | Securus Technologies Receive Calls, Messaging, Video & Help",
     "url": "https://securustech.net"
+   }
+  ],
+  "sedaru": [
+   {
+    "field": "website",
+    "final": "https://sedaru.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://sedaru.com",
+    "why": "no such domain"
    }
   ],
   "sedc": [
@@ -3394,7 +3471,7 @@
     "final": "https://www.skp-cs.com",
     "kind": "moved",
     "status": 200,
-    "title": "",
+    "title": "Shakespeare Home",
     "url": "https://www.shakespearecomposites.com"
    }
   ],
@@ -3444,6 +3521,16 @@
     "status": 403,
     "title": "",
     "url": "https://www.smartmatic.com"
+   }
+  ],
+  "smowl": [
+   {
+    "field": "website",
+    "final": "https://smowl.net",
+    "kind": "unread",
+    "status": 520,
+    "title": "",
+    "url": "https://smowl.net"
    }
   ],
   "snowflake": [
@@ -3548,7 +3635,7 @@
     "final": "https://www.telematics-wireless.com/",
     "kind": "moved",
     "status": 200,
-    "title": "Home | Telematics site",
+    "title": "Smart Water AMI & Street Lighting | ST Engineering TW",
     "url": "https://tlmw.com"
    },
    {
@@ -3556,7 +3643,7 @@
     "final": "https://www.telematics-wireless.com/careers",
     "kind": "moved",
     "status": 200,
-    "title": "Careers | Telematics site",
+    "title": "Careers | ST Engineering Telematics Wireless",
     "url": "https://tlmw.com/careers"
    }
   ],
@@ -3585,7 +3672,7 @@
     "field": "board",
     "final": "https://streametric.io/careers",
     "kind": "unread",
-    "status": 404,
+    "status": 504,
     "title": "",
     "url": "https://streametric.io/careers"
    }
@@ -3666,10 +3753,9 @@
     "field": "website",
     "final": "https://sunridgesystems.com",
     "kind": "unread",
-    "status": null,
+    "status": 520,
     "title": "",
-    "url": "https://sunridgesystems.com",
-    "why": "connection dropped"
+    "url": "https://sunridgesystems.com"
    }
   ],
   "surepassid": [
@@ -3775,6 +3861,45 @@
     "url": "https://flir.com"
    }
   ],
+  "telensa": [
+   {
+    "field": "website",
+    "final": "https://www.telensa.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://www.telensa.com",
+    "why": "secure connection failed"
+   }
+  ],
+  "thales": [
+   {
+    "field": "website",
+    "final": "https://thalesgroup.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://thalesgroup.com"
+   }
+  ],
+  "the-mobility-house": [
+   {
+    "field": "website",
+    "final": "https://www.powerflex.com/the-mobility-house-joins-powerflex",
+    "kind": "moved",
+    "status": 200,
+    "title": "The Mobility House Joins PowerFlex | PowerFlex",
+    "url": "https://www.mobilityhouse.com/usa_en"
+   },
+   {
+    "field": "board",
+    "final": "https://www.powerflex.com/the-mobility-house-joins-powerflex",
+    "kind": "moved",
+    "status": 200,
+    "title": "The Mobility House Joins PowerFlex | PowerFlex",
+    "url": "https://www.mobilityhouse.com/usa_en/our-company/careers"
+   }
+  ],
   "thoroughtec-simulation-usa-inc": [
    {
     "field": "website",
@@ -3784,6 +3909,16 @@
     "title": "",
     "url": "https://www.thoroughtec.com",
     "why": "connection dropped"
+   }
+  ],
+  "tightrope-media-systems": [
+   {
+    "field": "website",
+    "final": "https://www.trms.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://www.trms.com"
    }
   ],
   "tootris": [
@@ -3834,6 +3969,16 @@
     "url": "https://www.outerspatial.com"
    }
   ],
+  "tripshot": [
+   {
+    "field": "board",
+    "final": "https://tripshot.com/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://tripshot.com/careers"
+   }
+  ],
   "tss-paratransit": [
    {
     "field": "website",
@@ -3850,15 +3995,10 @@
     "field": "website",
     "final": "https://www.turbodata.com",
     "kind": "unread",
-    "plain_http": {
-     "final": "http://www.turbodata.com/",
-     "kind": "ok",
-     "title": "Turbo Data Systems | Citation processing and enforcement"
-    },
     "status": null,
     "title": "",
     "url": "https://www.turbodata.com",
-    "why": "certificate not trusted"
+    "why": "timed out"
    }
   ],
   "twiage": [
@@ -3890,6 +4030,16 @@
     "status": 406,
     "title": "",
     "url": "https://www.uber.com/"
+   }
+  ],
+  "ubiik-inc": [
+   {
+    "field": "board",
+    "final": "https://www.ubiik.com/career/",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.ubiik.com/career/"
    }
   ],
   "unit4": [
@@ -3966,7 +4116,7 @@
     "final": "https://www.karman.co/",
     "kind": "moved",
     "status": 200,
-    "title": "Karman | Boost compute capacity by 60%",
+    "title": "Boost AI Compute Capacity with Existing Power | Karman",
     "url": "https://utilidata.com"
    },
    {
@@ -4104,12 +4254,11 @@
   "wavepoint-solutions-llc": [
    {
     "field": "website",
-    "final": "https://wavepointsolution.com/",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://wavepointsolution.com/",
-    "why": "connection dropped"
+    "final": "https://wavepointsolutions.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Wavepoint Solutions | Radar Gunshot Detection. Zero False Alarms",
+    "url": "https://wavepointsolution.com/"
    }
   ],
   "way-com": [

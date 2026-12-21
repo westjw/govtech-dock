@@ -1,12 +1,30 @@
 {
  "news": [
   {
-   "date": "2026-11-10",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The November product update \u2192",
+   "first_seen": "2026-12-08",
+   "headline": "The December product update \u2192",
    "kind": "product",
    "kind_rule": "update",
+   "url": "https://www.longeye.com/blog/product-update-dec-2026"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "Clearer roles and access in Longeye",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.longeye.com/blog/clearer-roles-and-access"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-03",
+   "headline": "November Product Update \ud83e\udd83",
+   "kind": "product",
+   "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-nov-2026"
   },
   {
@@ -19,10 +37,10 @@
    "url": "https://www.longeye.com/blog/product-update-oct-2026"
   },
   {
-   "date": "2026-10-08",
+   "date": "2026-09-14",
    "date_source": "time",
    "first_seen": "2026-09-28",
-   "headline": "Product Update September Product Update Danielle Man \u00b7 September 2026",
+   "headline": "Product Update Danielle Man \u00b7 September 2026",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-sep-2026"
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-may-2026"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "The Washington Post: Detectives test out a potential crime-fighting partner: AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.longeye.com/blog/washington-post-detectives-crime-fighting-ai"
-  },
-  {
-   "date": "2026-04-10",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Product Update Danielle Man \u00b7 April 8, 2026 April Product Update April brings Tables: chat with structured data, charts, and GPS routes with court-ready exports. Plus image OCR, speaker naming, and li",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.longeye.com/blog/product-update-apr-2026"
   }
  ],
  "profile": {

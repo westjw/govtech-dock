@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Predictive maintenance tools and how best to use them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/predictive-maintenance-tools-and-how-best-use-them"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "A Simple Guide to the Top 13 Benefits of CMMS Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/simple-guide-top-13-benefits-cmms-software"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What is maintenance management software? Benefits and examples",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/what-maintenance-management-software-benefits-and-examples"
+  },
+  {
    "date": "2026-06-15",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -55,6 +82,24 @@
    "url": "https://www.emaint.com/resources/blog/what-equipment-maintenance-definition-examples-benefits"
   },
   {
+   "date": "2026-05-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "6 Effective Maintenance Planning and Scheduling Tips",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/6-effective-maintenance-planning-and-scheduling-tips"
+  },
+  {
+   "date": "2026-05-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "OOE Metrics and Their Value in Manufacturing Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/ooe-metrics-and-their-value-manufacturing-explained"
+  },
+  {
    "date": "2026-05-22",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emaint.com/resources/blog/5-top-eam-software-benefits"
-  },
-  {
-   "date": "2026-05-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "How CMMS Helps Teams with Successful BRC (BRCGS) Audits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/how-cmms-helps-teams-successful-brc-brcgs-audits"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Maintenance metrics: 5 core KPIs to track in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/maintenance-metrics-5-core-kpis-track-2026"
-  },
-  {
-   "date": "2026-01-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "What is CMMS Software? Meaning, Benefits, How it Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/what-cmms-software-meaning-benefits-how-it-works"
-  },
-  {
-   "date": "2025-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "8 Common Causes of Equipment Failure, Plus Prevention Strategies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/8-common-causes-equipment-failure-plus-prevention-strategies"
-  },
-  {
-   "date": "2025-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "eMaint Product News & Updates: October 2025",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.emaint.com/resources/blog/emaint-product-news-updates-october-2025"
   }
  ],
  "profile": {

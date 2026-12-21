@@ -3,8 +3,80 @@
  "conference": "NATOA",
  "found": true,
  "source_url": "https://www.natoa.org/2026-conference-exhibitors",
- "source_note": "Read from https://www.natoa.org/2026-conference-exhibitors by scripts/sweep_exhibitors.py. 40 name(s), 6 with a website the page itself linked. Quality: menu (8% carry a corporate marker, 15% name a site section, 38% use the words a site names itself with - this reads as the association's own navigation rather than a floor). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://www.natoa.org/2026-conference-exhibitors by scripts/sweep_exhibitors.py. 40 name(s), 6 with a website the page itself linked. Quality: menu (8% carry a corporate marker, 15% name a site section, 38% use the words a site names itself with - this reads as the association's own navigation rather than a floor). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 23 name(s) read by Claude from https://www.natoa.org/2026-conference-exhibitors on 2026-12-16 on 2026-12-16.",
  "exhibitors": [
+  {
+   "name": "AI-Media",
+   "website": "https://www.ai-media.tv/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: LEXI AI captioning and translation platform sold to government agencies (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "vendor",
+    "why": "LEXI AI captioning and translation platform sold to government agencies (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "American Tower",
+   "website": "https://www.americantower.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Tower and communications real-estate owner (NATOA exhibitor blurb); infrastructure, not a tech product",
+   "read": {
+    "verdict": "supplier",
+    "why": "Tower and communications real-estate owner (NATOA exhibitor blurb); infrastructure, not a tech product",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "B&H Photo Video",
+   "website": "https://www.bandh.com/govmediasource",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Electronics and AV gear retailer (NATOA exhibitor blurb); a reseller",
+   "read": {
+    "verdict": "supplier",
+    "why": "Electronics and AV gear retailer (NATOA exhibitor blurb); a reseller",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Best Best & Krieger LLP",
+   "website": "http://www.bbklaw.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Law firm advising public agencies on telecom (NATOA exhibitor and sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Law firm advising public agencies on telecom (NATOA exhibitor and sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Bloom Sluggett",
+   "website": "https://bloomsluggett.com/michigan-attorneys/mike-watza/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Law firm (Mike Watza, counsel to Michigan municipalities on rights-of-way), NATOA sponsor page",
+   "read": {
+    "verdict": "supplier",
+    "why": "Law firm (Mike Watza, counsel to Michigan municipalities on rights-of-way), NATOA sponsor page",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Bradley Werner",
+   "website": "https://bradleywerner.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Law firm representing local governments on cable and rights-of-way (NATOA sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Law firm representing local governments on cable and rights-of-way (NATOA sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
   {
    "name": "castus.tv",
    "website": "http://castus.tv",
@@ -18,19 +90,197 @@
    }
   },
   {
-   "name": "Member's Only Special Offer: Switchboard Live",
-   "website": null,
+   "name": "Comcast Cable",
+   "website": "https://corporate.comcast.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Residential cable/internet provider (NATOA sponsor blurb); the franchisee, not a gov product vendor",
    "read": {
-    "verdict": "unsure",
-    "why": "split: reader vendor (Switchboard Live, cloud multistreaming platform; member offer); skeptic unsure (Promo page title, not exhibitor listing; Switchboard Live is generic multistreaming SaaS)",
-    "by": "agent:reader",
-    "on": "2026-10-15"
+    "verdict": "supplier",
+    "why": "Residential cable/internet provider (NATOA sponsor blurb); the franchisee, not a gov product vendor",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "CTC Technology & Energy",
+   "website": "https://ctcnet.us/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Communications engineering consulting firm (NATOA sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Communications engineering consulting firm (NATOA sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ENCO",
+   "website": "https://enco.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Automated captioning (enCaption) and playout software for municipalities and broadcasters (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Automated captioning (enCaption) and playout software for municipalities and broadcasters (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Epiphan Video",
+   "website": "https://www.epiphan.com",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Video encoders with cloud management (Edge, Unify); site has Government and Courts solutions (epiphan.com; NATOA exhibitor)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Video encoders with cloud management (Edge, Unify); site has Government and Courts solutions (epiphan.com; NATOA exhibitor)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Federal Communications Commission",
+   "website": "https://www.fcc.gov/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Federal Communications Commission, a federal agency (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "agency",
+    "why": "Federal Communications Commission, a federal agency (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
    },
-   "is_govtech": null
+   "not_a_supplier": "reader: Federal Communications Commission, a federal agency (NATOA exhibitor blurb)"
+  },
+  {
+   "name": "GFiber",
+   "website": "https://www.gfiber.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Fiber internet service provider (NATOA sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Fiber internet service provider (NATOA sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Keller and Heckman",
+   "website": "https://www.khlaw.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Regulatory law firm with a communications practice (NATOA sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Regulatory law firm with a communications practice (NATOA sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Key Code Media",
+   "website": "https://www.keycodemedia.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: AV and broadcast systems integrator (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "AV and broadcast systems integrator (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Link Electronics",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Closed-caption encoders and ACE automated captioning engine for government broadcasters (NATOA blurb; linkelectronics.com)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Closed-caption encoders and ACE automated captioning engine for government broadcasters (NATOA blurb; linkelectronics.com)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Municipal Captioning Inc.",
+   "website": "https://municipalcaptioning.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Advice, resale and integration of captioning/accessibility tech for PEG channels (NATOA blurb, municipalcaptioning.com)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Advice, resale and integration of captioning/accessibility tech for PEG channels (NATOA blurb, municipalcaptioning.com)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Ooma/2600Hz",
+   "website": "https://www.ooma.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Cloud VoIP/UCaaS platform (Kazoo) and AirDial fire/life-safety lines with device manager (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Cloud VoIP/UCaaS platform (Kazoo) and AirDial fire/life-safety lines with device manager (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Ross Video",
+   "website": "https://www.rossvideo.com/"
+  },
+  {
+   "name": "TelVue Corporation",
+   "website": "https://www.telvue.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Broadcast servers, streaming and captioning for government/community channels (NATOA exhibitor blurb)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Broadcast servers, streaming and captioning for government/community channels (NATOA exhibitor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Tightrope Media Systems",
+   "website": "https://www.trms.com"
+  },
+  {
+   "name": "Utah Scientific",
+   "website": "https://utahscientific.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Broadcast video routing and master-control hardware maker for M&E (NATOA blurb; utahscientific.com)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Broadcast video routing and master-control hardware maker for M&E (NATOA blurb; utahscientific.com)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Wilson Williams Fellman Dittman",
+   "website": "https://wwfdlaw.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Colorado law firm for telecom and local-government law (NATOA sponsor blurb)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Colorado law firm for telecom and local-government law (NATOA sponsor blurb)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Wireless Infrastructure Association",
+   "website": "https://wia.org",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Wireless Infrastructure Association, a trade body (workforce programs), NATOA sponsor",
+   "read": {
+    "verdict": "supplier",
+    "why": "Wireless Infrastructure Association, a trade body (workforce programs), NATOA sponsor",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
   }
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 38,
+ "read_dropped": 39,
  "quality_was": "menu"
 }

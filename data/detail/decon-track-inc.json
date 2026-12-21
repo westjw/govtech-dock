@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Decon-Track is a decontamination app for fire departments that records exposure and decontamination on scene. The platform logs toxic exposure time and incident scenes in real time and tracks protective gear by serial number with wash, condition, and repair records. It also builds career exposure totals for individual firefighters and department-wide statistics from the same incident timestamps.",
+   "The tool is aimed at fire departments, supporting chiefs and city administrators who need to enforce compliance and safeguard crews. The data generated is also intended to support claims documentation and research, and to assist insurers, workers' compensation authorities, and municipal, provincial, and state leadership."
+  ],
+  "quote": {
+   "text": "Track Exposure. Protect Your Team.",
+   "url": "https://www.decon-track.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.decon-track.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.decon-track.com/our-story",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.decon-track.com"
+   ],
+   [
+    "https://www.decon-track.com",
+    "https://www.decon-track.com/our-story"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

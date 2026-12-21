@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-23",
+   "date_source": "card-date",
+   "first_seen": "2026-11-24",
+   "headline": "We Just Reported 165,000 New Jobs. So Why Are HR Leaders Expecting Layoffs in 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chmura.com/blog/we-just-reported-165000-new-jobs.-so-why-are-hr-leaders-expecting-layoffs-in-2027"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "card-date",
+   "first_seen": "2026-11-24",
+   "headline": "165,000 Jobs Added in October: Is the Labor Market Really Rebounding?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chmura.com/blog/165000-jobs-added-in-october-is-the-labor-market-really-rebounding"
+  },
+  {
    "date": "2026-10-29",
    "date_source": "card-date",
    "first_seen": "2026-10-30",
@@ -89,24 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chmura.com/blog/talent-intelligence-platforms-and-what-corporate-teams-should-evaluate-before-buying"
-  },
-  {
-   "date": "2026-07-28",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Why World Cup hiring favored management and business roles over hospitality",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.chmura.com/blog/why-world-cup-hiring-favored-management-and-business-roles-over-hospitality"
-  },
-  {
-   "date": "2026-07-28",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "5 Reasons World Cup job forecasts overstated host city hiring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.chmura.com/blog/5-reasons-world-cup-job-forecasts-overstated-host-city-hiring"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Chmura offers JobsEQ, a labor market research software platform that provides labor market data alongside a workspace to build charts, maps, and reports. Chmura also provides consulting support from economists for custom studies and impact analysis alongside the software.",
+   "The company serves HR and talent acquisition teams, economic developers, workforce boards and planners, site selectors, higher education and CTE leaders, and staffing firms. Corporate HR, compensation, and workforce teams use JobsEQ Trident and Salary Sonar to plan hiring and set competitive pay."
+  ],
+  "quote": {
+   "text": "JobsEQ gives you one workspace to explore the data, build the charts and maps, and assemble the finished report.",
+   "url": "https://www.chmura.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.chmura.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions/corporate",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions/education",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.chmura.com/solutions",
+    "https://www.chmura.com"
+   ],
+   [
+    "https://www.chmura.com",
+    "https://www.chmura.com/solutions/corporate"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

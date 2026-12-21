@@ -1,0 +1,62 @@
+{
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Solar Safe-Harboring: How PowerFlex Can Still Help You Claim the Investment Tax Credit Through 2030",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mobilityhouse.com/blog/solar-safe-harboring-how-powerflex-can-still-help-you-claim-the-investment-tax-credit-through-2030"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "PowerFlex X Is OCPP 2.0.1 Certified, Offering Advanced EV Charging Management Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mobilityhouse.com/blog/powerflex-x-is-ocpp-2-0-1-certified-offering-advanced-ev-charging-management-capabilities"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "The company offers ChargePilot, a smart charging and energy management system that charges electric vehicles for fleet operators. The system includes modules such as primary load management, site integrated load management, and payments and reservations for fleet operators. The company also sells EV chargers integrated with ChargePilot, sourced from partnered EVSE manufacturers.",
+   "It sells to school bus fleets, transit bus fleets, and commercial fleets exploring EV charging solutions. It also provides charging simulation and analysis services to help fleet operators plan infrastructure before installation."
+  ],
+  "quote": {
+   "text": "ChargePilot\u00ae is the smart charging and energy management system that charges",
+   "url": "https://www.mobilityhouse.com/usa_en/solutions/chargepilot"
+  },
+  "sources": [
+   {
+    "url": "https://www.mobilityhouse.com/usa_en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/chargepilot",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/chargers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/charging-simulations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mobilityhouse.com/usa_en/solutions/chargepilot",
+    "https://www.mobilityhouse.com/usa_en/solutions/chargers"
+   ],
+   [
+    "https://www.mobilityhouse.com/usa_en",
+    "https://www.mobilityhouse.com/usa_en/solutions/charging-simulations"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

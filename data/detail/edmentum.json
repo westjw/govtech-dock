@@ -1,0 +1,80 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Jamie Candee Named EdTech Leader of the Year in the 2026 CODiE Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edmentum.com/about/newsroom/jamie-candee-named-edtech-leader-of-the-year-in-the-2026-codie-awards/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Edmentum Releases 2025\u201326 Annual Impact Report Demonstrating Outcomes Aligned to Districts\u2019 Top Priorities",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.edmentum.com/about/newsroom/edmentum-releases-2025-26-annual-impact-report/"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Middle School Students Gained Over Half a Year of Extra Learning When Schools Combined Personalized Digital Instruction with Standards-Aligned Practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edmentum.com/about/newsroom/middle-school-students-gained-over-half-a-year-of-extra-learning-when-schools-combined-personalized-digital-instruction-with-standards-aligned-practice/"
+  },
+  {
+   "date": "2026-02-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Edmentum and Roadtrip Nation Partner to Embed Real-World Career Stories Directly into Core Courses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edmentum.com/about/newsroom/new-partnership-embeds-real-world-career-stories-directly-into-middle-and-high-school-coursework/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Edmentum offers K-12 curricula, assessments, and instructional services designed to meet school program goals. Its offerings include Exact Path, which unites diagnostic assessment with personalized curricula to accelerate learning in math, reading, and language arts. Edmentum also provides virtual tutoring intended to close learning gaps and support academic growth for students with unique needs.",
+   "The company builds flexible, standards-aligned digital courses used to keep students on track toward graduation, including credit recovery. Courses are built or aligned to specific state standards and approved by state education agencies, including in Texas, Ohio, Florida, Oklahoma, Michigan, New York, Pennsylvania, Illinois, California, and Arizona. Edmentum also offers virtual, teacher-supported programs that districts can run in-house to maintain course access during enrollment or staffing strain."
+  ],
+  "quote": {
+   "text": "We offer award-winning, K\u201312 curricula, assessments, and instructional services to meet your program goals.",
+   "url": "https://www.edmentum.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.edmentum.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmentum.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmentum.com/solutions/expanding-college-career-readiness/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmentum.com/solutions/accelerating-student-achievement/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.edmentum.com/solutions/",
+    "https://www.edmentum.com/solutions/accelerating-student-achievement/"
+   ],
+   [
+    "https://www.edmentum.com/solutions/",
+    "https://www.edmentum.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

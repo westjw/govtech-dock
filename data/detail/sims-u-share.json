@@ -1,0 +1,120 @@
+{
+ "news": [
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recency Matters: Building Better Size-Up and Tactical Decision-Makers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/recency-matters-building-better-size-up-and-tactical-decision-makers/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Building Is Talking. Are Your Officers Listening?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/the-building-is-talking-are-your-officers-listening/"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Teaching the Public to Close the Door: A Small Fire Safety Habit That Can Save Lives",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/teaching-the-public-to-close-the-door-a-small-fire-safety-habit-that-can-save-lives/"
+  },
+  {
+   "date": "2026-02-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The 360 Gap: How Blind Spots Create Fireground Problems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/the-360-gap-how-blind-spots-create-fireground-problems/"
+  },
+  {
+   "date": "2026-01-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building Your Script: Improving Fireground Communication Through Practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/building-your-script-improving-fireground-communication-through-practice/"
+  },
+  {
+   "date": "2025-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Pros and Cons of Using Radios During Command Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/using-radios-during-command-training/"
+  },
+  {
+   "date": "2024-09-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Data Analytics Can Improve Your Firefighting Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/how-data-analytics-can-improve-your-firefighting-training/"
+  },
+  {
+   "date": "2024-07-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Creating Realistic Fireground Scenarios: The Importance of Environmental Variables in Simulation Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/creating-realistic-fireground-scenarios-the-importance-of-environmental-variables-in-simulation-training/"
+  },
+  {
+   "date": "2024-07-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Adapting Fire Training Simulations for Different Hazmat Scenarios",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/adapting-fire-training-simulations-for-different-hazmat-scenarios/"
+  },
+  {
+   "date": "2024-06-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Ebbinghaus Forgetting Curve and Combating the Loss of Learned Information",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://simsushare.com/the-ebbinghaus-forgetting-curve-and-combating-the-loss-of-learned-information/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "SimsUshare is a fire simulation software that lets users build realistic training scenarios using their own photographs. The product supports scenario-based training for incident command, company officer development, and size-up practices, and can run real-time simulations for individuals or groups on-site or remotely. It is described as a command, safety, and fire simulator system used for officer training, size-up scenarios, promotional exams, disaster and emergency pre-planning, and business continuity or emergency plan testing.",
+   "Simulations can be embedded into a learning management system, website, or email campaign for accessible training delivery. Fire department customers, including a battalion chief and assistant fire chief, have given testimonials about using the product for officer training."
+  ],
+  "quote": {
+   "text": "Easily and rapidly create realistic fire simulations using your photos to prepare your team for any emergency.",
+   "url": "https://simsushare.com/"
+  },
+  "sources": [
+   {
+    "url": "https://simsushare.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://simsushare.com/"
+   ],
+   [
+    "https://simsushare.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

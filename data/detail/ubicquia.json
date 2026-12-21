@@ -108,5 +108,44 @@
    "kind_rule": "Secures $106 Million in Series D",
    "url": "https://www.ubicquia.com/newsroom/ubicquia-secures-series-d-funding"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Ubicquia sells an AI platform, UbiVu, that provides real-time monitoring, analytics, reporting, and remote management across lighting, grid, safety, and infrastructure systems. Its product lines include intelligent streetlights, traffic and curb management, safety and security cameras mounted on streetlights, grid monitoring, power quality monitoring, substation monitoring, and street audits. Street Audit specifically creates a photo-verified, GIS-ready inventory of poles, fixtures, and attachments for cities and utilities.",
+   "The University of Montana used the platform to modernize more than 500 campus lights with LEDs and intelligent controls, replacing manual patrols with remote diagnostics."
+  ],
+  "quote": {
+   "text": "UbiVu\u00ae is the AI core that powers every one of our solutions",
+   "url": "https://www.ubicquia.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ubicquia.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubicquia.com/case-studies/improving-power-quality-with-real-time-monitoring",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubicquia.com/case-studies/university-of-montana-activates-smart-lights-for-efficiency",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubicquia.com/solutions/street-audit",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ubicquia.com",
+    "https://www.ubicquia.com/solutions/street-audit"
+   ],
+   [
+    "https://www.ubicquia.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

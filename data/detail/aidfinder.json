@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AidFinder helps residents and business owners prepare, navigate, and apply for disaster recovery aid across state, federal, and NGO programs. Survivors tell their story once and AidFinder uses AI-assisted tools to identify programs they may qualify for and help prepare forms and flag missing information. State and emergency managers receive a unified dashboard view of participating cases and applications in their state to track recovery at scale.",
+   "The platform is built to work with governments rather than around them, drawing on a team with high volume federal relief workflow experience. It is designed around user authorization, documentation, and audit readiness to meet official program compliance requirements. AidFinder helps residents organize information and prepare draft application materials through official program channels, with security controls mapped to federal frameworks."
+  ],
+  "quote": {
+   "text": "Faster recovery for survivors. Faster recovery for states.",
+   "url": "https://aidfinder.com/"
+  },
+  "sources": [
+   {
+    "url": "https://aidfinder.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aidfinder.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://aidfinder.com/"
+   ],
+   [
+    "https://aidfinder.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -33,5 +33,49 @@
   "by": "agent:board-wiring",
   "on": "2026-11-19",
   "at": "2026-11-19T14:55:42-05:00"
+ },
+ "playmetrics@2026-11-23T23:33:06-05:00": {
+  "id": "playmetrics",
+  "name": "PlayMetrics",
+  "board": null,
+  "type": null,
+  "ref": null,
+  "why": "every posting address on their careers page is filed under the Paylocity company \"EMINOR-INC\", while their own site signs \"PlayMetrics, LLC\" and the board holds only PlayMetrics' six jobs; nothing read on 2026-11-23 says what Eminor Inc is to PlayMetrics (a parent, a payroll entity or a sister company)",
+  "by": "agent:coverage-r12-2026-11-23",
+  "on": "2026-11-23",
+  "at": "2026-11-23T23:33:06-05:00"
+ },
+ "playmetrics@2026-11-23T23:33:25-05:00": {
+  "id": "playmetrics",
+  "name": "PlayMetrics",
+  "board": "paylocity/https://recruiting.paylocity.com/recruiting/jobs/All/32242378-d809-4dc8-a287-c9a383d397dc/PlayMetrics",
+  "type": "paylocity",
+  "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/32242378-d809-4dc8-a287-c9a383d397dc/PlayMetrics",
+  "why": "every posting address on their careers page is filed under the Paylocity company \"EMINOR-INC\", while their own site signs \"PlayMetrics, LLC\" and the board holds only PlayMetrics' six jobs; nothing read on 2026-11-23 says what Eminor Inc is to PlayMetrics (a parent, a payroll entity or a sister company)",
+  "by": "agent:coverage-r12-2026-11-23",
+  "on": "2026-11-23",
+  "at": "2026-11-23T23:33:25-05:00"
+ },
+ "curriculum-associates-llc@2026-11-28T02:23:23-05:00": {
+  "id": "curriculum-associates-llc",
+  "name": "Curriculum Associates, LLC",
+  "board": "eightfold/https://careers.curriculumassociates.com/careers?domain=curriculumassociates.com",
+  "type": "eightfold",
+  "ref": "https://careers.curriculumassociates.com/careers?domain=curriculumassociates.com",
+  "why": "the board carries a second brand: its 3 Australian postings (Melbourne) are jobs at Stile, an Australian science-curriculum company that is part of Curriculum Associates, with its own office and team of about 75; the other 58 are Curriculum Associates' own roles in the US and India",
+  "by": "agent:coverage-readers-2026-11-28",
+  "on": "2026-11-28",
+  "at": "2026-11-28T02:23:23-05:00"
+ },
+ "zagaran-software@2026-11-29T19:59:15-05:00": {
+  "id": "zagaran-software",
+  "name": "Zagaran Software",
+  "board": "ashby/zagaran",
+  "type": "ashby",
+  "ref": "zagaran",
+  "why": "both readers confirm the Ashby board 'zagaran' is Zagaran's own and that the company's own page loads it, but the board's public list holds no posting while zagaran.com/join-us lists three openings (a founding business development representative, a software engineer, an intern) whose application forms use that board by job id: wiring the empty board would replace a careers page that shows roles with a board that shows none, so the owner decides",
+  "by": "agent:board-wiring-sweep2",
+  "on": "2026-11-29",
+  "at": "2026-11-29T19:59:15-05:00"
  }
 }

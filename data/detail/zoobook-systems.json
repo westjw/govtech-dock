@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Can one EHR run an OTP, a residential program and outpatient care?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/one-ehr-for-several-programs/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "What to ask any EHR vendor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/what-to-ask-any-ehr-vendor-about-njsams/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "How to choose an EHR for a mental health practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/how-to-choose-an-ehr-for-a-mental-health-practice/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "How to choose an EHR for an opioid treatment program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/how-to-choose-an-ehr-for-an-opioid-treatment-program/"
+  },
+  {
    "date": "2026-09-23",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
@@ -71,42 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/how-to-interpret-and-overturn-denials-faster/"
-  },
-  {
-   "date": "2026-01-30",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Digital Methadone Dose Charts: The Future of MAT Clinic Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/the-future-of-mat-clinic-safety/"
-  },
-  {
-   "date": "2026-01-21",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "The Future of AI in Mental Health Care: How Technology is Transforming Behavioral Healthcare",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/how-technology-is-transforming-behavioral-healthcare/"
-  },
-  {
-   "date": "2026-01-06",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Mental Health Practices Are Going Digital: A Transition from Paper to EHR Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/a-transition-from-paper-to-ehr-systems/"
-  },
-  {
-   "date": "2025-11-28",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "The Hidden Costs of Data Silos: Why Electronic Health Record Integration is No Longer Optional",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/why-electronic-health-record-integration-is-no-longer-optional/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zoobook Systems provides an electronic health record and practice management platform for behavioral health, mental health and addiction treatment facilities. The platform is built for methadone clinics and medication-assisted treatment programs, residential treatment centers, and mental health agencies. It is certified health IT that supports compliance requirements specific to this sector.",
+   "The system includes clinical documentation, billing, scheduling, human resources functions and a library of reports in a single suite. Facilities use it to check insurance eligibility before claims submission and to track what has been submitted, paid, or denied. Customers range from small nonprofit outpatient programs to multi-location residential and outpatient facilities."
+  ],
+  "quote": {
+   "text": "Compliance made simple and care made smarter.",
+   "url": "https://zoobooksystems.com/company/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://zoobooksystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/clients/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/company/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zoobooksystems.com/company/about-us/",
+    "https://zoobooksystems.com"
+   ],
+   [
+    "https://zoobooksystems.com/clients/",
+    "https://zoobooksystems.com/company/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

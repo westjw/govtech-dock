@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Fund Your Simulation Program: Lessons from a Health Sciences Dean",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/how-to-fund-your-simulation-program-lessons-from-a-health-sciences-dean"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Installation: What Makes Campus A/V Implementation Successful",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/beyond-installation-what-makes-campus-a/v-implementation-successful"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Most Community Colleges Struggle with Video Technology (And How to Fix It)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/why-most-community-colleges-struggle-with-video-technology-and-how-to-fix-it"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Healthcare Simulation Week: Spotlight - Jessica Madrigal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/healthcare-simulation-week-spotlight-jessica-madrigal"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Healthcare Simulation Week: Spotlight - Niki Fogg",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/blog/healthcare-simulation-week-spotlight-niki-fogg"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VALT 6.7 Is Here: A More Secure Platform and the Next Step in VALT's Localized AI Models",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/news/valt-6-7-is-here-a-more-secure-platform-and-the-next-step-in-valt-s-localized-ai-models"
+  },
+  {
+   "date": "2026-04-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VALT 6.6 Now Available: System Performance, Enhanced Usability and Integrations.",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://blog.ipivs.com/news/valt-6.6-now-available"
+  },
+  {
+   "date": "2025-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Introducing VALT 6.5: The Most Powerful Upgrade Yet",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://blog.ipivs.com/news/introducing-valt-6.5-the-most-powerful-upgrade-yet"
+  },
+  {
+   "date": "2025-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Intelligent Video Solutions and ACES Announce $5,000 Research Grant to Advance Counselor Education",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/news/intelligent-video-solutions-and-aces-announce-5000-research-grant-to-advance-counselor-education"
+  },
+  {
+   "date": "2025-06-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top Leading University Elevates Nursing Simulation with VALT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.ipivs.com/news/top-leading-university-elevates-nursing-simulation-with-valt"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Intelligent Video Solutions supplies video software, together with hardware and installation, for training, education and research settings. Its platform, VALT, is a browser-based tool for clinical skills training and observation.",

@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-11-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at SURF Onderwijsdagen 2026: Real Space Use, Counted Live in The Hague",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-surf-onderwijsdagen-2026/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at EDUCAUSE 2026: People Counting, Live at Booth E1",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-educause-2026/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at NACUBO 2026: Space Data for Capital Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-nacubo-2026/"
+  },
+  {
+   "date": "2026-04-07",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at Tradeline College & University Facilities 2026: Beyond the Schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-tradeline-college-university-facilities-2026/"
+  },
+  {
+   "date": "2025-11-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at EDUCAUSE 2025: Finding the Hidden Capacity in Campus Buildings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-educause-2025/"
+  },
+  {
+   "date": "2025-06-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Quodus.ai at EUNIS 2025: Driving Smarter Campus Spaces with Real-World Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/quodus-ai-at-eunis-2025-driving-smarter-campus-spaces-with-real-world-data/"
+  },
+  {
+   "date": "2025-04-24",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Schedule: Uncovering True Classroom Utilization with IoT Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/beyond-the-schedule-uncovering-true-classroom-utilization-with-iot-technology/"
+  },
+  {
+   "date": "2024-06-28",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Transforming University Spaces: How Quodus.ai Empowers Data-Driven Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quodus.ai/blog/transforming-university-spaces-how-quodus-ai-empowers-data-driven-decisions-for-campus-efficiency/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Quodus sells room-by-room people counting that measures how campus spaces are actually used, and the page states the count does not rely on personal Wi-Fi devices. The product connects to the institution's ERP and compares planned activity with what happened in the room. Results are presented in role-based dashboards aimed at different stakeholders.",

@@ -81,5 +81,43 @@
    "kind_rule": null,
    "url": "https://collabrios.com/blog/collabrios-health-receives-hitrust-e1-certification/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Collabrios provides an electronic health record platform built for PACE programs, covering workflow from marketing through claims adjudication and integrated care plan functionality. The company also offers Third-Party Administrator services for PACE organizations, including claims processing, Medicare risk-adjustment consulting, and Part D and pharmacy benefits management. The platform integrates with outside systems such as labs and e-prescribing services to support clinical operations.",
+   "Separately, Collabrios sells a platform aimed at State Units on Aging and Area Agencies on Aging to administer aging services programs. This platform supports program areas including protective services, ombudsman programs, nutrition services, caregiver support, and home and community-based services. It also automates reporting obligations owed to state and federal bodies."
+  ],
+  "quote": {
+   "text": "Built specifically for PACE by people who know PACE, our EHR streamlines operations while enhancing care delivery.",
+   "url": "https://collabrios.com/solutions/pace-software-services/"
+  },
+  "sources": [
+   {
+    "url": "https://collabrios.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://collabrios.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://collabrios.com/solutions/pace-software-services/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://collabrios.com/solutions/suite-of-software-for-suas-and-aaas/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://collabrios.com/solutions/pace-software-services/"
+   ],
+   [
+    "https://collabrios.com/solutions/suite-of-software-for-suas-and-aaas/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

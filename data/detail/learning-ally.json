@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Looking Back, Running Forward: A Season of Allyship",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://learningally.org/resources/looking-back-running-forward-a-season-of-allyship/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "Your Giving Tuesday and Year-End Giving Guide: 7 Ways to Maximize Your Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://learningally.org/resources/your-giving-tuesday-and-year-end-giving-guide-7-ways-to-maximize-your-impact/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "time",
    "first_seen": "2026-11-05",
@@ -89,15 +107,36 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://learningally.org/resources/proactively-resetting-literacy-leadership/"
-  },
-  {
-   "date": "2026-07-27",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Five Simple Ways to Help Your Child Return to School Ready to Read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://learningally.org/resources/five-simple-ways-to-help-your-child-return-to-school-ready-to-read/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Learning Ally provides human-narrated audiobooks for students with dyslexia, language-based learning differences, blindness, and low vision. The organization offers two pathways, one for schools and districts and another presumably for families, both aimed at confident reading. Its catalog includes a searchable library of audio e-books that can be accessed on iPhone, Android, or the web.",
+   "Learning Ally has operated since 1948, originally recording textbooks for blind WWII veterans before expanding to serve students with dyslexia. The organization now works with tens of thousands of schools and hundreds of thousands of students across the country. Its approach is grounded in reading research, including the Science of Reading, and is aligned to structured literacy practices."
+  ],
+  "quote": {
+   "text": "Every child is a reader. Some just need a different path .",
+   "url": "https://learningally.org/"
+  },
+  "sources": [
+   {
+    "url": "https://learningally.org/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://learningally.org/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://learningally.org/"
+   ],
+   [
+    "https://learningally.org/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-16",
-   "date_source": "index-text",
+   "date_source": "near-h1",
    "first_seen": "2026-10-17",
    "headline": "Your compliance checkbox just became someone else's water bill.",
    "kind": "press",
@@ -56,9 +56,9 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "near-h1",
+   "date_source": "index-text",
    "first_seen": "2026-10-08",
-   "headline": "Save the Bots: Why custom bots are worth keeping.",
+   "headline": "Save the Bots: Why custom bots are worth keeping",
    "kind": "press",
    "kind_rule": null,
    "url": "https://boodlebox.ai/blog/save-the-bots"

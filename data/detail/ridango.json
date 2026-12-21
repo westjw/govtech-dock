@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How V\u00e4sttrafik is modernising ticketing while retaining control of its technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/how-vasttrafik-is-modernising-ticketing-while-retaining-control-of-its-technology/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ridango to Power Advanced Vehicle Management in Abu Dhabi",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/ridango-to-power-advanced-vehicle-management-in-abu-dhabi/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Stagecoach modernises fleet operations with Ridango",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/stagecoach-modernises-fleet-operations-with-ridango/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SPS & Ridango shortlisted for ITS UK Public Transport Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/sps-ridango-shortlisted-for-its-uk-public-transport-award/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ridango and National Express Named Finalists at the CILT (UK) Awards for Excellence 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/ridango-and-national-express-named-finalists-at-the-cilt-uk-awards-for-excellence-2026/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Supporting live bus operations at the record-breaking F1 British Grand Prix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/supporting-live-bus-operations-at-the-record-breaking-f1-british-grand-prix/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How SPS keeps 248 vehicles moving at Hinkley Point C with one operational view",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/how-sps-keeps-248-vehicles-moving-at-hinkley-point-c-with-one-operational-view/"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What the UK bus industry is really talking about: Ridango at the ALBUM Conference 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/what-the-uk-bus-industry-is-really-talking-about-ridango-at-the-album-conference-2026/"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Looking beyond past performance: why reporting alone will not improve transport services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/looking-beyond-past-performance-why-reporting-alone-will-not-improve-transport-services/"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National Express and Ridango shortlisted for Transport Ticketing Awards 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/national-express-and-ridango-shortlisted-for-transport-ticketing-awards-2026/"
+  },
+  {
+   "date": "2020-05-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "This small town in Finland has one of the most innovative ticketing systems in the country",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridango.com/this-small-town-in-finland-has-one-of-the-most-innovative-ticketing-systems-in-the-country/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ridango is a mobility technology group built around automated fare collection, payments and real-time information systems for public transport. It sells to transport authorities and operators, working with them on the efficiency, accessibility and sustainability of their transit services.",

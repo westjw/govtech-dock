@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Built with teachers: our 5 favorite new features of 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/kiddom-new-features-2026"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What to do when a student misses the exit ticket",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/missed-exit-ticket"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Kiddom Launches Atlas, the First AI-Powered Instructional Technology Layered on High-Quality Instructional Materials",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.kiddom.co/insights/kiddom-launches-atlas-the-first-ai-powered-instructional-technology-layered-on-high-quality-instructional-materials"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Small group instruction slides for every differentiated activity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/small-group-instruction-slides"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "High-Quality Curriculum Implementation Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/high-quality-curriculum-implementation-best-practices"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "Three ways to put your own files to work in Kiddom Assistant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/ai-teaching-assistant-file-uploads"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "index-text",
    "first_seen": "2026-11-06",
@@ -53,60 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kiddom.co/insights/openscied-phenomena-lesson-design"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Building Thinking Classrooms in Georgia Math",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/building-thinking-classrooms-georgia-math"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Hold It, Draw It, Write It: The CRA Model Inside Kiddom Math",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/concrete-representational-abstract-math"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Building Thinking Classrooms in Florida Math",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/building-thinking-classrooms-florida-math"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How Atlas is coherently interwoven into Kiddom IM\u00ae v.360",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/coherent-math-curriculum"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How an EL Education Powered by Kiddom day is built",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/how-an-el-education-powered-by-kiddom-day-is-built"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Inside Five Kiddom IM\u00ae v.360 Lesson Activities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/inside-five-kiddom-imv360-lesson-activities"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kiddom offers a coherent system of core curriculum solutions spanning math and English language arts, available in digital, print, and kit formats. Its product line includes named curricula such as Kiddom Illustrative Mathematics and Kiddom EL Education, along with a Math Assessment System and assessment and intervention tools. The platform also includes Learning Intelligence Technology that supports planning, instruction, grading, and data analysis, including a tool called Atlas that groups students by misconception or extension and a feature called Spotlight for sharing student work mid-lesson.",
+   "The demo request form is addressed to roles such as superintendents, district leadership, principals, curriculum teams, instructional coaches, and teachers, indicating these are the intended buyers and users. The page explicitly frames its value proposition around why districts choose the product over fragmented alternatives."
+  ],
+  "quote": {
+   "text": "The coherent system that makes curriculum work.",
+   "url": "https://www.kiddom.co/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kiddom.co/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kiddom.co/"
+   ],
+   [
+    "https://www.kiddom.co/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

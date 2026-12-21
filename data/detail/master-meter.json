@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Master Meter Welcomes Sean Bruntlett to Its Leadership Team",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://www.mastermeter.com/blog/master-meter-welcomes-sean-bruntlett-to-its-leadership-team"
+  },
+  {
    "date": "2026-08-07",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",

@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MakeMake Digital Library en Espa\u00f1ol is a reading platform for children ages 3 to 15 offering a curated collection of fiction and non-fiction books from more than 100 Latin American publishers. The collection includes flipbooks, ePubs and interactive HTML5 books, with a growing set of 140 interactive titles created with publishers and original creators. MakeMake gives unlimited simultaneous access to thousands of Authentic Latin American eBooks for K-8, along with live author events and reading plans for educators and librarians.",
+   "The platform serves Spanish-speaking schools and public libraries primarily in Latin America and the United States of America. The software supports institutions with features such as Single Sign-On, MARC records, downloadable reading statistics and offline reading, adapted for both school and library modes. More than 1,000 schools and library branches use MakeMake according to the company's site."
+  ],
+  "quote": {
+   "text": "MakeMake Digital Library en Espa\u00f1ol",
+   "url": "https://info.makemake.com.co/en"
+  },
+  "sources": [
+   {
+    "url": "https://info.makemake.com.co/en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://info.makemake.com.co/en/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://info.makemake.com.co/en/about",
+    "https://info.makemake.com.co/en"
+   ],
+   [
+    "https://info.makemake.com.co/en/about",
+    "https://info.makemake.com.co/en"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

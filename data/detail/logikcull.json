@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Your Employees' AI Chats Are Discoverable. Is Your eDiscovery Data Collection Ready?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://logikcull.com/blog/your-employees-ai-chats-are-discoverable-is-your-ediscovery-data-collection-ready"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "Logikcull Named One of G2's Best Legal Software Products of 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://logikcull.com/blog/logikcull-named-one-of-g2s-best-legal-software-products-of-2026"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "GDPR DSAR Responses Are Running Behind",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://logikcull.com/blog/gdpr-dsar-responses-are-running-behind"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "A Redaction Playbook for Public Records Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://logikcull.com/blog/a-redaction-playbook-for-public-records-teams"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "card-date",
+   "first_seen": "2026-12-01",
+   "headline": "Introducing Agentic AI to Execute Discovery Work from Hold to Production",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://logikcull.com/blog/empowering-ai-native-legal-teams-with-two-new-ways-to-put-ai-to-work-on-discovery"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -22,7 +67,7 @@
    "date": "2026-11-11",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
-   "headline": "From Collection to Clarity: Collect, Cull & Find Responsive Records",
+   "headline": "Data Culling: The Key to Finding Responsive Records",
    "kind": "press",
    "kind_rule": null,
    "url": "https://logikcull.com/blog/from-collection-to-clarity-collect-cull-find-responsive-records"
@@ -62,51 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://logikcull.com/blog/european-organisations-are-falling-behind-on-dsars-as-genai-expands-the-search"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "The Hidden Costs of a Disconnected eDiscovery Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://logikcull.com/blog/the-hidden-costs-of-a-disconnected-ediscovery-process"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Stop Making Your Records Manager the Scalability Strategy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://logikcull.com/blog/stop-making-your-records-manager-the-scalability-strategy"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Reveal introduces the Corporate Suite: Best-in-class eDiscovery from legal hold to production",
-   "kind": "product",
-   "kind_rule": "introduces",
-   "url": "https://logikcull.com/blog/reveal-introduces-the-corporate-suite-best-in-class-ediscovery-from-legal-hold-to-production"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "More People Are Asking. Fewer People Are Answering.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://logikcull.com/blog/more-people-are-asking-fewer-people-are-answering"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "EDRM 2.0: The Case for Connected eDiscovery",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://logikcull.com/blog/edrm-2-0-the-case-for-connected-ediscovery"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Logikcull sells software for handling public records requests, subpoenas, and legal discovery, aimed at educational institutions from small school districts to major universities. The platform lets requesters submit and track public records requests through a branded portal, pulls data directly from sources like Google Vault, Slack, Microsoft 365 or Box, and automatically identifies and redacts sensitive data such as Social Security numbers and addresses. Completed, redacted records are then published back to the requester through the same portal, covering the process from first request to final disclosure.",
+   "Beyond public records, Logikcull offers a broader eDiscovery product covering collection, processing, search, review and production of electronically stored information for disputes and investigations."
+  ],
+  "quote": {
+   "text": "Logikcull is trusted by the biggest (and smallest) educational institutions to ace education law requirements.",
+   "url": "https://logikcull.com/education"
+  },
+  "sources": [
+   {
+    "url": "https://logikcull.com/education",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/ediscovery",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/logikcull-ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/legal-hold",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://logikcull.com/education"
+   ],
+   [
+    "https://logikcull.com/product/ediscovery"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

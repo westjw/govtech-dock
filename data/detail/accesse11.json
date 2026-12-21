@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Stop Retyping What You Could Export",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/stop-retyping-what-you-could-export/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Due Date That Does Not Explain Itself",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/due-date-that-does-not-explain-itself/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What an Unexpected Flood Teaches You About Ease of Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/unexpected-flood-ease-of-use/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Start Small and Support Its Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/start-small-and-support-its-growth/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Pilot to Policy: Five Years From an Experiment to a Customer Service Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/pilot-to-policy-customer-service-strategy/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What a Heat Map of Service Requests Tells Your Council",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://accesse11.com/heat-map-service-requests-council/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "AccessE11 sells software that helps municipalities manage citizen issues, service requests, outbound communications and community feedback. The company describes its buyers as small to medium sized municipal customers.",

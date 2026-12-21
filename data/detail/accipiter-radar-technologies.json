@@ -1,0 +1,146 @@
+{
+ "news": [
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protecting Birds at the Oil Sands with Radar-Activated Deterrents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/protecting-birds-at-the-oil-sands-with-radar-activated-deterrents/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "A North American Approach to Mitigating Bird Strikes During Climb and Approach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/a-north-american-approach-to-mitigating-bird-strikes-during-climb-and-approach/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter Radar Delivers Maritime Radar System for Port of San Diego",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-radar-delivers-maritime-radar-system-for-port-of-san-diego/"
+  },
+  {
+   "date": "2025-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter Radar provides drone detection for Blue Angels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-radar-provides-drone-detection-for-blue-angels/"
+  },
+  {
+   "date": "2025-01-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Enhancing safety & security along the Northern Border",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/enhancing-safety-security-along-the-northern-border/"
+  },
+  {
+   "date": "2025-01-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter and Axis Provide Port of Windsor with Enhanced Surveillance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-and-axis-provide-port-of-windsor-with-enhanced-surveillance/"
+  },
+  {
+   "date": "2025-01-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter part of Variable Pitch Inc. Consortium to Revolutionize Canadian Airspace with Drone Tech",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-part-of-variable-pitch-inc-consortium-to-revolutionize-canadian-airspace-with-drone-tech/"
+  },
+  {
+   "date": "2025-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter proud to be part of Border Security with Port of Windsor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-proud-to-be-part-of-border-security-with-port-of-windsor/"
+  },
+  {
+   "date": "2025-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Dr. Tim Nohara of Accipiter part of Detroit Advanced Air Mobility Ecosystem Expert Panel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/dr-tim-nohara-of-accipiter-part-of-detroit-advanced-air-mobility-ecosystem-expert-panel/"
+  },
+  {
+   "date": "2025-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Accipiter deployed at Port of Windsor assists with Border Integrity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/accipiter-deployed-at-port-of-windsor-assists-with-border-integrity/"
+  },
+  {
+   "date": "2024-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Protecting Birds at the Oil Sands with Radar-Activated Deterrents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/resources/press-releases-news/"
+  },
+  {
+   "date": "2024-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "ACI Africa Conference 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accipiterradar.com/resources/events/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Accipiter sells avian radar systems that track birds in 2D or 3D for airports and energy sites. The company also builds radar-activated deterrent systems that automatically trigger devices to persuade birds away from tailings ponds. Beyond birds, Accipiter provides drone and airspace surveillance systems, including radar, ADS-B, and Remote ID sensors for detecting and tracking drones and aircraft.",
+   "Accipiter also offers subscription-based surveillance services such as AirView for drones, which provides real-time and historical situational awareness of drone activity. These subscription tools are aimed at users monitoring airports, military airbases, law enforcement and border regions, ports, schools, and large public events."
+  ],
+  "quote": {
+   "text": "TARGETING A SAFER WORLD\u00ae WITH SMART SURVEILLANCE SOLUTIONS",
+   "url": "https://www.accipiterradar.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.accipiterradar.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.accipiterradar.com/solutions/systems",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.accipiterradar.com/solutions/subscriptions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.accipiterradar.com/solutions/systems"
+   ],
+   [
+    "https://www.accipiterradar.com/solutions/subscriptions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

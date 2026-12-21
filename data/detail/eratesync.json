@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "E-Rate Asset Management for Schools: What to Track and Why",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eratesync.com/blog/e-rate-asset-management"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "After You Win an E-Rate Bid: The 12 Roadblocks Between Award and Payment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eratesync.com/blog/e-rate-after-you-win-a-bid"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-12",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eratesync.com/blog/usac-reform-nprm-wc-docket-26-173"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FCC E-Rate Top-to-Bottom Review: What Changed Between the Documents (FCC-26-41)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eratesync.com/blog/fcc-e-rate-top-to-bottom-review-what-changed"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "E-Rate Category 2: What It Covers and How to Plan Your C2 Budget",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eratesync.com/blog/e-rate-category-2"
   }
  ],
  "profile": {

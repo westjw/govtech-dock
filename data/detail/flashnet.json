@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flashnet at SCEWC 2026: Stronger partnerships and new perspectives on smart cities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/flashnet-at-scewc-2026-stronger-partnerships-and-new-perspectives-on-smart-cities/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flashnet IoT Platform re-certified to TALQ 2.7.1 with expanded interoperability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/flashnet-iot-platform-re-certified-to-talq-2-7-1-with-expanded-interoperability/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "inteliLIGHT\u00ae at Smart Country Convention 2026. Connected lighting for smarter public infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/intelilight-at-smart-country-convention-2026-connected-lighting-for-smarter-public-infrastructure/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "inteliLIGHT\u00ae brings connected public lighting innovation to ILS Paris 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/intelilight-brings-connected-public-lighting-innovation-to-ils-paris-2026/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "inteliLIGHT and Flashnet Academy launch a new webinar series dedicated to smart street lighting",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://intelilight.eu/intelilight-and-flashnet-academy-launch-a-new-webinar-series-dedicated-to-smart-street-lighting/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flashnet closes 2026 with a packed global event calendar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/flashnet-closes-2026-with-a-packed-global-event-calendar/"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "inteliLIGHT returns to REX 2026 in Paris, supporting connected and sustainable cities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/intelilight-returns-to-rex-2026-in-paris-supporting-connected-and-sustainable-cities/"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Architectural smart street lighting in historic European cities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intelilight.eu/architectural-smart-street-lighting-in-historic-european-cities/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "FLASHNET sells inteliLIGHT, a remote management system for street lighting made up of lamp controllers and software. The customers it names are city managers, street lighting operators and lamp manufacturers around the world.",

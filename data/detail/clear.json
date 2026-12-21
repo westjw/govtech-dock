@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "The Busiest Travel Days of the Year and How to Plan for Them",
+   "first_seen": "2026-12-19",
+   "headline": "2027 Host Cities Beyond the Headline Events",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/busiest-travel-days-of-the-year"
+   "url": "https://clearme.com/blog/2027-host-cities-beyond-the-headline-events"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "Flying on Thanksgiving Day: What to Know Before You Book",
+   "first_seen": "2026-12-19",
+   "headline": "The Destinations That Defined 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/flying-on-thanksgiving-day"
+   "url": "https://clearme.com/blog/the-destinations-that-defined-2026"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "CLEAR Destination Guide: NYC on a Layover",
+   "first_seen": "2026-12-16",
+   "headline": "Christmas Eve vs. Christmas Day: Which Is Better for Flying?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/nyc-on-a-layover"
+   "url": "https://clearme.com/blog/flying-on-christmas-eve-vs-christmas-day"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "When Is the Best Time to Buy Plane Tickets?",
+   "first_seen": "2026-12-02",
+   "headline": "CLEAR Travel Tips: What Is Travel Tuesday? How To Score a Deal This Season",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/best-time-to-buy-plane-tickets"
+   "url": "https://clearme.com/blog/what-is-travel-tuesday"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
+   "date": "2026-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "CLEAR Airport Guide: Boston Logan International Airport",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
+   "url": "https://clearme.com/blog/airport-guide-bos"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-17",
-   "headline": "Cheapest Days to Fly During the Holidays in 2026",
+   "first_seen": "2026-12-19",
+   "headline": "How to Get Through Airport Security Faster",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/cheapest-days-to-fly-during-the-holidays"
+   "url": "https://clearme.com/blog/how-to-get-through-airport-security-faster"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-17",
-   "headline": "Introducing the Updated CLEAR App",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://clearme.com/blog/updated-clear-app"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "Great Holiday Travel Does Exist with CLEAR",
+   "first_seen": "2026-12-19",
+   "headline": "CLEAR vs. TSA PreCheck\u00ae: What Are the Differences?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/great-holiday-travel-does-exist-with-clear"
+   "url": "https://clearme.com/blog/clear-vs-tsa-precheck"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-13",
-   "headline": "CLEAR Travel Tips: JFK Public Transit",
+   "first_seen": "2026-12-19",
+   "headline": "International Travelers Can Now Enroll in CLEAR+",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/jfk-public-transit"
+   "url": "https://clearme.com/blog/is-clear-international"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-11",
-   "headline": "CLEAR Airport Guides: LaGuardia Airport",
+   "first_seen": "2026-12-19",
+   "headline": "Avoid PDX Security Wait Times with CLEAR+",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/airport-guide-lga"
+   "url": "https://clearme.com/blog/pdx-security-wait-times"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "CLEAR Airport Guides: Newark Liberty International Airport",
+   "first_seen": "2026-12-19",
+   "headline": "How to Get the Most Out of Your CLEAR+ Membership",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/airport-guide-ewr"
+   "url": "https://clearme.com/blog/how-to-get-the-most-out-of-your-clear-plus-membership"
   },
   {
-   "date": "2026-11-06",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-07",
-   "headline": "CLEAR Airport Guide: Louis Armstrong New Orleans International Airport",
+   "first_seen": "2026-12-19",
+   "headline": "The Best Places to Travel in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/airport-guide-msy"
+   "url": "https://clearme.com/blog/the-best-places-to-travel-in-2026"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Flying With Older Adults: A Guide to Multigenerational Travel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/flying-with-older-adults"
   }
  ],
  "profile": {

@@ -1,0 +1,40 @@
+{
+ "news": [
+  {
+   "date": "2026-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Does Reinforcement Learning Make Predictions?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rlcore.ai/blogs/How-Does-Reinforcement-Learning-Make-Predictions"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Water Treatment Operators Told Us About Trusting AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rlcore.ai/blogs/What-Water-Treatment-Operators-Told-Us-About-Trusting-AI"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Deployment Placement: The Most Critical Question in Industrial AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rlcore.ai/blogs/Deployment-Placement-The-Most-Critical-Question-in-Industrial-AI"
+  },
+  {
+   "date": "2026-07-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The LLM revolution is a Computer Science revolution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rlcore.ai/blogs/The-LLM-revolution-is-a-Computer-Science-revolution"
+  }
+ ]
+}

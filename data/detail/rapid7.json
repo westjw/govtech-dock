@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS (CVE-2026-142748): Critical Unauthenticated Remote Code Execution In Microsoft .NET Framework",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "CVE-2026-123903: Critical VMware Directory Service Authentication Bypass affects vCenter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Rapid7 Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.rapid7.com/blog/post/so-rapid7-named-leader-2026-gartner-magic-quadrant-integrated-security-operations-center-systems-isocs/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Rapid7 Analysis: VMware vCenter SRP Authentication Bypass to Root (CVE-2026-123890)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rapid7.com/blog/post/ra-rapid7-analysis-vmware-vcenter-srp-authentication-bypass-to-root-cve-2026-123890/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -62,51 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rapid7.com/blog/post/etr-additional-ivanti-connect-secure-zero-days-exploited-in-the-wild-cve-2026-111357-cve-2026-118527/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "CVE-2026-111497: Critical out-of-bounds write in the Node.js Brotli decoder",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.rapid7.com/blog/post/etr-cve-2026-111497-critical-out-of-bounds-write-in-the-node-js-brotli-decoder/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "CVE-2026-109618 and CVE-2026-109619: Critical Unauthenticated Remote Code Execution in PHP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.rapid7.com/blog/post/etr-cve-2026-109618-and-cve-2026-109619-critical-unauthenticated-remote-code-execution-in-php/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Q3 2026 Threat Update: Attackers Are Exploiting Vulnerabilities Within 3 Days",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.rapid7.com/blog/post/tr-q3-2026-threat-update-attackers-exploiting-vulnerabilities-within-3-days/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Rapid7 Analysis: NetScaler intrusions chaining CVE-2026-88771 and CVE-2026-88779",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.rapid7.com/blog/post/ra-netscaler-intrusions-chaining-cve-2026-88771-and-cve-2026-88779/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "How AI Is Changing the Roles Required in the Security Operations Center",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.rapid7.com/blog/post/ai-changing-security-operations-center-roles-soc/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Rapid7 offers a unified cybersecurity platform spanning managed detection and response, exposure management, attack surface management, SIEM, cloud security and threat intelligence. The platform provides continuous monitoring of an organization's digital estate, discovering assets, prioritizing exposures and pinpointing threats across hybrid and multi-cloud environments. A managed detection and response service offers continuous monitoring with incident response support.",
+   "Surface Command and Exposure Command products discover internet-facing and internal assets, uncover shadow IT, and prioritize remediation based on business context and threat likelihood."
+  ],
+  "quote": {
+   "text": "The only endpoint to cloud, unified cybersecurity platform",
+   "url": "http://www.rapid7.com"
+  },
+  "sources": [
+   {
+    "url": "http://www.rapid7.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/products/command/attack-surface-management-asm/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/products/command/exposure-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.rapid7.com"
+   ],
+   [
+    "http://www.rapid7.com/products/command/attack-surface-management-asm/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,29 @@
+[
+ {
+  "file": "exhibitors_NACM_2026.json",
+  "event": "NACM 2026",
+  "name": "Linebarger Goggan Blair & Sampson",
+  "verdict": "supplier",
+  "why": "Law firm doing delinquent-debt and tax collection for governments (lgbs.com); NACM drink-ticket sponsor logo",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NACM_2026.json",
+  "event": "NACM 2026",
+  "name": "Mission Critical Partners",
+  "verdict": "unsure",
+  "why": "split: reader supplier (Public-safety and justice consulting and managed-services firm (site title 'Public Safety Consulting Expertise'); NACM sponsor logo); skeptic unsure (Consulting and managed services, but its site also sells the DataScape AI/data-lake analytics platform to government; APCO 2026 held it the same way)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NACM_2026.json",
+  "event": "NACM 2026",
+  "name": "State Justice Institute",
+  "verdict": "agency",
+  "why": "Federal grant agency funding state courts (sji.gov); NACM sponsor logo",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ }
+]

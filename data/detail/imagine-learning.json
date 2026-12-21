@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Imagine Learning\u2019s Twig Science and Traverse Earn Oklahoma State Approval, Bringing Science and Social Studies to Life",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/press/twig-science-traverse-oklahoma-state-approval-bringing-science-social-studies-to-life/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Happens After Students Press Play?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/blog/what-happens-after-students-press-play/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Texas State Board of Education Approves Imagine+ Math Texas for Grades K\u20136",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/press/texas-state-board-education-approves-imagine-plus-math-k6/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New State Information Available in Imagine Math Pathways",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/new-state-information-available-in-imagine-math-pathways/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Coming Soon: Hardcover Student Editions for Traverse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/coming-soon-hardcover-student-editions-for-traverse/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Course Scheduling Feature Available in Imagine EdgeEX",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/new-course-scheduling-feature-available-in-imagine-edgeex/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Glossary Available in Traverse Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/new-glossary-available-in-traverse-resources/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Core-Aligned Learning Pathways in Imagine Math",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/new-core-aligned-learning-pathways-in-imagine-math/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "More Flexibility for Imagine Espa\u00f1ol Benchmark Assessments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/more-flexibility-for-imagine-espanol-benchmark-assessments/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Streamlined Grading with the Imagine EdgeEX Work to Grade Queue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/program-updates/streamlined-grading-with-the-imagine-edgeex-work-to-grade-queue/"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Back to School 2026 - Enhancements and additions in Imagine MyPath Math and Imagine+ Math",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://help.imaginelearning.com/hc/en-us/articles/40932234718487-Back-to-School-2026-Enhancements-and-additions-in-Imagine-MyPath-Math-and-Imagine-Math"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Rethinking Screen Time in the Classroom",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imaginelearning.com/blog/rethinking-screen-time-in-the-classroom/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Imagine Learning provides research-grounded programs and services for K-12 educators, built around core curriculum, supplemental programs, assessment, professional learning, courseware, and instructional support. Its catalog spans literacy programs like Dragonfly, StudySync, Imagine Sonday System, and Imagine Language & Literacy, along with math products such as Imagine IM, Imagine+ Math, Imagine Math Facts, and Imagine MyPath Math. It also offers Imagine Edgenuity and Imagine EdgeEX courseware for credit recovery and initial credit in grades 6-12, alongside assessment tools and services like certified teaching, tutoring, speech-language therapy, and special education support.",
+   "The solutions page frames these offerings as helping districts address learning needs through online courses and credit recovery, core curriculum, supplemental and intervention programs, and school services. District-level services include certified teachers, special education support, and tutoring and intervention options meant to meet district goals. Imagine Edgenuity's online courses, including AP and credit recovery options, are designed to help high school students recover credits and expand course offerings within schools."
+  ],
+  "quote": {
+   "text": "We\u2019re helping districts anticipate future student learning needs with innovations that drive superior outcomes.",
+   "url": "https://www.imaginelearning.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.imaginelearning.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.imaginelearning.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.imaginelearning.com/solutions/dual-language/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.imaginelearning.com/solutions/online-courses-credit-recovery/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.imaginelearning.com"
+   ],
+   [
+    "https://www.imaginelearning.com/solutions/",
+    "https://www.imaginelearning.com/solutions/online-courses-credit-recovery/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

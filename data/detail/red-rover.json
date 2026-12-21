@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Meet the 2027 Substitute Management Symposium Keynote Speaker: Kristin Scroggin",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/meet-the-2027-substitute-management-symposium-keynote-speaker-kristin-scroggin"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Red Rover Forecasts What K-12 Districts will Need to Prioritize in 2027: Leave, Pay Transparency and Connected Systems Top the List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/red-rover-forecasts-what-k-12-districts-will-need-to-prioritize-in-2027-leave-pay-transparency-and-connected-systems-top-the-list"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "What Happens When K-12 HR and Payroll Get in the Same Room?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/what-happens-when-k-12-hr-and-payroll-get-in-the-same-room"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "Don't Let Administrative Overload Steal the Joy of Teaching",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/dont-let-administrative-overload-steal-the-joy-of-teaching"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-25",
+   "headline": "Fixing the Gaps: How Deer Park School District Rebuilt Hiring and Onboarding with Red Rover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/fixing-the-gaps-how-deer-park-school-district-rebuilt-hiring-and-onboarding-with-red-rover"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.redroverk12.com/blog/why-k-12-needs-a-room-built-for-hr-and-payroll-leaders"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Why K-12 HR Records Become Fragmented (and How Districts Pull Them Back Together)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/why-k-12-hr-records-become-fragmented-and-how-districts-pull-them-back-together"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Four Reasons Hiring and Records Belong on One Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/four-reasons-hiring-and-records-belong-on-one-platform"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "What the First Week of School Reveals About Your Absence Management System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/what-the-first-week-of-school-reveals-about-your-absence-management-system"
-  },
-  {
-   "date": "2026-08-04",
-   "date_source": "dateline",
-   "first_seen": "2026-09-05",
-   "headline": "Red Rover Shares Practical Strategies to Help K-12 Districts Sustain Back-to-School Momentum Long After the First Bell Rings",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/red-rover-shares-practical-strategies-to-help-k-12-districts-sustain-back-to-school-momentum-long-after-the-first-bell-rings"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "the busiest week of the year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/5-reasons-to-attend-the-red-rover-k-12-hr-payroll-leadership-forum"
   }
  ],
  "profile": {

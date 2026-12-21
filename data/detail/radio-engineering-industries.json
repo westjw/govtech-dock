@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ways Purchasing Co-Ops Can Benefit School Bus Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.radioeng.com/5-ways-purchasing-co-ops-can-benefit-school-bus-operations/"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Automate Violation Detection with an AI Stop-Arm Camera",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.radioeng.com/https-www-radioeng-com-blog-ai-stop-arm-camera/"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rising Solid State Drive Prices and the Effects on Our Industry",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.radioeng.com/solid-state-drive-prices/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "REI sells camera systems, fleet management software, video monitors, radios and accessories for transportation fleets. The company's in-house engineers create fleet camera systems and collision avoidance systems for trucks, buses, or commercial vehicles.",

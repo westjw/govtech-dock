@@ -1,0 +1,142 @@
+{
+ "news": [
+  {
+   "date": "2026-10-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Build Your Cash Cushion Before H.R.1. For Free.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/stockpiling-cash-before-january-hr1-coordinate"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Losing Medicaid Isn't a Discharge: Protecting Continuity of Care Under H.R.1",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/continuity-of-care-medicaid-work-requirements"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Five States Went Early on Medicaid Work Requirements. Here's What Behavioral Health Leaders Should Take From It.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/medicaid-work-requirements-early-states-behavioral-health-no-shows"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Coordination is an executive problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/coordination-is-an-executive-problem"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Coordinate\u2122: Patients show up. Schedules stay full.",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://mend.com/blog/introducing-coordinate"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "$211M in New CCBHC Funding Just Hit the Field. Here's the Operational Bar That Comes With It.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/211m-ccbhc-funding-operational-bar"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Getting Patients to Take Action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/getting-patients-to-take-action"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Medicaid Access Friction Is Now an Operations Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/medicaid-access-friction"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CCBHC Readiness Is an Operations Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/ccbhc-readiness-operations-problem"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Workforce Efficiency Under Funding Pressure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/workforce-efficiency-under-funding-pressure"
+  },
+  {
+   "date": "2026-02-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Choose the Right Patient Engagement Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/how-to-choose-the-right-patient-engagement-platfor"
+  },
+  {
+   "date": "2026-01-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "New Grant Opportunity for Behavioral Health Non-profits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mend.com/blog/new-grant-opportunity-for-behavioral-health-non-pr"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Mend provides software that automates scheduling, patient outreach, and intake for behavioral health organizations, sitting on top of existing EHR systems rather than replacing them.",
+   "Mend states it is built specifically for behavioral health organizations rather than as a general healthcare platform. It names Certified Community Behavioral Health Clinics with FUH compliance and Measurement-Based Care mandates, Community Mental Health Centers serving high-acuity populations, and outpatient mental health and substance use disorder organizations as the organizations it works with. Mend also describes working with organizations such as Jefferson Center, Therapeutic Solutions, and Henry J Austin Health Center, as reflected in their testimonials."
+  ],
+  "quote": {
+   "text": "Behavioral Health's Operations Partner",
+   "url": "https://mend.com"
+  },
+  "sources": [
+   {
+    "url": "https://mend.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mend.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mend.com"
+   ],
+   [
+    "https://mend.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

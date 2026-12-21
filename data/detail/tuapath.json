@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TuaPath is a coaching platform where participant goals are organized into personalized pathways of manageable action steps under the guidance of a coach. The platform includes assessments to gain insight into participants, a roadmap of goals and action steps, and a library of content resources to supplement coaching. The software also includes a coaching portal and a faculty portal for career centers, along with document management capabilities for case files.",
+   "The platform was first built for career centers at universities, including Colorado State University, to help counselors manage career readiness services for students. It was later adapted to serve Temporary Assistance for Needy Families program participants through workforce agencies and county works programs."
+  ],
+  "quote": {
+   "text": "TuaPath changes the coaching equation, providing the optimal environment for the goal-oriented coaching process to thrive.",
+   "url": "https://www.tuapath.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tuapath.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tuapath.com/our-story/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tuapath.com",
+    "https://www.tuapath.com/our-story/"
+   ],
+   [
+    "https://www.tuapath.com/our-story/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

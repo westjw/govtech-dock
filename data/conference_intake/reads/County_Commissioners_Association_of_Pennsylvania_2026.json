@@ -454,5 +454,221 @@
   "why": "site navigation heading",
   "by": "agent:reader",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Associate Member Directory",
+  "verdict": "not_a_company",
+  "why": "CCAP site quick link to its own directory",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Conferences & Events",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "County Reports",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation (Data & Research)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Directions",
+  "verdict": "not_a_company",
+  "why": "CCAP footer quick link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "fab fa-x-twitter",
+  "verdict": "not_a_company",
+  "why": "icon class name of CCAP's X social link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Facebook",
+  "verdict": "not_a_company",
+  "why": "CCAP footer social link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Job Center",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Member Portal",
+  "verdict": "not_a_company",
+  "why": "CCAP footer quick link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Members Only",
+  "verdict": "not_a_company",
+  "why": "CCAP header navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "NACo",
+  "verdict": "unsure",
+  "why": "held by reader and skeptic: the name is CCAP's footer link 'NACo Website' (an earlier reader dropped it as a link label), but the page's 2026 Sponsors, Sapphire row has an unnamed logo tile ('Learn More') linking to naco.org; if NACo is a sponsor it is a trade body (supplier). The page never names the tile, so a person decides",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Partnership Program",
+  "verdict": "not_a_company",
+  "why": "CCAP quick link to its own vendor programme",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Pennsylvania Counties by Class",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Pennsylvania County News Media Kit",
+  "verdict": "not_a_company",
+  "why": "CCAP quick link to its magazine's media kit",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Pennsylvania State",
+  "verdict": "not_a_company",
+  "why": "CCAP footer link 'Pennsylvania State Website' to pa.gov, not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Resources & Reports",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Site Map",
+  "verdict": "not_a_company",
+  "why": "CCAP footer navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Speaker Proposal Form",
+  "verdict": "not_a_company",
+  "why": "CCAP quick link to a speaker proposal form",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Strategic Contracts",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Terms of Services",
+  "verdict": "not_a_company",
+  "why": "CCAP footer legal link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Vendor Opportunities & Partnerships",
+  "verdict": "not_a_company",
+  "why": "CCAP site navigation (the page's own title)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Vendor Opportunities & Services",
+  "verdict": "not_a_company",
+  "why": "CCAP footer quick link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Vendor Relations",
+  "verdict": "not_a_company",
+  "why": "CCAP 'Contact Vendor Relations' button",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "Youtube",
+  "verdict": "not_a_company",
+  "why": "CCAP footer social link",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_County_Commissioners_Association_of_Pennsylvania_2026.json",
+  "event": "County Commissioners Association of Pennsylvania 2026",
+  "name": "linkedin",
+  "verdict": "not_a_company",
+  "why": "CCAP's own footer social icon, linking to CCAP's LinkedIn company page (linkedin.com/company/county-commissioners-association-of-pennsylvania), not an exhibitor; left out of the brief only because it matches the board company LinkedIn by name, so intake would tag LinkedIn with CCAP 2026",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

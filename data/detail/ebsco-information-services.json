@@ -18,5 +18,36 @@
    "kind_rule": null,
    "url": "https://about.ebsco.com/news-center/press-releases/ebsco-information-services-and-perplexity-partner-ai-answers-peer-reviewed-research"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "EBSCO provides research databases with full text, indexing and abstracts covering all subjects. The company also offers ebook collections spanning scholarly and popular titles for readers of all ages and interests. EBSCO builds discovery and search tools, including a search platform designed specifically for schools and public libraries.",
+   "EBSCO positions itself as a source of reliable information for research purposes. The company invites institutions to purchase its products and services directly from its homepage. Its offerings include clinical information resources intended to help nurses and allied health professionals."
+  ],
+  "quote": {
+   "text": "Meet the research needs of all your users",
+   "url": "https://about.ebsco.com"
+  },
+  "sources": [
+   {
+    "url": "https://about.ebsco.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.ebsco.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://about.ebsco.com/products"
+   ],
+   [
+    "https://about.ebsco.com",
+    "https://about.ebsco.com/products"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

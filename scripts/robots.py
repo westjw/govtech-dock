@@ -24,8 +24,21 @@ the blind review of the first version, 2026-10-09.
 
 WHAT EACH ANSWER MEANS:
   - 200: the file's rules, for our product token or else `*`;
-  - 4xx (none, or refused): no rules, so reading is allowed;
+  - 4xx (none, or refused): no rules, so reading is allowed. A 429 too, on
+    every host but Workday's (the next point);
   - 5xx: keep out, and ask again within the hour;
+  - a 429 FROM A WORKDAY HOST (ats._gate_key 'workday'), the same as a 5xx:
+    kept out, asked again within the hour, and held at the Workday gate as
+    any 429 is (ats._held). It is "slow down", never "no robots.txt": filed
+    with the 4xx it was cached for a day as allow-all, held nothing, and the
+    search and the details of the wiring door's probe went out half a second
+    later (review of 2026-11-28). Workday's limit is on the caller, and one
+    gate serves every tenant. NOT ANY OTHER HOST'S: the first repair made a
+    429 "slow down" for every host, and one 429 then kept a shared board
+    host out for an hour (48 Paylocity boards on one) that the nightly does
+    not retry, where before it read them all (repair R1, 2026-11-28). RFC
+    9309 files a 429 with the 4xx; whether it should mean more everywhere
+    is the owner's to rule;
   - no answer at all: keep out for THIS request only. It is a network
     failure, not a refusal, and is reported as one ("network error: ..."), so
     the board crawl's one transient retry applies and a site that was down
@@ -43,8 +56,9 @@ from typing import NamedTuple
 # The product token in ats.UA. Kept in step by selftest, not imported, so this
 # module loads before (and without) the fetcher it serves.
 TOKEN = "govtech-dock"
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://github.com/westjw/govtech-dock)"}
+                    f"+{brand.SITE}/crawler)"}
 TIMEOUT = 15
 MAX_BYTES = 500 * 1024        # RFC 9309 2.5: parse at least the first 500 KiB
 
@@ -282,6 +296,59 @@ def served(path: str, params: bool = True) -> str:
 
 # ---- asking -----------------------------------------------------------------
 
+def _workday_host(url: str) -> bool:
+    """Is `url` on a Workday host (ats._gate_key names the service 'workday')?
+    The one place a robots.txt that answers 429 means "slow down" instead of
+    "no robots.txt" (see WHAT EACH ANSWER MEANS). False where ats cannot be
+    loaded: this module loads without the fetcher it serves."""
+    try:
+        import ats
+    except ImportError:                                 # pragma: no cover
+        return False
+    return ats._gate_key(url) == "workday"
+
+
+# THE SITEMAPS A robots.txt LISTS, kept when the file is read (2026-11-29).
+# The finders ask where a site's careers page is, and a site that lists a
+# sitemap has said where its pages are. Kept here because this is the one
+# place the file is read: a finder fetching robots.txt again to read one
+# line would be a second request for a file already in hand.
+_SITEMAPS: dict[str, list[str]] = {}
+# ONE LINE AT A TIME, AND NO \s ACROSS A NEWLINE. The first form of this was
+# `^\s*sitemap\s*:...` with re.M, and \s spans lines: a robots.txt of N blank
+# lines cost N*N/2 steps (20,000 blank lines took 2.2 s, 40,000 took 8.8 s,
+# and a file at the 512,000-byte cap about 20 minutes), run under _TABLE,
+# the lock every worker takes, holding the GIL: one hostile site's file
+# stopped every worker (reviewed 2026-11-29; the 2026-10-19 stall again).
+_SITEMAP_LINE = re.compile(r"[ \t]*sitemap[ \t]*:[ \t]*(https?://\S+)[ \t]*$", re.I)
+MAX_SITEMAPS = 10
+
+
+def _sitemap_lines(text: str) -> list[str]:
+    """The Sitemap addresses a robots.txt lists (RFC 9309 leaves the line to
+    the sitemaps protocol: it belongs to no user-agent group), the first ten."""
+    out: list[str] = []
+    for line in (text or "").splitlines():
+        m = _SITEMAP_LINE.match(line)
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+            if len(out) >= MAX_SITEMAPS:
+                break
+    return out
+
+
+def sitemaps(url: str) -> list[str]:
+    """The sitemap addresses the robots.txt of `url`'s host listed when it
+    was last read - none when it listed none or has not been read. IT ASKS
+    NOTHING: a host's robots.txt is read before the first page on it is, so
+    by the time a finder wonders where the careers page is, the answer is
+    here or there is none. (Reading a sitemap is a request like any other,
+    and asks robots.txt like any other.)"""
+    p = urllib.parse.urlsplit(url or "")
+    with _TABLE:
+        return list(_SITEMAPS.get(f"{p.scheme}://{p.netloc.lower()}", ()))
+
+
 def _rules(base: str, fetch=None) -> _Answer:
     """What one host's robots.txt says to us. `fetch(url) -> (status, text)`
     stands in for the network in tests."""
@@ -292,9 +359,18 @@ def _rules(base: str, fetch=None) -> _Answer:
             status, text = fetch(base + "/robots.txt")
     except Exception as exc:                            # noqa: BLE001 - no answer
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
+    # (the sitemaps the file lists are kept beside its rules: sitemaps(). What
+    # a read that returned no file leaves is none, never the last file's. The
+    # lines are found BEFORE the lock is taken: nothing is run under it.)
+    listed = _sitemap_lines(text or "") if status == 200 else []
+    with _TABLE:
+        if listed:
+            _SITEMAPS[base] = listed
+        else:
+            _SITEMAPS.pop(base, None)
     if status == 200:
         return _Answer(rules_for(parse(text or "")))
-    if 400 <= status < 500:
+    if 400 <= status < 500 and not (status == 429 and _workday_host(base)):
         return _Answer([])                              # unavailable: no rules
     return _Answer(None, "server", f"HTTP {status}", None, TTL_SERVER)
 
@@ -309,6 +385,12 @@ def _ask(url: str) -> tuple[int, str]:
     except ImportError:                                 # pragma: no cover
         pass
     r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True)
+    if r.status_code == 429 and _workday_host(url):
+        try:
+            import ats
+            ats._held(url, r)                           # held at the Workday gate, as any 429
+        except ImportError:                             # pragma: no cover
+            pass
     try:
         raw = b""
         for chunk in r.iter_content(chunk_size=65536):

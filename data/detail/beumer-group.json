@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Klaus Spens to succeed Rudolf Hausladen as CEO of BEUMER Group",
+   "kind": "leadership",
+   "kind_rule": "as CEO",
+   "url": "https://www.beumergroup.com/press/klaus-spens-to-succeed-rudolf-hausladen-as-ceo-of-beumer-group/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "time",
    "first_seen": "2026-11-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beumergroup.com/press/fachpack-powtech-beumer-group-presents-beumer-guardian-for-process-optimisation-and-increased-plant-availability/"
-  },
-  {
-   "date": "2025-09-15",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "BEUMER Group Successfully Delivers High-Speed FFS Packaging Lines to Packwell",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.beumergroup.com/press/beumer-group-successfully-delivers-high-speed-ffs-packaging-lines-to-packwell/"
   }
  ],
  "profile": {

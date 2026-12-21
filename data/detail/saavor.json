@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Saavor is a platform built for food service operations in K-12, collegiate, and institutional settings, covering everything from tray tracking to transaction processing. The platform is described as vertically integrated and designed to automate dining operations, including real-time tray tracking and federal compliance reporting. The system also includes compliance reporting tied to national school lunch program rules, with changes reviewed by a compliance officer on the team.",
+   "The about page states the company's mission is built around helping K-12 schools, colleges, and institutions run their dining programs. The platform is positioned to scale across multiple sites, consolidating operations for different cafeterias, kitchens, and campuses into a single dashboard. The company also states it is designed to integrate with a buyer's existing point-of-sale or student information system rather than replace it outright."
+  ],
+  "quote": {
+   "text": "The AI-powered platform built for K-12, collegiate, and institutional food service \u2014 from tray to transaction.",
+   "url": "https://www.saavor.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.saavor.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.saavor.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.saavor.com/"
+   ],
+   [
+    "https://www.saavor.com/about/",
+    "https://www.saavor.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

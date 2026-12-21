@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Chicago Fire Department Places Landmark Order for 120 Emergency Vehicles from E-ONE and Wheeled Coach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://e-one.com/chicago-fire-department-places-landmark-order-for-120-emergency-vehicles-from-e-one-and-wheeled-coach/"
+  },
+  {
+   "date": "2026-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "E-ONE\u2019s $23.5M Expansion Expected To Increase Aerial Production by 35 Percent, Add 100 New Jobs in Ocala",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://e-one.com/e-ones-23-5m-expansion-expected-to-increase-aerial-production-by-35-percent-add-100-new-jobs-in-ocala/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "E-ONE manufactures custom, heavy-duty fire trucks. The line covers pumpers, tankers, aerial ladders and platforms, rescues, industrial units and aircraft rescue and firefighting vehicles. Those trucks reach fire departments through a dealer network.",

@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://vitruvisoftware.com/blog/how-field-supervisors-use-construction-management-software"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vitruvi sells a construction management platform that connects design, field execution, financial management, and quality control into one system for linear infrastructure projects. The platform ingests GIS, CAD, and PDF design files and connects them to work packages, schedules, and field execution, while a mobile app lets field crews capture production, photos, and redlines. It also ties field production directly to invoicing, accounts receivable, and accounts payable, and uses computer vision to automatically inspect field photos against quality requirements.",
+   "The company targets asset owners, operators, and large build partners running linear infrastructure programs. Industry pages describe use by fiber deployment teams, renewable energy programs, utility programs, and oil and gas field teams. The platform also serves specific internal roles such as finance teams, engineering teams, and field crews within these construction programs."
+  ],
+  "quote": {
+   "text": "GIS-Native. AI-Powered. From Design to Invoice.",
+   "url": "https://vitruvisoftware.com"
+  },
+  "sources": [
+   {
+    "url": "https://vitruvisoftware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vitruvisoftware.com/platform/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vitruvisoftware.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vitruvisoftware.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vitruvisoftware.com",
+    "https://vitruvisoftware.com/platform/overview"
+   ],
+   [
+    "https://vitruvisoftware.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

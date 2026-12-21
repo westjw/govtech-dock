@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-08-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Conduct More Effective Interviews for Employees and Volunteers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/how-to-conduct-more-effective-interviews-for-employees-and-volunteers"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Annual Training: How to Keep Abuse Prevention Top of Mind",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/beyond-annual-training-how-to-keep-abuse-prevention-top-of-mind"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Praesidium Report: Executive Summary",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/2026-praesidium-report-executive-summary"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Managing When Presence Isn\u2019t Enough: Strengthening Medical Chaperone Practices in Healthcare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/strengthening-medical-chaperone-practices"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "From Awareness to Apathy: Managing Issue Fatigue in Abuse Prevention",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/from-awareness-to-apathy"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Access Is Opportunity: Do You Know Who\u2019s in Your Space?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/access-is-opportunity-do-you-know-whos-in-your-space"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Preventing Physical and Sexual Abuse - It's Not Either/Or",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/preventing-physical-and-sexual-abuse-its-not-either-or"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Succession: Protecting Your Culture of Safety Through Leadership Transitions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/beyond-succession"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Setting Safe Boundaries Overnight: Why One Youth Per Bed is a Best Practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/setting-safe-boundaries-overnight-one-youth-per-bed"
+  },
+  {
+   "date": "2025-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2025 Praesidium Report: Executive Summary",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.praesidium.com/insights/blog/2025-praesidium-report-executive-summary"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Praesidium states a mission to prevent the sexual abuse of children and vulnerable adults and to preserve trust in respected organizations. The Praesidium Safety Equation is described as a framework of eight organizational operations that allows an organization to identify where abuse could occur.",

@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-06-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What Your Lost and Found Data Is Telling You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lostreturns.com/blog/what-your-lost-and-found-data-is-telling-you"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Summer Travel Is Coming: Is Your Lost and Found Ready?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lostreturns.com/blog/summer-travel-is-coming-is-your-lost-and-found-ready"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Lost at Sea: Why Cruise Lines Need a Better System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lostreturns.com/blog/lost-found-on-the-high-seas"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Lost Returns Achieves SOC 2 Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lostreturns.com/blog/lost-returns-achieves-soc-2-compliance"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Lost and Found Insights Are Transforming Guest Experiences",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lostreturns.com/blog/lost-and-found-insights-are-transforming-guest-experiences"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Lost Returns sells software for lost property management, covering the tracking, recovery and return of items to the people who lost them. The homepage describes the buyers as clients from all industries and states that the software is paired with integrated logistics.",

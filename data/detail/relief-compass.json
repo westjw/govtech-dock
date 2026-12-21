@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Relief Compass is a platform that connects every stakeholder in an emergency response, from field volunteers to command center directors, on one unified system. The platform offers a single screen view of active events, claim and respond status, severity, and affected population visible for every responding agency in the network. It includes public-facing request forms and tablet-based intake built mobile-first, since that is where response work happens, along with four integrated modules covering case management, cash and voucher aid, donations tracking, and warehouse inventory.",
+   "The tool is used by organizations responding to disasters, including Maui Rapid Response, Upstream Access, Weber County, CORE, and the Oregon Livestock Council. Maui United Way, AFCEMA, and Wayuu Taya Foundation are also named as organizations connected to its use."
+  ],
+  "quote": {
+   "text": "Getting resources to people faster.",
+   "url": "https://reliefcompass.com/"
+  },
+  "sources": [
+   {
+    "url": "https://reliefcompass.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://reliefcompass.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://reliefcompass.com/"
+   ],
+   [
+    "https://reliefcompass.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

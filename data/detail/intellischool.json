@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2025-01-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Product update: A blockbuster year in 2024, and more to come in 2025",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://blog.intellischool.co/2024-2025-product-update"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Intellischool sells a data platform for schools that brings data from the systems a school already runs into one governed foundation. Data from source systems such as SIS, LMS, assessment, attendance and wellbeing is loaded into a school's own data lakehouse, with synchronisation running daily. Access rules decide who can see what before a dashboard, a report or an AI tool reads the data, so a teacher sees their classes and a principal sees the whole school.",

@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://redbeam.com/blog/physical-inventory-count"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "RedBeam sells software for tracking physical assets and inventory, including mobile scanning and RFID capabilities. The platform lets organizations know where items are located, what they are worth, and who is using them, and scales from basic asset tracking up to RFID. The products connect to existing back-office systems like ERP and warehouse management software through REST APIs.",
+   "For large organizations, RedBeam offers enterprise asset management tools that centralize tracking of fixed assets, inventory, and RFID across multiple departments and locations. The same company also sells a small business asset management product designed for tracking tools, equipment, and supplies without dedicated IT staff."
+  ],
+  "quote": {
+   "text": "TRACKING MADE EASY",
+   "url": "https://redbeam.com/"
+  },
+  "sources": [
+   {
+    "url": "https://redbeam.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://redbeam.com/solutions/enterprise-asset-management-software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://redbeam.com/solutions/asset-management-software-for-small-business/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://redbeam.com/platform/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://redbeam.com/"
+   ],
+   [
+    "https://redbeam.com/solutions/enterprise-asset-management-software/",
+    "https://redbeam.com/solutions/asset-management-software-for-small-business/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

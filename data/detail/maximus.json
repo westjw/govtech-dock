@@ -1,10 +1,28 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Maximus appoints Kevin Robbins to Board of Directors",
+   "kind": "leadership",
+   "kind_rule": "appoints",
+   "url": "https://maximus.com/news/maximus-appoints-kevin-robbins-to-board-of-directors"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Helping states strengthen clinical assessments through CMS-certified expertise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://maximus.com/news/us-services-cms-qio-like-entity-certification"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
-   "headline": "Extending our partnership as California's enrollment broker",
+   "headline": "Maximus partners with California to advance member-centered support for Medi-Cal members",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/california-health-care-options-partnership"
@@ -13,7 +31,7 @@
    "date": "2026-10-19",
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
-   "headline": "Maximus to acquire Agile Defense, advancing defense and national security growth strategy",
+   "headline": "Maximus to acquire Agile Defense, advancing...",
    "kind": "funding",
    "kind_rule": "to acquire",
    "url": "https://maximus.com/news/maximus-to-acquire-agile-defense"
@@ -22,7 +40,7 @@
    "date": "2026-09-24",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
-   "headline": "Addressing SNAP performance while preparing for modernization",
+   "headline": "Addressing SNAP performance while preparing...",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/david-crowson-pat-aguilar-snap-policy-practice"
@@ -31,9 +49,9 @@
    "date": "2026-09-17",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
-   "headline": "Maximus Foundation awards $2M+ in nonprofit grants",
-   "kind": "contract",
-   "kind_rule": "awards $2M+ in nonprofit grants",
+   "headline": "Maximus Foundation awards more than $2 Million to nonprofits nationwide",
+   "kind": "press",
+   "kind_rule": null,
    "url": "https://maximus.com/news/2026-foundation-grantees"
   },
   {
@@ -85,28 +103,10 @@
    "date": "2026-07-28",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Modernizing government call centers for better citizen experiences",
+   "headline": "Modernizing government call centers for better...",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/insights/modernizing-call-centers-for-better-citizen-experience"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Proactive accuracy in eligibility...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://maximus.com/insights/snap-eligibility-accuracy"
-  },
-  {
-   "date": "2026-07-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "AI-Driven digital modernization for patient-centered care and improved outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://maximus.com/insights/ai-digital-modernization-federal-health-outcomes"
   }
  ],
  "profile": {

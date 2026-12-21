@@ -1,112 +1,151 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "9 Workspace ONE challenges and how Accelerator solves them",
+   "first_seen": "2026-12-19",
+   "headline": "AI agents and holiday work: survey reveals trust gaps",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/9-workspace-one-challenges-accelerator-solves/"
+   "url": "https://www.omnissa.com/newsroom/blog/ai-agents-and-holiday-work-survey-reveals-trust-gaps/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
    "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
+   "first_seen": "2026-12-19",
+   "headline": "Horizon Cloud updates: lower cost, tighter control",
+   "kind": "product",
+   "kind_rule": "updates",
+   "url": "https://www.omnissa.com/newsroom/blog/horizon-cloud-updates-lower-cost-tighter-control/"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-15",
    "date_source": "card-date",
-   "first_seen": "2026-11-13",
-   "headline": "Horizon 8 2609: Performance, security, management",
+   "first_seen": "2026-12-16",
+   "headline": "Post-quantum cryptography: Approach and guidance from Omnissa",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/horizon-8-2609/"
+   "url": "https://www.omnissa.com/newsroom/blog/post-quantum-cryptography-omnissa-approach/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-15",
    "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "What is digital friction? How it affects your business",
+   "first_seen": "2026-12-16",
+   "headline": "Shorter peak-season lines start with better frontline IT",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/what-is-digital-friction/"
+   "url": "https://www.omnissa.com/newsroom/blog/shorter-peak-season-lines-start-better-frontline-it/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-14",
    "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Omnissa DEX Agent for end users: AI that fixes, not flags",
+   "first_seen": "2026-12-15",
+   "headline": "Intelligence-UEM Modern Integration: data you can trust",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-agents-for-end-users/"
+   "url": "https://www.omnissa.com/newsroom/blog/intelligence-uem-modern-integration-data-you-can-trust/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-14",
    "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Omnissa DEX: Fix employee experience on any desktop",
+   "first_seen": "2026-12-19",
+   "headline": "Want to say yes to AI? Start by seeing your endpoints",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-for-all-desktops/"
+   "url": "https://www.omnissa.com/newsroom/blog/want-say-yes-ai-start-seeing-your-endpoints/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-11",
    "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "AI needs a safe place to run",
+   "first_seen": "2026-12-11",
+   "headline": "DISA publishes an official STIG for Omnissa Horizon",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-safe-place-to-run-for-ai/"
+   "url": "https://www.omnissa.com/newsroom/blog/disa-publishes-official-stig-omnissa-horizon/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-10",
    "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Zero Trust for AI agents",
+   "first_seen": "2026-12-10",
+   "headline": "Workspace ONE Assist Session Summaries capture every fix",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-zero-trust/"
+   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-assist-session-summaries-capture-every-fix/"
   },
   {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Agents run on the endpoint. Secure them there.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/news/omnissa-one-safe-place-to-run-release/"
-  },
-  {
-   "date": "2026-11-04",
+   "date": "2026-12-09",
    "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Omnissa Sovereign Solution expands to servers and new markets",
+   "first_seen": "2026-12-09",
+   "headline": "Omnissa CEO Amit Singh: Post-quantum is \"the Y2K moment\"",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-oss-expands-to-more-countries/"
+   "url": "https://www.omnissa.com/newsroom/blog/omnissa-ceo-amit-singh-post-quantum-y2k-moment/"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-09",
    "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "How HP and Omnissa streamline PC provisioning",
+   "first_seen": "2026-12-09",
+   "headline": "Imprivata EAM now supports Omnissa Horizon Cloud",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-omnissa-and-hp-bring-drop-ship-provisioning/"
+   "url": "https://www.omnissa.com/newsroom/blog/imprivata-eam-now-supports-omnissa-horizon-cloud/"
   },
   {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Autonomous endpoint management starts with the admin experience",
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "AI accelerates Linux vulnerability discovery",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-amer-2026-aem-building-blocks/"
+   "url": "https://www.omnissa.com/newsroom/blog/ai-accelerates-linux-vulnerability-discovery/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-05",
+   "headline": "Horizon Agent for macOS: Apple silicon access in Horizon 8",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/introducing-horizon-agent-macos/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Omnissa sells a digital workspace platform that unifies endpoint management, digital employee experience, security, and virtual desktops and apps. The platform also includes tools such as Workspace ONE Intelligent Hub, Mobile Threat Defense, and the Secure Access Suite to address device management, employee experience, and compliance needs.",
+   "Omnissa builds solutions by industry, including education, financial services, healthcare, federal government, and public sector. The company states its platform supports regulated sectors, naming federal government and public sector alongside financial services and healthcare."
+  ],
+  "quote": {
+   "text": "Omnissa Elara helps enterprises govern AI agents and automations with context, trust and control before actions happen.",
+   "url": "https://www.omnissa.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.omnissa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.omnissa.com/platform/",
+    "https://www.omnissa.com/products/"
+   ],
+   [
+    "https://www.omnissa.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

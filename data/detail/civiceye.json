@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2024-07-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Rise of Smartphone Digital Evidence: Managing the Data Explosion in Prosecution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/rise-of-smartphone-digital-evidence/"
+  },
+  {
+   "date": "2024-07-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vehicle History Searches \u2013 Improving Efficiency with RMS Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/vehicle-history-searches-with-rms-software/"
+  },
+  {
+   "date": "2024-06-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tactical Maps \u2013 Police RMS Software for Proactive Policing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/tactical-maps-police-rms-software/"
+  },
+  {
+   "date": "2024-06-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Case Management Software for Prosecutors \u2013 The Current Technology Landscape",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/case-management-software-for-prosecutors/"
+  },
+  {
+   "date": "2024-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CivicCase for Court | Fast Facts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/civic-case-for-court-fast-facts/"
+  },
+  {
+   "date": "2024-05-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RMS Warrants: Best Practices in Creating eWarrants",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civiceye.com/rms-warrants-best-practices-for-law-enforcement/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CivicEye sells cloud software for law enforcement and prosecutors, pitched as a way to improve daily workflows and community outcomes. The platform has three main products: a records management system for police called CivicRMS, prosecutor case management called CivicCase, and judicial document management called CivicDocs. A fourth, CivicCase for Courts, is aimed at judges and clerks in municipal courts.",

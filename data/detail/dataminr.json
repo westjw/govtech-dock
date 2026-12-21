@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Polish Critical Infrastructure Incidents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/polish-critical-infrastructure-incidents/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Leveraging AI to Support NGOs Operating in Remote Areas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/blog/leveraging-ai-to-support-ngos-operating-in-remote-areas/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Eight Hours Before the Headline: How Commodities Trading Desks Gain Time on Market-Moving Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/blog/eight-hours-before-the-headline-how-commodities-trading-desks-gain-time-on-market-moving-events/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Credential leak monitoring: The warning comes early. The handoff is where the time goes.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/blog/credential-leak-monitoring/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dataminr.com/resources/blog/the-threat-that-gets-you-is-in-the-source-youre-not-watching/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "AI Risk Detection: The Attacks on Your AI Stack Are Ordinary \u2013 And Addressable",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dataminr.com/resources/blog/ai-risk-detection/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "12 Years in the UK: Why Dataminr\u2019s Commitment to the UK Runs Deep",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dataminr.com/resources/blog/12-years-in-the-uk-why-dataminrs-committment-to-the-uk-runs-deep/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Introducing Client-Tailored Threat Intelligence: Turning Threat Data Into Intelligence That Matters to You",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.dataminr.com/resources/blog/introducing-client-tailored-threat-intelligence/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "From Signals to Strategic Advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dataminr.com/resources/blog/from-signals-to-strategic-advantage/"
   }
  ],
  "profile": {

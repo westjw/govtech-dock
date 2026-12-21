@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Phantom DME Companies \u2013 Billing Warning Signs and Investigative Leads",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/phantom-dme-companies-billing-warning-signs-and-investigative-leads/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Early Monitoring Opportunities for 2027 CPT Code Updates",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.codoxo.com/early-monitoring-opportunities-for-2027-cpt-code-updates/"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Individual vs. Family Psychotherapy: Understanding CPT Codes Impacting Your SIU",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/individual-vs-family-psychotherapy-understanding-cpt-codes-impacting-your-siu/"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your Payment Integrity Program Appears to be Working. But What is it Missing?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/ai-payment-integrity-hidden-savings/"
+  },
+  {
+   "date": "2026-09-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Next Phase of AI-Generated Healthcare Fraud: 5 Trends Every Payment Integrity Leader Should Watch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/the-next-phase-of-ai-generated-healthcare-fraud-5-trends-every-payment-integrity-leader-should-watch/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fraud Risks Involving Oral GLP-1 Therapies and Wegovy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/glp-1-therapy-fraud-risks/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "State Medicaid Program Integrity Is Evolving: Turning New Priorities into Operational Progress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/state-medicaid-program-integrity-turning-policy-into-practice/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Principal Care Management and Chronic Care Management Billing for Members with Autism: Data Indicators and Investigative Considerations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/pcm-ccm-billing-autism/"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Detecting Deepfake Medical Documentation Without Added Operational Burden: A Practical Guide for Healthcare SIU Leaders on Implementing an Effective Validation Layer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/detecting-deepfake-medical-documentation-without-added-operational-burden-a-practical-guide-for-healthcare-siu-leaders-on-implementing-an-effective-validation-layer/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Remote Patient Monitoring: Historical Growth, Coding Complexity, and Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/remote-patient-monitoring-historical-growth-coding-complexity-and-risk/"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The 3 Types of AI-Generated Medical Fraud Every SIU Should Be Able to Detect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/ai-generated-medical-fraud-in-healthcare-3-types-detection-challenges-codoxo/"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Unbundled Billing: Understanding Hidden Costs in Durable Medical Equipment, Prosthetics, Orthotics, and Supplies Reimbursement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codoxo.com/unbundled-billing-understanding-hidden-costs-in-durable-medical-equipment-prosthetics-orthotics-and-supplies-reimbursement/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Codoxo sells a Unified Cost Containment Platform that uses generative AI and automation to shift left in the payment cycle. The company names healthcare payers, government agencies, and pharmacy benefit managers as the organizations it works with.",

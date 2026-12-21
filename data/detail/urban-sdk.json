@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Urban SDK provides traffic intelligence data and analytics, giving public leaders insights drawn from route-level traffic data, speed, volume, and congestion information. The platform helps identify speeding and collision hotspots to support enforcement, and automates traffic calming request validation to reduce backlogs. It also supports state transportation departments with traffic operations and planning workflows based on speed, volume, travel time, and collision risk data.",
+   "On the traffic calming solution page, the product delivers annual average daily traffic, hourly traffic, and vehicle miles traveled data on every road without manual counts or hardware. It compares observed vehicle speeds to posted speed limits so agencies can identify speeding hotspots and position enforcement accordingly. The platform also produces a collision index that ranks roads by collision risk using historical crash, traffic, and roadway characteristic data."
+  ],
+  "quote": {
+   "text": "Identify speeding and collision hotspots for proactive enforcement",
+   "url": "https://www.urbansdk.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.urbansdk.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.urbansdk.com/solutions/traffic-calming",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.urbansdk.com"
+   ],
+   [
+    "https://www.urbansdk.com/solutions/traffic-calming"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

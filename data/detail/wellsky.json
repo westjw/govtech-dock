@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-10-13",
+   "headline": "Proving the ROI of human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/on-demand-webinars/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-12",
+   "headline": "Proving the ROI of human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/human-services/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Client success snapshot: StoneGate Senior Living",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/success-stories/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How hospitals can prepare for the future of prior authorization for post-acute care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/how-hospitals-can-prepare-for-the-future-of-prior-authorization-for-post-acute-care/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to manage cell and gene therapy operational growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/how-to-manage-cell-and-gene-therapy-operational-growth/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Proving impact in human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/proving-impact-in-human-services/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "What does the RCD mean for California home health agencies?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/what-does-the-rcd-mean-for-california-home-health-agencies/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -8,6 +71,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/blog/data-workflows-and-dollars-what-the-fy-2027-final-rules-mean-for-post-acute-care/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "What is the WellSky Pay solution?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/what-is-the-wellsky-pay-solution/"
   },
   {
    "date": "2026-11-19",
@@ -35,78 +107,36 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/resources/home-health/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Time back for clinicians, room to grow for agencies: Real-world results from home health agencies using the WellSky Point of Care app",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/time-back-for-clinicians-room-to-grow-for-agencies-real-world-results-from-home-health-agencies-using-the-wellsky-point-of-care-app/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "What is outsourced revenue cycle management for DME?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/what-is-outsourced-revenue-cycle-management-for-dme/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "time",
-   "first_seen": "2026-10-13",
-   "headline": "Competitive bidding and the steps to submit your bid",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/resources/on-demand-webinars/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Building, learning, and connection on full display at DevDays + Solutions Summit 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/building-learning-and-connection-on-full-display-at-devdays-solutions-summit-2026/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "What is your October HHVBP IPR really telling you?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/what-is-your-october-hhvbp-ipr-really-telling-you/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "A technology partner who evolves as your needs change: How StoneGate Senior Living transformed its clinical workflow with WellSky",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/a-technology-partner-who-evolves-as-your-needs-change-how-stonegate-senior-living-transform-its-clinical-workflow-with-wellsky/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "340B webinar recap: What covered entities need to know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/340b-webinar-recap-what-covered-entities-need-to-know/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Cybersecurity Awareness Month: A good time to take stock of your security posture",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/cybersecurity-awareness-month-a-good-time-to-take-stock-of-your-security-posture/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "WellSky operates a connected software platform that spans the full continuum of care, including home health, long-term care, assisted and independent living, behavioral health, and post-acute care coordination. The platform is built around an Intelligent Health Record that follows patients across care transitions, supported by agentic AI workflows and reporting and analytics tools. WellSky states it is used by more than 20,000 provider organizations and describes its reach as powering care for a large share of Americans.",
+   "One specific product, WellSky Home Health, is sold to home health agencies to manage intake and scheduling, delivery of care, quality assurance, claims management, financial reporting, and predictive analytics. This home health software is described as processing claims for managed care and Medicare patients as part of the billing revenue cycle."
+  ],
+  "quote": {
+   "text": "The only platform built for the full continuum of care",
+   "url": "https://wellsky.com"
+  },
+  "sources": [
+   {
+    "url": "https://wellsky.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wellsky.com/solutions/home/home-health-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wellsky.com"
+   ],
+   [
+    "https://wellsky.com/solutions/home/home-health-software/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

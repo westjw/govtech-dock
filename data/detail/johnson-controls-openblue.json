@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls thermal technology to help power one of Europe\u2019s largest aquathermal heat pump projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/press-releases/2026/12/14/thermal-technology-to-help-power-one-of-europes-largest-aquathermal-heat-pump-projects"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls Announces $9 Billion Share Repurchase Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/press-releases/2026/12/09/johnson-controls-announces-$9-billion-share-repurchase-program"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls Announces Quarterly Dividend",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/press-releases/2026/12/09/johnson-controls-announces-quarterly-dividend"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls included in Forbes America\u2019s Best Employers for Veterans 2026 list",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/news-articles/2026/forbes-americas-best-employers-for-veterans-2026-list"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls named to Forbes 2027 America\u2019s Best Companies list",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/news-articles/2026/forbes-2027-americas-best-companies-list"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Johnson Controls OpenBlue digital ecosystem recognized as a Leader by Verdantix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.johnsoncontrols.com/media-center/news/news-articles/2026/openblue-digital-ecosystem-recognized-as-a-leader-by-verdantix"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Armada and Johnson Controls launch Galleon Forge Two in Dublin, bringing sovereign AI infrastructure production to Europe",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://www.johnsoncontrols.com/media-center/news/press-releases/2026/11/11/armada-and-johnson-controls-launch-galleon-forge-two-in-dublin"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "OpenBlue is the smart building ecosystem Johnson Controls sells, and the page describes software that pulls building data together and automates the workflows that run on it. The page sorts it into four areas: workplace planning and management, energy efficiency and sustainability, equipment performance and operations efficiency, and workplace experience and productivity.",

@@ -1,112 +1,147 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Does Frontal Lobe Damage Change Personality and Behavior?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/does-frontal-lobe-damage-change-personality-and-behavior/"
+  },
+  {
+   "date": "2026-12-09",
    "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Caregiver Support Groups Near Me: How To Find One",
+   "first_seen": "2026-12-09",
+   "headline": "Chair Exercises For Seniors: A Caregiver\u2019s Guide",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-support-groups-near-me-look-no-further/"
+   "url": "https://www.trualta.com/resources/blog/chair-exercises-for-seniors-caregivers-guide/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "What Is the Rancho Los Amigos Scale?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/what-is-the-rancho-los-amigos-scale/"
+  },
+  {
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Alzheimer\u2019s Awareness Month: Why Early Detection Matters",
+   "first_seen": "2026-12-09",
+   "headline": "20 Questions To Ask Your Oncologist: A Caregiver\u2019s Guide",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/alzheimers-awareness-month-why-early-detection/"
+   "url": "https://www.trualta.com/resources/blog/20-questions-to-ask-your-oncologist-a-caregivers-guide/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Support For Caregivers: What Exists And How To Get It",
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Fall Risk Assessment: When And Why To Schedule One",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/support-for-caregivers-how-what-exists-how-get-it/"
+   "url": "https://www.trualta.com/resources/blog/fall-risk-assessment-when-and-why/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Caregiver Support Groups: When It Isn\u2019t The Right Fit",
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "How To Find Elder Care Services Near Me",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-support-groups-when-it-isnt-the-right-fit/"
+   "url": "https://www.trualta.com/resources/blog/how-to-find-elder-care-services-near-me/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Virtual Vs In-Person Caregiver Support Groups",
+   "first_seen": "2026-12-08",
+   "headline": "Top 10 Activities For Seniors With Dementia",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/virtual-vs-in-person-caregiver-support-groups/"
+   "url": "https://www.trualta.com/resources/blog/top-10-activities-for-seniors-with-dementia/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Dementia Support Groups: What They Offer And How To Choose One",
+   "first_seen": "2026-12-08",
+   "headline": "The Patient Bill Of Rights Explained For Caregivers",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/dementia-support-group-what-offer-and-choose-to-one/"
+   "url": "https://www.trualta.com/resources/blog/the-patient-bill-of-rights-explained-for-caregivers/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Caregiver Support Groups: What To Expect Your First Time",
+   "first_seen": "2026-12-08",
+   "headline": "Dementia And Being Mean To Family: What Helps And What Does Not",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-support-groups-what-to-expect-your-first-time/"
+   "url": "https://www.trualta.com/resources/blog/dementia-and-being-mean-to-family-what-helps-what-doesnt/"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Caregiver Support Groups And Mental Health: What The Evidence Shows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-support-groups-and-mental-health/"
-  },
-  {
-   "date": "2026-11-18",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What Is Pseudobulbar Affect? A Caregiver\u2019s Guide",
+   "first_seen": "2026-12-08",
+   "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/what-is-pseudobulbar-affect-a-caregivers-guide/"
+   "url": "https://www.trualta.com/resources/blog/bed-rails-for-seniors/"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Caregiver Training: What Can I Learn Anyway?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-training-what-can-i-learn-anyway/"
-  },
-  {
-   "date": "2026-11-17",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Caregiver Certification: What It Costs And Whether You Need One",
+   "first_seen": "2026-12-07",
+   "headline": "10 Signs Death Is Near In Dementia: A Caregiver\u2019s Guide",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregiver-certification-what-costs-whether/"
+   "url": "https://www.trualta.com/resources/blog/10-signs-death-is-near-dementia-caregiver-guide/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Online Caregiver Training: Free And Paid Options Compared",
+   "first_seen": "2026-12-07",
+   "headline": "Is A Portable Wheelchair Ramp Safe For Everyday Use?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/online-caregiver-training-free-paid-options-compared/"
+   "url": "https://www.trualta.com/resources/blog/is-a-portable-wheelchair-ramp-safe-for-everyday-use/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Trualta offers caregivers a platform of resources, live events, and forums to help them learn skills and feel supported while caring for someone at home. The platform is offered to caregivers at no direct cost, made possible through local partnerships. The company describes itself as having reimagined clinical skills training originally built for professional healthcare aides so that family caregivers can access similar practical education.",
+   "Trualta has introduced specialized content such as a toolkit addressing caregiving alongside work and a cancer care toolkit added to its support platform. The company has also worked with a state government to certify professional caregivers while supporting family caregivers."
+  ],
+  "quote": {
+   "text": "We have reimagined clinical skills training for non-professional caregivers.",
+   "url": "https://www.trualta.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.trualta.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trualta.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trualta.com/about/team/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trualta.com",
+    "https://www.trualta.com/about/"
+   ],
+   [
+    "https://www.trualta.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

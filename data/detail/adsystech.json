@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Adsystech develops an Enterprise Case Management suite designed for agencies and organizations that provide human services, with a flexible platform meant to manage complex program requirements. The suite covers program areas such as Headstart and Early Learning, job search and placement tracking, Weatherization, LIHEAP and billing for energy assistance, nutrition assistance outcome tracking, medical program support, housing assistance placement and tracking, legal case management, and transportation services tracking. The company also provides an online portal called Exchange Services and an internal ticketing tool called eFactory to support service delivery and data management.",
+   "Customers range from statewide departments and multiple agencies of varying size to small businesses and government agencies across the country. The company builds partnerships with customers to help case managers measure self-sufficiency and deliver support to clients."
+  ],
+  "quote": {
+   "text": "Enterprise Case Management suite of tools that work together in a collaborative approach.",
+   "url": "https://www.adsystech.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.adsystech.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.adsystech.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.adsystech.com/solutions",
+    "https://www.adsystech.com"
+   ],
+   [
+    "https://www.adsystech.com",
+    "https://www.adsystech.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -3,6 +3,7 @@
 
     python3 scripts/llm.py --check       # is a key configured, and what is capped
     python3 scripts/llm.py --spend       # what has been spent, per day and per kind
+    python3 scripts/llm.py --billed-since HEAD   # new spend lines that bill more than $0
 
 UNTIL TODAY THIS REPO MADE ZERO API CALLS, and that was not an oversight. Every
 proposal in `agent_proposals.json` was written inside a session, by an agent
@@ -63,6 +64,7 @@ import os
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -399,6 +401,44 @@ def read_log() -> list[dict]:
     return out
 
 
+def billed(lines) -> int:
+    """How many of these spend-log lines bill more than $0.
+
+    ONLY A LINE THAT SAYS, IN ITS OWN usd FIELD, THAT IT COST EXACTLY $0 IS FREE
+    (an allow-list of one shape: the line ask() writes when a request came back
+    with nothing). A line that is not JSON, has no usd, or a usd that is not a
+    finite number COUNTS AS BILLED: this answers whether lines may be left out of
+    main (role-review.yml's commit step), and a bill left out is the one mistake
+    a spend log must not make."""
+    n = 0
+    for raw in lines:
+        raw = str(raw).strip()
+        if not raw:
+            continue
+        try:
+            usd = float(json.loads(raw).get("usd"))
+        except (TypeError, ValueError, AttributeError):    # JSONDecodeError is a ValueError
+            n += 1
+            continue
+        if usd != 0.0:                                      # nan != 0.0 too: kept
+            n += 1
+    return n
+
+
+def new_since(ref: str) -> list[str]:
+    """The lines of data/llm_log.jsonl that `ref`'s copy (git show) does not have:
+    what this checkout appended. When git cannot show that copy (the file not on
+    `ref` yet, or no repository at all) every line is new, so nothing is lost."""
+    path = LOG.relative_to(ROOT).as_posix() if LOG.is_relative_to(ROOT) else str(LOG)
+    try:
+        r = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, text=True)
+        old = set(r.stdout.splitlines()) if r.returncode == 0 else set()
+    except OSError:
+        old = set()
+    have = LOG.read_text().splitlines() if LOG.exists() else []
+    return [ln for ln in have if ln.strip() and ln not in old]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -409,7 +449,13 @@ def main() -> int:
     ap.add_argument("--ping", action="store_true",
                     help="one 4-token request, to prove the key authenticates")
     ap.add_argument("--spend", action="store_true")
+    ap.add_argument("--billed-since", dest="billed_since", metavar="REF",
+                    help="print how many lines data/llm_log.jsonl has that REF's copy "
+                         "does not, and that bill more than $0 (an unreadable line counts)")
     a = ap.parse_args()
+    if a.billed_since:
+        print(billed(new_since(a.billed_since)))
+        return 0
     if a.set_key:
         return set_key_from_clipboard()
     if a.forget_key:

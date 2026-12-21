@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Journify is an evidence-based AI platform for special education teams. Educators use it to build IEP-aligned assessments, interventions, and materials, collect evidence of student progress across every provider on a team, and produce progress updates and district reports, without rebuilding data by hand. It is intended for special education teachers, related service providers, case managers, and SPED directors.",
+   "The platform creates a shared, real-time record of progress toward each student's IEP goals, drawing on data from every provider on the team. It works alongside a district's existing IEP system of record rather than replacing it. On the personalized instruction side, the platform turns present levels and IEP goals into assessments, interventions, and materials for teams to use."
+  ],
+  "quote": {
+   "text": "Journify is an evidence-based AI platform for special education teams.",
+   "url": "https://www.journify-learning.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.journify-learning.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.journify-learning.com/platform/iep-progress-monitoring",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.journify-learning.com/platform/personalized-instruction",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.journify-learning.com/platform/special-education-collaboration",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.journify-learning.com/"
+   ],
+   [
+    "https://www.journify-learning.com/platform/iep-progress-monitoring",
+    "https://www.journify-learning.com/platform/personalized-instruction"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

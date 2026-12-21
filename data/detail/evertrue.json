@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Nonprofit Dashboards: A Quick FAQ Guide for Fundraisers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/nonprofit-dashboards/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Why Crypto Fundraising Matters & How to Get Started",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/crypto-fundraising/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "What Is a Donor RFM Score? FAQ Guide for Fundraisers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-rfm-score/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Top Tips for Conducting a Successful Donor Discovery Call",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-discovery-call/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "How to Leverage Generative AI Fundraising at Your Nonprofit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/generative-ai-fundraising/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "How to Get Started With Responsible AI for Nonprofits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/responsible-ai/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-14",
-   "headline": "How to Build a Sustainer Program for Your Nonprofit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/sustainer-program/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "Fighting Donor Fatigue: What it is and How to Prevent it",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-fatigue/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "How To Create and Share Winning Donor Thank-You Videos",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-thank-you-videos/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "7 Donor Outreach Strategies that Lead to Real Support",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-outreach/"
-  },
-  {
-   "date": "2026-10-02",
+   "date": "2026-12-18",
    "date_source": "og:published",
-   "first_seen": "2026-10-05",
-   "headline": "EverEvolving Across the Donor Journey: Q3 Product Updates",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.evertrue.com/blog/everevolving-across-the-donor-journey-q3-product-updates/"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "og:published",
-   "first_seen": "2026-10-05",
-   "headline": "How to Create Unbeatable Fundraising Videos in 9 Steps",
+   "first_seen": "2026-12-19",
+   "headline": "Generative AI vs. Predictive AI: A Complete Nonprofit Guide",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/fundraising-video/"
+   "url": "https://www.evertrue.com/blog/generative-ai-vs-predictive-ai/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Nonprofit Donor Retention: How to Secure Long-Term Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/donor-retention/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Donor Loyalty: Why It Matters + 6 Ways to Strengthen It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/donor-loyalty/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "AI for Nonprofits: How to Harness Its Full Potential",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/ai-for-nonprofits/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "A Comprehensive Guide to Grateful Patient Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/grateful-patient-program/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "How to Navigate the Nuances of Healthcare Fundraising",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/healthcare-fundraising/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Year-End Fundraising: How to Create a Data-Driven Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/year-end-fundraising/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "215: Tara Jones, The University of Memphis.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/215-tara-jones-the-university-of-memphis/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "214: Betsy Chapin Taylor, Accordant.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/214-betsy-chapin-taylor-accordant/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "7 Video Email Platforms for Nonprofit Fundraising Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/video-email-platform/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "og:published",
+   "first_seen": "2026-12-16",
+   "headline": "The 7 Best Video Messaging Platforms for Donor Outreach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/video-messaging-platforms/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Find the Donors Your Capital Campaign Can\u2019t Afford to Miss: 10 Questions to Answer Before You Launch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/resources/find-the-donors-your-capital-campaign-cant-afford-to-miss-10-questions-to-answer-before-you-launch/"
   }
  ],
  "profile": {

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Madison County, ID Selects Catalis for Integrated Tax and Assessment Modernization",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://catalisgov.com/portfolio/madison-county-id-selects-catalis-for-integrated-tax-and-assessment-modernization/"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Catalis and Creative Planning Launch Strategic Partnership to Modernize the 529 Savings Experience",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://catalisgov.com/portfolio/catalis-and-creative-planning-launch-strategic-partnership-to-modernize-the-529-savings-experience/"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Catalis Appoints Joost Rutten as Chief Financial Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://catalisgov.com/portfolio/catalis-appoints-joost-rutten-as-chief-financial-officer/"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Tempe, AZ Launches City Economic Development Dashboard",
+   "kind": "contract",
+   "kind_rule": "City of Tempe, AZ Launches",
+   "url": "https://catalisgov.com/portfolio/city-of-tempe-az-launches-city-economic-development-dashboard/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of San Ramon Selects Catalis Request311 for New CRM and 311 Platform",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://catalisgov.com/portfolio/city-of-san-ramon-selects-catalis-request311-for-new-crm-and-311-platform/"
+  },
+  {
+   "date": "2026-05-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Catalis and CAI Technologies Partner to Connect GIS and Property Assessment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://catalisgov.com/portfolio/catalis-and-cai-technologies-partner-to-connect-gis-and-property-assessment/"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of San Mateo, CA Modernizes Service Delivery with Launch of Catalis Request311",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://catalisgov.com/portfolio/city-of-san-mateo-ca-modernizes-service-delivery-with-launch-of-catalis-request311/"
+  },
+  {
+   "date": "2026-03-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Catalis Expands Digital Tax Payments Across Nine Wisconsin Counties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://catalisgov.com/portfolio/catalis-expands-digital-tax-payments-across-nine-wisconsin-counties/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Lea County, NM Partners with Catalis to Modernize Property Assessment System",
+   "kind": "contract",
+   "kind_rule": "County, NM Partners with",
+   "url": "https://catalisgov.com/portfolio/lea-county-nm-partners-with-catalis-to-modernize-property-assessment-system/"
+  },
+  {
+   "date": "2026-03-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Catalis Appoints Lisa Hasen as Chief Marketing Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://catalisgov.com/portfolio/catalis-appoints-lisa-hasen-as-chief-marketing-officer/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Catalis sells software and payment services to government agencies. One line covers tax and CAMA work, supporting local billing, collection and management alongside appraisal and assessing. Another handles courts and land records, automating filings and widening public access to justice.",

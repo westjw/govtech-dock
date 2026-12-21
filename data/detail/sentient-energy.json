@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Sentient Energy provides grid modernization solutions and services that enable data-driven decisions, helping utilities address power delivery challenges. The MM3ai System combines line sensors, advanced analytics, and cloud-based software to generate reports on impending outages, elevated harmonics, abnormal fault conditions, and distance to fault estimates. A dedicated harmonics solution uses the MM3ai System to identify feeders with elevated harmonic levels through a weekly report.",
+   "Sentient Energy's solutions are deployed globally by utilities of various sizes and are used by large North American utilities."
+  ],
+  "quote": {
+   "text": "Sentient Energy is a provider of grid modernization solutions and services that enable data-driven decisions",
+   "url": "https://www.sentient-energy.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sentient-energy.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sentient-energy.com/solutions/harmonics/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sentient-energy.com/products/ample-analytics-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sentient-energy.com",
+    "https://www.sentient-energy.com/products/mm3ai-system/",
+    "https://www.sentient-energy.com/solutions/harmonics/"
+   ],
+   [
+    "https://www.sentient-energy.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

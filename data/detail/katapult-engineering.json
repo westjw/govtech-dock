@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
    "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why You Need to Be Using the Katapult Pro API in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.katapultengineering.com/blog/api-getting-started-guide"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "What the Attacher Side Sees in Your Joint Use Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.katapultengineering.com/blog/what-the-attacher-side-sees-in-your-joint-use-program"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "How Americomm Keeps Pole Attachment Permits Moving",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.katapultengineering.com/blog/hire-manage-osp-team"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Why BEAD Non-Deployment Funds Won't Cover Your Pole Replacements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.katapultengineering.com/blog/bead-non-deployment-funds"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Defensible Data Readiness Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.katapultengineering.com/blog/defensible-data-readiness"
   }
  ],
  "profile": {

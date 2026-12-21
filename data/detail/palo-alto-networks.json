@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Defender\u2019s Guide to Frontier AI: How to Accelerate Your Organization\u2019s Move...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/defenders-guide-to-frontier-ai-how-to-accelerate-your-organizations-move-to-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterpris...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/announcing-prisma-airs-in-australia-ai-security-for-the-agentic-enterprise/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Making AI Governance Enforceable: A 7-Step Roadmap for the Agentic Era",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/making-ai-governance-enforceable-a-7-step-roadmap-for-the-agentic-era/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "UK NCAP: A New Era of Collective Defence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/uk-ncap-a-new-era-of-collective-defence/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "When Cyber Shifts at AI Speed: Why Prisma Browser Is a Smart First Step for...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/when-cyber-shifts-at-ai-speed-why-prisma-browser-is-a-smart-first-step-for-education-and-now-e-rate-eligible/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Built-in Protection: How Australia\u2019s Public Safety Legacy and Proposed New ...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/built-in-protection-how-australias-public-safety-legacy-and-proposed-new-ai-laws-offer-a-global-blueprint-for-cyber-defence/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "The ARTEX Wake-Up Call: Why Response Speed Is Cybersecurity\u2019s New Metric",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/the-artex-wake-up-call-why-response-speed-is-cybersecuritys-new-metric/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Securing Critical National Infrastructure in the Age of Hybrid Warfare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/securing-critical-national-infrastructure-in-the-age-of-hybrid-warfare/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "The Mythos moment is coming for Cryptography. Get ready for what\u2019s next.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "Why AI Makes Identity Security Urgent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/11/why-ai-makes-identity-security-urgent/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -11,102 +101,12 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Secure SI by Design Consortium Officially Approved by U.S. Government",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/11/secure-si-by-design-consortium-officially-approved-by-u-s-government/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Europe Is Setting the Global Standard for Sovereignty. Here Is Where We Sta...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/europe-is-setting-the-global-standard-for-sovereignty-here-is-where-we-stand/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "The SASE \u201cTrilemma\u201d: How Regulated Enterprises are Navigating Digital Sover...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/the-sase-trilemma-how-regulated-enterprises-are-navigating-digital-sovereignty-resilience-and-global-cyber-threat-intelligence/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "Digital Contagion: How AI Is Transforming Supply Chain Cyber Risk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/digital-contagion-how-ai-is-transforming-supply-chain-cyber-risk/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Guiding Customers Through Critical PHP Vulnerabilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/guiding-customers-through-critical-php-vulnerabilities/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "New Cortex XDR Integration with Claude Cowork Secures Desktop AI Agents",
-   "kind": "product",
-   "kind_rule": "Integration with",
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/new-cortex-xdr-integration-with-claude-cowork-secures-desktop-ai-agents/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Palo Alto Networks Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u0212...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/palo-alto-networks-named-a-leader-in-the-2026-gartner-magic-quadrant-for-privileged-access-management/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Palo Alto Networks Brings Continuous AI Defense and Prisma AIRS to the Open...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/palo-alto-networks-brings-continuous-ai-defense-and-prisma-airs-to-the-openai-marketplace/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Millions of PHP Instances Exposed - What Organizations Need To Do Right Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/millions-of-php-instances-exposed-what-organizations-need-to-do-right-now/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Advancing Agentic AI Security with Palo Alto Networks and NVIDIA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/advancing-agentic-ai-security-with-palo-alto-networks-and-nvidia/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "Reinventing Endpoint Security with Cortex XDR One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/reinventing-endpoint-security-with-cortex-xdr-one/"
   }
  ],
  "profile": {

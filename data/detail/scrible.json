@@ -1,0 +1,129 @@
+{
+ "news": [
+  {
+   "date": "2024-02-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Harnessing the Power of Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2024/02/09/harnessing-the-power-of-time/"
+  },
+  {
+   "date": "2024-02-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Revolutionizing Student Learning and Teacher Support at Downers Grove North High School",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2024/02/01/revolutionizing-student-learning-and-teacher-support-at-downers-grove-north-high-school/"
+  },
+  {
+   "date": "2024-01-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Color Coding: A Simple Tool for More Effective Academic Writing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2024/01/23/color-coding-a-simple-tool-for-more-effective-academic-writing/"
+  },
+  {
+   "date": "2024-01-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Navigating the World of Research with Expanded Citation Styles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2024/01/17/navigating-the-world-of-research-with-expanded-citation-styles/"
+  },
+  {
+   "date": "2024-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Salt Lake Center for Science Education Battles AI Plagiarism and Improves Student Writing with Scrible",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2024/01/12/innovative-use-of-scrible-at-salt-lake-center-for-science-education/"
+  },
+  {
+   "date": "2023-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How-to Guides, In-App Tours, and Toolbar Demos",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/12/08/scrible-overhauls-how-to-guides-and-in-app-tours/"
+  },
+  {
+   "date": "2023-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Transforming Research at Ruben A. Cirillo High School",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/12/01/scrible-spotlight-transforming-research-at-ruben-a-cirillo-high-school/"
+  },
+  {
+   "date": "2023-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Enhancing Academic Writing: The Vital Role of Paraphrasing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/11/30/enhancing-academic-writing-the-vital-role-of-paraphrasing/"
+  },
+  {
+   "date": "2023-11-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Institute for Education Innovation Announces Finalists for the Third Annual Supes\u2019 Choice Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/11/21/institute-for-education-innovation-announces-finalists-for-the-third-annual-supes-choice-awards/"
+  },
+  {
+   "date": "2023-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Steering Education: Assessing Student Process vs. End Product",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/11/16/steering-education-assessing-student-process-vs-end-product/"
+  },
+  {
+   "date": "2023-10-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Streamlining Research: Scrible\u2019s Journal Article Magic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.scrible.com/2023/10/30/streamlining-research-scribles-journal-article-magic/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Scrible offers a modern research and writing platform intended for use in both school and work settings. The platform provides tools to save, manage, annotate and share content from the web, built around a cloud-based library of articles. It includes a PDF viewer and annotator along with a browser-based Chrome Extension for working with online articles while browsing the web.",
+   "Scrible positions the tool as being for close reading, research and writing, aimed at students and educators. Users sign up and sign in using a Google account rather than a separate password. The company frames its purpose as addressing outdated methods people use to work with information that has moved onto the web."
+  ],
+  "quote": {
+   "text": "Modern research and writing platform for school & work",
+   "url": "https://www.scrible.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.scrible.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.scrible.com"
+   ],
+   [
+    "https://www.scrible.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

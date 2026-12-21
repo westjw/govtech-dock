@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How governments are using technology to create better outcomes for their communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/how-governments-are-using-technology-to-create-better-outcomes-for-their-communities/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "6 questions agencies should ask before choosing a federal engagement platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/6-questions-agencies-should-ask-before-choosing-a-federal-engagement-platform/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Connect every transportation question to the right next step",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/connect-every-transportation-question-to-the-right-next-step/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What happens after an accessibility audit?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/what-happens-after-an-accessibility-audit/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "A government action plan for sustainable accessibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/a-government-action-plan-for-sustainable-accessibility/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "How state and local governments can prepare for AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/how-state-and-local-governments-can-prepare-for-ai/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://granicus.com/blog/critical-php-vulnerabilities-what-government-needs-to-know/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Reducing avoidable calls with clearer digital services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/reducing-avoidable-calls-with-clearer-digital-services/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Protecting government\u2019s role as the source of truth in an AI-driven world",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/protecting-governments-role-as-the-source-of-truth-in-an-ai-driven-world/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The new shape of digital government: Nominations now open for the 2027 Granicus Digital Government Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/the-new-shape-of-digital-government-nominations-now-open-for-the-2027-granicus-digital-government-awards/"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Building a future where every experience leads to better outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/building-a-future-where-every-experience-leads-to-better-outcomes/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Building confidence in government AI: A practical framework for AI security evaluation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/building-confidence-in-government-ai-a-practical-framework-for-ai-security-evaluation/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Build infrastructure support before projects reach the public",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/build-infrastructure-support-before-projects-reach-the-public/"
   }
  ],
  "profile": {

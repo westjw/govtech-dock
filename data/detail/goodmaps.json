@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GoodMaps provides indoor navigation for spaces such as airports, transit stations, and campuses, built so visitors can find their way without needing installed hardware. The platform positions visitors using computer vision through everyday smartphone cameras rather than beacons or QR codes, and offers turn-by-turn directions with augmented reality, haptic, and audio guidance. It is delivered across three navigation modes, a web interface, an embeddable SDK called Dot, and a standalone App, all managed through a content system called Studio.",
+   "The company positions its offering as navigation as a service delivered through the venue rather than purchased directly by the visitor. It is used across varied venue types including airports, rail stations, bus terminals, universities, museums, arenas, malls, hospitals, and public institutions."
+  ],
+  "quote": {
+   "text": "Indoor navigation anyone can use.",
+   "url": "https://www.goodmaps.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.goodmaps.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.goodmaps.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.goodmaps.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.goodmaps.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.goodmaps.com",
+    "https://www.goodmaps.com/platform"
+   ],
+   [
+    "https://www.goodmaps.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Oculus Rail installs solar-powered, cellular-connected sensors in the public right-of-way near railroad crossings to monitor crossing activity without integrating with railroad signaling infrastructure. The company delivers this information through a municipal dashboard, a free mobile app, and an API, giving real-time and historical visibility into when crossings are blocked and when they clear. This data supports transportation planning and mobility analysis, helps first responders make routing decisions when crossings are blocked, and lets drivers using the free app choose alternative routes.",
+   "Oculus Rail positions the offering as a managed service rather than equipment for sale, owning, installing and maintaining the sensors itself. The system was piloted at a set of crossings across several Virginia cities before expanding to other communities nationally."
+  ],
+  "quote": {
+   "text": "Blocked Crossings. Better Decisions.",
+   "url": "https://oculusrail.com/"
+  },
+  "sources": [
+   {
+    "url": "https://oculusrail.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://oculusrail.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://oculusrail.com/"
+   ],
+   [
+    "https://oculusrail.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

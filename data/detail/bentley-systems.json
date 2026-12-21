@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Bentley Systems provides engineering software for infrastructure design, construction, and operations, including CAD, construction planning, and geotechnical analysis tools. Its MicroStation product is used to design, manage, and deliver infrastructure projects with 3D geospatial context and automation. SYNCHRO 4D helps teams plan, schedule, and manage construction projects by linking schedules to 3D models.",
+   "PLAXIS 2D is geotechnical finite element analysis software used to model soil and rock behavior for construction safety. The company organizes its offerings around industries such as cities and government, energy, buildings, and water systems. MicroStation is marketed to engineers, architects, and construction professionals for creating 2D drawings and 3D models of infrastructure projects."
+  ],
+  "quote": {
+   "text": "An open ecosystem of engineering software, data, and AI for the people who make infrastructure possible.",
+   "url": "https://www.bentley.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.bentley.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bentley.com/en/products/microstation/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bentley.com/en/products/synchro-4d/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bentley.com/en/products/plaxis-2d/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bentley.com/en/products/microstation/",
+    "https://www.bentley.com/en/products/synchro-4d/"
+   ],
+   [
+    "https://www.bentley.com/en/products/plaxis-2d/",
+    "https://www.bentley.com",
+    "https://www.bentley.com/en/products/microstation/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

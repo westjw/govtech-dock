@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MentorAPM sells cloud-based asset lifecycle and work management software built for water and wastewater utilities. The platform combines asset management and work management in one system that integrates with GIS applications. It includes point solutions such as MentorLens for condition assessments, a Risk & Criticality Analyzer for prioritizing assets, and an Asset Investment Planner for capital planning.",
+   "MentorLens uses photos and thermal imaging to speed up building and updating asset inventories and condition records. Customers quoted on the site include a city water resources director and a utility chief technology officer describing use of the system to manage assets and maintenance processes."
+  ],
+  "quote": {
+   "text": "Better Asset Decisions Start with Better Asset Intelligence.",
+   "url": "https://mentorapm.com/"
+  },
+  "sources": [
+   {
+    "url": "https://mentorapm.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mentorapm.com/products/mentor-lens",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mentorapm.com/products/risk-criticality-analyzer",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mentorapm.com/products/asset-investment-planner",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mentorapm.com/",
+    "https://mentorapm.com/products/risk-criticality-analyzer"
+   ],
+   [
+    "https://mentorapm.com/products/mentor-lens",
+    "https://mentorapm.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

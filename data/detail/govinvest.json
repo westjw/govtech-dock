@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Names Martha Mathers as CEO to Lead Next Phase of Growth and Innovation",
+   "kind": "leadership",
+   "kind_rule": "as CEO",
+   "url": "https://truecomp.com/martha-mathers-named-truecomp-ceo/"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Expands Footprint with First North Carolina Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/truecomp-expands-footprint-with-first-north-carolina-partnership/"
+  },
+  {
+   "date": "2025-08-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Named to 2025 Inc. 5000 List of America\u2019s Fastest-Growing Private Companies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/truecomp-named-to-2025-inc-5000/"
+  },
+  {
+   "date": "2025-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp and Carahsoft Partner to Optimize Workforce Analytics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/truecomp-and-carahsoft-partner-to-optimize-workforce-analytics/"
+  },
+  {
+   "date": "2025-04-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Named Finalist in 2025 HR Tech Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/truecomp-named-finalist-in-2025-hr-tech-awards/"
+  },
+  {
+   "date": "2025-04-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Unveils New Workforce Insights to Combat Government Hiring Challenges",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://truecomp.com/truecomp-unveils-new-workforce-insights-to-combat-government-hiring-challenges/"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Future of Workforce Analytics Starts Here: Welcome to TrueComp",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/the-future-of-workforce-analytics-starts-here-welcome-to-truecomp/"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Unveils a New Era of Workforce Analytics for Government",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://truecomp.com/truecomp-unveils-a-new-era-of-workforce-analytics-for-government/"
+  },
+  {
+   "date": "2025-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Builds on Q4 Success, Strengthening Market Leadership in 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/truecomp-builds-on-q4-success-strengthening-market-leadership-in-2025/"
+  },
+  {
+   "date": "2025-02-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Placer County Adopts Technology to Enhance Labor Negotiations",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://truecomp.com/placer-county-adopts-technology-to-enhance-labor-negotiation/"
+  },
+  {
+   "date": "2025-01-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Marion County, FL Teams Up with TrueComp to Lead Workforce Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://truecomp.com/marion-county-fl-teams-up-with-truecomp-to-lead-workforce-innovation/"
+  },
+  {
+   "date": "2024-12-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TrueComp Names 2024 Trailblazer Award Winners",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://truecomp.com/truecomp-names-2024-trailblazer-award-winners/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "TrueComp sells workforce analytics built for public sector human resources and finance teams. The pitch is aimed at agencies whose compensation decisions still rest on dated reports and static spreadsheets.",

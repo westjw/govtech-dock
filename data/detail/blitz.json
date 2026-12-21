@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-10-19",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "MyGovernmentOnline (MGO) and Blitz AI Partner to Expand AI-Powered Plan Review for Local Governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/mgo-and-blitz-ai-partner-to-expand-ai-powered-plan.html"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Blitz AI and CityView Announce Strategic Partnership to Modernize Digital Permitting and AI Plan Review, Starting with Naples, Florida",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/blitz-ai-cityview-partnership-ai-plan-review-naples-florida.html"
+  },
+  {
+   "date": "2026-01-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "2025 Biz Journal Inno Award for Innovation in GovTech",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/biz-journal-2025-govtech-inno-award.html"
+  },
+  {
+   "date": "2025-06-25",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Naples Leads Florida into the Future of Building Plan Reviews with Blitz AI Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/naples-florida-building-plan-review.html"
+  },
+  {
+   "date": "2025-06-18",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "County of San Mateo Selects Blitz to Deliver a Next-Generation AI Plan Review Platform",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://blitzpermits.ai/news/sanmateo-county-plan-review.html"
+  },
+  {
+   "date": "2025-04-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "City of Corona Leverages AI to Improve Housing Affordability by Automating Pre-checks & Plan Reviews",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/corona-local-government.html"
+  },
+  {
+   "date": "2024-07-26",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Blitz AI Wins 2026 Global Tech Awards in GovTech",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/global-tech-awards-2026-govtech-winner.html"
+  },
+  {
+   "date": "2024-07-26",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "City of Manvel Becomes First in Texas to Use Blitz AI to Improve Building and Planning Reviews",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzpermits.ai/news/city-of-manvel-texas-building-planning-reviews-ai.html"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Blitz sells AI software that screens permit applications for completeness and reviews building plans against code. The platform is built specifically for cities, counties and government departments. Review types run from survey and zoning through site plan work and residential and commercial building permits.",

@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Airwai builds LAIRA, a turnkey intelligence platform that automates pavement and airfield operations by turning an ordinary drive into scored condition data. The system can run on sensors a customer already owns, automate the compliance record from captured data, or use the company's own roof-mounted rig for survey-grade capture end to end. The rig carries survey-grade LiDAR, a global-shutter camera, dual-antenna GNSS/INS, and edge compute in one weather-sealed unit that one person can mount.",
+   "The product page states it is built for whoever owns the pavement, including airfields under Part 139 self-inspection and flightlines kept mission-ready to DAFMAN 13-204 and UFC 3-260 standards. The same rig and workflow are described as usable from a regional apron to a forward airstrip to a container terminal."
+  ],
+  "quote": {
+   "text": "LAIRA turns an ordinary drive into compliance-grade condition data, captured, scored, and routed straight into the maps your agency already runs.",
+   "url": "https://www.airwai.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.airwai.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.airwai.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.airwai.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.airwai.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.airwai.com"
+   ],
+   [
+    "https://www.airwai.com/product/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

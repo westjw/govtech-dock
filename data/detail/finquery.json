@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "ASC 360-10: Accounting for Property, Plant, and Equipment, Impairments, and Disposals Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/asc-360-10-ppe-explained/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Bonds Payable: Understanding the Basics of Accounting for Bonds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/bonds-payable/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Lease Purchase Options and More Intersections of Fixed Assets and Lease Accounting Explained with a Full Example",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/lease-purchase-options-intersection-fixed-assets-lease-accounting/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -80,33 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/debt-modification-vs-extinguishment-10-test-us-gaap/"
-  },
-  {
-   "date": "2026-07-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "FRS 102 Transition: VAT and Inflation Indices for Leases Explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/frs-102-transition-vat-and-inflation-indices-for-leases-explained/"
-  },
-  {
-   "date": "2026-07-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Accrued Interest on Debt Explained: Summary, Example, Journal Entries, & More",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/accrued-interest/"
-  },
-  {
-   "date": "2026-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Interest Expense Calculation Explained with Examples and Journal Entries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/interest-expense-calculation-explained/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "FinQuery sells an intelligent subledger platform covering lease accounting, fixed assets, debt management, and accrued and prepaid expense accounting. Its lease accounting product, LeaseQuery, brings all lease information into a single cloud-based subledger that integrates with any ERP. The platform supports compliance with multiple accounting standards, including those specific to public sector and federal entities.",
+   "FinQuery offers a dedicated governmental solution with lessor and lessee accounting modules for public sector standards. This includes specific coverage for GASB 87 and SFFAS 54 lease standards as well as a GASB 96 compliance module for subscription-based IT arrangements."
+  ],
+  "quote": {
+   "text": "FinQuery is the intelligent subledger platform that extracts terms directly from the document source for automated, accurate, and audit-ready technical accounting that integrates directly into any ERP.",
+   "url": "https://finquery.com/products/"
+  },
+  "sources": [
+   {
+    "url": "https://finquery.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://finquery.com/products/"
+   ],
+   [
+    "https://finquery.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

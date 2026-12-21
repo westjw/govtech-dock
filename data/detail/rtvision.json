@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-27",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond Digital: Why Connected Construction Is the Next Evolution in Project Delivery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/beyond-digital-why-connected-construction-is-the-next-evolution-in-project-delivery/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Supporting Critical Water Infrastructure Projects with OneOffice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/supporting-critical-water-infrastructure-projects-with-oneoffice/"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Mesa County, Colorado Selects OneOffice for Connected Infrastructure Management",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://rtvision.com/news/mesa-county-colorado-selects-oneoffice-for-connected-infrastructure-management/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Bringing Historical Project Data Forward: Ways to Simplify Platform Migration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/bringing-historical-project-data-forward-ways-to-simplify-platform-migration/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Ramsey County Modernizes Public Works Permitting with OneGov",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/ramsey-county-modernizes-public-works-permitting-with-onegov/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Clark Regional Wastewater District Strengthens Capital Program Oversight with OneOffice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/clark-regional-wastewater-district-strengthens-capital-program-oversight-with-oneoffice/"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Five Essential Features of a Modern Asset Management System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/five-essential-features-of-a-modern-asset-management-system/"
+  },
+  {
+   "date": "2026-07-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond AI: Why the Future of Engineering Depends on Connected Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/beyond-ai-why-the-future-of-engineering-depends-on-connected-data/"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Legacy ECMS to Modern Construction Management: Marion County\u2019s OneOffice Success Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/from-legacy-ecms-to-modern-construction-management-marion-countys-oneoffice-success-story/"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Otter Tail Water Management District Modernizes Septic System Management with OneOffice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/otter-tail-water-management-district-modernizes-septic-system-management-with-oneoffice/"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "City of Springfield, Missouri Selects RTVision\u2019s OneOffice Platform Following Competitive Procurement Process",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://rtvision.com/news/city-of-springfield-missouri-selects-rtvisions-oneoffice-platform-following-competitive-procurement-process/"
+  },
+  {
+   "date": "2026-05-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building a Custom Subdivision Tracking Module with OneOffice Low-Code Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/building-a-custom-subdivision-tracking-module-with-oneoffice-low-code-tools/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "RTVision sells configurable cloud software for managing infrastructure work. The site groups that software for transportation, government, water and utilities, and consultants. Products named on the site cover construction project management, right of way, capital improvement planning, asset management, invoice management, time and attendance, and online permits.",

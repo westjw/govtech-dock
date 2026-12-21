@@ -67,11 +67,28 @@ name, the group's bare name where the record is one country's arm of it, a
 board that gives another website as its own, a board that names nobody: each
 is a refusal that says why, and a refusal is the owner's queue, not a wiring.
 
+TWO TYPES ARE EXCEPTIONS, EACH BY THE OWNER'S RULING OF 2026-11-27 AND EACH
+ONLY ITS OWN.
+
+WORKDAY states no name for a whole board, only one per posting. On workday,
+and only there, a name read off a SAMPLE of its postings is the second check,
+by a rule of its own: every posting sampled names this company, as one
+Workday company, at least two of them, none unread - and a board naming a
+parent or several entities stays held with the names quoted (proven,
+_workday_proven). It is asked only inside the wiring door's plan.
+
+ADP ("Yes, the website counts") names nobody to the public; what it shows is
+the employer's own website. On adp, and only there, the website the board
+links is the second check when it is the website on file - and a board that
+is clearly a parent's stays held (proven, _adp_site_proven).
+
   python scripts/verify_boards.py [--limit 40] [--type greenhouse] [--all]
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import datetime as dt
 import html as html_lib
 import json
 import pathlib
@@ -157,16 +174,33 @@ def strict(name: str) -> tuple[str, str | None]:
     was the same company as a board calling itself "Unite" - as "Join" was
     "Join Us". "U.S." closes up to "US" first and so still counts.
     """
+    words, place = _strict_words(name)
+    return "".join(w for w, *_ in words), place
+
+
+_CLOSE_UP = "[.'`" + chr(0x2019) + "]"
+
+
+def _strict_words(name: str) -> tuple[list[tuple[str, str, str]], str | None]:
+    """strict()'s name word by word - (folded, as written, as written with
+    the marks it closed up) - and its country tag: the very words strict()
+    joins."""
     # Full stops and apostrophes close up ("Inc." is Inc, "S.A." is SA,
     # "Moody's" is Moodys); every other mark is a space. Letters of any
     # alphabet are kept, so two names in another script cannot both squash
     # to nothing and so to each other.
-    text = re.sub("[.'`" + chr(0x2019) + "]", "", str(name or ""))
+    raw = str(name or "")
+    text = re.sub(_CLOSE_UP, "", raw)
     folded = re.findall(r"[^\W_]+", text.casefold())
     written = re.findall(r"[^\W_]+", text)
     if len(written) != len(folded):       # a script that folds into more words
         written = folded                  # has no capital "US" to be asked about
-    words = list(zip(folded, written))
+    # each word as written with the marks that closed it up ("Unitparent.Signal"),
+    # where the two spellings agree word for word, else as written
+    marked = [m for m in re.findall(r"(?:[^\W_]|" + _CLOSE_UP + r")+", raw) if re.sub(_CLOSE_UP, "", m)]
+    if [re.sub(_CLOSE_UP, "", m) for m in marked] != written:
+        marked = written
+    words = list(zip(folded, written, marked))
     if len(words) > 1 and words[0][0] == "the":
         words = words[1:]
 
@@ -177,14 +211,14 @@ def strict(name: str) -> tuple[str, str | None]:
     place = None
     shed_legal_form()                     # "Acme USA, Inc." -> Acme USA
     for tag, means in GEOGRAPHY:
-        if len(words) > len(tag) and tuple(w for w, _ in words[-len(tag):]) == tag:
+        if len(words) > len(tag) and tuple(w for w, *_ in words[-len(tag):]) == tag:
             if tag == ("us",) and words[-1][1] != "US":
                 continue                  # "Unite Us": a pronoun, not a place
             del words[-len(tag):]
             place = means
             break
     shed_legal_form()                     # "Acme Inc. USA" -> Acme
-    return "".join(w for w, _ in words), place
+    return words, place
 
 
 def _same(board: tuple, ours: tuple) -> bool:
@@ -333,6 +367,621 @@ def _named(company: dict, said: dict) -> dict:
     return {"ok": True, "why": why, "name": first}
 
 
+# THE OWNER'S RULING FOR ADP (2026-11-27). His words, on a question card:
+# "Yes, the website counts (Recommended)", answering "ADP boards never state
+# the employer's name to the public ... What an ADP board does show is the
+# employer's own website ... May a matching website count as the second check
+# for ADP boards only?", whose option read: "For ADP only: their own site
+# links the board, and the board links their website on file. A board that is
+# clearly a parent's (Comtech's corporate board for Solacom) stays held."
+#
+# So on an adp board, and on no other type, proven() passes the website the
+# board states (board_says' `site`, where `site_stated` - the adp probe alone
+# sets it) when it is the site on file: the same host once "www." is set
+# aside (_site), and nothing looser - not a host under the other, not a
+# namesake domain. On every other type the website still only refuses, and
+# the same statement on one proves nothing.
+#
+# THE PARENT'S BOARD STAYS HELD, and here is how it is told. The board names
+# nobody, so the website on file is all it is held to - and Comtech's
+# corporate board, whose logo links comtech.com, links exactly the website on
+# file for the record "Comtech (Solacom)" (2026-11-27: www.comtech.com). Two
+# things on a record say its website may be somebody else's than the unit's
+# own, and either holds the board for a person: a name in brackets ("Comtech
+# (Solacom)": a unit inside a group, or a brand beside its company), and a
+# website on file that is a page on a site rather than the site
+# (www.hydropoint.com/baseline/ for Baseline, HydroPoint's own board being
+# its parent's). A board linking ANOTHER website - a parent's - holds with
+# both named.
+ADP_RULING = "2026-11-27"
+#
+# AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME (identity review,
+# 2026-11-28). Brackets were the only sign of a parent's site, so a brand or a
+# product on its maker's root website passed on the maker's board: "Parkspace
+# by BookFlowGo" (bookflowgo.com), "iStrike Alerts" (anythingweather.com),
+# "CityView" (municipalsoftware.com) - the Comtech/Solacom shape without the
+# brackets. So a pass also needs the site's own name - a label of its host,
+# its public suffix set aside - to name the record: one begins the other's
+# strict name ("rekor" and "Rekor Systems", "ufainc" and "UFA, Inc."), or it
+# is the name's initials ("tft", Task Force Tips; "tma1", Tax Management
+# Associates). And as brackets are, so are the other ways a name sets a brand
+# beside its maker (" by ", " / ", " - ", square and wide brackets); and a
+# name that is one country's arm of a group ("HUB Parking Technology USA")
+# passes only on a site whose name says that country too ("zennerusa"), as
+# the name rule (_same) refuses the group's bare name for it. A bracket that
+# is the name's own acronym or its own website ("LiveView Technologies (LVT)",
+# "ROC (Rank One Computing)", "With (bewith.io)") names no unit, and the
+# site's name may name either. A website on file, or a link the board gives,
+# that is only the site's home page, or the site in English or for the US
+# ('/en/', '/en-us/', '/us/', IBM's '/us-en', '/index.html'), is the site;
+# any other page - a country's ('/ca/', '/en-ca/'), a unit's ('/hr/', the
+# board's logo linking '/brands/other-unit/') - is that arm's, unit's or
+# brand's statement, held with the page quoted (second repair pass,
+# 2026-11-28: any two letters, and any two-and-two locale, read as the site
+# in one language, so a Canadian arm's career centre linking the group's
+# '/ca/' page passed for the group).
+#
+# A UNIT NAMED AFTER ITS PARENT, ON THE PARENT'S ROOT SITE (repair pass,
+# 2026-11-28). "Comtech Solacom" with www.comtech.com on file - the owner's
+# own example without its brackets - passed: the site's name, "comtech",
+# begins the strict name, and Comtech's corporate board links comtech.com.
+# Six records on file have that shape, each on its parent's root website
+# (Cubic Transportation Systems, Jenoptik Smart Mobility, Leidos Security
+# Detection & Automation, Bruker Detection, Maxar Intelligence, Intrado Life
+# & Safety), and the parent's ADP board linked from that root would have
+# been wired to the unit. So where the site's name is only the START of the
+# record's strict name, every word of the name past it must be corporate
+# furniture (_SITE_FURNITURE: judge()'s NOISE words and the legal forms):
+# "Rekor Systems" on rekor.ai and "Aeries Software" on aeries.com pass;
+# "Comtech Solacom" and "Cubic Transportation Systems" are held, the words
+# past the site's name quoted. A site's name that ends inside a word
+# reaches that word ("tylertech", Tyler Technologies). What it holds that a
+# person would pass, of the 29 ADP boards queued on 2026-11-27: HydroPoint
+# Data Systems ("Data"), Millerbernd Manufacturing and Tiger Correctional
+# Services - the site alone cannot tell a word that describes the company
+# from a unit's name, and the owner rules those.
+#
+# A UNIT IN ONE WORD, AND A WEBSITE IN BRACKETS (second repair pass,
+# 2026-11-28). The reach walked whole words, so a unit whose name joins its
+# parent's - 'UnitparentSignal', 'Unitparent.Signal', "Unitparent'Signal",
+# the way SolusGuard, Active911 and FlashVote are written - passed on the
+# parent's root site with the rest of the word never weighed. The word the
+# site's name ends in is now split where its capitals, digits and closed-up
+# marks are (_pieces, as _initials counts them), and what runs past the
+# site's name inside it must be furniture too ('RekorSystems' on rekor.ai
+# passes, 'UnitparentSignal' on unitparent.example is held), as must every
+# piece of a word after it that is not furniture whole ('Rekor
+# SoftwareSolutions' passes, 'Rekor SignalSystems' is held); a name that is
+# its host spelt whole, suffix and all ('GovStream.ai' on govstream.ai,
+# 'medici.tv' on edu.medici.tv, 'Abnormal AI' on abnormal.ai), names it. And a record naming its own website in brackets ('With
+# (bewith.io)') skipped the site-name rule altogether, so 'Parkspace
+# (bookflowgo.example)' - a brand naming its maker's site - and 'Unitparent
+# Signal (unitparent.example)' passed: the name outside the brackets is held
+# to the site's name now like any other, which may also end in it (bewith,
+# With), since the record itself says that website is its own.
+_SITE_FURNITURE = frozenset((NOISE | LEGAL_FORMS) - {"the", "a"})
+_SUFFIX_2 = re.compile(r"(?:co|com|org|net|gov|ac|edu|ltd|plc|gob|nic|or|ne)\.[a-z]{2}")
+_HOME_PATH = re.compile(r"/?(?:(?:en(?:[-_]us)?|us(?:[-_]en)?|index|home|default)"
+                        r"(?:\.(?:html?|php|aspx?))?/?)?", re.I)
+_BRAND_MARK = re.compile(r"\s(?:by|powered\s+by)\s|\s[/|–—-]\s|[\[\]{}<>"
+                         r"（）【】「」]", re.I)
+_TAG_SPELT = {"US": ("usa", "us", "unitedstates"), "North America": ("northamerica",),
+              "Canada": ("canada",), "UK": ("uk",), "Americas": ("americas",)}
+
+
+def _adp_page(url) -> str | None:
+    """The page an address names beyond its site - its path and query as
+    written - or "" where it names the site itself, its home page or the site
+    in English or for the US, or None where it is no address."""
+    u = url.strip() if isinstance(url, str) else ""
+    try:
+        parts = urllib.parse.urlsplit(u if "//" in u else "//" + u)
+    except ValueError:
+        return None
+    if not parts.query and _HOME_PATH.fullmatch(parts.path or ""):
+        return ""
+    return (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+
+
+def _site_labels(site: str) -> list[str]:
+    """The labels of a site's host that are its own name, its public suffix
+    set aside ('www.acme-gov.co.uk' -> ['acmegov']), squashed."""
+    labels = [x for x in site.split(".") if x]
+    cut = 2 if len(labels) > 2 and _SUFFIX_2.fullmatch(".".join(labels[-2:])) else 1
+    return [squash(x) for x in labels[:-cut] if squash(x)]
+
+
+def _initials(name: str) -> str:
+    """The first letter of each word of a name, its words' capitals counted
+    as words ('LiveView Technologies' -> 'lvt'), its legal form left off."""
+    words = []
+    for w in re.findall(r"[^\W_]+", re.sub("[.'`" + chr(0x2019) + "]", "", name or "")):
+        words += re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+", w) or [w]
+    while len(words) > 1 and words[-1].casefold() in LEGAL_FORMS:
+        words.pop()
+    if len(words) > 1 and words[0].casefold() == "the":
+        words = words[1:]
+    return "".join(w[0] for w in words).casefold()
+
+
+def _pieces(word: str) -> list[str]:
+    """A word as written split where its closed-up marks were and at its
+    capitals and digits, as _initials counts them, every letter kept:
+    'UnitparentSignal', 'Unitparent.Signal' and "Unitparent'Signal" are
+    Unitparent and Signal, 'ACMESignal' ACME and Signal, 'Active911' Active
+    and 911."""
+    out = []
+    for seg in re.split(_CLOSE_UP, word):
+        cut = 0
+        for i in range(1, len(seg)):
+            a, b, c = seg[i - 1], seg[i], seg[i + 1:i + 2]
+            if (b.isupper() and (a.islower() or a.isdigit())) \
+                    or (b.isupper() and a.isupper() and c.islower()) \
+                    or (b.isdigit() != a.isdigit() and (a.isalpha() or b.isalpha())):
+                out.append(seg[cut:i])
+                cut = i
+        if seg[cut:]:
+            out.append(seg[cut:])
+    return out
+
+
+def _word_pieces(folded: str, written: str, marked: str) -> list[tuple[str, str]]:
+    """A strict word's pieces (_pieces), each (folded, as written) - or the
+    word whole where its pieces do not fold back into it."""
+    ps = [(p.casefold(), p) for p in _pieces(marked)]
+    return ps if "".join(p for p, _ in ps) == folded else [(folded, written)]
+
+
+def _site_reach(site: str, name: str, tail: bool = False) -> tuple[bool, list[str]]:
+    """(does the site's own name name this name, the words of the name past
+    it): see AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME, A UNIT NAMED
+    AFTER ITS PARENT and A UNIT IN ONE WORD above. The words, as written, are
+    the ones that run past a site's name naming only the start of the name,
+    where they are not all corporate furniture - the reason it does not name
+    it - else []. `tail`: the site's name may end in the name too (a record
+    naming that website in brackets as its own)."""
+    words, tag = _strict_words(name)
+    n = "".join(w for w, *_ in words)
+    ini = _initials(name)
+    past: list[str] = []
+    labels = [x for x in site.split(".") if x]
+    if n and any(n == squash("".join(labels[i:])) for i in range(len(labels) - 1)):
+        return True, []                               # its host spelt whole ('govstreamai')
+    for label in _site_labels(site):
+        if tag is not None:
+            if any(n and label.startswith(n + w) for w in _TAG_SPELT.get(tag, ())):
+                return True, []
+            continue
+        if n and min(len(n), len(label)) >= 3:
+            if label.startswith(n) or (tail and label.endswith(n)):
+                return True, []
+            if n.startswith(label):
+                reach, rest, beyond = 0, [], []
+                for i, (w, x, m) in enumerate(words):
+                    if reach + len(w) < len(label):
+                        reach += len(w)
+                        continue
+                    # the word the site's name ends in, piece by piece
+                    ps = _word_pieces(w, x, m)
+                    for j, (p, _) in enumerate(ps):
+                        reach += len(p)
+                        if reach >= len(label):
+                            rest = ps[j + 1:]
+                            break
+                    beyond = words[i + 1:]
+                    break
+                if all(p in _SITE_FURNITURE for p, _ in rest) \
+                        and all(w in _SITE_FURNITURE or all(p in _SITE_FURNITURE for p, _ in
+                                                            _word_pieces(w, x, m))
+                                for w, x, m in beyond):
+                    return True, []
+                past = past or ([("".join(x for _, x in rest))] if rest else []) \
+                    + [x for _, x, _ in beyond]
+        if len(ini) >= 3 and label.startswith(ini) and (label[len(ini):] == ""
+                                                        or label[len(ini):].isdigit()):
+            return True, []
+    return False, past
+
+
+def _site_not_theirs(company: dict, lead: str, linked=None) -> str | None:
+    """Why the website on file is NOT this record's own site, in words that
+    open with `lead` - or None where it is. THE ONE TEST OF "THE WEBSITE ON
+    FILE IS THE RECORD'S OWN" (see the comments above), asked by the ADP rule
+    (_adp_site_proven) and by the wiring door's own-website rule
+    (wire_found.website_counts, the owner's ruling of 2026-11-29) alike, so a
+    board that names nobody is held to what an ADP board is held to: a
+    website that is a page on a site, a name that sets a brand or a unit
+    beside another, a site whose own name does not name the record, one
+    country's arm of a group, a unit named after its parent. `linked`: the
+    address a board links as its website, held to be a site's home page too
+    (the ADP board's own link), or None where nothing is linked."""
+    ours_name = _clean(company.get("name"))
+    raw = company.get("website") if isinstance(company.get("website"), str) else ""
+    ours = _site(raw)
+    page = _adp_page(raw)
+    if page is None or page:
+        return (f'{lead}, but the website on file for "{ours_name}" is a page on {ours} '
+                f'({_clean(raw)[:120]}), not a site of its own, so the board linking {ours} may '
+                f'be the site\'s owner\'s - a parent\'s - and the website alone does not say it '
+                f'is this record\'s own')
+    if linked is not None:
+        linked_page = _adp_page(linked)
+        if linked_page is None or linked_page:
+            return (f'{lead}, but what it links is a page on that site ({_clean(linked)[:120]}), '
+                    f'not the site: a career centre linking a unit\'s or a brand\'s page on a site is '
+                    f'that unit\'s statement, and it does not say the board is "{ours_name}"\'s own')
+    if _BRAND_MARK.search(ours_name):
+        return (f'{lead}, which is the website on file, but "{ours_name}" sets a brand or a unit '
+                f'beside another name, and the website on file can then be the maker\'s or the '
+                f'group\'s: Comtech\'s corporate board links comtech.com, the website on file for '
+                f'"Comtech (Solacom)", and the owner holds that board (2026-11-27). The website '
+                f'alone does not say the board is this record\'s own')
+    outside = re.sub(r"\([^()]*\)", " ", ours_name)
+    inside = [x.strip() for x in re.findall(r"\(([^()]*)\)", ours_name)]
+    names = [ours_name]
+    if "(" in ours_name or ")" in ours_name:
+        own = (len(inside) == 1 and "(" not in outside and ")" not in outside and inside[0]
+               and (_site(inside[0]) == ours and "." in inside[0] and " " not in inside[0]
+                    or squash(inside[0]) == _initials(outside)
+                    or squash(outside) == _initials(inside[0])))
+        if not own:
+            return (f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
+                    f'brand beside another name (in brackets), and the website on file can then '
+                    f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
+                    f'on file for "Comtech (Solacom)", and the owner holds that board '
+                    f'(2026-11-27). The website alone does not say the board is this record\'s own')
+        # a website in brackets names no unit, and the name outside them is
+        # held to the site's name all the same (A WEBSITE IN BRACKETS above)
+        tail = _site(inside[0]) == ours
+        names = [_clean(outside)] + ([] if tail else [inside[0]])
+    else:
+        tail = False
+    tag = strict(ours_name)[1]
+    if not any(_site_reach(ours, n, tail)[0] for n in names):
+        if tag is not None:
+            return (f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
+                    f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
+                    f'own site links the group\'s board, which the name rule holds for a country\'s '
+                    f'arm too, so the website alone does not say the board is this record\'s own')
+        past = next((p for p in (_site_reach(ours, n, tail)[1] for n in names) if p), [])
+        if past:
+            return (f'{lead}, which is the website on file, but the site\'s own name '
+                    f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
+                    f'what runs past it ("{" ".join(past)}") is not corporate furniture such as '
+                    f'Systems or Inc.: a unit named after its parent, on the parent\'s own website, '
+                    f'links the parent\'s board - Comtech\'s corporate board links comtech.com, the '
+                    f'website "Comtech Solacom" would have on file - and the website alone does not '
+                    f'say the board is this record\'s own')
+        return (f'{lead}, which is the website on file, but the site\'s own name '
+                f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
+                f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
+                f'bookflowgo.com - links the maker\'s board, and the website alone does not say '
+                f'the board is this record\'s own')
+    return None
+
+
+def _adp_site_proven(company: dict, said: dict) -> dict:
+    """proven() for an adp board that states its website and no name (see
+    THE OWNER'S RULING FOR ADP above). {"ok", "why", "name": None, "site":
+    the board's site or None}."""
+    ours_name = _clean(company.get("name"))
+    raw = company.get("website") if isinstance(company.get("website"), str) else ""
+    theirs, ours = _adp_website(said.get("site")), _site(raw)
+    lead = (f"the board states no employer name (ADP gives none to the public) and links "
+            f"{theirs or 'no website it reads as one'} as its website")
+
+    def no(why: str) -> dict:
+        return {"ok": False, "why": why, "name": None, "site": theirs or None}
+
+    if not strict(ours_name)[0]:
+        return no(f'{lead}, and there is no company name on file to hold the board to '
+                  f'(the record says "{ours_name}")')
+    if not theirs:
+        return no(f'{lead}, so nothing on it says it is "{ours_name}"\'s')
+    if not ours:
+        return no(f'{lead}, and there is no website on file for "{ours_name}" to hold it to')
+    if theirs != ours:
+        return no(f'{lead}, and the website on file for "{ours_name}" is {ours}: a board that '
+                  f'links another company\'s website - a parent\'s, as Comtech\'s corporate board '
+                  f'links comtech.com for Solacom - is held for a person')
+    why = _site_not_theirs(company, lead, linked=said.get("site"))
+    if why:
+        return no(why)
+    return {"ok": True, "name": None, "site": theirs,
+            "why": (f'{lead}, which is the website on file for "{ours_name}": on an ADP board, and '
+                    f'only there, the owner\'s ruling of {ADP_RULING} lets the website the board '
+                    f'links count as the second check')}
+
+
+# ------------------------------------------- the owner's rulings of 2026-11-29
+#
+# TWO RULINGS OF HIS, AND EACH IS ONE CONSTANT A PERSON CAN DELETE.
+#
+# (A) "THE WEBSITE COUNTS", EXTENDED. On ADP the website has been check 2
+# since 2026-11-27 (ADP_RULING, above). On 2026-11-29 he extended it to a
+# board that NAMES NOBODY on the families in WEBSITE_COUNTS - never Workday,
+# whose name check is its own rule (_workday_proven), and never ADP, whose
+# rule is above: where such a board states no employer name at all, the
+# company's own website pointing at it is the second check, on the door's
+# conditions (wire_found.website_counts: the sighting on the company's own
+# registered domain, a site that is this record's alone, a board nobody else
+# holds, a live read with openings on it, nothing on file arguing). This
+# module only says WHICH families; the door holds the conditions. Remove a
+# family and its boards are held as before; empty the set and the ruling is
+# off.
+WEBSITE_RULING = "2026-11-29"
+WEBSITE_COUNTS = frozenset({
+    "ashby", "greenhouse", "lever", "workable", "paylocity", "teamtailor", "breezy",
+    "rippling", "bamboohr", "zohorecruit", "jazzhr", "applicantpro", "hirebridge", "icims",
+    "smartrecruiters", "pinpoint", "comeet", "gusto", "successfactors", "phenom",
+    "eightfold", "jibe"})
+
+# (B) NAME-FORM BOARDS. His ruling of 2026-11-27 for 19 boards, made a rule on
+# 2026-11-29: where the board's own name and the company's differ ONLY IN FORM
+# the board is wired, and the board's name is recorded as one of the
+# company's names (also_known_as, the alias proven() already reads). proven()
+# is untouched and still refuses every one of these: name_form() is asked
+# only by the wiring door, of a name proven() refused, and every pass is a
+# row two blind readers re-check before it is written.
+#
+# "ONLY IN FORM" IS THESE FIVE SHAPES AND NOTHING ELSE, each one name in
+# NAME_FORMS (delete a name and that shape is held again; empty the tuple and
+# the ruling is off):
+#
+#   legal-form    the same name once the legal furniture strict() does not
+#                 know is also set aside: PBC, ", a public benefit
+#                 corporation", and a trailing "Au" (the Australian entity:
+#                 "Canibuild Au Pty Ltd" for Canibuild).
+#   furniture     one name is the START of the other, whole words, and every
+#                 word past it is corporate furniture (NAME_FORM_FURNITURE:
+#                 "Verint" for Verint Systems, "Aventiv" for Aventiv
+#                 Technologies, "Eightfold" for Eightfold AI). NEVER "group"
+#                 or "holdings": a group's or a holding company's board is the
+#                 umbrella's (Springbrook's holding company, 2026-11-27).
+#                 Never a word that could tell two companies apart ("Xplor"
+#                 is not Xplor Recreation, "Jenoptik" is not Jenoptik Smart
+#                 Mobility), and never a name merely INSIDE the other.
+#   short-form    the board's name carries the company's name in brackets,
+#                 as a registered name carries its short form: in quotation
+#                 marks ('Midwestern Software Solutions, LLC ("MS2")'), or
+#                 where it is the initials of the words outside them. The
+#                 BOARD's brackets only: a record called "StreetLight Data
+#                 (Jacobs)" is not named by a board calling itself Jacobs.
+#                 The registered name outside the brackets is never an
+#                 umbrella's (NAME_FORM_UMBRELLA: 'Springbrook Holdings, Inc.
+#                 ("Springbrook")' is the holding company's board) and never
+#                 OUR name with other words on it ('Acme Canada Inc.
+#                 ("Acme")' is a country's arm): where it starts with our
+#                 name, the furniture shape alone says whether the rest is a
+#                 form, and a short form does not launder what it refuses.
+#   careers-page  the company's name, at most ONE department word from a
+#                 closed list (NAME_FORM_DEPARTMENTS), and a careers page's
+#                 own words ("LeoTech Engineering Career Page"). Any other
+#                 word is somebody else's board ("Acme Canada Careers" is a
+#                 country's, "Acme Holdings Careers" the parent's), and the
+#                 name without the careers words ("Acme Engineering") is
+#                 still compared with every other record on file
+#                 (wire_found.form_proof, careers_head).
+#   tagline       the company's name, a dash or a colon, and a phrase that
+#                 says what the company does: at least three words, the
+#                 first a present participle ("bringing"), none capitalised
+#                 (a capital is a proper noun, and a proper noun after a dash
+#                 is an owner: "Acme - now Tyler Technologies", "Acme -
+#                 merged with Beta Corp", "Acme - a Beta unit"), none a word
+#                 that names an owner or a deal (_TAGLINE_OWNER) ("Regrid -
+#                 bringing the actionable unit of geography to everyone.").
+#                 A list of names ("BLR | Leadership Platforms | CCMI",
+#                 "Black Mountain Software / Caselle") is not a tagline, and
+#                 neither is "Acme - a Tyler company" or "Acme - software for
+#                 local government": the stricter rule holds a slogan that is
+#                 no participle phrase for the owner, which costs one queue
+#                 row and never a wrong wiring (the blind reviews of
+#                 2026-11-29 wired 'now', 'merged with', 'rebranded as' and
+#                 'a Beta unit' through a list of nine owner words).
+#
+# AND WHAT IS NOT A FORM STAYS HELD: a parent, an acquirer, a rebrand, a
+# sibling ("Axon" for Prepared, "Versaterm" for Adashi Systems, "Clariti Cloud
+# Inc." for Camino Technologies); and a name made of another's words that no
+# shape above covers - "Education Logistics" for Edulog, "Facilities
+# Management Express" for FMX - which is an ALIAS THE OWNER MUST SEE: nothing
+# in a name says a company calls itself that, so it is held in those words
+# and passes only once he puts it in also_known_as. A country on OUR name is
+# still held to (_same): "Esri" is no form of Esri Canada.
+NAME_FORM_RULING = "2026-11-29"
+NAME_FORMS = ("legal-form", "furniture", "short-form", "careers-page", "tagline")
+NAME_FORM_FURNITURE = frozenset({"technologies", "technology", "tech", "software",
+                                 "solutions", "systems", "labs", "ai"})
+NAME_FORM_LEGAL = frozenset({"pbc"})
+_FORM_PHRASE = re.compile(r"[\s,]+a\s+public\s+benefit\s+corporation[\s.]*$", re.I)
+_FORM_COUNTRY = {"au": "Australia"}
+_CAREERS_TAILS = (("career", "page"), ("careers", "page"), ("career", "site"),
+                  ("careers", "site"), ("careers",), ("jobs",), ("job", "board"))
+# THE ONE WORD A CAREERS PAGE MAY PUT BETWEEN THE NAME AND ITS OWN WORDS, from
+# a closed list: any other word names another entity or an owner ("Acme Canada
+# Careers", "Acme Holdings Careers", "Acme Group Jobs", "Acme Capital
+# Careers"). A word is added only for a department a careers page is really
+# for; a country, a group word or a second company's name never is.
+NAME_FORM_DEPARTMENTS = frozenset({"engineering", "product", "design", "sales", "marketing",
+                                   "operations", "support", "people"})
+# THE WORDS THAT MAKE A NAME AN UMBRELLA'S, A HOLDING COMPANY'S OR ANOTHER
+# ARM'S, never a form of ours: refused outside our own name in a short form's
+# registered name and in a tagline.
+NAME_FORM_UMBRELLA = frozenset({"group", "holdings", "holding", "parent", "global",
+                                "international", "worldwide", "capital", "ventures",
+                                "partners", "foundation", "enterprises", "subsidiary",
+                                "division", "affiliate"})
+_TAGLINE_CUT = re.compile(r"\s+[-" + chr(0x2013) + chr(0x2014) + r"]\s+|:\s+")
+_TAGLINE_OWNER = NAME_FORM_UMBRELLA | frozenset({
+    "company", "brand", "part", "by", "formerly", "now", "merged", "rebranded", "acquired",
+    "owned"})
+_BRACKETED = re.compile(r"^(?P<outer>[^()]*?)\s*\(\s*(?P<inner>[^()]+?)\s*\)\s*$")
+_QUOTES = "\"'" + chr(0x201c) + chr(0x201d) + chr(0x2018) + chr(0x2019)
+ALIAS_WHY = ("an alias the owner must see: nothing in the two names says the company calls "
+             "itself that, so it is his to put in also_known_as")
+
+
+def _form_words(name: str) -> tuple[list[str], str | None]:
+    """A name's strict words with the legal furniture of name_form() set
+    aside too, and its country tag (strict()'s, or Australia for a trailing
+    'Au')."""
+    words, place = _strict_words(_FORM_PHRASE.sub("", str(name or "")))
+    words = [w for w, *_ in words]
+    while len(words) > 1 and words[-1] in NAME_FORM_LEGAL | LEGAL_FORMS:
+        words.pop()
+    if place is None and len(words) > 1 and words[-1] in _FORM_COUNTRY:
+        place = _FORM_COUNTRY[words.pop()]
+        while len(words) > 1 and words[-1] in NAME_FORM_LEGAL | LEGAL_FORMS:
+            words.pop()
+    return words, place
+
+
+def _form_of(board: str, ours: str) -> str | None:
+    """Which shape in NAME_FORMS makes the board's name a form of this one
+    name of the company's - or None. The first that fits."""
+    b, b_place = _form_words(board)
+    o, o_place = _form_words(ours)
+    if not b or not o or (o_place is not None and o_place != b_place):
+        return None                       # a country on OUR name is held to (_same)
+    for form in NAME_FORMS:
+        if form == "legal-form" and b == o:
+            return form
+        if form == "furniture" and len(b) != len(o):
+            short, long_ = (b, o) if len(b) < len(o) else (o, b)
+            if long_[:len(short)] == short and all(w in NAME_FORM_FURNITURE
+                                                   for w in long_[len(short):]):
+                return form
+        if form == "short-form":
+            m = _BRACKETED.match(str(board or "").strip())
+            if m:
+                inner = m.group("inner").strip()
+                quoted = len(inner) > 2 and inner[0] in _QUOTES and inner[-1] in _QUOTES
+                bare, _p = _form_words(inner.strip(_QUOTES))
+                outer = m.group("outer").strip()
+                if bare == o and outer and (quoted or _initials(outer) == "".join(o)):
+                    # the registered name: no umbrella's word on it, and not OUR
+                    # name with something on the end (the furniture shape's call)
+                    reg, _rp = _form_words(outer)
+                    if reg[:len(o)] != o and not NAME_FORM_UMBRELLA & set(reg):
+                        return form
+        if form == "careers-page" and len(b) > len(o) and b[:len(o)] == o:
+            rest = tuple(b[len(o):])
+            for t in _CAREERS_TAILS:
+                if rest[len(rest) - len(t):] == t:
+                    mid = rest[:len(rest) - len(t)]
+                    if not mid or (len(mid) == 1 and mid[0] in NAME_FORM_DEPARTMENTS):
+                        return form
+        if form == "tagline":
+            parts = _TAGLINE_CUT.split(str(board or "").strip(), maxsplit=1)
+            if len(parts) == 2:
+                head, _hp = _form_words(parts[0])
+                tail = re.findall(r"[^\W_]+", parts[1])
+                # a phrase that says what the company does: three words at
+                # least, the first a present participle, none capitalised and
+                # none an owner's or a deal's word (see the comment above)
+                if head == o and len(tail) >= 3 and tail[0].endswith("ing") \
+                        and not any(w[:1].isupper() or w.casefold() in _TAGLINE_OWNER
+                                    for w in tail):
+                    return form
+    return None
+
+
+def careers_head(name: str) -> str:
+    """A name with a careers page's own words taken off - "LeoTech Engineering
+    Career Page" is "LeoTech Engineering" - or the name as given where it has
+    none. What the door compares with the other records on file besides the
+    whole name (wire_found.form_proof): the head of a careers page can be
+    another record's name ("Acme Engineering")."""
+    words, _p = _form_words(name)
+    for t in _CAREERS_TAILS:
+        if len(words) > len(t) and tuple(words[len(words) - len(t):]) == t:
+            return " ".join(words[:len(words) - len(t)])
+    return str(name or "")
+
+
+def name_form(company: dict, names) -> dict:
+    """THE OWNER'S NAME-FORM RULING (2026-11-29): do the names a board states
+    differ from this company's ONLY IN FORM?
+
+    {"ok", "why", "forms": {board's name: [shape, the name on file it is a
+    form of]}, "alias": [the board's names to record in also_known_as]}. ok
+    only when every name the board states is the company's by the strict test
+    (strict, _same) or a form of its name or of an also_known_as by one shape
+    in NAME_FORMS - and at least one is a form (a board proven() passes has
+    no need of this). Asked by the wiring door alone, of names the board
+    STATED over the whole of itself; it reads no slug, host or address, and
+    it never raises. A refusal's `why` says which name is no form, and that
+    such a name is an alias the owner must see."""
+    ours = _clean((company or {}).get("name"))
+    aka = (company or {}).get("also_known_as")
+    mine = [ours] + ([_clean(a) for a in aka if _clean(a)] if isinstance(aka, (list, tuple))
+                     else [])
+    stated = [_clean(n) for n in names if _clean(n)] if isinstance(names, (list, tuple)) else []
+    if not NAME_FORMS or not strict(ours)[0] or not stated:
+        return {"ok": False, "why": "no name to compare", "forms": {}, "alias": []}
+    forms = {}
+    for n in stated:
+        if any(_same(strict(n), strict(k)) for k in mine):
+            continue
+        hit = next(((f, k) for k in mine if (f := _form_of(n, k))), None)
+        if hit is None:
+            return {"ok": False, "forms": {}, "alias": [],
+                    "why": f'"{n}" is no form of "{ours}"'
+                           + (" or of any other name on file for them" if len(mine) > 1 else "")
+                           + f": {ALIAS_WHY}"}
+        forms[n] = [hit[0], hit[1]]
+    if not forms:
+        return {"ok": False, "why": "every name is the company's by the strict test",
+                "forms": {}, "alias": []}
+    said = "; ".join(f'"{n}" is "{k}" in another form ({f})' for n, (f, k) in forms.items())
+    return {"ok": True, "forms": forms, "alias": list(forms),
+            "why": f"the board's name and the company's differ only in form: {said}"}
+
+
+def made_of(ours: str, board: str) -> bool:
+    """Could the company's one-word name be MADE OF the board's words, in
+    order - a piece of each ("Edulog" of Education Logistics, "FMX" of
+    Facilities Management Express)? Each word gives at least one letter, the
+    first its own first letter, the letters in the word's order.
+
+    NEVER A PASS, ONLY THE WORDS OF A HOLD. Such a name is an alias the owner
+    must see (ALIAS_WHY): the wiring door says so on the row it holds, so he
+    reads "may be their own name, yours to say" and not "a parent's board"."""
+    o, _p = _form_words(ours)
+    b, _q = _form_words(board)
+    if len(o) != 1 or len(b) < 2:
+        return False
+    want = o[0]
+
+    def fits(i: int, at: int) -> bool:
+        if i == len(b):
+            return at == len(want)
+        word, pos, took = b[i], 0, 0
+        ends = []
+        for j in range(at, len(want)):
+            k = word.find(want[j], pos)
+            if k < 0 or (i == 0 and j == at and k != 0):
+                break
+            pos, took = k + 1, took + 1
+            ends.append(at + took)
+        return any(fits(i + 1, e) for e in reversed(ends))
+    return fits(0, 0)
+
+
+_DOMAIN_2 = _SUFFIX_2
+
+
+def registered_domain(url) -> str:
+    """The registered domain an address is on - 'careers.acme.co.uk' ->
+    'acme.co.uk', 'www.acme.com/jobs' -> 'acme.com' - or "" for none. The
+    public suffix by the same short list _site_labels sets aside."""
+    host = _site(url)
+    labels = host.split(".") if host else []
+    if len(labels) < 2:
+        return ""
+    cut = 3 if len(labels) > 2 and _DOMAIN_2.fullmatch(".".join(labels[-2:])) else 2
+    return ".".join(labels[-cut:])
+
+
 def proven(company: dict, said: dict) -> dict:
     """THE STRICT GATE: has this board, in its own words, named this company?
 
@@ -348,7 +997,11 @@ def proven(company: dict, said: dict) -> dict:
          the board's own feed or hosted page, and over the whole board. A
          name worked out from a slug, a tenant id, the tail of an address or
          a host is somebody's guess, and the names on the first page of a
-         longer board are not every name it states.
+         longer board are not every name it states. ONE EXCEPTION, BY THE
+         OWNER'S RULING OF 2026-11-27, FOR ONE TYPE: a Workday board states
+         no name for the whole board, and its probe's sample of postings is
+         judged by a rule of its own (_workday_proven). No other type's
+         sample, partial page or first postings ever counts.
       2. the board states at least one name.
       3. EVERY name it states is this company's name or one of its
          also_known_as, compared with strict() and nothing looser. A country
@@ -381,11 +1034,41 @@ def proven(company: dict, said: dict) -> dict:
     a company whose record says its parent is Axon is not thereby entitled
     to Axon's board.
 
+    ONE MORE EXCEPTION, ADP'S, BY THE OWNER'S RULING OF 2026-11-27 (see THE
+    OWNER'S RULING FOR ADP above): an adp board states no name at all, and
+    where it states its website (`site_stated`, which only the adp probe
+    sets) and states no name, that website is held to the one on file
+    instead, and a match passes - with `name` None and `site` the site it
+    turned on - unless the record's own name or website says the board may
+    be a group's (_adp_site_proven). On every other type the website still
+    only refuses: the same statement there proves nothing.
+
     A refusal is not a verdict that the board is wrong. It is "a person has
     to look", and the caller sends it to the owner's queue with `why`.
     """
     company = company if isinstance(company, dict) else {}
     said = said if isinstance(said, dict) else {}
+    # A WORKDAY BOARD'S SAMPLE OF POSTINGS, and nothing else, is judged by the
+    # owner's rule of 2026-11-27 (_workday_proven): an exception to rule 1
+    # above for that one type, which states no name for the whole board. On
+    # every other type a name read off part of a board is still no statement.
+    sample = _workday_sample(said)
+    if sample is not None:
+        return _workday_proven(company, said, sample)
+    if said.get("kind") == "workday":
+        # ...and a Workday answer with no sample passes nothing, whatever it
+        # says: no Workday board states a name for the whole board, so a
+        # `stated` one is nobody's reading of it
+        names = said.get("names") if isinstance(said.get("names"), list) else []
+        return {"ok": False, "name": (_clean(names[0]) or None) if names else None, "why": (
+            f'a Workday board states no name for the whole board: only a sample of its '
+            f'postings, judged by the Workday rule, can show it is "{_clean(company.get("name"))}"\'s, '
+            f'and this answer carries none ({said.get("how") or "it says nothing of how it was read"})')}
+    # AN ADP BOARD'S WEBSITE, and nothing else, is judged by the owner's ruling
+    # of 2026-11-27 (_adp_site_proven): an adp board states no name at all, and
+    # where it states its website and no name that website is the second check
+    if said.get("kind") == "adp" and said.get("site_stated") is True and not said.get("names"):
+        return _adp_site_proven(company, said)
     v = _named(company, said)
     where, theirs, ours_site = _website(company, said)
     if where == "other" and v["ok"]:
@@ -424,6 +1107,9 @@ def proven(company: dict, said: dict) -> dict:
 #     smartrecruiters  content[].company.name   (empty feed: the hosted page's
 #                                                og:site_name)
 #     gem              jobBoardExternal.teamDisplayName
+#     jobvitefeed      <company>, else company_x0020_name, on every row (the
+#                                                feed is the whole board in one
+#                                                answer; 2026-11-23)
 #
 #   on the board's own hosted page - a PAGE, so robots.txt is asked at every
 #   hop, and a hop that leaves the board's host ends the read (_board_page)
@@ -436,18 +1122,85 @@ def proven(company: dict, said: dict) -> dict:
 #     paylocity        window.pageData ModuleTitle
 #     icims            the meta description's own sentence  (`n` is the first
 #                                                page only: n_is_partial)
+#     trinethire       the embed's <title>, 'Open Jobs | X'  (the list the
+#                                                reader reads, never paged: the
+#                                                whole board; 2026-11-24)
+#     jobscore         the feed's <subtitle> X, agreeing with its <title>
+#                                                'Careers at X' (the feed is the
+#                                                whole board in one answer;
+#                                                2026-11-24)
+#     trakstar         the feed's channel <title> 'Jobs at X', agreeing with its
+#                                                <description> 'Current open
+#                                                positions at X' (the feed is the
+#                                                whole board in one answer, and
+#                                                states it with nothing open;
+#                                                2026-12-02)
+#     clearcompany     settings brandFullName, agreeing with the hosted
+#                                                page's <title> 'X - Careers'
+#                                                (and its brand filter's brands,
+#                                                each stated; 2026-11-24)
+#     phenom           the unfiltered search page's og:site_name, agreeing
+#                                                with its <title> where that is
+#                                                in a shape measured; with no
+#                                                og:site_name, the <title> alone
+#                                                (one request; `n` the page's
+#                                                totalHits, the whole locale
+#                                                board; 2026-11-27)
+#     eightfold        pcsx-data branding.companyName, agreeing with
+#                                                the careers page's <title> (or
+#                                                og:title) 'Careers at X'; the
+#                                                page asked with the ref's own
+#                                                group and held to it (`n` is
+#                                                the list's own count;
+#                                                2026-11-27)
+#     amazonjobs       company_name on the rows of the business's sales
+#                                                category, one request (its
+#                                                first page): the employing LEGAL
+#                                                ENTITY, never the business -
+#                                                AWS's rows state five, among them
+#                                                'Amazon.com Services LLC', which
+#                                                retail states too - so proven()
+#                                                holds an AWS board for the owner
+#                                                (`n` is that search's count, the
+#                                                size the door asks apart;
+#                                                2026-11-29)
+#     oracle           the candidate site's own page: og:site_name agreeing
+#                                                with its <title>, the page held
+#                                                to the ref's host and site
+#                                                number by its <base> (`n` the
+#                                                site's own count of jobs; the
+#                                                feed states no employer;
+#                                                2026-11-29)
 #   (lever's page is read as far as the end of its <head> and no further;
-#   ashby and jazzhr also state the employer's website, which proven() holds
-#   to the one on file)
+#   ashby, jazzhr and clearcompany also state the employer's website, which
+#   proven() holds to the one on file)
+#
+#   on a SAMPLE of postings, never the whole board - one type, by the owner's
+#   ruling of 2026-11-27, and judged by its own rule (_workday_proven), never
+#   `stated`
+#     workday          each posting's CXS job detail, hiringOrganization.name:
+#                                                the tenant's company label, a
+#                                                leading internal code in the
+#                                                one shape measured ('LE-1000 ')
+#                                                set aside (workday_name). One
+#                                                search for 'sales', the details
+#                                                of at most WORKDAY_SAMPLED of
+#                                                its postings (`n` the search's
+#                                                total); asked only inside the
+#                                                wiring door's plan, and never
+#                                                in the windows around the
+#                                                owner's Mac's own Workday runs
+#
+#   no name, and the employer's own website instead (_adp, STATES_ITS_WEBSITE)
+#     adp              the cid is opaque and every name-shaped field comes back
+#                      blank to a public caller (CLIENT_NAME ""); the career
+#                      centre's branding answer links the website - the logo's
+#                      link or AdditionalContentPageURL - and on adp alone that
+#                      website is the second check (the owner's ruling of
+#                      2026-11-27, proven)
 #
 #   nowhere, so no probe and no pass
-#     adp              the cid is opaque and every name-shaped field comes back
-#                      blank to a public caller
-#     workday          a name exists per POSTING (hiringOrganization), not per
-#                      board, and one tenant states several ("Veritone, Inc."
-#                      and "Broadbean Technology Limited" on one site). A
-#                      sample of postings cannot say "every name"; not built.
-#     oracle, html     no company on file / a page is not a board
+#     html             a page is not a board
 #
 # WHAT IS NEVER READ AS A NAME, because each of these sits right beside the
 # name and is a different thing: the slug ("snd" is Social News Desk,
@@ -680,6 +1433,13 @@ class PostingGone(ats.AtsError):
     next plan asks again (transient). Never "gone": the board is there."""
 
 
+class WorkdayQuiet(ats.AtsError):
+    """No Workday host was asked (workday_quiet): the Mac's own Workday job is
+    reading, the Mac's clock is inside one of WORKDAY_QUIET's windows around
+    that job's starts, or Workday asked this plan to slow down. A failure of
+    the day (transient): the next plan asks again."""
+
+
 def transient(exc) -> bool:
     """WAS THIS A FAILURE OF THE DAY? True only for a network error, a
     timeout, an HTTP 5xx, an HTTP 429, or a robots.txt that did not answer
@@ -695,7 +1455,7 @@ def transient(exc) -> bool:
     """
     if isinstance(exc, ats.RobotsRefused):
         return getattr(exc, "kind", "disallowed") != "disallowed"
-    if isinstance(exc, (ats.RateLimited, PostingGone)):
+    if isinstance(exc, (ats.RateLimited, PostingGone, WorkdayQuiet)):
         return True
     if isinstance(exc, ats.AtsError):
         return said_transient(str(exc))
@@ -711,6 +1471,8 @@ def _fell_short(out: dict, exc: BaseException, lead: str) -> None:
     `transient` whether it was one of the day, and `how` says it in words."""
     kind, words = _failure(exc)
     out["names"], out["name"], out["stated"], out["site"] = [], None, False, None
+    out["site_stated"] = False
+    out.pop("sample", None)                 # (a Workday sample is a name too)
     out["failed"], out["how"] = kind, f"{lead}: {words}"
     out["transient"] = transient(exc)
 
@@ -1232,6 +1994,28 @@ def _zohorecruit(ref, out: dict) -> None:
         out["how"] = "zohorecruit page states no company name"
 
 
+def _trakstar(ref, out: dict) -> None:
+    # The feed the reader reads states its employer twice, as its channel's
+    # <title> ('Jobs at X') and <description> ('Current open positions at X'),
+    # and X is believed only where the two agree (as gusto's title and heading
+    # are, and pinpoint's) - even for a board with nothing open (Selerix,
+    # Focus School Software, 2026-12-02). A feed that states no one name
+    # names nobody, and then says so: never the slug (focusschoolsoftware is
+    # Focus School Software), never a posting's ad, and never the tenant's
+    # host as a stand-in - it holds the slug by construction, so the desk's
+    # judge() would read a slug equal to the company's domain as an apply
+    # link on the company's own domain. The host is handed over only with a
+    # name. Nothing here asks more than the feed the reader asks: one request.
+    url, name, rows = ats.trakstar_board(ref)
+    out["n"] = len(rows)
+    if not _state(out, [name], "trakstar feed's channel title ('Jobs at X'), agreeing with its "
+                               "description ('Current open positions at X'), stated by the board"):
+        out["how"] = ("trakstar feed states no one employer name (its title and description do not "
+                      "read 'Jobs at X' over 'Current open positions at X')")
+        return
+    out["hosts"] = {host_of(url)}
+
+
 def _comeet(ref, out: dict) -> None:
     # company_name on every row of the list the reader reads; a hosted
     # board's page also states the account's name and the website it gave,
@@ -1336,6 +2120,323 @@ def _jobvite(ref, out: dict) -> None:
     if len({strict(n)[0] for n in out.get("names") or []}) > 1:
         out["how"] += (f" - and they do not agree: the title says \"{_clean(m.group(1))}\" "
                        f"and a posting names another employer")
+
+
+def _trinethire(ref, out: dict) -> None:
+    # The list the reader reads - the board's embed, one request, never
+    # paged, so the whole board - states its employer in ONE place: its
+    # <title>, 'Open Jobs | {Company}', the name the employer registered with
+    # TriNet ('SoundThinking, Inc.', 'Green River Data Group Inc.', 'Codoxo',
+    # 'Polimorphic', measured 2026-11-23 and 11-24). Exactly that prefix is
+    # taken off, the rest unescaped. Nothing else is a name: not the slug in
+    # the ref (5502-fraudscope serves Codoxo, and a made-up slug serves the
+    # same board), not og:site_name (the vendor, 'TriNet Applicant
+    # Tracking'), not a heading. A page that is neither the list nor TriNet's
+    # own 'no open jobs' (measured on two empty boards, 2026-11-24: the same
+    # title, n 0) is an error (ats.trinethire_rows), never a board that names
+    # nobody; every hop is held to the board's own list (ats._trinet_read),
+    # and a page that shows a pager raises, so the list read is the whole
+    # board. Inside the door's plan this is the answer its read had
+    # (ats.trinethire_kept): one request a plan.
+    _url, name, rows = ats.trinethire_board(ref)
+    out["n"] = len(rows)
+    out["hosts"] = {ats.TRINETHIRE_HOST}
+    if not _state(out, [name], "trinethire embed's own <title> ('Open Jobs | ...'), stated by the "
+                               "board's whole list (it is never paged)"):
+        out["how"] = "trinethire embed's <title> names no employer a person could read"
+
+
+def _jobscore(ref, out: dict) -> None:
+    # The feed the reader reads - the board's whole list in one answer, never
+    # paged - states its employer in two fields of its own, and the name is
+    # believed only where they agree: its <subtitle>, the bare name, and its
+    # <title>, 'Careers at ' and the same name (ats.jobscore_name; 'ImageTrend'
+    # and 'Finalsite', 2026-11-23 and 11-24). Nothing else is a name: not
+    # <author><name> ('ImageTrend HR'), not the slug, not any person - the
+    # hiring team is never read (ats.jobscore_feed). A feed that is not this
+    # board's whole list (another board's page as its own, a pager, an entry
+    # that does not read, no entry at all: an empty feed is not measured) is
+    # an error (ats.jobscore_rows), never a board that names nobody. Inside
+    # the door's plan this takes the answer the read had (ats.jobscore_kept):
+    # one request a plan.
+    _url, name, rows = ats.jobscore_board(ref)
+    out["n"] = len(rows)
+    out["hosts"] = {ats.JOBSCORE_HOST}
+    if not name:
+        out["how"] = ("jobscore feed's <subtitle> and <title> do not state one name ('X' and "
+                      "'Careers at X')")
+        return
+    if not _state(out, [name], "jobscore feed's own <subtitle>, agreeing with its <title> "
+                               "('Careers at ...'), stated by the board's whole feed (it is never "
+                               "paged)"):
+        out["how"] = "jobscore feed states its employer in no form a person could read"
+def _clearcompany(ref, out: dict) -> None:
+    # The site states its employer in two places of its own and is believed
+    # only where the two agree, as gusto's title and heading and pinpoint's
+    # feed and page are: the settings' brandFullName, and the hosted page's
+    # <title>, '<brand> - Careers' (an en dash) - 'Clearfield, Inc' and
+    # 'Rehrig Pacific Company', measured 2026-11-23. The hosted page's footer
+    # links the employer's own website (a.cc-home), which proven() holds to
+    # the one on file, as ashby's and jazzhr's. A site whose brand filter
+    # (filterOptions.brand) lists brands states each of them beside its name,
+    # and proven() holds a board to every name it states; one listing more
+    # than one names several companies, which the list does not tell apart (a
+    # row names no brand), so its names are not the whole board's statement
+    # and it is never proven - the door holds it. Never settings.name (the
+    # site's internal label, 'Public - Clearfield, Inc - Career Site'), the
+    # slug, orgId or a tenant label; and never a posting page, which answers
+    # 200 titled 'Careers' for a posting that is gone. The list is read too,
+    # whole (ats.clearcompany_jobs), for `n`. Three requests, every hop held
+    # to the site's own addresses; inside the door's plan this is the answer
+    # its read had (ats.clearcompany_kept).
+    b = ats.clearcompany_board(ref)
+    out["n"] = len(b["rows"])
+    out["hosts"] = {ats.CLEARCOMPANY_HOST}
+    brand, titled = _clean(b["brand"]), _clean(b["page_name"])
+    if not brand or not titled:
+        out["how"] = ("clearcompany site names nobody: no brandFullName in its settings, or a hosted "
+                      "page not titled '<brand> - Careers'")
+        return
+    if brand != titled:
+        out["how"] = ("clearcompany settings (brandFullName) and the hosted page's title do not "
+                      "agree on a name")
+        return
+    brands = list(dict.fromkeys(_clean(x) for x in b["brands"] if _clean(x)))
+    how = "clearcompany brandFullName and the hosted page's <title>, stated by the career site"
+    if len(brands) > 1:
+        how += (f" - and its brand filter lists {len(brands)} brands: one site naming several "
+                f"companies, whose rows name no brand, so no name is the whole board's")
+    elif brands:
+        how += " - and its brand filter lists a brand, stated beside it"
+    if _state(out, [brand] + brands, how, whole=len(brands) <= 1):
+        # (the footer's link as the settings wrote it - '//www.x/' and 'www.x'
+        # name a website too - and _site judges what it names; one that names
+        # no host is none, as ashby's and jazzhr's are)
+        out["site"] = b["home"] if _site(b["home"]) else None
+    else:
+        out["how"] = "clearcompany site names its employer in no form a person could read"
+
+
+# A Phenom search page's <title>, in the shapes measured on the six sites'
+# unfiltered search pages (2026-11-23): Phenom's own (Conduent, Adobe, Fiserv's
+# second title), Fiserv's first, Qualtrics', WEX's and Snowflake's.
+_PHENOM_TITLES = (
+    re.compile(r"Search results \| Find available job openings at (.+)"),
+    re.compile(r"Jobs at (.+)"),
+    re.compile(r"Job Openings at (.+)"),
+    re.compile(r"(.+?) Job Openings: Search Results"),
+    re.compile(r"Job Search \| Explore Careers at (.+)"),
+)
+
+
+def _phenom(ref, out: dict) -> None:
+    # ONE READ OF THE SITE'S UNFILTERED SEARCH PAGE (ats.phenom_site; inside
+    # the door's plan the answer its size gate had, ats.phenom_kept). The site
+    # is on the employer's own host and states its name in its <head>: its
+    # og:site_name ('Conduent', 'Qualtrics', 'WEX', 'Fiserv', 'Adobe'), and
+    # its <title> in one of the shapes measured (_PHENOM_TITLES). Where both
+    # speak they must agree; with no og:site_name the title alone states it
+    # (Snowflake's 'Job Search | Explore Careers at Snowflake'); a page with
+    # neither in a shape measured states nothing, never a guess. NEVER a row's
+    # or a posting's `client` (Conduent's rows name the end clients it serves),
+    # never a posting's companyName (it can be a subsidiary's legal name,
+    # 'Conduent Commercial Solutions, LLC'), never refNum, the host, or
+    # twitter:site (WEX's reads '@Lychee shadow'). `n` is the page's
+    # totalHits: the whole locale board, which the giants gate reads (the
+    # reader's own rows are two searches, wire_found.PARTIAL). NO HOSTS (blind
+    # review of 2026-11-27): judge() reads `hosts` as where apply links point,
+    # and a host holding the company's first label as its own domain, so the
+    # site's own host there - the employer's careers host, which a name that
+    # merely contains theirs also holds (careers.acmegovholdings.example) -
+    # turned a site that names nobody into 'matches'. The host is held to the
+    # website on file by the door (ats.phenom_on_site), never by judge().
+    s = ats.phenom_site(ref)
+    out["n"] = s["total"]
+    out["hosts"] = set()
+    site = _clean(s["site_name"])
+    titled = list(dict.fromkeys(
+        _clean(m.group(1)) for t in s["titles"] for rx in _PHENOM_TITLES
+        for m in [rx.fullmatch(_clean(t))] if m and _clean(m.group(1))))
+    if site and any(t != site for t in titled):
+        other = next(t for t in titled if t != site)
+        out["how"] = (f"phenom search page's og:site_name \"{site}\" and its <title> "
+                      f"(\"{other}\") do not agree on a name")
+        return
+    if len(titled) > 1:
+        out["how"] = "phenom search page has no og:site_name, and its <title>s name more than one"
+        return
+    if not site and not titled:
+        out["how"] = ("phenom search page states no og:site_name and no <title> in a shape "
+                      "measured, so it names nobody")
+        return
+    how = ("phenom og:site_name of the site's search page" + (", agreeing with its <title>" if titled
+                                                              else "")
+           if site else "phenom search page's <title>, in a shape measured (no og:site_name)")
+    if not _state(out, [site or titled[0]], how + ", stated by the career site"):
+        out["how"] = "phenom site names its employer in no form a person could read"
+
+
+_EIGHTFOLD_NAME = re.compile(r"Careers at (\S.*)")
+
+
+def _eightfold(ref, out: dict) -> None:
+    # The careers page the ref names - asked with the ref's own group, and
+    # read only where it still answers as that group with PCSX on
+    # (ats.eightfold_careers: a shared host answers a group it does not know
+    # as another tenant) - states its employer in two places of its own, and
+    # the name is believed only where they agree: its <title>, 'Careers at X'
+    # (or its og:title, the same words), and its pcsx-data's
+    # branding.companyName, X ('UKG', 'Curriculum Associates', 'Aventiv',
+    # 'Eightfold', measured 2026-11-23). Nothing else is a name: not the group
+    # (volkscience.com is Eightfold's), not the host, not the JSON-LD's sameAs,
+    # not a posting's title (the shared host titles every posting 'Careers at
+    # Eightfold'), never a person. `n` is data.count from the list's first
+    # page, the board's own count (an empty board is not measured: it raises).
+    # Two requests; inside the door's plan this is the answer its read had
+    # (ats.eightfold_kept).
+    b = ats.eightfold_identity(ref)
+    out["n"] = b["count"]
+    out["hosts"] = {b["host"]}
+    page = b["page"][:PAGE_MAX]
+    titled = [html_lib.unescape(_clean(t)) for t in _inside(page, _TITLE)]
+    shown = [m.group(1) for m in (_EIGHTFOLD_NAME.fullmatch(_clean(s))
+                                  for s in titled + [_meta(page, "og:title")] if s) if m]
+    brand = _clean(b["brand"])
+    if not brand or not shown:
+        out["how"] = ("eightfold careers page names nobody: no branding.companyName in its "
+                      "pcsx-data, or neither its <title> nor its og:title is 'Careers at ...'")
+        return
+    if any(_clean(s) != brand for s in shown):
+        out["how"] = ("eightfold careers page's title ('Careers at ...') and its pcsx-data "
+                      "branding.companyName do not agree on a name")
+        return
+    if not _state(out, [brand], "eightfold careers page's own <title> ('Careers at ...') and its "
+                                "pcsx-data branding.companyName, stated by the career site"):
+        out["how"] = "eightfold careers page states its employer in no form a person could read"
+
+
+def _amazonjobs(ref, out: dict) -> None:
+    # amazon.jobs lists every Amazon business, and a row's business_category is
+    # what tags it to one (the ref's, the filter the read asks with and every
+    # row is held to). What a row states of its EMPLOYER is company_name, the
+    # employing legal entity: 'Amazon Web Services, Inc.' on 119 of AWS's 127
+    # sales rows and four other entities on the rest, 'Amazon.com Services LLC'
+    # among them - which retail's rows state too (measured 2026-11-29). So the
+    # names stated are every distinct company_name of the first page of the
+    # business's sales category (ats.amazonjobs_identity: one request), `stated`
+    # only where that page is the whole search - and NEVER the ref or the
+    # business tag, which would be a probe that echoes what it was asked with.
+    # proven() needs every name stated to be the company's, so a business whose
+    # rows state another entity is held for the owner with the names quoted.
+    # `hosts` is empty as phenom's is: the host is Amazon's for every business.
+    # `n` is that search's count; the door sizes a PARTIAL kind by its own
+    # question (add_company.board_total), never by `n`, as for workday.
+    b = ats.amazonjobs_identity(ref)
+    out["n"], out["hosts"] = b["hits"], set()
+    if not _state(out, b["names"],
+                  "amazonjobs feed's company_name (the employing legal entity), stated by the rows "
+                  "of the business's sales category" + ("" if b["whole"] else
+                  f"; only the first {b['rows']} of {b['hits']} rows were read, so these may not be "
+                  f"every name the board states"), whole=b["whole"]):
+        out["how"] = "amazon.jobs rows state no company_name in a form a person could read"
+
+
+def _oracle(ref, out: dict) -> None:
+    # THE SITE'S OWN PAGE (ats.oracle_said), one request, and the site's own
+    # count (ats.oracle_total), one more: the feed states no employer (every
+    # row's LegalEmployer, BusinessUnit, Department and Organization are null,
+    # and its organizations facet is an internal label), but the candidate
+    # site's page does, twice, in its <head>: og:site_name ('Oracle') and its
+    # <title> ('Oracle'), believed only where they agree. The page is held to
+    # the ref first (ats.oracle_said): its <base> must state the very site
+    # number and host the ref carries, so a page for another site names
+    # nobody for this one. Never a row's text (an ad names its employer in
+    # prose), the organizations facet, the host, the site number or a
+    # person. `n` is the site's own count of jobs, the whole board (the
+    # reader asks only the sales categories). No hosts, as phenom: the host is
+    # the door's to hold, and the site's own host would turn a page naming
+    # nobody into 'matches'.
+    s = ats.oracle_said(ref)
+    out["n"] = ats.oracle_total(ref)
+    out["hosts"] = set()
+    site = _clean(s["site_name"])
+    titled = list(dict.fromkeys(_clean(t) for t in s["titles"] if _clean(t)))
+    if not site or len(titled) != 1:
+        out["how"] = ("oracle site's page names nobody: no og:site_name, or not exactly one <title>, "
+                      "in its <head>")
+        return
+    if titled[0] != site:
+        out["how"] = (f"oracle site's og:site_name \"{site}\" and its <title> (\"{titled[0]}\") do not "
+                      f"agree on a name")
+        return
+    if not _state(out, [site], "oracle site's own page: its og:site_name, agreeing with its <title>, "
+                               "stated by the candidate site"):
+        out["how"] = "oracle site states its employer in no form a person could read"
+
+
+def _jvx_said(jobs: list, field: str) -> tuple:
+    """(every distinct name a feed's rows give `field`, how many rows give it
+    one): a value that is blank is none."""
+    names, rows = set(), 0
+    for job in jobs:
+        mine = {_clean(v) for v in job.get(field) or ()} - {""}
+        names |= mine
+        rows += bool(mine)
+    return names, rows
+
+
+def _jobvitefeed(ref, out: dict) -> None:
+    # THE FEED IS THE WHOLE BOARD IN ONE ANSWER, so a name it states on EVERY
+    # row is the board's whole statement, and nothing less is. Jobvite's own
+    # field first: <company>, where any row fills it (Absolute's, 'Absolute
+    # Security' on 18 of 18), and then it must be filled on every row. Where
+    # no row fills it (Gigamon's is empty on 26 of 26; Tyler's feed has no
+    # <company> at all), the account's custom company-name field,
+    # company_x0020_name ('Tyler Technologies' on 266 of 266), on every row.
+    # A field empty or missing on a row states nothing (the names are kept
+    # for the desk); rows that name more than one employer, or a company-name
+    # field naming another beside <company>, are every one of those names,
+    # stated - which proven() refuses (measured 2026-11-20 and 2026-11-23).
+    # One request, held to the reader's own path (ats.jobvitefeed_read): the
+    # account's feed and nothing else. NO OTHER FIELD IS READ, a person's
+    # name above all: the parser drops hiring_x0020_manager unread.
+    _account, jobs, rows, _notes = ats.jobvitefeed_read(ref)
+    out["hosts"] = {ats.JOBVITE_FEED_HOST}
+    out["n"] = len(rows)                       # one a job: its copies are its places
+    total = len(jobs)
+    company, company_rows = _jvx_said(jobs, "company")
+    custom, custom_rows = _jvx_said(jobs, "company_x0020_name")
+    own = f"stated by the account's own feed, on every one of its {total} rows ({len(rows)} jobs)"
+    whole = True
+    if company_rows:
+        names = company | custom
+        if company_rows < total:
+            whole, how = False, (f"jobvitefeed <company> names an employer on {company_rows} of "
+                                 f"its {total} rows only, so it is not the whole board's statement")
+        else:
+            how = f"jobvitefeed <company>, {own}"
+            if len(company) > 1:
+                how += " - and they do not agree: its rows name more than one employer"
+            if custom - company:
+                how += (" - and its company-name field (company_x0020_name) names another name "
+                        "beside it")
+    elif custom_rows:
+        names = custom
+        if custom_rows < total:
+            whole, how = False, (f"jobvitefeed company-name field (company_x0020_name) on "
+                                 f"{custom_rows} of its {total} rows only, so it is not the whole "
+                                 f"board's statement (no row fills <company>)")
+        else:
+            how = (f"jobvitefeed company-name field (company_x0020_name), {own} (no row fills "
+                   f"<company>)")
+            if len(custom) > 1:
+                how += " - and they do not agree: its rows name more than one employer"
+    else:
+        out["how"] = ("jobvitefeed: the feed names no employer (no row fills <company> or a "
+                      "company-name field)")
+        return
+    if not _state(out, names, how, whole=whole):
+        out["how"] = "jobvitefeed: the feed names its employer in no form a person could read"
 
 
 # SAP SuccessFactors' Career Site Builder names the site twice on its /search/
@@ -1538,10 +2639,12 @@ def _unify_languages_unpaired(copies: list, shown: list) -> list:
 def _unify_unsaid(url: str, why: str) -> str:
     """Why a Unify copy not said to be in English, showing no posting, is
     the board not read: its words are not ones this reader reads, so it is
-    never called a block or error page it may not be. The reason first: a
-    person reads the first 200 characters (_failure)."""
-    return (f"successfactors posting {url}, not said to be in English, shows no posting, and {why}, "
-            f"so the board is not stated (this reader knows a closed posting's words in English "
+    never called a block or error page it may not be. The reason first and
+    the address after it: a person reads the first 200 characters
+    (_failure), and a percent-encoded French address of about 110 cut the
+    reason off when it came first (review 11's verifier, 2026-11-23)."""
+    return (f"successfactors posting not said to be in English shows no posting, and {why}, so the "
+            f"board is not stated: {url} (this reader knows a closed posting's words in English "
             f"only)")
 
 
@@ -1706,26 +2809,445 @@ def _successfactors_unify(origin: str, out: dict) -> None:
                        "as their hiringOrganization)")
 
 
+# ------------------------------------------- Workday: a sample of its postings
+#
+# THE OWNER'S RULING OF 2026-11-27. Asked "Build a Workday name check that
+# strips the internal code and wires a board only when every job it samples
+# names this company (legal forms like Inc. allowed, as today)?", he chose
+# "Build the name check (Recommended)": "Own Workdays naming only the company
+# get wired. Boards naming a parent or several entities stay in your queue
+# with the names quoted. A few job reads per board from your Mac, only when
+# the door runs, away from its 11:40 pm and 7:10 am Workday runs."
+#
+# WHAT A WORKDAY BOARD STATES, measured that evening (11 requests, three
+# tenants): nothing for the whole board - the search names nobody and has no
+# brand facet - and, on each POSTING's CXS job detail, hiringOrganization.name:
+# the tenant's own company label. "LE-1000 Blackbaud, Inc." and "LE-6065
+# Blackbaud Pacific Pty Ltd" on Blackbaud's own site (an internal legal-entity
+# code in front, one entity per country); "N. Harris Computer Corporation -
+# USA" on Cayenta's site inside Harris's tenant (the PARENT, never Cayenta);
+# "ES Heil" and "AEV" on Terex's general site (short brand codes, never
+# Terex). So a board is judged on a sample, by a rule of its own
+# (_workday_proven), and on no other type does a sample count for anything.
+#
+# THE PROBE (_workday) asks ONE search for 'sales' with a small limit and the
+# details of at most WORKDAY_SAMPLED of the postings it lists, reading only
+# each detail's hiringOrganization.name (ats.workday_sample,
+# ats.workday_hired_by: robots.txt at every hop, the one Workday gate, a 429
+# honoured and never asked again, no redirect, no cache). A refusal - robots.txt
+# closing it, a 401 or 403 - a 404 (what a closed posting answers is not
+# measured), a redirect, and any answer in a shape not measured is an
+# UNREADABLE DETAIL: no more is asked of that board, the names read so far are
+# kept, and the board is held with them quoted. A failure of the day - a 429, a
+# 5xx, the network, robots.txt not answering - withdraws them all and the door
+# asks again on its next plan.
+#
+# ONLY THE DOOR ASKS (workday_sampled, which wire_found.plan opens): every
+# other caller of board_says - the desk's accept, the page belt, a ruling, the
+# embedded finder - gets the answer it always had, "nothing was asked". And
+# NEVER WHILE THE MAC'S OWN WORKDAY JOB READS (workday_quiet, asked at the
+# Workday gate right before every request the plan sends - the size, the
+# read, robots.txt and the probe): not while that job holds its lock
+# (ats.WORKDAY_JOB_LOCK, held by scripts/workday_snapshot.py for as long as
+# it runs), not in WORKDAY_QUIET's windows around its starts on the Mac's own
+# clock (deploy/launchd/com.sledjobs.workday.plist: 23:40 and 07:10, launchd
+# firing on the Mac's local time), and not after Workday answered this plan
+# a 429. There the probe asks nothing and the door skips the board, to be
+# asked again (review of 2026-11-28: the windows alone, on New York's clock,
+# missed the morning read on 6 of 10 mornings, and any zone west of it).
+WORKDAY_SAMPLED = 5         # job details asked of one board, at most
+WORKDAY_QUIET = ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50)))
+WORKDAY_RUNS = "23:40 and 07:10"
+# Workday's internal code in front of a company label, in the one shape
+# measured: capital letters, a dash, digits and one space ("LE-1000 ",
+# "LE-6065 "). Nothing else is ever taken off a label: one in any other shape
+# is kept as written, and then simply fails the name test.
+_WD_CODE = re.compile(r"[A-Z]+-[0-9]+ (?=\S)")
+_WD_DOOR = 0
+_WD_SINCE: float | None = None      # when the door's plan opened (time.monotonic)
+
+
+def workday_name(label) -> str:
+    """A Workday company label as a name: the label as a person reads it
+    (_clean), with its leading internal code taken off where it is in the
+    shape measured ("LE-1000 Blackbaud, Inc." is "Blackbaud, Inc."), and
+    nothing else taken off anything."""
+    text = _clean(label)
+    code = _WD_CODE.match(text)
+    return text[code.end():] if code else text
+
+
+def _mac_now() -> dt.datetime:
+    """The Mac's own wall clock, in its own zone: the clock launchd starts
+    the Workday job on. The selftest freezes it here."""
+    return dt.datetime.now().astimezone()
+
+
+def workday_quiet(now: dt.datetime | None = None) -> str | None:
+    """None when the wiring door may ask a Workday host now; otherwise why
+    not, in words. In this order:
+
+      - Workday answered this plan a 429 (ats._LAST_429, inside the door's
+        plan only): its limit is on the caller, so no Workday host is asked
+        again in the plan, whatever the gate's capped hold says;
+      - the Mac's own Workday job is reading (ats.workday_job_reading: its
+        lock is held), whatever the time - its morning read has run past
+        08:50, and launchd starts a missed run when the Mac wakes. A lock
+        that cannot be asked asks no Workday host;
+      - the Mac's clock is inside a window around the job's starts (a
+        backstop): 23:20 to 00:20 and 06:50 to 07:50 on the Mac's local
+        wall clock, the one launchd fires on, each from its first minute up
+        to, not including, its last. An aware `now` is read on the Mac's
+        clock, a naive one as that clock's own. A clock that cannot be read
+        asks no Workday host at all."""
+    if _WD_DOOR and _WD_SINCE is not None:
+        last = ats._LAST_429.get("workday")
+        if last is not None and last[0] >= _WD_SINCE:
+            return (f"Workday asked us to slow down at {last[1]:%H:%M} (HTTP 429), and its limit "
+                    f"is on the caller, so no Workday host is asked again in this plan")
+    try:
+        if ats.workday_job_reading():
+            return ("the Mac's own Workday read is running (scripts/workday_snapshot.py holds "
+                    f"{ats.WORKDAY_JOB_LOCK.name}), and no other Workday host is asked while it "
+                    f"reads")
+    except Exception as exc:                            # noqa: BLE001
+        return (f"whether the Mac's own Workday read is running could not be told "
+                f"({type(exc).__name__}), so no Workday host is asked")
+    try:
+        when = _mac_now() if now is None else now
+        if when.tzinfo is not None:
+            when = when.astimezone()
+        t = when.time()
+    except Exception as exc:                            # noqa: BLE001
+        return (f"the Mac's clock could not be read ({type(exc).__name__}), so no Workday "
+                f"host is asked")
+    for start, end in WORKDAY_QUIET:
+        inside = start <= t < end if start < end else (t >= start or t < end)
+        if inside:
+            return (f"it is {t:%H:%M} on the Mac's clock, inside {start:%H:%M}-{end:%H:%M}, around "
+                    f"its own Workday read ({WORKDAY_RUNS}, the Mac's local time), when no "
+                    f"Workday host is asked")
+    return None
+
+
+def _workday_may(url: str) -> None:
+    """Asked by the Workday gate right before each request the door's plan
+    sends, after any wait (ats._GATE_MAY): raises WorkdayQuiet to keep it
+    unsent. The size question, the read, robots.txt and the probe alike."""
+    quiet = workday_quiet()
+    if quiet:
+        # (the reason first: a caller that keeps 70 characters of it - the
+        # size question's - keeps why, not the address)
+        raise WorkdayQuiet(f"not asked: {quiet} ({str(url)[:160]})")
+
+
+@contextlib.contextmanager
+def workday_sampled():
+    """Inside it, board_says('workday', ...) asks a board's postings whose they
+    are (_workday); outside it nothing is asked. The wiring door's plan
+    opens it (wire_found.plan), and nothing else: "only when the door runs"
+    (the owner, 2026-11-27). Inside it too: every Workday request is asked of
+    workday_quiet at the gate, after its wait (ats._GATE_MAY); a 429 from any
+    Workday host stops Workday for the rest of the plan; and the reader's
+    first 'sales' reply is the probe's search (ats.workday_kept). Also a
+    decorator."""
+    global _WD_DOOR, _WD_SINCE
+    outer = _WD_DOOR == 0
+    if outer:
+        _WD_SINCE = time.monotonic()
+        ats._GATE_MAY["workday"] = _workday_may
+    _WD_DOOR += 1
+    try:
+        with ats.workday_kept():
+            yield
+    finally:
+        _WD_DOOR -= 1
+        if outer:
+            ats._GATE_MAY.pop("workday", None)
+            _WD_SINCE = None
+
+
+def _sample_words(s: dict) -> str:
+    """What a Workday sample read, for `how` and for every verdict on it: how
+    many postings named an employer, of how many asked, of how many the
+    search lists, and every label quoted as the tenant wrote it."""
+    said = (f'naming {_quoted(s["labels"])}' if s["labels"] else "naming nobody")
+    gone = f'; {s["unread"]}' if s.get("unread") else ""
+    return (f'workday hiringOrganization of a sample of the board\'s postings, never the whole '
+            f'board: {s["named"]} of the {s["asked"]} posting(s) asked - the first {s["listed"]} '
+            f'of the {s["of"]} its "{s["term"]}" search lists - {said}{gone}')
+
+
+def _sampled(out: dict, labels: list, *, total: int, listed: int, asked: int,
+             unread: str | None) -> None:
+    """Record what a SAMPLE of a Workday board's postings named. The only
+    place `sample` is ever set. Never `stated`: a sample is not the whole
+    board's statement, and proven() takes it only by the Workday rule."""
+    distinct = list(dict.fromkeys(labels))
+    names = sorted({workday_name(x) for x in distinct})
+    out["names"], out["name"], out["stated"] = names, (names[0] if names else None), False
+    out["sample"] = {"term": ats.WD_NAME_TERM, "of": total, "listed": listed, "asked": asked,
+                     "named": len(labels), "labels": distinct, "unread": unread}
+    out["how"] = _sample_words(out["sample"])
+
+
+def _workday(ref, out: dict) -> None:
+    # ONLY INSIDE THE DOOR'S PLAN, AND NEVER WHILE THE MAC'S OWN JOB READS.
+    # workday_quiet is asked before each request here, and again by the gate
+    # after its wait, so a window, the job's lock or a 429 that comes
+    # mid-sample stops it there: what was read is withdrawn (of the day).
+    if not _WD_DOOR:
+        out["how"] = ("workday: its identity probe reads a sample of the board's postings and is "
+                      "asked only inside the wiring door's plan (wire_found.py; the owner's ruling "
+                      "of 2026-11-27), so nothing was asked")
+        return
+
+    def may(what: str) -> None:
+        quiet = workday_quiet()
+        if quiet:
+            # (the reason first, as the gate's own words put it: _failure keeps
+            # 200 characters, and with the posting's title before it the
+            # reason was cut mid-word - repair R3, 2026-11-28)
+            raise WorkdayQuiet(f"not asked: {quiet} ({what})")
+    may("the Workday board's search")
+    api, total, rows = ats.workday_sample(ref, WORKDAY_SAMPLED)
+    out["n"] = total
+    rows = rows[:WORKDAY_SAMPLED]
+    labels, unread, asked = [], None, 0
+    for row in rows:
+        title = row["title"][:80]
+        may(f"the Workday posting {title!r}")
+        asked += 1
+        try:
+            label = _clean(ats.workday_hired_by(api, row["path"]))
+        except ats.AtsError as exc:
+            if transient(exc):
+                raise                      # of the day: the whole sample is withdrawn
+            # a refusal or a shape not measured: nothing more is asked of the
+            # board, and it is held with what was read
+            unread = f"the detail of {title!r} could not be read ({_failure(exc)[1]})"
+            break
+        if not label or len(label) > NAME_MAX:
+            unread = f"the detail of {title!r} names no employer a person could read"
+            break
+        labels.append(label)
+    _sampled(out, labels, total=total, listed=len(rows), asked=asked, unread=unread)
+
+
+def _workday_sample(said) -> dict | None:
+    """The sample a Workday answer carries, where it is in the shape _sampled
+    writes - counts that add up, labels as a person reads them, each once,
+    and `names` exactly the labels' names - or None. Never for another type."""
+    if not isinstance(said, dict) or said.get("kind") != "workday":
+        return None
+    s = said.get("sample")
+    if not isinstance(s, dict):
+        return None
+    counts = [s.get(k) for k in ("of", "listed", "asked", "named")]
+    labels, unread = s.get("labels"), s.get("unread")
+    if not all(type(n) is int and n >= 0 for n in counts) \
+            or s.get("term") != ats.WD_NAME_TERM \
+            or not isinstance(labels, list) \
+            or not all(isinstance(x, str) and x and _clean(x) == x and len(x) <= NAME_MAX
+                       for x in labels) \
+            or len(set(labels)) != len(labels) \
+            or not (unread is None or (isinstance(unread, str) and unread.strip())):
+        return None
+    of, listed, asked, named = counts
+    if not (len(labels) <= named <= asked <= listed <= min(of, WORKDAY_SAMPLED)) \
+            or (named > 0) != bool(labels):
+        return None
+    # ONLY THE TWO SHAPES THE PROBE WRITES (review of 2026-11-28): every
+    # posting listed asked and named, or the sample stopped at the one detail
+    # nobody could read. A worklist's sample with a gap in its own counts and
+    # its `unread` blanked - 2 named of 3 asked, 2 asked of 5 listed - is no
+    # sample, and its row is not wired.
+    if not ((unread is None and named == asked == listed)
+            or (unread is not None and asked >= 1 and named == asked - 1)):
+        return None
+    if said.get("names") != sorted({workday_name(x) for x in labels}):
+        return None
+    return s
+
+
+def _holds_name(company: dict, names: list) -> bool:
+    """Does any of these names HOLD this company's own name - the record's, or
+    an also_known_as - as whole words of it? The strict test (strict, _same)
+    read over every run of a name's own words: "Acme Pacific Pty Ltd" holds
+    "Acme", where "Pacme" and "Acmeco" do not. Not a name of theirs (that is
+    _named); a name with theirs inside it, which is a country's arm of the
+    company, a holding company, a longer way of writing it - the board naming
+    something of ours, whose it is a person says. A country on OUR name is
+    still held to (_same): "Esri" does not hold "Esri Canada", the group's bare
+    name being the parent."""
+    aka = company.get("also_known_as")
+    keys = [strict(k) for k in [_clean(company.get("name"))]
+            + ([_clean(a) for a in aka] if isinstance(aka, (list, tuple)) else [])]
+    keys = [k for k in keys if k[0]]
+    for name in names if isinstance(names, list) else []:
+        words = re.findall(r"[^\W_]+", re.sub("[.'`" + chr(0x2019) + "]", "", _clean(name)))
+        for i in range(len(words)):
+            for j in range(i + 1, len(words) + 1):
+                run = strict(" ".join(words[i:j]))
+                if any(_same(run, k) for k in keys):
+                    return True
+    return False
+
+
+def _workday_proven(company: dict, said: dict, s: dict) -> dict:
+    """THE WORKDAY RULE (the owner's ruling of 2026-11-27): a board is this
+    company's only when EVERY posting sampled names it - each name, its
+    internal code set aside, equal to the record's name or an also_known_as
+    by the strict test (_named: legal forms allowed, as today) - all of them
+    ONE Workday company (two labels are two entities, even under one name),
+    at least two postings named (one job is too little to call a board's
+    employer), and no sampled posting's detail unreadable. Anything else is
+    refused with every label quoted and the counts said: a parent's name, a
+    brand code, another entity, too few, a detail nobody could read.
+    `sampled` says which rule judged it; the door wires a Workday board on
+    this rule alone."""
+    ours = _clean(company.get("name"))
+    labels = s["labels"]
+    lead = _sample_words(s)
+    # WHETHER THE SAMPLE NAMES NOBODY OF OURS (repair R4, 2026-11-28, and the
+    # arm follow-up of the second blind verifier, the same night): at least one
+    # posting named an employer, and not one name read is this company's - each
+    # by the strict test (_named, name by name) - nor even HOLDS this company's
+    # name (_holds_name: the record's name or an also_known_as, as whole words
+    # of the label). That is a parent's name on a brand's site (Cayenta-shaped)
+    # and a group's brand codes (Terex-shaped), and the door files it MISMATCH,
+    # as a stated name that is nobody's of ours is on every other type. Two
+    # entities under this company's own name, its name beside a parent's, too
+    # few postings - and a country's arm of it ALONE ("Acme Pacific Pty Ltd" on
+    # every posting, for Acme), or any longer name with theirs inside it - are
+    # the board naming something of ours. An arm of the company is not its
+    # parent, and the red parent warning on it would be false: they stay
+    # `unknown`, and a person says whether the board is theirs. Never a pass.
+    mine = [n for n in said["names"]
+            if _named(company, {"names": [n], "stated": True, "how": lead})["ok"]]
+
+    def no(why: str, name=None) -> dict:
+        return {"ok": False, "sampled": True, "name": name, "why": f"{lead}: {why}",
+                "elsewhere": bool(labels) and not mine
+                and not _holds_name(company, said["names"])}
+    if not labels:
+        return no(f'no sampled posting names an employer, so nothing on the board says it is '
+                  f'"{ours}"')
+    v = _named(company, {"names": said["names"], "stated": True, "how": lead})
+    reasons = [] if v["ok"] else [v["why"]]
+    if v["ok"] and len(labels) > 1:
+        reasons.append(f'the sampled postings name {len(labels)} different Workday companies '
+                       f'({_quoted(labels)}), every one a name of "{ours}"\'s: a board hiring for '
+                       f'several entities is a person\'s call')
+    if s["named"] < 2:
+        few = (f'its "{s["term"]}" search lists {s["of"]} posting(s)' if s["of"] < 2 else
+               f'{s["named"]} of the {s["asked"]} posting(s) asked named one')
+        reasons.append(f"one job is too little to call a board's employer ({few})")
+    if s.get("unread"):
+        reasons.append("not every posting sampled was read, and a posting nobody could read may "
+                       "name anybody")
+    if reasons:
+        return no("; ".join(reasons), v["name"])
+    return {"ok": True, "sampled": True, "name": v["name"], "why": f"{lead}: {v['why']}"}
+
+
+# ADP's own hosts: a link there is the vendor's, never an employer's website
+ADP_OWN_SITES = ("adp.com",)
+
+
+def _adp_website(href) -> str:
+    """The site a link an ADP career centre gives names, as _site reads it
+    ('www.rekor.ai' and '//x/' name one too) - or "" for a link that names no
+    website: another scheme (javascript:, mailto:), an '@' anywhere, no host,
+    or ADP's own host."""
+    h = _clean(href) if isinstance(href, str) else ""
+    if not h or "@" in h:
+        return ""
+    try:
+        scheme = urllib.parse.urlsplit(h).scheme.lower()
+    except ValueError:
+        return ""
+    site = _site(h) if scheme in ("", "http", "https") else ""
+    return "" if any(site == d or site.endswith("." + d) for d in ADP_OWN_SITES) else site
+
+
+def _adp(ref, out: dict) -> None:
+    # ADP STATES NO EMPLOYER NAME, so this probe states none: client-features'
+    # CLIENT_NAME and CLIENT_ID are "" to a public caller, organizationalUnits
+    # is [] on every row read, and recruitment.html is one static shell for
+    # every cid (measured 2026-11-27, four boards). What a career centre DOES
+    # state is the employer's own website, in its branding answer - the logo's
+    # link, or AdditionalContentPageURL (ats.adp_links; Hidden Level, Rekor,
+    # Comtech and Baron Weather, each the website on file) - and that is all
+    # this states: `site`, as the career centre wrote it, and `site_stated`,
+    # only where every such link names ONE website and it is not ADP's own.
+    # Two websites are none, and so is a link naming no host. Never the
+    # welcome text or a location label: prose and site labels are not a board
+    # naming itself ('120 Water, Inc.' is a site label, Zenner's names a
+    # sister company), and the welcome text is never read at all. On adp, and
+    # only there, proven() lets that website be the second check (the owner's
+    # ruling of 2026-11-27; see THE OWNER'S RULING FOR ADP above proven). One
+    # request, the reader's own helper (robots.txt asked, no redirect
+    # followed); `n` is not counted here - the reader pages the board - so it
+    # is marked partial, and no posting opens anywhere but ADP's own host.
+    _url, links = ats.adp_links(ref)
+    out["n_is_partial"] = True
+    sites: dict = {}
+    for where, href in links:
+        site = _adp_website(href)
+        if site:
+            sites.setdefault(site, []).append((where, href))
+    nobody = ("ADP states no employer name to the public (CLIENT_NAME is blank), so the board "
+              "names nobody")
+    if len(sites) == 1:
+        site, said = next(iter(sites.items()))
+        out["site"], out["site_stated"] = said[0][1], True
+        wheres = " and ".join(dict.fromkeys(w for w, _h in said))
+        out["how"] = (f"adp career centre's own branding answer (content-links/career-center) "
+                      f"gives {site} as the employer's website ({wheres}); {nobody}")
+    elif sites:
+        out["how"] = (f"adp career centre links {len(sites)} websites ({', '.join(sorted(sites))}), "
+                      f"so it states no one website as its own; {nobody}")
+    else:
+        out["how"] = ("adp career centre links no website of the employer's (no logo link and no "
+                      "AdditionalContentPageURL naming one" + (", or only ADP's own" if links else "")
+                      + f"); {nobody}")
+
+
 _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "smartrecruiters": _smartrecruiters, "bamboohr": _bamboohr,
            "rippling": _rippling, "jazzhr": _jazzhr, "gem": _gem,
            "gusto": _gusto, "paylocity": _paylocity, "icims": _icims,
            "hirebridge": _hirebridge, "applicantpro": _applicantpro,
            "teamtailor": _teamtailor, "pinpoint": _pinpoint,
-           "zohorecruit": _zohorecruit, "comeet": _comeet, "jobvite": _jobvite,
-           "successfactors": _successfactors}
+           "zohorecruit": _zohorecruit, "comeet": _comeet, "trakstar": _trakstar,
+           "jobvite": _jobvite,
+           "jobvitefeed": _jobvitefeed, "trinethire": _trinethire,
+           "jobscore": _jobscore, "clearcompany": _clearcompany,
+           "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors,
+           "amazonjobs": _amazonjobs,
+           "oracle": _oracle,
+           # (on a sample of its postings, inside the wiring door only, and
+           # judged by its own rule: the owner's ruling of 2026-11-27)
+           "workday": _workday}
 # Every type whose board can state its employer at all - the only types a
 # found board can be proven on. For a caller that wants to say "no probe for
 # this ATS" without making a request to find out.
 NAMES_ITS_EMPLOYER = frozenset(_PROBES) | {"greenhouse", "workable", "jibe",
                                            "ashby", "lever"}
+# The types whose board states no employer name at all and does state the
+# employer's website, with a probe that reads it: adp alone (the owner's
+# ruling of 2026-11-27). NOT in NAMES_ITS_EMPLOYER: nothing here names an
+# employer, and every door that reads that set reads names.
+_SITE_PROBES = {"adp": _adp}
+STATES_ITS_WEBSITE = frozenset(_SITE_PROBES)
 
 
 def board_says(kind: str, ref) -> dict:
     """Ask the board who it belongs to.
 
-    Returns {name, hosts, n, how, names, stated, site, kind, failed,
-    transient, n_is_partial}:
+    Returns {name, hosts, n, how, names, stated, site, site_stated, kind,
+    failed, transient, n_is_partial}:
 
       name    the employer name the board states, or None. Where it states
               several, the alphabetically first - kept for the callers that
@@ -1743,7 +3265,14 @@ def board_says(kind: str, ref) -> dict:
               were read still listed, when only part of the board was read
               (the first page of a jibe site longer than a page).
       site    the employer's own website where the board states one (ashby,
-              jazzhr), else None. proven() holds it to the website on file.
+              jazzhr, clearcompany, adp), else None. proven() holds it to
+              the website on file: on every type but adp only ever to
+              refuse.
+      site_stated
+              True only where the board stated ONE website itself, over the
+              whole board, and states no name - the adp probe, and nothing
+              else, sets it (_adp). On adp, and nowhere else, that website
+              is the second check (the owner's ruling of 2026-11-27, proven).
       kind    the type that was asked, as given.
       failed  None when the board was read; otherwise why it was not, for a
               caller that must act on it: "refused" (robots.txt, 401, 403,
@@ -1759,13 +3288,20 @@ def board_says(kind: str, ref) -> dict:
               True when `n` counts only part of the board: on icims it is
               the first page. Take a board's size from the reader
               (add_company.verify), which pages to the end.
+      sample  workday only, and only where its probe read postings (inside
+              the wiring door's plan): {term, of, listed, asked, named,
+              labels, unread} - the search asked, its total, the postings it
+              listed and asked, how many named an employer, every label as
+              the tenant wrote it, and the first detail nobody could read.
+              `names` are the labels' names (workday_name). Never `stated`;
+              proven() judges it by the Workday rule alone.
 
     NEVER RAISES. A board that cannot be read, or answers in a shape nobody
     recognises, comes back with no name and `how` saying so - and no name is
     never a pass.
     """
     out = {"name": None, "hosts": set(), "n": 0, "how": None,
-           "names": [], "stated": False, "site": None,
+           "names": [], "stated": False, "site": None, "site_stated": False,
            "kind": kind, "failed": None, "transient": False, "n_is_partial": False}
     try:
         if kind == "greenhouse":
@@ -1859,6 +3395,8 @@ def board_says(kind: str, ref) -> dict:
                    "workable account name, stated by the employer")
         elif kind in _PROBES:
             _PROBES[kind](ref, out)
+        elif kind in _SITE_PROBES:
+            _SITE_PROBES[kind](ref, out)
         else:
             out["how"] = f"no identity probe written for {kind}"
     except Exception as exc:                            # noqa: BLE001
@@ -1909,7 +3447,13 @@ def judge(company: dict, said: dict) -> dict:
         near = bool(theirs) and (theirs == ours or theirs in aliases
                                  or theirs in ours or ours in theirs)
         kind = said.get("kind")
-        loosely = (said.get("stated") is not True
+        # (a WORKDAY ANSWER is no older answer, whatever its sample says: the
+        # substring test never read one, and a name on part of a board is held
+        # to the strict test like every name read since 2026-11-18 - it is the
+        # wiring door's alone. By its type, never by its sample's shape: a
+        # sample the stricter shape rule refused was read loosely - review of
+        # 2026-11-28)
+        loosely = ((said.get("stated") is not True and kind != "workday")
                    or (isinstance(kind, str) and kind in _ALWAYS_NAMED))
         if not near:
             verdict = "MISMATCH"
@@ -2036,7 +3580,7 @@ def redirect_tell(c: dict) -> dict | None:
 ATS_HOST = re.compile(
     r"(greenhouse|lever|ashbyhq|workable|bamboohr|myworkday|recruitee|breezy|"
     r"smartrecruiters|applytojob|paylocity|rippling|icims|jobvite|teamtailor|"
-    r"workday|oraclecloud|taleo|successfactors|jazzhr)", re.I)
+    r"trakstar|recruiterbox|workday|oraclecloud|taleo|successfactors|jazzhr)", re.I)
 
 
 def slug_tell(c: dict) -> dict | None:

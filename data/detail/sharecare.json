@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Sharecare Wins 22 Digital Health Awards, Including Four for AskMD, its New AI-Powered Health Navigation App",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.sharecare.com/press-releases/sharecare-wins-22-digital-health-awards-including-four-for-askmd-its-new-ai-powered-health-navigation-app/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "time",
    "first_seen": "2026-11-16",
@@ -98,15 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.sharecare.com/press-releases/sharecare-joins-innovators-network-at-american-heart-association-center-for-health-technology-innovation/"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Sharecare surpasses 1 million hours of home care delivered to Veterans through U.S. Department of Veterans Affairs Community Care Network",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.sharecare.com/press-releases/sharecare-surpasses-1-million-hours-of-home-care-delivered-to-veterans-through-u-s-department-of-veterans-affairs-community-care-network/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sharecare offers AskMD, a platform that reads a user's health history, coverage, and records to generate a personalized health plan. The tool answers health questions in plain language, compares prescription prices, and recommends doctors based on a person's insurance network. It is built for individual consumers as well as for employers and health plans, life sciences and pharma companies, and government agencies funding resident programs.",
+   "For employers and health plans, Sharecare positions AskMD as a front-end navigation layer over existing benefits, programs, and provider networks. The platform is meant to route employees to advocacy, well-being, behavioral health, and chronic condition programs they already have access to. Sharecare describes working with benefits leaders and health plans to map benefits, network, and programs into a single navigation experience."
+  ],
+  "quote": {
+   "text": "Start with your question. End with the right plan.",
+   "url": "https://www.sharecare.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sharecare.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://askmd.sharecare.com/en/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sharecare.com/solutions/for-you",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sharecare.com/solutions/employer",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sharecare.com/",
+    "https://www.sharecare.com/solutions/for-you"
+   ],
+   [
+    "https://www.sharecare.com/solutions/employer"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

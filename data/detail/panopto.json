@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "QR codes that open training videos at the machine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/qr-codes-that-open-training-videos-at-the-machine/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "work instructions: Show every step at the line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/video-work-instructions-show-every-step-at-the-line/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Build a knowledge transfer plan for retiring experts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/build-a-knowledge-transfer-plan-for-retiring-experts/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "11 best LMS platforms for corporate video training in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/top-11-lms-corporate-video-training/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Custom safety training videos vs. off-the-shelf: When to use each",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.panopto.com/blog/custom-safety-training-videos-vs-off-the-shelf-when-to-use-each/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -62,51 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.panopto.com/news/partners-with-te-hiku-media-te-reo-maori-captioning-aotearoa/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Panopto launches new ways to find, study, and use knowledge captured in video",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://www.panopto.com/news/panopto-launches-new-ways-to-find-study-and-use-knowledge-captured-in-video/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Introducing three new ways to get more value from your video library",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.panopto.com/blog/introducing-three-new-ways-to-get-more-value-from-your-video-library/"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "How to choose the right video training solution for manufacturing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.panopto.com/blog/video-training-solution-for-manufacturing/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "New Panopto research: Video-based learning delivers measurable learning gains, and AI is making it easier for students to access",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.panopto.com/news/new-panopto-research-video-based-learning/"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "training software for insurance: How to choose (and where it fits with your LMS)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.panopto.com/blog/video-training-software-insurance/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Panopto sells a video knowledge platform that captures, organizes, and makes searchable recorded audio and video for classrooms, lecture halls, training rooms, and fieldwork. The platform is extended through add-ons including AI Video Studio, which turns slides, PDFs, or text prompts into avatar-narrated video published directly to a Panopto library. Access AI adds automatic summaries, smart chapters, and multilingual captions across a customer's existing video library.",
+   "Customers named on the company's site include universities such as the University of Pennsylvania and the University of Washington alongside businesses like Qualcomm and Toyoda Iron Works. Panopto frames its outcomes around improved student learning in higher education as well as training and onboarding gains for enterprise teams."
+  ],
+  "quote": {
+   "text": "Panopto is the video knowledge platform for organizations where knowledge matters\u2014classrooms, lecture halls, training rooms, and in the field.",
+   "url": "https://www.panopto.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.panopto.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.panopto.com/platform/add-ons/ai-video-studio/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.panopto.com/platform/add-ons/access-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.panopto.com/platform/add-ons/connect/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.panopto.com",
+    "https://www.panopto.com/platform/add-ons/ai-video-studio/",
+    "https://www.panopto.com/platform/add-ons/access-ai/"
+   ],
+   [
+    "https://www.panopto.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

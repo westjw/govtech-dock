@@ -1,7 +1,61 @@
 {
  "news": [
   {
-   "date": "2026-10-30",
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Referral Management in Minga, Because Every Referral Deserves the Full Story",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://minga.io/blog/referral-management-now-in-minga/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Classroom-Managed Behavior Now in Minga! Why the Small Stuff Matters and How to Document It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://minga.io/blog/classroom-managed-behavior/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Why Behavior Referrals Break Down, and How to Close the Loop on Office-Managed Behavior",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://minga.io/blog/office-managed-behavior-referral-loop/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Student Device Policies for K-12 Schools Are Shifting: Where Things Stand and What It Means for Digital Hall Passes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://minga.io/blog/student-device-policies-for-k-12-schools-digital-hall-passes/"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "RTI Scheduler and Minga: Building the Future of Intervention & Enrichment, Together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://minga.io/blog/rti-scheduler-and-minga/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "Product Updates: Coming to Minga in 2027",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://minga.io/blog/product-updates-coming-to-minga-in-2027/"
+  },
+  {
+   "date": "2026-10-28",
    "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Minga Named one of the Best Workplaces in British Columbia 2026",
@@ -38,7 +92,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "How to Recognize a Student Without Losing the Room",
    "kind": "press",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://support.minga.io/en/articles/14479385-customize-your-school-settings"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Minga Earns 1EdTech Data Privacy Certification for Student Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://minga.io/blog/minga-earns-1edtech-data-privacy-certification-for-student-safety/"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Set Up Your Bell Schedule in Minga",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://support.minga.io/en/articles/13622775-set-up-your-bell-schedule-in-minga"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "What Your Tardy Dashboard Should Show You Every Morning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://minga.io/blog/what-your-tardy-dashboard-should-show-you/"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Introducing Minga Insights, Because You Deserve to See the Whole Picture",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://minga.io/blog/introducing-minga-insights/"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Keeping Every Parent in the Loop, Without Lifting a Finger",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://minga.io/blog/keeping-every-parent-in-the-loop-without-lifting-a-finger/"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Flex Periods Only Work If Every Student Actually Shows Up Somewhere Meaningful",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://minga.io/blog/flex-periods-every-student-shows-up-somewhere-meaningful/"
   }
  ],
  "profile": {

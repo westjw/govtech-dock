@@ -1,6 +1,7 @@
 """Land a conference-site read: dates, city, and a directory url. --write to land.
 
     python3 scripts/apply_conference_reads.py --in reads.json [--write]
+    python3 scripts/apply_conference_reads.py --in reads.json --strict --require-check --unattended
 
 A read may also carry `held_dates` (with `held_dates_source` and
 `held_confidence`): the dates of the edition its floor was read at, for a row
@@ -32,6 +33,40 @@ FOUR REFUSALS, and each one is a way this has gone wrong before:
 
   NOTHING OVERWRITES A FIND WITH A BLANK. A row that already carries an
   exhibitor_url keeps it unless this read confirmed a different one.
+
+EVERY REFUSAL IS COUNTED (the weekly scrub's round 4, 2026-12-17). A read the
+door could not use used to vanish: a low-confidence date, a tag the catalogue
+does not hold and a file with no "events" list all printed nothing, and an
+entry with no tag crashed the run halfway through its lines. Each is now a
+line and a count, and --strict exits 1 when the count is not zero, so a
+script that hands reads over learns the door said no. A tag read twice lands
+its LAST read, as it always did by hand; the earlier one is counted refused.
+
+A ROW HELD FOR THE OWNER IS NEVER OVERWRITTEN. A dates_note carrying "Held for
+owner" (CJJ 2026's, 2026-12-15, sits after a "read ... -" prefix, so the
+words are looked for anywhere in it) keeps its dates, note and city whatever
+a read says; only a person's ruling moves it.
+
+THE UNATTENDED RULES. The weekly scrub runs on GitHub with nobody watching and
+always passes --require-check and --unattended; a hand read passes neither
+until the owner says the rules apply to everyone (his question G1.4):
+
+  --require-check  a date, an "unannounced", a held edition's date and a city
+                   land only when `date_check` - the second reader's answer,
+                   checked by code - says "confirmed" and repeats the very
+                   same string.
+  --unattended     dates in the catalogue's own form ("Month D-D, YYYY", the
+                   month in full) and never a range that runs backwards; a
+                   next edition only after the one on file and not already
+                   over (a dry run once landed "February 21-24, 2026" over
+                   October 3-6, 2026); "unannounced" never on a row whose
+                   dates are still ahead; a held edition's dates only once it
+                   has begun; a city only as "City, ST" (city_form).
+                   `--today` is the day these are judged against.
+
+--report FILE writes the counts and each refused tag with a short reason code,
+so the caller can drop what was refused and compare the totals with what it
+handed over. It holds tags and codes, never a page's words.
 """
 from __future__ import annotations
 
@@ -53,6 +88,77 @@ _MONTH = ("(?:January|February|March|April|May|June|July|August|September|Octobe
           "|November|December)")
 # "June 14-17, 2026", "September 30 - October 3, 2026", "June 14, 2026"
 CANON_DATES = re.compile(rf"{_MONTH} \d{{1,2}}(?:\s*[-\u2013\u2014]\s*(?:{_MONTH} )?\d{{1,2}})?, \d{{4}}")
+# the same form with its parts named, to read a span's two ends
+_SPAN = re.compile(rf"(?P<m1>{_MONTH}) (?P<d1>\d{{1,2}})(?:\s*[-\u2013\u2014]\s*"
+                   rf"(?:(?P<m2>{_MONTH}) )?(?P<d2>\d{{1,2}}))?, (?P<y>\d{{4}})")
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December")
+KNOWN_CONF = GOOD_DATE + ("unannounced", "unreadable")
+# THE CATALOGUE'S CITY, "City, ST": a place of letters (St. Louis, Coeur d'Alene,
+# Winston-Salem) and a US state's, DC's, a territory's or a Canadian province's code.
+# Under --unattended nothing else is written: a model's words after a comma once rode
+# into the public catalogue as the city (round-4 review of the weekly scrub).
+REGIONS = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+    "PR": "Puerto Rico", "GU": "Guam", "VI": "Virgin Islands",
+    "AB": "Alberta", "BC": "British Columbia", "MB": "Manitoba", "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador", "NS": "Nova Scotia", "NT": "Northwest Territories",
+    "NU": "Nunavut", "ON": "Ontario", "PE": "Prince Edward Island", "QC": "Quebec",
+    "SK": "Saskatchewan", "YT": "Yukon"}
+_CITY = re.compile(r"(?P<place>[A-Z][A-Za-z.'\- ]{0,38}[A-Za-z.]), (?P<region>[A-Z]{2})")
+
+
+def city_form(city) -> bool:
+    """Is `city` written "City, ST", with ST one of REGIONS?"""
+    m = _CITY.fullmatch(str(city or "").strip())
+    return bool(m) and m.group("region") in REGIONS
+
+
+def span(text: str) -> tuple[dt.date, dt.date] | None:
+    """The first and last day of a "Month D-D, YYYY" string, or None when the
+    string is not in that form, names a day the month does not have, or runs
+    backwards ("October 3 - September 30, 2099" is not a range)."""
+    m = _SPAN.fullmatch(str(text or "").strip())
+    if not m:
+        return None
+    y = int(m.group("y"))
+    m1 = _MONTHS.index(m.group("m1")) + 1
+    m2 = _MONTHS.index(m.group("m2")) + 1 if m.group("m2") else m1
+    try:
+        start = dt.date(y, m1, int(m.group("d1")))
+        end = dt.date(y, m2, int(m.group("d2") or m.group("d1")))
+    except ValueError:
+        return None
+    return (start, end) if end >= start else None
+
+
+def _end_on_file(c: dict) -> dt.date | None:
+    """The last day of the edition on file: its span's end when the string is
+    in the catalogue's form, else its first day."""
+    s = span(c.get("dates") or "")
+    return s[1] if s else conference_dates.parsed(c.get("dates") or "")
+
+
+def held_for_owner(c: dict) -> bool:
+    """A person holds this row's dates (a "Held for owner" dates_note)."""
+    return "held for owner" in str(c.get("dates_note") or "").lower()
+
+
+def _checked(r: dict, field: str, value) -> bool:
+    """The second reader's answer, checked by code, confirms this very string."""
+    chk = r.get("date_check")
+    return (isinstance(chk, dict) and chk.get("verdict") == "confirmed"
+            and bool(value) and str(chk.get(field) or "").strip() == str(value).strip())
 
 
 def _unread_note(c: dict) -> bool:
@@ -78,37 +184,119 @@ def _ruled_not_a_floor(tag: str | None) -> bool:
     return d.get("found") is False and str(d.get("why") or "").startswith("reader:")
 
 
-def main() -> int:
+def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True)
     ap.add_argument("--write", action="store_true")
-    a = ap.parse_args()
-    today = dt.date.today().isoformat()
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 when any read or field is refused")
+    ap.add_argument("--require-check", action="store_true",
+                    help="dates, unannounced, held dates and a city need date_check confirmed")
+    ap.add_argument("--unattended", action="store_true",
+                    help="the scrub's rules: canonical, after the edition on file, not over")
+    ap.add_argument("--today", default="", help="YYYY-MM-DD the rules are judged against")
+    ap.add_argument("--report", default="", help="write counts and refused tags here")
+    a = ap.parse_args(argv)
+    now = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    today = now.isoformat()
 
     reads = json.loads(pathlib.Path(a.src).read_text())
+    refused: list[dict] = []           # {tag, why}: what the door said no to
+    lines: list[str] = []
+    dated = placed = floors = skipped = disputed = 0
+    unann = unread = held_n = same = 0
+
+    def no(tag, why: str, line: str) -> None:
+        nonlocal skipped
+        skipped += 1
+        refused.append({"tag": str(tag or "")[:120], "why": why})
+        lines.append(f"  {str(tag or '(no tag)')[:38]:38} {line}")
+
     if isinstance(reads, dict):
-        reads = reads.get("events", reads)
-    by_tag = {r["tag"]: r for r in reads}
+        if not isinstance(reads.get("events"), list):
+            no("", "no_events_list", 'REFUSED - the file holds no "events" list')
+            reads = []
+        else:
+            reads = reads["events"]
+    elif not isinstance(reads, list):
+        no("", "not_a_list", "REFUSED - the file is not a list of reads")
+        reads = []
 
     path = DATA / "conferences.json"
     doc = json.loads(path.read_text())
     rows = doc.get("conferences", doc) if isinstance(doc, dict) else doc
+    known = {c.get("event_tag") for c in rows if c.get("event_tag")}
 
-    dated = placed = floors = skipped = disputed = 0
-    lines: list[str] = []
+    by_tag: dict = {}
+    for i, r in enumerate(reads):
+        if not isinstance(r, dict):
+            no("", "not_a_read", f"REFUSED - entry {i + 1} is not a read")
+        elif not isinstance(r.get("tag"), str) or not r["tag"].strip():
+            no("", "no_tag", f"REFUSED - entry {i + 1} names no tag")
+        elif r["tag"] not in known:
+            no(r["tag"], "unknown_tag", "REFUSED - not a tag in the catalogue")
+        elif r["tag"] in by_tag:
+            # THE LAST READ OF A TAG STANDS, as it always did by hand (a corrected read
+            # appended after the first); the earlier one is counted, so --strict says no
+            no(r["tag"], "second_read", "REFUSED - an earlier read of a tag read twice; the last stands")
+            by_tag[r["tag"]] = r
+        else:
+            by_tag[r["tag"]] = r
+
     for c in rows:
         r = by_tag.get(c.get("event_tag"))
         if not r:
             continue
+        tag = c["event_tag"]
         what = []
         conf = str(r.get("dates_confidence") or "").lower()
+
+        def say_no(why: str, line: str) -> None:
+            nonlocal skipped
+            skipped += 1
+            refused.append({"tag": tag[:120], "why": why})
+            what.append(line)
+
+        dates_side = bool(r.get("dates") or conf or r.get("held_dates") or r.get("city"))
+        if dates_side and held_for_owner(c):
+            # NOTHING A READ SAYS MOVES A ROW A PERSON IS HOLDING. Its dates,
+            # note and city wait for the ruling; a directory read still lands.
+            say_no("held_for_owner", "dates REFUSED - the row is held for the owner")
+            r = {k: v for k, v in r.items() if k in ("tag", "directory_url", "check",
+                                                      "names_visible")}
+            conf = ""
+
+        # THE UNATTENDED RULES, asked before anything moves (see the docstring)
+        if r.get("dates") and conf in GOOD_DATE and r.get("dates_source"):
+            s = span(r["dates"]) if a.unattended else None
+            if a.require_check and not _checked(r, "dates", r["dates"]):
+                say_no("not_checked", "dates REFUSED - no second reader confirmed this string")
+                r = {**r, "dates": None}
+            elif a.unattended and not s:
+                say_no("not_canonical", f"dates REFUSED - {r['dates']!r} is not written "
+                                        f"\"Month D-D, YYYY\" with the month in full, or runs backwards")
+                r = {**r, "dates": None}
+            elif a.unattended and _end_on_file(c) and s[0] <= _end_on_file(c):
+                say_no("not_after_on_file", f"dates REFUSED - {r['dates']!r} is not after the "
+                                            f"edition on file")
+                r = {**r, "dates": None}
+            elif a.unattended and s[1] < now:
+                say_no("already_over", f"dates REFUSED - {r['dates']!r} is already over")
+                r = {**r, "dates": None}
+        if conf == "unannounced":
+            if a.require_check and not _checked(r, "dates", "unannounced"):
+                say_no("not_checked", "unannounced REFUSED - no second reader confirmed it")
+                conf = ""
+            elif a.unattended and _end_on_file(c) and _end_on_file(c) >= now:
+                say_no("still_ahead", "unannounced REFUSED - the row's dates are still ahead")
+                conf = ""
 
         new_edition = False
         if r.get("dates") and conf in GOOD_DATE and r.get("dates_source"):
             if c.get("dates") != r["dates"]:
                 was = conference_dates.parsed(c.get("dates") or "")
-                now = conference_dates.parsed(r["dates"])
-                new_edition = bool(was and now and was.year != now.year)
+                now_d = conference_dates.parsed(r["dates"])
+                new_edition = bool(was and now_d and was.year != now_d.year)
                 c["dates"] = r["dates"]
                 # A DATE READ OFF THEIR PAGE ANSWERS THE NOTE. "No next edition
                 # announced" left beside the date it was waiting for says both.
@@ -145,15 +333,16 @@ def main() -> int:
                 # row said both. A note about some other thing stays.
                 if _unread_note(c):
                     c.pop("dates_note", None)
+                same += 1
                 what.append("dates confirmed as on file")
         elif r.get("dates") and not r.get("dates_source"):
-            skipped += 1
-            what.append("dates REFUSED - no source url")
+            say_no("no_source", "dates REFUSED - no source url")
         elif conf == "unreadable":
             # Recorded so the next run does not re-spend the fetch, and so the
             # row says WHY it is still blank rather than looking unattempted.
             c["dates_note"] = (f"read {today}: could not read a next-edition "
                                f"date - {str(r.get('note') or r.get('directory_note') or '')[:160]}")
+            unread += 1
             what.append("unreadable, noted")
         elif conf == "unannounced":
             # THE SITE READ FINE AND SAYS NOTHING ABOUT A NEXT EDITION. The
@@ -163,7 +352,15 @@ def main() -> int:
             c["dates_note"] = (f"read {today}: no next edition announced on the "
                                f"organisation's site - {str(r.get('note') or '')[:160]}")
             c["dates_checked_on"] = today
+            unann += 1
             what.append("unannounced, noted")
+        elif r.get("dates") and conf not in GOOD_DATE:
+            # A LOW OR UNNAMED CONFIDENCE IS A REFUSAL, NOT A SILENCE: it used
+            # to print nothing, and the reads handed over did not add up.
+            say_no("low_confidence", f"dates REFUSED - confidence {conf or 'none'!r} is not "
+                                     f"high or medium")
+        elif conf and conf not in KNOWN_CONF:
+            say_no("low_confidence", f"dates REFUSED - confidence {conf!r} is not one the door knows")
 
         # THE EDITION THE FLOOR WAS READ AT (2026-10-28). A chapter row is
         # promoted with no dates, and an "unannounced" read answers the next
@@ -175,43 +372,54 @@ def main() -> int:
             hp = conference_dates.parsed(r["held_dates"])
             ty = re.search(r"(20\d\d)\s*$", str(c.get("event_tag") or ""))
             hsrc = r.get("held_dates_source") or r.get("dates_source")
+            hs = span(r["held_dates"])
             if not hsrc:
-                skipped += 1
-                what.append("held_dates REFUSED - no source url")
+                say_no("no_source", "held_dates REFUSED - no source url")
             elif str(r.get("held_confidence") or "").lower() not in GOOD_DATE:
                 # its OWN confidence: a high next-edition confidence on dates
                 # that did not land once let a low held read through (review)
-                skipped += 1
-                what.append("held_dates REFUSED - held_confidence is not high or medium")
+                say_no("low_confidence", "held_dates REFUSED - held_confidence is not high or medium")
             elif not CANON_DATES.fullmatch(str(r["held_dates"]).strip()):
                 # the catalogue's own form, which the app's calRange reads; an
                 # "Aug. 30 - Sept. 2" the static page read and the app did not
                 # put one edition in two groups (review)
-                skipped += 1
-                what.append(f"held_dates REFUSED - {r['held_dates']!r} is not written "
-                            f"\"Month D-D, YYYY\" with the month in full")
+                say_no("not_canonical", f"held_dates REFUSED - {r['held_dates']!r} is not written "
+                                        f"\"Month D-D, YYYY\" with the month in full")
             elif not hp or (ty and hp.year != int(ty.group(1))):
-                skipped += 1
-                what.append(f"held_dates REFUSED - {r['held_dates']!r} is not the tag's edition")
+                say_no("not_the_tags_edition", f"held_dates REFUSED - {r['held_dates']!r} is not "
+                                               f"the tag's edition")
+            elif a.require_check and not _checked(r, "held_dates", r["held_dates"]):
+                say_no("not_checked", "held_dates REFUSED - no second reader confirmed this string")
+            elif a.unattended and (not hs or hs[0] > now):
+                say_no("not_begun", f"held_dates REFUSED - {r['held_dates']!r} runs backwards "
+                                    f"or has not begun")
             elif c.get("held_dates") != r["held_dates"]:
                 c["held_dates"] = r["held_dates"]
                 c["held_dates_source"] = hsrc
+                held_n += 1
                 what.append(f"held_dates={r['held_dates']!r}")
 
+        city = r.get("city")
+        if city and a.require_check and not _checked(r, "city", city):
+            say_no("not_checked", "city REFUSED - no second reader gave the same city")
+            city = None
+        elif city and a.unattended and not city_form(city):
+            say_no("city_form", 'city REFUSED - not written "City, ST" with a state or province code')
+            city = None
         if new_edition:
             # A NEW EDITION IS SOMEWHERE ELSE. The city on file is where the
             # edition that ended was held; kept beside next year's dates it
             # says ASBO 2027 is in Pittsburgh when its own page says Phoenix.
             # The read's city is the new edition's, and a read that names none
             # leaves the row with none rather than with last year's.
-            if c.get("city") != (r.get("city") or None):
-                c["city"] = r.get("city") or None
+            if c.get("city") != (city or None):
+                c["city"] = city or None
                 placed += 1
                 what.append(f"city={c['city']!r} (the new edition's)")
-        elif r.get("city") and not c.get("city"):
-            c["city"] = r["city"]
+        elif city and not c.get("city"):
+            c["city"] = city
             placed += 1
-            what.append(f"city={r['city']!r}")
+            what.append(f"city={city!r}")
 
         chk = (r.get("check") or {}).get("verdict")
         n = (r.get("check") or {}).get("names_seen") or r.get("names_visible")
@@ -260,18 +468,29 @@ def main() -> int:
                 what.append(f"SECOND FLOOR ({n} names) - queued against the "
                             f"one on file")
         elif r.get("directory_url") and chk != "confirmed":
-            skipped += 1
-            what.append(f"directory REFUSED - second reader said {chk!r}")
+            say_no("directory_unconfirmed", f"directory REFUSED - second reader said {chk!r}")
 
         if what:
-            lines.append(f"  {c['event_tag'][:38]:38} {'; '.join(what)}")
+            lines.append(f"  {tag[:38]:38} {'; '.join(what)}")
 
     print(f"{len(reads)} read(s) against the catalogue")
     print("\n".join(lines))
     print(f"\n  {dated} date(s), {placed} city(ies), {floors} exhibitor "
           f"directory(ies), {disputed} queued against a url on file, "
           f"{skipped} field(s) refused")
+    print(f"  {unann} unannounced, {unread} unreadable, {held_n} held edition date(s), "
+          f"{same} confirmed as on file")
 
+    if a.report:
+        pathlib.Path(a.report).write_text(json.dumps({
+            "reads": len(reads), "dated": dated, "placed": placed, "floors": floors,
+            "disputed": disputed, "refused": skipped, "unannounced": unann,
+            "unreadable": unread, "held_dates": held_n, "confirmed": same,
+            "refusals": refused}, indent=1) + "\n")
+
+    if a.strict and skipped:
+        print(f"\n  REFUSED {skipped} field(s) under --strict; nothing written.")
+        return 1
     if not a.write:
         print("\n  LOOKED ONLY. --write to land it.")
         return 0

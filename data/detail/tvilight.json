@@ -1,0 +1,130 @@
+{
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smart Port and Terminal Lighting: Why Precision Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/smart-port-and-terminal-lighting-why-precision-matters/"
+  },
+  {
+   "date": "2025-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LoRaWAN Risks in Smart Street Lighting: Why Cities Are Cautious",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/lorawan-risks-in-smart-street-lighting-why-cities-are-cautious/"
+  },
+  {
+   "date": "2024-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "GEWISS announces acquisition of TVILIGHT",
+   "kind": "funding",
+   "kind_rule": "acquisition of",
+   "url": "https://tvilight.com/gewiss-announces-acquisition-of-tvilight/"
+  },
+  {
+   "date": "2024-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smart Street Lighting \u2013 0-10V versus DALI D4i",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/smart-street-lighting-0-10v-versus-dali-d4i/"
+  },
+  {
+   "date": "2024-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Enhancing Urban Security and Quality of Life with Smart Street Lighting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/enhancing-urban-security-and-quality-of-life-with-smart-street-lighting/"
+  },
+  {
+   "date": "2024-05-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top 5 Reasons for Smart Street Lighting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/top-5-reasons-for-smart-street-lighting/"
+  },
+  {
+   "date": "2024-02-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smart Street Lighting for Residential Areas: Safety & Savings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/smart-street-lighting-for-residential-areas/"
+  },
+  {
+   "date": "2023-01-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smart Street Lighting \u2013 NEMA vs Zhaga",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/smart-street-lighting-nema-vs-zhaga/"
+  },
+  {
+   "date": "2022-08-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is a Smart Street Light? How It Works, Sensors & ROI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/what-is-a-smart-street-light/"
+  },
+  {
+   "date": "2022-01-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smart Street Light ROI: Save 80% on Energy & 50% on Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tvilight.com/why-invest-in-smart-street-lights/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Tvilight specialises in smart city lighting control solutions, including sensors, connected lighting controls, and management software, built on an open platform with Open API for Smart City and IoT integration. The company offers a flexible lighting control solution that works with any kind of street light regardless of manufacturer, letting cities choose luminaires from any supplier while controlling them from one dashboard. Its software product, CityManager, is a TALQ-certified smart city application that gives full command over public lighting infrastructure and allows monitoring and control of individual or grouped street lights remotely.",
+   "The system also provides maintenance tools such as citywide fault alerts and energy usage insight to help optimize lighting infrastructure. Street light controllers are offered in both Zhaga and NEMA variants so luminaire manufacturers can integrate them into their lamps."
+  ],
+  "quote": {
+   "text": "TVILIGHT is a European market leader in smart city lighting control solutions, specialising in sensors, connected lighting controls, and management software.",
+   "url": "https://tvilight.com"
+  },
+  "sources": [
+   {
+    "url": "https://tvilight.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tvilight.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tvilight.com/products/smart-city-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tvilight.com",
+    "https://tvilight.com/products/smart-city-software/"
+   ],
+   [
+    "https://tvilight.com/products/smart-city-software/",
+    "https://tvilight.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "news": [
+  {
+   "date": "2026-09-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your Radio System Is Working. But Are All Your Two-Way Radios?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/your-radio-system-is-working-but-are-all-your-two-way-radios/"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "LocusUSA Brings DiagnostX to APCO 2026: A Smarter Approach to Proactive Radio Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/locususa-brings-diagnostx-to-apco-2026-a-smarter-approach-to-proactive-radio-maintenance/"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When Coverage Isn\u2019t Enough",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/when-coverage-isnt-enough/"
+  },
+  {
+   "date": "2026-03-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Most Radio Failures Start Quietly. See How Agencies Are Catching Them at APCO 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/most-radio-failures-start-quietly-see-how-agencies-are-catching-them-at-apco-2026/"
+  },
+  {
+   "date": "2025-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Keep Your Two-Way Radios Ready When Seconds Count",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/how-to-keep-your-two-way-radios-ready-when-seconds-count/"
+  },
+  {
+   "date": "2025-05-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Remote Radio Diagnostics Prevent Catastrophic Communication Failures",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://locususa.com/remote-radio-diagnostics-prevent-catastrophic-communication-failures/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "LocusUSA delivers radio frequency diagnostics and analysis for public safety and military agencies. Its patented product, DiagnostX, is described as the only over-the-air system that measures two-way radio alignment and performance in real time without interrupting service. The system gives agencies continuous, real-time visibility into subscriber radio health so radios needing service can be identified before they impact operations.",
+   "A case study details Cobb County's Department of Public Safety, which has 5,000 radios on its land mobile radio system, using DiagnostX to pinpoint radios in jeopardy of failure. That department reported that DiagnostX revealed the problem was with individual radios rather than the overall radio system."
+  ],
+  "quote": {
+   "text": "DiagnostX provides continuous, real-time visibility into subscriber radio health, giving agencies the insight needed to identify radios that require service before they impact operations.",
+   "url": "https://locususa.com"
+  },
+  "sources": [
+   {
+    "url": "https://locususa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://locususa.com/case-study/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://locususa.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://locususa.com/about/",
+    "https://locususa.com"
+   ],
+   [
+    "https://locususa.com/case-study/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

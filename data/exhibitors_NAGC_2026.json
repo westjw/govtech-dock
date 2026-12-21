@@ -1,0 +1,132 @@
+{
+ "event_tag": "NAGC 2026",
+ "conference": "NAGC",
+ "found": true,
+ "source_url": "https://nagc.com/page/2026communicationsschool",
+ "source_note": "Read on 2026-12-16 by Claude in the desktop app's built-in browser (the crawler gets 403) from the NAGC 2026 Communications School page (49th, May 11-13, 2026, Greater Palm Springs), 'Thank You 2026 Communications School Sponsors' and '... Exhibitors'. Logos only: each name is read from its logo's file name and the site it links. 16 name(s), 13 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "3CMA",
+   "website": "https://3cma.org/"
+  },
+  {
+   "name": "9 Rooftops",
+   "website": "https://www.9rooftops.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: creative/advertising agency for brand strategy, campaigns and content. Services, not a product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: creative/advertising agency for brand strategy, campaigns and content. Services, not a product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Adobe",
+   "website": "https://www.adobe.com/"
+  },
+  {
+   "name": "American University School of Communication",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: University school / degree programme sponsoring a communications event.",
+   "read": {
+    "verdict": "supplier",
+    "why": "University school / degree programme sponsoring a communications event.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Canva",
+   "website": "https://www.canva.com/solutions/government/"
+  },
+  {
+   "name": "Cision",
+   "website": "https://www.cision.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells PR software (media monitoring, distribution, media database SaaS) used by government communications offices. Sponsoring NAGC.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells PR software (media monitoring, distribution, media database SaaS) used by government communications offices. Sponsoring NAGC.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "FlashVote",
+   "website": "https://www.flashvote.com/"
+  },
+  {
+   "name": "GHD Digital",
+   "website": "https://www.govstack.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Linked site govstack.com. GHD Digital makes GovStack, a CMS, forms and citizen-portal platform for local government websites.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Linked site govstack.com. GHD Digital makes GovStack, a CMS, forms and citizen-portal platform for local government websites.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Granicus",
+   "website": null
+  },
+  {
+   "name": "GraphTech",
+   "website": "https://thinkgraphtech.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site (graphtechmarketing.com): Harrisburg PA marketing execution, print and promo firm. Services.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site (graphtechmarketing.com): Harrisburg PA marketing execution, print and promo firm. Services.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Orlo",
+   "website": "https://orlo.tech/us/"
+  },
+  {
+   "name": "Pantheon",
+   "website": "https://pantheon.io/"
+  },
+  {
+   "name": "Polimorphic",
+   "website": "https://www.polimorphic.com/"
+  },
+  {
+   "name": "Social News Desk",
+   "website": "https://www.socialnewsdesk.com/"
+  },
+  {
+   "name": "Triscari",
+   "website": "https://triscari.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: Central PA video production, web design and marketing agency. Services.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: Central PA video production, web design and marketing agency. Services.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "University of Delaware M.A. in Strategic Communication",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: University degree programme. A public body that sells education, not a buyer.",
+   "read": {
+    "verdict": "supplier",
+    "why": "University degree programme. A public body that sells education, not a buyer.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "doubtful"
+}

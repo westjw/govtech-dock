@@ -1,9 +1,663 @@
 {
  "event_tag": "APA Planning 2026",
  "conference": "APA National Planning Conference",
- "found": false,
- "source_url": "https://maps.goeshow.com/planning/national/2026/exhibitor_list.cfm",
- "source_note": "rendered in a browser by scripts/render_floor.py; 5 candidate name(s) after filtering. Not staged: only 5 name(s) survived the filter, which is a page about an event rather than a list of who is standing at it",
- "exhibitors": [],
- "why": "only 5 name(s) survived the filter, which is a page about an event rather than a list of who is standing at it"
+ "found": true,
+ "source_url": "https://s2.goeshow.com/planning/national/2026/exhibitor_directory.cfm",
+ "source_note": "Read on 2026-12-16 from the server-drawn exhibitor directory of NPC26 (show folder /planning/national/2026/, the folder planning.org's 'companies that participated in NPC26' link opens; the JS-walled maps.goeshow.com list on file kept only 5 names) by Claude with scripts/sweep_exhibitors.harvest, robots.txt asked at every hop. 89 name(s), 1 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Accela",
+   "website": null
+  },
+  {
+   "name": "AchieveIt",
+   "website": null
+  },
+  {
+   "name": "AECOM",
+   "website": null
+  },
+  {
+   "name": "Airbnb",
+   "website": null
+  },
+  {
+   "name": "Airspace Link",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells the AirHub Portal drone-operations/UTM platform; its site lists State & Local Government as a market (airspacelink.com); booth 130K.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells the AirHub Portal drone-operations/UTM platform; its site lists State & Local Government as a market (airspacelink.com); booth 130K.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "aLocal Solutions",
+   "website": null
+  },
+  {
+   "name": "APT Solar Solutions",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Booth 800; no own site answered (aptsolarsolutions.com and variants did not resolve); name suggests solar equipment/installation but could not confirm.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Archistar",
+   "website": null
+  },
+  {
+   "name": "Arizona State University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: A university exhibiting its planning programme (booth 530), not a product vendor or buyer.",
+   "read": {
+    "verdict": "supplier",
+    "why": "A university exhibiting its planning programme (booth 530), not a product vendor or buyer.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Avolve Software",
+   "website": null
+  },
+  {
+   "name": "Azora Software",
+   "website": null
+  },
+  {
+   "name": "Baker Tilly",
+   "website": null
+  },
+  {
+   "name": "BCT Design Group",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Architecture, master planning, interiors and signage design firm (bctdesigngroup.com); booth 404.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Architecture, master planning, interiors and signage design firm (bctdesigngroup.com); booth 404.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "BerryDunn",
+   "website": null
+  },
+  {
+   "name": "Blitz AI",
+   "website": null
+  },
+  {
+   "name": "Canibuild",
+   "website": null
+  },
+  {
+   "name": "Canopy Mapping Co.",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells PlotPilot and UOMS GIS software to municipal planning departments and utilities (canopymapping.co); booth 531A.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells PlotPilot and UOMS GIS software to municipal planning departments and utilities (canopymapping.co); booth 531A.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "CARTO",
+   "website": null
+  },
+  {
+   "name": "ChargedUp!",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Booth 909J; chargedup.com failed (SSL); chargedup.app (iPhone EV-charger app) and ChargedUp UK (power-bank rental) found but neither tied to this exhibitor.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "CityView, a division of Harris Computer Systems",
+   "website": null
+  },
+  {
+   "name": "Clariti & CivCheck",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Clariti sells permitting software to governments (claritisoftware.com) and CivCheck sells AI plan review to cut permit times (civcheck.ai); booth 719.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Clariti sells permitting software to governments (claritisoftware.com) and CivCheck sells AI plan review to cut permit times (civcheck.ai); booth 719.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Cloudpermit Inc",
+   "website": null
+  },
+  {
+   "name": "e-PlanSoft",
+   "website": null
+  },
+  {
+   "name": "Eco-Counter Inc.",
+   "website": null
+  },
+  {
+   "name": "EcoInteractive by SOVRA",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Plan-to-Program TIP/CIP transportation and capital planning software, now part of SOVRA (ecointeractive.com redirects to sovra.com); booth 809.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Plan-to-Program TIP/CIP transportation and capital planning software, now part of SOVRA (ecointeractive.com redirects to sovra.com); booth 809.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "enCodePlus, LLC",
+   "website": null
+  },
+  {
+   "name": "Esri",
+   "website": null
+  },
+  {
+   "name": "ETC Institute",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Survey research firm (resident satisfaction, transportation surveys) for local governments - a service, not a product (etcinstitute.com); booth 531I.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Survey research firm (resident satisfaction, transportation surveys) for local governments - a service, not a product (etcinstitute.com); booth 531I.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "EuclidHL",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells an AI zoning/permit Q&A assistant to local governments, live in Temple City CA (euclidhl.com); booth 130O.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells an AI zoning/permit Q&A assistant to local governments, live in Temple City CA (euclidhl.com); booth 130O.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Fahey Schultz Burzych Rhodes",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Michigan municipal law firm; law firms are suppliers (booth 904).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Michigan municipal law firm; law firms are suppliers (booth 904).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "GEO Jobe",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Sells ArcGIS add-on software (Admin Tools for ArcGIS, Backup My Org, Clean My Org) with GSA/sole-source buyer pages for public agencies (geo-jobe.com); booth 130S.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Sells ArcGIS add-on software (Admin Tools for ArcGIS, Backup My Org, Clean My Org) with GSA/sole-source buyer pages for public agencies (geo-jobe.com); booth 130S.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Giffels Webster",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Michigan civil engineering, surveying and planning consultancy (booth 905).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Michigan civil engineering, surveying and planning consultancy (booth 905).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "GovWell",
+   "website": null
+  },
+  {
+   "name": "Granicus",
+   "website": null
+  },
+  {
+   "name": "HNTB Corporation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Infrastructure engineering and architecture firm (booth 424).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Infrastructure engineering and architecture firm (booth 424).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Houseal Lavigne Associates",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Planning and urban design consultancy (booth 111); its site did not answer (SSL error).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Planning and urban design consultancy (booth 111); its site did not answer (SSL error).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Houston",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader not_a_company (A lone city name: the floor entry is 'Visit Houston' (booth 200), the host city's tourism bureau, not a company name and not a vendor.); skeptic unsure (The floor line is 'Visit Houston' (booth 200, with its own exhibitor profile link), the host city's tourism bureau. It is a real exhibitor cut short by the swee)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "ICC Innovation",
+   "website": null
+  },
+  {
+   "name": "Impactplan",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Booth 531D; no matching site found - impactplan.com is a marketing consultancy and impactplan.io a staff performance-review app, neither fits a planning show.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Infotech",
+   "website": null
+  },
+  {
+   "name": "Innes Land Strategies Group",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Land use consultancy giving municipalities zoning, area plans and spatial analysis services (inneslsg.com); booth 130P.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Land use consultancy giving municipalities zoning, area plans and spatial analysis services (inneslsg.com); booth 130P.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Inspire Placemaking Collective, Inc.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Placemaking and safe-streets planning consultancy partnering with local governments (inspireplacemaking.com); booth 518.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Placemaking and safe-streets planning consultancy partnering with local governments (inspireplacemaking.com); booth 518.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "International Sign Association",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Sign industry trade association (booth 623).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Sign industry trade association (booth 623).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Johns Hopkins University - Bloomberg American Health Initiative",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: A university public-health programme (booth 431).",
+   "read": {
+    "verdict": "supplier",
+    "why": "A university public-health programme (booth 431).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Kim Lundgren Associates, Inc.",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader supplier (Climate action and sustainability planning consultancy for towns and counties (kimlundgrenassociates.com); booth 400.); skeptic vendor (Its own sustainability-dashboard page sells the 'KLA Community Dashboard', described as a platform 'developed specifically for local government sustainability p)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Konveio",
+   "website": null
+  },
+  {
+   "name": "Legislaide",
+   "website": null
+  },
+  {
+   "name": "Lincoln Institute of Land Policy",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Land policy research foundation/think tank (booth 100).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Land policy research foundation/think tank (booth 100).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "MaintStar",
+   "website": null
+  },
+  {
+   "name": "Maptionnaire",
+   "website": null
+  },
+  {
+   "name": "MCCi",
+   "website": null
+  },
+  {
+   "name": "McKenna",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Michigan community planning and design consultancy (booth 419).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Michigan community planning and design consultancy (booth 419).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Metro Forecasting Models",
+   "website": null
+  },
+  {
+   "name": "Michigan Economic Development Corporation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903).",
+   "read": {
+    "verdict": "agency",
+    "why": "Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "not_a_supplier": "reader: Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903)."
+  },
+  {
+   "name": "MKSK",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Landscape architecture, urban design and planning firm (booth 415).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Landscape architecture, urban design and planning firm (booth 415).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "MyGovernmentOnline(MGO)-SCPDC",
+   "website": null
+  },
+  {
+   "name": "National Trust for Historic Preservation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Historic preservation nonprofit (booth 202).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Historic preservation nonprofit (booth 202).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "NAVFAC",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422.",
+   "read": {
+    "verdict": "agency",
+    "why": "Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "not_a_supplier": "reader: Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422."
+  },
+  {
+   "name": "OHM Advisors",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Architecture, engineering and planning firm (booth 902).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Architecture, engineering and planning firm (booth 902).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "OpenGov, Inc.",
+   "website": null
+  },
+  {
+   "name": "Oracle",
+   "website": null
+  },
+  {
+   "name": "ParGo AI",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader supplier (AI parcel/property-intelligence platform built for commercial real estate professionals (pargoai.com names CRE buyers only, no government); ); skeptic unsure (pargoai.com sells an AI parcel/property-intelligence data platform, so it IS a product vendor, and 'supplier' (not a product vendor) does not fit. But its homep)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "PermitSight",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site title: 'AI Permit Review Software for Municipal Permitting Teams' (permitsight.com; body is script-only); booth 610.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site title: 'AI Permit Review Software for Municipal Permitting Teams' (permitsight.com; body is script-only); booth 610.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Princeton University Press",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Academic publisher (booth 308).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Academic publisher (booth 308).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "PublicInput",
+   "website": null
+  },
+  {
+   "name": "Reconnecting Communities Institute (RCI)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Nonprofit institute giving technical help on reconnecting divided neighbourhoods (booth 305); not a product vendor or buyer; its site did not answer.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Nonprofit institute giving technical help on reconnecting divided neighbourhoods (booth 305); not a product vendor or buyer; its site did not answer.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Routledge",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Academic publisher (booth 805).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Academic publisher (booth 805).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Senf",
+   "website": null
+  },
+  {
+   "name": "Spicer Group, Inc.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Michigan engineering, surveying and planning firm (booth 906).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Michigan engineering, surveying and planning firm (booth 906).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "StreetLight, a Jacobs Company",
+   "website": null
+  },
+  {
+   "name": "TischlerBise, Inc.",
+   "website": null
+  },
+  {
+   "name": "Tolemi",
+   "website": null
+  },
+  {
+   "name": "Toyota Mobility Foundation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Corporate philanthropic foundation (booth 818).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Corporate philanthropic foundation (booth 818).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Tyler Technologies, Inc.",
+   "website": null
+  },
+  {
+   "name": "U.S. Census Bureau",
+   "website": null
+  },
+  {
+   "name": "University of Florida, Department of Urban and Regional Planning",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: A university degree programme (booth 433).",
+   "read": {
+    "verdict": "supplier",
+    "why": "A university degree programme (booth 433).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "VertiGIS",
+   "website": null
+  },
+  {
+   "name": "ViewPro",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Booth 319; viewpro.com renders nothing to our crawler and the Viewpro found (drone gimbal camera maker, viewprotech.com) does not obviously fit a planning show.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Waypoint Transit",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader vendor (Sells an AI planning assistant (corridor studies, development review) to municipalities and planning firms (waypointtransit.com) - but its s); skeptic unsure (waypointtransit.com sells an AI city-planning assistant to municipalities, but the banner on its own homepage says 'Waypoint is shutting down on December 23, 20)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "WSP",
+   "website": null
+  },
+  {
+   "name": "YUASA INTERNATIONAL",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Distributor of machine tools, packaging machines and energy-saving transformer hardware (yuasa-intl.com) - hardware, no government software (booth 909I).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Distributor of machine tools, packaging machines and energy-saving transformer hardware (yuasa-intl.com) - hardware, no government software (booth 909I).",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ZoneCo, LLC",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Cincinnati zoning code consultancy, 'Law + Planning + Design = Zoning' (thezoneco.com); booth 618.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Cincinnati zoning code consultancy, 'Law + Planning + Design = Zoning' (thezoneco.com); booth 618.",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "read_dropped": 7,
+ "quality_was": "good"
 }

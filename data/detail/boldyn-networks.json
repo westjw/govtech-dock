@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Heathrow selects Boldyn Networks for major 5G connectivity transformation across all terminals",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.boldyn.com/news/heathrow-selects-boldyn-networks-for-major-5g-connectivity-transformation-across-all-terminals"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Fort Riley and University of Alaska Fairbanks honored with 2026 Army Community Partnership Award for innovative barracks Wi-Fi program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/2026-army-community-partnership-award"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Boldyn Networks becomes official digital infrastructure sponsor of Pallacanestro Cant\u00f9",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/boldyn-networks-becomes-official-digital-infrastructure-sponsor-of-pallacanestro-cantu"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Installed Is Not Operated: What Public-Sector Technology Leaders Should Require from a Convention Center Network Partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/installed-is-not-operated"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "When convention center connectivity issues put your city's reputation at risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/when-convention-center-connectivity-issues-put-your-citys-reputation-at-risk"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "When Wi-Fi fails, venue operations are on the line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/when-wi-fi-fails-venue-operations-are-on-the-line"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Verizon and Boldyn Networks expand 5G connectivity across critical New York City Subway tunnels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/verizon-and-boldyn-networks-expand-5g-connectivity-across-critical-new-york-city-subway-tunnels"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "London fixed its connectivity underground. The streets are next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/london-fixed-its-connectivity-underground-the-streets-are-next"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-12",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boldyn.com/blog/your-students-will-never-thank-you-for-the-wi-fi-but-theyll-notice-when-it-fails"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "86% of students face campus connectivity issues, but just one in five report problems to IT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/2026-student-connectivity-experience-report-released"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "Smart City Roma appoints Brendan O\u2019Reilly as Chairman of the Board",
-   "kind": "leadership",
-   "kind_rule": "appoints",
-   "url": "https://www.boldyn.com/news/smart-city-roma-appoints-brendan-oreilly-as-chairman-of-the-board"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "Radford University resets the student experience with connectivity that feels like home",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/radford-university-resets-the-student-experience-with-connectivity-that-feels-like-home"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Boldyn Networks partners with Pilot Fiber to further enhance connectivity throughout the Northeast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/boldyn-networks-partners-with-pilot-fiber-to-further-enhance-connectivity-throughout-the-northeast"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "20 more campuses select Boldyn for connectivity and IT operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/20-more-campuses-select-boldyn-for-connectivity-and-it-operations"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Southern California\u2019s most popular airport scales for the future with Boldyn Networks\u2019 advanced private wireless network",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/southern-californias-most-popular-airport-scales-for-the-future-with-boldyn-networks-advanced-private-wireless-network"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "NYRA chooses Boldyn Networks as connectivity partner for the Belmont Park redevelopment project",
-   "kind": "contract",
-   "kind_rule": "chooses",
-   "url": "https://www.boldyn.com/news/nyra-chooses-boldyn-networks-as-connectivity-partner-for-the-belmont-park-redevelopment-project"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "From New York to Rome, new documentary hosted on National Geographic reveals the hidden networks powering smart cities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/from-new-york-to-rome-new-documentary-hosted-on-national-geographic-reveals-the-hidden-networks-powering-smart-cities"
   }
  ],
  "profile": {

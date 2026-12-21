@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Altumint offers Pro ATE, an automated traffic enforcement system that captures violations and processes them through ticketing with a complete suite of back-office services. The system uses lidar or radar technology to determine vehicle speed and produces photographic evidence only when a vehicle exceeds a set threshold over the posted limit.",
+   "Altumint manages the full program on behalf of customers, including speed studies, intersection analyses, installation and operation, violation capture, ticket processing, payment collection, court hearing dockets, maintenance and training. The company builds a visual technology and citation system with artificial intelligence to capture data on vehicles and people who break the law, supporting enforcement in school zones, work zones, red-light and stop-arm violations."
+  ],
+  "quote": {
+   "text": "This is the ultimate automated traffic enforcement solution.",
+   "url": "https://altumint.com/"
+  },
+  "sources": [
+   {
+    "url": "https://altumint.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://altumint.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://altumint.com/"
+   ],
+   [
+    "https://altumint.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

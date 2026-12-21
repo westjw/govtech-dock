@@ -1,0 +1,124 @@
+{
+ "news": [
+  {
+   "date": "2023-04-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kunz, Leigh and Associates (KL&A) Announces the Retirement of KL&A Co-Founder John Leigh",
+   "kind": "product",
+   "kind_rule": "Announces the",
+   "url": "https://kunzleigh.com/kla-announces-the-retirement-of-kla-co-founder-john-leigh/"
+  },
+  {
+   "date": "2022-06-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Team Building in a Remote Environment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/team-building-in-a-remote-environment/"
+  },
+  {
+   "date": "2022-05-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Practical Project Planning Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/a-practical-project-planning-process/"
+  },
+  {
+   "date": "2022-04-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Kunz, Leigh and Associates (KL&A) Announces the Loss of Esteemed KL&A Partner David Desrochers",
+   "kind": "product",
+   "kind_rule": "Announces the",
+   "url": "https://kunzleigh.com/kla-announces-the-loss-of-esteemed-kla-partner-david-desrochers/"
+  },
+  {
+   "date": "2022-02-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Memories in the Making: John Leigh and Oakland University Athletics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/memories-in-the-making-john-leigh-and-oakland-university-athletics/"
+  },
+  {
+   "date": "2021-04-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KL&A\u2019s Bob Marquis Obtains Esteemed Certification for Program Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/klas-bob-marquis-obtains-esteemed-certification-for-program-management/"
+  },
+  {
+   "date": "2020-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Detroit Free Press Declares Kunz, Leigh & Associates a 2020 Top Workplace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/the-detroit-free-press-declares-kla-a-2020-top-workplace/"
+  },
+  {
+   "date": "2020-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Michigan\u2019s Department of Agriculture & Rural Development Partners with KL&A to Implement A New Food Inspection and Enforcement System for the Food and Dairy Division",
+   "kind": "contract",
+   "kind_rule": "Department of Agriculture & Rural Development Partners with",
+   "url": "https://kunzleigh.com/mdard-partners-with-kla-to-implement-a-new-food-inspection-and-enforcement-system/"
+  },
+  {
+   "date": "2020-05-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Value of Earned Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kunzleigh.com/the-value-of-earned-value/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "KL&A builds custom software and provides consulting services for government agencies. Its Women, Infants & Children solution is a customizable WIC management information system built to support states. It also offers customizable software to support state-specific Medicaid needs within Third Party Liability, including new solutions, modules, or added functionality.",
+   "KL&A provides a bulk text messaging platform called Artisan for government teams to send high-volume text and voice messages. It also sells software to manage Freedom of Information Act requests, covering receiving, processing, and publishing them. The company is also a Government Verified Atlassian Solution Partner, supporting federal, state, and local agencies with Atlassian's toolset."
+  ],
+  "quote": {
+   "text": "This innovative WIC MIS empowers states with a customizable tool designed to support an ever-changing program.",
+   "url": "https://kunzleigh.com/"
+  },
+  "sources": [
+   {
+    "url": "https://kunzleigh.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/our-team/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/our-approach/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://kunzleigh.com/about/",
+    "https://kunzleigh.com/"
+   ],
+   [
+    "https://kunzleigh.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

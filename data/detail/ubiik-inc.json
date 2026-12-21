@@ -1,0 +1,62 @@
+{
+ "news": [
+  {
+   "date": "2025-11-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Ubiik Announces FCC Certification of Dual-SIM, Wi-Fi-capable Pyxis LTE Router for Band 54",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ubiik.com/news/landysandgyr"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Ubiik announces Anterix Active badge designations for its private network offering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ubiik.com/news/anterix-active-lte-basestation"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Ubiik makes wireless infrastructure hardware, software and connectivity for utilities and smart cities, including private LTE base stations, mesh radios and smart meter modules. The company builds private network solutions spanning LTE-M, NB-IoT, and Weightless LPWAN technologies for applications ranging from smart metering to distribution automation. Its product catalog includes LTE base stations, antennas, and radios built for a range of frequency bands and regional spectrum allocations.",
+   "The company also sells voice backhaul radios, as shown by deployments used during emergency conditions like a cyclone that cut off other communications. Ubiik supplies complete vertical solutions covering utilities, smart energy, smart factory, and smart city applications."
+  ],
+  "quote": {
+   "text": "We provide the hardware, software, and connectivity powering modern utilities and smart cities.",
+   "url": "https://www.ubiik.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ubiik.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubiik.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubiik.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ubiik.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ubiik.com/",
+    "https://www.ubiik.com/products/"
+   ],
+   [
+    "https://www.ubiik.com/",
+    "https://www.ubiik.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2025-11-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics is in RFI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-is-in-rfi/"
+  },
+  {
+   "date": "2025-03-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fire safety in tunnels: Colossus integrated into the new Italian kit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/fire-safety-in-tunnels-colossus-integrated-into-the-new-italian-kit/"
+  },
+  {
+   "date": "2025-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics on Tech & Co: Cyrille Kabbara Talks Innovation & Commitment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-on-tech-co-cyrille-kabbara-talks-innovation-commitment/"
+  },
+  {
+   "date": "2024-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Geneva firefighters integrate Shark Robotics\u2019 Colossus robots into operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/geneva-firefighters-integrate-shark-robotics-colossus-robots-into-operations/"
+  },
+  {
+   "date": "2024-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics: protecting lives with innovative, mission-adaptable robots",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-protecting-lives-with-innovative-mission-adaptable-robots/"
+  },
+  {
+   "date": "2024-09-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "France\u2019s leading public procurement agency, UGAP, renews Shark Robotics contract for UGV",
+   "kind": "contract",
+   "kind_rule": "renews Shark Robotics contract",
+   "url": "https://www.shark-robotics.com/frances-leading-public-procurement-agency-ugap-renews-shark-robotics-contract-for-ugv-2/"
+  },
+  {
+   "date": "2023-10-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics is in Fire Apparatus & Emergency Equipment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-is-in-fire-apparatus-emergency-equipment/"
+  },
+  {
+   "date": "2023-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics partners with the French National Fire Officers College",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-partners-with-the-french-national-fire-officers-college/"
+  },
+  {
+   "date": "2023-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics participates to FDDAY 2023",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-participates-to-fdday-2023/"
+  },
+  {
+   "date": "2023-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics in France TV",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-in-france-tv/"
+  },
+  {
+   "date": "2023-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics in Bloomberg",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-in-bloomberg/"
+  },
+  {
+   "date": "2023-09-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shark Robotics in Les Echos",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.shark-robotics.com/shark-robotics-in-les-echos/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Shark Robotics designs and manufactures firefighting, security, demining and defense robots, and has done so from La Rochelle, France since 2016. The company states that it engineers, assembles and tests all its systems in-house, from robotics and AI software to battery technology. Assembly takes place in a workshop in La Rochelle, France, covering the entire production chain.",

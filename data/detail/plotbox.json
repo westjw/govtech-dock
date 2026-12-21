@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026, Unwrapped: Our Year in Deathcare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/2026-our-year-in-deathcare"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "The Connected Family Experience: Why EverAfter Connect is More Than a Funeral Home Website",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/connected-family-experience-funeral-home-website"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Simplifying Deathcare Payments with PlotBox Pay and Automated Payments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/simplifying-deathcare-payments-with-plotbox-pay-and-automated-payments"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Funeral Home Chain of Custody and Cremation Management: Trust in Every Case",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/funeral-home-chain-of-custody-and-cremation-management"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "5 Hidden Costs of Fragmented Deathcare Operations | PlotBox",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/true-cost-of-fragmented-deathcare-operations"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/dr-hannah-gould-on-the-secret-life-of-ashes"
-  },
-  {
-   "date": "2026-05-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Future of Deathcare: PlotBox\u2019s 5 Key Takeaways from ICCFA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/the-future-of-deathcare-plotboxs-5-key-takeaways-from-iccfa-2026"
-  },
-  {
-   "date": "2026-04-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Transforming Deathcare: 5 reasons to Visit PlotBox at ICCFA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/transforming-deathcare-5-reasons-to-visit-plotbox-at-iccfa-2026"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Don\u2019t Lose Trust: A Better Way to Manage Cemetery Trust Funds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/dont-lose-trust-a-better-way-to-manage-cemetery-trust-funds"
-  },
-  {
-   "date": "2026-02-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why Enterprise Cemetery Operations Outgrow Legacy Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/why-enterprise-cemetery-operations-outgrow-legacy-technology"
-  },
-  {
-   "date": "2026-01-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Built-on vs on Purpose-built Cemetery Software: The Right Option for You",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/built-on-vs-on-purpose-built-cemetery-software"
   }
  ],
  "profile": {

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-06",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "October 2026: Apps Gone Live",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stqry.com/blog/october-2026-apps-gone-live"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "STQRY + Flatpage: Bringing Editorial Expertise to Digital Visitor Experiences",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stqry.com/blog/stqry-flatpage-bringing-editorial-expertise-to-digital-visitor-experiences"
+  },
+  {
+   "date": "2026-11-22",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "Introducing STQRY Signage: Bring Your Stories to Every Screen",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://stqry.com/blog/introducing-stqry-signage-bring-your-stories-to-every-screen"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "time",
    "first_seen": "2026-11-13",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/sustainability-in-museums"
-  },
-  {
-   "date": "2026-07-28",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "How Visit Finger Lakes Turned Historic Markers Into a Virtual Museum Without Walls",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://stqry.com/blog/how-visit-finger-lakes-turned-historic-markers-into-a-virtual-museum-without-walls"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Introducing STQRY Studio: AI-Powered Tools for Interactive Digital Experiences",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://stqry.com/blog/introducing-stqry-studio"
-  },
-  {
-   "date": "2026-07-03",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "May 2026: Apps Gone Live",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://stqry.com/blog/may-2026-apps-gone-live"
   }
  ],
  "profile": {

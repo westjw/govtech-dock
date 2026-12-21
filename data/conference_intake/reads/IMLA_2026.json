@@ -438,5 +438,23 @@
   "why": "association site navigation",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_IMLA_2026.json",
+  "event": "IMLA 2026",
+  "name": "CLE",
+  "verdict": "not_a_company",
+  "why": "IMLA conference programme item (continuing legal education credit), not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IMLA_2026.json",
+  "event": "IMLA 2026",
+  "name": "IMLA CONNECT",
+  "verdict": "not_a_company",
+  "why": "IMLA's own member community login link (connect.imla.org)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

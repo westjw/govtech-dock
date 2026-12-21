@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-05-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Effective Summer Camp Alumni Engagement: An Introduction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campminder.com/resources/effective-summer-camp-alumni-engagement-an-introduction/"
+  },
+  {
    "date": "2025-07-07",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://campminder.com/resources/summer-camp-blog-post-ideas-to-attract-parents-and-campers/"
-  },
-  {
-   "date": "2024-03-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Leverage AI for Summer Camp Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://campminder.com/resources/leverage-ai-for-summer-camp-management/"
   }
  ],
  "profile": {

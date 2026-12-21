@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Xpress Bill Pay operates a web-based online bill payment system that lets organizations offer their customers the ability to pay bills with credit cards, debit cards, or electronic fund transfers. The system provides same-day payment posting, email reminders for bills due and paid, a history of payment confirmations, and automatic payment setup. It also meets Payment Card Industry security compliance requirements, including certifications from Visa, MasterCard, American Express, and Discover programs.",
+   "The company lists its target markets as municipal government for utility payments and city fees, as well as utility companies, rental properties, condo associations, homeowners associations, and accounts receivable collection. Xpress Bill Pay was founded in 2005 and is a privately held corporation based in American Fork, Utah."
+  ],
+  "quote": {
+   "text": "Xpress Bill Pay works closely with cities, governments, and business to provide you a seamless bill-paying experience.",
+   "url": "https://xpressbillpay.com"
+  },
+  "sources": [
+   {
+    "url": "https://xpressbillpay.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://xpressbillpay.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://xpressbillpay.com/about/"
+   ],
+   [
+    "https://xpressbillpay.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

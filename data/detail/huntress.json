@@ -1,112 +1,152 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Handling the NIST 800-171 Rev 3 Transition",
+   "first_seen": "2026-12-19",
+   "headline": "Rapid Response Rewind: 2026 Incident Recap | Huntress",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/handling-the-nist-800-171-rev-3-transition"
+   "url": "https://www.huntress.com/blog/2026-rapid-response-rewind"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Detecting Timeroasting the Hard Way",
+   "first_seen": "2026-12-19",
+   "headline": "macOS 27.3 Adds Granular Privacy Controls | Huntress",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/detecting-timeroasting"
+   "url": "https://www.huntress.com/blog/macos-tcc-privacy-controls"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "A Rogue RMM alert at 2am. Who You Gonna Call?",
+   "first_seen": "2026-12-19",
+   "headline": "A Different Type of Pest Control: Squashing Everyday Cybercrime",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/rmm-alerts-msp-soc-incident-response"
+   "url": "https://www.huntress.com/blog/tragic-quadrant-everyday-pests"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Here\u2019s What Business Email Compromise Actually Looks Like (And How to Catch It)",
+   "first_seen": "2026-12-15",
+   "headline": "A TerminalFix Lure to Hands-on-Keyboard Intrusion",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/what-bec-looks-like"
+   "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Huntress Delivers 24/7 Response for Microsoft Defender Incidents Across Endpoints and Microsoft 365",
+   "first_seen": "2026-12-15",
+   "headline": "Aurora Ransomware: From VPN Access to Encryption",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365"
+   "url": "https://www.huntress.com/blog/aurora-ransomware"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "CVE-2026-84869 in ScreenConnect Exploited to Run Malicious Files on MSP Technician Accounts",
+   "first_seen": "2026-12-15",
+   "headline": "Hostile Harbor Phishing Kit: Scripted Account Takeover | Huntress",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
+   "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "The AI Arena: Huntress CTF 2026 Retro",
+   "first_seen": "2026-12-11",
+   "headline": "Leading the \"AI Reality Check\" with Your Clients",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/ai-arena-huntress-ctf-2026-retro"
+   "url": "https://www.huntress.com/blog/shadow-ai-msp-security-conversation"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "New Huntress Security Insights Report & Reporting Center",
+   "first_seen": "2026-12-10",
+   "headline": "GTA VI Release Sparks a New Wave of Malware",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/security-insights-report"
+   "url": "https://www.huntress.com/blog/gta-vi-malware"
   },
   {
-   "date": "2026-11-14",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "Attackers use Crypto Exchange Names to Disguise Unauthorized Sessions on 100+ ScreenConnect Servers",
-   "kind": "leadership",
-   "kind_rule": "Names",
-   "url": "https://www.huntress.com/blog/fake-crypto-exchange-sessions-screenconnect"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "GeoVision Camera Software Abused to Deploy XMRig Cryptominer",
+   "first_seen": "2026-12-10",
+   "headline": "Deepfake Awareness Training | Managed SAT Episode Generator for Employees",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/geovision-camera-software-xmrig-cryptominer"
+   "url": "https://www.huntress.com/blog/deepfake-awareness-training-episode-generator"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Crafty Microsoft Teams Booking Flow Disguises Device Code Phishing",
+   "first_seen": "2026-12-09",
+   "headline": "Responding to Attackers Without Breaking Your CMMC Change Control Process",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/crafty-microsoft-teams-booking-flow-disguises-device-code-phishing"
+   "url": "https://www.huntress.com/blog/cmmc-change-control"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "SCKit Worm Installs Rogue ScreenConnect Clients and Session Cookie Relays Across Hundreds of Endpoints",
+   "first_seen": "2026-12-09",
+   "headline": "Drupal Webshell Attack Builds a Microsoft 365 Phishing Page",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.huntress.com/blog/sckit-worm-rogue-screenconnect"
+   "url": "https://www.huntress.com/blog/drupal-webshell-attack"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Huntress sells a managed security platform built around 24/7 monitoring, combining endpoint protection with identity and log monitoring. The platform also covers identity-based threats in common productivity suites and provides log monitoring for compliance needs. A posture management product continuously finds and closes misconfigurations and risky access in Microsoft 365 environments.",
+   "Huntress targets organizations of all sizes, from small businesses to enterprises, and the managed service providers that support them. The endpoint detection product is positioned as protection deployed quickly across an organization's whole device fleet."
+  ],
+  "quote": {
+   "text": "We wreck hackers.",
+   "url": "https://www.huntress.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.huntress.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform/managed-edr",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.huntress.com/platform",
+    "https://www.huntress.com/"
+   ],
+   [
+    "https://www.huntress.com/",
+    "https://www.huntress.com/platform/managed-edr"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

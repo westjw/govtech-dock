@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Helios sells a web-based K-12 HR and workforce management system that covers the employee lifecycle from hiring through retirement. The Core system tracks personnel records, pay and benefits, credentials, TB and DOJ tracking, and generates reports across modules. Specific modules handle electronic onboarding, form approval workflows, timesheets and leave tracking, substitute placement, an employee self-service portal, and compliance reporting such as EEO and ESSA.",
+   "The product is designed especially for K-12 schools and districts to streamline HR and business processes and reduce paperwork. It is positioned to integrate with a district's existing HRIS, payroll, and financial ERP systems rather than replace them outright. Testimonials on the homepage come from HR coordinators, directors, and superintendents at named school districts and charter schools."
+  ],
+  "quote": {
+   "text": "Helios covers it all, from Hire to Retire",
+   "url": "https://heliosed.com/product/"
+  },
+  "sources": [
+   {
+    "url": "https://heliosed.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://heliosed.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://heliosed.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://heliosed.com/product/covid-health-check/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://heliosed.com/product/"
+   ],
+   [
+    "https://heliosed.com/about/",
+    "https://heliosed.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

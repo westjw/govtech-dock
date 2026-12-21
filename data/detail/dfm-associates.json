@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DFM Associates offers Election Management and Recorder Management software solutions along with computer hardware support for county offices. Its EIMS product is an Election Information Management software solution built to handle elections work. RiiMS is a document recording and imaging suite aimed at County Recorder offices seeking to streamline workflow.",
+   "The company was established in 1977 to provide Voter Registration and Election Information Management System solutions to county government. Its recorder software suite also includes integration with e-Recording portals and support for Vitals data management."
+  ],
+  "quote": {
+   "text": "A leading provider of enterprise-level Voter Registration and Election Management software solutions.",
+   "url": "https://dfmassociates.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://www.dfmassociates.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://dfmassociates.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://dfmassociates.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.dfmassociates.com"
+   ],
+   [
+    "https://dfmassociates.com/about-us/",
+    "https://www.dfmassociates.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TeamSolve is built for utility and facility operators, offering one platform for maintenance, compliance and operational intelligence. The platform replaces reactive compliance work with continuous tracking, moving from manual reports to always-current regulatory evidence and sampling records. It covers maintenance and work orders, field and spatial operations, sampling and compliance capture, and an audit-ready log book that exports to Excel or PDF.",
+   "Field data capture works offline and syncs automatically, using GPS, photo and voice input validated by AI at entry. Management gets AI-powered dashboards covering asset health, maintenance costs, compliance status and team productivity, with automated observations on trends."
+  ],
+  "quote": {
+   "text": "One Platform for Maintenance, Compliance and Operational Intelligence.",
+   "url": "https://teamsolve.com"
+  },
+  "sources": [
+   {
+    "url": "https://teamsolve.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://teamsolve.com"
+   ],
+   [
+    "https://teamsolve.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

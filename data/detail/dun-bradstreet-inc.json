@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Dun & Bradstreet provides verified, continuously updated business intelligence anchored in the D-U-N-S Number to support decision-making across compliance, finance, sales, and supplier risk. The D-U-N-S Number is a free identifier that establishes a business credit profile and provides access to suppliers, lenders, and government contracts.",
+   "The D&B Commercial Graph is a context layer that structures and verifies business data for use in AI workflows, compliance, procurement, and supplier evaluation. D&B Risk Analytics tools support screening of business partners, verification of entities, and due diligence within compliance workflows. D&B Finance Analytics applies the same verified data foundation to credit risk management."
+  ],
+  "quote": {
+   "text": "The context layer gives models and decision systems the one thing they cannot generate themselves: trusted, traceable ground truth.",
+   "url": "https://www.dnb.com/en-us/solutions/artificial-intelligence/context-layer.html"
+  },
+  "sources": [
+   {
+    "url": "https://www.dnb.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dnb.com/en-us/about/choose-your-country.html",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dnb.com/en-us/solutions/artificial-intelligence.html",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dnb.com/en-us/solutions/artificial-intelligence/context-layer.html",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.dnb.com/"
+   ],
+   [
+    "https://www.dnb.com/en-us/solutions/artificial-intelligence/context-layer.html",
+    "https://www.dnb.com/en-us/solutions/artificial-intelligence.html"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,16 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "EdgeIQ and OutSystems: Accelerating Industry 4.0 outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/edgeiq-outsystems-alliance"
-  },
-  {
-   "date": "2026-11-20",
+   "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "5 steps to a successful Lotus Notes migration",
@@ -19,16 +10,34 @@
    "url": "https://www.outsystems.com/blog/posts/lotus-notes-migration"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "OWT London: OutSystems unveils agentic legacy modernization",
+   "first_seen": "2026-11-24",
+   "headline": "Introducing the OutSystems EU Sovereign Cloud",
    "kind": "product",
-   "kind_rule": "unveils",
-   "url": "https://www.outsystems.com/blog/posts/agentic-legacy-modernization"
+   "kind_rule": "Introducing",
+   "url": "https://www.outsystems.com/blog/posts/eu-sovereign-cloud"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
+   "headline": "EdgeIQ and OutSystems: Accelerating Industry 4.0 outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/edgeiq-outsystems-alliance"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What\u2019s next for agentic AI? Our execs have 2027 AI predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/ai-predictions"
+  },
+  {
+   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "AI sovereignty for your agents: Where should they live?",
@@ -37,25 +46,34 @@
    "url": "https://www.outsystems.com/blog/posts/ai-sovereignty-self-hosted-runtime"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Operationalizing agentic AI in manufacturing",
+   "first_seen": "2026-10-28",
+   "headline": "The future of enterprise AI is Agentic Systems Engineering",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/operationalizing-agentic-ai-manufacturing"
+   "url": "https://www.outsystems.com/blog/posts/enterprise-ai-future"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Industry Solutions: Introducing Agentic First Notice of Loss",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.outsystems.com/blog/posts/introducing-outsystems-agentic-first-notice-of-loss"
+   "first_seen": "2026-10-28",
+   "headline": "A new generation of mobile development: Capacitor on ODC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/mobile-app-development-capacitor-odc"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "ODC Gmail integration: APIs save the day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/gmail-apis-odc"
+  },
+  {
+   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Beyond accuracy: Architecting performant, cost-efficient agentic AI",
@@ -64,34 +82,7 @@
    "url": "https://www.outsystems.com/blog/posts/cost-efficient-agentic-ai-architecture"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "OutSystems achieves TX-RAMP compliance certification",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/outsystems-tx-ramp-certification"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "IDC MarketScape OutSystems is a Leader in AI-Enabled Low-Code and No-Code Developer Technologies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/idc-marketscape-ai-low-code-leader"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "The shift to agentic systems is testing AI governance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/agentic-ai-sprawl-governance"
-  },
-  {
-   "date": "2026-10-28",
+   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "How OutSystems is evolving to give enterprises leverage and digital sovereignty in the AI era",
@@ -100,13 +91,60 @@
    "url": "https://www.outsystems.com/blog/posts/outsystems-enterprise-agentic-ai-governance"
   },
   {
-   "date": "2026-10-28",
+   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
-   "headline": "The future of enterprise AI is Agentic Systems Engineering",
+   "headline": "How to build an agentic AI enterprise: Strategies that work",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/enterprise-ai-future"
+   "url": "https://www.outsystems.com/blog/posts/agentic-ai-strategies-that-work"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-17",
+   "headline": "OWT London: OutSystems unveils agentic legacy modernization",
+   "kind": "product",
+   "kind_rule": "unveils",
+   "url": "https://www.outsystems.com/blog/posts/agentic-legacy-modernization"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "OutSystems is an agentic systems platform that empowers teams to turn ideas into AI-powered applications and agents. The platform combines visual, model-driven development with AI assistance throughout the software development lifecycle to build, manage, and scale mission-critical solutions. It is purpose-built for large enterprises that need complex integrations, high-performance workloads, and enterprise-grade security.",
+   "The platform lets organizations build agents and applications using any preferred AI coding tools while orchestrating and governing them centrally. It integrates with core systems, ERPs, and CRMs and supports more than 400 connectors, APIs, and protocols for enterprise connectivity."
+  ],
+  "quote": {
+   "text": "OutSystems is an agentic systems platform that empowers every team to turn ideas into AI-powered applications and agents that drive revenue, efficiency, and customer impact.",
+   "url": "https://www.outsystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.outsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform/agentic-systems-engineering",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform/agentic-ai-workbench",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.outsystems.com"
+   ],
+   [
+    "https://www.outsystems.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

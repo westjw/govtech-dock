@@ -1,0 +1,49 @@
+{
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Where Leverage Goes, Threats Follow: Why Attackers Are Moving from Patient Data to Patient Care Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://claroty.com/blog/where-leverage-goes-threats-follow-why-attackers-are-moving-from-patient-data-to-patient-care-infrastructure"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NSPM-19 Speeds Up Federal Risk Reduction in Face of Super Intelligence-Powered Threats",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://claroty.com/blog/nspm-19-speeds-up-federal-risk-reduction-in-face-of-super-intelligence-powered-threats"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Readiness Determinations are First Step in PQC Transitions for Critical Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://claroty.com/blog/readiness-determinations-are-first-step-in-pqc-transitions-for-critical-infrastructure"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What the Cyber Resilience Act Reveals About Unmanaged Consumer Devices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://claroty.com/blog/what-the-cyber-resilience-act-reveals-about-unmanaged-consumer-devices"
+  },
+  {
+   "date": "2022-08-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Datasheets & Solution Overviews",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://claroty.com/resources/datasheets"
+  }
+ ]
+}

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Wins Major Producer\u2122 EVO Inserter Order from Leading Commercial Print and Direct Mail Provider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-wins-major-producer-evo-inserter-order-from-leading-commercial-print-and-direct-mail-provider/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Secures Major NxSTAR \u00ae Systems Order from Leading Print and Mail Services Provider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-secures-major-nxstar-systems-order-from-leading-print-and-mail-services-provider/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Wins 2026 NC TECH Award for Purpose-Driven Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/wins-2026-nc-tech-award-for-purpose-driven-innovation/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Earns Perfect Supplier Score from Major U.S. Manufacturer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-earns-perfect-supplier-score-from-major-u-s-manufacturer/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Selected as Finalist for 2026 NC TECH Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-selected-as-finalist-for-2026-nc-tech-awards/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Expands Advanced Digital Print Service Capabilities with Major Commercial Print Customer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/expands-advanced-digital-print-service-capabilities-with-major-commercial-print-customer/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Major U.S. Organization Selects Multiple Bell and Howell NxSTAR \u00ae to Modernize Production Mail Operations",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://bellhowell.net/about-us/news/major-us-organization-selects-multiple-nxstar-to-modernize-production-mail-operations/"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Government Agency Selects Bell and Howell NxSTAR \u00ae to Modernize Critical Mail Operations",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://bellhowell.net/about-us/news/government-agency-selects-nxstar-to-modernize-mail-operations/"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell NxSTAR \u00ae PRO Selected by Major North American Business Services Provider",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-nxstar-pro-selected-by-major-north-american-business-services-provider/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Expands Multi-Vendor Service Leadership with Major Production Mail Network Win",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-expands-multi-vendor-service-leadership-with-major-production-mail-network-win/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bell and Howell Strengthens Executive Leadership with Appointment of Chief Financial Officer Rocco Ferraro",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bellhowell.net/about-us/news/bell-and-howell-strengthens-executive-leadership-with-appointment-of-chief-financial-officer-rocco-ferraro/"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Major Commercial Printer Selects Bell and Howell NxSTAR \u00ae to Modernize Production Mail Operation",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://bellhowell.net/about-us/news/major-commercial-printer-selects-bell-and-howell-nxstar/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Bell and Howell services and supplies automation equipment, and it calls itself a preferred partner for thousands of customers across multiple markets. The service work is done by mechatronic service engineers who cover North America.",

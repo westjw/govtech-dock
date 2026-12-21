@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Technolutions is a software development firm that specializes in information management systems serving the higher education industry, and its flagship product Slate serves admissions, student success, and advancement offices. Slate for Admissions is designed to optimize communications, streamline application processing, and simplify decision release in admissions offices. Slate for Student Success is built to fuel student success throughout the educational lifecycle, and Slate for Advancement brings donor management, alumni relations, and event management into one environment.",
+   "The platform includes application management tools such as a decision management system, an applicant status page, and the Slate Reader for reviewing applications. It also offers AI-driven features including generative predictive text and natural language querying for admissions staff. Clients described on these pages range from small private institutions to large flagship state universities and community colleges."
+  ],
+  "quote": {
+   "text": "96 of the Top 100 National Universities",
+   "url": "https://technolutions.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://technolutions.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://technolutions.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://technolutions.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://technolutions.com/about",
+    "https://technolutions.com"
+   ],
+   [
+    "https://technolutions.com/solutions",
+    "https://technolutions.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

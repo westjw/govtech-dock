@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Before-after studies: how to tell a real timing change from normal traffic variation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/before-after-studies-real-timing-change-vs-normal-traffic-variation"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Introducing Argus: Complete Safety Plans in minutes, not months",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.flowlabs.ai/blog/introducing-argus"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flow Labs Launches Max, Delivering Traffic Engineering Work at 100x Lower Cost",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.flowlabs.ai/blog/flow-labs-launches-max-traffic-engineering-100x-lower-cost"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Is your signal problem really a detection problem?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/is-your-signal-problem-really-a-detection-problem"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Did You Really Need to Retime that Corridor?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/did-you-really-need-to-retime-that-corridor"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reducing the Anxiety of Signal Retiming with Optimus, Part 2: Validation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/reducing-anxiety-signal-retiming-validation"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Aggregation to Integration: Why Broad Data Beats Big Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/from-aggregation-to-integration"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reducing the Anxiety of Signal Retiming with Optimus, Part 1: Performance Predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/reducing-anxiety-signal-retiming-performance-predictions"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "DDOT Expands Smart Traffic Signal Monitoring to Improve Mobility Across Washington, DC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flowlabs.ai/blog/ddot-expands-smart-traffic-signal-monitoring-washington-dc"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flow Labs Launches FlowMCP, Connecting AI Agents to the Flow Platform",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.flowlabs.ai/blog/flow-labs-launches-flowmcp-connecting-ai-agents-to-the-flow-platform"
+  },
+  {
+   "date": "2026-04-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flow Labs Launches Optimus Gen2, Bringing Transformer-Powered Signal Optimization to Transportation Agencies Nationwide",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.flowlabs.ai/blog/flow-labs-launches-optimus-gen2-bringing-transformer-powered-signal-optimization-to-transportation-agencies-nationwide"
+  },
+  {
+   "date": "2025-10-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flow Labs and Florida DOT District 5 Launch Industry-First AI-Powered Real-Time Traffic Management Platform Across 2,000 Intersections",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.flowlabs.ai/blog/flow-labs-and-florida-dot-district-5-launch-first-of-its-kind-real-time-traffic-management-platform-across-2-000-intersections-in-orlando-metro-region"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Flow Labs sells software that transportation agencies, engineering firms, and commercial fleets use to work on road safety and traffic flow. The company says the software requires no new hardware to be installed. Instead it takes real-time traffic data and turns it into insight meant to cut delays and prevent crashes.",

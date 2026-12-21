@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Bob.ai delivers AI assistants and apps built for Public Housing Authorities, automating core processes such as recertifications, relocations, and rent calculations. Customers can choose a Software-as-a-Service model that replaces or integrates with their system of record, or a Case Management as a Service model where the AI handles tasks via email. Specific assistants cover the Request for Tenancy Approval process, Housing Assistance Payment agreements, rental adjustments, relocations, and port-out portability, each tied to SEMAP compliance indicators.",
+   "The company also operates a marketplace connecting renters, housing providers, and agencies to affordable rentals and assistance. Bob.ai pivoted to the housing sector after finding that housing authorities relied on systems without accessible APIs, and built software tailored to that industry. It partners with a national network of Public Housing Authorities, among the more than 3,000 across the United States, to help families secure stable rental housing."
+  ],
+  "quote": {
+   "text": "Bob.ai delivers AI assistants and apps built for Public Housing Authorities.",
+   "url": "https://bob.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://bob.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bob.ai/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://bob.ai/"
+   ],
+   [
+    "https://bob.ai/",
+    "https://bob.ai/about-us"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "University of Hohenheim Advances Facility Management Digitalization with VertiGIS FM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/news/university-of-hohenheim-advances-facility-management-digitalization-with-vertigis-fm/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "VertiGIS Celebrates GeoIN MINT Award 2026 for GeoMINT@School",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/news/vertigis-celebrates-geoin-mint-award-2026-for-geomintschool/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Rhein-Sieg District Selects VertiGIS LM Cloud NRW",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.vertigis.com/news/rhein-sieg-district-selects-vertigis-lm-cloud-nrw/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -80,33 +107,36 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vertigis.com/news/stadtwerke-baden-baden-future-proof-connectivity-with-vertigis-networks/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Stadtwerke Baden-Baden \u2013 zukunftssicher vernetzt mit VertiGIS Networks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/de/news/stadtwerke-baden-baden-zukunftssicher-vernetzt-mit-vertigis-networks/"
-  },
-  {
-   "date": "2026-06-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "VertiGIS Neo Enters Its Next Phase, Powering Real-Time, AI-Driven Geospatial Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/news/vertigis-neo-enters-its-next-phase-powering-real-time-ai-driven-geospatial-workflows/"
-  },
-  {
-   "date": "2026-06-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "VertiGIS bringt KI in VertiGIS Studio und VertiGIS FM\u2013 schneller, einfacher, effizienter arbeiten",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/de/news/vertigis-bringt-ki-in-vertigis-studio-und-vertigis-fm-schneller-einfacher-effizienter-arbeiten/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VertiGIS provides geospatial software and solutions designed to manage assets, optimize workflows, and support data-driven decisions. The platforms are built to enhance Esri's ArcGIS and support the full asset lifecycle from planning and design through operations and maintenance. Solutions are organized around specific industries including public sector, telecom, utilities, industry and commercial real estate, oil and gas, transportation, and architecture, engineering, and construction.",
+   "For the public sector specifically, the solutions support smart cities and digital government services, improving transparency and citizen engagement. Utility customers use the solutions for network management, outage response, and spatial planning across electric, gas, water, and wastewater systems."
+  ],
+  "quote": {
+   "text": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions.",
+   "url": "https://www.vertigis.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vertigis.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vertigis.com/customers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vertigis.com"
+   ],
+   [
+    "https://www.vertigis.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI Waste Sorting Cost: What MRF Operators Actually Pay (and Get Back)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/11/12/ai-waste-sorting-cost-what-mrf-operators-actually-pay-and-get-back/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "\u201cThe Action is Where the Value Is\u201d: What We Learned at the 2026 MRF Operations Forum",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/11/02/the-action-is-where-the-value-is-what-we-learned-at-the-2026-mrf-operations-forum/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI in the MRF: Catch Glacier at MRF Ops Forum + PPRC 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/10/26/ai-in-the-mrf-catch-glacier-at-mrf-ops-forum-pprc-2026/"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "35,000 Recyclables a Day: Glacier Celebrates New AI-Powered Robot at Circular Services Sarasota",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/10/08/35000-recyclables-a-day-glacier-celebrates-new-ai-powered-robot-at-circular-services-sarasota/"
+  },
+  {
+   "date": "2026-08-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Ton of Cardboard Per Shift: Why OCC Is Having a Moment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/08/14/a-ton-of-cardboard-per-shift-why-occ-is-having-a-moment/"
+  },
+  {
+   "date": "2026-05-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "\u201cTheir Sorters Don\u2019t Look That Busy\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/05/01/their-sorters-dont-look-that-busy/"
+  },
+  {
+   "date": "2026-04-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Don\u2019t Wait for the Rebound: How MRF Operators Can Win in a Soft Commodity Market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/04/15/dont-wait-for-the-rebound-how-mrf-operators-can-win-in-a-soft-commodity-market/"
+  },
+  {
+   "date": "2026-03-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Fast Company Named Glacier the No. 1 Most Innovative Company in Robotics & Engineering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2026/03/24/why-fast-company-named-glacier-the-no-1-most-innovative-company-in-robotics-engineering/"
+  },
+  {
+   "date": "2025-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Penn Waste installs Glacier\u2019s technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2025/10/16/penn-waste-installs-glaciers-technology/"
+  },
+  {
+   "date": "2025-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Glacier Included in Time \u201cBest Inventions\u201d 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2025/10/16/glacier-included-in-time-best-inventions-2025/"
+  },
+  {
+   "date": "2025-08-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fast Company: Most toothpaste tubes are recyclable. So why is nobody recycling them?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://endwaste.io/2025/08/22/fast-company-most-toothpaste-tubes-are-recyclable-so-why-is-nobody-recycling-them/"
+  },
+  {
+   "date": "2025-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "WASTEDIVE: Amazon releases waste diversion metrics as part of larger sustainability plan",
+   "kind": "product",
+   "kind_rule": "releases",
+   "url": "https://endwaste.io/2025/07/02/wastedive-amazon-releases-waste-diversion-metrics-as-part-of-larger-sustainability-plan/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Glacier makes sorting robots for recycling plants, pairing computer vision with mechanical picking to pull more material off the line. The company sells to two audiences at once: the material recovery facilities that run those lines, and consumer brands that want to know what becomes of their packaging.",

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Forrester\u2019s 2027 Budget Guidance: Rethinking What Counts as High Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/forrester-budget-planning-guide-secure-endpoint-os/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "AI Governance Needs More Than Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/ai-governance-endpoint-security/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "AI, leadership and listening at FIT-Congress 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/fit-congress-2026-ai-leadership-listening/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "RTO Is the Promise. RTA Is When People Can Work Again.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/rto-vs-rta-endpoint-recovery/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -8,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/faa-disruption-cyber-survivability/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Google Chrome Now Generally Available for IGEL OS\u2122",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/google-chrome-now-generally-available-for-igel-os/"
   },
   {
    "date": "2026-11-11",
@@ -62,51 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/zero-trust-operational-technology/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "AI Worms Are Changing the Cybersecurity Equation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/ai-worms-zero-trust-critical-infrastructure-security/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "When Cyberattacks Reach the Physical World: Protecting Legacy Infrastructure Without Replacing It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/when-cyberattacks-reach-the-physical-world-protecting-legacy-infrastructure-without-replacing-it/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Clinical Continuity, AI, and the Endpoint Recovery Gap: A Q&A with Jason Mafera",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/healthcare-endpoint-recovery-clinical-continuity/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Extending Secure Digital Workspace into Operational Technology Environments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/ot-endpoint-security-modernization/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Trustworthy AI Requires More Than Safe Models. It Requires Boundaries on Agentic Authority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/trustworthy-ai-agentic-authority/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "IGEL provides a secure endpoint operating system built around a Preventative Security Architecture that aims to stop threats before they start. The system is designed as an immutable, read-only OS with no local data storage, centralized policy enforcement, and a hardware-rooted chain of trust. It supports delivery of VDI, DaaS, progressive web apps, native IGEL applications, and legacy Windows workloads through a managed hypervisor.",
+   "IGEL positions itself as an end user computing solutions provider and endpoint OS designer that connects endpoints to the cloud for devices used across multiple sectors. The company describes itself as an international IT software company focused on end-user computing and operating system solutions."
+  ],
+  "quote": {
+   "text": "Immutable, read-only operating system\u2014no persistent changes or hidden malware",
+   "url": "https://www.igel.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.igel.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/our-story/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/vision/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/leadership/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.igel.com/"
+   ],
+   [
+    "https://www.igel.com/company/vision/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

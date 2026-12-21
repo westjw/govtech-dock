@@ -1,0 +1,134 @@
+{
+ "news": [
+  {
+   "date": "2026-10-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "13-Year-Old Raji Doshi Named America\u2019s Top Young Scientist for Inventing an Algae-Aragonite Alkalinity System to Reduce CO2-Driven Ocean Acidification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/13-year-old-raji-doshi-named-americas-top-young-scientist-for-inventing-an-algae-aragonite-alkalinity-system-to-reduce-co2-driven-ocean-acidification/"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education and Hanover Research Study Finds Strong Support for K-12 Career Readiness, Yet Classroom Experiences Remain Inconsistent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/discovery-education-and-hanover-research-study-finds-strong-support-for-k-12-career-readiness-yet-classroom-experiences-remain-inconsistent/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education Launches Conversational AI in Google Classroom Add-On, Connecting Teachers to Trusted K-12 Content",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.discoveryeducation.com/details/discovery-education-launches-conversational-ai-in-google-classroom-add-on-connecting-teachers-to-trusted-k-12-content/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education Announces Availability of Mystery Writing for Grades K-5",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/discovery-education-announces-availability-of-mystery-writing-for-grades-k-5/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Renaissance and Discovery Education Announce Partnership to Advance Instructional Coherence and Unified Assessment Insights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/renaissance-and-discovery-education-announce-partnership-to-advance-instructional-coherence-and-unified-assessment-insights/"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education\u2019s Digital Citizenship Initiative Named 2026 CODiE Award Winner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/discovery-educations-digital-citizenship-initiative-named-2026-codie-award-winner/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education Launches\u00a0Social Studies Essentials, New K\u20135 Program Bringing Inquiry-Based Learning to Elementary Classrooms",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.discoveryeducation.com/details/discovery-education-launches-social-studies-essentials-new-k-5-program-bringing-inquiry-based-learning-to-elementary-classrooms/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "3M Young Scientist Challenge Names 10 Finalists for 2026 National Competition",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://www.discoveryeducation.com/details/3m-young-scientist-challenge-names-10-finalists-for-2026-national-competition/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "3M and Discovery Education announce 37 State Merit Winners and four Honorable Mentions in 2026 3M Young Scientist Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/3m-and-discovery-education-announce-37-state-merit-winners-and-four-honorable-mentions-in-2026-3m-young-scientist-challenge/"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Discovery Education Earns Five 2026 CODiE Award Nominations Spanning Math, Science, Digital Citizenship, and Immersive Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.discoveryeducation.com/details/discovery-education-earns-five-2026-codie-award-nominations-spanning-math-science-digital-citizenship-and-immersive-learning/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Discovery Education provides digital curriculum solutions for K-12 classrooms, including core science curriculum, supplemental resources, and cross-curricular tools for ELA, math, science, and social studies. Its Science Techbook product is a K-12 core science curriculum built around standards-aligned, three-dimensional learning delivered through ready-to-teach lessons and hands-on activities. The broader science offering combines Science Techbook with supplementary programs such as Mystery Science, Discovery Education Experience, and Pivot Interactives to build a districtwide science solution.",
+   "Discovery Education Experience is a supplemental Tier 1 instructional tool offering ready-to-teach lessons, vetted videos, and research-based strategies for teachers across subjects."
+  ],
+  "quote": {
+   "text": "A science textbook, but so much more. A phenomena-based core science curriculum for K\u201312 classrooms that brings science to life through teacher-led instruction, interactive content, hands-on investigations, and time-saving teaching and assessment tools.",
+   "url": "https://www.discoveryeducation.com/solutions/science/"
+  },
+  "sources": [
+   {
+    "url": "https://www.discoveryeducation.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/experience/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/science/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.discoveryeducation.com/solutions/experience/",
+    "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+    "https://www.discoveryeducation.com/solutions/science/"
+   ],
+   [
+    "https://www.discoveryeducation.com/solutions/experience/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Body Worn Camera Law Changes Effective January 1, 2027, And The Thirty Minutes In December That Keeps Them Off February's Desk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/body-worn-camera-law-changes-january-2027"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The Storage Bill Nobody Budgeted For: What Body Camera Cloud Storage Overage Costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/body-camera-cloud-storage-overage-cost"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Preparing Body Cameras For Holiday Impaired Driving Enforcement: The Two Weeks That Test Your Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/preparing-body-cameras-holiday-dui-enforcement"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Build The Body Camera Grant File In November, Not In March",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/body-camera-grant-file-november"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/body-camera-vendor-evaluation"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Your AI Police Report Writing Policy: What It Needs to Say Before the First AI Assisted Report Reaches Your District Attorney",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/ai-police-report-writing-policy"
-  },
-  {
-   "date": "2026-09-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Body Camera Data Ownership: What Happens to Your Footage When Your Contract Ends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/body-camera-data-ownership"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "The Body Camera Council Presentation: A Chief\u2019s Plain-English Budget Defense Packet for FY 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/body-camera-council-presentation"
-  },
-  {
-   "date": "2026-08-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Before You Walk the IACP 2026 Floor in Orlando: A Small-Department Chief's Vendor Shortlist Method",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/before-you-walk-the-iacp-2026-floor-in-orlando-a-small-department-chief-s-vendor-shortlist-method"
   }
  ],
  "profile": {

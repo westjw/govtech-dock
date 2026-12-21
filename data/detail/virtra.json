@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Reports Third Quarter and Nine Months 2026 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.virtra.com/virtra-reports-third-quarter-and-nine-months-2026-financial-results/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Wins Five-Year CBP Contract With Up to $14 Million in Potential Value",
+   "kind": "contract",
+   "kind_rule": "Wins Five-Year CBP Contract",
+   "url": "https://www.virtra.com/virtra-cbp-contract-14-million/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Little Maintenance Can Prevent Lost Training Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.virtra.com/a-little-maintenance-can-prevent-lost-training-time/"
+  },
+  {
+   "date": "2026-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Awarded $1.5M Sole-Source Contract from the U.S. Army to Support Firearms Training in Tajikistan",
+   "kind": "contract",
+   "kind_rule": "Awarded $1.5M Sole-Source Contract",
+   "url": "https://www.virtra.com/virtra-awarded-1-5m-sole-source-contract-from-the-u-s-army-to-support-firearms-training-in-tajikistan/"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Reports Second Quarter and Six Months 2026 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.virtra.com/virtra-reports-second-quarter-2026-financial-results/"
+  },
+  {
+   "date": "2026-08-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Sets Second Quarter 2026 Conference Call for Thursday, August 13, 2026 at 4:30 p.m. ET",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.virtra.com/virtra-sets-second-quarter-2026-conference-call/"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VirTra Accepted for Inclusion in U.S. Army Marketplace for Three Mission-Critical Capability Areas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.virtra.com/virtra-accepted-for-inclusion-in-u-s-army-marketplace-for-three-mission-critical-capability-areas/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "VirTra sells immersive simulation training that prepares law enforcement, military, and public-safety professionals to make better decisions under pressure. The line covers single-screen, multi-screen, and headset simulators with extensive branching options. Drop-in service weapon recoil kits and less lethal devices let trainees use the tools they carry on the job.",

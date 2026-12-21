@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "From Pilot to Program: 6 Takeaways from Our Scaling Demand Response in 2027 Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://virtual-peaker.com/blog/from-pilot-to-program-6-takeaways-from-our-scaling-demand-response-in-2027-webinar/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "Virtual Peaker Recognized in Wood Mackenzie 2026 North America VPP Report as Utilities Prioritize Reliable Capacity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://virtual-peaker.com/news/virtual-peaker-recognized-in-wood-mackenzie-2026-north-america-vpp-report-as-utilities-prioritize-reliable-capacity/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://virtual-peaker.com/blog/buy-low-use-high-energy-arbitrage-explained/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-15",
-   "headline": "9 Hidden Costs of Staying with Legacy Direct Load Control (DLC) Systems vs. a Grid-Edge DERMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://virtual-peaker.com/blog/9-hidden-costs-of-staying-with-legacy-direct-load-control-dlc-systems-vs-a-grid-edge-derms/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Distribution Constraint Management Made Easy: What is Localized Dispatch?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://virtual-peaker.com/blog/distribution-constraint-management-made-easy-what-is-localized-dispatch/"
   }
  ],
  "profile": {

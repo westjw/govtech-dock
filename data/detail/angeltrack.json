@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-05-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How ALS and BLS Work Together: The System Behind the Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/how-als-and-bls-work-together/"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Actually Makes a Call ALS: Interventions, Assessments, and the Documentation That Connects Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/what-actually-makes-a-call-als/"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "An Expired Certificate Is Not a Paperwork Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/expired-certificates/"
+  },
+  {
+   "date": "2026-04-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PCS: The Gold Standard in Interfacility Transports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/pcs-forms/"
+  },
+  {
+   "date": "2026-04-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What QA Review Actually Does and Why It Drives Everything That Comes After",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/what-qa-review-actually-does-and-why-it-drives-everything-that-comes-after/"
+  },
+  {
+   "date": "2026-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What\u2019s the Difference Between BLS and ALS? A Plain-English Guide to Ambulance Service Levels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/the-difference-between-bls-and-als-a-plain-english-guide/"
+  },
+  {
+   "date": "2025-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fire Department Preplanning: A Guide to Pre-Incident Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/comprehensive-fire-department-preplan-software-angeltracks-guide/"
+  },
+  {
+   "date": "2025-03-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Choose the Best Software to Manage Your Fire Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/how-to-choose-the-best-software-to-manage-your-fire-department/"
+  },
+  {
+   "date": "2025-03-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What is EMS Software?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://angeltrack.com/what-is-ems-software/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "AngelTrack sells cloud software to ambulance services, fire departments and medical transport operators. The company presents it as one system rather than several stitched together.",

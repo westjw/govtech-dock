@@ -1,9 +1,255 @@
 {
  "event_tag": "GMIS International 2026",
  "conference": "GMIS International",
- "found": false,
+ "found": true,
  "source_url": "https://www.gmis.org/page/2026sponsors_exhibitors",
- "source_note": "",
- "exhibitors": [],
- "why": "AtsError: HTTP 403 for https://www.gmis.org/page/2026sponsors_exhibitors"
+ "source_note": "Read on 2026-12-16 by Claude in the desktop app's built-in browser (the crawler gets 403) from GMIS MEETS 2026's 'Exhibitors & Booth Numbers' list (booths 1-36), each name linked to its own site. 36 name(s), 35 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Blumira",
+   "website": "https://www.blumira.com/"
+  },
+  {
+   "name": "BOSS Solutions",
+   "website": "https://bossdesk.com/"
+  },
+  {
+   "name": "Brightspeed Business",
+   "website": "https://www.brightspeed.com/business-solutions/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Broadband carrier: fiber internet, ethernet and voice. A connectivity service, not a software product (an earlier GovIT read said the same).",
+   "read": {
+    "verdict": "supplier",
+    "why": "Broadband carrier: fiber internet, ethernet and voice. A connectivity service, not a software product (an earlier GovIT read said the same).",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Check Point Software",
+   "website": "https://www.checkpoint.com/"
+  },
+  {
+   "name": "ControlAltProtect",
+   "website": "https://www.controlaltprotect.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: Birmingham AL cybersecurity services firm doing assessments, pen tests and 24/7 managed protection. A services provider with no product of its own.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: Birmingham AL cybersecurity services firm doing assessments, pen tests and 24/7 managed protection. A services provider with no product of its own.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "CyberFOX",
+   "website": "https://www.cyberfox.com/"
+  },
+  {
+   "name": "FMX",
+   "website": "https://www.gofmx.com/government/"
+  },
+  {
+   "name": "Global Solutions Group, Inc.",
+   "website": "https://globalsolgroup.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: Michigan IT services integrator. Implements Laserfiche, Salesforce and ServiceNow, plus cyber assessments and vCISO. Resells and integrates, no product of its own.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: Michigan IT services integrator. Implements Laserfiche, Salesforce and ServiceNow, plus cyber assessments and vCISO. Resells and integrates, no product of its own.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "GovAI",
+   "website": "https://govai.com/"
+  },
+  {
+   "name": "Granicus",
+   "website": "https://granicus.com/"
+  },
+  {
+   "name": "Howard Technology Solutions",
+   "website": "https://www.howardcomputers.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Computer hardware maker and reseller (Howard Computers) for schools and government. Hardware, not a software product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Computer hardware maker and reseller (Howard Computers) for schools and government. Hardware, not a software product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ITML Institute",
+   "website": "https://itmlinstitute.org/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: IT management and leadership training and certification body (ITMLP/ITMLE courses). Training provider, not a tech product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: IT management and leadership training and certification body (ITMLP/ITMLE courses). Training provider, not a tech product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Madison AI",
+   "website": "https://www.madisonai.com/"
+  },
+  {
+   "name": "MCCi",
+   "website": "https://mccinnovations.com/"
+  },
+  {
+   "name": "MRA International",
+   "website": "https://www.mrainternational.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: IT hardware/software procurement, deployment, repair and E-Rate services for K-12 and government. A reseller and services firm.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: IT hardware/software procurement, deployment, repair and E-Rate services for K-12 and government. A reseller and services firm.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Nfina Technologies",
+   "website": "https://nfina.com/",
+   "read": {
+    "verdict": "unsure",
+    "why": "readers split (vendor / supplier); skeptic: supplier: Refutes A. nfina.com says 'US-built servers, SAN storage and hybrid cloud' plus hosting/DR services: a server and storage hardware maker like Dell (filed as equipment). The GovIT read of this same list also said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "NinjaOne",
+   "website": "https://www.ninjaone.com/"
+  },
+  {
+   "name": "Nomic Networks",
+   "website": "https://nomicnetworks.com/"
+  },
+  {
+   "name": "OpenGov",
+   "website": "https://opengov.com/"
+  },
+  {
+   "name": "OTM Cyber",
+   "website": "https://www.otmcyber.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site (otm.tech): managed cybersecurity and SOC services for public safety and 9-1-1 centers. Delivered as a service, no product of its own.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site (otm.tech): managed cybersecurity and SOC services for public safety and 9-1-1 centers. Delivered as a service, no product of its own.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Polimorphic",
+   "website": "https://www.polimorphic.com/"
+  },
+  {
+   "name": "Rubrik",
+   "website": "https://www.rubrik.com/"
+  },
+  {
+   "name": "Scale Computing",
+   "website": "https://www.scalecomputing.com/"
+  },
+  {
+   "name": "Secto.io",
+   "website": "https://secto.io/"
+  },
+  {
+   "name": "Sectri",
+   "website": "https://www.sectri.com/"
+  },
+  {
+   "name": "StarNet Solutions, Inc.",
+   "website": "https://www.starnetsolutions.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: NJ IT infrastructure integrator reselling storage, networking and virtualization (Tintri, Cradlepoint). Reseller and services.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: NJ IT infrastructure integrator reselling storage, networking and virtualization (Tintri, Cradlepoint). Reseller and services.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "SysAid",
+   "website": "https://www.sysaid.com/"
+  },
+  {
+   "name": "T-Mobile",
+   "website": "https://www.t-mobile.com/business/government-ab",
+   "is_govtech": false,
+   "is_govtech_why": "reader: readers: vendor; skeptic: Refutes both readers. A wireless carrier sells connectivity (T-Priority is network priority service), not a software product. The GovIT reader+skeptic ruled this same GMIS entry supplier on 10-10, and the stamped row 'T-Mobile for Government' is govtech false, Services (non-tech), like AT&T and Brightspeed. Note: FDIC, IAEM, MML and DISTRIBUTECH reads said vendor, so the",
+   "read": {
+    "verdict": "supplier",
+    "why": "readers: vendor; skeptic: Refutes both readers. A wireless carrier sells connectivity (T-Priority is network priority service), not a software product. The GovIT reader+skeptic ruled this same GMIS entry supplier on 10-10, and the stamped row 'T-Mobile for Government' is govtech false, Services (non-tech), like AT&T and Brightspeed. Note: FDIC, IAEM, MML and DISTRIBUTECH reads said vendor, so the",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ThinkGard",
+   "website": "https://www.thinkgard.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: managed cybersecurity as a service and backup/DR (CyberGard, DataGard) for small municipalities. A managed service provider, close call.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: managed cybersecurity as a service and backup/DR (CyberGard, DataGard) for small municipalities. A managed service provider, close call.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ThreatLocker",
+   "website": "https://www.threatlocker.com/"
+  },
+  {
+   "name": "Top Ten USA, LLC.",
+   "website": "http://www.toptenusa.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: third-party maintenance and upgrades for data-center hardware. Hardware support services.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: third-party maintenance and upgrades for data-center hardware. Hardware support services.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "TraceSecurity, LLC",
+   "website": "https://www.tracesecurity.com/",
+   "read": {
+    "verdict": "unsure",
+    "why": "readers split (vendor / supplier); skeptic: supplier: Readers split; supplier stands. The site title is 'Cybersecurity Compliance & Testing Services'. It leads with pen tests, IT audits and vCISO, the software is side modules, and every testimonial is a bank. The GovIT read said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Tricentis",
+   "website": "https://www.tricentis.com/solutions/public-sector"
+  },
+  {
+   "name": "Tyler Technologies",
+   "website": "https://www.tylertech.com/"
+  },
+  {
+   "name": "Wasabi Technologies",
+   "website": "https://wasabi.com/"
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "read_dropped": 1,
+ "quality_was": "good"
 }

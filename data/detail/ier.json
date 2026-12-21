@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Digital Product Passport: Turning Regulatory Requirements into Operational Performance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/digital-product-passport-turning-regulatory-requirements-into-operational-performance/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Reusable Containers: From Traceability to Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/reusable-containers-from-traceability-to-asset-management/"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RFID or BLE: which technology best addresses traceability challenges?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/rfid-or-ble-which-technology-best-addresses-traceability-challenges/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "RFID in Warehousing:A Technology for More Efficient Logistics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/rfid-in-warehousinga-technology-for-more-efficient-logistics/"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AGEC Law: How IER Track & Trace Supports Regulatory Changes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/agec-law-how-ier-track-trace-supports-regulatory-changes/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "IER Smart Filtering: When AI reinvents RFID precision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/ier-smart-filtering-when-ai-reinvents-rfid-precision/"
+  },
+  {
+   "date": "2026-02-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Consumables: small, indispensable and well-hidden tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/consumables-small-indispensable-and-well-hidden-tools/"
+  },
+  {
+   "date": "2026-01-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Hitachi Rail deploys ticketing solution and EASIER supplies security gates for the first urban cable car in \u00cele-de-France",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/hitachi-rail-deploys-ticketing-solution-and-easier-supplies-security-gates-for-the-first-urban-cable-car-in-ile-de-france/"
+  },
+  {
+   "date": "2025-11-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Everything you need to know about IER Track & Trace\u2019s RFID systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/everything-you-need-to-know-about-ier-track-traces-rfid-systems/"
+  },
+  {
+   "date": "2025-07-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "EASIER facilitates the passenger journey in paris airports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ier.com/en/easier-facilitates-the-passenger-journey-in-paris-airports/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "IER presents itself as a supplier working alongside public and private organizations. The stated work is connecting and automating the movement of passengers and of goods.",

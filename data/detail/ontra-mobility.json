@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Modal Mobility Asset Acquisition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ontramobility.com/press/modal-mobility-asset-acquisition"
+  },
+  {
    "date": "2026-10-20",
    "date_source": "card-date",
    "first_seen": "2026-10-21",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-05-14",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Ontra Mobility Selected for Transit Tech Lab to Advance Transit Planning Innovation in New York",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-05-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building Ontra Mobility\u2019s Planning Platform",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-05-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building Demand Models for Practical Transit Planning",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-05-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why transit planning needs a connected system",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-05-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why transit planning needs a connected system",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2025-11-12",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Ontra Mobility partners with the City of Fresno",
    "kind": "contract",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.ontramobility.com/blog/ridership-predictions"
-  },
-  {
-   "date": "2025-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Launching Longwood Commutes With the Longwood Collective, Ontra Mobility launched a trip planning app for Longwood Medical Area employees and students, with real-time arrivals for the LMA Shuttle, MBT",
-   "kind": "product",
-   "kind_rule": "launched",
-   "url": "https://www.ontramobility.com/press/longwood-commutes"
   }
  ],
  "profile": {

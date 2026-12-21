@@ -534,5 +534,23 @@
   "why": "Host association conference name",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_NACo_2026.json",
+  "event": "NACo 2026",
+  "name": "Hire Quality County Staff",
+  "verdict": "not_a_company",
+  "why": "NACo's promotion of its own job board (jobs.naco.org)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_NACo_2026.json",
+  "event": "NACo 2026",
+  "name": "“Good Health is Good Governance” toolkit",
+  "verdict": "not_a_company",
+  "why": "a resource toolkit linked from NACo's page (debeaumont.org), a programme item, not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

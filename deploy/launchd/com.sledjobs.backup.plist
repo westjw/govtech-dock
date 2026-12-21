@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copy alert subscriptions, claims and saved roles from Cloudflare onto this
+  Mac, every night (scripts/backup_private.py). Owner, 2026-12-14: "Your Mac
+  (nightly export, never in the public repo)".
+
+  It writes ~/Library/Application Support/sledjobs-private-backup/<date>/
+  (folders 700, files 600) and keeps the last 14 nights. Not ~/Documents:
+  iCloud syncs that folder on this Mac, and the copy must stay here. The log
+  says counts only, never a record. A night that cannot be read writes
+  nothing and prunes nothing, and says why in the log. A night missing a
+  share of the very records the night before held is written, exits 4 with
+  a WARNING, and the night before the fall is kept past the 14.
+
+  It needs two files first, both in ~/.config/sledjobs: cf_backup_token (a
+  READ-ONLY Cloudflare token) and cf_backup.json (three ids, nothing secret).
+
+  It runs at 03:30 on this Mac's clock; a Mac asleep then runs the missed
+  job when it wakes. It runs from its own worktree, ~/govtech-dock-backup,
+  never a checkout anyone edits in.
+
+  Install, run now, read the log, update: DEPLOY.md section 3h has the
+  commands. They are not written here because an XML comment cannot hold a
+  double hyphen, and every one of them has a flag.
+  Its log: ~/Library/Logs/sledjobs-backup.log
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sledjobs.backup</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>__HOME__/govtech-dock-backup/scripts/backup_private.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__HOME__</string>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/sledjobs-backup.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/sledjobs-backup.log</string>
+</dict>
+</plist>

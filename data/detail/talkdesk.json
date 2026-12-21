@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best CCaaS providers for enterprise CX teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/best-ccaas-providers/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Talkdesk crosses $100M AI ARR for CXA! Read the blog.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/talkdesk-crossed-100m-ai-arr-12-months-cxa-announcement/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What if your data told you what matters?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/ai-contact-center-analytics-talkdesk-insights/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Talkdesk brings advanced customer experience analytics to everyone through AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/news-and-press/press-releases/talkdesk-insights/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Rethinking public service in the age of agentic AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/rethinking-pubic-service-agentic-ai/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Rethinking public service in the age of agentic AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/rethinking-public-service-agentic-ai/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-04",
+   "headline": "Your chatbot isn't helping, it's hiding. Here's what actually showing up looks like.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/agentic-chat-multimodal-ai-customer-support-agentic-commerce/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "What healthcare payers want from AI, and where they are drawing the line.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/what-healthcare-payers-want-from-ai/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "Retail is moving fast on AI. What about orchestration?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/ai-orchestration-retail-cx/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "Where AI belongs in patient support programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.talkdesk.com/blog/where-ai-belongs-patient-support-programs/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
@@ -17,96 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/news-and-press/press-releases/life-sciences-experience-cloud/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "The prescription starts the journey: Introducing Life Sciences Experience Cloud",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.talkdesk.com/blog/introducing-talkdesk-life-sciences-experience-cloud/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "Why governing AI agents takes more than a dashboard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/governing-ai-agents-takes-more-than-dashboard/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Why always-on journeys are a CX advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/introducing-talkdesk-voyager/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Talkdesk automates long-horizon customer journeys from first signal to final outcome",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/news-and-press/press-releases/voyager/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "How to improve customer loyalty: 8 proven strategies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/how-to-improve-customer-loyalty/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "The real measure of enterprise agentic AI maturity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/enterprise-agentic-ai-maturity/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Holiday shopping sees retailers push AI. Shoppers are checking it twice.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/ai-holiday-shopping-trends-2026/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "time",
-   "first_seen": "2026-11-04",
-   "headline": "Retailers are betting on AI agents for holiday shopping, but consumers refuse to hand over their wallets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/news-and-press/press-releases/2026-holiday-shopping-survey/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "AI is transforming customer experience in EMEA. But not for everyone.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/news-and-press/press-releases/the-state-of-agentic-automation-in-cx-emea/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Beyond determinism: AI agents governance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.talkdesk.com/blog/beyond-determinism-ai-agents-governance/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Talkdesk provides a cloud contact center platform combining human agents with AI agents that handle customer interactions such as appointments, order tracking, travel notifications, and card authorization issues. The platform includes features such as Copilot, Interaction and Quality Analytics, Workforce Management, and integrations with systems like Salesforce, Confluence, and ServiceNow.",
+   "Customers using the platform include a bedding and mattress manufacturer that applied it across SMS, chat, and voice channels for its customer service teams. A global business and technical professional services firm also uses the platform to run its service desk supporting hundreds of thousands of end users."
+  ],
+  "quote": {
+   "text": "Compose, deploy, and orchestrate specialized AI agents, each focused on a specific task, to execute real CX work.",
+   "url": "https://www.talkdesk.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.talkdesk.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/serta-simmons-bedding/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/cai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/wafd-bank/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.talkdesk.com",
+    "https://www.talkdesk.com/customers/cai/"
+   ],
+   [
+    "https://www.talkdesk.com/customers/serta-simmons-bedding/",
+    "https://www.talkdesk.com/customers/cai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

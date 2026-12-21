@@ -1,0 +1,143 @@
+{
+ "news": [
+  {
+   "date": "2026-07-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Cold-Climate Homes Get Wrong About Energy Efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/what-cold-climate-homes-get-wrong"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Your Air Filter Might Be Raising Your Bill \u2014 Here's the 2-Minute Fix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/hvac-air-filter-2-minute-fix"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Smart Thermostats: What to Know Before You Buy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/smart-thermostats-what-to-know"
+  },
+  {
+   "date": "2026-06-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What a Home Energy Audit Actually Finds \u2014 and the Smartest Order to Fix It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/home-energy-audit-findings-and-fix-order"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What 1,082 Home Energy Audits Reveal About Where Homeowners Waste Money",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/home-energy-efficiency-upgrades-that-save-the-most"
+  },
+  {
+   "date": "2026-06-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best DIY Home Energy Kits: What to Look For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/best-diy-home-energy-kits"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "HomeBoost App Update: Personalized Rebate Matching",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.homeboost.com/blog/homeboost-app-rebate-matching"
+  },
+  {
+   "date": "2026-03-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Is My Energy Bill So High? 7 Hidden Causes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/why-is-my-energy-bill-so-high"
+  },
+  {
+   "date": "2026-03-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Find and Fix Drafty Windows \u2014 DIY Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/how-to-fix-drafty-windows"
+  },
+  {
+   "date": "2026-03-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DIY Home Energy Audit: A Complete Beginner's Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/diy-home-energy-audit-guide"
+  },
+  {
+   "date": "2026-03-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Home Energy Rebates in 2026: What You Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/home-energy-rebates-2026"
+  },
+  {
+   "date": "2025-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Do You Really Need to Service Your Furnace Every Fall?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.homeboost.com/blog/furnace-service-every-fall"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "HomeBoost sells a DIY home energy assessment kit that homeowners order to scan their own homes for energy leaks, missing insulation, and inefficient appliances. The kit includes lent professional-grade tools, a prepaid return envelope, and unlimited access to the HomeBoost app to scan appliances, HVAC, and water heaters. Submitted scans are reviewed by BPI-Certified Home Energy professionals who produce a personalized report with DIY fixes and contractor recommendations.",
+   "Beyond the consumer kit, HomeBoost offers software aimed at professional auditors to automate reports and scale their crews. HomeBoost also pitches a program to modernize energy efficiency offerings for organizations seeking to increase customer engagement at scale."
+  ],
+  "quote": {
+   "text": "Save 10% or more on your home energy bills",
+   "url": "https://www.homeboost.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.homeboost.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.homeboost.com/products/boostbox",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.homeboost.com/",
+    "https://www.homeboost.com/products/boostbox"
+   ],
+   [
+    "https://www.homeboost.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

@@ -49,12 +49,15 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import ats                                                     # noqa: E402
+import render_fetch                                            # noqa: E402
 import robots                                                  # noqa: E402
 import sweep_exhibitors as sw                                  # noqa: E402
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-      "(compatible; govtech-dock/1.0; +https://github.com/westjw/govtech-dock)")
+      f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)")
 MORE = re.compile(r"^\s*(show|view|see|load)\s+(all|more)\b", re.I)
 # a floor of a thousand loads "Load More Results" four or five times, after a
 # press or two spent on controls that redraw the same batch
@@ -204,7 +207,7 @@ async def render(url: str) -> tuple[str, str | None]:
     except Exception as exc:                                   # noqa: BLE001
         return "", f"{type(exc).__name__}: {str(exc)[:80]}"
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         try:
             ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 1000})
             page = await ctx.new_page()

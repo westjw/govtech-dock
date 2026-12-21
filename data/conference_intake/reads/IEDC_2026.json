@@ -113,5 +113,248 @@
   "disputed": "vendor",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "ADVAN",
+  "verdict": "vendor",
+  "why": "ADVAN Research: the IEDC page says it delivers foot traffic, spend and location analytics for civics and economic development and public sector teams; its site lists a Civic & Public Sector line of data platforms (UI + dataset)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "aLocal Solutions",
+  "verdict": "vendor",
+  "why": "IEDC page: market and economic forecasts, business intelligence and net economic impact analytics shown on maps and tables for a community; alocal.ai is titled 'AI-Powered Economic Analytics' (the page renders no text to our reader)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Butler Snow LLP",
+  "verdict": "supplier",
+  "why": "law firm (butlersnow.com: business law and litigation practice areas): professional services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Chmura",
+  "verdict": "vendor",
+  "why": "Chmura Economics & Analytics (chmura.com): JobsEQ labor market software for economic and workforce development, plus consulting; already on the board as Chmura Economics & Analytics, so this floor name is that company",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "CIDEP",
+  "verdict": "supplier",
+  "why": "cidepiqc.com: trade and foreign direct investment services (investment attraction, export support, strategy): consulting, not a tech product",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "CivicServe",
+  "verdict": "vendor",
+  "why": "IEDC page: 'a purpose-built technology solution designed to centralize your economic development operations'. Its own site could not be read: robots.txt refuses our crawler on www.civicserve.com",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "CloudOffix",
+  "verdict": "vendor",
+  "why": "CloudOffix: AI-native business operations platform; the IEDC page and its site name tailored solutions for economic development agencies (business engagement, program management, impact tracking)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Cornerstone",
+  "verdict": "supplier",
+  "why": "cornerstonechemco.com redirects to Cornerstone Energy Park, an 800-acre industrial park and chemical maker in Waggaman LA marketing sites to tenants (IEDC page says the same): real estate/industry, not a tech vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "DDG",
+  "verdict": "supplier",
+  "why": "Duplantis Design Group: architecture, civil/coastal engineering, surveying and program management firm: engineering services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Dealroom.co",
+  "verdict": "vendor",
+  "why": "Dealroom: startup and ecosystem data platform; its site offers the 'Dealroom Ecosystem Platform ... to measure and grow your local tech ecosystem' with 100+ ecosystem partners, exhibited to economic developers at IEDC",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Findem:",
+  "verdict": "vendor",
+  "why": "Findem (findem.ai/solutions/regional-talent): 'Regional Workforce Development Platform', and the IEDC page offers regions an AI job board, talent network and people intelligence for workforce development: a software product",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Homefield",
+  "verdict": "unsure",
+  "why": "two different stories in its own words: the IEDC page says it helps ecosystem builders launch and manage investment funds and invests 1% in each (fund services), while homefieldfund.com redirects to homefield.io, titled 'Impact reporting for entrepreneur programs', which renders no text to our reader; whether it sells a software product to public bodies is on neither page",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Impact Marketplace",
+  "verdict": "supplier",
+  "why": "the IEDC page calls it a New Markets Tax Credit advisory firm guiding project sponsors to NMTC financing; its site is a deal platform for sponsors, CDEs and investors: finance advisory, not a government tech vendor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "New Majority Ventures",
+  "verdict": "supplier",
+  "why": "founder accelerator: coaching, capital and programmes for founders from marginalized communities (newmajorityventures.net), run with economic development partners: services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Open Rewards",
+  "verdict": "vendor",
+  "why": "openrewards.com: 'Your City's Shop Local Program', 'the fintech layer for cities'; a city or county launches the program (rewards app, branded cards, economic data): software sold to local government",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "PDDG",
+  "verdict": "supplier",
+  "why": "pddesign.com: marketing communications agency (marketing, design, PR): agency services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "ResearchFDI",
+  "verdict": "supplier",
+  "why": "researchfdi.com: international investment attraction agency, lead generation, consulting and training for economic development organizations: services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Resonance",
+  "verdict": "supplier",
+  "why": "resonanceco.com: place strategy and destination development consultancy for cities and developments: consulting",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Revby LLC",
+  "verdict": "supplier",
+  "why": "revby.co: implementation partner delivering small business technical assistance programmes (advising, coaching, workshops) for economic development organizations: services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Revelio Labs",
+  "verdict": "vendor",
+  "why": "Revelio Labs: workforce intelligence data and the Revelio Terminal; the IEDC page says it provides governments and agencies labor market intelligence, and its site lists Government & Policy among buyers",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Rollie",
+  "verdict": "vendor",
+  "why": "rolliejobs.com: AI-powered community job boards and workforce intelligence; 'Who We Help' lists Governments, Economic Development, Workforce Development: software sold to public bodies",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Sitehunt",
+  "verdict": "vendor",
+  "why": "sitehunt.io: AI-powered property database and RFI management platform for economic development professionals: software",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "SourceLink",
+  "verdict": "vendor",
+  "why": "IEDC page: technology built for economic and community development - CRM and shared CRM systems, Resource Navigator, community websites, up to statewide systems - plus consulting. Its own site could not be read: robots.txt on www.joinsourcelink.com did not answer (network error), twice",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "TPMA",
+  "verdict": "supplier",
+  "why": "TPMA Inc (tpma-inc.com): consulting firm for workforce, education and economic development strategy and evaluation: consulting",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "University of Oklahoma’s Economic Development Institute",
+  "verdict": "supplier",
+  "why": "OU's Economic Development Institute (ou.edu/pacs/edi): a professional certificate training programme for economic developers: a university programme",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Vibemap",
+  "verdict": "vendor",
+  "why": "Vibemap: subscription GeoAI platform (event calendars, business listings, interactive maps, digital passports) sold to destinations and downtown districts, per its site and the IEDC page: software",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_IEDC_2026.json",
+  "event": "IEDC 2026",
+  "name": "Violet PR",
+  "verdict": "supplier",
+  "why": "violetpr.com: boutique public relations agency specializing in economic development: PR services",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

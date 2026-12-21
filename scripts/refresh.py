@@ -70,7 +70,7 @@ _ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "ycombinator.com",
-    "gnahiring.com", "trakstar.com", "oraclecloud.com", "paycomonline.net",
+    "gnahiring.com", "trakstar.com", "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "gem.com",
     "hirebridge.com",
     "isolvedhire.com",
@@ -78,6 +78,13 @@ _ATS_HOSTS = (
     "zohorecruit.com",
     "comeet.co",
     "successfactors.eu", "sapsf.com", "sapsf.eu", "sapsf.cn",
+    # (Eightfold's shared host, app.eightfold.ai, serves every tenant's career
+    # site by ?domain=, and Eightfold AI is a company on file: 2026-11-27)
+    "eightfold.ai",
+    # (UKG Pro's boards, once UltiPro, and Newton's: a careers page links or
+    # loads them, and the page reader refused only the boards it knew, so a
+    # page linking recruiting.ultipro.ca read as having no board: 2026-12-16)
+    "ukg.net", "ultipro.com", "ultipro.ca", "newtonsoftware.com",
 )
 
 

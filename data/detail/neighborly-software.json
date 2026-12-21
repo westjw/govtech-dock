@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "From Spreadsheets to System of Record",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/assessment/from-spreadsheets-to-system-of-record-a-change-readiness-assessment/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Built for Change Guide: Four Foundations that Help Your Agency Keep Pace with Whatever Comes Next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/guide/built-for-change-guide-four-foundations-that-help-your-agency-keep-pace-with-whatever-comes-next/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Around the Block Podcast \u2013 Ep. 7 | Who is Accountable When AI Makes Housing Decisions?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/podcast/episode-7/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Palmetto CRA Transformed Operations and Achieved 200% Efficiency Gains",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/success-story/how-palmetto-cra-transformed-operations-and-achieved-200-efficiency-gains/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Rebuilding Oregon: How ReOregon Transformed Wildfire Disaster Recovery with Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/success-story/rebuilding-oregon-how-reoregon-transformed-wildfire-disaster-recovery-with-technology/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building a Strategic Disaster Recovery Program: Lessons from Sarasota County",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/webinar/building-a-strategic-disaster-recovery-program-lessons-from-sarasota-county/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Around the Block Podcast \u2013 Ep. 6 | How HUD Wrote the Disaster Recovery Handbook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neighborlysoftware.com/resource-center/podcast/episode-6/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Neighborly Software sells a cloud platform for administering and disbursing government funds. It connects administrators, participants, contractors and homeowners in one system for local, state and nonprofit organizations.",

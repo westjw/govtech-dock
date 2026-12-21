@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AristotleK12 is described as an all-in-one EdTech solution built to manage student technology under a single platform. It integrates with a school's existing systems to deploy web filtering both on and off campus, including granular YouTube controls across device types. The platform also geolocates student devices and inventories software, hardware, and web application assets for year-end audits and spending analysis.",
+   "Real-time alerts notify staff of inappropriate or unsafe behavior occurring on school-issued devices. Classroom management tools connect with a school's Student Information System so educators can monitor devices without manually adjusting rosters or schedules. The company states it signs restrictive Data Privacy Agreements with school districts and states as part of its retention policy."
+  ],
+  "quote": {
+   "text": "Everything you need under a single pane of glass. One platform. One price.",
+   "url": "https://www.sgtlabs.com/aristotlek12/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sgtlabs.com/aristotlek12/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sgtlabs.com/aristotlek12/"
+   ],
+   [
+    "https://www.sgtlabs.com/aristotlek12/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

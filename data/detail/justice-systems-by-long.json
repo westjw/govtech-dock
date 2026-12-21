@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "A Year of Giving Back: LONG Cares in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.long.com/blog/long-cares-2026-community-highlights/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Think Outside the Mechanical Room: The Modular Advantage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.long.com/resources/think-outside-the-mechanical-room-the-modular-advantage/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "High-Efficiency Energy Recovery Ventilation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.long.com/resources/high-efficiency-energy-recovery-ventilation/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Turning Wastewater Into a Heat Source",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.long.com/resources/turning-wastewater-into-a-heat-source/"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.long.com/blog/caring-for-the-whole-person-how-long-supports-mental-health/"
-  },
-  {
-   "date": "2026-05-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Choosing the Right Wall Cladding",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.long.com/blog/choosing-the-right-wall-cladding/"
-  },
-  {
-   "date": "2026-05-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Montana Receives Top Workplace Award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.long.com/blog/press-release-montana-receives-top-workplace-award/"
-  },
-  {
-   "date": "2026-04-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Yaskawa HV600 HVAC Drives and Packages",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.long.com/resources/yaskawa-hv600-hvac-drives-and-packages/"
-  },
-  {
-   "date": "2026-04-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Munters Data Center Technologies Overview",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.long.com/resources/munters-data-center-technologies-overview/"
   }
  ],
  "profile": {

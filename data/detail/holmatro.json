@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-06-06",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "We will be present at the world\u2019s leading trade fair for fire and rescue, from 1 to 6 June 2026 in Hannover, Germany.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.holmatro.com/rescue/news/interschutz-2026/"
+  },
+  {
+   "date": "2025-09-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Holmatro Rescue Challenge 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.holmatro.com/rescue/news/holmatro-rescue-challenge-2026/"
+  },
+  {
+   "date": "2024-05-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Be Ready for Anything",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.holmatro.com/rescue/news/how-to-be-ready-for-anything/"
+  },
+  {
+   "date": "2024-03-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Gold Award for Holmatro Rescue Equipment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.holmatro.com/rescue/news/gold-award-for-holmatro-rescue-equipment/"
+  },
+  {
+   "date": "2023-06-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Holmatro Extends Partnership with FIA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.holmatro.com/rescue/news/holmatro-extends-partnership-with-fia/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Holmatro is a maker of high-pressure hydraulic technology, and states on its site that it has been working in that field for over 55 years. It describes what it creates as powerful solutions intended to make the world safer, healthier and more productive.",

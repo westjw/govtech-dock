@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Why New York Towns Are Approving LOSAP for Volunteer Firefighters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/losap-for-volunteer-firefighters-new-york/"
+  },
+  {
+   "date": "2026-05-25",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "NERIS Onboarding Guide for Fire Departments: Step-by-Step Setup",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/neris-onboarding-guide/"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "NERIS After Go-Live: What Fire Departments Learned from the First Official Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/neris-after-go-live/"
+  },
+  {
+   "date": "2025-06-05",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating the Fire Chief's Journey: Lessons for New Fire Chiefs from the 100 Day Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/fire-chiefs-journey/"
+  },
+  {
+   "date": "2025-06-02",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "From Pen and Paper to Biometrics: The Evolution of Fire Department Attendance Tracking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/evolution-of-attendance-tracking/"
+  },
+  {
+   "date": "2025-03-03",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "GIS Mapping for Fire Departments: How It Enhances Situational Awareness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/gis-mapping-firefighting/"
+  },
+  {
+   "date": "2025-02-03",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Leveraging Big Data for Fire Incident Management: How Fire Departments Use Data to Respond Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/big-data-fire-incident-management/"
+  },
+  {
+   "date": "2025-02-03",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Role of Mobile Apps in Modern Firefighting Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/mobile-apps-firefighting/"
+  },
+  {
+   "date": "2025-01-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Alpine Software and SFFMA: Shaping the Future of Texas Fire Departments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/news/alpine-sffma-collaboration/"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "On-Prem vs. Cloud Servers: What's Best for Your Fire Department?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/on-prem-vs-cloud-servers/"
+  },
+  {
+   "date": "2025-01-06",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Data Ownership in Fire Departments: Who Really Owns Your Records?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/data-ownership-in-fire-departments/"
+  },
+  {
+   "date": "2025-01-02",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Getting the Best Fire RMS? Start With These Questions to Ask Vendors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alpinesoftware.com/resources/articles/getting-the-best-fire-rms-start-with-these-questions/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Alpine Software builds RedAlert, an all-in-one fire records management system covering incident reporting, alerting, scheduling, inspections, and LOSAP tracking for fire departments. The platform includes NERIS and NFIRS reporting tools built in rather than sold separately, along with a migration path for departments still filing NFIRS by hand. RedAlert replaces separate alerting apps, spreadsheets, and inventory tools with one platform sharing a single set of data across the department.",
+   "The system is modular, letting departments add components such as Desktop, Responder, Kiosk, MDT, or Station Board depending on how they operate. Alpine Software has sold exclusively to the fire service since 1994, running the software for more than a thousand fire departments nationwide."
+  ],
+  "quote": {
+   "text": "RedAlert is the true all-in-one records management system, built around the way your department actually runs",
+   "url": "https://alpinesoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://alpinesoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://alpinesoftware.com/"
+   ],
+   [
+    "https://alpinesoftware.com/platform/",
+    "https://alpinesoftware.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Saadian sells PINS, a software product that transforms jail data into actionable intelligence for law enforcement and corrections agencies. The product reveals offender and inmate connections, maps criminal networks such as cellmate associations and shared addresses, and visualizes locations of recently released inmates. It also quickly retrieves inmate records and group affiliations to reduce investigation time.",
+   "The company positions its solutions as turning jail and prison data into actionable intelligence for law enforcement and corrections to make informed and timely decisions. Saadian PINS integrates data from jail management systems, inmate communications, commissary, and banking systems to unlock intelligence for investigations."
+  ],
+  "quote": {
+   "text": "Transforming Jail Data into Actionable Intelligence with Saadian PINS",
+   "url": "https://www.saadian.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.saadian.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.saadian.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.saadian.com/"
+   ],
+   [
+    "https://www.saadian.com/about-us/",
+    "https://www.saadian.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

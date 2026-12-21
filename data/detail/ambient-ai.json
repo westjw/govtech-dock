@@ -1,0 +1,103 @@
+{
+ "news": [
+  {
+   "date": "2026-12-20",
+   "date_source": "time",
+   "first_seen": "2026-12-20",
+   "headline": "Google Green Light AI Reaches 100+ Cities With Fewer Stops",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/green-light-ai-traffic-signals-100-cities/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Microsoft AI Law Push Targets Dangerous Models by Mid-2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/microsoft-ai-law-push-targets-dangerous-models-by-mid-2027/"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Frontier AI Cybersecurity Lags as Only 10% Use It Live",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/frontier-ai-cybersecurity-lags-as-only-10-use-it-live/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Winners and Losers Emerge as Borrowing Costs Climb",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/ai-winners-and-losers-emerge-as-borrowing-costs-climb/"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Is Post-Quantum Encryption Still Safe? What Anthropic Found",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/is-post-quantum-encryption-still-safe-what-anthropic-found/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Anthropic Pauses Frontier AI Model Release to Boost Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/anthropic-pauses-frontier-ai-model-release-to-boost-safety/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Artists Quit Instagram and Facebook Fearing AI Will Steal Their Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/artists-quit-instagram-and-facebook-fearing-ai-will-steal-their-work/"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "OpenAI Countersuit Accuses Apple of Trade Secret Theft",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/openai-countersuit-accuses-apple-of-trade-secret-theft/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "US Chip Curbs Are Slowing Chinese AI Model Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/us-chip-curbs-are-slowing-chinese-ai-model-development/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Elastic AlertZero Uses AI Workers to Triage Security Alerts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/elastic-alertzero-uses-ai-workers-to-triage-security-alerts/"
+  },
+  {
+   "date": "2026-11-22",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Anthropic Mathematician Claims AI Riemann Hypothesis Proof",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/anthropic-mathematician-claims-ai-riemann-hypothesis-proof/"
+  }
+ ]
+}

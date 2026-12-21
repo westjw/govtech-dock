@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company builds a physics-informed deep learning model that forecasts water flow, supply, and risk for operators. The offering includes forecasting of water quantity and quality across time horizons, testing interventions before committing capital, and producing outputs suited for boards and regulators. The tool is framed as an agent that answers natural-language questions with decision-ready, defensible answers backed by the model.",
+   "The company positions its technology as deployable for any facility, addressing water scarcity risks that affect water-intensive industries broadly. It frames the problem partly around corporate supply chains and the financial water risk companies report to CDP."
+  ],
+  "quote": {
+   "text": "Intelligence to thrive in a water stressed world",
+   "url": "https://tova.earth/"
+  },
+  "sources": [
+   {
+    "url": "https://tova.earth/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tova.earth/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tova.earth/"
+   ],
+   [
+    "https://tova.earth/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

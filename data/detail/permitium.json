@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Permitium builds permitting and licensing software for state and local government, covering weapons permitting, vital records, business licenses, special events, and related processes. One product handles weapons permitting for law enforcement and sheriff agencies, moving concealed carry and firearm purchase permit processing online. A second product manages vital records for health departments and registers of deeds, letting citizens request birth, death, and marriage certificates online. A third product covers other permits and licenses such as vendor permits, business licenses, special events, FOIA requests, and dog licenses.",
+   "Citizens apply and pay online, staff review and approve from a central dashboard, and applicants track status in real time. The company states the software carries zero cost to the agency because citizens pay a technology fee instead."
+  ],
+  "quote": {
+   "text": "Permitting and licensing software built for state and local government.",
+   "url": "https://permitium.com/"
+  },
+  "sources": [
+   {
+    "url": "https://permitium.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://permitium.com/customers/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://permitium.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://permitium.com/"
+   ],
+   [
+    "https://permitium.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

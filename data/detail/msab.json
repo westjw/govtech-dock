@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Q4 2026 Release Now Available",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://www.msab.com/updates/q4-2026-release-now-available/"
+  },
+  {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "Q3 2026 Release Now Available",
    "kind": "product",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Traces for Deleted photo/video Under Apple Photos app",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-06-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Q2 2026 Major Release is now available",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.msab.com/it/updates/bulletin-from-the-annual-general-meeting-of-micro-systemation-ab-publ-2/"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "index-text",
-   "first_seen": "2026-09-10",
-   "headline": "Invitation to MSAB\u2019s Capital Markets Day on May 7th, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.msab.com/de/updates/invitation-to-msabs-capital-markets-day-on-may-7th-2026/"
   }
  ],
  "profile": {

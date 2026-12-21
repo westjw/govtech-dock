@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Infilla provides a toolkit for planning departments that includes a searchable answer base for staff. The platform also offers jurisdiction-specific fee calculations with an audit trail. It includes guided applicant intake to ensure complete submissions and digital checklists to standardize reviews.",
+   "The company was founded after its founder spent extensive time observing planners across many jurisdictions dealing with outdated tools. The stated goal is to give planning departments modern tools to work faster and collaborate better while serving their communities."
+  ],
+  "quote": {
+   "text": "Planners do the toughest jobs in government with the least support. Better tools mean faster approvals and more housing built.",
+   "url": "https://www.infilla.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.infilla.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.infilla.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.infilla.com"
+   ],
+   [
+    "https://www.infilla.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

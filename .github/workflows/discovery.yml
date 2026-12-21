@@ -63,6 +63,8 @@ jobs:
         run: python scripts/selftest.py
 
       - name: Probe the companies that have come due
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: |
           # BOUNDED, like the news sweep. Unbounded, one slow Sunday runs into
           # the timeout and the whole sweep is lost rather than partly done.
@@ -84,11 +86,12 @@ jobs:
           # The last three are the owner's queue and the journal: a board on
           # a platform discovery reads the finder's way that the wiring
           # door's two checks did not settle is filed in Boards we found
-          # (data/embedded_ats.json, one journalled append; the journal rolls
-          # into its archive past 500 entries).
+          # (data/embedded_ats.json, one journalled append; the journal moves
+          # its oldest rows into data/journal_archive/, one file a month, so
+          # the two are committed together - CLAUDE.md, "The journal archive").
           git add data/companies.json data/discovery_log.json data/ats_suspects.json \
                   data/embedded_ats.json data/admin_journal.jsonl \
-                  data/admin_journal.archive.jsonl
+                  data/journal_archive
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0

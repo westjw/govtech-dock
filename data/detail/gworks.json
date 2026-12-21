@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Best Enterprise Asset Management Software for Cities and Utilities in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/best-enterprise-asset-management-software"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Best Fleet Management System for Municipal Fleets in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/best-fleet-management-system-municipal"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Expert Interview: Alex Belgrade, Managing Partner at Valitana, on Why Specialty Insurance Finally Has a Platform Built for It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/specialty-insurance-software-valitana-interview"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI in Local Government: What it Means for your Office (Free Webinar)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/ai-in-local-government-webinar"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nebraska Association of County Officials Annual Conference 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/nebraska-association-of-county-officials-annual-conference-2026"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Mississippi Winter Municipal Clerk Conference 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/mississippi-winter-municipal-clerk-conference-2026"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New Hampshire Municipal Association Annual Conference 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/nh-municipal-association-annual-conference-2026"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cybersecurity Basics for Small Town Offices (Free Webinar)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/cybersecurity-basics-for-small-town-offices-webinar"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fund Accounting 101: A Straightforward Introduction for Local Government (Webinar Recording)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/fund-accounting-101-webinar-recording"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Central City Took the Leap to gWorks cloud Financials and Never Looked Back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/city-of-central-city-iowa"
+  },
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Boxes of Paper to the Cloud: How the Village of Adams Streamlined Financials in gWorks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/village-of-adams-nebraska"
+  },
+  {
+   "date": "2025-09-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Herreid, South Dakota: How Everyday Work Got Easier with gWorks Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gworks.com/resource/city-of-herreid-south-dakota"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "gWorks sells cloud software for local government, covering financials, operations, and citizen services on one platform. The pages describe two product families, financials and operations, that a customer can start with in part and expand later. Financials covers fund accounting, utility billing, payroll, and citizen payments. Operations covers public works software for cities, counties, and utility agencies of every size.",

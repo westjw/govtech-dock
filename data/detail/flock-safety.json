@@ -1,8 +1,71 @@
 {
  "news": [
   {
-   "date": "2026-11-16",
+   "date": "2026-12-17",
    "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Flock built leading safety and accountability tools into the product",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/how-flock-built-leading-safety-and-accountability-tools-into-the-product"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Updating Flock\u2019s LPR and Video Audit Log Retention",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/updating-lpr-and-video-audit-log-retention"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Flock and Getac: Why Agencies Deserve Open, Connected Tools With Privacy Built In",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/flock-and-getac-why-agencies-deserve-open-connected-tools-with-privacy-built-in"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How Flock Helps Police, Texas EquuSearch Find Missing Children Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/how-flock-helps-police-texas-equusearch-find-missing-children-faster"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Safety is One of the Strongest Economic Drivers for American Families",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/safety-is-one-of-the-strongest-economic-drivers-for-american-families"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "An Important Update on Our Team",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.flocksafety.com/blog/an-important-update-on-our-team"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "How One San Diego Neighborhood Broke a 10-Year Streak of Hate Crimes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/how-one-san-diego-neighborhood-broke-a-10-year-streak-of-hate-crimes"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Desert Hot Springs Police Recover $50,000 Stolen Generator Using Flock",
    "kind": "press",
@@ -11,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Flock\u2019s Solved Story Hub Showcases Thousands of Crimes Solved, Missing People Found",
    "kind": "press",
@@ -20,7 +83,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Retail Crime Is a Worker Safety Issue: What Security Teams Need to Know",
    "kind": "press",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/what-we-heard-at-iacp-2026-leadership-feedback-shaping-flocks-next-steps"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "DFR Technology Helps O\u2019Fallon Police Apprehend Suspect in Under 15 Minutes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/dfr-technology-helps-ofallon-police-apprehend-suspect-in-under-15-minutes"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How Police Are Using License Plate Readers to Locate Suspects and Bring Missing People Home Safely",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/how-police-are-using-license-plate-readers-to-locate-suspects-and-bring-missing-people-home-safely"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "How Flock License Plate Reader Cameras Work: What They Capture, What They Don\u2019t, and the Guardrails Around Their Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/how-flock-license-plate-reader-cameras-work-what-they-capture-what-they-dont-and-the-guardrails-around-their-use"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Flock Authorized as a CVE Numbering Authority by CISA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/flock-authorized-as-a-cve-numbering-authority-by-cisa"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Search and Rescue Drones: Faster Response When Seconds Count",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/search-and-rescue-drones-faster-response-when-seconds-count"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Flock Security Testing 2026: What the Bishop Fox Penetration Test Found \u2014 Critical and High Findings Fixed and Independently Verified",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/flock-security-testing-2026-what-the-bishop-fox-penetration-test-found"
-  },
-  {
-   "date": "2026-09-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "What Is Traffic Analytics?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/what-is-traffic-analytics"
   }
  ],
  "profile": {

@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Human Sexuality Textbooks: Which Is The Best?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/human-sexuality-textbooks/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Anatomy and Physiology Textbooks: Which Is The Best?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/anatomy-and-physiology-textbooks/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top Hat Graded 2026: Minds in the Making",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/top-hat-graded-2026/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Deeper Learning in College: 7 Student Engagement Strategies From Jal Mehta",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/jal-mehta-student-engagement/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Top Hat and the First Nations Child and Family Caring Society Announce 2026 Shannen\u2019s Dream Scholarship Recipients",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/press-releases/shannens-dream-scholarship-2026/"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bloom\u2019s Taxonomy: The Ultimate Guide [Free Download]",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/blooms-taxonomy/"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "9 Pedagogical Approaches for Higher Ed Explained [Plus: 40+ Free Strategies to Motivate Students]",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/pedagogy/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "25 Effective Instructional Strategies For Educators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/blog/instructional-strategies/"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Top Hat Earns Spot on TIME\u2019s World\u2019s Top EdTech Companies 2026 List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/press-releases/2026-time-world-top-edtech-companies/"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Top Hat and Wiley Partner to Enhance Student Engagement in Psychology and Anatomy & Physiology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/press-releases/wiley-partnership/"
+  },
+  {
+   "date": "2026-01-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "UW\u2013Madison Saves Students $1M Annually While Scaling Active Learning with Top Hat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tophat.com/press-releases/university-wisconsin-madison-partnership/"
+  },
+  {
+   "date": "2025-10-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Top Hat Unveils AI-Powered Content Enhancer to Accelerate Title II Accessibility Compliance in Higher Ed",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://tophat.com/press-releases/ace-content-enhancer/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Top Hat offers a platform that transforms lectures with interactive polls, quizzes and activities to spark discussion and participation. The platform also extends engagement beyond class through personalized or custom interactive textbooks and built-in assessments. It includes an AI-powered assistant for study support and a student insights tool that tracks attendance, engagement and assessment data.",
+   "Top Hat describes itself as a comprehensive education technology platform connecting instructors and students throughout a course. It drives engagement for students across subjects at colleges and universities in North America. The company also connects its courseware to an institution's learning management system for navigation and synced grades."
+  ],
+  "quote": {
+   "text": "Transform lectures with interactive polls, quizzes and activities.",
+   "url": "https://tophat.com"
+  },
+  "sources": [
+   {
+    "url": "https://tophat.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/top-hat-story/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/meet-the-team/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/news/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tophat.com"
+   ],
+   [
+    "https://tophat.com/company/top-hat-story/",
+    "https://tophat.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

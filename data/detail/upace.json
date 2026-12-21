@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Upace provides a member engagement, retention, and reservations platform built for community rec centers. The platform includes a reservations system, a branded member mobile app, real-time member communication, occupancy tracking, waitlist and no-show management, barcode check-in, CRM integration, feedback collection, and analytics reporting. It also connects with existing systems such as Traction Rec and Active Net or supports custom integrations.",
+   "The about page states the company has spent over a decade empowering community recreation centers with technology. The founder's story references a JCC as a formative community anchor that inspired the company's mission."
+  ],
+  "quote": {
+   "text": "Upace is your complete member engagement, retention, and reservations solution built just for community rec centers",
+   "url": "https://upacerec.com"
+  },
+  "sources": [
+   {
+    "url": "https://upacerec.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://upacerec.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://upacerec.com"
+   ],
+   [
+    "https://upacerec.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

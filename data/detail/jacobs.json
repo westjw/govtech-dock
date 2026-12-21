@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Jacobs in India recognized for advancing LGBTQ+ inclusion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jacobs.com/newsroom/news/jacobs-india-recognized-advancing-lgbtq-inclusion"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jacobs.com/newsroom/news/expanding-our-presence-atlanta-deliver-more"
-  },
-  {
-   "date": "2026-08-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Jacobs to drive transportation improvements in Georgia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jacobs.com/newsroom/news/jacobs-drive-transportation-improvements-georgia"
   }
  ],
  "profile": {

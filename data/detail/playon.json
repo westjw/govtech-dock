@@ -9,5 +9,40 @@
    "kind_rule": null,
    "url": "https://blog.playonsports.com/blog/gofan-box-office-gate-ticketing"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "PlayOn provides digital ticketing, live streaming, athletic websites, and stats tools built around the GoFan, NFHS Network, and MaxPreps brands for high school sports. The company positions itself as the only provider offering ticketing, streaming, fundraising, concessions, merchandise sales, and website management together in one platform for schools.",
+   "Fans can buy tickets, watch games live, and follow scores and highlights through the same ecosystem of products. The platform serves schools and organizations that run athletic programs, as well as the fans and families who follow them."
+  ],
+  "quote": {
+   "text": "PlayOn is a team comprised of GoFan, MaxPreps, and the NFHS Network.",
+   "url": "https://playonsports.com/about/our-company"
+  },
+  "sources": [
+   {
+    "url": "https://www.playonsports.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.playonsports.com/products/vnn",
+    "fetched_on": null
+   },
+   {
+    "url": "https://playonsports.com/about/our-company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.playonsports.com/",
+    "https://playonsports.com/about/our-company"
+   ],
+   [
+    "https://www.playonsports.com/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

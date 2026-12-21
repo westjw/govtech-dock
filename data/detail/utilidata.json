@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Utilidata offers Karman, a dynamic power orchestration platform built around a custom NVIDIA module that targets both AI data centers and the electric grid. The company positions the product as delivering high-resolution visibility and fast control of power, with a stated capability of sub-20 millisecond control. A partner describes working with Utilidata on AI meters as part of building a software-defined smart grid.",
+   "A hardware partner states that combining distributed AI knowledge with its own hardware experience lets the companies bring new solutions to customers starting with smart meters. A data center infrastructure partner describes Karman as unlocking trapped power capacity for large scale projects."
+  ],
+  "quote": {
+   "text": "Karman is a dynamic power orchestration platform maximizing the power that\u2019s already available in data centers and on the electric grid.",
+   "url": "https://utilidata.com"
+  },
+  "sources": [
+   {
+    "url": "https://utilidata.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://utilidata.com"
+   ],
+   [
+    "https://utilidata.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

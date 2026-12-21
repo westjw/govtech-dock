@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Budget Season Is RFP Season: Why Q1 Is When ERP Replacement Decisions Are Actually Made",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://govsense.com/blog/q1-budget-season-erp-rfp-timing/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://govsense.com/blog/the-future-of-land-management-with-govsense/"
-  },
-  {
-   "date": "2025-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How GovSense Helps Communities Do More With Less: A Sales Leader\u2019s Perspective",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govsense.com/blog/do-more-with-less-govsense/"
   }
  ],
  "profile": {

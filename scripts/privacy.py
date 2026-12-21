@@ -65,6 +65,28 @@ def addresses(text: str) -> list[str]:
     return out
 
 
+# A PHONE NUMBER: review_roles' own shapes (ten digits however written, or an
+# international number), here so a module that files names (sweep_exhibitors,
+# read_floor, conference_intake) screens them without importing the role reviewer.
+# The selftest holds the two copies equal.
+PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)")
+_PHONE_SEP = r"\s*[\s./\-\u2013\u2014]\s*"
+INTL_PHONE = re.compile(r"\+\d{1,3}(?:" + _PHONE_SEP + r"\(?\d{1,5}\)?){2,4}(?!\d)")
+
+
+def phone_in(text) -> bool:
+    """Does `text` carry a phone number (PHONE, INTL_PHONE)?"""
+    t = str(text or "")
+    return bool(PHONE.search(t) or INTL_PHONE.search(t))
+
+
+def contact_in(text) -> bool:
+    """Does `text` carry somebody's e-mail address or a phone number? A NAME that does is
+    no name to file (whole-scrub review, 2026-12-17: "<a sign company> (602) 555-0187"
+    off an exhibitor list reached the reads trail, the staged floor and suppliers.json)."""
+    return bool(addresses(str(text or ""))) or phone_in(text)
+
+
 def redact(text: str) -> str:
     """`text` with every address that is somebody's replaced by REDACTED."""
     if not isinstance(text, str) or "@" not in text:

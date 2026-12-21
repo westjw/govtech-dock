@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Struggle to Strength: The 5 Pillars of Expanded Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/the-5-pillars-of-expanded-learning/"
+  },
+  {
+   "date": "2025-09-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Back to School 2025: A Message from Brent Lloyd",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/back-to-school-2025-a-message-from-brent-lloyd/"
+  },
+  {
+   "date": "2025-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Look Back at AeriesCon Spring 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/a-look-back-at-aeriescon-spring-2025/"
+  },
+  {
+   "date": "2025-03-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cyber Hygiene: Keeping Your Data Safe and Secure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/cyber-hygiene-keeping-your-data-safe-and-secure/"
+  },
+  {
+   "date": "2024-12-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Aeries Roadmap: Guiding Us Through the New Year and Beyond",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/aeries-roadmap/"
+  },
+  {
+   "date": "2024-05-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Empowering Every Student: A Sneak Peek at Aeries\u2019 Enhanced Features",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/empowering-every-student/"
+  },
+  {
+   "date": "2024-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ways to Make Your Aeries Support Ticket Work for You",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/5-ways-to-make-your-support-ticket-work-for-you/"
+  },
+  {
+   "date": "2024-03-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Look Back at AeriesCon Spring 2024",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/a-look-back-at-aeriescon-spring-2024/"
+  },
+  {
+   "date": "2024-02-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Looking Toward The Future of Aeries: A Message From President Brent Lloyd",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aeries.com/the-future-of-aeries-a-message-from-president-brent-lloyd/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aeries Software makes a student information system for K-12 districts, the record system behind daily district operations. The people it is built for are named as counselors, administrators and technology directors.",

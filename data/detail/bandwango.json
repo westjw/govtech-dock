@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Gamified Passes That Have Been a Game Changer for Downtown Delray Beach: How Their Team Generated More Than 17,000 Sign-Ups in Two Years",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/the-gamified-passes-that-have-been-a-game-changer-for-downtown-delray-beach-how-their-team-generated-more-than-17-000-sign-ups-in-two-years"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How to Strengthen College Town Business Partnerships",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/how-to-strengthen-college-town-business-partnerships"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Valentine's Day Passes: Turning a Holiday Into an Opportunity for Year-Round Exploration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/valentines-day-passes-turning-a-holiday-into-an-opportunity-for-year-round-exploration"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "From Visitor Passes to Event Ticketing for Their Tourism Summit: How eXplore Lawrence Maximizes Their Bandwango License",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/from-visitor-passes-to-event-ticketing-for-their-tourism-summit-how-explore-lawrence-maximizes-their-bandwango-license"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Restaurant Week and Month Strategies That Help Deliver Maximum ROI and Year-Round Visitation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/restaurant-week-and-month-strategies-that-help-deliver-maximum-roi-and-year-round-visitation"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "How Colleges Can Reduce Brain Drain",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/how-colleges-can-reduce-brain-drain"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "How TravelAbility\u2019s 2026 Destination of the Year Uses Bandwango to Make North Alabama More Accessible",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/how-travelabilitys-2026-destination-of-the-year-uses-bandwango-to-make-north-alabama-more-accessible"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "From One Weekend to a Year-Round Program: How to Turn a Short-Term Pass Into a Lasting Campaign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/from-one-weekend-to-a-year-round-program-how-to-turn-a-short-term-pass-into-a-lasting-campaign"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/the-great-gilbert-gourd-hunt-is-an-award-winning-initiative-thats-driving-traffic-to-downtown-businesses-every-fall"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Visit Abingdon\u2019s Wolf Hunt Proves Small DMOs Can Get Big Results With Digital Passes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/visit-abingdons-wolf-hunt-proves-small-dmos-can-get-big-results-with-digital-passes"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "More Ways to Make Your Next Campaign Count: New Bandwango Features and Ideas to Try",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/more-ways-to-make-your-next-campaign-count-new-bandwango-features-and-ideas-to-try"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "What Is a Mobile Pass? A Guide for Destinations and Local Organizations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/what-is-a-mobile-pass-a-guide-for-destinations-and-local-organizations"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-16",
-   "headline": "Holiday Pass Ideas That Drive Visitation: Lessons From Successful Destination Campaigns",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/holiday-pass-ideas-that-drive-visitation-lessons-from-successful-destination-campaigns"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "The Partnership Was There. The Proof Wasn't.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/the-partnership-was-there-the-proof-wasnt"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-07",
-   "headline": "Five Ways Bandwango Helps Your DMO\u2019s Budget Go Further",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/five-ways-bandwango-helps-your-dmos-budget-go-further"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "\u201cWelcome to Campus\u201d Trends: What Modern Student Acclimation Actually Looks Like in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/welcome-to-campus-trends-what-modern-student-acclimation-actually-looks-like-in-2026"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Driving Visitor Spend Locally: Inside Visit Central Florida's Sunshine Savings Pass",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/driving-visitor-spend-locally-inside-visit-central-floridas-sunshine-savings-pass"
   }
  ],
  "profile": {

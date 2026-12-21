@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers native app development along with custom feature development for clients. It also provides third party integrations and third party feed monitoring as part of its service set. A content management system and an OCV control panel are included, along with social media integrations and app usage analytics, with the infrastructure powered by AWS.",
+   "The offerings span external apps, internal apps, websites, officer wellness tools, and IPAWS capability. The site states it is used by a large number of sheriffs' offices across the country."
+  ],
+  "quote": {
+   "text": "TRUSTED BY 1,000+ SHERIFFS' OFFICES NATIONWIDE",
+   "url": "https://www.thesheriffapp.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.thesheriffapp.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.thesheriffapp.com"
+   ],
+   [
+    "https://www.thesheriffapp.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

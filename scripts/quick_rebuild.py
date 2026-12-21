@@ -24,7 +24,7 @@ data/detail/ split: all of it is build_board's own code, called from here.
 WHAT IS CARRIED FROM THE CRAWL, never re-derived:
   - the postings it read, and build_board.CRAWL_FIELDS on every organization
     (unreadable, roles_from_storage, enumerable, offtopic_dropped,
-    federal_dropped, scan_lead) - they are what the board answered;
+    federal_dropped, scan_lead, page_read) - they are what the board answered;
   - `generated`, which is the crawl date the site ages every posting by. A
     redraw that moved it would make week-old postings read as fresh;
   - the crawl's own counts: boards_read, unreadable, rendered.
@@ -109,7 +109,7 @@ STAMPED = ("company", "sector", "category", "also")
 
 # The side files a redraw reads, hashed into the `redrawn` marker.
 HASHED = ("news.json", "manual.json", "claims.json", "scope_decisions.json",
-          "discovery_log.json", "cities.json", "conferences.json",
+          "scope_profiles.json", "discovery_log.json", "cities.json", "conferences.json",
           "schema.json", "hq_jobs.json", "link_health.json")
 
 
@@ -237,7 +237,8 @@ def waits_for_crawl(c: dict, was: dict | None, ctx: dict, on_file: set) -> str |
 
 
 def takeover(c: dict, gone: dict, rows: list, scope: dict,
-             generated: str) -> tuple[list, dict | None, str | None]:
+             generated: str, notes: list | None = None,
+             giants: dict | None = None) -> tuple[list, dict | None, str | None]:
     """The board `c` holds alone now that `gone`, its holder at the crawl, left the file.
 
     What the next crawl does: it reads that board under c's id, so the rows
@@ -251,7 +252,9 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     Returns (rows, crawl, why). `crawl` is the CRAWL_FIELDS a crawl would
     write for c, or None where nothing of the holder's read can be handed
     over. `why` names what a redraw cannot know, or is None when this IS the
-    crawl's drawing.
+    crawl's drawing. `notes`, when given, gets a held note (build_board.held_note)
+    for every row that now WAITS TO BE READ at c, as the crawl writes one: a
+    company that takes over a board takes over its waiting roles too.
     """
     cid, gid = c["id"], gone["id"]
     if gone.get("roles_from_storage"):
@@ -262,7 +265,8 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
                           f"came from {gone.get('name')}'s own stored roles, "
                           f"not the board")
     crawl = {k: gone.get(k) for k in bb.CRAWL_FIELDS}
-    answered = bool(rows or gone.get("offtopic_dropped") or gone.get("federal_dropped"))
+    answered = bool(rows or gone.get("offtopic_dropped") or gone.get("federal_dropped")
+                    or gone.get("on_giants_board"))
     if not answered:
         # The board published nothing: it answered empty, failed, or held only
         # junk titles. A crawl then reaches for c's OWN stored roles and scan
@@ -282,8 +286,14 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         return [], crawl, None
 
     sled_only = bool(c.get("sled_only"))
+    # HOLD UNTIL READ, the crawl's own rule (roles.hold_for), and a note of each role
+    # that waits, as the crawl keeps one (the redraw's held_roles.json and the org's
+    # unread_waiting must be the crawl's)
+    hold = bb.roles.hold_for(cid, bb.scope_profiles(strict=True))
+    read_in = bb.read_in_ids()
     fallback = gone.get("board_url")
     moved, drop, why = [], collections.Counter(), None
+    on_giant: collections.Counter = collections.Counter()
     for p in rows:
         q = dict(p)
         title, loc = q["title"], q.get("location") or ""
@@ -305,13 +315,27 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         q.update(id=rid, opening_id=oid, company_id=cid, first_seen=generated)
         if bb.roles.not_a_listing(title, c["name"]):
             continue                    # not an opening; the crawl counts none
-        v = bb.out_of_scope(title, rid, oid, scope, sled_only)
+        # a listed giant's posting is the giant's, under c as under anyone (the crawl's rule:
+        # left off, counted by the giant's name, never noted)
+        giant = bb.roles.giants_posting(cid, q.get("url"), giants)
+        if giant:
+            on_giant[bb.giant_label(giant)] += 1
+            continue
+        v = bb.out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)
         if v:
             drop[v] += 1
+            # a giant's non-seller is cut for good and never noted (the crawl's rule)
+            if v == "unread" and notes is not None and not bb.roles.giant_drops(cid, title):
+                notes.append(bb.held_note(c, rid, oid, title, loc, q.get("url"), generated,
+                                          q.get("is_us"), read_by=q.get("read_by")))
         else:
             moved.append(q)
     crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0) + drop["federal"]) or None
-    crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]) or None
+    # "unread" (a role nobody has read, at a company it waits at) is counted with the
+    # off-topic ones, as the crawl counts it
+    crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]
+                                 + drop["unread"]) or None
+    crawl["on_giants_board"] = bb.add_on_giants_board(crawl.get("on_giants_board"), on_giant)
 
     # WHAT THE HOLDER'S FILTERS DROPPED WAS NEVER STORED. c's filters only
     # drop at least as much when both carry sled_only and no ruling of the
@@ -321,19 +345,78 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     ruled = any(k.startswith(cid + "::") for k in scope)
     if (gone.get("offtopic_dropped")
             and not (sled_only and gone.get("sled_only") and not vetoed)) \
-            or ((gone.get("offtopic_dropped") or gone.get("federal_dropped")) and ruled):
+            or ((gone.get("offtopic_dropped") or gone.get("federal_dropped")) and ruled) \
+            or (gone.get("on_giants_board") and bb.roles.sled_giant(cid)):
+        # (a listed giant taking over a board whose postings on its own board the holder
+        # left off: those are the giant's to judge, and were never stored)
         why = (f"took over {gone.get('name')}'s board: roles its filters "
                f"dropped may be {c['name']}'s to keep, and were never stored")
     return moved, crawl, why
 
 
+def waiting_notes(prev_held: list, held_rows: list, waits, on_file: set, scope: dict) -> list:
+    """The roles waiting to be read after this redraw (data/held_roles.json): the notes kept
+    before, for a company still on file whose role nobody has ruled on since and that
+    still waits there (`waits(note)`: build_board.note_waits, the crawl's own rule), plus
+    what this redraw just set aside. A role ruled in or out leaves the list (the next
+    crawl shows the first: let_in_notes keeps its note); one note per opening, keeping the
+    opening's earliest date (build_board._one_per_opening)."""
+    notes: dict = {}
+
+    def keep(r):
+        # one note per opening, the posting the crawl keeps for it (write_held_roles: the
+        # most US-leaning, then the lowest id, so a redraw and a crawl of the same inputs
+        # write the same file), under the earliest date any posting of the opening holds
+        k = r["opening_id"]
+        old = notes.get(k)
+        if old is None or (r.get("is_us") is False, r["id"]) < (old.get("is_us") is False, old["id"]):
+            notes[k] = r
+        day = min((n["first_seen"] for n in (old or {}, r) if n.get("first_seen")), default=None)
+        if day and day != notes[k].get("first_seen"):
+            notes[k] = dict(notes[k], first_seen=day)
+
+    for r in prev_held:
+        cid = r.get("company_id")
+        if (cid in on_file and not scope.get(r.get("id"))
+                and not scope.get(r.get("opening_id")) and waits(r)):
+            keep(r)
+    for r in held_rows:
+        keep(r)
+    return list(notes.values())
+
+
+def let_in_notes(prev_let: list, prev_held: list, lets_in, on_file: set) -> list:
+    """The roles LET IN since they waited that no crawl has drawn yet (held_roles.json's
+    `let_in`): the ones the last crawl or redraw kept, and every note this redraw lets go
+    because the role was let in (`lets_in(note)`: build_board.note_let_in - ruled in,
+    read in, its company understood as government-first). A redraw cannot draw a row it
+    never stored, so the next crawl draws it, dated the night it first shows on the board,
+    not by this; an entry keeps the note's date for a role that waits again (2026-12-08)."""
+    return ([r for r in prev_let if r.get("company_id") in on_file]
+            + [r for r in prev_held if r.get("company_id") in on_file and lets_in(r)])
+
+
 def redraw() -> dict:
     """Everything a redraw would write, and what it did to get there. Writes nothing."""
     companies = json.loads((bb.DATA / "companies.json").read_text())
+    # each listed giant's own board, off the whole file as the crawl reads it: a posting on
+    # one filed under another company is the giant's (roles.giants_posting)
+    giants = bb.roles.giant_boards(companies)
     prev = json.loads((bb.DATA / "board.json").read_text())
     scope_path = bb.DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
     man = bb.load_manual()
+    # HOLD UNTIL READ (roles.hold_for): who waits, what waited, and what waits now
+    profiles = bb.scope_profiles(strict=True)     # a file that will not read stops the redraw
+    read_in = bb.read_in_ids()
+    held_rows: list[dict] = []
+    held_path = bb.DATA / "held_roles.json"
+    try:
+        held_doc = json.loads(held_path.read_text()) if held_path.exists() else {}
+        prev_held = held_doc.get("roles") or []
+        prev_let = held_doc.get("let_in") or []
+    except (OSError, json.JSONDecodeError, AttributeError):
+        prev_held, prev_let = [], []
     # The same people's rulings a crawl honours (build_board.ruled_out): a
     # company ruled out of scope is not on file as far as the board knows.
     companies, man, ruled = bb.ruled_out(companies, man)
@@ -380,12 +463,14 @@ def redraw() -> dict:
         gid = (was or {}).get("shares_board_with")
         if (not why and gid and gid not in on_file and gid in prev_orgs
                 and ctx["owns"].get(cid) is None):
+            took_notes: list = []
             moved, got, why = takeover(c, prev_orgs[gid], crawled.get(gid, []),
-                                       scope, prev["generated"])
+                                       scope, prev["generated"], took_notes, giants)
             handed[cid] = {"from": gid, "rows": len(crawled.get(gid, [])),
                            "kept": len(moved), "passed": got is not None}
             if got is not None:
                 rows, crawl, took = moved, got, prev_orgs[gid]
+                held_rows.extend(took_notes)
                 if len(moved) < len(crawled.get(gid, [])):
                     narrowed[cid] = len(crawled.get(gid, [])) - len(moved)
         for p in rows:
@@ -393,6 +478,15 @@ def redraw() -> dict:
             p["company"] = c["name"]
             p["sector"], p["category"] = c["sector"], c["category"]
             p["also"] = c.get("also") or None
+            # THE AD DIGEST IS KEPT WHERE A CRAWL KEEPS IT, on the rows of a company
+            # with an extra (build_board.main): a row that passed to a company with
+            # none (a board's heir, an extra taken off) drops it, as the crawl would
+            # draw it (2026-12-15, the model's buyer read)
+            if not p["also"]:
+                p.pop(bb.placements.AD_SHA, None)
+            # filed by the role rule now, as board_payload will, so a row whose
+            # groups did not change is not counted as re-stamped
+            bb.file_roles([p])
             restamped += before != [p.get(k) for k in STAMPED]
             # A PAY BLOCK WITH NO PERIOD, which the crawl now refuses
             # (build_board.COMP_PERIODS, 2026-10-23): dropped here too, or a
@@ -417,19 +511,43 @@ def redraw() -> dict:
             # ones the crawl dropped, and a row they would let back in was
             # never stored - that is a widening, and it waits.
             sled_only = bool(c.get("sled_only"))
+            hold = bb.roles.hold_for(cid, profiles)
             kept, drop = [], collections.Counter()
+            on_giant: collections.Counter = collections.Counter()
             for p in rows:
-                v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only)
+                # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY is left off, counted
+                # by the giant's name and never noted, as the crawl leaves it off
+                # (roles.giants_posting, 2026-12-08)
+                giant = bb.roles.giants_posting(cid, p.get("url"), giants)
+                if giant:
+                    on_giant[bb.giant_label(giant)] += 1
+                    continue
+                v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only,
+                                    hold, read_in)
                 if v:
                     drop[v] += 1
+                    # WAITING TO BE READ, not refused: keep a note of the role, seller or
+                    # not, so the review can still read it (the crawl does the same; a
+                    # giant's non-seller is cut for good and was never stored)
+                    if v == "unread" and not bb.roles.giant_drops(cid, p["title"]):
+                        # dated the earliest night the board read it, shown or waiting
+                        # (build_board.first_read), as the crawl dates the note
+                        held_rows.append(bb.held_note(c, p["id"], p["opening_id"], p["title"],
+                                                      p.get("location") or "", p.get("url"),
+                                                      bb.first_read(p) or prev["generated"],
+                                                      p.get("is_us"), read_by=p.get("read_by")))
                 else:
                     kept.append(p)
             if drop:
                 crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0)
                                             + drop["federal"]) or None
                 crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0)
-                                             + drop["offtopic"]) or None
+                                             + drop["offtopic"] + drop["unread"]) or None
                 narrowed[cid] = narrowed.get(cid, 0) + sum(drop.values())
+            if on_giant:
+                crawl["on_giants_board"] = bb.add_on_giants_board(crawl.get("on_giants_board"),
+                                                                  on_giant)
+                narrowed[cid] = narrowed.get(cid, 0) + sum(on_giant.values())
             rows = kept
         postings.extend(rows)
         o = bb.org_record(c, drawn, ctx, crawl)
@@ -450,10 +568,18 @@ def redraw() -> dict:
     gone_rows = {i: len(r) for i, r in crawled.items()
                  if i not in on_file and i not in passed}
 
-    manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope)
+    manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope, giants)
+    # a capture starts at the crawl's night, as the crawl starts it at tonight
+    bb.date_captures(postings, prev["generated"])
     bb.merge_hq(postings, bb.load_hq(), companies)
     nights, read_from = bb.history_first_seen()
+    # A POSTING IS DATED THE NIGHT IT FIRST SHOWED ON THE BOARD, by the last board and the
+    # snapshots, never by a note (2026-12-08), as the crawl carries it: a row on this board
+    # already has its date, and a capture this redraw draws first is dated again by the
+    # next crawl (no snapshot holds it yet), so the digest after it mails it once. The night
+    # a role first waited rides as `waited_since`, as the crawl carries it.
     bb.carry_first_seen(postings, prev.get("postings", []), nights)
+    bb.carry_waited_since(postings, prev.get("postings", []), prev_held + prev_let)
     bb.fill_geography(postings)
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)
@@ -474,9 +600,28 @@ def redraw() -> dict:
     bodies = bb.detail_bodies(orgs)
     bb.strip_details(orgs)
 
+    # WHAT STILL WAITS: the notes the last crawl or redraw kept, for a company still on file
+    # whose role nobody has ruled on since and still waits there, plus what this redraw just
+    # set aside. A role let in leaves the list (the next crawl shows it, dated the night it
+    # first shows) for `let_in`, which keeps its note in case it waits again.
+    by_id = {c["id"]: c for c in companies}
+    notes = waiting_notes(prev_held, held_rows,
+                          lambda r: bb.note_waits(r, by_id.get(r.get("company_id")), scope, profiles, read_in,
+                                                  giants),
+                          on_file, scope)
+    let_in = let_in_notes(prev_let, prev_held,
+                          lambda r: bb.note_let_in(r, by_id.get(r.get("company_id")), scope, profiles, read_in,
+                                                   giants),
+                          on_file)
+    # how many roles wait at each company, from these notes (the crawl sets it the same way)
+    # (and each company's phase, over its roles shown, waiting and let in alike: a role
+    # let in tonight is drawn by the next crawl, and is the company's hiring till then)
+    bb.mark_waiting(payload["organizations"], notes, payload["postings"], profiles, scope,
+                    let_in=let_in)
     changed, new, removed = detail_changes(bodies)
     same = (_without_mark(payload) == _without_mark(prev))
     return {"payload": payload, "bodies": bodies, "prev": prev, "ruled": ruled,
+            "held_roles": notes, "let_in": let_in, "since": prev_held + prev_let,
             "companies": companies, "waits": waits, "narrowed": narrowed,
             "off": off, "handed": handed,
             "restamped": restamped, "gone_rows": gone_rows,
@@ -609,6 +754,13 @@ def report(plan: dict) -> list[str]:
                    f"({len(plan['off'])}) - no card, no rows, no count:")
         for cid, why in plan["off"].items():
             out.append(f"    {names.get(cid, cid)} ({cid}): {why}")
+    notes = plan.get("held_roles") or []
+    if notes or plan.get("let_in"):
+        # HOLD UNTIL READ, every family since 2026-12-08: what waits, and how much of it the
+        # daily review reads (its sellers)
+        sellers = sum(1 for r in notes if bb.roles.is_quota_carrying(r.get("title") or ""))
+        out.append(f"  {len(notes)} role(s) wait to be read (data/held_roles.json), {sellers} of them "
+                   f"sellers; {len(plan.get('let_in') or [])} let in, waiting for a crawl to draw them")
     out.append("  board.json is drawn from the current inputs" if plan["drawn"]
                else "  board.json is NOT drawn from the current inputs")
     return out
@@ -630,6 +782,10 @@ def write(plan: dict) -> None:
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(payload, indent=1) + "\n")
     os.replace(tmp, path)
+    # the roles waiting to be read, dated by the crawl (a redraw that changes nothing
+    # writes the same bytes)
+    bb.write_held_roles(plan["held_roles"], prev["generated"], let_in=plan.get("let_in"),
+                        since=plan.get("since"))
 
 
 def main(argv: list[str] | None = None) -> int:

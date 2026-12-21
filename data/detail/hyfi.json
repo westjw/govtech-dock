@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Hyfi provides wireless water level monitors and tools to help manage stormwater assets, close roads promptly, and alert residents. The system detects flooding at roadways and intersections so staff can reroute traffic around hazards using real-time data services. Dispatchers and first responders use a simplified app interface to send crews to problem areas while avoiding blocked routes.",
+   "Drain commissioners use the monitors and public dashboards to keep lakes at legal levels and speed up regulatory compliance reporting. State DOTs can use the real-time water level data to guide bridge inspections and detect scour critical levels. Agencies also use the tools for long-term master planning, calibrating stormwater models and tracking restoration project performance over time."
+  ],
+  "quote": {
+   "text": "AI and analytics to transform data into actionable insights.",
+   "url": "https://www.hyfi.io/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hyfi.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyfi.io/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hyfi.io/"
+   ],
+   [
+    "https://www.hyfi.io/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

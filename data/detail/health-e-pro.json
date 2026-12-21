@@ -1,0 +1,120 @@
+{
+ "news": [
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Manage Food Allergies in School Nutrition Programs: From Menu Planning to Meal Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/food-allergy-management-school-nutrition/"
+  },
+  {
+   "date": "2026-10-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built for Compliance: How Health-e Pro Supports School Nutrition Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/built-for-compliance-blog-post/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National School Lunch Week 2026: Bring the Cafeteria Circus to Life",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/national-school-lunch-week-2026/"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet Carly Shock: Bringing 17 Years of School Nutrition Support Experience to Health-e Pro",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/carly-shock-school-nutrition-support/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fall 2026 School Nutrition Tradeshows: Where to Find Health-e Pro",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/fall-2026-school-nutrition-tradeshows/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet Darcy Burt: Supporting School Nutrition Software Adoption Beyond Implementation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/darcy-burt-school-nutrition-software-adoption/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meet Katie Pence: Supporting Health-e Pro Customers with Real School Nutrition Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/katie-pence-health-e-pro-customer-success/"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Child Nutrition Labels and Product Formulation Statements: What School Nutrition Programs Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/child-nutrition-labels-and-product-formulation-statements/"
+  },
+  {
+   "date": "2026-06-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Whole Milk for Healthy Kids Act: What Changed for School Nutrition Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/new-milk-regulations-for-schools/"
+  },
+  {
+   "date": "2026-05-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Summer 2026 School Nutrition Tradeshows: Where to Find Health-e Pro",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.healthepro.com/summer-school-nutrition-tradeshows/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Health-e Pro provides school nutrition software supporting K-12 schools, CACFP, and child nutrition providers with menu planning, nutrient analysis, and compliance tools. The software includes pre-loaded products and recipes to help plan menus compliant with federal meal programs. It is cloud-based and offers menu planning, production records, and purchase order creation in one connected system.",
+   "Menus can be published online and through a mobile app so students, parents, and school administrators can view them. A professional services team also offers support such as data entry, administrative review preparation, and recipe crediting."
+  ],
+  "quote": {
+   "text": "Supporting K-12 schools, CACFP, and child nutrition providers with menu planning, nutrient analysis, and compliance tools.",
+   "url": "https://www.healthepro.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.healthepro.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.healthepro.com"
+   ],
+   [
+    "https://www.healthepro.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

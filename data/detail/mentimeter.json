@@ -54,5 +54,45 @@
    "kind_rule": "announces $42M Series C",
    "url": "https://www.mentimeter.com/blog/press-releases/mentimeter-announces-usd42m-series-c-to-expand-its-engaging-inclusive-and"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Mentimeter sells a suite of live interaction tools built around presentations, meetings and training sessions. Menti Live provides real-time polls, quizzes, word clouds and Q&A that attendees join from their own devices without an app or login. Menti Form offers surveys with conditional logic and public or private responses for input gathered outside of live sessions.",
+   "Use cases named on the site include onboarding and training sessions, brainstorming, and checking understanding in lessons. The product works embedded in PowerPoint or in a browser and integrates with video call tools such as Zoom and Microsoft Teams."
+  ],
+  "quote": {
+   "text": "Turn presentations into conversations",
+   "url": "https://www.mentimeter.com/product/menti-live"
+  },
+  "sources": [
+   {
+    "url": "https://www.mentimeter.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mentimeter.com/product/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mentimeter.com/product/menti-live",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mentimeter.com/product/menti-form",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mentimeter.com/product/overview",
+    "https://www.mentimeter.com/product/menti-live",
+    "https://www.mentimeter.com/product/menti-form"
+   ],
+   [
+    "https://www.mentimeter.com/product/menti-live"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

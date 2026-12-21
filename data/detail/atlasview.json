@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AtlasView is a software platform that helps organizations plan, prioritize, and manage infrastructure assets, covering inventory, condition data, budgets, and work plans on a single map.",
+   "AtlasView frames itself around teams that manage physical infrastructure, including city public works and engineering departments, counties, and transportation agencies. It also serves homeowner associations, property management firms, commercial real estate owners, facilities management teams, universities, hospitals, smart city programs, and infrastructure consultancies. The company describes its customer base as cities, regional agencies, and consulting partners across the United States and Mexico."
+  ],
+  "quote": {
+   "text": "Infrastructure asset management software has historically been sold to the largest agencies with the largest budgets.",
+   "url": "https://atlasview.co/about"
+  },
+  "sources": [
+   {
+    "url": "https://atlasview.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://atlasview.co/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://atlasview.co/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://atlasview.co/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://atlasview.co/product"
+   ],
+   [
+    "https://atlasview.co/solutions",
+    "https://atlasview.co/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

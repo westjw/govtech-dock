@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Closed-Loop Referrals: How MIH-CP Programs Keep Patients Out of the ER",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/closed-loop-referrals-mih-cp/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "What Is a CIT Officer? The Role, the Training, and Where Co-Responders Fit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/what-is-a-cit-officer-the-role-the-training-and-where-co-responders-fit/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Diversion and Alternatives to Arrest: What Changed in 2025 and 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/alternatives-to-arrest-what-changed-2025-2026/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "EMS Care Coordination Software: What It Does and How to Choose It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/ems-care-coordination-software/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "MIH-CP and the Opioid Crisis: Putting Settlement Money Where It Works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/reducing-ems-transports-opioid-use-settlement-money/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Best AI Tools for Crisis Intervention Teams: What Helps and What Is Hype",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/best-ai-tools-for-crisis-intervention-teams/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Care Manager vs. Case Manager: What\u2019s the Difference (and Where Managed Care Fits)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/care-manager-vs-case-manager/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/interagency-service-coordination/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "6 Key Ways Cities Reduce Emergency Department Use",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/6-key-ways-cities-reduce-emergency-department-use/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The Overlooked MVP of Law Enforcement and Behavioral Health Programs\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/the-overlooked-mvp-of-law-enforcement-and-behavioral-health-programs/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "How Mobile Integrated Healthcare Supports Population Health",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/how-mobile-integrated-healthcare-supports-population-health/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Alternative Response Programs for Your Community: Five Models and How to Choose",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/alternative-response-programs-five-models-how-to-choose/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "What Is a Tri-Agency Co-Responder Model? (And Why More Cities Are Adopting It)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/what-is-a-tri-agency-co-responder-model-and-why-more-cities-are-adopting-it/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Crisis Center Software: What 988 and Mobile Crisis Teams Actually Need",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/crisis-center-software-what-988-and-mobile-crisis-teams-need/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "Lift Assist Calls: Two Patients Hiding in One Number",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/lift-assist-calls-two-patients-hiding-in-one-number/"
   }
  ],
  "profile": {

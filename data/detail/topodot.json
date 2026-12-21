@@ -1,0 +1,97 @@
+{
+ "news": [
+  {
+   "date": "2026-08-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Survey Data Shouldn\u2019t Vanish When the Project Ends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/survey-data-shouldnt-vanish-when-the-project-ends"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "After 15 Years of TopoDOT, What Comes Next?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/introducing-topodot-solutions"
+  },
+  {
+   "date": "2026-04-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "TopoDOT v2024.2 Release Webinar - So Good It'll be Held Twice!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/topodot-v2024-2-release-webinar---so-good-itll-be-held-twice"
+  },
+  {
+   "date": "2026-04-13",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Take Control of Your Data | TopoShare for Data Governance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/take-control-of-your-data-toposhare-for-data-governance"
+  },
+  {
+   "date": "2026-04-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "TopoDOT Coming to GEOBusiness 2024",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/topodot-coming-to-geobusiness-2024"
+  },
+  {
+   "date": "2026-04-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Zach Diaz - Record Holder for Most Classes Taught at TUC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.topodot.com/post/zach-diaz---record-holder-for-most-classes-taught-at-tuc"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "TopoDOT provides point cloud processing software that helps production teams extract deliverables from survey data for infrastructure projects. The software is applied to transportation corridor data, railway projects, and utility corridors, extracting features such as pavement, rail and catenary systems, and transmission towers. A separate tool called TopoShare organizes and governs survey data across acquisition methods including mobile mapping, terrestrial scanning, and UAV capture.",
+   "TopoDOT also offers consulting services to help organizations adopt its software and governance tools without disrupting active production work. The consulting work spans data organization, governance administration, deliverable production, and ongoing collaboration between survey and operations teams."
+  ],
+  "quote": {
+   "text": "For any LiDAR that we get, no matter what, we use TopoDOT for extraction, end product results, and deliverables.",
+   "url": "https://www.topodot.com/solutions/topodot"
+  },
+  "sources": [
+   {
+    "url": "https://www.topodot.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/topodot",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/toposhare",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/consulting",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.topodot.com/solutions/topodot",
+    "https://www.topodot.com/solutions/toposhare"
+   ],
+   [
+    "https://www.topodot.com/solutions/consulting"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

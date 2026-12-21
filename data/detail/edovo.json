@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Learning From Others. Building a Future of Their Own.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edovo.com/post/learning-from-others-building-a-future-of-their-own"
+  },
+  {
    "date": "2026-10-19",
    "date_source": "index-text",
    "first_seen": "2026-11-06",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edovo.com/post/new-in-edovo-insight-access-learner-responses-across-courses"
-  },
-  {
-   "date": "2025-09-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Embodied Presence with Eckhart Tolle: A path to inner stillness for incarcerated learners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.edovo.com/post/embodied-presence-with-eckhart-tolle-a-path-to-inner-stillness-for-incarcerated-learners"
   }
  ],
  "profile": {

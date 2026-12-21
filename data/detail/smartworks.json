@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SmartWorks Expands Advanced Leak Notification Options with Ivrnet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://harrissmartworks.com/advanced-leak-notification-ivrnet/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SmartWorks sells SmartWorks Compass, a platform that helps electric, water, and gas utilities improve data accuracy, automate operational workflows, and uncover insight through analytics and AI. The platform covers data management, operational intelligence, analytics, automation, and AI capabilities, and its modular structure lets a utility begin with one priority and add capabilities as requirements change. Compass is built to sit alongside systems a utility already runs, and SmartWorks integrates with CIS, AMI, AMR, customer engagement, and other utility environments.",

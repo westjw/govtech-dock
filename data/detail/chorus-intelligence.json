@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Norfolk & Suffolk Constabularies: Connecting Data, Strengthening Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/customer-stories-norfolk-suffolk-constabularies/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Training That Reflects the Reality of Modern Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/training-that-reflects-the-reality-of-modern-investigations/"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CIS and CycComms Integration: Seamless secure data transfer and improved workflows.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/cis-and-cyccomms-integration-seamless-secure-data-transfer-and-improved-workflows/"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CHORUS INTELLIGENCE LTD RECEIVES A KING\u2019S AWARD FOR ENTERPRISE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/chorus-intelligence-ltd-receives-a-kings-award-for-enterprise/"
+  },
+  {
+   "date": "2026-03-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Chorus Intelligence Secures \u00a315 million Investment from Maven to Accelerate Global Growth and Innovation",
+   "kind": "funding",
+   "kind_rule": "Secures \u00a315 million Investment from",
+   "url": "https://chorusintel.com/chorus-intelligence-secures-15-million-investment-from-maven-to-accelerate-global-growth-and-innovation/"
+  },
+  {
+   "date": "2026-02-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From FBI Analyst to Customer Success Manager at Chorus Intelligence | Get to know Hailey Wolfe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/hailey-wolfe/"
+  },
+  {
+   "date": "2026-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built for the Mission. Focused on the Impact. Introducing Our New CRO, Marque Teegardin",
+   "kind": "leadership",
+   "kind_rule": "New CRO",
+   "url": "https://chorusintel.com/meet-our-new-cro-marque-teegardin/"
+  },
+  {
+   "date": "2025-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Chorus Intelligence Collaborates with Dun & Bradstreet to Integrate Global Business Data into the Chorus Intelligence Suite",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/chorus-intelligence-collaborates-with-dun-bradstreet-to-integrate-global-business-data-into-the-chorus-intelligence-suite/"
+  },
+  {
+   "date": "2025-06-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "APP Fraud Is Evolving\u2014Your Fraud Strategy Should Too",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/app-fraud-is-evolving-your-fraud-strategy-should-too/"
+  },
+  {
+   "date": "2025-05-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From the Front-lines to the Chorus Team: Alyssa Berg\u2019s Journey from Investigating Human Trafficking to Empowering Investigators Nationwide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/from-the-front-lines-to-the-chorus-team-alyssa-bergs-journey-from-investigating-human-trafficking-to-empowering-investigators-nationwide/"
+  },
+  {
+   "date": "2025-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Chorus Intelligence Receives Prestigious King\u2019s Award for Enterprise in Innovation for the Chorus Intelligence Suite (CIS)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/chorus-intelligence-receives-prestigious-kings-award-for-enterprise/"
+  },
+  {
+   "date": "2025-04-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What does the National Crime Agency\u2019s strategic assessment on Serious and Organised Crime (SOC) mean for financial services?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://chorusintel.com/what-does-the-national-crime-agencys-strategic-assessment-on-serious-and-organised-crime-soc-mean-for-financial-services/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Chorus Intelligence sells the Chorus Intelligence Suite, software that investigators use to manage every stage of a digital investigation from one dashboard. The suite provides data cleansing, analysis, search, enrichment and evidential reporting tools, and the company sells it to law enforcement, financial and corporate institutions across the globe. The customers page says it is used every day to help combat serious and organised crime, fraud, human trafficking and terrorism.",

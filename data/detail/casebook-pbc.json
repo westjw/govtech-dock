@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-03",
+   "date": "2026-12-19",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "A Guide to Workflow Automation in Case Management Software",
+   "first_seen": "2026-12-20",
+   "headline": "Casebook\u2019s Impact on Foster Care Services: How Child Welfare Case Management Software Simplifies Reporting",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/a-guide-to-workflow-automation-in-case-management-software/"
+   "url": "https://www.casebook.net/blog/casebooks-impact-on-foster-care-services/"
   },
   {
-   "date": "2026-10-29",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "8 Bonterra Apricot Alternatives for Case Management Software",
+   "first_seen": "2026-12-19",
+   "headline": "Comparing Case Management Software for Child and Family Services",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/8-bonterra-apricot-alternatives-for-case-management-software/"
+   "url": "https://www.casebook.net/blog/9-child-and-family-services-software-platforms-compared/"
   },
   {
-   "date": "2026-10-20",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Audit Readiness for Human Services: A Compliance Checklist",
+   "first_seen": "2026-12-19",
+   "headline": "The Role of a Correctional Social Worker",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/audit-readiness-for-human-services-a-compliance-checklist/"
+   "url": "https://www.casebook.net/blog/the-role-of-a-correctional-social-worker/"
   },
   {
-   "date": "2026-10-14",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Outcomes Tracking and Management Software: A Buyer\u2019s Guide",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Targeted Case Management?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/outcomes-tracking-and-management-software-a-buyers-guide/"
+   "url": "https://www.casebook.net/blog/what-is-targeted-case-management/"
   },
   {
-   "date": "2026-10-09",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What SOC 2 Means When Choosing Case Management Software",
+   "first_seen": "2026-12-19",
+   "headline": "Interdisciplinary Collaboration: Coordinating Human Service Delivery as a Team",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/what-soc-2-means-when-choosing-case-management-software/"
+   "url": "https://www.casebook.net/blog/interdisciplinary-collaboration-coordinating-human-service-delivery-as-a-team/"
   },
   {
-   "date": "2026-10-05",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Human Services Software Transforms Client Management",
+   "first_seen": "2026-12-15",
+   "headline": "Social Impact Measurement: How to Track and Interpret Program Outcomes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/how-human-services-software-transforms-client-management/"
+   "url": "https://www.casebook.net/blog/social-impact-measurement-how-to-track-and-interpret-program-outcomes/"
   },
   {
-   "date": "2026-10-02",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Confidentiality in Social Work: Protecting Client Trust",
+   "first_seen": "2026-12-15",
+   "headline": "What Strengths-Based Assessment Looks Like in Case Management",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/data-security-why-does-client-privacy-matter/"
+   "url": "https://www.casebook.net/blog/what-strengths-based-assessment-looks-like-in-case-management/"
   },
   {
-   "date": "2026-10-01",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "When to Switch From Spreadsheets to Case Management Software",
+   "first_seen": "2026-12-15",
+   "headline": "What Are Social Work Interventions? Types and Examples",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/when-to-switch-from-spreadsheets-to-case-management-software/"
+   "url": "https://www.casebook.net/blog/what-are-social-work-interventions-types-and-examples/"
   },
   {
-   "date": "2026-09-22",
+   "date": "2026-12-13",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Why Interoperability Matters in Social Service Software",
+   "first_seen": "2026-12-15",
+   "headline": "Understanding the CCWIS Final Rule",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/why-interoperability-matters-in-social-service-software/"
+   "url": "https://www.casebook.net/blog/understanding-the-ccwis-final-rule/"
   },
   {
-   "date": "2026-09-17",
+   "date": "2026-12-12",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "HIPAA-Compliant Case Management Software: Key Features",
+   "first_seen": "2026-12-12",
+   "headline": "How to Improve Your Case Management Workflow",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/ipaa-compliant-case-management-software-key-features/"
+   "url": "https://www.casebook.net/blog/how-to-improve-your-case-management-workflow/"
   },
   {
-   "date": "2026-09-17",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "HIPAA-Compliant Case Management Software: Key Features",
+   "first_seen": "2026-12-12",
+   "headline": "Data Management and Collection for Nonprofit Organizations",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/hipaa-compliant-case-management-software-key-features/"
+   "url": "https://www.casebook.net/blog/data-management-and-collection-for-nonprofit-organizations/"
   },
   {
-   "date": "2026-09-11",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Compliance Case Management: How to Stay Audit-Ready",
+   "first_seen": "2026-12-12",
+   "headline": "Nonprofit Case Management Software: The Key to Smarter, More Impactful Operations",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.casebook.net/blog/compliance-case-management-how-to-stay-audit-ready/"
+   "url": "https://www.casebook.net/blog/nonprofit-case-management-software-the-key-to-smarter-more-impactful-operations/"
   }
  ],
  "profile": {

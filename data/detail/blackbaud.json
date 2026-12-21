@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hospital Foundations Buyer\u2019s Guide for Fund Accounting Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/hospital-foundations-buyers-guide-for-fund-accounting-software"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Blackbaud Marketing: Early Adopters Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/blackbaud-marketing-early-adopters-program"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Why Hospital Foundations Need Fund Accounting Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/why-hospital-foundations-need-fund-accounting-software"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Nonprofit Accounting: A Complete Guide to Managing Finances for Social Impact Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/nonprofit-accounting-a-complete-guide-to-managing-finances-for-social-impact-organizations"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Raise Your First $5,000 with Blackbaud Online Giving",
+   "kind": "funding",
+   "kind_rule": "Raise Your First $5,000 ",
+   "url": "https://www.blackbaud.com/industry-insights/resources/raise-your-first-5000-with-blackbaud-online-giving"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "From Budget to Forecast: A Practical Guide to Financial Planning for Nonprofits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/from-budget-to-forecast-a-practical-guide-to-financial-planning-for-nonprofits"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blackbaud.com/industry-insights/resources/payment-assistant-powered-by-bill-vendor-payment-setup"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "From Grant Compliance to Grant Confidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/from-grant-compliance-to-grant-confidence"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Streamline Gift Reconciliation with Deposit Connect\u2122",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/streamline-gift-reconciliation-with-deposit-connect"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "2026 Blackbaud Cloud Operations for Blackbaud CRM Datasheet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/2026-blackbaud-cloud-operations-for-blackbaud-crm-datasheet"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Blackbaud + Microsoft: Advancing Intelligent Fundraising",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/blackbaud-microsoft-advancing-intelligent-fundraising"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Ultimate End-of-Year Fundraising Toolkit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/end-of-year-fundraising-toolkit"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "7 Tips for Smooth AI Agent Onboarding",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/7-tips-for-smooth-ai-agent-onboarding"
   }
  ]
 }

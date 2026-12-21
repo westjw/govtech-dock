@@ -1,8 +1,62 @@
 {
  "news": [
   {
-   "date": "2026-11-17",
+   "date": "2026-12-18",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Emburse: Employee-expensed AI spending rises 250%, raising new questions for 2027 corporate budgets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/company/news/emburse-employee-expensed-ai-spending-rises-250-raising-new-questions-for-2027-corporate-budgets"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Read the whats, wheres, whens, whys, and hows about using Emburse for digital transformation of Finance, Procurement, Travel, and AP.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/backup2"
+  },
+  {
+   "date": "2026-12-14",
    "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Would Your Expense Data Survive Autopilot?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/would-your-expense-data-survive-autopilot"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Emburse AI Index: 2026 Year-End Review and 2027 Outlook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/ai-index-2026-year-end-review-2027-outlook"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "NDC at 14: What We\u2019ve Learned\u2014and What It Will Take to Make Airline Retailing Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/what-it-will-take-to-make-airline-retailing-work"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Expense Management Has Outgrown the Back Office",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/expense-management-has-outgrown-the-back-office"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "AI Spending Nearly Doubled. Finance Needs to Follow the Money",
    "kind": "press",
@@ -11,7 +65,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "Scaling AI You Can Trust: Lessons from Emburse Assurance",
    "kind": "press",
@@ -20,7 +74,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "The Last Mile of Finance Technology: What Should Your Vendor Deliver, and What Should You Build?",
    "kind": "press",
@@ -29,7 +83,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-05",
    "headline": "The Modern CFO's Playbook: Building AI-Powered Finance for Tomorrow",
    "kind": "press",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/5-ways-cfos-can-future-proof-their-finance-team"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "card-date",
-   "first_seen": "2026-10-14",
-   "headline": "AI Spend Growth Diverges Across the United States, Europe, and Canada",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/blog/ai-spend-growth-diverges-across-the-united-states-europe-and-canada"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "card-date",
-   "first_seen": "2026-10-13",
-   "headline": "How Cybersecurity Builds Lasting Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/blog/how-cybersecurity-builds-lasting-trust"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "card-date",
-   "first_seen": "2026-10-08",
-   "headline": "Emburse Named a Leader in Three 2026 IDC MarketScape Reports for AI-Enabled Accounts Payable and Embedded Payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/company/news/emburse-named-a-leader-in-three-2026-idc-marketscape-reports-for-ai-enabled-accounts-payable-and-embedded-payments"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "card-date",
-   "first_seen": "2026-10-08",
-   "headline": "Emburse Data Shows Growth in Recorded Lodging Nights Easing After Strong H1 Ahead of 2027 Budget Planning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/company/news/emburse-data-shows-growth-in-recorded-lodging-nights-easing-after-strong-h1-ahead-of-2027-budget-planning"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "card-date",
-   "first_seen": "2026-10-06",
-   "headline": "The Top 10 U.S. Cities Driving Business Travel Demand in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/blog/the-top-10-u-s-cities-driving-business-travel-demand-in-2026"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "card-date",
-   "first_seen": "2026-10-06",
-   "headline": "Modernizing Corporate Travel Policies for Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/blog/modernizing-corporate-travel-policies-for-success"
   }
  ],
  "profile": {

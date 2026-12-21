@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Aurrigo International takes off with \u00a31.43m CAM funding to boost airport safety",
+   "kind": "funding",
+   "kind_rule": "\u00a31.43m CAM funding",
+   "url": "https://aurrigo.com/aurrigo-international-takes-off-with-1-43m-cam-funding-to-boost-airport-safety/"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Our CEO, Prof. David Keene MBE, was invited onto Wake up to Money this morning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aurrigo.com/12939-2/"
+  },
+  {
+   "date": "2026-07-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Happy Canada Day from all of us at Aurrigo! \ud83c\udde8\ud83c\udde6",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aurrigo.com/12926-2/"
+  },
+  {
+   "date": "2026-06-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "\u2708\ufe0f What will the airport of the future look like?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://aurrigo.com/%e2%9c%88%ef%b8%8f-what-will-the-airport-of-the-future-look-like/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Aurrigo designs, engineers and manufactures airside equipment and technology for international airports and airlines. Its stated specialty is automated ground handling technology for baggage and cargo operations.",

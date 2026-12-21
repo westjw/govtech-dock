@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Edpuzzle is a platform built around interactive video lessons that teachers use to engage students. Teachers can turn video content into active lessons by adding questions, audio, and tracking features. The platform includes tools to check comprehension and monitor progress in real time. It also offers a large library of existing lessons along with AI tools to help teachers grade and generate content quickly.",
+   "Edpuzzle extends its offering beyond individual teachers to entire schools through a shared platform. A dedicated option exists for school-wide adoption, described separately from the basic free plan for teachers."
+  ],
+  "quote": {
+   "text": "Everything you need to engage your students all in one place, now from video learning and beyond.",
+   "url": "https://edpuzzle.com/"
+  },
+  "sources": [
+   {
+    "url": "https://edpuzzle.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://edpuzzle.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://edpuzzle.com/"
+   ],
+   [
+    "https://edpuzzle.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

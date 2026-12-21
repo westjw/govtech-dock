@@ -90,5 +90,40 @@
    "kind_rule": null,
    "url": "https://www.utilimarc.com/blog/supply-chain-challenges-in-2023"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Utilimarc is a fleet analytics and technology partner providing Geotab telematics, cameras, asset tracking, Fleetio FMIS, and more. The company helps organizations unify fragmented fleet data into clear, actionable insights that maximize technology and hardware investments. Services include tailored reporting, analytics, applications, automated workflows, and flexible integrations, along with implementation and support of fleet technology and hardware.",
+   "On the homepage, the company describes providing, implementing, and integrating telematics, cameras, asset tracking, FMIS, and more for fleets. A platform feature called SmartReplace is offered as part of an asset management suite to identify vehicles due for replacement. The platform page states that the company brings together fleet data from disconnected systems into one place with accurate, complete insights."
+  ],
+  "quote": {
+   "text": "SmartReplace pinpoints the vehicles that are due for replacement and ranks them by need \u2014 then builds a prioritized plan that fits your budget, in minutes.",
+   "url": "https://www.utilimarc.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.utilimarc.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.utilimarc.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.utilimarc.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.utilimarc.com/about-us"
+   ],
+   [
+    "https://www.utilimarc.com",
+    "https://www.utilimarc.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

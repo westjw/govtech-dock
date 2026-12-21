@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Reconero makes AI-native public safety software described as built officer-first. The product handles compliance tasks including encryption, audit trails, and jurisdiction-aligned hosting to keep evidence intact. It validates incidents against NIBRS coding as reports are written so that state submissions go out clean.",
+   "Data handling commitments include keeping jurisdiction data local, not training outside models on it, and allowing full export in open formats. The company offers migration of legacy records management systems, computer-aided dispatch exports, spreadsheets, and scanned PDFs so existing cases are available from the start."
+  ],
+  "quote": {
+   "text": "AI-native public safety software",
+   "url": "https://reconero.com/"
+  },
+  "sources": [
+   {
+    "url": "https://reconero.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://reconero.com/"
+   ],
+   [
+    "https://reconero.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

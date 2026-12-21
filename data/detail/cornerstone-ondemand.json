@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "AI Is Making Workers Feel More Capable; New Cornerstone Research Raises Questions About Whether Their Skills Are Keeping Pace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cornerstoneondemand.com/company/news-room/press-releases/i-is-making-workers-feel-more-capable-new-cornerstone-research-raises-questions-about-whether-their-skills-are-keeping-pace/"
+  },
+  {
    "date": "2026-10-19",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
@@ -27,5 +36,44 @@
    "kind_rule": null,
    "url": "https://www.cornerstoneondemand.com/company/news-room/press-releases/cornerstone-expands-learning-for-the-ai-ready-workforce-with-training-content-from-google-cloud/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Cornerstone positions itself as an intelligence platform for workforce readiness that combines learning, skills, and talent management with AI agents. The platform connects workforce and labor market data into a people graph, turns that into skills and task intelligence, and uses AI agents to act on it. Core products span learning, performance, talent marketplace, recruiting, content, and skill passport tools built around the platform.",
+   "The learning suite is built to keep organizations job- and audit-ready across roles, regions, and teams at enterprise scale. Extended Enterprise functionality lets organizations run training for customers, partners, members, and franchises on one platform."
+  ],
+  "quote": {
+   "text": "Cornerstone is the intelligence platform for workforce readiness.",
+   "url": "https://www.cornerstoneondemand.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cornerstoneondemand.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cornerstoneondemand.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cornerstoneondemand.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cornerstoneondemand.com/platform/learning-suite/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cornerstoneondemand.com/platform/",
+    "https://www.cornerstoneondemand.com/products/"
+   ],
+   [
+    "https://www.cornerstoneondemand.com/platform/learning-suite/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

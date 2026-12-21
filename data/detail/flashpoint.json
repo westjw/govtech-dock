@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "The Flashpoint Threat Intelligence Brief: Middle East",
+   "first_seen": "2026-12-19",
+   "headline": "Geopolitical and Physical Security Threats: 2026 in Review",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/the-flashpoint-threat-intelligence-brief-middle-east/"
+   "url": "https://flashpoint.io/blog/geopolitical-and-physical-security-threats-2026-in-review/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Insider Threat Report: Dark Web Recruitment & Access Trends",
+   "first_seen": "2026-12-16",
+   "headline": "Connecting the Dots in Elder Fraud: How Flashpoint Supports NEFCC Investigations",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/insider-threat-report-dark-web-recruitment-access-trends/"
+   "url": "https://flashpoint.io/blog/connecting-the-dots-in-elder-fraud-how-flashpoint-supports-nefcc-investigations/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "AI Threat Report: How Artificial Intelligence Is Used Across Illicit Communities",
+   "first_seen": "2026-12-15",
+   "headline": "Cyber Extortion Readiness: Why Trusted Partnerships Matter More Than Ever",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/ai-threat-report-monthly/"
+   "url": "https://flashpoint.io/blog/cyber-extortion-readiness-why-trusted-partnerships-matter-more-than-ever/"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Inside the Fraud Underground: Key Takeaways for Retail and Financial Services Teams",
+   "first_seen": "2026-12-14",
+   "headline": "Lowering the Bar: How Public Research, Tools, and Communities Fuel Prompt Injection and AI Attacks",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/inside-the-fraud-underground-key-takeaways-for-retail-and-financial-services-teams/"
+   "url": "https://flashpoint.io/blog/how-public-research-tools-and-communities-fuel-prompt-injection-and-ai-attacks/"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Introducing Flashpoint Agentic AI for Threat Intelligence",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://flashpoint.io/blog/introducing-flashpoint-agentic-ai/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "How to Identify Ransomware Data Exposure Using Leaked File Trees",
+   "first_seen": "2026-12-08",
+   "headline": "Weekly Vulnerability Prioritization Report",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/how-to-identify-ransomware-data-exposure-using-leaked-file-trees/"
+   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "Inside BTMob: How a Source Code Leak Expanded Access to a Mobile RAT",
+   "first_seen": "2026-12-10",
+   "headline": "Financial Sector Threat Landscape: Ransomware Attacks Rise 51% in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/inside-btmob-how-a-source-code-leak-expanded-access-to-a-mobile-rat/"
+   "url": "https://flashpoint.io/blog/financial-sector-threat-landscape-ransomware-attacks-rise-51-in-2026/"
   },
   {
-   "date": "2026-11-02",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Inside the Retail Fraud Underground: The Schemes Targeting Retailers Ahead of the Holiday Season",
+   "first_seen": "2026-12-08",
+   "headline": "Insider Threats in 2026: Recruitment Trends, Targeted Industries, and 2027 Outlook",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/inside-the-retail-fraud-underground-the-schemes-targeting-retailers/"
+   "url": "https://flashpoint.io/blog/insider-threats-in-2026-recruitment-trends-targeted-industries-and-2027-outlook/"
   },
   {
-   "date": "2026-10-29",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "DefenderKiller: How Vulnerable Drivers Are Being Abused to Disable Endpoint Security",
+   "first_seen": "2026-12-08",
+   "headline": "The 2026 AI Threat Landscape: From AI-Assisted Cybercrime to Autonomous Attacks",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
+   "url": "https://flashpoint.io/blog/the-2026-ai-threat-landscape-from-ai-assisted-cybercrime-to-autonomous-attacks/"
   },
   {
-   "date": "2026-10-27",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Ransomware in the Age of AI: How Defenders Can Break the Attack Chain",
+   "first_seen": "2026-12-05",
+   "headline": "2027 Threat Forecast: When AI Accelerates the Attack Chain",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/2026-ransomware-survival-guide/"
+   "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Preparing for 2027: Five Trends Shaping Enterprise Threat Intelligence",
+   "first_seen": "2026-12-03",
+   "headline": "What Is Managed Attribution? A Guide for Threat Intelligence and Security Teams",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/preparing-for-2027-five-trends-shaping-enterprise-threat-intelligence/"
+   "url": "https://flashpoint.io/blog/what-is-managed-attribution/"
   },
   {
-   "date": "2026-10-21",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "The Missing Layer in Vulnerability Prioritization: Full Visibility Into Your Attack Surface",
+   "first_seen": "2026-12-03",
+   "headline": "The Cyber Threat Landscape: 2026 Year-End Analysis",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://flashpoint.io/blog/the-missing-layer-in-vulnerability-prioritization-full-visibility-into-your-attack-surface/"
+   "url": "https://flashpoint.io/blog/the-cyber-threat-landscape-2026-year-end-analysis/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "TCLBanker: Inside a Sophisticated Banking Trojan Targeting Brazilian Financial Institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/tclbanker-inside-a-sophisticated-banking-trojan/"
   }
  ],
  "profile": {

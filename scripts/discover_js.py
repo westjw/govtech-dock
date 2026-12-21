@@ -20,6 +20,9 @@ from urllib.parse import urljoin, urlparse
 
 import pathlib
 REPO = str(pathlib.Path(__file__).resolve().parent.parent)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import brand  # noqa: E402  the domain lives in data/brand.json
+import render_fetch  # noqa: E402  browser_env: no secret in a browser's environment
 from playwright.async_api import async_playwright
 
 ATS_URL_PATS = [
@@ -36,19 +39,51 @@ ATS_URL_PATS = [
     ("bamboohr", r"([a-z0-9-]+)\.bamboohr\.com"),
     ("icims",   r"([a-z0-9-]+)\.icims\.com"),
     ("paylocity", r"recruiting\.paylocity\.com/[Rr]ecruiting/[Jj]obs/[^/]+/([A-Za-z0-9-]+)"),
-    ("trinet",  r"app\.trinethire\.com/companies/([0-9]+-[a-z0-9-]+)"),
+    ("trinethire", r"app\.trinethire\.com/companies/([0-9]+-[a-z0-9-]+)"),
     ("jobvite", r"jobs\.jobvite\.com/([a-z0-9-]+)"),
     ("pinpoint", r"([a-z0-9-]+)\.pinpointhq\.com"),
     ("dover",   r"app\.dover\.io/([A-Za-z0-9-]+)"),
     ("teamtailor", r"([a-z0-9-]+)\.teamtailor\.com"),
+    # (a tenant's slug in any address of its own, <slug>.hire.trakstar.com or
+    # the old <slug>.recruiterbox.com, the host's end pinned as the finder
+    # pins it; a label of the vendor's own is left out here for the few it
+    # names and, in fingerprint(), by the finder's own test of what a vendor's
+    # furniture is (find_site_boards._furniture), so this never reads a slug
+    # the finder would refuse - and, for a tenant named 'hire', reads less)
+    ("trakstar", r"(?<![a-z0-9.-])(?!(?:www|app|api|hire|blog|help|support|learn|status|go|info|mail)\."
+                 r"(?:hire\.trakstar|recruiterbox)\.com)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
+                 r"\.(?:hire\.trakstar|recruiterbox)\.com(?![a-z0-9-])(?!\.[a-z0-9])"),
     ("personio", r"([a-z0-9-]+)\.jobs\.personio\.(?:de|com)"),
     ("hrmdirect", r"([a-z0-9-]+)\.hrmdirect\.com"),
     ("adp",     r"workforcenow\.adp\.com/mascsr/default/mdf/recruitment/recruitment\.html\?cid=([a-f0-9-]+)"),
     ("successfactors", r"([a-z0-9-]+)\.(?:successfactors|sapsf)\.com"),
     ("taleo",   r"([a-z0-9-]+)\.taleo\.net"),
-    ("clearcompany", r"([a-z0-9-]+)\.clearcompany\.com"),
-    ("jobscore", r"careers\.jobscore\.com/careers/([a-z0-9-]+)"),
+    # (the hosted site's slug, which ats.fetch_clearcompany reads; never
+    # <label>.clearcompany.com, the tenant host robots.txt closes, or
+    # careers-content / cc-client-cdn, which serve every site's assets)
+    ("clearcompany", r"apply\.clearcompany\.com/([A-Za-z0-9-]+)"),
+    # (a link to the hosted board, its feed or a posting, or any page of the
+    # widget's, the iframe among them; the script loader, whose slug is the
+    # last argument of the first call after its address closed '})(', '}('
+    # or '}', with no other function between - the three forms
+    # find_site_boards reads, with its guards: no host ending in
+    # jobscore.com's, no slug run into an underscore, never JobScore's own
+    # 'jobscore', and no call taken from another snippet; 2026-11-24. The
+    # finder also holds the address to the loader's own third parameter,
+    # which a pattern whose first group is the slug cannot name here)
+    ("jobscore", r"(?<![a-z0-9.-])(?:(?:careers|www|hire|widgets)\.)?jobscore\.com/(?:careers|jobs)/"
+                 r"(?!jobscore(?![a-z0-9_-]))([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?![a-z0-9_-])"
+                 r"|(?<![a-z0-9.-])careers\.jobscore\.com/jobs/['\"]\s*\+\s*[A-Za-z_$][\w$]{0,40}\s*\+\s*"
+                 r"['\"]/widget\.js['\"](?:(?!function\b|=>)[^<]){0,2000}?\}\s*\)?\s*\(\s*"
+                 r"document\s*,\s*['\"]script['\"]\s*,\s*['\"](?!jobscore['\"])"
+                 r"([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)['\"]\s*\)"),
     ("polymer", r"([a-z0-9-]+)\.polymer\.co"),
+    # (an Eightfold career site's list, which its page asks for on the
+    # employer's own host or the shared app.eightfold.ai: the group it asks
+    # with - the ref is https://<that host>/careers?domain=<group>, the group
+    # held to the page's own window._EF_GROUP_ID; never a bare eightfold.ai)
+    ("eightfold", r"/api/pcsx/(?:search|position_details)\?(?:[^\s\"'<>#]{0,800}?&)?"
+                  r"domain=([a-z0-9][a-z0-9.-]{0,252})"),
 ]
 
 # third-party junk that matches "job|career" but isn't a board
@@ -59,6 +94,16 @@ NOISE = re.compile(r"userway|google|linkedin|facebook|doubleclick|hubspot|segmen
 CAREER_LINK = re.compile(r"career|job|opening|position|join|work-with|we-are-hiring", re.I)
 
 
+def vendor_furniture(slug):
+    """True for a label that is a vendor's own host and no customer (cdn,
+    static, docs, login, ...), by the finder's own table: one list of what
+    that is, kept in find_site_boards, not a second one here."""
+    if REPO + "/scripts" not in sys.path:
+        sys.path.insert(0, REPO + "/scripts")
+    import find_site_boards
+    return find_site_boards._furniture(slug)
+
+
 def fingerprint(text):
     hits = {}
     for name, pat in ATS_URL_PATS:
@@ -67,6 +112,11 @@ def fingerprint(text):
                 continue
             slug = next((g for g in m.groups() if g), "")
             if slug and slug not in ("www", "jobs", "careers", "api", "apply"):
+                # (a Trakstar Hire tenant's slug is one label of an address of the
+                # vendor's own, so a label of the vendor's furniture is no tenant,
+                # nor is the vendor's own name: the finder's two refusals, _slug's)
+                if name == "trakstar" and (slug.lower() == name or vendor_furniture(slug)):
+                    continue
                 hits.setdefault(name, slug)
     return hits
 
@@ -133,7 +183,7 @@ async def probe_one(browser, comp, sem):
             # names itself, as render_fetch.UA does (owner's ruling, 2026-10-09)
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36 "
-                       "(compatible; govtech-dock/1.0; +https://github.com/westjw/govtech-dock)",
+                       f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)",
             viewport={"width": 1280, "height": 900})
         seen, best_text, err = [], 0, None
         try:
@@ -190,7 +240,7 @@ async def main():
     print(f"rendering {len(targets)} companies\n", flush=True)
     sem = asyncio.Semaphore(2)
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         res = await asyncio.gather(*[probe_one(browser, c, sem) for c in targets])
         await browser.close()
     found = 0

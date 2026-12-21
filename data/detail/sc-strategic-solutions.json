@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SC Strategic Solutions provides records management software and services that store documents in a structured file system for access within seconds. The company also offers electronic forms and workflows to make paper processes digital, along with mileage and expense tracking and digital signature routing. Scanning and database conversion services are available for projects of varying size and medium, converting physical files into digital records.",
+   "The company positions itself as a long-term records management partner that picks up and boxes client records and safeguards them for ongoing access. On the about page, the company describes itself as specializing in managing information throughout its lifecycle, from creation to disposal. It states it has partnered with over 1,000 clients of varying sizes and operates one of the largest scanning facilities in the Midwest."
+  ],
+  "quote": {
+   "text": "SCView securely stores your documents in a structured file system for access within seconds",
+   "url": "https://www.scstrategicsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.scstrategicsolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.scstrategicsolutions.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.scstrategicsolutions.com/"
+   ],
+   [
+    "https://www.scstrategicsolutions.com/",
+    "https://www.scstrategicsolutions.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

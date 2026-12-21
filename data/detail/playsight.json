@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "PlaySight and CourtReserve Partner to Bring CourtSpark\u2019s AI SmartCourts and Court-Side Screens to More Clubs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://playsight.com/press-releases/courtreserve-courtspark-partnership/"
+  },
+  {
    "date": "2026-08-24",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://playsight.com/press-releases/playsight-dupr-coach-collaboration/"
-  },
-  {
-   "date": "2024-11-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Dragonet and PlaySight Unite for a Tech Sports Experience at ISPO Munich 2024",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://playsight.com/press-releases/dragonet-ispo-munich-2024/"
   }
  ],
  "profile": {

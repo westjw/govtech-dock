@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Ensight Plus provides a field operations software solution built for utilities, utility contractors, and municipalities managing complex mobile work. The platform connects work orders and field teams through tailored workflows and real time operational data, covering scheduling, dispatch, asset and inventory management. It is designed for utility work such as smart meter programs, planned and recurring maintenance, outage response, contractor field work, and long-cycle field projects.",
+   "Field workers can use the system on mobile devices both online and offline to view and complete work orders. The company describes itself as having decades of experience working with a variety of utility companies and other field service providers. Workflows are configurable through a no-code interface so organizations can tailor processes, validations, and field requirements to their own operations."
+  ],
+  "quote": {
+   "text": "You decide which features, which processes and which workflows are best suited to your practices.",
+   "url": "https://www.ensightplus.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.ensightplus.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ensightplus.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ensightplus.com"
+   ],
+   [
+    "https://www.ensightplus.com",
+    "https://www.ensightplus.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -206,5 +206,14 @@
   "why": "Fiber network and telecom infrastructure provider",
   "by": "agent:reader",
   "on": "2026-10-16"
+ },
+ {
+  "file": "exhibitors_Smart_Cities_Connect_2026.json",
+  "event": "Smart Cities Connect 2026",
+  "name": "Terms of Use and Privacy Policy",
+  "verdict": "not_a_company",
+  "why": "site footer link to ATI's terms-of-use PDF on the Smart Cities Connect page",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

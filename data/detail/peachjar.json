@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2018-08-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Peachjar Earns Tech & Learning \u201cBest of Show\u201d Award at ISTE 2018",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peachjar.com/iste-best-of-show"
+  },
+  {
+   "date": "2018-05-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Peachjar Releases Cost Savings and Success for Local School District Going Paperless",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.peachjar.com/peachjar-cost-savings-report"
+  },
+  {
+   "date": "2018-04-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Peachjar Releases Environmental Impact Data in Honor of Earth Day",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.peachjar.com/earth-day-environmental-impact"
+  },
+  {
+   "date": "2018-04-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Peachjar Congratulates the 2018 Peachjar Playmakers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peachjar.com/2018-peachjar-playmakers"
+  },
+  {
+   "date": "2018-03-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "8th Largest US School District Saves $419,000 In 7 Months Using Peachjar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peachjar.com/hillsborough-saves-with-peachjar"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Peachjar describes itself as a platform that connects families with local, regional, and national resources and programs supporting a child's development in and beyond the classroom. The homepage frames the work as a partnership with school districts nationwide, through which families are connected to resources outside of class. Programs named on the site include mental and physical health support, extracurricular activities, and college or career readiness.",

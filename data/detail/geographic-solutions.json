@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "With a Little Help from Our Friends: The New VOS Sapphire AI+ Help Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Blog/with-a-little-help-from-our-friends-vos-sapphire-ais-new-help-center"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Geographic Solutions' Paul Toomey Explores AI-Driven Workforce Innovation for HR Tech Cube",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-paul-toomey-explores-ai-driven-workforce-innovation-for-hr-tech-cube"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "The DaVinci Awards Highlights Geographic Solutions' Approach to AI and Social Impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/the-davinci-awards-highlights-geographic-solutions-approach-to-ai-and-social-impact"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Paul Toomey Explores Medicaid Work Requirements in Forbes Business Council Article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/paul-toomey-explores-medicaid-work-requirements-in-forbes-business-council-article"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geographicsolutions.com/News-Events/Newsroom/justice-trends-features-paul-toomey-on-closing-the-gap-in-reentry-employment-services-through-digitization"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Geographic Solutions Partners with New Hampshire to Accommodate New Medicaid Work Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-partners-with-new-hampshire-to-accommodate-new-medicaid-work-requirements"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Geographic Solutions Recognized as a 2026 Inc. Power Partner Award Winner for Fourth Consecutive Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-recognized-as-a-2026-inc-power-partner-award-winner-for-fourth-consecutive-year"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Connecting People, Services, and Opportunity Through Vocational Rehabilitation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Blog/connecting-people-services-and-opportunity-through-vocational-rehabilitation"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "CalJOBS Featured on Bakersfield's KBAX Eyewitness News Mornings",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/caljobs-featured-on-bakersfields-kbax-eyewitness-news-mornings"
   }
  ],
  "profile": {

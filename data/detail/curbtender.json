@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2024-08-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Battle Motors and Curbtender: Fully Electric Garbage Truck",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/battle-motors-and-curbtender-fully-electric-garbage-truck/"
+  },
+  {
+   "date": "2023-08-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Urban Impact: Family Owned Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/urban-impact-family-owned-innovation/"
+  },
+  {
+   "date": "2023-08-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Methvin Sanitation: Building a Family Business",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/methvin-sanitation-building-a-family-business/"
+  },
+  {
+   "date": "2023-08-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: County Trash Service: Building a Business to Last",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/county-trash-service-building-a-business-to-last/"
+  },
+  {
+   "date": "2023-08-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Operational Risk Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/operational-risk-management-an-effective-tool-for-waste-industry-leaders-to-use-in-evaluating-their-workforce-in-a-high-risk-environment/"
+  },
+  {
+   "date": "2023-08-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Rite Environmental: Building a Business from the Ground Up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/rite-environmental-building-a-business-from-the-ground-up/"
+  },
+  {
+   "date": "2023-08-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: The Unsung Hero of Automated Waste Collection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://curbtender.com/the-unsung-hero-of-automated-waste-collection/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Curbtender builds refuse collection trucks and claims over 50 years of experience manufacturing automated side loaders. Design and manufacturing happen in Cedar Falls, Iowa and Gothenburg, Nebraska.",

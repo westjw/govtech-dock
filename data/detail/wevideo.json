@@ -1,0 +1,142 @@
+{
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "9 Educational Video Solutions, Ranked and Compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/educational-video-solutions"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Higher Education Software Integration: One Student's Journey",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/higher-education-software-integration"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "eLearning Platforms: A Buyer's Guide for Schools and Colleges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/elearning-platforms"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Best EdTech Tools for Community Colleges: 10 Tools for 5 Challenges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/best-edtech-for-community-colleges"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "10 Interactive Classroom Technology Tools for K-12 and Higher Ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/interactive-classroom-technology-tools"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top 10 Effective Instructional Design Tips for Dynamic Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/effective-instructional-design"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top 10 Ways to Streamline Success with Hybrid Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/hybrid-learning"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "LTI 1.1 Retires in 2027. Here\u2019s How to Move WeVideo to LTI 1.3",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/lti-upgrade"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top 5 Ways to Leverage EdTech for College Professors: A Complete Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/edtech-for-college-professors"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Top 3 EdTech Decisions: A Comprehensive Guide for District Leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/edtech-decisions"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Instructure x WeVideo Press Release Announcement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/news/wevideo-instructure"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a Flipped Classroom? Definition, Benefits, and How to Get Started",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wevideo.com/blog/flipped-classroom"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "WeVideo offers a cloud-based interactive video platform that lets users create, collaborate, and share videos, GIFs, and podcasts with a full suite of editing tools. The platform allows interactive elements to be layered onto video content and includes analytics to measure performance along with tools to organize, store, and manage video libraries.",
+   "WeVideo serves schools looking to boost student engagement and develop skills, higher education institutions building scalable courses, workplace trainers, and content creators. The company also offers versions of its product tailored to higher education and corporate training audiences. Its products are used by a large share of major United States school districts as well as schools and universities internationally."
+  ],
+  "quote": {
+   "text": "WeVideo's products are used by two-thirds of the Top 100 U.S. school districts and hundreds of schools & universities around the world.",
+   "url": "https://www.wevideo.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.wevideo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wevideo.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wevideo.com"
+   ],
+   [
+    "https://www.wevideo.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Achieves Type 9 Approval to Enable Measured Streetlight Energy Use in Australia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-achieves-type-9-approval-to-enable-measured-streetlight-energy-use-in-australia"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PPL Corporation Selects Itron Worker Safety to Enhance Field Safety Processes Across Its Operations",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://na.itron.com/w/ppl-corporation-selects-itron-worker-safety-to-enhance-field-safety-processes-across-its-operations"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Brings Grid Edge Intelligence to EMEA to Extend Visibility Across the Low-Voltage Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-brings-grid-edge-intelligence-to-emea-to-extend-visibility-across-the-low-voltage-grid"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ACT Government City and Environment Directorate Builds on Seven Years of Smart Lighting Success with Itron and Omexom",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/act-government-ced-builds-on-seven-years-of-smart-lighting-success-with-itron-and-omexom"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Announces Third Quarter 2026 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-announces-third-quarter-2026-financial-results"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Eversource Energy Wins 2026 Itron Innovator Award for Creating Blueprint for Utility Modernization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/eversource-energy-wins-2026-itron-innovator-award"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Global Study: 93% of Utilities Say Major Data Investments Are Delivering More Value Than They Were Built For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-released-its-2026-resourcefulness-report"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Duquesne Light Company Builds Foundation for Grid Edge Intelligence with Itron",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/duquesne-light-company-builds-foundation-for-grid-edge-intelligence-with-itron"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron and PG&E Advance Strategic Collaboration to Address Wildfire Mitigation with Grid Edge Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-and-pge-collaborate-to-address-wildfire-mitigation-with-grid-edge-intelligence"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron and AT&T Business Expand Next-Generation Connectivity for Water and Gas Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-and-att-business-expand-next-generation-connectivity"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Unveils Grid Edge Intelligence Catalyst: Feeder Reliability Solution to Help Utilities Improve Reliability Without Costly Grid Upgrades",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://na.itron.com/w/itron-unveils-grid-edge-intelligence-catalyst-feeder-reliability-solution"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Itron Advances Grid Reliability with New Outage Awareness and Fault Prevention Solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://na.itron.com/w/itron-advances-grid-reliability-with-new-outage-awareness-and-fault-prevention-solution"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Itron sells metering and grid technology for electricity, gas and water, and its homepage names utilities and cities as the customers it builds for. The product menu separates smart electricity management, smart gas management and smart water solutions, with advanced metering infrastructure and meter data management listed underneath. Network and software offerings sit beside the meters, among them communication networks, distribution automation, grid edge management and distributed energy resource management.",

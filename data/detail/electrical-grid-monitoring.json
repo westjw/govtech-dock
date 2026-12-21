@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EGM provides line-mounted sensors called Multi-Sense Units that install directly on powerlines and continuously measure voltage, current, harmonics, temperature, humidity, sag, roll and other parameters. Data from the sensors is aggregated by a Communications Adapter Unit and transmitted to the Meta-Alert analytics platform, where proprietary algorithms monitor for fault signatures, voltage anomalies, equipment stress, vegetation contact and pre-failure patterns. Resulting alerts are sent to operations teams or directly into SCADA, ADMS or OMS systems with location, fault type and recommended response.",
+   "EGM is a U.S.-based provider of integrated transmission and distribution grid monitoring solutions combining line-mounted sensors with analytics for continuous visibility into conductor conditions. The company serves investor-owned utilities, electric cooperatives, and municipal utilities, applying the system to fault detection, dynamic line rating, vegetation encroachment detection, equipment failure detection and wildfire mitigation."
+  ],
+  "quote": {
+   "text": "Meta-Alert monitors, collects, and analyzes 20+ electrical, physical, and environmental grid parameters in real time",
+   "url": "https://egm.net/about/"
+  },
+  "sources": [
+   {
+    "url": "https://egm.net",
+    "fetched_on": null
+   },
+   {
+    "url": "https://egm.net/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://egm.net"
+   ],
+   [
+    "https://egm.net/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

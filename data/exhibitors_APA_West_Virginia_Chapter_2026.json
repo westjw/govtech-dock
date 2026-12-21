@@ -1,0 +1,85 @@
+{
+ "event_tag": "APA West Virginia Chapter 2026",
+ "conference": "2026 2nd MSLUS",
+ "found": true,
+ "source_url": "https://www.wvlsc.org/sponsors-2026",
+ "source_note": "Read on 2026-12-16 by Claude from the 2026 Mountain State Land Use Summit sponsor page of its organiser, the West Virginia Land Stewardship Corporation: 4 logos, each linking its own site; named from that link and the logo's file name. 4 name(s), 4 with a website the page linked. Names only. Added 3 name(s) read by Claude from https://www.wvlsc.org/sponsors-2026 on 2026-12-16 (Bronze Level logos with no link or alt text, named from their image files; a second reader confirmed) on 2026-12-16.",
+ "exhibitors": [
+  {
+   "name": "APA West Virginia Chapter",
+   "website": "https://wv.planning.org/",
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader not_a_company (The event's own namesake host (APA WV lists the Mountain State Land Use Summit as its conference); a partner logo on organiser WVLSC's spons); skeptic supplier (Planning association chapter (wv.planning.org); its logo sits under Silver Level on wvlsc.org/sponsors-2026, a real sponsor not a partner badge; held for a pers)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "CLRA",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Bronze sponsor logo named only by its initials in the image file; the full name is not on the page",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Downstream Strategies",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Bronze sponsor logo; Downstream Strategies is a West Virginia environmental and economic consulting firm - services, not a product",
+   "read": {
+    "verdict": "supplier",
+    "why": "Bronze sponsor logo; Downstream Strategies is a West Virginia environmental and economic consulting firm - services, not a product",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "The Thrasher Group",
+   "website": "https://thethrashergroup.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Architecture, engineering and field-services firm (thethrashergroup.com); sponsor logo on wvlsc.org/sponsors-2026",
+   "read": {
+    "verdict": "supplier",
+    "why": "Architecture, engineering and field-services firm (thethrashergroup.com); sponsor logo on wvlsc.org/sponsors-2026",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Tolemi",
+   "website": "https://www.tolemi.com/"
+  },
+  {
+   "name": "West Virginia Municipal League",
+   "website": "https://www.wvml.org/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Association of West Virginia cities (wvml.org), a membership body not a product; sponsor logo on wvlsc.org",
+   "read": {
+    "verdict": "supplier",
+    "why": "Association of West Virginia cities (wvml.org), a membership body not a product; sponsor logo on wvlsc.org",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "WVCN",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "Bronze sponsor logo named only by its initials in the image file; the full name is not on the page",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "menu"
+}

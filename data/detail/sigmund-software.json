@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Kiosk Check-In Improves Efficiency at the Front Door of Treatment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sigmundsoftware.com/blog/kiosk-check-in-improves-efficiency-at-the-front-door-of-treatment/"
+  },
+  {
    "date": "2026-10-23",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/naatp-outcomes-project-continues-to-leverage-the-power-of-data/"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Ongoing Dispute Over Parity Law Carries Major Implications",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sigmundsoftware.com/blog/ongoing-dispute-over-parity-law-carries-major-implications/"
   }
  ],
  "profile": {

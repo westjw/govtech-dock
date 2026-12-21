@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "Emergency Drills in Schools: 96% Run Lockdown Drills, but Only 47% of Teachers Feel More Prepared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://navigate360.com/blog/emergency-drills-in-schools/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "og:published",
    "first_seen": "2026-11-21",
-   "headline": "AI Literacy for Students: Closing the AI Readiness Gap in Schools",
+   "headline": "Read the article \u2192",
    "kind": "press",
    "kind_rule": null,
    "url": "https://navigate360.com/blog/ai-literacy-for-students/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://navigate360.com/blog/blog-signs-of-self-harm-in-teenagers/"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "og:published",
-   "first_seen": "2026-09-05",
-   "headline": "Hallway Bullying Prevention: What the Data Shows & What You Can Do",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://navigate360.com/blog/blog-hallway-bullying-prevention/"
   }
  ],
  "profile": {

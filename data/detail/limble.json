@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Product Year in Review: What Limble Shipped",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/product-year-in-review-2026"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Easy Enough For Technicians, Powerful Enough For Managers: Why You Don't Have To Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/why-you-dont-have-to-choose"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The CMMS Adoption Gap: Why Only 39% of Teams Use the System They Bought",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/the-cmms-adoption-gap"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "The 90-Day Maintenance Program: How to Master a CMMS Rollout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/90-day-maintenance-program"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Capital Renewal Planning: How To Build A Forecast Leadership Will Fund",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/capital-renewal-planning"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Limble Ranks #1 for Usability, Implementation, and Results in G2's Winter 2027 Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/news/g2-winter-2027-reports"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Limble Ranks #1 for Usability, Implementation, and Results in G2's Winter 2027 Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/g2-winter-2027-reports"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Limble's Triple-Digit Revenue Growth Marks Next Phase of Global Expansion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/news/2026-deloitte-fast-500"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "74% of Teams Are One Resignation Away from Losing an Asset's History",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/one-resignation-away-from-losing-an-assets-history"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -26,87 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/what-preventive-maintenance-really-looks-like"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Announcing the 2026 Maintenance Hero Award Winners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/2026-maintenance-hero-award-winners"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Limble Report Finds Maintenance Teams Struggling to Get Ahead of Downtime",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/news/state-of-maintenance-report"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Limble Acquires FM360\u2019s Professional Services Business, Names Founder John Rimer VP of Professional Services",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://limblecmms.com/news/professional-services-fm360-team"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Complete Guide to Facilities Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/facilities-management"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "How Much Scale Can Your CMMS Actually Handle?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/building-a-scalable-cmms"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Meet the Finalists: 2026 Limble Maintenance Hero Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/meet-the-finalists-2026-limble-maintenance-hero-awards"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Fabricated Metals Maintenance: How Shops Stop Losing Hours to Breakdowns",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/fabricated-metals-maintenance"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What Actually Breaks When Your CMMS Can't Talk To Your Other Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/when-your-cmms-cant-talk-to-your-other-systems"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "Limble to Unveil New State of Maintenance Research at 2026 Maintenance Hero Summit",
-   "kind": "product",
-   "kind_rule": "Unveil",
-   "url": "https://limblecmms.com/news/limble-maintenance-research-at-2026-maintenance-hero-summit"
   }
  ],
  "profile": {

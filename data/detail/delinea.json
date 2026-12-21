@@ -1,112 +1,143 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Node2Shell and eMudhra: Can two unrelated vulnerabilities become one attack chain?",
+   "first_seen": "2026-12-19",
+   "headline": "Identity security in 2027: 3 priorities shaped by 2026 attacks",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/node2shell-and-emudhra-one-attack-chain"
+   "url": "https://delinea.com/blog/identity-security-in-2027-3-priorities-shaped-by-2026-attacks"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Railway: When a build credential becomes access to customer secrets",
+   "first_seen": "2026-12-10",
+   "headline": "Quantum computing's potential impact on AI and cybersecurity",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/the-railway-security-incident"
+   "url": "https://delinea.com/blog/quantum-computing-the-impact-on-ai-and-cybersecurity"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "What happens when coding agents inherit your pipeline\u2019s permissions?",
+   "first_seen": "2026-12-10",
+   "headline": "Why AI agents make over-provisioned access a bigger risk",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/when-coding-agents-inherit-your-pipelines-permissions"
+   "url": "https://delinea.com/blog/is-your-access-model-ready-for-ai-agents"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Node2Shell and eMudhra: two unrelated problems, one Node.js release",
+   "first_seen": "2026-12-09",
+   "headline": "Transitioning to quantum-safe encryption",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/node2shell-and-emudhra-2-unrelated-problems-1-node.js-release"
+   "url": "https://delinea.com/blog/quantum-safe-encryption"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Defending against AI-driven attacks: lessons from the AI Identity Security Briefing Series",
+   "first_seen": "2026-12-09",
+   "headline": "Access is the real AI risk in 2027",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/defending-against-ai-driven-attacks-ai-identity-security"
+   "url": "https://delinea.com/blog/ai-agent-risk-in-2027-cybersecurity-predictions"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "AI agents are outpacing access governance in business applications",
+   "first_seen": "2026-12-08",
+   "headline": "Runtime authorization: where the seven laws meet",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/ai-agents-are-outpacing-access-governance-in-business-applications"
+   "url": "https://delinea.com/blog/runtime-authorization-where-the-seven-laws-of-privilege-meet"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "AI agent security: Who ran that query?",
+   "first_seen": "2026-12-07",
+   "headline": "Iris Approver: faster access decisions, with your team still in control",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/ai-agent-security-who-ran-that-query"
+   "url": "https://delinea.com/blog/iris-approver-faster-access-decisions"
   },
   {
-   "date": "2026-10-30",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "A Binance laptop gets owned; what matters is what it can reach",
+   "first_seen": "2026-12-03",
+   "headline": "Detect privileged misuse in Microsoft Sentinel faster",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/the-binance-breach-what-can-be-reached-and-why-it-matters"
+   "url": "https://delinea.com/blog/what-your-soc-should-see-after-a-privileged-identity-signs-in"
   },
   {
-   "date": "2026-10-29",
+   "date": "2026-12-01",
    "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "The next CVE is already being found; make sure it finds nothing standing",
+   "first_seen": "2026-12-01",
+   "headline": "IAM gets you to the door; who's watching the room?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/the-next-cve-is-already-being-found"
+   "url": "https://delinea.com/blog/iam-gets-you-to-the-door"
   },
   {
-   "date": "2026-10-27",
+   "date": "2026-11-30",
    "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "The confidence gap in application access governance",
+   "first_seen": "2026-11-30",
+   "headline": "AI is speeding up attacks that still start with a credential",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/application-access-governance-report"
+   "url": "https://delinea.com/blog/ai-is-speeding-up-attacks-that-still-start-with-a-credential"
   },
   {
-   "date": "2026-10-26",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Delinea: A PAM Leader in 2026 Gartner\u00ae Magic Quadrant\u2122",
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "ARTEX: When AI starts testing your identities",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/pam-leader-in-2026-gartner-magic-quadrant"
+   "url": "https://delinea.com/blog/artex-when-ai-starts-testing-your-identities"
   },
   {
-   "date": "2026-10-23",
+   "date": "2026-11-23",
    "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "PHP2Shell: The aftershocks will be identity attacks",
+   "first_seen": "2026-11-23",
+   "headline": "Onboarding and offboarding: the decision you didn't know you already made",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://delinea.com/blog/php2shell-aftershocks-what-to-do-next"
+   "url": "https://delinea.com/blog/onboarding-and-offboarding-the-decision-you-didnt-know-youd-already-made"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Delinea sells an identity security platform that authorizes every action before it executes across AI, human and machine identities. The platform provides visibility, risk assessment, and continuous authorization, including just-in-time access, brokered credentials, and zero standing privilege controls to contain compromised identities. It also offers full session recording and a single audit trail covering agent and human activity so organizations can prove their defenses to boards or auditors.",
+   "Delinea serves highly regulated industries including financial services, healthcare, public sector, energy and critical infrastructure, and education. For federal agencies specifically, the platform is positioned to help secure privileged access and align with federal security frameworks."
+  ],
+  "quote": {
+   "text": "Attackers get in. Identity decides how far they get",
+   "url": "https://delinea.com/solutions/defend-against-ai-attacks"
+  },
+  "sources": [
+   {
+    "url": "https://delinea.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://delinea.com/solutions/defend-against-ai-attacks",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://delinea.com/",
+    "https://delinea.com/solutions/defend-against-ai-attacks"
+   ],
+   [
+    "https://delinea.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

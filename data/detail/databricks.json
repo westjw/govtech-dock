@@ -1,112 +1,147 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Interactive Databricks Reference Architectures Across 70 Industries",
+   "first_seen": "2026-12-19",
+   "headline": "Using Lakebase to make Lakebase more reliable",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.databricks.com/blog/interactive-databricks-reference-architectures-across-70-industries"
+   "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Introducing Genie Migrate for Serverless",
+   "first_seen": "2026-12-19",
+   "headline": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Context is an enterprise-wide project, not a departmental one",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/context-enterprise-wide-project-not-departmental-one"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How we upgraded thousands of databases to MySQL 8.4 at Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AI for investment research, built on your own data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/ai-investment-research-built-your-own-data"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Most Underestimated Dataset In Your Data Estate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Databricks runs 700+ software factories on Omnigent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Building Databricks\u2019 cross-cloud billing and rating engine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/building-databricks-cross-cloud-billing-and-rating-engine"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
    "kind": "product",
    "kind_rule": "Introducing",
-   "url": "https://www.databricks.com/blog/introducing-genie-migrate-serverless"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Genie One Accuracy: Why Curated Agents Need Governed Context",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Four AI Architecture Patterns for Regulated Industries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/ai-architecture-patterns-regulated-industries"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "How partners use Genie's free tier on Azure Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-partners-use-genies-free-tier-azure-databricks"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Bulk migrate your dashboards to AI/BI with Genie Code",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/bulk-migrate-your-dashboards-aibi-genie-code"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Introducing CustomerLake Conversions: Improve advertising performance with first-party customer context",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.databricks.com/blog/customerlake-conversions"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Databricks Wins A-Team Award for AI in Capital Markets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/databricks-wins-team-award-ai-capital-markets-0"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Why PostgreSQL 19 shipped late",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/why-postgresql-19-shipped-late"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "PostgreSQL 19 is available on Lakebase",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/postgresql-19-available-lakebase"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Introducing Unity Gateway Insights",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.databricks.com/blog/introducing-unity-gateway-insights"
+   "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Databricks sells a unified data, analytics and AI platform that runs analytical and operational workloads on one governed foundation, covering database, AI, business intelligence, governance, data warehousing and data engineering. The platform includes Lakebase, a serverless Postgres database integrated with the lakehouse, Agent Bricks for building AI agents, Genie for conversational analytics, and Unity Catalog for governing data and AI. It is built on lakehouse architecture using open source projects including Apache Spark, Delta Lake and MLflow, designed to unify data lakes and data warehouses and reduce costs for both startups and global enterprises.",
+   "Databricks also runs a dedicated startup program offering credits and guidance to early-stage companies building data and AI products on the platform. This program connects founders with venture capital partners and technology partners to support product development and customer adoption."
+  ],
+  "quote": {
+   "text": "One database for AI, apps and agents",
+   "url": "https://www.databricks.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.databricks.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.databricks.com/product/startups",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.databricks.com/product/data-lakehouse",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.databricks.com",
+    "https://www.databricks.com/product/data-lakehouse"
+   ],
+   [
+    "https://www.databricks.com/product/startups"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

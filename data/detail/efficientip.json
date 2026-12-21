@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Global Traffic Management with DNS GSLB: Improving App Availability and Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/global-traffic-management-dns-gslb/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Ansible Network Automation for IPAM and DNS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/ansible-network-automation-ipam-dns/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "DDI vs IPAM: Where CMDB and DCIM Fit in Network Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/ddi-vs-ipam/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "2027 Network Infrastructure Predictions: Six Shifts for DNS, IPAM and Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/2027-network-infrastructure-predictions/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Telecom DNS Modernization: From Infrastructure to Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/telecom-dns-modernization/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "2027 DNS Security Predictions: A CISO\u2019s Outlook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/2027-dns-security-predictions/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Network Source of Truth Reconciliation: Discovery to Action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/network-source-of-truth-reconciliation/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -44,69 +107,42 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/dns-resolver-logs-ai-governance/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "DNS TTL Strategy: Caching, Failover and Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/dns-ttl-strategy/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "DNS for AI Governance : Your AI program Isn\u2019t Stuck on Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/dns-for-ai-governance/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "DDI for AI-Driven Operations: Key Use Cases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/ddi-ai-driven-operations-use-cases/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "IPAM best practices for simpler network operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/ipam-best-practices-simplifying-network-management/"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "DDI Observability Metrics: Assess DNS and DHCP Availability",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/ddi-observability-metrics/"
-  },
-  {
-   "date": "2025-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Enhance Visibility and Control with Unified Asset Discovery See all your assets in one place",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/enhance-visibility-and-control-with-unified-asset-discovery/"
-  },
-  {
-   "date": "2025-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "2025 EMA\u2122 Radar for DDI: EfficientIP Named Value Leader",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/resources/2025-ema-radar-for-ddi-efficientip-named-value-leader/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "EfficientIP provides SOLIDserver, a DDI suite covering DNS, DHCP and IP Address Management, designed as a single, scalable platform across on-premises and cloud environments. The DDI appliances automate IPv4 and IPv6 address management and VLANs and VXLANs while supporting multi-vendor DNS and DHCP services including Microsoft, ISC BIND, AWS Route 53, Azure DNS and Google Cloud Platform. A dedicated product also integrates with Microsoft DNS, DHCP and Active Directory environments to unify orchestration for enterprise-scale Windows network infrastructure.",
+   "The homepage frames the offering around network control, network automation, and network security built on DDI technology. A university case is also referenced among the supporting content for the IPAM for Microsoft product."
+  ],
+  "quote": {
+   "text": "EfficientIP enables Network Automation and strengthens DNS Security with DDI Technology to control and secure anywhere access to your enterprise and cloud applications.",
+   "url": "https://efficientip.com/"
+  },
+  "sources": [
+   {
+    "url": "https://efficientip.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://efficientip.com/products/solidserver-ddi/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://efficientip.com/products/ipam-for-microsoft/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://efficientip.com/products/solidserver-ddi/",
+    "https://efficientip.com/products/ipam-for-microsoft/"
+   ],
+   [
+    "https://efficientip.com/",
+    "https://efficientip.com/products/ipam-for-microsoft/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GovAxle sells a configurable platform for permitting, licensing and code compliance built specifically for local government building departments. The platform covers the full permitting lifecycle, from intake and plan review through corrections, payments, scheduling, inspections, and issuance, with admins able to configure forms and workflows without engineering support. It includes a code compliance module and an offline-capable iPad app for inspectors, along with automatic generation of notices and invoices from case activity.",
+   "GovAxle also applies AI to permitting operations, flagging incomplete applications, assisting with plan review markup, and routing submissions to reviewers. The system is designed to integrate with existing government technology stacks, including GIS, payment processors, document review tools, and identity systems."
+  ],
+  "quote": {
+   "text": "Designed for city and county building departments, not retrofitted.",
+   "url": "https://www.govaxle.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.govaxle.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govaxle.com"
+   ],
+   [
+    "https://www.govaxle.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

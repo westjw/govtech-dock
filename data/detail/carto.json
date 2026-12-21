@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers a cloud-native geospatial analysis platform intended to replace traditional GIS systems. The platform includes low-code tools for automated spatial analysis and prebuilt analytical components. It also provides AI agents that let users ask questions of their data and get answers without needing to be data analysts.",
+   "The platform is positioned for use across multiple industries, including insurance, financial services, retail, and transport and logistics, in addition to government. Customers cited on the page include an insurance division, a real estate advisory firm, an investment firm, and an automotive manufacturer's network development team."
+  ],
+  "quote": {
+   "text": "Beyond traditional GIS: scalable spatial analysis for all teams",
+   "url": "https://carto.com/"
+  },
+  "sources": [
+   {
+    "url": "https://carto.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://carto.com/"
+   ],
+   [
+    "https://carto.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "news": [
+  {
+   "date": "2025-01-23",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Idaho Selects Amira Learning to Provide Required Idaho Reading Indicator Test",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.amiralearning.com/newsroom/idaho-assessment-approval.html"
+  },
+  {
+   "date": "2024-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Amira Learning Receives Top Endorsement for K-2 Dyslexia Screening in California",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amiralearning.com/newsroom/ca-dyslexia-screening-approval.html"
+  },
+  {
+   "date": "2024-11-09",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Amira Learning Unveils AI-Powered Intelligent Growth Engine",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.amiralearning.com/newsroom/amira-learning-unveils-ai-powered-intelligent-growth-engine.html"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Teachers use the product with students to assess reading skills, give explicit feedback in real time, and use evidence to inform instruction and practice. During a session, audio is processed only to understand how a student is reading, and the resulting data surfaces evidence of performance and recommended next steps while the educator makes the decision.",
+   "The reading screener portion of the product is approved in more than 40 states and rated for risk screening by an outside reviewer. What began as a one to one tutoring program now supports teachers with assessment data and instructional planning while giving students individualized reading practice. The system is built to work under teacher direction, supporting assessment, instructional planning, tutoring and analysis while reducing workload on the teacher."
+  ],
+  "quote": {
+   "text": "Amira listens to a student read and provides feedback in the moment so teachers can individualize instruction and practice for every student.",
+   "url": "https://www.amiralearning.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.amiralearning.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.amiralearning.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.amiralearning.com"
+   ],
+   [
+    "https://www.amiralearning.com",
+    "https://www.amiralearning.com/company"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "From Enclave to Certified: Havoc\u2019s CMMC Level 2 Story",
+   "first_seen": "2026-12-19",
+   "headline": "Signal & Noise: The NemesIIS Incident",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/from-enclave-to-certified-havocs-cmmc-level-2-story"
+   "url": "https://radicl.com/resources/signal-noise-the-nemesiis-incident"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "EP 130 \u2014 Skylight\u2019s Kyle Bond On Why People Inside Organizations Are The Real Barrier In Defense",
+   "first_seen": "2026-12-19",
+   "headline": "Agentic AI and Cybersecurity: Understanding the Risks of AI Agents",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/skylight-kyle-bond-real-barrier-in-defense"
+   "url": "https://radicl.com/resources/agentic-ai-and-cybersecurity-understanding-the-risks-of-ai-agents"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Signal & Noise: Incident Spotlight and Veterans Day Special Edition",
+   "first_seen": "2026-12-19",
+   "headline": "EP 137 \u2014 Blue Ops' Barry Hinckley On Why Uncrewed Surface Vessels Need The Boat Right First",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/signal-noise-volume-19-incident-spotlight-and-veterans-day-special-edition"
+   "url": "https://radicl.com/resources/blue-ops-barry-hinckley-uncrewed-boats-boat-first"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "EP 129 \u2014 REGENT's Billy Thalheimer On Building The Boat That Can Fly By Fixing What Held Back Wing-In-Ground Craft",
+   "first_seen": "2026-12-16",
+   "headline": "Human-Agent Trust Exploitation: The Risks of Blindly Trusting AI",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/regents-billy-thalheimer-on-the-boat-that-can-fly"
+   "url": "https://radicl.com/resources/human-agent-trust-exploitation-the-risks-of-blindly-trusting-ai"
   },
   {
-   "date": "2026-11-06",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "A Card Skimmer Hiding in Plain Sight",
+   "first_seen": "2026-12-15",
+   "headline": "EP 136 \u2014 RAM Aerospace\u2019s Gregg Robison On Starting Small And Proving It In Flight To Earn Trust",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/a-card-skimmer-hiding-in-plain-sight"
+   "url": "https://radicl.com/resources/ram-aerospace-gregg-robison-start-small-prove-it-in-flight-to-earn-trust"
   },
   {
-   "date": "2026-10-30",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Black October: Signal & Noise Special Edition",
+   "first_seen": "2026-12-14",
+   "headline": "Deepfake Voice Scams: When Familiar Voices Become the Threat",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/black-october-signal-noise-special-edition"
+   "url": "https://radicl.com/resources/deepfake-voice-scams-when-familiar-voices-become-the-threat"
   },
   {
-   "date": "2026-10-23",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Free App, Rented Connection",
+   "first_seen": "2026-12-14",
+   "headline": "Shadow AI: The Hidden Security Risk in Your Workplace",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/free-app-rented-connection"
+   "url": "https://radicl.com/resources/shadow-ai-the-hidden-security-risk-in-your-workplace"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "EP 126 \u2014 Catalyx Space's Rifath Shaarook On Why Compliance And Picking The Right Licenses Are The Hardest Part Of Space And Defense",
+   "first_seen": "2026-12-11",
+   "headline": "Year-End Special: Every Layer Earned Its Keep",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/catalyx-space-rifath-shaarook-compliance-licenses-space-defense"
+   "url": "https://radicl.com/resources/year-end-special-every-layer-earned-its-keep"
   },
   {
-   "date": "2026-10-16",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Security Software or Security Risk?",
+   "first_seen": "2026-12-11",
+   "headline": "EP 135 \u2014 2nd Order Effects' Matt King On Why Civilian Standards Help Military Drones Adapt Faster",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/security-software-or-security-risk"
+   "url": "https://radicl.com/resources/2nd-order-effects-matt-king-civilian-standards-military-drones"
   },
   {
-   "date": "2026-10-13",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "The Worst Time to Step Off the Gas: AI-Accelerated Threats Meet the CMMC Pause",
+   "first_seen": "2026-12-08",
+   "headline": "EP 134 \u2014 Varda\u2019s Delian Asparouhov On Why Commercial Focus Builds Stronger Defense Capabilities",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/the-worst-time-to-step-off-the-gas-ai-accelerated-threats-meet-the-cmmc-pause"
+   "url": "https://radicl.com/resources/varda-delian-asparouhov-why-commercial-builds-stronger-defense"
   },
   {
-   "date": "2026-10-09",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "Right Vendor, Right Sender, Wrong Keyboard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/right-vendor-right-sender-wrong-keyboard"
+   "first_seen": "2026-12-08",
+   "headline": "RADICL Launches RAID Team to Combat Advanced Cyberthreats",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://radicl.com/resources/radicl-launches-raid-team-to-combat-advanced-cyberthreats"
   },
   {
-   "date": "2026-10-08",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "EP 124 \u2014 Asylon's Damon Henry On How Selling Outcomes Instead Of Robots Changes Defense Acquisition",
+   "first_seen": "2026-12-03",
+   "headline": "EP 133 \u2014 Asio Technologies\u2019 Tomer Malchi On Putting Combat-Proven Tech In Every Soldier\u2019s Hand",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://radicl.com/resources/asylon-damon-henry-selling-outcomes"
+   "url": "https://radicl.com/resources/asio-technologies-tomer-malchi-combat-proven-tech-for-every-soldier"
   }
  ],
  "profile": {

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://screencomply.ai/resources/blog/post/three-types-ai-fraud"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ScreenComply builds integrity software that gives evidence reports and human review for interviews, exams and assessments, working alongside tools institutions already use. The product covers both live sessions and recorded material, using a lightweight agent for real-time sessions and review layers for recordings and submitted work. It integrates with existing meeting and learning tools rather than replacing them.",
+   "A dedicated integration runs inside Canvas, adding evidence and review features directly into a school's existing exam workflow. Every session produces a documented, tamper-evident report meant to support faculty and academic integrity teams without taking over their decisions. The company states plainly who the product serves: employers, universities, testing programs and assessment platforms."
+  ],
+  "quote": {
+   "text": "Know what's really on the other side of the screen.",
+   "url": "https://screencomply.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://screencomply.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://screencomply.ai/company/security-compliance",
+    "fetched_on": null
+   },
+   {
+    "url": "https://screencomply.ai/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://screencomply.ai/products/canvas",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://screencomply.ai/",
+    "https://screencomply.ai/product"
+   ],
+   [
+    "https://screencomply.ai/products/canvas",
+    "https://screencomply.ai/product"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

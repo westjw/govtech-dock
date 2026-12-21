@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-02",
+   "headline": "Ekin builds AI systems for cities, from Micro Chips to street installation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ekin.com/press/ekin-featured-in-techcrunch.html"
+  },
+  {
    "date": "2025-12-15",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ekin.com/press/press.html"
-  },
-  {
-   "date": "2025-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ekin.com/press/advisory-board.html"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Joint Commission\u2019s 2027 Sentinel Event Changes: What MRI Professionals Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.metrasens.com/news/joint-commissions-2027-sentinel-event-changes-what-mri-professionals-need-to-know/"
+  },
+  {
    "date": "2025-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.metrasens.com/news/metrasens-perspectives-on-security-safety/"
-  },
-  {
-   "date": "2024-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "High-tech detectors launched to tackle knife crime",
-   "kind": "product",
-   "kind_rule": "launched",
-   "url": "https://www.metrasens.com/news/high-tech-detectors-launched-to-tackle-knife-crime/"
   }
  ],
  "profile": {

@@ -1,0 +1,70 @@
+{
+ "news": [
+  {
+   "date": "2024-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VR Systems Statement: Florida Supervisors of Elections County Website Downtime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vrsystems.com/Portals/VR/doc/VR%20Systems%20Statement%2010211024.pdf?ver=4PEpYpC5L93UE45zqh4-ZA%3d%3d"
+  },
+  {
+   "date": "2024-08-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VR Systems Statement: Clarification on Florida Supervisors of Elections County Website Issues",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vrsystems.com/Portals/VR/doc/VR%20Systems%20Statement_%20Clarification%20on%20Primary%20Election%20County%20Website%20Issues%208-21-24.pdf?ver=amvm_oL3CFABK-oXkOiPQg%3d%3d"
+  },
+  {
+   "date": "2024-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VR Systems Statement: Primary Election County Website Slowness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vrsystems.com/Portals/VR/doc/VR%20Systems%20Statement_%20Primary%20Election%20County%20Website%20Slowness%208-20-24.pdf?ver=O_wj87DV5tc9QgP5VuiMYg%3d%3d"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "VR Systems makes technology for elections, including electronic pollbooks and online training systems alongside comprehensive software platforms. The EViD electronic pollbook comes in several forms, including a ruggedized workhorse model, a tablet called EViD Edge, and a software package for customers who supply their own devices. The system supports voter check-in, ID lookup, signature verification, and curbside voting at polling locations.",
+   "Voter Focus is a separate product that manages the full election cycle, including voter registration, mail ballot delivery, pollworker management, and reporting."
+  ],
+  "quote": {
+   "text": "Elections Are All We Do",
+   "url": "https://www.vrsystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vrsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products/EViD",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products/Voter-Focus",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vrsystems.com",
+    "https://www.vrsystems.com/Products/EViD"
+   ],
+   [
+    "https://www.vrsystems.com/Products/Voter-Focus"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

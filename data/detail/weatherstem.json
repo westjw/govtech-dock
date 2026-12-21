@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Weatherstem provides on-site professional weather stations paired with live HD cameras and automated alerting hardware installed at a customer's location. The platform also offers an outdoor warning siren and weather-controlled smart lighting that changes color when conditions change, all integrated with a live dashboard and historical data logging.",
+   "Weatherstem serves organizations where weather conditions affect life-safety decisions, including emergency management agencies, schools and athletics programs, distribution and logistics operations, parks and recreation departments, and golf and country clubs. For schools and athletics, it automates monitoring of heat and lightning conditions to protect students and document compliance. For parks and recreation, it provides automated alerts across multiple facilities such as aquatic centers and athletic fields."
+  ],
+  "quote": {
+   "text": "Real-time weather intelligence for the organizations responsible for public safety, athlete protection, and outdoor operations.",
+   "url": "https://www.weatherstem.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.weatherstem.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.weatherstem.com"
+   ],
+   [
+    "https://www.weatherstem.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

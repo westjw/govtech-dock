@@ -90,9 +90,10 @@
 <!-- ── starting a claim ────────────────────────────────────────────────── -->
 <div id="start" hidden>
   <h1>Claim your company's page</h1>
-  <p class="sub">If you work at the company, you can keep its page accurate:
-    correct what it says, post your open roles, and tell us when we have filed
-    you in the wrong place.</p>
+  <p class="sub">If you work at the company, claim its page now to keep it
+    accurate: correct what it says, link roles from your own careers site, and
+    tell us when we have filed you in the wrong place. Posting jobs is coming
+    soon.</p>
   <div class="panel">
     <h2 id="co-h">Which company</h2>
     <!-- the heading names the field; a placeholder is not a label -->
@@ -108,15 +109,33 @@
   </div>
   <div class="flag">Confirm your address, then we check you over by hand &mdash;
     usually a day or two. After that your description, your write-up, your logo
-    and your roles go straight onto your page, and posting roles is free. What
-    never changes hands: who your competitors are, and which category you are
-    filed under.</div>
+    and the roles you link go straight onto your page. Posting jobs is coming
+    soon. What never changes hands: who your competitors are, and which
+    category you are filed under.</div>
 </div>
 
 <!-- ── the claimant's page ─────────────────────────────────────────────── -->
 <div id="portal" hidden>
   <h1 id="ptitle">Your page</h1>
   <p class="who" id="pwho"></p>
+  <!-- WHAT GOES PUBLIC, SAID BEFORE IT IS SENT (legal check, privacy 7;
+       owner, 2026-11-25: "Private until reviewed"). Every sentence is what
+       the code does: sync_claims.public_edit copies a stub with no words,
+       the words stay in claim.js's 90-day claimprop records until a person
+       accepts them at the desk or the self-serve lander lands a verified
+       claim's own edit, and only what lands reaches the public repository.
+       Held by check_what_people_type_stays_out_of_the_public_repo. -->
+  <p class="note" id="public-note">What you send for your page (a
+    description, a longer description, a logo link or a role) is kept private
+    until it goes onto your page. Until your claim is verified, a person reads
+    each change first; once it is verified, your changes go onto your page at
+    the next nightly update. Only what goes onto your page is copied into this
+    site's public GitHub repository, where it stays in the repository's
+    history. Your email address is never copied there; your company's domain
+    and the date are. What you write under “Where you are filed” and
+    “Something else” is always kept private: only the person who runs SLED
+    JOBS reads it. Our store deletes everything you send 90 days after you
+    send it; what went onto your page stays there.</p>
 
   <div class="tabs" id="tabs"></div>
 
@@ -158,9 +177,9 @@
   </div>
 
   <div class="panel" id="pane-job" hidden>
-    <h2>Post a role</h2>
+    <h2>Link a role</h2>
     <p class="note">Link it on your own site or your applicant tracking system.
-      We cannot show a job we cannot check is yours. Posted roles expire after
+      We cannot show a job we cannot check is yours. Linked roles expire after
       60 days unless your board still carries them.</p>
     <label for="f-title">Title</label>
     <input id="f-title" maxlength="120" placeholder="Account Executive, State &amp; Local">
@@ -353,7 +372,7 @@ function portal(r) {
   });
 
   const PANES = [["description", "Description"], ["profile", "Longer description"],
-                 ["logo", "Logo"], ["job", "Post a role"],
+                 ["logo", "Logo"], ["job", "Link a role"],
                  ["category", "Where you are filed"],
                  ["contact", "Something else"]];
   const tabs = $("#tabs");
@@ -403,7 +422,10 @@ function portal(r) {
       $("#portal").hidden = true; $("#dead").hidden = false;
       $("#dead").querySelector("h1").textContent = "Claim handed back";
       $("#dead").querySelector(".sub").textContent =
-        "The page is unclaimed again. Nothing you sent us is deleted.";
+        "The page is unclaimed again. Changes already on it stay, and so "
+        + "does their copy in our public repository's history. Anything still "
+        + "waiting goes to a person, and our store deletes what you sent 90 "
+        + "days after you sent it.";
     } else { say("#m-release", r2.message || r2.error || "That did not work.", true); }
   };
 }

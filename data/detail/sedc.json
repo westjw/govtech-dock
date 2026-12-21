@@ -9,5 +9,35 @@
    "kind_rule": null,
    "url": "https://www.sedata.com/news/identity/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The company operates as a cooperative delivering a fully integrated suite of utility solutions rather than disconnected systems. Its core office systems cover customer information, financial information, and geographic information functions needed to run day-to-day utility operations. It also provides analytics, cybersecurity, omnichannel engagement, and field coordination tools built for utility operations.",
+   "Field solutions from an affiliated systems group help align office staff and field crews. The organization also frames itself as a cooperative technology provider under the NISC name following a merger with Meridian Cooperative."
+  ],
+  "quote": {
+   "text": "Our cooperative delivers choice, flexibility, and enterprise\u2011wide efficiency through a fully integrated suite of utility solutions.",
+   "url": "https://www.sedata.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sedata.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sedata.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sedata.com"
+   ],
+   [
+    "https://www.sedata.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

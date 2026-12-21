@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Timeguard Solutions provides cloud-based workforce management platforms built for mission-critical public safety operations. The core product, ShiftWatch, handles roster scheduling and workforce management and scales from one site to nationwide deployments with centralized oversight. ShiftWatch includes on-call staff management, audit logs and reporting, fair scheduling and overtime management, and shift bidding to manage coverage gaps.",
+   "TimeWatch extends the platform with workforce attendance, availability, and timekeeping tools, including real-time staff status dashboards and overtime tracking. The company states its platforms are purpose-built for correctional institutions, law enforcement agencies, and healthcare environments."
+  ],
+  "quote": {
+   "text": "Automate staffing, ensure fairness, and stay audit-ready.",
+   "url": "https://www.timeguardsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.timeguardsolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.timeguardsolutions.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.timeguardsolutions.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.timeguardsolutions.com/about-us",
+    "https://www.timeguardsolutions.com/products"
+   ],
+   [
+    "https://www.timeguardsolutions.com/products"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

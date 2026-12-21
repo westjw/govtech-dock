@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-06-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-20",
+   "headline": "Gallagher Security boosts security investment value with AccessNow in Command Centre v9.50",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://security.gallagher.com/en-US/News/Gallagher-Security-boosts-security-investment-value-with-AccessNow-in-Command-Centre-v950"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Gallagher Security designs and manufactures integrated security products across access control, perimeter security, intruder alarms, and cybersecurity. Its customers range from small businesses to enterprise organizations and critical infrastructure sites. Systems are sized from a single door to thousands across multiple sites.",

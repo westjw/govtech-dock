@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vault Technologies builds a set of technology products aimed at public health practice and clinic management. Their product line includes tools for school clinic planning, a consumer access portal for vaccinations, and message transfer between patient data systems. The company also offers a mass vaccination application and describes its work as modernizing data sharing for immunization records.",
+   "The company positions itself as built by and for public health professionals, aiming to improve clinic operations and community care. Its stated mission centers on transforming public health practice through technology built for public health clients."
+  ],
+  "quote": {
+   "text": "By Public Health, For Public Health",
+   "url": "https://www.vaulttechinc.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vaulttechinc.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vaulttechinc.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vaulttechinc.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vaulttechinc.com/products"
+   ],
+   [
+    "https://www.vaulttechinc.com/about-us",
+    "https://www.vaulttechinc.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

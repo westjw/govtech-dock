@@ -1,13 +1,31 @@
 {
  "news": [
   {
-   "date": "2026-11-17",
+   "date": "2026-12-02",
    "date_source": "near-h1",
+   "first_seen": "2026-12-03",
+   "headline": "Best Hospital KPI Dashboard Software Compared: 7 Healthcare Performance Management Tools for Leadership Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clearpointstrategy.com/blog/hospital-kpi-dashboard-software"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Best Strategic Planning Software for Nonprofits (2026): Compared on Board Reporting",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearpointstrategy.com/blog/best-strategic-planning-software-for-nonprofits"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-06",
+   "headline": "Best PHAB Performance Management Software Compared (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clearpointstrategy.com/blog/best-phab-performance-management-software"
   },
   {
    "date": "2026-11-16",
@@ -17,24 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearpointstrategy.com/blog/strategic-plan-progress-report-city-council"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "5 Vision Statement Examples From 5 Different Industries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearpointstrategy.com/blog/vision-statement-examples"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "linking budget to strategy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearpointstrategy.com/blog/linking-budget-to-strategy"
   },
   {
    "date": "2026-10-15",

@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CityData provides a continuous learning AI model for visitation and movement data intelligence, giving footfall counts, visitor origins, demographics, spending patterns, and weather correlations for parks, trails, open spaces, facilities, events, beaches, water bodies, and natural resources. A companion product, CityBase, serves as the reservation, registration, and point-of-sale platform for parks and recreation systems covering campsites, picnic shelters, cabins, programs, camps, passes, golf tee times, and marina boat slips. A third product, CityEconomy, delivers visitation and movement intelligence for downtowns, commercial zones, business districts, shopping malls, tourist destinations, and major events, including footfall counts, visitor origins, demographics, dwell time, and consumer spending patterns.",
+   "Parks and recreation agencies use the data to prioritize capital investments, match staffing to usage, and win funding."
+  ],
+  "quote": {
+   "text": "Every visit counted \u2014 anonymously, automatically",
+   "url": "https://www.citydata.ai/products/cityparks/"
+  },
+  "sources": [
+   {
+    "url": "https://www.citydata.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.citydata.ai/products/cityparks/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.citydata.ai/products/citybase/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.citydata.ai/products/cityeconomy/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.citydata.ai/products/cityparks/",
+    "https://www.citydata.ai/products/citybase/",
+    "https://www.citydata.ai/products/cityeconomy/"
+   ],
+   [
+    "https://www.citydata.ai/products/cityparks/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

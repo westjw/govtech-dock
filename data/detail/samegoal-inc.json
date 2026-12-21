@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Planned Security Updates for 2027",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://samegoal.com/iep/g/company/blog/pqc-2026"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Updated Service Minutes Validation",
+   "kind": "product",
+   "kind_rule": "Updated",
+   "url": "https://samegoal.com/iep/g/company/blog/tx-service-minutes-2026"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -89,24 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://samegoal.com/iep/g/company/blog/tx-dyslexia-codes-2026"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Guardian Field Highlights Coming Soon",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://samegoal.com/iep/g/company/blog/guardian-field-highlights-2026"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Document Audit Reports Coming Soon",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://samegoal.com/iep/g/company/blog/document-audit-reports-2026"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SameGoal provides a documentation, management and compliance platform for Special Programs. The platform includes modules covering special education IEPs, Section 504 plans, gifted education, English learner programs, and K-4 literacy documentation. It also helps districts manage 504 evaluations and plans tied to civil rights obligations under the Rehabilitation Act of 1973.",
+   "The platform is used by local education agencies including public districts, private schools, charter school networks, educational service centers and state agencies. It supports specialized staff, administrators, parents and general education staff who interact with special program documentation. Plans authored in the system can appear automatically in a district's student information system when integrated."
+  ],
+  "quote": {
+   "text": "SameGoal is a modern, user-friendly documentation, management and compliance platform for Special Programs .",
+   "url": "https://samegoal.com/"
+  },
+  "sources": [
+   {
+    "url": "https://samegoal.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://samegoal.com/iep/g/company/technical-and-compliance-handbook",
+    "fetched_on": null
+   },
+   {
+    "url": "https://samegoal.com/sm/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://samegoal.com/iep/g/company/blog",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://samegoal.com/"
+   ],
+   [
+    "https://samegoal.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

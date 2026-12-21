@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-03-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Why a Government Chatbot is Not Enough",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.readyly.com/blog/government-chatbot-not-enough/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Readyly sells agentic AI for local government, which the company describes as making citizen service faster, easier, and more human. The homepage frames the problem as routine questions, residents lost in websites and phone menus, and staff at peak capacity during busy times. Stated capabilities include responding to residents 24/7, routing complex issues to the right team, and working in any language, on any channel.",

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Redesigning Work: Are Businesses Obsessing Over AI Potential While Overlooking Human Potential?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lightcast.io/resources/blog/redesigning-work-are-businesses-obsessing-over-ai-potential-while-overlooking-human-potential"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The Highest Elevator and Escalator Installers and Repairers Salaries in the US",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lightcast.io/resources/blog/skilled-trades-elevator-escalator-repairer-salaries"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Construction and Building Inspectors\u2019 Salaries in the US: Pay and Purchasing Power by State",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lightcast.io/resources/blog/construction-building-inspectors-salaries"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -80,33 +107,47 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://lightcast.io/resources/blog/unleash-world-26-observations"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "He Found His Trade in Flip-Flops. Thirty Years Later, He Calls It a Brotherhood.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lightcast.io/resources/blog/skilled-trades-stories-eric"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Lightcast Connects Trusted Labor Market Intelligence to AI with \u201cASK\u201d and MCP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lightcast.io/resources/blog/lightcast-announces-ask-and-mcp"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Highest Explosives Workers\u2019 Salaries in the US",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lightcast.io/resources/blog/skilled-trades-explosives-workers-salaries"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Lightcast sells labor market data, analytics software, and consulting services that turn job postings, professional profiles, and government statistics into usable intelligence. Its data covers labor markets across many countries and is paired with software for understanding supply and demand, career pathway alignment, and program strategy. The company also offers services such as workforce consulting, skills transformation roadmapping, and talent acquisition strategy to help organizations act on the data.",
+   "Lightcast positions its solutions for enterprise, education, and government teams who need to turn labor market data into action. The company's homepage also addresses colleges and businesses, describing tools to align programs to the market and manage talent."
+  ],
+  "quote": {
+   "text": "Lightcast is the global leader in labor market insight.",
+   "url": "https://lightcast.io/solutions/work-intelligence"
+  },
+  "sources": [
+   {
+    "url": "https://lightcast.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions/services/workforce-consulting",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions/work-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://lightcast.io/",
+    "https://lightcast.io/solutions",
+    "https://lightcast.io/solutions/services/workforce-consulting"
+   ],
+   [
+    "https://lightcast.io/solutions",
+    "https://lightcast.io/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

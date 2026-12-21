@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "View How a regional bank's financial crime unit traced a crypto fraud network using OSINT investigation tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://shadowdragon.io/resources/crypto-fraud-investigation-with-osint/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "View ShadowDragon\u00ae Receives Frost and Sullivan\u2019s 2026 Global Transformational Innovation Leadership Recognition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://shadowdragon.io/resources/shadowdragon-frost-sullivan-2026-osint-recognition/"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
@@ -89,24 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/osint-framework-alternative/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "View Google dorks: the ultimate list of search operators and commands",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://shadowdragon.io/resources/google-dorks/"
-  },
-  {
-   "date": "2026-07-08",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "View 45+ Top OSINT Websites and Resources",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://shadowdragon.io/resources/top-osint-websites-and-resources/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ShadowDragon sells an enterprise open-source intelligence platform called Horizon that turns public data into actionable intelligence for investigators. The platform automates data collection and analysis across billions of public sources to reduce investigation time, and applies correlation, enrichment, and link analysis to surface relevant signals. It includes components such as Horizon Identity for verifying digital identities, Horizon Investigate for link analysis and network visualization, Horizon Monitor for tracking suspects or topics over time, and SocialNet as the underlying OSINT API engine.",
+   "The platform is positioned to support investigators across criminal investigations, threat assessments, and intelligence operations. It is also framed around public safety, regulatory oversight, fraud detection, insider risk, brand protection, and threat hunting for incident response. ShadowDragon states its enterprise OSINT software meets security requirements with controls designed for government and enterprise investigations."
+  ],
+  "quote": {
+   "text": "Investigations in seconds, not weeks.",
+   "url": "https://shadowdragon.io"
+  },
+  "sources": [
+   {
+    "url": "https://shadowdragon.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/about/contact-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://shadowdragon.io",
+    "https://shadowdragon.io/platform/"
+   ],
+   [
+    "https://shadowdragon.io/platform/",
+    "https://shadowdragon.io"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

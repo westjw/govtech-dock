@@ -1,0 +1,144 @@
+{
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Ways a No-Code Development Platform Helps Reduce Enterprise Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ways-no-code-development-helps-reduce-enterprise-risk"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Managing Leave for CA Public Employees: Complexity at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/managing-leave-for-ca-public-employees"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "How to Improve Faculty Leave Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/how-to-improve-faculty-leave-management"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Challenges in Public Sector Leave Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/challenges-in-public-sector-leave-management"
+  },
+  {
+   "date": "2026-09-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "6 Ways AI Simplifies the Return-to-Duty Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-simplifies-return-to-duty-process"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Leave Management Software for Small Business: A Buyer\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/leave-management-software-for-small-business"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "How AI Improves the Leave Management Experience for Employees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-improves-leave-management-employee-experience"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "How AI Improves Workers' Comp Risk Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-improves-workers-comp-risk-management"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "How to Use AI to Prepare for Compliance Audits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-for-compliance-audits"
+  },
+  {
+   "date": "2026-08-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "The Benefits of AI for Healthcare Administration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-for-healthcare-administration"
+  },
+  {
+   "date": "2026-08-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "AI Use Cases in HR: Beyond the ATS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pulpstream.com/resources/blog/ai-use-cases-in-hr"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pulpstream sells a platform for managing employee leave of absence, ADA accommodations, employee relations, and workers' compensation claims and incidents. The platform automates leave requests, tracks FMLA and state leave laws, generates compliance documentation, and uses AI to analyze regulations and recommend eligibility. It also handles ADA accommodation requests by searching external databases for recommendations and documenting the interactive process required by the EEOC.",
+   "The system is built to be configured rather than coded, with customizable workflows, forms, and rules that integrate with existing HRIS systems via API or SFTP. Pulpstream serves organizations ranging from 300 to over 90,000 employees across several sectors."
+  ],
+  "quote": {
+   "text": "Pulpstream replaces \"claim trackers\" with Intelligent Automation.",
+   "url": "https://pulpstream.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://pulpstream.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/solutions/accommodation-management",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://pulpstream.com/platform",
+    "https://pulpstream.com/",
+    "https://pulpstream.com/solutions/accommodation-management"
+   ],
+   [
+    "https://pulpstream.com/platform",
+    "https://pulpstream.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

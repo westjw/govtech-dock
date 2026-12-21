@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How Certificates Help Returning Learners Show What They Can Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/skills-based-credentials-are-reshaping-higher-education"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-16",
+   "headline": "How Colleges Are Reaching Students With Personalized Learning Paths (and AI Simulations)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/how-colleges-are-reaching-students-personalized-learning-paths-and-ai-simulations"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-10",
+   "headline": "Mind the Gap: Why the Higher Ed Skills Problem Is a Design Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/mind-gap-why-higher-ed-skills-problem-design-problem"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-07",
+   "headline": "How to Keep Alumni Transcripts Safe When Your College or University Closes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/how-to-support-your-closing-college-or-university"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-12",
+   "headline": "Before the first question: how SMOWL builds trust in Canvas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/first-question-how-smowl-builds-trust-canvas"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-09",
+   "headline": "Who Sets the Standard on Online Learning Quality?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/who-sets-standard-online-learning-quality"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-09",
+   "headline": "Move Beyond AI Detection for Fairer Canvas Integrity Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/move-beyond-ai-detection-fairer-canvas-integrity-workflows"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-01",
+   "headline": "Strengthening Trust Through Smarter Fraud Prevention for Transcripts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/strengthening-trust-through-smarter-fraud-prevention-transcripts"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/future-ready-education-making-canvascon-europe-2026-recap"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-18",
-   "headline": "Making More Room for Teaching with The Great Courses Campus and Canvas",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/making-more-room-teaching-great-courses-campus-and-canvas"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "LMS Accessibility Compliance: A Higher Ed Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/lms-accessibility-compliance-higher-ed-guide-0"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "Why Transfer and Dual-Enrollment Students Lose Credits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/why-transfer-and-dual-enrollment-students-lose-credits"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "nebulaONE\u00ae Courses brings approved Canvas materials into AI chat",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/nebulaone-courses-brings-approved-canvas-materials-ai-chat"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-05",
-   "headline": "Openness Is More Than an On/Off Switch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/openness-more-than-onoff-switch"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-03",
-   "headline": "What Micro Internships Do for Persistence and Career Readiness",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/what-micro-internships-do-persistence-and-career-readiness"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-03",
-   "headline": "The Biggest Challenges Facing Higher Education Institutions Today",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/biggest-challenges-facing-higher-education-institutions-today"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-29",
-   "headline": "Agentic AI in Higher Ed: Who Stays in Charge?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/agentic-ai-higher-ed-who-stays-charge"
   }
  ],
  "profile": {

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Announces Intention to Launch a New Share Repurchase Program and Cancellation of Treasury Shares",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/new-share-repurchase-and-cancellation-of-treasury-shares.html"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Provides Update on Strategic Roadmap",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/update-strategic-roadmap.html"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rhode Island Energy Completes Installation of Landis+Gyr\u2019s Revelo Meters for Electric Customers to Unlock Efficiencies in Electric Distribution Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/Rhode-Island-Energy-Completes-Installation-of-Landis-Gyr-s-Revelo-Meters-for-Electric-Customers-to-Unlock-Efficiencies-in-Electric-Distribution-Grid.html"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Issues Statement Regarding Public Letter from Irenic Capital Management LP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/statement-irenic.html"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Announces Second Quarter and First Half FY 2026 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/half-year-fy-2026-results.html"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Announces Result of Share Buyback Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/end-share-buyback-2026.html"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Secures Major Contract with Leading US Utility",
+   "kind": "contract",
+   "kind_rule": "Secures Major Contract",
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/major-contract-with-leading-us-utility0.html"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr and Metercor Announce Distribution Partnership in Canada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/Landis-Gyr-and-Metercor-Announce-Distribution-Partnership-in-Canada.html"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Introduces Revelo E370, Expanding Grid Edge Intelligence and Deployment Flexibility",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2026/Landis-Gyr-Introduces-Revelo-E370.html"
+  },
+  {
+   "date": "2025-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Landis+Gyr Recognized by Frost & Sullivan as the 2025 Global Company of the Year for Excellence in Advanced Metering Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landisgyr.com/us/en/home/news-media/newsroom/2025/landis-gyr-recognized-by-frost-sullivan-as-the-2025-global-company-of-the-year-for-excellence-in-advanced-metering-infrastructure"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Landis+Gyr sells metering systems and grid software to utilities, and its homepage frames the work as connecting data, devices, and decisions. The metering line is described as advanced metering systems for utilities that deliver real-time data and grid visibility. Other listed offerings include communication networks, coordination of energy resources across the grid, and digital platforms for monitoring energy performance.",

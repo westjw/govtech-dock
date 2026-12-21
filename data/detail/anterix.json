@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Building the Self-Healing Grid: Lessons in AI, Automation, and Connectivity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/building-the-self-healing-grid"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Deployment to Impact: How Leading Utilities Are Accelerating Private Network Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/from-deployment-to-impact"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connected Grids Deep in the Heart of Texas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/connected-grids-deep-in-the-heart-of-texas"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Unlocking 10 MHz: The Path to Next-Generation 900 MHz Private Broadband",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/unlocking-10-mhz-the-path-to-next-generation-900-mhz-private-broadband"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Coverage Can\u2019t End Where the Risk Begins",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/coverage-cant-end-where-the-risk-begins"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When the Storm Passes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/when-the-storm-passes"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Anterix at Reuters\u2019 Global Energy Forum 2026: Creating an \u201cAll of the Above\u201d Approach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/anterix-at-reuters-global-energy-forum-2026"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Future Already Built",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/a-future-already-built"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Anterix at ETS26: The Policy Singularity \u2014 When Innovation Outpaces Regulation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/anterix-at-ets26-the-policy-singularity-when-innovation-outpaces-regulation"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connectivity from the Ground Up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/connectivity-from-the-ground-up"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Privilege of Solving Problems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/the-privilege-of-solving-problems"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Finding the Why in Every Strategic Move",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anterix.com/resources/finding-the-why-in-every-strategic-move"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Anterix provides private 900 MHz spectrum to utilities so they can run their own wireless networks instead of leaning on commercial carriers. The company frames that as operational control, with the utility owning the communications infrastructure behind essential services. Licensed spectrum is sold together with deployment solutions and ecosystem partners so utilities can get networks running faster.",

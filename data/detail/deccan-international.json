@@ -9,5 +9,39 @@
    "kind_rule": null,
    "url": "https://deccanintl.com/resources/webinars/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Deccan International builds custom decision-support software applications for Fire & EMS departments to improve response times, optimize resources and defend budgets. The company offers deployment analysis and predictive modeling tools alongside optimal move-up recommendations and run-card generation. One product, LiveMUM, is a real-time application that gives emergency dispatchers coverage monitoring, alerting and move-up recommendations, while DiVa serves as a standalone back-up during network or CAD outages.",
+   "Fire and EMS departments such as Torrance Fire, Santa Monica Fire Department and Virginia Beach use the ADAM product to support accreditation and re-accreditation processes. Departments including Contra Costa County Fire Protection District, Johnson County MED-ACT and Wake County EMS have implemented LiveMUM to reduce move-ups and improve response times in their dispatch centers."
+  ],
+  "quote": {
+   "text": "WE CREATE SMART, EASY-TO-USE SOFTWARE THAT TAKES THE GUESSWORK OUT OF MANAGING FIRE & EMS SERVICES.",
+   "url": "https://deccanintl.com"
+  },
+  "sources": [
+   {
+    "url": "https://deccanintl.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deccanintl.com/who-we-are/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deccanintl.com/who-we-are/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://deccanintl.com"
+   ],
+   [
+    "https://deccanintl.com/who-we-are/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

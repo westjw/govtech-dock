@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "byline",
+   "first_seen": "2026-12-15",
+   "headline": "Fast Company: The hidden peer knowledge in government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/fast-company-the-hidden-peer-knowledge-in-government"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "byline",
+   "first_seen": "2026-12-01",
+   "headline": "Where Government Knowledge Lives: 5 Findings from Our Peer Knowledge Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/where-government-knowledge-lives-5-findings-from-our-peer-knowledge-report"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "byline",
+   "first_seen": "2026-12-01",
+   "headline": "Time Well Spent: What Public Servants Learned, Shared and Took Home from Our Public Sector AI Summit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/time-well-spent-what-public-servants-learned-shared-and-took-home-from-our-public-sector-ai-summit"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "byline",
+   "first_seen": "2026-12-01",
+   "headline": "What Three State CIOs See Coming for AI in Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/what-three-state-cios-see-coming-for-ai-in-government"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "byline",
+   "first_seen": "2026-11-23",
+   "headline": "Leading Through AI Uncertainty in Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/leading-through-ai-uncertainty-in-government"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "byline",
+   "first_seen": "2026-11-23",
+   "headline": "Your Morning Briefing, On Your Schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civicroundtable.com/blog/introducing-roundtable-ai-briefings"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "byline",
    "first_seen": "2026-11-13",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.civicroundtable.com/blog/vertosoft-and-civic-roundtable-partner-to-expand-access-to-government-operations-technology"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "byline",
-   "first_seen": "2026-10-05",
-   "headline": "Technical assistance is the infrastructure behind successful government programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/technical-assistance"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "byline",
-   "first_seen": "2026-10-05",
-   "headline": "Fast Company: The last mile for public policy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/fast-company-the-last-mile-for-public-policy"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "byline",
-   "first_seen": "2026-09-11",
-   "headline": "One veteran, a dozen front doors: what states are learning about coordinating veteran services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/one-veteran-a-dozen-front-doors-what-states-are-learning-about-coordinating-veteran-services"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "byline",
-   "first_seen": "2026-09-09",
-   "headline": "How the Marion Institute is building a regional food system without building more silos",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/how-the-marion-institute-is-building-a-regional-food-system-without-building-more-silos"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "byline",
-   "first_seen": "2026-09-09",
-   "headline": "How State CIOs turn government priorities into statewide execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/how-state-cios-turn-government-priorities-into-statewide-execution"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "byline",
-   "first_seen": "2026-09-09",
-   "headline": "Route Fifty: New Jersey reaches functional zero for veteran homelessness",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.civicroundtable.com/blog/route-fifty-new-jersey-reaches-functional-zero-for-veteran-homelessness"
   }
  ],
  "profile": {

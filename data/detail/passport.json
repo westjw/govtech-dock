@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Our 2026 Case Study Roundup: 10 Cities Doing Parking Compliance Right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/our-2026-case-study-roundup-10-cities-doing-parking-compliance-right/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The People Behind the Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/the-people-behind-the-partnership/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Smarter Compliance at the Curb: What Tampa and St. Pete Are Learning About LPR, AI, and Digital Enforcement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/smarter-compliance-at-the-curb-what-tampa-and-st-pete-are-learning-about-lpr-ai-and-digital-enforcement/"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -8,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/passport-named-legacy-modernization-platform-of-the-year-in-2026-govtech-breakthrough-awards/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Built from the Sidewalk Up: Why the Best Parking Enforcement Tools Start with Understanding the People Who Use Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/built-from-the-sidewalk-up-why-the-best-parking-enforcement-tools-start-with-understanding-the-people-who-use-them/"
   },
   {
    "date": "2026-11-06",
@@ -71,42 +107,6 @@
    "kind": "contract",
    "kind_rule": "picks",
    "url": "https://www.passportinc.com/blog/providence-picks-passport-to-replace-its-legacy-enforcement-and-permitting-systems/"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Passport Data Shows Cities See Urgent Need to Modernize Both Enforcement and Payments Processing Software at the Curb",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/passport-data-shows-cities-see-urgent-need-to-modernize-both-enforcement-and-payments-processing-software-at-the-curb/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Managing What\u2019s Next at the Curb",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/managing-whats-next-at-the-curb/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Posted By Passport News on July 9, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/driving-compliance-why-enforcement-is-the-foundation-of-parking-management/"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Tapping Into Better Parking Compliance at IPMI 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/tapping-into-better-compliance-at-ipmi-2026/"
   }
  ],
  "profile": {

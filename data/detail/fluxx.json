@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Grant Administration Software for Local Governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/grant-administration-software-local-governments"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Doomers, Gloomers, Zoomers & Bloomers with Michael Nieling and Ben Moskowitz",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/doomers-gloomers-zoomers-bloomers-michael-nieling-ben-moskowitz"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Six Lessons from Leading AI Change in Philanthropy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/six-lessons-from-leading-ai-change-in-philanthropy"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Grant Compliance Checklist for Better Oversight",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/grant-compliance-checklist"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Understanding Federal Grant Compliance Requirements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/federal-grant-compliance-requirements"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fluxx.io/blog/grant-compliance-reporting-nonprofit-software"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Types of Nonprofit Foundations: A Clear Breakdown",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/types-of-nonprofit-foundations"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Nonprofit Technology Strategy: What To Prioritize & Roadmap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/nonprofit-technology-strategy"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Donor Advised Fund vs Private Foundation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/donor-advised-fund-vs-private-foundation"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "A Day Born from Tragedy, Built for Good: 25 Years of 9/11 Day with Jay Winuk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/25-years-of-911-day-with-jay-winuk"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Why You Should Replace Your Grant Tracking Template",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/replace-grant-tracking-template"
   }
  ],
  "profile": {

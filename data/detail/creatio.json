@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Creatio Unveils Always-On AI Experience and Expanded AI Platform and Industry Capabilities in Winter 2027 Release",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.creatio.com/company/news/25130"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Creatio Brings Enterprise AI to Life at The AI Summit New York 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25124"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Creatio Brings Its Vision for AI-Native Enterprise Transformation to GITEX Global 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25120"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Creatio Named a Leader in Large Enterprise CRM by QKS Group",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25121"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "Creatio Showcases Bank.AI and Autonomous AI Agents at FT Global Banking Summit 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25108"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-04",
+   "headline": "New Year Special Offer: Get 27% Off All Sales\u2019Up Solutions for Creatio",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25109"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "time",
+   "first_seen": "2026-11-27",
+   "headline": "CEC Bank Now Live on Creatio Across More Than 1,000 Branches Nationwide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25103"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "time",
+   "first_seen": "2026-11-26",
+   "headline": "Creatio Expands Support for Enterprise AI Adoption in LATAM with AI Launchpad Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25101"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "Creatio Releases LATAM Edition of The State of Enterprise AI Adoption Report, Revealing Ambitious Plans for AI Expansion in the Region",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.creatio.com/company/news/25097"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "time",
    "first_seen": "2026-11-19",
@@ -26,87 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.creatio.com/company/news/25091"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Creatio Winter 2027 Release Event to Showcase What\u2019s Next for AI, CRM and Industry Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25078"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Creatio Releases UK Edition of The State of Enterprise AI Adoption Report, Finding 83% of Surveyed Organizations Are Already Using AI Beyond Pilots",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.creatio.com/company/news/25074"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "time",
-   "first_seen": "2026-11-05",
-   "headline": "Creatio Celebrates Award-Winning AI Solutions at Agent Arena Finale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25062"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "Creatio Releases Financial Services Edition of The State of Enterprise AI Adoption Report, Revealing How Financial Institutions Are Scaling AI",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.creatio.com/company/news/25048"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "time",
-   "first_seen": "2026-10-22",
-   "headline": "Creatio is an Exhibitor at the Gartner\u00ae IT Symposium/Xpo\u2122 2026 in Orlando",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25043"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "time",
-   "first_seen": "2026-10-14",
-   "headline": "Creatio 10.1 Update Package for Creatio Products",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.creatio.com/company/news/25038"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "time",
-   "first_seen": "2026-10-13",
-   "headline": "Creatio Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for B2B Marketing Automation Platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25037"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-13",
-   "headline": "Creatio Customer Onboarding Agent: Faster Account Opening for Banks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/no-code/insights/creatio-customer-onboarding-agent-faster-account-opening-for-banks"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-08",
-   "headline": "The AI Control Plane: Governing and Orchestrating the Agentic Enterprise",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/no-code/insights/ai-control-plane-governing-and-orchestrating-agentic-enterprise"
   }
  ],
  "profile": {

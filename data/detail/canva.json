@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Canva is an online design and publishing tool covering digital design, documents, presentations, social media, video and print formats. The product line spans design tools for sheets, docs, whiteboards, presentations, social media, photo editing, video, print and websites, along with AI features like image and video generation. Canva organizes its offering by business function and sector, listing a dedicated solutions page for Government alongside Marketing, Sales, IT, Creatives, Higher education, Real estate and Small business.",
+   "For organizations, Canva offers Enterprise and Business tiers with brand management, content creation, team management, and security and SSO features. Separate plans exist for education customers, including schools, districts, teachers and higher education institutions."
+  ],
+  "quote": {
+   "text": "Canva is an online design and publishing tool with a mission to empower everyone in the world to design anything and publish anywhere.",
+   "url": "https://www.canva.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.canva.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.canva.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.canva.com/about/"
+   ],
+   [
+    "https://www.canva.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

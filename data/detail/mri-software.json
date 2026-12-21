@@ -1,112 +1,152 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "What is a triple net lease (NNN)? Meaning, examples, and how it works",
+   "first_seen": "2026-12-19",
+   "headline": "What is gross rent multiplier? GRM formula, examples, and what a good GRM looks like",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-is-a-triple-net-lease-nnn/"
+   "url": "https://www.mrisoftware.com/blog/what-is-gross-rent-multiplier-grm-formula-examples/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "How to choose a property management company: Criteria, questions, and red flags",
+   "first_seen": "2026-12-19",
+   "headline": "Facilities management: What if maintenance started without something breaking?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/how-to-find-a-property-manager/"
+   "url": "https://www.mrisoftware.com/blog/facilities-management-what-if-maintenance-started-without-something-breaking/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "Property management software features in 2027: A guide for commercial and multifamily portfolios",
+   "first_seen": "2026-12-19",
+   "headline": "Black Friday boosts US mall traffic as downtowns sustain November growth",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/features-of-commercial-property-management-software/"
+   "url": "https://www.mrisoftware.com/blog/black-friday-boosts-us-mall-traffic-as-downtowns-sustain-november-growth/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Downtowns gain momentum as malls await the holiday shopping surge",
+   "first_seen": "2026-12-19",
+   "headline": "What is effective rent? Meaning, formula, and how to calculate net effective rent",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/resources/downtowns-gain-momentum-as-malls-await-the-holiday-shopping-surge/"
+   "url": "https://www.mrisoftware.com/blog/what-is-effective-rent-calculation/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "What does a successful AI-powered leasing journey look like?",
+   "first_seen": "2026-12-09",
+   "headline": "Right-of-use asset (ROU asset): ASC 842 accounting, calculation, and examples",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-does-a-successful-ai-powered-leasing-journey-look-like/"
+   "url": "https://www.mrisoftware.com/blog/right-of-use-asset-asc-842-example-calculation/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "6 Best lease accounting software solutions for 2027",
+   "first_seen": "2026-12-08",
+   "headline": "Managing an apartment complex: Responsibilities, costs, and cost-balancing tips",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/best-lease-accounting-software-solutions/"
+   "url": "https://www.mrisoftware.com/blog/cost-balancing-tips-managing-apartment-complex-investors/"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "MRI Software celebrates technology innovators with 2026 RE:Visionary Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/news/mri-software-celebrates-technology-innovators-with-2026-revisionary-awards/"
-  },
-  {
-   "date": "2026-11-09",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Growth vs. complexity: Rethinking the multifamily operating model",
+   "first_seen": "2026-12-03",
+   "headline": "Pet screening for apartments: How it works, what\u2019s legal, and the top providers",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/growth-vs-complexity-rethinking-the-multifamily-operating-model/"
+   "url": "https://www.mrisoftware.com/blog/pet-screening-for-apartments/"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Facilities management metrics: 20 KPIs to track, with formulas and benchmarks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/facility-management-kpis/"
-  },
-  {
-   "date": "2026-11-05",
+   "date": "2026-12-01",
    "date_source": "time",
-   "first_seen": "2026-11-06",
-   "headline": "Resident retention in multifamily: Strategies, metrics and the real cost of turnover",
+   "first_seen": "2026-12-03",
+   "headline": "Security deposits: A property manager\u2019s guide to laws, deductions and refunds",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-is-resident-retention/"
+   "url": "https://www.mrisoftware.com/blog/rental-security-deposit-laws-deductions-returns-amounts/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-01",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "How good governance can help organizations move faster with intelligence",
+   "first_seen": "2026-12-03",
+   "headline": "Recognizing what matters sooner: The value of connected retail data",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/how-good-governance-can-help-organizations-move-faster-with-intelligence/"
+   "url": "https://www.mrisoftware.com/blog/recognizing-what-matters-sooner-the-value-of-connected-retail-data/"
   },
   {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "Tenant parking rights: What property managers need to know about leases, laws, and rules",
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to find property management patterns before they decrease your NOI",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/tenant-parking-rights-rules-for-property-managers/"
+   "url": "https://www.mrisoftware.com/blog/can-you-see-a-problem-early-enough-to-change-the-outcome/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to find tenants for rental property: A 9-step process for leasing teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/how-to-find-tenants-for-rental-property/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Black Friday brings the crowds: Here\u2019s how US retailers can make the most of them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/black-friday-brings-the-crowds-heres-how-us-retailers-can-make-the-most-of-them/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "MRI Software sells real estate software covering multifamily, commercial, and affordable and public housing property management. For public and affordable housing providers, the company frames its offering around resident service and regulatory compliance. Its property management platform lists affordable housing management as one of the included capabilities alongside leasing, tenant portals, and fraud management tools.",
+   "The company's FAQ content identifies public housing providers as a distinct customer type needing software to manage complex regulatory requirements. MRI also sells accounting software built specifically for property finance tasks such as budgeting, forecasting, and fixed asset accounting."
+  ],
+  "quote": {
+   "text": "Better serve your residents, stay compliant, manage your assets, and support your team.",
+   "url": "https://www.mrisoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.mrisoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/products/property-management-x/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/solutions/commercial-real-estate-software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/products/real-estate-financial-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mrisoftware.com/",
+    "https://www.mrisoftware.com/products/property-management-x/"
+   ],
+   [
+    "https://www.mrisoftware.com/products/property-management-x/",
+    "https://www.mrisoftware.com/products/real-estate-financial-software/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

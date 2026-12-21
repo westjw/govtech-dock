@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VUEWorks is a web-enabled, GIS-integrated asset management solution built to track asset conditions, reduce failures, and manage budgets across infrastructure such as pipes, pavement, buildings, and equipment. The platform supports the full asset lifecycle, including capital budget forecasting, work order management, condition tracking, and labor and inventory management. It includes a complete asset registry covering horizontal, vertical, and fleet assets along with native Esri GIS integration.",
+   "AtkinsR\u00e9alis also provides implementation services, including discovery, configuration, data migration, training, and go-live support for VUEWorks deployments. The transportation solution supports DOT workflows and regulatory requirements while enabling field crews to access data through mobile tools."
+  ],
+  "quote": {
+   "text": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control.",
+   "url": "https://www.vueworks.com/solutions/vueworks-overview"
+  },
+  "sources": [
+   {
+    "url": "https://www.vueworks.com/home",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vueworks.com/solutions/vueworks-overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vueworks.com/solutions/implementation-services",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vueworks.com/solutions/vueworks-transportation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vueworks.com/solutions/vueworks-overview"
+   ],
+   [
+    "https://www.vueworks.com/solutions/implementation-services",
+    "https://www.vueworks.com/solutions/vueworks-transportation"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

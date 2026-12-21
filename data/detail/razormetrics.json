@@ -1,0 +1,143 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RazorMetrics Closes 2026 With Strong Growth, Expanded Provider Reach, and Statewide Savings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/12/17/razormetrics-closes-2026-with-strong-growth-expanded-provider-reach-and-statewide-savings/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Are Pharmacy Complaints Landing on Your Desk?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/12/15/are-pharmacy-complaints-landing-on-your-desk/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RazorMetrics Named to Deloitte Technology Fast 500 for Second Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/11/18/razormetrics-named-to-deloitte-technology-fast-500-for-second-consecutive-year/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RazorMetrics Announces New Partnerships with the State of West Virginia to Reduce Medicaid and PEIA Prescription Costs",
+   "kind": "product",
+   "kind_rule": "Announces New",
+   "url": "https://razormetrics.com/2026/11/17/razormetrics-announces-partnerships-with-west-virginia-to-reduce-medicaid-and-peia-prescription-costs/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The 2027 Cost Spike Will Find Your Benefits Team First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/11/11/the-2027-cost-spike-will-find-your-benefits-team-first/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Medicare Makes Pharmacy Pricing Simpler. Here\u2019s What Plan Sponsors Should Know.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/11/03/medicare-makes-pharmacy-pricing-simpler/"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "7 Pharmacy Cost Reduction Strategies Every Self-Funded Employer Should Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/10/21/pharmacy-cost-reduction-strategies-self-funded-employers/"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Automated Pharmacy Cost Reduction Tools vs. Manual Pharmacy Audits: Which Saves More?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/10/21/automated-pharmacy-cost-reduction-tools-vs-manual-pharmacy-audits/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "RazorMetrics Appoints Etugo Nwokah as Chief Product Officer to Support Continued Growth",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://razormetrics.com/2026/10/15/razormetrics-appoints-etugo-nwokah-as-chief-product-officer/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Read the ANOC Like a Lab Result",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/10/14/read-the-anoc-like-a-lab-result/"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Open Enrollment, Real Consequences",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/10/06/open-enrollment-real-consequences/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guide the Choice, With a Guarantee: An Enrollment Playbook for Brokers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://razormetrics.com/2026/09/23/guide-the-choice-the-guarantee/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "The platform, called the RazorCodex, plugs into a physician's normal workflow to suggest switches such as brand to generic or specialty refill to biosimilar, which the physician approves and the pharmacy fills. The company reports the approach reduces drug spend by up to 10% and deploys in 60 days or less with no integration necessary.",
+   "Testimonials on the site are attributed to partners, physicians, and employers who use the platform to save money without added effort for members. The company states it was founded in 2018 by a cardiologist and a technology entrepreneur to address high drug costs, and has since surpassed $750 million in client savings."
+  ],
+  "quote": {
+   "text": "The easiest way to cut drug spend",
+   "url": "https://razormetrics.com/"
+  },
+  "sources": [
+   {
+    "url": "https://razormetrics.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://razormetrics.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://razormetrics.com/"
+   ],
+   [
+    "https://razormetrics.com/",
+    "https://razormetrics.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

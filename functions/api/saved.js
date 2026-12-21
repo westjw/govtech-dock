@@ -81,7 +81,8 @@
 import { signedIn } from "../_identity.js";
 import { fromOurPage, sha256u } from "../_session.js";
 import { json } from "../_mail.js";
-import { cleanSaved, cleanRemoved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
+import { cleanSaved, cleanRemoved, renameSaved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
+import { withCors } from "../_cors.js";
 
 export const MAX_BODY = 600_000;
 export const WRITES_PER_DAY = 3000;
@@ -153,7 +154,8 @@ function stateOf(rows) {
   const saved = [], removed = {};
   for (const r of rows) {
     if (alive(r)) {
-      try { saved.push(JSON.parse(r.item)); } catch { /* a row we cannot read is not a save */ }
+      // a row stored before a group was renamed reads under its name now
+      try { saved.push(renameSaved(JSON.parse(r.item))); } catch { /* a row we cannot read is not a save */ }
     } else if (r.removed_at) {
       removed[r.id] = r.removed_at;
     }
@@ -173,7 +175,30 @@ async function who(request, env) {
   return me && me.email ? { key: await ownerKey(me.email), tag: await ownerTag(me.email) } : null;
 }
 
-export async function onRequestGet({ request, env }) {
+/* THE JOB HUNTER PAGE MAY READ THIS LIST (owner, 2026-11-28, on Job Hunter:
+ * "it should take saved jobs and if you dont score them on the popout on
+ * sledjobs, you should be able to see them and select to score them on
+ * jobhunter"). Job Hunter is a page at hunter.<DOMAIN>, which is the same SITE
+ * as this one (one registrable domain) and a different ORIGIN, so the browser
+ * sends the sign-in cookie (SameSite=Lax allows same-site requests) but will
+ * not let that page read the answer unless the answer says so. Nothing else
+ * changes: it is still the signed-in person's own list, still by the hash, and
+ * Job Hunter keeps what it is handed as bookmarks, never as a reason to spend
+ * (its CLAUDE.md, "Saved on SLED JOBS").
+ *
+ * WHAT IS SAID, AND WHERE, is functions/_cors.js: for a GET of exactly
+ * /api/saved, from exactly https://hunter.<DOMAIN>, Allow-Origin and
+ * Allow-Credentials, and Vary: Origin on every answer to that request. A POST
+ * and every other path get nothing, and there is no OPTIONS handler (a GET with
+ * no header of its own is a simple request and is not preflighted).
+ *
+ * THIS FILE SAYS IT FOR ITS OWN ANSWERS, so it is right when called on its own;
+ * it is NOT the place the promise is kept. The site's gate answers a signed-out,
+ * expired or unreadable sign-in before this route runs, so the 403 that tells
+ * the page "sign in on SLED JOBS" never came from here. functions/_middleware.js
+ * says it again around the whole chain, outermost, and that is the answer the
+ * browser sees. */
+async function readList(request, env) {
   if (!env.DB) return json({ error: "not_configured" }, 501);
   const me = await who(request, env);
   if (!me) return json({ error: "not_signed_in" }, 403);
@@ -183,6 +208,12 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     return json({ error: "unavailable" }, 503);
   }
+}
+
+export async function onRequestGet({ request, env }) {
+  // withCors says something only for a GET of exactly /api/saved: a spelling
+  // Pages might route here too gets nothing, as it does at the outer layer
+  return withCors(await readList(request, env), request);
 }
 
 /* The merge, decided on one read of the list. Returns what to write, or null

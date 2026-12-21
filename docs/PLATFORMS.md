@@ -10,7 +10,7 @@ How a platform is met. find_site_boards.py reads a company's own website: an add
 
 measured_on lists the days the code or the research records a live measurement; a window (day..day) is a day within it that the research does not narrow down; unknown is none recorded. A form is a finder vendor id that belongs to the platform and names no board the wiring door can use.
 
-49 platforms: 27 read, 1 build, 3 skip, 18 seen.
+52 platforms: 36 read, 3 skip, 13 seen.
 
 | Status | Means |
 |---|---|
@@ -25,52 +25,55 @@ measured_on lists the days the code or the research records a live measurement; 
 | Platform | Id | Status | Reader (`ats.py`) | Identity probe (`verify_boards.py`) | Measured |
 |---|---|---|---|---|---|
 | [A careers page (html)](#a-careers-page-html) | `html` | read | `fetch_html` | - | 2026-08-23, 2026-11-18 |
-| [ADP Workforce Now](#adp-workforce-now) | `adp` | read | `fetch_adp` | - | 2026-09-02 |
+| [ADP Workforce Now](#adp-workforce-now) | `adp` | read | `fetch_adp` | `_adp` | 2026-09-02, 2026-11-27 |
+| [Amazon Jobs (amazon.jobs)](#amazon-jobs-amazonjobs) | `amazonjobs` | read | `fetch_amazonjobs` | `_amazonjobs` | 2026-11-29 |
 | [ApplicantPro (isolved)](#applicantpro-isolved) | `applicantpro` | read | `fetch_applicantpro` | `_applicantpro` | 2026-11-19, 2026-11-21 |
 | [Ashby](#ashby) | `ashby` | read | `fetch_ashby` | `board_says` | 2026-08-23 |
 | [BambooHR](#bamboohr) | `bamboohr` | read | `fetch_bamboohr` | `_bamboohr` | 2026-08-23 |
 | [Breezy HR](#breezy-hr) | `breezy` | read | `fetch_breezy` | `_breezy` | 2026-08-23 |
+| [ClearCompany](#clearcompany) | `clearcompany` | read | `fetch_clearcompany` | `_clearcompany` | 2026-11-23 |
 | [Comeet (Spark Hire Recruit)](#comeet-spark-hire-recruit) | `comeet` | read | `fetch_comeet` | `_comeet` | 2026-11-19, 2026-11-21 |
+| [Eightfold](#eightfold) | `eightfold` | read | `fetch_eightfold` | `_eightfold` | 2026-11-23 |
 | [Gem](#gem) | `gem` | read | `fetch_gem` | `_gem` | unknown |
 | [Greenhouse](#greenhouse) | `greenhouse` | read | `fetch_greenhouse` | `board_says` | 2026-08-23 |
 | [Gusto](#gusto) | `gusto` | read | `fetch_gusto` | `_gusto` | unknown |
 | [Hirebridge](#hirebridge) | `hirebridge` | read | `fetch_hirebridge` | `_hirebridge` | 2026-11-19, 2026-11-21 |
+| [IBM careers search](#ibm-careers-search) | `ibmcareers` | read | `fetch_ibmcareers` | - | 2026-11-29 |
 | [iCIMS](#icims) | `icims` | read | `fetch_icims` | `_icims` | 2026-08-23, 2026-09-01, 2026-10-09 |
 | [JazzHR](#jazzhr) | `jazzhr` | read | `fetch_jazzhr` | `_jazzhr` | 2026-08-23, 2026-09-01, 2026-11-18 |
 | [Jibe (iCIMS Talent Cloud)](#jibe-icims-talent-cloud) | `jibe` | read | `fetch_jibe` | `board_says` | unknown |
+| [JobScore](#jobscore) | `jobscore` | read | `fetch_jobscore` | `_jobscore` | 2026-11-23, 2026-11-24 |
 | [Jobvite](#jobvite) | `jobvite` | read | `fetch_jobvite` | `_jobvite` | 2026-11-19, 2026-11-21, 2026-11-22 |
+| [Jobvite (an account's XML feed)](#jobvite-an-accounts-xml-feed) | `jobvitefeed` | read | `fetch_jobvitefeed` | `_jobvitefeed` | 2026-11-20, 2026-11-23 |
 | [Lever](#lever) | `lever` | read | `fetch_lever` | `board_says` | 2026-08-23, 2026-11-18 |
-| [Oracle Recruiting Cloud](#oracle-recruiting-cloud) | `oracle` | read | `fetch_oracle` | - | unknown |
+| [Oracle Recruiting Cloud](#oracle-recruiting-cloud) | `oracle` | read | `fetch_oracle` | `_oracle` | 2026-11-29 |
 | [Paylocity](#paylocity) | `paylocity` | read | `fetch_paylocity` | `_paylocity` | 2026-08-23, 2026-11-18, 2026-11-22 |
+| [Phenom](#phenom) | `phenom` | read | `fetch_phenom` | `_phenom` | 2026-11-23, 2026-11-27, 2026-11-28 |
 | [Pinpoint](#pinpoint) | `pinpoint` | read | `fetch_pinpoint` | `_pinpoint` | 2026-11-19, 2026-11-21 |
 | [Recruitee](#recruitee) | `recruitee` | read | `fetch_recruitee` | `_recruitee` | 2026-08-23 |
 | [Rippling](#rippling) | `rippling` | read | `fetch_rippling` | `_rippling` | 2026-08-23 |
 | [SAP SuccessFactors (Career Site Builder)](#sap-successfactors-career-site-builder) | `successfactors` | read | `fetch_successfactors` | `_successfactors` | 2026-11-19..2026-11-23 |
 | [SmartRecruiters](#smartrecruiters) | `smartrecruiters` | read | `fetch_smartrecruiters` | `_smartrecruiters` | 2026-08-23, 2026-09-01 |
 | [Teamtailor](#teamtailor) | `teamtailor` | read | `fetch_teamtailor` | `_teamtailor` | 2026-11-19, 2026-11-21, 2026-11-22 |
+| [Trakstar Hire (formerly Recruiterbox)](#trakstar-hire-formerly-recruiterbox) | `trakstar` | read | `fetch_trakstar` | `_trakstar` | 2026-11-19..2026-11-21, 2026-12-02 |
+| [TriNet Hire](#trinet-hire) | `trinethire` | read | `fetch_trinethire` | `_trinethire` | 2026-11-23, 2026-11-24 |
 | [Workable](#workable) | `workable` | read | `fetch_workable` | `board_says` | 2026-08-23, 2026-11-01, 2026-11-19 |
-| [Workday](#workday) | `workday` | read | `fetch_workday` | - | 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18 |
+| [Workday](#workday) | `workday` | read | `fetch_workday` | `_workday` | 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18, 2026-11-27 |
 | [Zoho Recruit](#zoho-recruit) | `zohorecruit` | read | `fetch_zohorecruit` | `_zohorecruit` | 2026-11-19, 2026-11-21 |
-| [Trakstar Hire (formerly Recruiterbox)](#trakstar-hire-formerly-recruiterbox) | `trakstar` | build | - | - | 2026-11-19..2026-11-21 |
 | [Paycom](#paycom) | `paycom` | skip | - | - | 2026-11-19..2026-11-21 |
 | [Paycor Recruiting](#paycor-recruiting) | `paycor` | skip | - | - | 2026-11-19 |
 | [UKG Pro Recruiting (UltiPro)](#ukg-pro-recruiting-ultipro) | `ukg` | skip | - | - | 2026-11-19..2026-11-21 |
 | [Avature](#avature) | `avature` | seen | - | - | unknown |
 | [CareerPlug](#careerplug) | `careerplug` | seen | - | - | unknown |
-| [ClearCompany](#clearcompany) | `clearcompany` | seen | - | - | unknown |
 | [Cornerstone OnDemand](#cornerstone-ondemand) | `csod` | seen | - | - | unknown |
 | [Dayforce](#dayforce) | `dayforce` | seen | - | - | unknown |
-| [Eightfold](#eightfold) | `eightfold` | seen | - | - | unknown |
 | [HiBob](#hibob) | `hibob` | seen | - | - | unknown |
 | [Hireology](#hireology) | `hireology` | seen | - | - | unknown |
 | [HRM Direct](#hrm-direct) | `hrmdirect` | seen | - | - | unknown |
 | [Indeed](#indeed) | `indeed` | seen | - | - | unknown |
-| [JobScore](#jobscore) | `jobscore` | seen | - | - | unknown |
 | [LinkedIn](#linkedin) | `linkedin` | seen | - | - | 2026-10-09 |
 | [Oracle Taleo](#oracle-taleo) | `taleo` | seen | - | - | unknown |
 | [Personio](#personio) | `personio` | seen | - | - | unknown |
-| [Phenom](#phenom) | `phenom` | seen | - | - | unknown |
-| [TriNet Hire](#trinet-hire) | `trinethire` | seen | - | - | unknown |
 | [Wellfound (formerly AngelList Talent)](#wellfound-formerly-angellist-talent) | `wellfound` | seen | - | - | unknown |
 | [Y Combinator (Work at a Startup)](#y-combinator-work-at-a-startup) | `ycombinator` | seen | - | - | unknown |
 
@@ -78,36 +81,47 @@ measured_on lists the days the code or the research records a live measurement; 
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-11-22. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-12-21. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
-| [`html`](#a-careers-page-html) | 966 | 133 |
-| `unknown` (no board on file) | 930 | 0 |
-| [`greenhouse`](#greenhouse) | 116 | 65 |
-| [`ashby`](#ashby) | 91 | 50 |
-| [`bamboohr`](#bamboohr) | 53 | 19 |
-| [`lever`](#lever) | 42 | 21 |
-| [`workday`](#workday) | 42 | 33 |
-| [`paylocity`](#paylocity) | 41 | 11 |
-| [`rippling`](#rippling) | 38 | 16 |
-| [`workable`](#workable) | 31 | 13 |
-| [`jazzhr`](#jazzhr) | 21 | 4 |
-| [`breezy`](#breezy-hr) | 13 | 2 |
-| [`icims`](#icims) | 12 | 6 |
-| [`adp`](#adp-workforce-now) | 7 | 0 |
-| [`gusto`](#gusto) | 6 | 0 |
-| [`teamtailor`](#teamtailor) | 6 | 5 |
-| [`comeet`](#comeet-spark-hire-recruit) | 5 | 3 |
+| `unknown` (no board on file) | 924 | 0 |
+| [`html`](#a-careers-page-html) | 881 | 113 |
+| [`greenhouse`](#greenhouse) | 127 | 78 |
+| [`ashby`](#ashby) | 98 | 52 |
+| [`workday`](#workday) | 61 | 49 |
+| [`bamboohr`](#bamboohr) | 56 | 20 |
+| [`paylocity`](#paylocity) | 51 | 14 |
+| [`lever`](#lever) | 46 | 20 |
+| [`rippling`](#rippling) | 42 | 18 |
+| [`workable`](#workable) | 36 | 15 |
+| [`jazzhr`](#jazzhr) | 27 | 5 |
+| [`adp`](#adp-workforce-now) | 18 | 5 |
+| [`breezy`](#breezy-hr) | 14 | 3 |
+| [`comeet`](#comeet-spark-hire-recruit) | 12 | 6 |
+| [`icims`](#icims) | 12 | 0 |
+| [`teamtailor`](#teamtailor) | 12 | 4 |
+| [`gusto`](#gusto) | 7 | 0 |
+| [`jibe`](#jibe-icims-talent-cloud) | 7 | 0 |
+| [`smartrecruiters`](#smartrecruiters) | 6 | 3 |
+| [`successfactors`](#sap-successfactors-career-site-builder) | 6 | 5 |
+| [`jobvite`](#jobvite) | 5 | 4 |
+| [`phenom`](#phenom) | 5 | 5 |
+| [`pinpoint`](#pinpoint) | 5 | 3 |
 | [`recruitee`](#recruitee) | 5 | 4 |
-| [`pinpoint`](#pinpoint) | 4 | 2 |
-| [`smartrecruiters`](#smartrecruiters) | 4 | 1 |
+| [`zohorecruit`](#zoho-recruit) | 5 | 0 |
+| [`applicantpro`](#applicantpro-isolved) | 4 | 2 |
+| [`eightfold`](#eightfold) | 4 | 4 |
+| [`trinethire`](#trinet-hire) | 4 | 2 |
 | [`gem`](#gem) | 3 | 1 |
-| [`hirebridge`](#hirebridge) | 3 | 3 |
-| [`jobvite`](#jobvite) | 3 | 2 |
-| [`zohorecruit`](#zoho-recruit) | 3 | 0 |
-| [`applicantpro`](#applicantpro-isolved) | 2 | 2 |
-| [`successfactors`](#sap-successfactors-career-site-builder) | 1 | 0 |
+| [`hirebridge`](#hirebridge) | 3 | 2 |
+| [`clearcompany`](#clearcompany) | 2 | 1 |
+| [`jobscore`](#jobscore) | 2 | 1 |
+| [`amazonjobs`](#amazon-jobs-amazonjobs) | 1 | 1 |
+| [`ibmcareers`](#ibm-careers-search) | 1 | 1 |
+| [`jobvitefeed`](#jobvite-an-accounts-xml-feed) | 1 | 1 |
+| [`oracle`](#oracle-recruiting-cloud) | 1 | 1 |
+| [`trakstar`](#trakstar-hire-formerly-recruiterbox) | 1 | 0 |
 
 **The last sweep**: a `find_site_boards.py` results file generated 2026-11-22T04:00:53+00:00 in static mode, over 59 companies (a sweep covers the companies it was given, not the whole map). 42 companies had a board we read named on their own site.
 
@@ -125,7 +139,7 @@ From data/companies.json as last refreshed 2026-11-22. **On file** is how many c
 
 `html` · **read** · reader `ats.fetch_html` · no identity probe · measured 2026-08-23, 2026-11-18
 
-**How to spot it.** Any careers page with no board behind it that another reader takes. Discovery also files several vendors' addresses as html (discover_ats.MARKERS): ADP's recruitment.html page, paycomonline.net's jobs?clientkey= list, jobs.jobvite.com/\<slug>, \<label>.teamtailor.com, applicantpro.com, clearcompany.com, isolvedhire.com, dayforcehcm.com, recruiting.ultipro.com/\<TENANT>, pinpointhq.com, taleo.net, avature.net, csod.com and careers.hibob.com.
+**How to spot it.** Any careers page with no board behind it that another reader takes. Discovery also files several vendors' addresses as html (discover_ats.MARKERS): paycomonline.net's jobs?clientkey= list, clearcompany.com, dayforcehcm.com, recruiting.ultipro.com/\<TENANT>, taleo.net, avature.net, csod.com and careers.hibob.com.
 
 **How it publishes.** The page itself. refresh.py's reader, fetch_html, returns one pseudo-row carrying the page's visible text for the classifier (a page under 400 characters raises: likely JavaScript-rendered). build_board reads the same page with fetch_html_titles, which counts a link only when its address looks like a job's and its text like a title, needs two, deduplicates on the link, and takes schema.org JobPosting blocks already in the page; a shell falls back to a headless browser (render_fetch.fetch_rendered) within the nightly render budget.
 
@@ -144,38 +158,70 @@ From data/companies.json as last refreshed 2026-11-22. **On file** is how many c
 
 <!-- live -->
 
-On file today: 966 companies, 133 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 881 companies, 113 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
 ### ADP Workforce Now
 
-`adp` · **read** · reader `ats.fetch_adp` · no identity probe · measured 2026-09-02
+`adp` · **read** · reader `ats.fetch_adp` · identity probe `verify_boards._adp` · measured 2026-09-02, 2026-11-27
 
-**How to spot it.** The careers page a person opens, workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=\<uuid>[&ccId=\<n>\_\<n>], or the API address that page calls (find_site_boards' own patterns). The cid is the ref, followed by '|\<ccId>' only when the link names a career centre other than ADP's default. Hint: workforcenow.adp.com. Nothing guesses a cid: it comes from a link the company published.
+**How to spot it.** The careers page a person opens, workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=\<uuid>[&ccId=\<n>\_\<n>][&lang=\<ll_CC>], the same page linked as ?cid=1&sid=\<base64 of the cid> (the sid decoded; only a GUID is a board), or the API address that page calls (find_site_boards' own patterns). The ref is the cid, then '|\<ccId>' when the link names a career centre other than ADP's default, then '|\<language>' when the link names one other than en_US (a page link's lang; on an API address its locale, which decides the list): 'cid', 'cid|\<ccId>', 'cid|\<ccId>|en_CA'. A ccId or a language in another shape is no board, never the default in its place. Hint: workforcenow.adp.com. Nothing guesses a cid: it comes from a link the company published.
 
 **Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
 
-- `adp-other`: An address on workforcenow, myjobs or recruiting.adp.com that names no cid.
+- `adp-other`: An address on workforcenow, myjobs or recruiting.adp.com that names no cid it can read: none, a sid that does not decode to a GUID, or a ccId or language in another shape.
 
-**How it publishes.** A public JSON API, one GET: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=\<cid>&ccId=\<ccId>&lang=en_US&locale=en_US -> jobRequisitions[] with requisitionTitle, requisitionLocations[].nameCode.shortName, itemID and postDate. The careers page itself is a \~5 KB shell that draws nothing until its script asks that API. The reader makes one request and does not page.
+**How it publishes.** A public JSON API, paged: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=\<cid>&ccId=\<ccId>&lang=\<ll_CC>&locale=\<ll_CC>&$skip=\<0, 20, 40, ...>&$top=20 -> {jobRequisitions[], meta: {startSequence, totalNumber}}. 20 rows a page at most ($top above 20 is ignored); the window is [$skip, $skip+19] counted from 1, so $skip is sent on every request (a page asked without it is rows 1-20, whose last row $skip=20 asks again); rows are kept once each by itemID, and a walk that ends short of totalNumber, or a non-empty answer with no count, raises. A row: requisitionTitle, requisitionLocations[].nameCode.shortName, itemID, customFieldGroup PostingDate (the day the career centre shows; postDate is the same moment 9h30 or 10h30 later, a day late on 21 of 34 rows measured) and, on some rows, pay: payGradeRange with SalaryType (AN, HR) and SalaryRange. The careers page itself is a static shell that draws nothing until its script asks the API.
 
 **Public link** (`build_board.board_url`). None of its own: board_url links the company's website.
 
-**robots.txt.** Not asked by the reader: it reads ADP's JSON API through ats.\_get, which the owner's ruling of 2026-10-09 exempts as an interface published for programs. Not measured.
+**robots.txt.** Asked at every hop (ats.\_page), every request held to the very address asked, with no redirect followed. Measured 2026-11-27: workforcenow.adp.com/robots.txt answers 200 with an HTML sign-in page ('Federation Redirector') and no rule in it, so every path reads as allowed; re-check if ADP ever serves a real file. The host is in ats.NEVER_CACHED: the career centre's branding answer carries the employer's welcome text.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for adp', so no ADP board can pass proven().
+**Where it names its employer.** No name: client-features' CLIENT_NAME and CLIENT_ID are blank to a public caller, organizationalUnits is empty on every row, and recruitment.html is one static shell for every cid. What the career centre states is the employer's own website, in its branding answer (content-links/career-center): the logo's link (IMG_LOGO) or AdditionalContentPageURL (verify_boards.\_adp; ats.adp_links), never the welcome text, the social or brand links, a location label or ADP's own host; one website, or none is stated. By the owner's ruling of 2026-11-27, on adp alone that website is the second check when it is the website on file (verify_boards.proven, \_adp_site_proven; wire_found.site_proof); a board linking another website holds, and so does one whose record names a unit in brackets or has a page on a site as its website (Comtech's corporate board links comtech.com, the website on file for 'Comtech (Solacom)'), and one whose website's own name does not name the record, or names only the start of it with more than corporate furniture after it, in the next words or in the rest of the word it ends in ('Comtech Solacom' and 'ComtechSolacom' on comtech.com hold; 'Rekor Systems' on rekor.ai passes, and so does a name that is its host spelt whole, 'Abnormal AI' on abnormal.ai); a record naming its own website in brackets is held to that site's name all the same, and a website, or a link the board gives, that is a page other than the home page or the site in English or for the US ('/ca/', '/hr/') holds.
 
 **Quirks.**
 
-- Verified 2026-09-02 against Zenner USA (11 requisitions), with a cid read off the company's own careers page.
-- Most portals answer on ADP's default ccId (19000101_000001); the few that need another carry it in the ref.
-- The location is ADP's label, a site name then a place ('Minol - Addison, TX'), and the reader keeps the place. The address block beside it was empty on every row seen.
-- discover_ats.MARKERS still files the recruitment.html address as type html, which reads as a JavaScript shell ('page too small'); ten companies sat in the discovery log that way when the reader was written.
+- Verified 2026-09-02 against Zenner USA (11 requisitions), with a cid read off the company's own careers page; measured again 2026-11-27 on Hidden Level (34), Comtech (49, 3 pages), 120Water, Userful and a made-up cid.
+- A made-up cid answers HTTP 404: gone, never a board with nothing open.
+- The career centre matters: 120Water's cid lists 6 postings under the ccId its link names and 3 under the default (19000101_000001).
+- The language matters, and locale decides it: Userful's career centre lists 2 postings with locale en_CA and none with en_US (lang alone changes nothing). An answer listing nothing with totalNumber 0 is the board's own empty answer, and also what a language it does not use gives.
+- The location is ADP's label, a site name then a place ('Minol - Addison, TX'), and the reader keeps the place exactly as it always made it: a posting's id is its url and its place, and every ADP place on file ends in US, in TX or in no code. ADP's own label is the row's address block (cityName, then countrySubdivisionLevel1) and its country's code, an empty part left out (' Remote, US', ' US', 'Quebec, CA', 'Toronto, Ontario, CA'); the address block was empty on Zenner's rows and filled on 63 of 70 places in 2026-11-27's reads. Where that code is another country's (every ISO 3166-1 code but the US's and its territories'), ADP's own label is written with the country's name and no part that reads as a US state, by its code or its name ('Madrid, MD, ES' is 'Madrid, Spain', ' Muscat, MA, OM' 'Muscat, Oman', 'Tijuana, Baja California, MX' 'Tijuana, Mexico'), and a bare code no US state goes by is that country where nothing was cut from in front of it and the row has no address ('GB'; 'Remote - SE', or 'SE' beside the address Atlanta, GA, stays 'SE'); a label ending in a code a US state goes by too that the address does not account for (a bare 'CA'; a site the client named 'Dublin - CA') is no place, never a US state, unless its last part is the row's own region or it is 'City, ST' with a city the board knows as American ('Minol - Atlanta, GA'), which are kept as written. What is left once a '\<site> - ' label is cut is the client's text even where it reads as the row's address and a code: ADP's own only in the 'City, Region, CC' shape or as the address after a site's name and a comma ('Calgary - Remote, Calgary, CA'), so 'Minol - Wilmington, DE' with the address Wilmington and no region is no place, never Wilmington, Germany. A row in the US and abroad is listed at its places in the US (a country's name anywhere in a location reads as abroad), and a row whose every place is abroad carries that country in office_hint, which settles is_us.
+- ApplicantCount (customFieldGroup.numberFields; 0 on every list row, 73 in one posting's detail answer) is the employer's internal data and is never read.
+- Discovery (discover_ats.FINDER_KINDS) names it with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed the recruitment.html address as type html, which reads as a JavaScript shell ('page too small'); ten companies sat in the discovery log that way when the reader was written.
 
 <!-- live -->
 
-On file today: 7 companies (Ad Astra Information Systems, Anterix, CHESS Health, Curbtender, Hidden Level, Sentinel Offender Services, Zenner USA), 0 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+On file today: 18 companies, 5 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+
+<!-- /live -->
+
+### Amazon Jobs (amazon.jobs)
+
+`amazonjobs` · **read** · researched as build · reader `ats.fetch_amazonjobs` · identity probe `verify_boards._amazonjobs` · measured 2026-11-29
+
+**Why build.** Read since 2026-11-29 (ats.fetch_amazonjobs), for the one business on file that needs it: Amazon Web Services, a giant that sells to state and local government (the owner's ruling of 2026-11-29: the giants' skip is lifted, sales-family roles only). Its careers address on file was a page of aws.amazon.com (type html). amazon.jobs is every Amazon business's careers site - 4,784 AWS roles in the USA beside retail, advertising and devices - so a board here is ONE BUSINESS's rows, never the site's.
+
+**How to spot it.** A link to www.amazon.jobs: the business's own page /en/business_categories/\<business> (it redirects to /content/en/teams/\<business>) or a search with business_category[]=\<business>. The finder has no pattern for it: amazon.jobs is Amazon's own careers site and every Amazon business sits on it, so a company is wired to it by the owner's ruling, with the ref the business tag the feed gives its rows (ats.AMAZONJOBS_BUSINESSES: 'aws', and no other until one is measured).
+
+**How it publishes.** GET https://www.amazon.jobs/en/search.json?base_query=\<term>&loc_query=&country=USA&business_category[]=\<business>&category[]=\<slug>&result_limit=\<n, at most 100>&offset=\<k>&sort=relevant, JSON: {error, hits, facets, content, jobs, job_posting_search_request}. result_limit over 100 answers HTTP 200 with error set, hits 0 and jobs null (not a zero); hits is a count capped at 10,000; job_posting_search_request is the search the feed says it answered, as JSON text (query, filterFacets, start, size, locationFacets), which the reader holds to the search it asked. A row: id, id_icims, title, job_path (/en/jobs/\<number>/\<slug>, the posting's own page), location ('US, WA, Seattle'), locations (JSON texts, one a place), city, state, country_code, posted_date ('June  5, 2026', the day posted; updated_time is relative and never read), description, basic_qualifications and preferred_qualifications (HTML: the whole ad; pay is stated in its text as 'USA, TX, Austin - 100,000.00 - 150,000.00 USD annually', 149 of 230 rows), business_category ('aws'), job_category, job_family, company_name, url_next_step (the apply form on account.amazon.jobs, never read). Three sales searches of one business, each read whole by offsets of 100: the site's own sales category (category[]=sales-advertising-account-management) and the terms 'account executive' and 'account manager'; 5 requests and about 4 seconds for AWS on 2026-11-29 (127, 48 and 141 postings; 230 distinct), at most 12 a read. Every request is a page's (ats.follow: robots.txt first at every hop, the crawler's own name at the host gate, no redirect followed, a bounded stream), never ats.\_post_json or \_get.
+
+**robots.txt.** www.amazon.jobs/robots.txt answers 200 and closes only /internal paths; /en/search.json and the posting pages are allowed to the crawler's own name (measured 2026-11-29). No bot wall, token or cookie met on any answer.
+
+**Where it names its employer.** company_name states the employing LEGAL ENTITY, not the business: AWS-tagged rows state 'Amazon Web Services, Inc.' (119 of the 127 sales rows), 'Amazon Development Center U.S., Inc.', 'Amazon Web Services, Inc. - A97', 'Amazon Data Services, Inc.' and 'Amazon.com Services LLC' - which retail's rows state too - and a row tagged no-business-category states 'Amazon Web Services, Inc.'. The business is business_category, which the site's own filter and every row of a read are held to. The identity probe (verify_boards.\_amazonjobs, one request: the first page of the sales category) states every distinct company_name, so proven() holds an AWS board for the owner with the entities quoted: never the ref or the business tag, which would be a probe that echoes what it was asked with.
+
+**Quirks.**
+
+- The trap is another business's rows: 41 of the 89 rows the unfiltered 'account executive' search answered in the USA were not AWS's (advertising, devices, Amazon Business, a studio). Every row of a read must carry business_category equal to the ref, or the read raises and keeps nothing.
+- company_name is not the business: filtering on it would drop AWS's rows stated by four other entities and keep the one tagged no-business-category.
+- A search is whole or not at all: a count past 300, a count that moves between pages, rows short of or past the count, a posting twice, an answer that is not the search asked (its echo), an error, a redirect, a non-200, non-JSON, or an answer past 6,000,000 bytes raises, and nothing is read in part. The site's own sales category answering nothing raises (127 AWS rows on 2026-11-29; a read of the two term searches' rows alone would be a one-row board with no error), and so does a read that lists nothing at all: an AWS with no sales opening is a filter that moved, never 'not hiring'.
+- A role open in several places is one row at its row's place and each other place once (locations), and 'Virtual Location - \<state>' is no city. No mode is read: the feed's location type calls one 'Virtual Location' row ONSITE.
+- Only sellers are kept at a listed giant (roles.giant_keeps, in the crawl): of the 230 AWS rows read on 2026-11-29, 77 were sellers' titles.
+- A night is two reads (refresh.py for the card's status, then build_board.py for its postings, each a process of its own that asks robots.txt for itself): for AWS 5 feed requests a read, so 10 a night and 2 fetches of robots.txt; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more).
+
+<!-- live -->
+
+On file today: 1 company (Amazon Web Services (AWS)), 1 with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -203,7 +249,7 @@ On file today: 7 companies (Ad Astra Information Systems, Anterix, CHESS Health,
 - min..max is pay only on a 'Salary' or 'Hourly' row whose payDetails names no commission, OTE, bonus or equity: on 'Base + Commission' it runs from the base floor to the OTE ceiling (LYT's Senior AE: 82000-248000 against a stated base of $82k-$124k). The posting page's baseSalary is not taken either, so a figure refused here cannot come back by another door.
 - The list call is the board's own front-end endpoint, not a published API, and its bundles are hash-named, so a front-end release can change it. The research found a server-rendered fallback list at /iframe/mobile; the code does not read it.
 - startDateRef is read as '%b %d, %Y' (posted_date does not take that form); a city of 'Remote' is a way of working, not a place.
-- discover_ats.MARKERS still files \<label>.applicantpro.com and \<label>.isolvedhire.com as type html.
+- Discovery (discover_ats.FINDER_KINDS) names it with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed \<label>.applicantpro.com and \<label>.isolvedhire.com as type html.
 
 **Notes.**
 
@@ -211,7 +257,7 @@ On file today: 7 companies (Ad Astra Information Systems, Anterix, CHESS Health,
 
 <!-- live -->
 
-On file today: 2 companies (Caselle, LYT), 2 of them with roles. The last sweep (2026-11-22): 5 companies' own sites pointed to a board on it.
+On file today: 4 companies (Caselle, GPS Insight, LYT, Springbrook Software), 2 of them with roles. The last sweep (2026-11-22): 5 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -235,7 +281,7 @@ On file today: 2 companies (Caselle, LYT), 2 of them with roles. The last sweep 
 
 <!-- live -->
 
-On file today: 91 companies, 50 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -261,7 +307,7 @@ On file today: 91 companies, 50 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 53 companies, 19 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 56 companies, 20 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -285,7 +331,47 @@ On file today: 53 companies, 19 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 13 companies, 2 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 14 companies, 3 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### ClearCompany
+
+`clearcompany` · **read** · researched as build · reader `ats.fetch_clearcompany` · identity probe `verify_boards._clearcompany` · measured 2026-11-23
+
+**How to spot it.** A link, frame or script naming the hosted site, apply.clearcompany.com/\<slug> (Rehrig Pacific's careers page links it; a posting's ?jobId= and /\<slug>/redirect are the same board), the slug's own path segment whole, never 'internal' (find_site_boards). A legacy HRM Direct board (\<label>.hrmdirect.com/employment/..., ClearCompany owns HRM Direct; Clearfield's careers page frames one) names no board by itself: the finder asks it, robots.txt first at every hop and on its own host only, and the slug ClearCompany's redirect names is the board (measured 2026-11-23: it answers 302 to apply.clearcompany.com/\<slug>/redirect). The tenant label is never taken for the slug. Hint: clearcompany.com.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `clearcompany-brand`: One brand's view of a hosted site, apply.clearcompany.com/\<slug>?brand=\<id> (the site's own widget turns the page's ?brand= into a filter on its list, whether or not it shows a brand menu): the site may carry its sister brands' postings, and no row names its brand, so it is never read whole under their name. A tenant form, and a doubt.
+- `clearcompany-legacy`: A legacy HRM Direct board, \<label>.hrmdirect.com/employment/..., whose redirect has not been asked or did not name a hosted site: a tenant form, and a doubt, with a note saying what came back or why it was not asked. One asked once however a page writes it. A follow that failed on the day (the network, a timeout, a 5xx, a 429) is marked so, and the door skips it and asks again rather than filing it; alone, it is said as a legacy board not followed, never as no board.
+- `clearcompany-other`: Any other clearcompany.com address: careers-content's dynamic-embed height helper beside a legacy frame, cc-client-cdn's logos, ClearCompany's own site. A platform we read, naming no board.
+- `clearcompany-site`: The widget drawn straight into a page by careers-content.clearcompany.com/js/v1/career-site.js, naming its site by id alone (data-site-id or ?siteId=): a ClearCompany site whose slug the page does not show, never guessed. A tenant form, and a doubt.
+- `clearcompany-tenant`: An account's own host, \<label>.clearcompany.com (its classic career site /careers/jobs, its portal, its apply forms), which robots.txt closes (Disallow: /) and whose label is not proven to be any hosted site's slug: another account or theirs, so a tenant form and a doubt, beside a board or not. ClearCompany's own service hosts (apply, careers-api, careers-content, cc-client-cdn, www) are not one.
+
+**How it publishes.** Three requests a board, every one through ats.\_page. (1) The hosted page, https://apply.clearcompany.com/\<slug>, a server-drawn shell of about 5 KB with no posting in it: its widget's \<script src="https://careers-content.clearcompany.com/js/v1/career-site.js?hosted=true" data-site-id=GUID> gives the site id, its \<title> is '\<brand> – Careers' and its footer's a.cc-home link is the employer's website. (2) GET https://careers-api.clearcompany.com/v1/settings/\<site id>: brandFullName, the brand filter. (3) GET https://careers-api.clearcompany.com/v1/\<site id>?pageIndex=0&pageSize=1000&source=CJB-0: {results, totalCount, currentPageIndex, currentPageCount}, each posting's whole ad in it; pageSize 1000 was honoured (115 rows in one answer). The order is not stable between requests, so the list is whole only when its rows number its own totalCount; fewer, and the next pages are asked at the same size, deduplicated by id, and the read raises unless they make up exactly totalCount. A row: positionTitle stripped; the place from locations[], never the server's location string, whose whitespace is mangled: in the US 'City, ST', 'Statewide (ST)' and a nationwide place 'US'; abroad the city alone, its ISO-2 country carried in office_hint and never in the text (roles.geography reads a trailing two-letter code as a US state: 'Toronto, ON, CA' was a California office). A nationwide place is no way of working: the widget shows it as 'Remote (US)', and three of Rehrig's five are on-site jobs by its own On-Site/Hybrid/Remote field. The mode is only the posting's own answer to a custom field that IS that question (every part of its name a work_mode word), through ats.work_mode; no other custom field is read; the url https://apply.clearcompany.com/\<slug>?jobId=\<id lower-cased>, never applyLink or jobPortalUrl; the ad from description; postedDate only where the row carries it. salaryRangeLow, salaryRangeHigh and salaryType are on no measured row and are not read: pay comes from the ad's text through the board's one text parser (96 of 120 measured ads carry an hourly $ figure).
+
+**Public link** (`build_board.board_url`). The hosted site, https://apply.clearcompany.com/\<slug> (build_board.board_url and the desk's card): every opening, each linking its posting and its form. Never the tenant host, which robots.txt closes. A ref that is no slug links the company's website.
+
+**robots.txt.** Asked at every hop (ats.\_page), and every hop held to the board's own addresses: the hosted page to apply.clearcompany.com/\<the same slug>[/redirect], any query, over https; the API to the very address asked, with no redirect followed. Measured 2026-11-23: apply.clearcompany.com and careers-api.clearcompany.com disallow /internal/ only; the tenant host \<label>.clearcompany.com (behind applyLink, jobPortalUrl and the classic career site) says Disallow: / and is never asked; a legacy \<label>.hrmdirect.com has no rules and is asked only by the finder, for where it redirects. careers-api.clearcompany.com is in ats.NEVER_CACHED: an e-mail-to-apply posting's applyLink there is an e-mail address, and the same host serves a posting's hiring team (/v1/insights/team/\<id>), which nothing asks.
+
+**Where it names its employer.** Stated twice and believed only where the two agree (verify_boards.\_clearcompany): the settings' brandFullName, and the hosted page's \<title> before ' – Careers' (measured 'Clearfield, Inc' and 'Rehrig Pacific Company', 2026-11-23). The footer's a.cc-home link is the employer's website as its settings wrote it ('//www.x/' and 'www.x' name one too), judged by verify_boards.\_site and held to the one on file as ashby's and jazzhr's are; a link naming no host (javascript:, a path, an e-mail address) is none. A site whose brand filter (filterOptions.brand) lists brands states each of them beside its name, so one listing more than one names several companies and is held. Never settings.name (the site's internal label, 'Public - \<brand> - Career Site'), the slug, orgId or a tenant label; never a posting page.
+
+**Quirks.**
+
+- A closed posting's address still answers 200, titled plain 'Careers', so no posting page is ever read for whether it is open; the list is the board.
+- No empty board has been measured, so an empty list raises (Unknown, never 'None found'), as an empty Jobvite feed does. A gone slug answers 404 on the hosted page and a gone site id 404 on both API calls: neither is ever a zero.
+- Moved from type html, a board's postings keep their first-seen days: build_board keys a hosted-site posting address on its slug and job id (ats.clearcompany_posting_key) and carry_first_seen matches the company's earlier posting on that key whatever its place reads now (Rehrig's html rows had ?noheader=False&jobId= and no place).
+- discover_ats.MARKERS still files \<label>.clearcompany.com as type html; robots.txt refuses every one of those, so such a record reads Unknown, never a zero.
+
+**Notes.**
+
+- Research of 2026-11-23: two companies on file use ClearCompany or its legacy HRM Direct. Rehrig Pacific showed 9 rows (the widget's first page of 10) of 115, two of them 'Territory Sales Manager - Environmental' roles selling to municipalities; Clearfield showed none of 5.
+- The API is the site widget's own backend: unauthenticated, robots-allowed for /v1/, and not documented as public; ClearCompany's terms of service were not read.
+
+<!-- live -->
+
+On file today: 2 companies (Clearfield, Rehrig Pacific), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -323,7 +409,44 @@ On file today: 13 companies, 2 of them with roles. The last sweep (2026-11-22): 
 
 <!-- live -->
 
-On file today: 5 companies (Bond Sports, Claroty, Cognyte, Penlink, SuperCom), 3 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
+On file today: 12 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Exodigo, Imagry, Kaltura Inc, Penlink, SuperCom, SysAid, UVeye, Zencity), 6 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
+
+<!-- /live -->
+
+### Eightfold
+
+`eightfold` · **read** · researched as build · reader `ats.fetch_eightfold` · identity probe `verify_boards._eightfold` · measured 2026-11-23
+
+**How to spot it.** On an employer's own host (apply.ukg.com, careers.curriculumassociates.com, careers.aventiv.com) the address names no vendor, so the page a careers link leads to is read for itself: one of its own scripts assigns window.\_EF_GROUP_ID = "\<group>" and its \<code id="pcsx-data"> (HTML-escaped JSON: configs.pcsxConfig.enabled true, its domain the same group) confirms it, and the board is that page's host with that group (find_site_boards.eightfold_own_site). On the shared host, an address app.eightfold.ai/careers... asking ?domain=\<group> names the board outright; the page it was found on echoes the address it was asked at in og:url and canonical, which is never a second board. /careers?...pid= and /careers/job/\<id> are shapes other platforms use too: hints at most, never a board. Assets on static.vscdn.net are a supporting mark only. The group is the address's FIRST domain=, its value whole up to the next &, ;, #, quote, space or tag mark; a value that is not a whole group (acme_gov.example, acme%2Egov.example) names no board and is filed as eightfold-tenant, a doubt. Never a bare eightfold.ai match: one is a Facebook pixel's address naming domain=eightfold.ai on Eightfold's own site, another its privacy page. Hint: eightfold.ai.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `eightfold-other`: Any other eightfold.ai address (its marketing site, a privacy page, a pixel's address naming domain=eightfold.ai) and static.vscdn.net, which serves its career sites' assets: a platform we read, naming no board.
+- `eightfold-tenant`: A tenant's own label on eightfold.ai, \<label>.eightfold.ai/careers (not app, www, static, cdn or api), whose group the address does not name, and an app.eightfold.ai/careers address whose domain= is no whole group: a tenant form, and a doubt.
+
+**How it publishes.** 1 + ceil(count/10) requests a board, every one through ats.\_page (robots.txt asked at every hop) and held to the very address asked, no redirect followed. (1) The careers page, https://\<host>/careers?domain=\<group>, a JavaScript shell with no posting in it: it must still answer as the ref's own group with PCSX on (window.\_EF_GROUP_ID and pcsx-data agreeing), because the shared host answers a group it does not know as another tenant (asked eightfold.ai, app.eightfold.ai answered as volkscience.com); otherwise the read raises. (2) GET https://\<host>/api/pcsx/search?domain=\<group>&query=&location=&start=\<offset>&sort_by=timestamp: {status: 200, data: {positions, count}}, 10 rows a page whatever num= says, walked by offset through ats.\_paged, deduplicated on id, never asked past the count the first page states; the union must be exactly data.count and the count must not move between pages, or the read raises. A row: positions[].name; https://\<host>/careers/job/\<id> (positionUrl, which must be that very path); the place from locations[] as the tenant writes it ('Sydney,NSW,Australia', 'KY,United States'), or nothing when it names none; the office hint from standardizedLocations[] ('Pune, MH, IN', 'NY,US', 'US'), never written into the place, where roles.geography would read IN as Indiana; workLocationOption onsite, hybrid, and remote_local and remote_global as remote; posted from postedTs, the board's own publish date (its JSON-LD datePosted), never creationTs. The ad only behind FETCH_DETAILS: one request a posting, /api/pcsx/position_details?position_id=\<id>&domain=\<group>&hl=en, of which only data.jobDescription is read; pay from that text alone through the board's one text parser (no measured tenant states pay in a field). Never /api/apply/v2/jobs: it answered 403 on two tenants.
+
+**Public link** (`build_board.board_url`). The careers page with its group, https://\<host>/careers?domain=\<group> (build_board.board_url and the desk's card): every opening, each linking its own page. A ref that is no board links the company's website.
+
+**robots.txt.** Asked at every hop (ats.\_page). Measured 2026-11-23 on all four hosts: the same platform file, User-agent: \* Disallow: / with Allow: /$, /careers, /api/apply, /api/pcsx and a few other paths, so /careers, /careers/job/\<id>, /api/pcsx/search and /api/pcsx/position_details are allowed and everything else is closed. /api/pcsx/position_details is in ats.NEVER_CACHED_PATHS on every host: its answer carries positionExtraDetails.pymww, 'people you may work with' (employees' names and pictures where a tenant turns it on; all four measured have it off).
+
+**Where it names its employer.** Stated twice on the careers page and believed only where the two agree (verify_boards.\_eightfold): its \<title> (or og:title), 'Careers at X', and its pcsx-data's configs.pcsxConfig.branding.companyName, X (measured 'UKG', 'Curriculum Associates', 'Aventiv', 'Eightfold', 2026-11-23); the page asked with the ref's own group and held to it. Never the group (volkscience.com is Eightfold's), the host, the JSON-LD's sameAs, a posting's title (the shared host titles every posting 'Careers at Eightfold') or a person. n is data.count from the list's first page, and the wiring door asks that count before it reads (wire_found.COUNTED_FIRST): a board of 500 or more is skipped as a giant after two requests, never walked. One tenant under two hosts (its own and app.eightfold.ai with its group) is one board to the door (board_proposals.board_key keys it on its group). The brand is the tenant's configured name, not a legal name: 'Aventiv' and 'Eightfold' are not the 'Aventiv Technologies' and 'Eightfold AI' on file, so the door holds those two for the owner.
+
+**Quirks.**
+
+- No empty board has been measured, so a count of 0 raises (Unknown, never 'None found'), whatever the page lists beside it, and so does a page listing more rows than its count leaves from its offset. So do a page without pcsx-data, with PCSX off or answering as another group, a list in another shape, a count the pages do not make up or that moves between pages, a row with no id or name or with another positionUrl, and a board counting more than 1,000 postings (more than the reader walks, at 10 a page).
+- postedTs moves when the employer posts a job again (UKG's ten newest were all dated 2026-11-23, created between 2026-08-04 and 2026-11-23): it is the employer publishing it again, so it is the posted day; creationTs is when the requisition was made, which no board shows as a posting date, and it is never read.
+- Moved from type html, a board's postings keep their first-seen days where the board or the snapshots hold them: UKG's and Eightfold's careers pages listed /careers/job/\<id> under titles with the place and the department glued on (and, on Eightfold's own, 'Posted N days ago', so its html ids moved nightly). build_board keys an Eightfold posting address on its host and position id (ats.eightfold_posting_key), so carry_first_seen matches the company's posting on the previous board on that key. A snapshot in data/history keeps only an id hashed from the address and the place the html reader split off the card it read (render_fetch.split_location): no place, 'Remote', or the place, department and way of working glued, sometimes from inside the title on (UKG's 476 html rows: 157, 147 and 172). So each row carries the card the careers page drew, rebuilt from the feed (ats.eightfold_card: name, first place and ' + N more', department, 'Hybrid' or 'Remote'), and the posting is looked up under its address (ats.eightfold_posting_forms) with no place, the reader's place, 'Remote' and every tail of the card's last 8 words (ats.eightfold_html_places). Measured on the 103 open UKG and Eightfold postings read 2026-11-23 and 11-27: of the 63 a board or snapshot held earlier, 57 keep the earliest night held and none an earlier one; 3 whose card has changed since (a place added, a title edited) keep a later night (the earliest whose place still matches, if any), and 3 first seen on 08-18 to 08-22, whose snapshots predate ids that carry an address, keep a later night. Their opening ids are company and title, and a title the html scan glued a place onto is corrected, so those openings take the corrected title's id.
+- The four tenants measured ask for no token, cookie or CSRF value, and no bot wall met the crawler's own user agent.
+
+**Notes.**
+
+- Research of 2026-11-23: four companies on file use Eightfold, all type html and read as a JavaScript shell: UKG 251 open (many public-sector-adjacent sales roles), Curriculum Associates 59, Eightfold AI 43, Aventiv Technologies 20 (22 on 2026-11-27).
+- The feed is the career site's own backend: unauthenticated, robots-allowed, and not documented as public; Eightfold's terms of use were not read.
+
+<!-- live -->
+
+On file today: 4 companies (Aventiv Technologies, Eightfold AI, Qlik, UKG), 4 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -379,7 +502,7 @@ On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them w
 
 <!-- live -->
 
-On file today: 116 companies, 65 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+On file today: 127 companies, 78 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
 
 <!-- /live -->
 
@@ -409,7 +532,7 @@ On file today: 116 companies, 65 of them with roles. The last sweep (2026-11-22)
 
 <!-- live -->
 
-On file today: 6 companies (GUARDIAN RFID, Kaiden AI, MD Ally, TCARE, Inc., Tranquility AI, Upper Hand), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 7 companies (GUARDIAN RFID, Kaiden AI, MD Ally, Regrid, TCARE, Inc., Tranquility AI, Upper Hand), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -443,7 +566,39 @@ On file today: 6 companies (GUARDIAN RFID, Kaiden AI, MD Ally, TCARE, Inc., Tran
 
 <!-- live -->
 
-On file today: 3 companies (CentralSquare Technologies, EAB, Tribute Technology), 3 of them with roles. The last sweep (2026-11-22): 4 companies' own sites pointed to a board on it.
+On file today: 3 companies (CentralSquare Technologies, EAB, Tribute Technology), 2 of them with roles. The last sweep (2026-11-22): 4 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### IBM careers search
+
+`ibmcareers` · **read** · researched as build · reader `ats.fetch_ibmcareers` · no identity probe · measured 2026-11-29
+
+**How to spot it.** IBM's own careers search, https://www.ibm.com/careers/search: one company on one host, whose page asks one search API (https://www-api.ibm.com/search/api/v2, appId 'careers', scope 'careers2') for its rows. Not a platform other employers use, so the ref is that page's address and nothing else (ats.ibmcareers_ref) and the finder has no pattern for it: IBM is wired to it by hand, through the owner's queue. IBM is on file as type html, https://www.ibm.com/us-en/careers, which reads nothing. Hint: ibm.com.
+
+**How it publishes.** One POST of the site's own Elasticsearch-style body: appId, scopes, a bool query, aggs, size, sort [\_score desc, pageviews desc], lang 'zz', localeSelector {}, sm {query, lang} and the site's own \_source list. The answer is {took, timed_out, \_shards, hits: {total: {value, relation}, hits: [{\_index, \_id, \_score, \_source, sort}]}, aggregations}. What each field_keyword_NN is was read off the aggregation buckets (2026-11-29): \_05 the country, \_08 the professional area ('Sales' is one of twelve), \_17 how a role is worked ('Hybrid', 'Remote', blank), \_18 the level ('Professional', 'Internship', 'Entry Level'), \_19 a row's own place text ('City, US', 'No City, US', 'Multiple Cities'). The reader asks ONE search, the site's own filter: a bool filter of two terms, area 'Sales' and country 'United States', no keyword, at size 100 (the gateway answers 100 and refuses 300 and size 0 with HTTP 400), read whole in one answer: 32 postings on 2026-11-29, of 5,716 on the whole board (78 in Sales worldwide). A keyword search is not used: it matches a posting's body text ('account executive' counts 385, 60 of them in Sales). A title search of the seller phrases over the United States with the Sales area excluded counted 0, and the same search without the exclusion 12, all in Sales. A row: \_id (64 hex digits), title, url https://careers.ibm.com/careers/JobDetail?jobId=\<digits>, description (a 250-character excerpt ending '...', the same paragraph on every seller, not kept), language, field_keyword_08/\_17/\_18/\_19. No date, no pay, no employer.
+
+**Public link** (`build_board.board_url`). The careers search page, https://www.ibm.com/careers/search (build_board.board_url).
+
+**robots.txt.** Asked at every hop (ats.follow). www-api.ibm.com/robots.txt answers 200 with ibm.com's home page, 214,660 characters and no rules (allowed); careers.ibm.com/robots.txt answers 200 and allows /careers and /\*/careers, closing only the paths with a qtvc= query. Measured 2026-11-29.
+
+**Where it names its employer.** The feed states none, so there is no identity probe: the API and the board are IBM's own and the ref is the one page that asks it, so the host is the proof, and the only way to read it as somebody else's board is to wire the type to another company, which check 1 holds (ats.ibmcareers_off_site: the website on file is exactly https://www.ibm.com or https://ibm.com, its home page or one locale's root, never a page inside it, a unit's subdomain of its own such as research.ibm.com, plain http, a port or a login). Titles carrying ' - Confluent' or ' - Hashicorp' (IBM has acquired both; neither has a record on file) are IBM's own postings on IBM's own board.
+
+**Quirks.**
+
+- THE AD IS NOT READABLE BY THE CRAWLER. The feed's description is an excerpt, and the posting pages (careers.ibm.com, whose robots.txt names an Avature sitemap) answered one redirect to the /en_US/ form and then HTTP 202 with an empty text/html body to the crawler's own name on both postings asked (2026-11-29). jd is therefore "" on every row and nothing reads a posting page; the role review judges an IBM row by its title.
+- A posting redirects once: careers.ibm.com/careers/JobDetail?jobId=N answers a hop to /en_US/careers/JobDetail?jobId=N.
+- A search counting more than 100 raises, and so does one counting nothing (a renamed area would answer 0): Unknown, never nobody hiring.
+- The excerpts carry an encoding slip in the feed itself on some rows (an apostrophe as three characters); they are not kept.
+- A night is two reads (refresh.py, then build_board.py, each its own process): 2 searches a night and 2 fetches of www-api.ibm.com's robots.txt, which serves ibm.com's home page (214,660 characters, no rules), and one more request for the board's count whenever the door plans; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more).
+
+**Notes.**
+
+- The filter is proven by the answer: its aggregations must hold one bucket for the area and one for the country, each counting every row.
+
+<!-- live -->
+
+On file today: 1 company (IBM), 1 with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -470,7 +625,7 @@ On file today: 3 companies (CentralSquare Technologies, EAB, Tribute Technology)
 
 <!-- live -->
 
-On file today: 12 companies (BigBear.ai (Pangiam), Bruker Detection, Cotiviti, EBSCO Information Services, Fast Enterprises, Granicus, HERE Technologies, Hyland, IDEMIA, JAGGAER, Selux, ViaPath Technologies), 6 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 12 companies (BigBear.ai (Pangiam), Bruker Detection, Cotiviti, EBSCO Information Services, Fast Enterprises, Granicus, HERE Technologies, Hyland, IDEMIA, JAGGAER, Selux, ViaPath Technologies), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -496,7 +651,7 @@ On file today: 12 companies (BigBear.ai (Pangiam), Bruker Detection, Cotiviti, E
 
 <!-- live -->
 
-On file today: 21 companies, 4 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 27 companies, 5 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -521,7 +676,44 @@ On file today: 21 companies, 4 of them with roles. The last sweep (2026-11-22): 
 
 <!-- live -->
 
-On file today: no company. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 7 companies (Docusign Inc., EagleView, Ellucian, Intrado Life & Safety, MSA Safety, Quarterhill, SITA Information Networking Computing USA Inc.), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### JobScore
+
+`jobscore` · **read** · researched as build · reader `ats.fetch_jobscore` · identity probe `verify_boards._jobscore` · measured 2026-11-23, 2026-11-24
+
+**How to spot it.** A JobScore account's slug in one of three forms on a company's own page (find_site_boards): a link to the hosted board, its feed or a posting, under /careers/\<slug> or /jobs/\<slug> on careers., www., hire. or widgets.jobscore.com or the bare domain (the widget's own fallback link is one); the widget's iframe, widgets.jobscore.com/jobs/\<slug>/widget_iframe (Finalsite's careers page), and any other page of the widget's naming an account so (its widget.js); and the script loader, which builds '//careers.jobscore.com/jobs/' + c + '/widget.js' at run time and is handed the slug as the last argument of the call that closes its own function, })(document, 'script', '\<slug>') (ImageTrend's) - never a call after another function or another widget.js address. The ref is the slug AS SPELLED: JobScore minds the case of the path (2026-11-24: /jobs/Finalsite/feed.atom answered 404 and /jobs/finalsite/feed.atom is the board). discover_js reads the same three forms with the same guards, all but the loader's own parameter (its pattern's first group must be the slug). Hint: jobscore.com.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `jobscore-other`: Any other jobscore.com address (JobScore's own site and asset hosts, the 'Powered by JobScore' link www.jobscore.com/?utm_source=\<slug>, a page naming no slug): a platform we read, naming no board.
+- `jobscore-tenant`: A jobscore.com address that names an account or a job in a shape no board form reads: a slug run into an underscore under /careers/ or /jobs/ (on any jobscore.com host), the same paths on a jobscore.com host that is none of careers., www., hire. or widgets. (or the bare domain), and one job's apply link, /apply_flow/...?job_id=\<22 characters>, which robots.txt closes. Another account beside their board, or a job whose account it does not show: a doubt (blind review of 2026-11-24: as jobscore-other it was dropped beside the board, or a note on another page).
+
+**How it publishes.** One GET of https://careers.jobscore.com/jobs/\<slug>/feed.atom, the Atom feed the board's own hosted page links as rel=alternate: every opening in one answer, unpaged (8 of 8 and 14 of 14 rows against the hosted list, the same addresses, 2026-11-23). Read by name and by place with expat (a DOCTYPE or an ENTITY refused, the root Atom's \<feed>), and only this: the feed's \<title>, \<subtitle> and \<link>s, and of each \<entry> its \<title> (stripped: they come with trailing spaces), its one rel=alternate \<link> (a posting under /careers/\<slug>/jobs/[\<title slug>-]\<22-character id>, the tracking query ?ref=rss&sid=68 dropped; never the tag:jobscore.com/apply_url link, which points under /apply_flow/), its atom#location \<category> term (the employer's own words: 'Remote in Eagan, MN', '100% Remote in the U.S', 'Remote- LatAm'; no country is invented), its \<content type="html"> (the whole ad), and \<j:publicCompensation>, whose salaryMinimum and salaryMaximum count CENTS (5000000 is $50,000) and are published only where its own \<j:formatted> ('From $50,000 to $60,000 per year', kept as raw) prints the very figures, names no period but the block's \<j:interval> ('per year'; anything but 'per year', 'per month', 'per week', 'per day' or 'per hour' is no period) and no currency sign or code but the block's \<j:currencyCode> ('$' for the dollars; a block naming none is US dollars). Rows are one a posting id. No date: \<updated> moves on every edit and the day inside \<id> is the day the job was created, so neither is read and the board keeps its first-seen day; a posting page's JSON-LD datePosted is not read, flag or no flag. build_board.posting_id keys a JobScore posting on its address alone (ats.jobscore_posting_key), so a posting first read through the hosted list as type html keeps its id and its first-seen day under this reader; across a renamed account slug the first-seen day follows the 22-character job id (build_board.carry_first_seen). Read as a stream (ats.follow and \_one), capped as it arrives.
+
+**Public link** (`build_board.board_url`). The board's hosted list, https://careers.jobscore.com/careers/\<slug> (build_board.board_url and the desk's card): every opening, each linking its posting. Never the feed, which is for programs and names a hiring team. A ref that is no slug links the company's website.
+
+**robots.txt.** Asked at every hop (ats.\_page), and the feed answers in place, so any redirect - another host, another path, the feed again - is refused before it is asked anything. Measured 2026-11-23 and 11-24: careers.jobscore.com's robots.txt is 'User-agent: \*' with 'Disallow: /apply_flow/' and a Sitemap line, so the feed, the hosted list and the postings are allowed; every entry's apply_url link points under /apply_flow/ and is never followed. Only careers.jobscore.com is asked.
+
+**Where it names its employer.** Stated by the feed the reader reads, in two fields that must agree: its \<subtitle>, the bare name, and its \<title>, 'Careers at ' and the same name (ats.jobscore_name, verify_boards.\_jobscore): 'ImageTrend' and 'Finalsite', measured 2026-11-23 and 11-24; each given once (two subtitles, or two titles, state nobody). The feed is the whole board, so the name is the whole board's. Inside the wiring door's plan, and when a held board is accepted at the desk or by a ruling (ats.one_ask_a_board), the probe takes the answer the read had (ats.jobscore_kept): one request a feed. Never \<author>\<name> ('ImageTrend HR'), the slug or any person. A feed that does not name the slug's own hosted page as its alternate link is not read as this board. No website is read: the hosted page and each posting's JSON-LD state one, and neither is asked.
+
+**Quirks.**
+
+- A person's name on the rows: an \<entry> may carry \<j:hiringTeam>, hiring managers and recruiters each with a name, a job title, a LinkedIn address and a photo (23 people on ImageTrend's 8 entries, none on Finalsite's). The parser never keeps a character of it, and jobscore.com is in ats.NEVER_CACHED, so the feed is never written to data/http_cache.
+- Pay is in cents, and published only where the converted figures are the very ones \<j:formatted> prints, and the line names no other period and no other currency than the block's own: a block given twice, a field that does not read and a formatted line that disagrees in any of these are no pay from the block (the ad's text may still state one). A row the board lists outside the US whose block names no currency code states no pay.
+- No zero, because none is measured: no empty JobScore board was at hand, so a feed with no \<entry> raises - Unknown, never 'None found' - as do a feed that names another page than the slug's own as its alternate link, one that says it is one page of a longer one (a link rel first, last or current, any rel naming a next, a previous or an archive page, IANA's URI form of one included; a self link with a query; an OpenSearch total past its entries or a startIndex past the first), one holding an \<entry> anywhere but directly under \<feed>, an entry that does not read as a posting of this board, a feed over 16,000,000 bytes, anything that does not read as Atom (a challenge page) and any answer but a 200. A slug that is not there answers 404: gone.
+- The location is free text with no country field: 'Remote- LatAm' and 'Remote, India' read as abroad only by their words (roles.is_us), and '100% Remote in the U.S' is read as no country at all.
+- The slug is case-sensitive in JobScore's paths (2026-11-24: /jobs/Finalsite/feed.atom answered 404, /jobs/finalsite/feed.atom is the board), so the finder, the reader and the desk's link keep it as spelled; whether any account's slug holds a capital has not been measured.
+
+**Notes.**
+
+- The research of 2026-11-23 found two companies on file on JobScore: ImageTrend, read as a careers page (type html) at its hosted list, titles and links only, and Finalsite, whose careers page frames the widget, which no careers-page reader sees (no rows). Through the feed, 2026-11-24: ImageTrend 8 rows with place, pay and the ad; Finalsite 13 (14 the day before), one of them a plain SLED sales role. Neither record is rewired by the reader's work: that is the wiring door's, after review.
+
+<!-- live -->
+
+On file today: 2 companies (Finalsite, ImageTrend), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -534,8 +726,8 @@ On file today: no company. The last sweep (2026-11-22): 0 companies' own sites p
 **Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
 
 - `jobvite-joblink`: A link to ONE job, app.jobvite.com/j?cj=\<id>, whose account the link does not show; robots.txt closes its /j/ hop, so the slug cannot be learned from it (INRIX's).
-- `jobvite-other`: Any other jobvite.com address, such as the embed loader jobs.jobvite.com/\_\_assets\_\_/scripts/careersite/public/iframe.js (NinjaOne's page serves only that, with no slug in its HTML).
-- `jobvite-tenant`: An address naming a Jobvite account (a company code, c= or ci=, on app. or hire.jobvite.com: its CompanyJobs pages and talent network) but no career site this door can read: another account beside their board, and a doubt.
+- `jobvite-other`: Any other jobvite.com address, one naming no career site's slug and no account, such as the embed loader jobs.jobvite.com/\_\_assets\_\_/scripts/careersite/public/iframe.js (NinjaOne's page serves only that, with no slug in its HTML).
+- `jobvite-tenant`: An address naming a Jobvite account (a company code, c= or ci=, on app. or hire.jobvite.com, in any path: its CompanyJobs pages, its talent network, its widget and any other page there) where this door does not read it as the account's own board: beside a jobs.jobvite.com career site their site names (another account beside their board, and a doubt), on hire.jobvite.com, or in a path or a shape the jobvitefeed board does not read (CompanyJobs/Apply.aspx?c=, an \_\_assets\_\_ page's ci=, an id not in Jobvite's shape: these were jobvite-other, and beside the widget its furniture, until review 12's verifier, 2026-11-23). On app.jobvite.com, with no career site named anywhere on their site, the address in one of the feed's shapes is a jobvitefeed board.
 
 **How it publishes.** The career site's list page, server-rendered with every opening on it: GET https://jobs.jobvite.com/\<slug>/jobs, one row per opening (\<td class="jv-job-list-name"> with its /\<slug>/job/\<id> link, and its location cell), grouped under category headings. An embedded board's list and postings send a browser on to the employer's own careers page; asked with nl=1&fr=false they answer themselves. The ad and any stated pay are each posting's schema.org block, read from the posting itself (behind FETCH_DETAILS). No paging seen.
 
@@ -549,20 +741,56 @@ On file today: no company. The last sweep (2026-11-22): 0 companies' own sites p
 
 - JOBVITE'S TENANTS SHARE ONE HOST AND DIFFER BY PATH: every read is held to jobs.jobvite.com/\<slug>/ before the hop is asked anything, a path that does not say plainly which career site it is ('..', escapes, backslashes) is refused, and a row is read only under the slug asked (blind reviews, 2026-11-22).
 - A dead slug is sent to search.jobvite.com (?invalid=1): an error, never a zero. A list with no rows is an error too, until a real empty board has been read.
-- The XML feed beside it (app.jobvite.com/CompanyJobs/Xml.aspx?c=\<company code>) is not read: it names each job's hiring manager, and its host answered 429 (Retry-After 30) to a second ask.
+- The XML feed beside it (app.jobvite.com/CompanyJobs/Xml.aspx?c=\<company code>) is not read by this reader: it is the type jobvitefeed, read for an account whose site names no career site (Tyler's), by its company id.
 - A posting's own block names its job by identifier (the job's id, measured 2026-11-22 on Gigamon's postings); only the node that is this posting gives a row its ad and its pay.
 - A job open in several places shows only 'N Locations' on the list (Uplight's '2 Locations').
-- discover_ats.MARKERS still files jobs.jobvite.com/\<slug> as type html.
+- Discovery (discover_ats.FINDER_KINDS) names it with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed jobs.jobvite.com/\<slug> as type html.
 
 **Notes.**
 
-- The research said build, reading the HTML list nightly and the XML feed as paced enrichment for descriptions (and Tyler's pay); the reader was built on the list alone and does not read the feed, which names hiring managers and rate-limits. The code is what runs.
+- The research said build, reading the HTML list nightly and the XML feed as paced enrichment for descriptions (and Tyler's pay); this reader was built on the list alone, and the feed got a reader of its own, jobvitefeed (2026-11-23), for an account with no career site to read. The code is what runs.
 - The research proposed believing the title when ONE posting's JSON-LD agrees with it; the probe asks every posting, up to 40, after a blind review found one posting standing for a board (2026-11-22). The code is what runs.
 - The research counted Gigamon's board at 21 on 2026-11-19; the reader's own note says 22, measured 2026-11-21.
 
 <!-- live -->
 
-On file today: 3 companies (Gigamon, Ookla, Uplight), 2 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 5 companies (Absolute Software, Gigamon, Ookla, OverDrive, Uplight), 4 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### Jobvite (an account's XML feed)
+
+`jobvitefeed` · **read** · researched as build · reader `ats.fetch_jobvitefeed` · identity probe `verify_boards._jobvitefeed` · measured 2026-11-20, 2026-11-23
+
+**How to spot it.** An address on app.jobvite.com that names a Jobvite account by its company id, on a page of the company's own site that names no jobs.jobvite.com career site (find_site_boards): the widget's script, /\_\_assets\_\_/scripts/.../JV.getTPWidget.js?...ci=\<id>, its frame, /TalentNetwork/widget/widgetContainerV2.html?...ci=\<id>, a talent network link (/TalentNetwork/...?c=\<id>), or a CompanyJobs page (/CompanyJobs/Careers.aspx, Job.aspx or Xml.aspx ?...c=\<id>), each Tyler's shape on 2026-11-23. The id is the ref: 'q', four letters or digits, 'fw' and one more (q6NaVfwI). Where their site names a jobs.jobvite.com career site, that is the candidate and these addresses are jobvite-tenant, as before. An account named in any other path there, or by an id in no shape this reads, is jobvite-tenant, a doubt. Beside the account, on the widget's own page, its furniture is only what the widget loads beside itself: an address on app.jobvite.com naming no account or job and holding no other Jobvite address, read whole (find_site_boards.jobvite_widget_asset). A jobs.jobvite.com career site's loader or frame there (jobvite-other, naming no slug) stays a doubt, and so does any address it sits in (blind review 12 and its verifier, 2026-11-23). Hint: jobvite.com.
+
+**How it publishes.** One GET of https://app.jobvite.com/CompanyJobs/Xml.aspx?c=\<id>: XML, every job of the account in one answer, with no paging and no total (Tyler's on 2026-11-23: 2,119,266 characters, 266 rows). A \<result> of \<job>s, each with id, title, requisitionid, category, jobtype, location ('City, ST, Country'), date (M/D/YYYY), detail-url and apply-url (CDATA, http), description (the whole ad, as escaped HTML), briefdescription, and the fields the account adds (Tyler's: company_x0020_name, hiring_x0020_manager, agency_x0020_access, and salarymin, salarymax, salarycurrency and salaryfrequency on 213 rows). A job open in several places is a parent row and one row per other place (parentId, 139 of Tyler's 266), so one row per job is read, the copies' places joined to the parent's: 127 jobs. The ad is in the same answer.
+
+**Public link** (`build_board.board_url`). https://app.jobvite.com/CompanyJobs/Careers.aspx?c=\<id>, Jobvite's own careers page for the account (robots.txt allows it; nobody here has opened it yet), never the feed. Each row links its own job page, the feed's detail-url as https.
+
+**robots.txt.** Asked, and no redirect followed: the feed answers in place, so a hop anywhere, back to the feed's own address included, is refused before it is asked (blind review 12, 2026-11-23). Measured 2026-11-19..21 and 2026-11-23: app.jobvite.com allows /CompanyJobs/ (the feed, Job.aspx, Careers.aspx) and closes /j/, /Jobs/, /API/, /Careers/ and /Widget/. It answered 429 (Retry-After 30) to a second feed asked a second after the first, so its gate holds requests 30 seconds apart (ats.JOBVITE_FEED_PAUSE), and nothing it answers is cached (ats.NEVER_CACHED).
+
+**Where it names its employer.** Only in the feed's own fields, and the feed is the whole board in one answer, so verify_boards.\_jobvitefeed believes a name the feed states on EVERY row: \<company> where any row fills it (and then it must be the same on every row), else the custom company-name field, company_x0020_name, present and the same on every row. A field empty or missing on one row states nothing; rows that disagree, or a company-name field naming another name beside \<company>, are two names stated, which proven() refuses. Measured: Tyler's feed has no \<company> and 'Tyler Technologies' in company_x0020_name on 266 of 266 rows; Absolute's \<company> is 'Absolute Security' on 18 of 18; Gigamon's \<company> is empty on 26 of 26, so it states nothing (2026-11-20).
+
+**Quirks.**
+
+- A PERSON'S NAME ON EVERY ROW: hiring_x0020_manager names one on all of Tyler's 266 rows (and Absolute's 18 and Gigamon's 26). The reader keeps the fields it uses by name (ats.\_JVX_FIELDS) and drops every other field's text as it parses, so no person's name reaches a row, a note, stderr, the probe's answer or a cache.
+- Parsed as XML by expat: a DOCTYPE or an ENTITY declaration is refused before anything it declares is read; a feed cut short, one that is not a \<result> of \<job>s, one listing no job and one over 32,000,000 bytes are errors, never a zero or part of a board; more than 2 rows that do not read as a job of the account (no id, no title, a job page of another account) are an error too.
+- One row per job: a parent and its per-location copies (parentId), grouped whatever their order. The parent gives the row its title, date, job page, category, pay and ad; each copy adds its place, once.
+- A company id nobody holds is sent 302 to app.jobvite.com/Recruiting/Home.aspx and on to Jobvite's own site (research, 2026-11-20): every hop off the feed's address is refused before it is asked, so it is an error, never a zero.
+- posted is the row's \<date>, M/D/YYYY. The research found it is not always the posting's own datePosted (Absolute's oFV3AfwX: 11/4/2026 in its feed, 2026-11-02 on its posting, and 11 of its 18 rows share 10/19/2026).
+- Pay only from the row's own salary fields: the ISO code out of 'US Dollar (USD US$)', a period only from Annually, Annual, Yearly, Monthly, Weekly, Daily or Hourly (Bi-Weekly is not a week), cents kept (20.00-22.50 is not 20-22), and a figure that does not read publishes no pay. On a row listed outside the US, a currency naming no code publishes no pay either: the site reads a block with none as US dollars (blind review 12, 2026-11-23).
+- The ad (description, in the same answer) is always each row's jd, flag or no flag: it costs no request, and a board that hands the description over in its list response is always read (ats.FETCH_DETAILS). Behind the flag, as first built on 2026-11-23, the nightly would have published 41 of Tyler's jobs as 'We could not read this posting' with the ad in hand.
+
+**Notes.**
+
+- Not the type jobvite: a slug names a career site and a company id an account, and nothing on a page ties one to the other. A board on file as one is not known to be the same board as one found as the other.
+- The research of 2026-11-20 proposed reading the career site's HTML nightly and the feed only as paced enrichment, never storing its hiring-manager field; the feed is read as a board of its own where the account's site names no career site. The code is what runs.
+- hire.jobvite.com's CompanyJobs pages name an account by c= too; no site measured here uses one, so the finder leaves them a jobvite-tenant doubt.
+
+<!-- live -->
+
+On file today: 1 company (Tyler Technologies), 1 with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -593,36 +821,38 @@ On file today: 3 companies (Gigamon, Ookla, Uplight), 2 of them with roles. The 
 
 <!-- live -->
 
-On file today: 42 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 46 companies, 20 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
 ### Oracle Recruiting Cloud
 
-`oracle` · **read** · reader `ats.fetch_oracle` · no identity probe · measured unknown
+`oracle` · **read** · reader `ats.fetch_oracle` · identity probe `verify_boards._oracle` · measured 2026-11-29
 
-**How to spot it.** \<x>.fa.\<y>.oraclecloud.com. Discovery (discover_ats.MARKERS) files the host as type oracle, the host being the ref. find_site_boards does not take it as a board: fetch_oracle reads site CX_1 only, so a tenant with a named site cannot be read, and the finder tallies the host under elsewhere as 'oraclecloud' until it can.
+**How to spot it.** \<x>.fa.\<y>.oraclecloud.com. A company's own careers site can sit on its own domain and state the REST host and the site number in its page's \<base> (data-apibaseurl, data-sitenumber: Oracle's own, careers.oracle.com, states eeho.fa.us2.oraclecloud.com and CX_45001). The ref is '\<host>|\<site number>' (ats.oracle_ref); discovery (discover_ats.MARKERS) matches the host and files no board for it (a link names a host and never a site number), and a bare host, which reads as the site CX_1 the first reader always asked, is legacy that no door writes (ats.oracle_written). find_site_boards does not take it as a board, and the finder tallies the host under elsewhere as 'oraclecloud' until it can read a site number off a page: a tenant's address can name its site by a name that is not its number (.../sites/\<name> beside a number CX\_\<n>), so a number is never read out of an address.
 
 **Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
 
 - `oraclecloud`: An Oracle Recruiting Cloud host (\<x>.fa.\<y>.oraclecloud.com). It is in neither TENANT_FORMS nor \_NO_BOARD_IN_IT, so the finder's summary counts it under 'no reader for', although fetch_oracle exists.
 
-**How it publishes.** JSON: \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&finder=findReqs;siteNumber=CX_1 -> items[].requisitionList[] with Title, PrimaryLocation, Id and ShortDescription or ExternalDescriptionStr. One reply, never paged.
+**How it publishes.** JSON: \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true[&expand=requisitionList]&finder=findReqs;siteNumber=\<n>,limit=\<k>,offset=0[,selectedCategoriesFacet=\<id>],sortBy=POSTING_DATES_DESC -> items[0], the search's descriptor (SiteNumber, Offset, Limit, TotalJobsCount, SelectedCategoriesFacet, categoriesFacet and the other facets, each capped at 18 entries) with requisitionList[] when expanded (Id, Title, PostedDate, PrimaryLocation, PrimaryLocationCountry, ShortDescriptionStr, secondaryLocations[]). ORC answers at most 200 rows to any larger limit and says so nowhere (limit=700 answered 200 rows of 666 and echoed 700), so TotalJobsCount is what shows an answer short. The keyword matches any text of a job, not its title ('account executive' counted 666 of Oracle's 2,880), so the reader asks the site's own sales filter instead: its categories. One unfiltered answer lists them; each whose name carries the whole word 'sales' (Oracle's 'Sales', 145 jobs, and 'Pre Sales', 72, on 2026-11-29) is asked once, whole, and a search counting more than 200 raises. The ad is the detail resource, \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&finder=ById;Id="\<id>",siteNumber=\<n>, one request a posting behind FETCH_DETAILS: ExternalDescriptionStr, ExternalResponsibilitiesStr and ExternalQualificationsStr (the last states the pay), and nothing else of it - it carries a contact and a hiring manager's fields (null on the one read).
 
-**Public link** (`build_board.board_url`). board_url links the ref when it is a full address, else the company's website.
+**Public link** (`build_board.board_url`). The candidate site's own page, https://\<host>/hcmUI/CandidateExperience/en/sites/\<site number> (build_board.board_url; the desk's card opens the same); a bare host is the old form, the site CX_1. A posting is \<that>/job/\<Id>, which answered 200 and drew that posting's own og:title on 2026-11-29.
 
-**robots.txt.** Not asked: read through ats.\_get. Not measured.
+**robots.txt.** Asked at every hop through ats.follow for every request (ats.\_ora_take: the answers and the page alike, never ats.\_get). eeho.fa.us2.oraclecloud.com has no robots.txt (404: allowed, measured 2026-11-29; careers.oracle.com's answered 404 on the owner's read the same day, and no request of this reader goes to it). The posting pages carry a robots meta tag of noindex, nofollow, and the reader reads no page of a posting.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for oracle'.
+**Where it names its employer.** verify_boards.\_oracle reads the candidate site's own page once: its og:site_name ('Oracle'), agreeing with its \<title> ('Oracle'), the page held to the ref first (its one \<base> must state the very site number and host the ref carries), and the site's own count of jobs for n. The feed states no employer: LegalEmployer, BusinessUnit, Department and Organization are null on every row and the organizations facet reads an internal label.
 
 **Quirks.**
 
-- UNVERIFIED: no company on file used the type when the reader was written, so nothing live was probed, and an empty Oracle description is not 'this tenant publishes no descriptions'.
-- Its size cannot be asked (the reader takes one reply and never pages: wire_found.PARTIAL), so the wiring door skips every Oracle find; whether Oracle finds are worth a way to ask is the owner's to settle.
+- The category list is the site's top 18: Oracle's categories summed to 2,877 of its 2,880 jobs, so a tiny sales category could be left off it, and a seller filed under a category whose name lacks 'sales' is not read. Of Oracle's 145 'Sales' jobs, 111 are a seller's by roles.giant_keeps (87 in the US), and the 36 seller titles among the first 200 'account executive' keyword hits were all in 'Sales'; 'Pre Sales' held none.
+- A tenant can link its site by a name that is not its number (a site on file is linked as .../sites/\<name>), so the ref carries the number and the reader never derives one from an address.
+- Every request of a read: one unfiltered answer, one search a sales category (at most 4), and under FETCH_DETAILS one detail a row (at most 300). Oracle: a read is 4 requests (3 on the site and robots.txt) and 217 rows, and a night is two reads - refresh.py for the card's status, then build_board.py for its postings, each a process of its own that asks robots.txt for itself - so 8 requests a night, 6 on the site and 2 for robots.txt; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more).
+- The door asks the site's unfiltered count (add_company.board_total) before it reads, again inside the read and a third time in the identity probe: three small requests of one answer, 6 requests a plan with the two category searches and the page.
 
 <!-- live -->
 
-On file today: no company. The last sweep (2026-11-22): did not meet it.
+On file today: 1 company (Oracle), 1 with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -651,7 +881,55 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- live -->
 
-On file today: 41 companies, 11 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### Phenom
+
+`phenom` · **read** · researched as build · reader `ats.fetch_phenom` · identity probe `verify_boards._phenom` · measured 2026-11-23, 2026-11-27, 2026-11-28
+
+**Why build.** Read since 2026-11-27 (ats.fetch_phenom); each search read whole through the site's own API since 2026-11-28. The research (2026-11-23) measured six companies on file whose careers address is a Phenom site on their own domain - Conduent (430 open by its own count), Fiserv (411), Snowflake (381), Adobe (256), Qualtrics (177) and WEX (86) - all of them type html, reading 0 to 10 rows, because a Phenom page draws its rows from JSON it carries and none of its titles is in its markup. Every page answered the crawler's own name with 200, no token and no bot wall, and the site states its employer on the employer's own host, which Oracle HCM and Workday, the systems behind four of the six, never do. Live SLED sales roles are on them (Conduent's 'Senior Sales Executive - State & Local Government', Qualtrics' 'Account Executive - SLG').
+
+**How to spot it.** A page of the company's own that IS a Phenom site: its script carries the inline object var phApp = phApp || {...}, whose baseUrl is the board's ref, https://\<host>[/\<prefix>]/\<cc>/\<lang>/ (careers.conduent.com/us/en/, www.qualtrics.com/careers/us/en/), read with raw_decode (ats.phenom_app); refNum names the tenant (COJCONUS, QUALUS). Failing that, a link, frame or redirect to \<baseUrl>search-results (ending its path segment), \<baseUrl>job/\<jobId> (a jobId with a digit, as every one measured has) or \<baseUrl>c/\<slug>-jobs (as all six sites name their categories) on a host of the company's own registrable domain (find_site_boards.phenom_sites) - no looser: a store's /us/en/c/radios, a support article's /us/en/job/how-to-reset and a site search's search-results.html are no board (blind review of 2026-11-27). A row's applyUrl is never the board: it is the system behind the site, and the page's rows are cut out before anything is tallied (find_site_boards.phenom_unrowed). The wiring door holds the board's host to the website on file (ats.phenom_on_site), at the plan and again at the write: the website's domain or a host under it, its words saying which half failed (ats.phenom_off_site). Hint: the phApp object; phenompeople.com is a supporting mark only.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `phenom-other`: Any phenompeople.com address: the CareerConnectResources scripts and pictures cdn.phenompeople.com serves every Phenom site. A platform we read, naming no board; beside a Phenom board it is that board's furniture.
+
+**How it publishes.** Server-drawn HTML pages on the employer's own host, the rows as JSON in the page: phApp.ddo.eagerLoadRefineSearch = {status, hits (the rows on this page), totalHits (the search's), data: {jobs[], keywords (the search, echoed)}}, ten rows a page, 95 to 240 KB a page, no ETag or Last-Modified; and the page's own JSON API, POST \<phApp.widgetApiEndpoint> (https://\<host>[/\<prefix>]/widgets) with Phenom's refineSearch body, which answers a whole search in one request: {refineSearch: {status, hits, totalHits, data: {jobs[], aggregations, ...}, eid: {query, searchType, ...}}}, no keywords echo, 0.3 to 1.4 MB. The reader reads the unfiltered page \<baseUrl>search-results once - the whole locale board's totalHits (ats.phenom_total), its name, which place its cards show, and every value the API is asked with: its refNum, the pageId it is last given inline, its facets (siteConfig's enabledFacets where it answered, its search's aggregations' fields only where it answered an error), locale, country, deviceType and siteType (ats.phenom_api) - then POSTs its two searches, 'account executive' and 'sales' (fetch_workday's), each from 0 with size 600 and sortBy '' (ats.phenom_body), and reads an answer only whole (ats.phenom_answer). A row: title, jobId, jobSeqNo (the posting's own id), location / cityStateCountry, locationName, city, state, country, address, multi_location[], dateCreated, postedDate, descriptionTeaser (an ML-written summary, never read), applyUrl (never read). A posting's page, \<baseUrl>job/\<jobId or jobSeqNo>/\<slug>, carries the whole ad at ddo.jobDetail.data.job.description, read only behind FETCH_DETAILS and only where that page answers as that very posting (its jobId and jobSeqNo).
+
+**Public link** (`build_board.board_url`). The site's own search page, \<baseUrl>search-results (build_board.board_url; the desk's card opens the same).
+
+**robots.txt.** Asked at every hop through ats.follow, for a page (ats.\_ph_read) and for a POST to the API alike (ats.\_ph_post: both through ats.\_ph_take, never ats.\_post_json, which asks none); the stock Phenom file (User-agent \* only) closes \*/apply, \*/jobcart, \*/px-widgets, \*/chatbot and the like, and allows search-results, keyword search, paging, postings, the locale sitemap and the API at /widgets on every host measured. careers.fiserv.com gives Disallow: / to 22 named aggregator and scraper agents and leaves the \* group, which this crawler falls under, Phenom's stock rules. www.qualtrics.com's own 30 KB file closes /phenom/ (its staging site) and /search/, and nothing under /careers/, where its API is (/careers/widgets). Measured 2026-11-23; re-read 2026-11-27 on careers.wexinc.com, careers.conduent.com and www.qualtrics.com, and 2026-11-28 on careers.snowflake.com, www.qualtrics.com, careers.fiserv.com and careers.conduent.com.
+
+**Where it names its employer.** verify_boards.\_phenom reads the unfiltered search page once: its og:site_name ('Conduent', 'Qualtrics', 'WEX', 'Fiserv', 'Adobe'), agreeing with its \<title> where that is in a shape measured ('Search results | Find available job openings at X', 'Jobs at X', 'Job Openings at X', 'X Job Openings: Search Results', 'Job Search | Explore Careers at X'); with no og:site_name (Snowflake's search page) the title alone, and with neither, nothing. Never a row's or a posting's client (Conduent's rows name the end clients it serves), never a posting's companyName (a subsidiary's legal name, 'Conduent Commercial Solutions, LLC'), refNum, the host or twitter:site (WEX's reads '@Lychee shadow'). n is the page's totalHits, the whole locale board's postings - the size gate's number too, from the same one read - and it must hold what the reader reads of the board: postings read past it (a page in the zero shape, or counting fewer) say it is not the board's size, the read raises, and the door skips the board unreadable rather than wire it on that count (blind review of 2026-11-28).
+
+**Quirks.**
+
+- A ten-row search page is ranked otherwise than the whole result (Snowflake's page 1 held the whole read's first ten in another order, Qualtrics' not even the same ten), so a walk of offset pages cuts through rows of tied score and comes up short: on 2026-11-28 Qualtrics' 'account executive' counted 148 and its pages gave 140, Snowflake's 338 and 318, Fiserv's 196 and 192. A sort is no cure (sortBy sorts on a date cut to the day; 23 of Snowflake's 33 page boundaries fell inside a tie). The page's own API answered every search whole in one request (hits = totalHits = rows = distinct jobSeqNo on all nine answers measured; a repeat the same 338 in the same order), so rows come from it and never from pages.
+- Every value the API is asked with is the site's own page's, never guessed and never another site's: the endpoint held to the site's own host and prefix (www.qualtrics.com/careers/widgets, never the host root), refNum in its own form, the locale and country the baseUrl's, pageId as last given inline ('page11' becomes 'page11-ds' on Snowflake and Qualtrics, 'page20' 'page20-ds' on Conduent; Fiserv's is given as 'page23'), every inline assignment found whatever its shape and the last held to the one measured, phApp.pageId = '\<id>' in double quotes (phApp's own only where none is given), and the facets siteConfig's enabledFacets where siteConfig answered - and only where it answered an error object instead (Fiserv's search page, 2026-11-28) its search's aggregations' fields. A page stating one of them in no measured shape (a last pageId in another shape, an enabledFacets odd, empty or missing, a field in no measured form, a siteConfig that is neither) fails the read before anything is POSTed, nothing falls back to another (blind review of 2026-11-28), and never the size or the name.
+- An answer is read only whole: status 200, hits its rows, totalHits its distinct postings by jobSeqNo, eid.query the term sent (the API echoes no data.keywords; eid.searchType is 'keyword', and 'allJobs' for an empty search), totalHits within 600 - a search counting more raises, never read in part - and every row this site's tenant's, its jobSeqNo beginning with the refNum the page states (all 2,308 rows of the nine answers measured, and Conduent's 62 postings: the answer names no baseUrl, so this is what ties it to the site whose page named the employer; blind review of 2026-11-28). Each refusal says why first and where last. One answer is one snapshot: the offset drift a walk could not see (a posting closing mid-walk shifting the offsets) is gone with the walk.
+- Snowflake counts postings, not jobIds: 8 of its jobIds in 'account executive' carried two postings each on 2026-11-28 (one in Madrid and one in Milano; 'Senior Solution Engineer - Acquisition' and '- Expansion'), each its own jobSeqNo, and its board held 385 postings under 376 jobIds. Rows are keyed and deduplicated by jobSeqNo, and totalHits counts postings.
+- A row's address names that one posting (ats.phenom_address_id): where its jobSeqNo is its jobId's own and nothing more - the site's refNum, the jobId's letters and digits, its siteType and its locale, as every row read on Conduent, Qualtrics, Fiserv and WEX is - baseUrl + job/ + jobId + / + the title with every run of non-alphanumerics a '-': the form the board holds (Conduent's and Adobe's rows), the canonical and og:url of Conduent's and Qualtrics' postings and what Conduent's sitemap lists; on Fiserv the form its siteConfig urlMap names, and a page that answers as that very posting, though Fiserv's canonical writes the jobSeqNo (2026-11-28). Where the jobSeqNo carries more (Snowflake's every row, a posting's own suffix), baseUrl + job/ + jobSeqNo + / + the slug: Snowflake's canonical and og:url (2026-11-28), and the only address naming one posting of a jobId that has two. The page's own phApp.urlMap reads job/:jobSeqNo/:title on every site and is no guide to either.
+- s=1 silently drops the keyword on a search page: Qualtrics ?keywords=sales&from=10&s=1 answered keywords '' and its whole board (177). The reader asks no search page but the unfiltered one, and its API's answer states the search it answered (eid.query).
+- 'account executive' is no phrase search: WEX answered 65 of its 86 postings to it and Qualtrics 149 of 177 (2026-11-27), and Conduent's two searches came to 62 postings (2026-11-28).
+- A search with nothing in it answers status 200, hits 0, totalHits 0, jobs [] and its term stated: the one shape read as a zero.
+- postedDate can be a mass refresh (all 50 Qualtrics rows read 2026-11-20T18:08:59; 127 of 148 on 2026-11-28) and a posting's JSON-LD datePosted is rewritten daily: posted is dateCreated, or the earlier of it and postedDate.
+- People: Snowflake's rows carry hiringManagerName, and Qualtrics' postings recruiterNames, coordinatorDetails and sourcerDetails. None is read, no Phenom page or answer is written to the HTTP cache (ats.\_ph_take asks by ats.\_one or ats.\_ph_send, which keep nothing), and each is read as a stream refused past PHENOM_PAGE_MAX bytes as it arrives.
+- WEX's every row reads location 'Remote, Maine, United States of America', city 'Remote', state 'Maine' and address 'Remote Address, Remote, ME 99999': a placeholder. Its own places are in locationName ('US - Remote', 'Portland, ME | Boston, MA'), the field its page's jobwidgetsettings names for its cards (Fiserv's names location and multi_location; the other four name none). The place is what a site's cards show (ats.phenom_place), and a state beside a city naming no place, or in a placeholder address, makes no office (blind review of 2026-11-27).
+- Each /\<cc>/\<lang>/ is one locale's board and its count is that locale's (Conduent lists ten locale sitemaps).
+
+**Notes.**
+
+- Phenom fronts another system: Oracle HCM (Conduent), Workday (WEX, Fiserv, Adobe), Greenhouse (Qualtrics), Ashby (Snowflake). Four sit on systems the crawl already reads, so a company keeps one board; Snowflake's Ashby board was not checked.
+- The posting's ad states its pay as text (Conduent's '$38,400 - $48,000', Qualtrics' Pay Transparency Range) and salary.parse read none from either measured ad (2026-11-27): the pay parser's to weigh, not the reader's.
+- The refineSearch body is Phenom's shape as known, filled with each page's own values; it is not copied from the page's script (on the CDN, not asked), and which fields are required was not tested by leaving any out. It was accepted on Snowflake, Qualtrics, Fiserv and Conduent with no cookie or CSRF token (siteConfig's tokenConfiguredTenants, where it answered, names none of them). If Phenom changes it, the answer's shape guards raise: nothing reads as a zero.
+- Requests a night: the unfiltered page and one POST a search - three a site, and one more a posting under FETCH_DETAILS - where the walk took ceil(hits / 10) pages a search (Snowflake 34 + 19, Qualtrics 15 + 11, Fiserv 20 + 18, Conduent 5 + 4).
+
+<!-- live -->
+
+On file today: 5 companies (Adobe, Conduent, Fiserv, Qualtrics, Snowflake), 5 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -680,7 +958,7 @@ On file today: 41 companies, 11 of them with roles. The last sweep (2026-11-22):
 - reporting_to names a hiring manager on some rows and is never read; the RSS body repeats it as 'Reporting To', so the ad comes from the JSON fields.
 - A dates feed that will not read costs the dates, never the board.
 - The widget form \<div data-pinpoint-subdomain="\<slug>"> (Democracy Works' careers page) carries no pinpointhq.com host, so the finder's markup patterns miss it; the host appears only in a rendered page's request to the feed.
-- discover_ats.MARKERS still files \<label>.pinpointhq.com as type html.
+- Discovery (discover_ats.FINDER_KINDS) names it with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed \<label>.pinpointhq.com as type html.
 
 **Notes.**
 
@@ -688,7 +966,7 @@ On file today: 41 companies, 11 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 4 companies (CARTO, Clearview AI, Eptura, Pathify), 2 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
+On file today: 5 companies (CARTO, Clearview AI, Democracy Works, Eptura, Pathify), 3 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -740,7 +1018,7 @@ On file today: 5 companies (Amilia, Cyclomedia, Greyparrot, Sensys Gatso Group, 
 
 <!-- live -->
 
-On file today: 38 companies, 16 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 42 companies, 18 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -780,7 +1058,7 @@ On file today: 38 companies, 16 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 1 company (Gainwell Technologies), 0 with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 6 companies (Aurigo Software, Esri Canada, Gainwell Technologies, Landis+Gyr, Octave, Vaisala), 5 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -805,7 +1083,7 @@ On file today: 1 company (Gainwell Technologies), 0 with roles. The last sweep (
 
 <!-- live -->
 
-On file today: 4 companies (Dimonoff, IFS (Ultimo), Skyward, Xplor Recreation), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 6 companies (Dimonoff, IFS (Ultimo), Nearmap, Skyward, Turnitin, Xplor Recreation), 3 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -832,7 +1110,7 @@ On file today: 4 companies (Dimonoff, IFS (Ultimo), Skyward, Xplor Recreation), 
 - ON A DOMAIN OF THEIR OWN THE HOST CANNOT VOUCH FOR THE VENDOR, so the body must: a JSON Feed whose feed_url is on the host asked and whose every item carries \_jobposting.
 - An empty feed on a company's own domain is a zero only when the answer's Content-Security-Policy names app(.na).teamtailor.com as the page allowed to frame the site; otherwise 'the zero is not known'. The header is kept with a cached body (ats.KEPT_HEADERS), because a 304 replay without it read Heimdall Power's empty board as not known (2026-11-22).
 - addressRegion was null on every US posting read, so a US row gets a city and a country and no state.
-- The older discovery patterns read fonrochelightingamerica.na.teamtailor.com as the slug 'na' (discover_js) or the host na.teamtailor.com (discover_ats); find_site_boards keeps the region, and discover_ats.MARKERS still files \<label>.teamtailor.com as type html.
+- discover_js reads fonrochelightingamerica.na.teamtailor.com as the slug 'na'; find_site_boards keeps the region, and so does discovery, which (discover_ats.FINDER_KINDS) names the site with the finder's own reader and refs and hands it to the wiring door; until December 2026 discover_ats.MARKERS filed \<label>.teamtailor.com as type html.
 - Feeds carry evergreen talent-pool posts that are not openings (Copenhagen Optimization's 'Talent Pool - Consultancy CPH').
 - Widget-only embeds (greehill's) are not read: reaching them would mean lifting a key from someone's page.
 
@@ -842,7 +1120,90 @@ On file today: 4 companies (Dimonoff, IFS (Ultimo), Skyward, Xplor Recreation), 
 
 <!-- live -->
 
-On file today: 6 companies (AM, Fonroche Lighting America, iLOQ, Powerfleet, Transit, VODA.ai), 5 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
+On file today: 12 companies (AM, Copenhagen Optimization, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, NIRA Dynamics, Powerfleet, Transit, VODA.ai), 4 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
+
+<!-- /live -->
+
+### Trakstar Hire (formerly Recruiterbox)
+
+`trakstar` · **read** · researched as build · reader `ats.fetch_trakstar` · identity probe `verify_boards._trakstar` · measured 2026-11-19..2026-11-21, 2026-12-02
+
+**Why build.** Every tenant serves a public RSS 2.0 feed of the whole board that its own page links ('Jobs RSS Feed') and robots.txt allows: one request a company, with title, link, the full ad, pubDate and city, state and country as fields. The feed names the employer by the display name it set, which equalled the name on file on all four boards read, and a made-up slug answers a clean 404 on its own host, so a dead board cannot pass as an empty one. The payoff today is small: 4 companies, 11 postings, none of them a sales title.
+
+**How to spot it.** Tenants live at \<slug>.hire.trakstar.com; the old name's \<slug>.recruiterbox.com sends a browser on to it (the research of 2026-11-19..21, not measured again). The finder reads a tenant's slug, lower case, out of any address of its own on a company's page: the board's home, a posting with its ?source= or ?apply=, the feed, the old name's host, and the feed's own channel link, recruiterbox.com/jobfeeds/\<slug> (find_site_boards BOARDS, type trakstar), the host's end pinned (no .com followed by another name or more letters, no slug run on past its end) and the vendor's own labels (www, help, cdn, docs, login ...) the shared furniture. Reduce a posting link to its tenant and read the board, never the posting: Focus School Software's page links a posting that has closed (HTTP 404) while its board is live. trakstar.com and recruiterbox.com are on the vendor-host lists (build_board.\_PROMOTE_ATS_HOSTS, refresh.\_ATS_HOSTS, admin.ATS_HOSTS), and trakstar is in discover_ats.\_PLATFORM_EXTRA, so a careers link to a tenant is a job platform's and not a parent's site. discover_js reads the same host forms and asks the finder's own furniture test in fingerprint(). A custom domain for a board was not seen and is not read. Hint: trakstar.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `trakstar-other`: Any address on trakstar.com or recruiterbox.com that names no tenant: Trakstar's own site (www.trakstar.com) and its help and support sites, hire.trakstar.com with no label in front of it, www.recruiterbox.com, an asset host.
+
+**How it publishes.** RSS 2.0, the whole board in one answer: GET https://\<slug>.hire.trakstar.com/jobfeeds/\<slug> (the path ignores case) -> \<rss version="2.0">\<channel xmlns:job="https://recruiterbox.com/rss/job/"> holding the channel's title 'Jobs at X' and description 'Current open positions at X', and one \<item> per open posting: title; link and guid (http://, on the tenant's host in the capitals its name was typed in); description (the whole ad as escaped HTML, opening with a job_meta heading 'Location: ...'); pubDate; job:locationCity, job:locationState and job:locationCountry (full names: Waterloo, Ontario, Canada), which the vendor writes on every item, empty when it has nothing to say; and job:closeDte, job:positionType and job:team (empty on every item read). Unpaged as measured (RideCo's 7 in one answer of 64,897 bytes, the page's own count and the sitemap's); the answer carries no total, page marker or next link, so whether a far larger board is capped is not measured and nothing in an answer would say so. The reader asks nothing else: no posting page, no sitemap, never the board's list endpoint. It reads the feed in place (no redirect is followed) as a stream held to 16,000,000 bytes and 60 seconds, and never through the HTTP cache.
+
+**Public link** (`build_board.board_url`). The tenant's own careers page, https://\<slug>.hire.trakstar.com/ (ats.trakstar_page; admin.html's boardUrlFor opens the same): every opening on it, each linking its posting. Never the feed. A ref that is no slug links the company's website.
+
+**robots.txt.** Measured 2026-11-19..21 on four tenants and again 2026-12-02 on three (identical files): User-agent: \* / Disallow: /prepare\* / Disallow: /published_jobs_list_v2\* / Allow: /, and a Sitemap line. The board page, the feed, the postings and the sitemap are allowed; /published_jobs_list_v2, the board's own list endpoint, is closed and is never asked. The feed is asked with robots.txt at every hop (ats.follow, through ats.\_trakstar_read), and a redirect is never followed: the feed answers in place (all three feeds did, 2026-12-02), so a hop anywhere is refused before it is asked.
+
+**Where it names its employer.** Stated by the feed, twice, for a board with nothing open too (Selerix and Focus School Software, 2026-12-02): the channel's own title 'Jobs at X' and its description 'Current open positions at X', each opening exactly the vendor's own sentence. verify_boards.\_trakstar believes X only where the two agree (ats.trakstar_name), and a feed that states no one name states nothing and hands over no host: the tenant's host holds the slug, so the desk's judge() would read a slug equal to the company's domain label as an apply link on the company's own domain. Never the slug (focusschoolsoftware is Focus School Software), a posting's ad, a title or description standing beside the channel, or the channel's own link, which names the old host. The name is the display name the customer typed, not a legal entity's. The feed states no website.
+
+**Quirks.**
+
+- pubDate is midnight in +0530 and is not the day a posting went up: a posting whose sitemap lastmod and page JSON-LD datePosted both say 2026-10-30 carries a pubDate of 2026-12-01, and 4 of 9 compared differed, both ways. No posted date is read. The sitemap's lastmod agreed with datePosted every time and would cost one request a board: not built, and the owner's to say.
+- The feed's links and guids are http:// on the tenant's host in the capitals its name was typed in (http://RideCo.hire.trakstar.com/jobs/\<id>), which answers 302 to https://\<slug>.hire.trakstar.com/jobs/\<id>, lower case with no last slash (that form and one with a last slash both answer 200). The row's url is that https form, and its id the guid's last path segment (3 to 20 letters and digits; measured ids are 7 characters), so posting ids stay stable.
+- roles.geography reads a trailing two-letter code as a US state, so where the feed's country is not the United States a part of the place that is a bare two-letter code is left out ('Toronto, ON, CA' is 'Toronto', never California) and the country goes to office_hint. All three elements measured were full names; how a US posting is written (state name or code, 'United States' or 'US') is not measured, and every spelling reads as written.
+- The three place elements are the vendor's own, in https://recruiterbox.com/rss/job/ exactly (the channel's own link still names the old brand, so a rebrand of the namespace is plausible). ats.\_abroad reads a blank place as not abroad, so a feed with postings and none of the three there, or one given twice or holding markup, is an error, never a blank place: a posting in Canada would be listed as a US one.
+- Pay is free text only, with no currency stated, and all 7 of RideCo's roles are in Ontario, where '$' means CAD: a '$' in the ad of a role abroad is no pay.
+- Remote and hybrid text ('Full-time | Hybrid') is on the board's page only, not in the feed: no mode is read.
+- RideCo's feed, asked with its own Last-Modified, answered a full 200 and not a 304 (an empty board's Last-Modified is the moment it was asked), so the HTTP cache would save nothing and the feed is never read through it: every vouch the reader believes is in the body.
+- The reader and the identity probe each ask the feed once, so a wiring plan asks it twice, as Teamtailor's, Pinpoint's and Comeet's are; the kept-read of the NEVER_CACHED feeds (ats.one_ask_a_board) is not built for it.
+- Posting pages' JSON-LD holds raw control characters, so ats.\_schema_posting (a strict json.loads) gets nothing from them; they are never read.
+- Careers pages carry stale posting links (Focus School Software's linked posting is a 404 while its board is live).
+- The channel's link and its atom self link name the old recruiterbox.com host, not the tenant's: never taken as the tenant's host.
+
+**Notes.**
+
+- The research said 'leave posted None, or take pubDate's calendar date with the owner's say-so': the code leaves it None. verify_boards.WEBSITE_COUNTS, the owner's ruling of 2026-11-29, names the families he ruled on and Trakstar is not one: widening it is his.
+- Not guarded: a feed the vendor slices to a fixed number of postings would be read as a whole board. To close it, measure a tenant with more than 50 postings (the page lists 25 a page by default) and compare the feed's count with the page's RB.init_data.total_jobs or the sitemap's; an error on a round number of items would fail honest boards.
+
+<!-- live -->
+
+On file today: 1 company (RideCo), 0 with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### TriNet Hire
+
+`trinethire` · **read** · researched as build · reader `ats.fetch_trinethire` · identity probe `verify_boards._trinethire` · measured 2026-11-23, 2026-11-24
+
+**How to spot it.** Any address on app.trinethire.com that names a company number, /companies/\<number>[-\<slug>]/..., in an href or a src and in any form: the list a careers page frames (/jobs/embed, Codoxo's and SoundThinking's iframes), the career page (/jobs), or a posting (/jobs/\<job id>-\<slug>) (find_site_boards). The ref is '\<number>-\<slug>' as the page wrote it, or the number alone, which answers as the board itself (measured 2026-11-24); one board is one number (5502-fraudscope and 5502-codoxo are Codoxo's), and the finder and the wiring door's board_key key it so. discover_js labels the same address 'trinethire'. Hint: trinethire.com.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `trinethire-other`: Any other trinethire.com address (TriNet's own site, a sign-in, a page naming no company number): a platform we read, naming no board.
+
+**How it publishes.** One GET of https://app.trinethire.com/companies/\<ref>/jobs/embed: server-rendered HTML, every opening in one answer, unpaged as measured (?page=2 answered the same 16 rows), no JSON form (embed.json answered 406); a page that shows a pager (rel=next or prev, a pagination class, a link to this board's list or career page with a query, 'View all' or 'Load more' outside its rows) raises, so page one of a longer list is never read as the whole board. \<title>Open Jobs | {Company}\</title>, then \<ul id="jobs-list"> with one \<li class="form-group"> a posting: an \<a> whose text is the title and whose href is the posting, /companies/\<number>-\<slug>/jobs/\<job id>-\<slug>, and \<p>\<strong>Location:\</strong> {label} - {type}\</p>. The title is unescaped; the url is the href on app.trinethire.com with its query (?source=...) dropped; the location is the text less the employment type after its LAST ' - ' (labels hold dashes: 'Atlanta, GA - Remote - Full-time'), dropped only where it is a type (Full-time, Contractor, Part-time, Temporary, Intern...): 'Remote - US' stays whole, and a type left blank leaves the label whole. A slug is what Rails' parameterize leaves ('\_' too, or nothing after the hyphen), and the board's number is compared as a number (041234 is 41234). Rows are one a job id, so two postings with one title stay two, and build_board.posting_id hashes a posting as its number and job id (ats.trinethire_posting_key): the list's links carry the company's current slug, which a rename changes, and a posting keeps its id across one. No pay field and no date exist anywhere on the board, so a row has neither (the board keeps its first-seen day).
+
+**Public link** (`build_board.board_url`). The board's list, https://app.trinethire.com/companies/\<ref>/jobs/embed (build_board.board_url and the desk's card): every opening on one page, each linking its posting and its form. Never /jobs, TriNet's career page, which said 'Currently no openings available.' on all four boards read while the list carried 30. A ref that is no board links the company's website. A careers page on file (type html) at TriNet's career page links the same number's list.
+
+**robots.txt.** Asked at every hop (ats.\_page), and every hop held to the board's own list: app.trinethire.com, /companies/\<the same number>[-\<slug>]/jobs/embed, no query, refused before it is asked anything (TriNet's employers share one host and differ by path). Measured 2026-11-23 and 11-24: 'User-agent: \*' with 'Allow: /', which is the group this crawler falls under. The same Cloudflare-managed file states content signals (search=yes, ai-train=no, ai-input not set) and disallows named AI crawlers, so the reader reads the list only and never asks a posting page, flag or no flag. Whether TriNet-hosted ad text is read at all is the owner's call, still pending.
+
+**Where it names its employer.** Stated by the list the reader reads, in one place: its \<title>, 'Open Jobs | {Company}', exactly that prefix taken off and the rest unescaped (verify_boards.\_trinethire), read off the page as a browser shows it (never a \<title> commented out or an SVG's); the list is the whole board, so the name is the whole board's, and an empty board states it with no rows. Inside the wiring door's plan the probe takes the answer the read had (ats.trinethire_kept): one request a list a plan. Never the slug (5502-fraudscope serves Codoxo, and a made-up slug serves the same board), never og:site_name (the vendor's, 'TriNet Applicant Tracking'). It is the name the employer registered with TriNet, legal form and all: measured 'SoundThinking, Inc.', 'Codoxo', 'Green River Data Group Inc.' and 'Polimorphic' (2026-11-23, 2026-11-24). No website is stated.
+
+**Quirks.**
+
+- The career page is a false zero: /companies/\<number>-\<slug>/jobs answered 'Currently no openings available.' on all four boards read (2026-11-23) while their lists carried 6, 7, 1 and 16. It is never read and never evidence of zero.
+- TriNet's career page is never read, by any reader: ats.follow refuses app.trinethire.com/companies/\<number>[-\<slug>]/jobs at every hop before anything is sent (the careers-page readers and the render fallbacks), so the three records on file as type html at it read Unknown, not 'None found', and link the same number's list until the wiring door rewires them.
+- A zero only where TriNet says so, in the shape measured on two empty boards (2026-11-24): the 'Open Jobs | ' title, no \<ul id="jobs-list"> anywhere in the raw page (TriNet draws the list only when it has rows), a \<div id="jobs"> whose first heading reads 'There are currently no open jobs available.' with no link, list, table or form inside it, and no posting of the board named anywhere in the raw page (scripts, templates, noscript and comments too). An empty jobs-list raises, as do a page without the title (the career page, a challenge page), a titled page of neither shape, a row that does not read as a posting of this board, a posting the page names outside its list, a pager, a page over 2,000,000 characters and any answer but a 200 (a number that is gone answers 404): errors, never a zero.
+- The location is the name the employer gave a location record, not always a place ('Codoxo Headquarters', 'Polimorphic-HQ', 'Remote Telecommuting'): it is published as given and never read as a city.
+- Two names on file differ from the registered names their boards state ('SoundThinking (ShotSpotter)' and 'SoundThinking, Inc.'; 'Green River' and 'Green River Data Group Inc.'), so proven() refuses both until the owner rules an also_known_as.
+
+**Notes.**
+
+- The research of 2026-11-23 found four SLED vendors on TriNet Hire (SoundThinking, Polimorphic, Green River, Codoxo), three of them wired as html pages at the career page and shown as 'None found', about 30 openings in all.
+- This reader asks the list only and never a posting page, because app.trinethire.com's robots.txt leaves the ai-input content signal unset while saying no to AI training. Reading the ads there (FETCH_DETAILS) waits on the owner's ruling.
+- Blind review 13 (2026-11-24) read two empty boards: the title, and 'There are currently no open jobs available.' with no jobs-list at all. The zero is that shape; an empty jobs-list, which TriNet does not serve, raises.
+
+<!-- live -->
+
+On file today: 4 companies (Codoxo, Green River, Measures for Justice, SoundThinking (ShotSpotter)), 2 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -868,13 +1229,13 @@ On file today: 6 companies (AM, Fonroche Lighting America, iLOQ, Powerfleet, Tra
 
 <!-- live -->
 
-On file today: 31 companies, 13 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 36 companies, 15 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
 ### Workday
 
-`workday` · **read** · reader `ats.fetch_workday` · no identity probe · measured 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18
+`workday` · **read** · reader `ats.fetch_workday` · identity probe `verify_boards._workday` · measured 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18, 2026-11-27
 
 **How to spot it.** \<tenant>.\<wdN>.myworkdayjobs.com/[\<locale>/]\<site>, and the API address a rendered page calls, \<tenant>.\<wdN>.myworkdayjobs.com/wday/cxs/\<tenant>/\<site>/jobs, where the site is the fourth path segment and 'wday' is not a site (find_site_boards' own patterns; discovery's marker skips only en-US and is not borrowed). The ref is the list [tenant, pod, site]: the pod ('wd5', 'wd12') is never guessable and comes out of the address found. Hint: myworkdayjobs.com.
 
@@ -887,9 +1248,9 @@ On file today: 31 companies, 13 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). None of its own: the ref is a list, so board_url links the company's website.
 
-**robots.txt.** Not asked: JSON requests by POST (ats.\_post_json). Not measured.
+**robots.txt.** The reader does not ask: its searches are JSON requests by POST (ats.\_post_json). The identity probe asks robots.txt at every hop, its one search POST included (ats.\_wd_take); a robots.txt answering 429 keeps a WORKDAY host out, as a 5xx does, and is held at the Workday gate (review of 2026-11-28); a Workday matter only, for on every other host a robots.txt answering 429 is no rules, as any 4xx (repair R1, 2026-11-28). Measured 2026-11-27 on three tenants' hosts (blackbaud.wd1, harriscomputer.wd3 and terex.wd1.myworkdayjobs.com): each file allows its sites' own paths and closes /refreshFacet/, and no rule names /wday/, so the search and every posting's detail are allowed. A site path a file closes (one tenant's lists /gtechna/) does not close that site's /wday/cxs/ address: robots.txt is read as written, never mapped from one address to another.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for workday', so no Workday board can pass proven().
+**Where it names its employer.** Per POSTING, never per board: each posting's CXS job detail states hiringOrganization {name, url: ''}, the tenant's own company label, and the search names nobody and has no brand facet (measured 2026-11-27 on three tenants: 'LE-1000 Blackbaud, Inc.' and 'LE-6065 Blackbaud Pacific Pty Ltd' on Blackbaud's own site, the parent's 'N. Harris Computer Corporation - USA' on Cayenta's site inside Harris's tenant, 'ES Heil' and 'AEV' on Terex's general site). verify_boards.\_workday reads a SAMPLE, by the owner's ruling of 2026-11-27, inside the wiring door's plan only: one search for 'sales' with a limit of five, then each of at most five listed postings' detail, hiringOrganization.name alone, a leading internal code in the one shape measured ('LE-1000 ') set aside; n is the search's total. Never stated: proven() passes a sample only by the Workday rule - every sampled posting names the company (legal forms allowed), all of them one Workday company, at least two, none unread - so a brand's site naming its parent, a group's site of brand codes and a site naming several entities are held for the owner with every label quoted (filed MISMATCH where not one name read is the company's or even holds the company's name as whole words, unknown where one is or does, a country's arm of it alone included: repair R4, 2026-11-28). No Workday host is asked while the Mac's own Workday job (scripts/workday_snapshot.py) holds its lock, from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's local clock, or again in a plan after a 429; each request is asked so at the Workday gate, right before it is sent (review of 2026-11-28), and a row the gate stops after the door asked says 'no Workday host is asked now' with the reason whole (repair R3, 2026-11-28).
 
 **Quirks.**
 
@@ -897,6 +1258,7 @@ On file today: 31 companies, 13 of them with roles. The last sweep (2026-11-22):
 - The reader filters, so its rows say nothing about a board's size: Motorola Solutions' board held 868 postings by its own count on a day the reader returned 385 rows (2026-11-18). The wiring door asks workday_total first and skips a giant unread (wire_found.PARTIAL).
 - One gate for every tenant: Workday's limit is on the caller, not the tenant, so all its hosts share one host gate and one backoff (2026-11-16: 39 of 42 tenants answered 429 to GitHub's runners in both crawls of the day).
 - Read from the owner's Mac (his ruling of 2026-11-17): scripts/workday_snapshot.py runs there and commits data/workday_snapshot.json, and the nightly crawl (GOVTECH_DOCK_WORKDAY_SNAPSHOT=1) takes a board from it; a board the Mac has not read in 48 hours is asked live, and a failure names the snapshot's age.
+- One site, several labels: Blackbaud's states a legal entity per country, Terex's a brand code per plant, and a brand's own site inside its parent's tenant states the parent (Cayenta's, 2026-11-27). So no sample is the whole board's statement, and the Workday rule holds a sample naming two entities, even under one name.
 
 **Notes.**
 
@@ -904,7 +1266,7 @@ On file today: 31 companies, 13 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 42 companies, 33 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 61 companies, 49 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -941,37 +1303,7 @@ On file today: 42 companies, 33 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 3 companies (Cantata Health Solutions, NEXGEN Asset Management, RedMane Technology), 0 of them with roles. The last sweep (2026-11-22): 7 companies' own sites pointed to a board on it.
-
-<!-- /live -->
-
-## Researched: worth a reader, not built yet
-
-### Trakstar Hire (formerly Recruiterbox)
-
-`trakstar` · **build** · no reader · no identity probe · measured 2026-11-19..2026-11-21
-
-**Why build.** Every tenant serves a public RSS 2.0 feed of the whole board that its own page links ('Jobs RSS Feed') and robots.txt allows: one request a company, with title, link, the full ad, pubDate and city, state and country as fields. The feed names the employer by the display name it set, which equalled the name on file on all four boards read, and a made-up slug answers a clean 404 on its own host, so a dead board cannot pass as an empty one. The payoff today is small: 4 companies, 11 postings, none of them a sales title.
-
-**How to spot it.** Tenants live at \<slug>.hire.trakstar.com; legacy \<slug>.recruiterbox.com links 301 there. Nothing in the finder names either host, in BOARDS or in ELSEWHERE (a job frame from one is tallied as other:trakstar.com). trakstar.com, not recruiterbox.com, is on the vendor-host lists (build_board.\_PROMOTE_ATS_HOSTS, refresh.\_ATS_HOSTS, admin.ATS_HOSTS). Every form the research saw was a plain link: the board home, a posting with ?apply=true, a posting with ?source=. Reduce a posting link to its tenant and read the board, never the posting.
-
-**How it publishes.** RSS 2.0 with xmlns:job: GET https://\<slug>.hire.trakstar.com/jobfeeds/\<slug>, unpaged as far as measured (8 of 8 and 3 of 3 openings in one response): each item's title, link, description (the full ad as escaped HTML), pubDate, job:locationCity, job:locationState, job:locationCountry, job:positionType, job:team and job:closeDte. The board page, https://\<slug>.hire.trakstar.com/, is server-rendered and gives the count (RB.init_data.total_jobs), the identity statement and the work mode in one more request.
-
-**robots.txt.** Measured 2026-11-19..21 on four tenants (identical files): User-agent: \* / Disallow: /prepare\* / Disallow: /published_jobs_list_v2\* / Allow: /. The board page, the RSS feed, the postings and the sitemap are allowed; /published_jobs_list_v2, the board's own list endpoint, is closed and must never be used. The legacy recruiterbox.com host serves the same file and 301s to the tenant.
-
-**Where it names its employer.** Stated in the feed: \<channel>\<title>Jobs at {Name}\</title> and \<description>Current open positions at {Name}\</description>; also the board page's \<title> and h1, and each posting's JSON-LD hiringOrganization. A pattern statement, like Gusto's 'Careers at X': a probe should take X from 'Jobs at X' and require it to equal the X in 'Current open positions at X'. An empty board's feed still states its name (Selerix). No probe is written.
-
-**Quirks.**
-
-- Two dates that disagree: pubDate is RFC 822 at midnight +0530 (converting it to UTC moves it back a day), and a posting's JSON-LD datePosted differed from it on 4 of 9 postings compared, in both directions. Leave posted None, or take pubDate's calendar date with the owner's say-so.
-- Pay is free text only, with no currency stated, and 7 of RideCo's 8 roles are in Ontario, where '$' means CAD.
-- The feed's links are http:// with the stored client-name casing (RideCo.hire...); normalise them to https://\<slug, lowered>.hire.trakstar.com/jobs/\<id>/ so posting ids stay stable. The feed path ignores case, so store the slug lowered.
-- Posting pages' JSON-LD holds raw control characters, so ats.\_schema_posting (a strict json.loads) gets nothing from them.
-- Careers pages carry stale posting links (Focus School Software's linked posting is a 404 while its board is live).
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
+On file today: 5 companies (Cantata Health Solutions, CloudLabs by Spektra Systems, GOVEASE, NEXGEN Asset Management, RedMane Technology), 0 of them with roles. The last sweep (2026-11-22): 7 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1094,24 +1426,6 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
-### ClearCompany
-
-`clearcompany` · **seen** · no reader · no identity probe · measured unknown
-
-**How to spot it.** Any clearcompany.com address: find_site_boards tallies it as 'clearcompany'. discover_ats.MARKERS files \<label>.clearcompany.com as type html, and discover_js has a pattern for it.
-
-**How it publishes.** Unknown: not researched.
-
-**robots.txt.** Unknown: not measured.
-
-**Where it names its employer.** Unknown: not researched. verify_boards has no probe for it, so no board on it can be proven.
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
-
-<!-- /live -->
-
 ### Cornerstone OnDemand
 
 `csod` · **seen** · no reader · no identity probe · measured unknown
@@ -1135,24 +1449,6 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 `dayforce` · **seen** · no reader · no identity probe · measured unknown
 
 **How to spot it.** Any dayforcehcm.com address: find_site_boards tallies it as 'dayforce'. discover_ats.MARKERS files \<label>.dayforcehcm.com as type html.
-
-**How it publishes.** Unknown: not researched.
-
-**robots.txt.** Unknown: not measured.
-
-**Where it names its employer.** Unknown: not researched. verify_boards has no probe for it, so no board on it can be proven.
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
-
-<!-- /live -->
-
-### Eightfold
-
-`eightfold` · **seen** · no reader · no identity probe · measured unknown
-
-**How to spot it.** Any eightfold.ai address: find_site_boards tallies it as 'eightfold'. Nothing else in the code names it.
 
 **How it publishes.** Unknown: not researched.
 
@@ -1246,24 +1542,6 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
-### JobScore
-
-`jobscore` · **seen** · no reader · no identity probe · measured unknown
-
-**How to spot it.** Any jobscore.com address: find_site_boards tallies it as 'jobscore'. discover_js reads careers.jobscore.com/careers/\<slug>.
-
-**How it publishes.** Unknown: not researched.
-
-**robots.txt.** Unknown: not measured.
-
-**Where it names its employer.** Unknown: not researched. verify_boards has no probe for it, so no board on it can be proven.
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
-
-<!-- /live -->
-
 ### LinkedIn
 
 `linkedin` · **seen** · no reader · no identity probe · measured 2026-10-09
@@ -1309,42 +1587,6 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 `personio` · **seen** · no reader · no identity probe · measured unknown
 
 **How to spot it.** Any personio.de or personio.com address: find_site_boards tallies it as 'personio'. discover_js reads \<label>.jobs.personio.de or .com.
-
-**How it publishes.** Unknown: not researched.
-
-**robots.txt.** Unknown: not measured.
-
-**Where it names its employer.** Unknown: not researched. verify_boards has no probe for it, so no board on it can be proven.
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
-
-<!-- /live -->
-
-### Phenom
-
-`phenom` · **seen** · no reader · no identity probe · measured unknown
-
-**How to spot it.** Any phenompeople.com address: find_site_boards tallies it as 'phenom'. Nothing else in the code names it.
-
-**How it publishes.** Unknown: not researched.
-
-**robots.txt.** Unknown: not measured.
-
-**Where it names its employer.** Unknown: not researched. verify_boards has no probe for it, so no board on it can be proven.
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
-
-<!-- /live -->
-
-### TriNet Hire
-
-`trinethire` · **seen** · no reader · no identity probe · measured unknown
-
-**How to spot it.** Any trinethire.com address: find_site_boards tallies it as 'trinethire'. discover_js reads app.trinethire.com/companies/\<number>-\<name> (as 'trinet').
 
 **How it publishes.** Unknown: not researched.
 

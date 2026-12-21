@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Darwin provides an operating system for AI across state and local government and education, combining a governance foundation with a Launchpad to build and scale secure AI workflows. The platform automatically discovers AI tools in use across an agency, including shadow AI, and classifies them by risk and compliance posture. It turns written AI policies into real-time controls that can block, alert, or redirect risky AI activity, and it maintains audit-ready records of AI usage.",
+   "Beyond governance, Darwin partners with agencies to design and deploy governed AI workflows for operations such as procurement review or document processing. The company describes itself as building the AI operating system for government, focused exclusively on helping state and local governments adopt AI responsibly."
+  ],
+  "quote": {
+   "text": "Darwin is the operating system for AI across state and local government and education (SLED).",
+   "url": "https://www.darwingov.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.darwingov.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.darwingov.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.darwingov.com"
+   ],
+   [
+    "https://www.darwingov.com",
+    "https://www.darwingov.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

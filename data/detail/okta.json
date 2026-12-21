@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "OpenAI adopting Cross App Access is a milestone moment for secure AI agent connections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/openai-adopts-cross-app-access/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Secure Sign-in Trends Report 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/secure-sign-in-trends-report-2026/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Security\u2019s AI transformation with Box CISO Heather Ceylan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/securitys-ai-transformation-with-box-ciso-heather-ceylan/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "APJ 2027: The year agents outnumber people and governance catches up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/apj-identity-security-predictions-2027/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 agentic identity trends to watch in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/agentic-identity-trends-to-watch-in-2027/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Defending against hackers who never sleep, with Okta\u2019s Brett Winterford",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/defending-against-hackers-who-never-sleep-with-oktas-brett-winterford/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shoppers want AI agents to hunt for holiday deals, but they've got concerns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/shoppers-want-ai-agents-to-hunt-for-holiday-deals-but-theyve-got-concerns/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI agents to digital coworkers: Governance starts with identity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/ai-agents-digital-coworkers-governance-identity/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "EMEA 2027: 7 trends shaping security and identity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/emea-identity-security-predictions-2027/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Securing AI agents requires an industry-wide playbook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/securing-ai-agents-requires-an-industry-wide-playbook/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Okta introduces Auth for Personal Agents to secure agentic commerce transactions",
+   "kind": "product",
+   "kind_rule": "introduces",
+   "url": "https://www.okta.com/newsroom/press-releases/okta-introduces-auth-for-personal-agents-to-secure-agentic-commerce-transactions/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 predictions that will define security in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.okta.com/newsroom/articles/5-predictions-that-will-define-security-in-2027/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Okta provides single sign-on that gives employees, partners, and AI agents access to the applications they need from a unified platform. The platform unifies existing directories into one control plane and connects to thousands of pre-built integrations without custom code. Okta also sells governance tools specifically for AI agents, giving each agent an identity, enforcing least-privilege policies, and allowing a kill switch to revoke access.",
+   "A separate product, Cross App Access, is an OAuth extension that lets software vendors and enterprises manage secure agent-to-app and app-to-app connections. Okta markets this to enterprise IT admins who need to manage what connects and to see what is accessed."
+  ],
+  "quote": {
+   "text": "Powering access for Fortune 100s, governments, global brands, & counting",
+   "url": "https://www.okta.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.okta.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/products/govern-ai-agent-identity/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/solutions/cross-app-access/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/products/single-sign-on-workforce-identity/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.okta.com/products/single-sign-on-workforce-identity/",
+    "https://www.okta.com/products/govern-ai-agent-identity/"
+   ],
+   [
+    "https://www.okta.com/solutions/cross-app-access/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

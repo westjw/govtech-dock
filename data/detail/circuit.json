@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Circuit Rolled 2026: A Year of Moving Communities Forward",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridecircuit.com/blog/circuit-rolled-2026-year-in-review"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "2 New Ways to Market Your Small Business and Attract New Customers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ridecircuit.com/blog/2-new-ways-to-market-your-small-business"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ridecircuit.com/blog/circuit-champions-yvette"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "When Gas Prices Rise, Movement Shifts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ridecircuit.com/blog/when-gas-prices-rise-movement-shifts"
-  },
-  {
-   "date": "2026-04-07",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Circuit, Powered by People: Camille Santiago",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ridecircuit.com/blog/circuit-powered-by-people-camille-santiago"
   }
  ],
  "profile": {

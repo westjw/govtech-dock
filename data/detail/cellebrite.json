@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Cellebrite + Vetric: Device Evidence Meets Web Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/cellebrite-acquires-vetric-adding-web-intelligence/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Cellebrite Celebrates the Passage of the Safe Cloud Storage Act: Protecting Kids by Giving Investigators a Lawful Path to the Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/safe-cloud-storage-act/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "Mobile App Security Checklist: A 30-Day Plan for iOS and Android",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/mobile-app-security-checklist/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "Closing the Digital Evidence Gap in Violence Against Women and Girls Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/closing-the-digital-evidence-gap-in-violence-against-women-and-girls-investigations/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Can Law Enforcement Store CSAM Evidence in the Cloud?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/cloud-and-csam-investigations-compatible-or-ill-considered/"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "index-text",
    "first_seen": "2026-10-05",
@@ -17,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/cellebrites-mission-is-to-protect-communities-nations-and-businesses/"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "\u2018It Was a True Gangster\u2019s Paradise:\u2019 Mississippi DPS Uses Technology to Unravel Criminal Enterprise Working Behind Prison Walls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/newsroom/in-the-news/"
   },
   {
    "date": "2026-11-02",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/contraband-phone-triage-corrections-genesis/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "AI for Investigations: 5 Myths, Debunked",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/ai-for-investigations-5-myths-debunked/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Cellebrite Genesis vs. ChatGPT: Why You Need Purpose-Built Investigative AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/genesis-vs-chatgpt-ai-for-investigations/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Time to a Verified Finding: The Right Way to Measure Investigative AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/measuring-investigative-ai/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Following the Digital Trail: How Digital Forensics Is Disrupting Human Trafficking Networks Across EMEA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/following-the-digital-trail-how-digital-forensics-is-disrupting-human-trafficking-networks-across-emea/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Closing the Digital Evidence Gap in Violence Against Women and Girls Investigations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/closing-the-digital-evidence-gap-in-violence-against-women-and-girls-investigations/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Cellebrite Calls for 2027 JUSTYS Nominees, Premier Event Highlights Unsung Heroes Who Keep the World Safe Read Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/resources/cellebrite-calls-for-2027-justys-nominees-premier-event-highlights-unsung-heroes-who-keep-the-world-safe/"
   }
  ],
  "profile": {

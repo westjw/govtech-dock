@@ -1,0 +1,119 @@
+{
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Delta Bravo AI Founder Rick Oppedisano Named a 2026 Executive Excellence Honoree",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/rick-oppedisano-scbiz-executive-excellence"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "North American Clean Energy: PermitPro Brings Same-Day Permitting to Alternative Energy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/permitpro-alternative-energy"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "H2O Global News: Aquaspec Cuts Costs and Compliance Burden for Water Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/aquaspec-h2o-global-news"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "PermitPro Wins People's Choice at ECOS Fall Summit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/permitpro-ecos-peoples-choice"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Delta Bravo Selected for White House Permitting Innovators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/permitpro-white-house-ceq"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Water Starts in Fort Mill: Students Use NSF-backed AI to Support Municipal Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/futurefm-internship-program"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Aquaspec Selected for the 2026 Imagine H2O Accelerator",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/aquaspec-imagine-h2o-2026"
+  },
+  {
+   "date": "2026-02-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Delta Bravo Awarded AI Contract with SC DES",
+   "kind": "contract",
+   "kind_rule": "Awarded AI Contract",
+   "url": "https://deltabravo.ai/news/sc-des-contract"
+  },
+  {
+   "date": "2026-02-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Delta Bravo AI Receives $5M Phase II Funding for Aquaspec",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/aquaspec-nsf-award"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Delta Bravo builds AI infrastructure intended to help governments and utilities move faster and operate smarter in regulated work. One product, PermitPro, is aimed at modernizing permit processes and cutting draft times for permit approvals. A second product, Aquaspec, is positioned for water utility management, aiming to reduce operational costs and simplify management.",
+   "Case studies show Aquaspec used by water and wastewater utility operators to find cost savings and pass EPA inspections. A municipal wastewater operation adopted Aquaspec to address Combined Sewer Overflows. PermitPro was deployed by a state environmental agency to cut permit drafting time."
+  ],
+  "quote": {
+   "text": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth.",
+   "url": "https://deltabravo.ai"
+  },
+  "sources": [
+   {
+    "url": "https://deltabravo.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deltabravo.ai/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deltabravo.ai/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://deltabravo.ai"
+   ],
+   [
+    "https://deltabravo.ai/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

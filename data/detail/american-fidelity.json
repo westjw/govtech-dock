@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "American Fidelity is a supplemental benefits provider and administrator serving policyholders with a focus on the education, public sector, automotive, manufacturing and healthcare industries. Its products and services help employers offer HR support and benefits, while helping employees build financial security through disability, cancer, accident, life and other supplemental insurance, annuities and reimbursement accounts.",
+   "The company offers a benefits platform called AFenroll that connects benefits in one place for enrollment. It provides a comprehensive range of supplemental insurance, an enrollment platform, and administrative services designed for specific industries, along with reimbursement accounts and compliance support. Employees can manage benefits and file claims through an online account and mobile app."
+  ],
+  "quote": {
+   "text": "The most important asset anyone has is their ability to work and earn a living.",
+   "url": "https://americanfidelity.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://americanfidelity.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://americanfidelity.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://americanfidelity.com/about-us/annual-report",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://americanfidelity.com/about-us"
+   ],
+   [
+    "https://americanfidelity.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Puget Sound Energy Builds a Digital Project Foundation for 20,000 Construction Requests A Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/puget-sound-energy-builds-a-digital-project-foundation-for-20000-construction-requests-a-year/"
+  },
+  {
+   "date": "2026-06-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KloudGin and Black & Veatch Collaborate to Deliver Unified Asset, Construction Work, and Field Service Management for Utilities and the Public Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/kloudgin-and-black-veatch-collaborate-to-deliver-unified-eam-fsm-cwm/"
+  },
+  {
+   "date": "2026-02-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KloudGin Positioned as a Leader in the IDC MarketScape: Worldwide Utilities AI-Enabled Enterprise Asset Management 2026 Vendor Assessment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/kloudgin-positioned-as-a-leader-in-the-idc-marketscape-worldwide-utilities-ai-enabled-enterprise-asset-management-2026-vendor-assessment/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KloudGin Strengthens Position as the Platform of Choice for Cities Unifying Work and Asset Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/kloudgin-strengthens-position-as-the-platform-of-choice-for-cities-unifying-work-and-asset-management/"
+  },
+  {
+   "date": "2026-01-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Tempe Unifies All Work Groups, Work Types, and Assets Across Seven Departments\u2014In Just Six Months",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/city-of-tempe-unifies-all-work-groups-work-types-and-assets-across-seven-departments-in-just-six-months/"
+  },
+  {
+   "date": "2026-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KloudGin Named a Major Player in IDC MarketScape: AI-Enabled Asset-Intensive Enterprise Asset Management Applications",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kloudgin.com/news/kloudgin-named-a-major-player-in-idc-marketscape-ai-enabled-asset-intensive-enterprise-asset-management-applications/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "KloudGin sells work and asset management software to water and wastewater utilities. Gas utilities are a second market for the same platform. Municipalities and other public sector agencies are a third.",

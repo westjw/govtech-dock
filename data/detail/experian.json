@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Experian offers consumers free credit reports and FICO Scores along with tools to monitor and build credit. It also sells identity theft and fraud protection services, including dark web scans and personal privacy scans, as well as financial products such as cash advances, savings and checking accounts, credit cards, personal loans, and insurance comparison tools.",
+   "On the business side, Experian sells decisioning software that automates credit risk-based decisions such as customer acquisition, cross-sell, credit approval, fraud management, and collections. The decisioning platform draws on credit bureau data and other data sources and is marketed to industries including advertising and media, energy and utilities, and the affiliated auto industry."
+  ],
+  "quote": {
+   "text": "Use our decisioning software to fully automate the credit risk-based decisioning process.",
+   "url": "https://www.experian.com/business/solutions/cloud-applications-platforms/decisioning-software"
+  },
+  "sources": [
+   {
+    "url": "https://www.experian.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.experian.com/business/solutions/cloud-applications-platforms/decisioning-software",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.experian.com/"
+   ],
+   [
+    "https://www.experian.com/business/solutions/cloud-applications-platforms/decisioning-software"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

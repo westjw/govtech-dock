@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vibrant Planet offers comprehensive wildfire resilience solutions for communities, utilities, and land management. The platform combines vegetation, fuelscape, and ecological data with fire behavior modeling to help understand current conditions and ecosystem health. Users can build a quantitative wildfire risk assessment using fire modeling powered by Pyrologix, a Vibrant Planet company.",
+   "The platform supports creating a living Community Wildfire Protection Plan with collaboratively built treatment scenarios balanced to unique priorities. It also maintains publicly available community hazard data and supports home hardening and hazardous fuels reduction, building sequenced projects based on budget and workforce constraints. Fire districts, counties, land managers, natural resource managers, NGOs, and utilities use the platform for projects ranging from a few thousand acres up to millions of acres."
+  ],
+  "quote": {
+   "text": "A common operating picture for collaborative wildfire risk mitigation",
+   "url": "https://www.vibrantplanet.net/platform"
+  },
+  "sources": [
+   {
+    "url": "https://www.vibrantplanet.net",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vibrantplanet.net/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vibrantplanet.net/solutions/natural-resource-managers-and-agency-leaders",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vibrantplanet.net/platform",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vibrantplanet.net",
+    "https://www.vibrantplanet.net/solutions/natural-resource-managers-and-agency-leaders"
+   ],
+   [
+    "https://www.vibrantplanet.net/solutions/natural-resource-managers-and-agency-leaders",
+    "https://www.vibrantplanet.net/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

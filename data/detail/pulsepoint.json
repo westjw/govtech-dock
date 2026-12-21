@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/pulsepoint-and-zoll-accelerate-growth-of-national-emergency-aed-registry-helping-more-communities-locate-and-use-devices-when-seconds-count"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "PulsePoint provides a free mobile app that alerts CPR-trained individuals about nearby cardiac arrest events through local dispatch centers. The app also provides broader situational awareness of local incidents such as wildland fires, flooding and utility emergencies. The organization also operates the National Emergency AED and Resource Registry, which lists AEDs, bleeding control kits, epinephrine and naloxone for use during emergencies.",
+   "The NEAR Registry integrates with emergency communication centers so telecommunicators can direct 911 callers to nearby lifesaving resources during a cardiac emergency. Agencies can become a PulsePoint Agency to connect their dispatch system with the public-facing app and registry."
+  ],
+  "quote": {
+   "text": "The NEAR Registry integrates with public safety systems to inform callers of nearby AEDs and emergency resources.",
+   "url": "https://www.pulsepoint.org/"
+  },
+  "sources": [
+   {
+    "url": "https://www.pulsepoint.org/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pulsepoint.org/"
+   ],
+   [
+    "https://www.pulsepoint.org/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

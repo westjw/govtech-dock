@@ -37,6 +37,24 @@
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/apre-domani-eur-una-storia-lunga-90-anni"
   },
   {
+   "date": "2026-04-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Mercatino di Natale \u201cDigital Edition\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/mercatino-di-natale-digital-edition"
+  },
+  {
+   "date": "2026-04-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Almaviva Main Parner del Premio Nazionale per l\u2019Innovazione 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/almaviva-main-parner-del-premio-nazionale-linnovazione-2026"
+  },
+  {
    "date": "2026-04-11",
    "date_source": "index-text",
    "first_seen": "2026-11-20",
@@ -46,6 +64,33 @@
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/la-trasformazione-digitale-nella-football-industry"
   },
   {
+   "date": "2026-03-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "\u201cLa tecnologia aiuta il conducente senza sostituirlo\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/la-tecnologia-aiuta-il-conducente-senza-sostituirlo"
+  },
+  {
+   "date": "2026-03-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Giornata internazionale delle persone con disabilit\u00e0",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/giornata-internazionale-delle-persone-con-disabilita"
+  },
+  {
+   "date": "2026-03-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Osservatorio Omnichannel Customer Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/osservatorio-omnichannel-customer-experience"
+  },
+  {
    "date": "2026-03-11",
    "date_source": "index-text",
    "first_seen": "2026-11-20",
@@ -53,6 +98,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/al-smart-city-expo-world-congress-2026"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Almaviva fra le Piazze AIL",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/almaviva-fra-le-piazze-ail"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Almaviva operates as a group spanning multiple sectors, including transport and logistics, public administration, finance and insurance, defense and homeland security, and water and utilities. In the transport domain the group describes expertise in rail and local public transport, offering a complete range of solutions and services for integrated local transport and intermodal logistics. The group also promotes a mobility platform, referenced as expanding into North America.",
+   "Almaviva positions itself alongside public administrations pursuing digital transformation, emphasizing accessibility, transparency and interoperability between institutions and citizens. It also serves the financial and insurance services industry, describing a long-running role guiding the technological evolution of finance ecosystems."
+  ],
+  "quote": {
+   "text": "L\u2019innovazione che fa viaggiare",
+   "url": "https://www.almaviva.it"
+  },
+  "sources": [
+   {
+    "url": "https://www.almaviva.it",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.almaviva.it"
+   ],
+   [
+    "https://www.almaviva.it"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

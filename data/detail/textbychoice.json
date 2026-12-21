@@ -1,0 +1,148 @@
+{
+ "news": [
+  {
+   "date": "2025-09-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Boost Fundraising Efforts with TextByChoice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/boost-fundraising-efforts-with-textbychoice/"
+  },
+  {
+   "date": "2025-08-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Reasons Every Political Campaign Needs SMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/5-reasons-every-political-campaign-needs-sms/"
+  },
+  {
+   "date": "2025-08-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Increase Voter Loyalty with TextByChoice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/increase-voter-loyalty-with-textbychoice/"
+  },
+  {
+   "date": "2025-08-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Power of Personalized Text Messages in Campaigns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/the-power-of-personalized-text-messages-in-campaigns/"
+  },
+  {
+   "date": "2025-08-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Drive Voter Turnout with SMS Reminders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/drive-voter-turnout-with-sms-reminders/"
+  },
+  {
+   "date": "2025-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why SMS Campaigns Are More Effective Than Email",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/why-sms-campaigns-are-more-effective-than-email/"
+  },
+  {
+   "date": "2025-07-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How TextByChoice Helps You Connect with Voters Instantly",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/how-textbychoice-helps-you-connect-with-voters-instantly/"
+  },
+  {
+   "date": "2025-07-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Ultimate Guide to SMS Campaigns for Candidates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/the-ultimate-guide-to-sms-campaigns-for-candidates/"
+  },
+  {
+   "date": "2024-07-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How SMS Automation Drives Conversions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/unleashing-conversion-magic-how-sms-automation-works-wonders/"
+  },
+  {
+   "date": "2024-07-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Unveiling the Mysteries: Secrets of Successful SMS Campaigns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/unveiling-the-mysteries-secrets-of-successful-sms-campaigns/"
+  },
+  {
+   "date": "2024-07-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SMS Marketing: The Epic Battle of Dos and Don\u2019ts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/sms-marketing-the-epic-battle-of-dos-and-donts/"
+  },
+  {
+   "date": "2024-06-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Personalization Paradox: Unleashing the Magic of SMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://textbychoice.com/the-personalization-paradox-unleashing-the-magic-of-sms/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "TextByChoice provides a text message notification and SMS marketing platform intended to help organizations communicate with their audiences. The company offers two-way texting, list management, and compliance-driven opt-in tools as part of its messaging platform. It also provides a turnkey partner portal and APIs so businesses can integrate text messaging capabilities into their own platforms.",
+   "The platform was built as a commercial texting engine offering instant, two-way communication between organizations and their audiences. It serves small and large businesses, including enterprise clients, with solutions scaled to their list size and existing tools."
+  ],
+  "quote": {
+   "text": "Our messaging platform uses SMS technology to create a direct connection with the intended audience in real time",
+   "url": "https://textbychoice.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://textbychoice.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://textbychoice.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://textbychoice.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://textbychoice.com",
+    "https://textbychoice.com/products/"
+   ],
+   [
+    "https://textbychoice.com/about-us/",
+    "https://textbychoice.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

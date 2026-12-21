@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Winter-Ready Transit: Keeping Riders Informed When Snow and Ice Disrupt Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/winter-ready-transit-keeping-riders-informed-when-snow-and-ice-disrupt-service"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Demystifying Transit Software Pricing: CAD/AVL System Cost and Hardware Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/demystifying-transit-software-pricing-cad-avl-system-cost-and-hardware-explained"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Chaos to Coordination: Improving Campus Shuttle Schedule Adherence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/chaos-to-coordination-improving-campus-shuttle-schedule-adherence"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Ultimate Guide to Automatic Passenger Counting (APC) in Transit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/the-ultimate-guide-to-automatic-passenger-counting-apc-in-transit"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Power of Data: Leveraging Peak Transit Analytics for Smarter Transit Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/the-power-of-data-leveraging-peak-transit-analytics-for-smarter-transit-decisions"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Upgrade Your Transit Software & Save: The Case for Reusing Hardware",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/my-post"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When It's Time to Upgrade Your Transit Hardware: Building a System Built to Last",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/when-it-s-time-to-upgrade-your-transit-hardware-building-a-system-built-to-last"
+  },
+  {
+   "date": "2026-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Deep Dive: Real-Time Passenger Information (RTPI) - Beyond Basic Tracking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/deep-dive-real-time-passenger-information-rtpi-beyond-basic-tracking"
+  },
+  {
+   "date": "2025-01-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Road Ahead: Why 2025 Is the Year to Upgrade Your Transit Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/why-2025-is-the-year-to-upgrade-your-transit-operations"
+  },
+  {
+   "date": "2024-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Optimize Transit Route Planning with Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/how-to-optimize-transit-route-planning-with-technology"
+  },
+  {
+   "date": "2024-11-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What is Automatic Vehicle Location (AVL) and Why Does It Matter?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peaktransit.com/what-is-automatic-vehicle-location-avl-and-why-does-it-matter"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Peak Transit sells fixed route transit software for agencies that need real-time vehicle tracking, transit dispatch tools, rider apps, and NTD reporting in one integrated platform. The platform covers CAD/AVL dispatch, in-vehicle operator tools, branded passenger apps, ridership data collection, ADA-compliant announcements, and real-time passenger information displays. Six tools share a unified data layer: CAD/AVL, MDTs, rider app, APC, AVAS, and digital signage.",

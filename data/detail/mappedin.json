@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "8 ways retail leasing teams use VenueOS to speed up deals and maximize rental yield in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/venueos-for-retail-leasing/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is stadium operations?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/stadium-operations/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is stadium parking management?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/stadium-parking-management/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "4 ways hospital patient experience teams use VenueOS to improve care access and clinic throughput in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/venueos-for-patient-experience/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to run self-guided tours for retail leasing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/self-guided-tours-retail-leasing/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Mappedin in 2026: The year indoor maps became operational infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/2026-year-in-review/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is retail leasing?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/retail-leasing/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Munich taught me about stadiums that never stop",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/sports-tech-nation-2026/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What is patient experience?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/patient-experience/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Southwest General introduces interactive digital wayfinding to improve patient and visitor experience",
+   "kind": "product",
+   "kind_rule": "introduces",
+   "url": "https://www.mappedin.com/resources/news/southwest-general-introduces-interactive-digital-wayfinding/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The best digital directory software in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/best-digital-directory-software/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "8 ways Fan Experience teams use VenueOS to drive gameday revenue and seamless experiences in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/fan-experience-game-day-revenue/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Mappedin sells VenueOS, an indoor operating platform that ties every system, sensor and space across a building to one live indoor map. The platform turns floor plans into interactive maps that power wayfinding, digital signage, operations, security and analytics. It connects to building systems such as BMS, IoT sensors, BIM and CAD models, cameras and work-order tools so different teams share one source of truth.",
+   "The platform is built for airports, malls, stadiums, hospitals, casinos and campuses, each tuned to how that property type works. VenueOS includes apps for wayfinding, leasing, security, route planning, analytics chat, and custom dashboards built on the same live map. Mappedin also offers a Maker tool for building indoor maps quickly and SDKs and APIs to put location data into existing tools."
+  ],
+  "quote": {
+   "text": "VenueOS is the Mappedin platform for running a venue from one live indoor map.",
+   "url": "https://www.mappedin.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.mappedin.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/resources/case-study/lumen-field/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/resources/case-study/st-louis-city-sc-interactive-map-case-study/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mappedin.com/"
+   ],
+   [
+    "https://www.mappedin.com/",
+    "https://www.mappedin.com/platform/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

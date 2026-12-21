@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "Body Camera Redaction Fees Hold Up in Court",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/body-camera-redaction-fees"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "ALPR Redaction: What New State Privacy Laws Require",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/alpr-redaction-state-privacy-laws"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Officer Identity Redaction: What Marsy's Law Allows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://focalforensics.com/blog/officer-identity-redaction"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "time",
    "first_seen": "2026-11-16",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://focalforensics.com/blog/ai-video-redaction-defensible"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "time",
-   "first_seen": "2026-09-10",
-   "headline": "School Surveillance Video Redaction Under FERPA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://focalforensics.com/blog/school-surveillance-video-redaction-ferpa"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Colorado Body Camera Records Law: 2026 Update",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://focalforensics.com/blog/colorado-body-camera-records-law-2026"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Body Camera Public Records Law: What Changed in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://focalforensics.com/blog/body-camera-public-records-law-2026"
   }
  ],
  "profile": {

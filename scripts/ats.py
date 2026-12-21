@@ -38,6 +38,10 @@ Where the description lives, per board (measured, 2026-08-23):
                  read because the page is already downloaded, but rare: none of
                  ten careers indexes sampled carried one. Ten is not 887, so
                  this is "not seen yet", not "does not happen".
+    jobvitefeed  description, every job's whole ad, in the account's one feed:
+                 always each row's jd, flag or no flag (2026-11-23)
+    trakstar     description, every posting's whole ad, in the tenant's one RSS
+                 feed: always each row's jd, flag or no flag (2026-12-02)
 
   one extra request per posting (behind FETCH_DETAILS, off by default)
     bamboohr     /careers/<id>/detail  -> description + a compensation field
@@ -46,15 +50,36 @@ Where the description lives, per board (measured, 2026-08-23):
     breezy       the posting page      -> schema.org JobPosting
     jazzhr       the posting page      -> schema.org JobPosting
     icims        the posting page      -> schema.org JobPosting
-    rippling     the posting page      -> __NEXT_DATA__ apiData.jobPost
+    rippling     the board API's record, .../board/<slug>/jobs/<uuid> -> description
+                 parts + payRangeDetails (the hosted page challenges us since 2026-12-18)
     successfactors  the posting page   -> its itemprop="description" element
                     (a Unify site's costs nothing more: its row is read from that page)
+    phenom       the posting page      -> ddo.jobDetail.data.job.description, where the
+                 page answers as the row's own posting - its jobId and jobSeqNo,
+                 2026-11-28 (a row's descriptionTeaser is ML-written, never the ad)
+    eightfold    /api/pcsx/position_details -> data.jobDescription, and nothing
+                 else of that answer (it can name the people a candidate would
+                 work with); never written to the HTTP cache (2026-11-27)
+    oracle       recruitingCEJobRequisitionDetails -> the three ad fields the
+                 candidate page prints, and nothing else of that answer (it
+                 can name a contact and a hiring manager); never cached, at
+                 most ORACLE_DETAIL_MAX a read (2026-11-29)
+
+  free, in the search answer (3 sales searches of one business)
+    amazonjobs   description + basic and preferred qualifications on every row,
+                 pay as text at the end of the ad (2026-11-29)
 
   nothing published
-    oracle       no company on file uses it; unverified either way
+    (none)
+
+  not asked at all
+    trinethire   the posting page carries the ad; it is never asked, flag or
+                 no flag: app.trinethire.com's robots.txt leaves ai-input
+                 unset, so reading its ad text is the owner's call (2026-11-24)
 """
 from __future__ import annotations
 
+import contextlib
 import html as html_lib
 import json
 import gzip
@@ -66,7 +91,9 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 import urllib.parse
+import xml.parsers.expat
 from collections import Counter
 
 import requests
@@ -94,9 +121,56 @@ except ImportError:                       # pragma: no cover - see comment above
 # turning Pavilion into a 405. Where a site blocks this too (Daxko returns 429),
 # that is a deliberate refusal and it goes to the manual worklist rather than
 # getting a spoofed Chrome string.
+import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
-                    "+https://github.com/westjw/govtech-dock)"}
+                    f"+{brand.SITE}/crawler)"}
+
+# WEB BOT AUTH (owner, 2026-12-19): every request carrying UA is SIGNED, so a
+# site behind Cloudflare that lets verified bots through can tell it is us.
+# One hook, installed here because every crawler fetch imports this module:
+# requests' HTTPAdapter.send, which requests.get, every Session and every
+# redirect hop pass through. No key (WEB_BOT_AUTH_KEY, or the owner's file)
+# or no cryptography package: nothing is signed and nothing else changes.
+# Identification only - no retry, pacing or refusal rule moves with it.
+# scripts/bot_auth.py has the whole of it.
+import bot_auth  # noqa: E402
+bot_auth.install()
 TIMEOUT = 20
+# THE WHOLE OF A STREAMED ANSWER MUST ARRIVE IN THIS MANY SECONDS - the amazon.jobs, IBM and Oracle
+# readers (review of 2026-11-29), and Trakstar's (2026-12-02). TIMEOUT is per socket read, so a host that drips a few bytes every
+# few seconds keeps a reader that stops only at its byte cap for hours: 5 bytes a second would take
+# IBM's 1 MB about 55 hours, holding one of build_board's ten workers or refresh.py's only one. The
+# clock is asked per receive (_answer_chunks), so an answer that is slow is read and one that does not finish is an
+# AtsError in words, kept Unknown - never a part of a board, never a zero. The older streamed
+# readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are not changed.
+ANSWER_SECONDS = 60
+
+
+def _answer_chunks(resp, size: int = 16384):
+    """The body of a streamed answer AS IT ARRIVES, so the answer clock above can be asked
+    while a host drips. requests' iter_content(chunk_size=N) yields only when N bytes are in (or
+    at the end), so a clock tested after each of ITS chunks is never tested during a drip: a host
+    at 5 bytes a second held a reader about 3.6 hours before the first test (verified 2026-11-30
+    over a socket pair). urllib3's read1 returns what ONE receive brought, decoded as requests
+    decodes it. A stand-in with no raw read1 stream (a check's) is read with iter_content. The
+    errors are the ones iter_content raises, so a caller's `except requests.RequestException`
+    holds."""
+    read1 = getattr(getattr(resp, "raw", None), "read1", None)
+    if not callable(read1):
+        yield from resp.iter_content(chunk_size=size)
+        return
+    while True:
+        try:
+            chunk = read1(size, decode_content=True)
+        except Exception as exc:                   # noqa: BLE001
+            # urllib3's own errors (a torn stream, a bad encoding, a read timeout, TLS) leave as
+            # the requests errors iter_content turns them into; nothing else is wrapped
+            if type(exc).__module__.startswith("urllib3"):
+                raise requests.exceptions.ConnectionError(exc) from exc
+            raise
+        if not chunk:
+            return
+        yield chunk
 
 # Seven boards only publish the description on the posting page. Reading them
 # turns ONE request per company into one per posting - roughly 900 extra calls
@@ -131,6 +205,80 @@ WORKDAY_SNAPSHOT_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" 
 WORKDAY_SNAPSHOT_MAX_AGE = dt.timedelta(hours=48)
 _WD_SNAP: dict | None = None
 _WD_SNAP_LOCK = threading.Lock()
+
+# THE MAC'S OWN WORKDAY READ HOLDS A LOCK FOR AS LONG AS IT RUNS (review of
+# 2026-11-28). Workday's limit is on the caller, and the Mac is one caller,
+# so the wiring door asks no Workday host while workday_snapshot.py reads
+# (verify_boards.workday_quiet). Clock windows alone missed it: its morning
+# read ran past 07:50 on 6 of the 10 mornings from 11-18 to 11-28 (its
+# commit landing 07:59 to 08:51), and launchd starts a missed run whenever
+# the Mac wakes. One file outside every checkout, so the job's worktree
+# (~/govtech-dock-workday) and a door in any other checkout name the same
+# one; an exclusive flock, so the kernel lets it go when the job ends,
+# however it ends. The door is closed on a lock it cannot ask; the job is not
+# stopped by a lock it cannot make (workday_job_lock warns, and reads).
+WORKDAY_JOB_LOCK = pathlib.Path.home() / "Library" / "Caches" / "com.sledjobs.workday.lock"
+
+
+@contextlib.contextmanager
+def workday_job_lock():
+    """Held by scripts/workday_snapshot.py from the top of its run to its
+    exit (exclusive, waiting its turn): while it is held, the wiring door
+    asks no Workday host.
+
+    FAILS OPEN FOR THE JOB (second blind verifier, 2026-11-28). The door is
+    closed on a lock it cannot ask (workday_job_reading); the job the lock
+    serves is not stopped by a lock it cannot make. On an OSError from the
+    mkdir, the open or the flock (a parent that is a file, a read-only home,
+    a full disk, a filesystem with no flock) this prints ONE warning line to
+    stderr - the path, the error, and that the job reads without the lock -
+    and runs: a nightly read that dies before it starts leaves the snapshot
+    to age toward the 36 h watchdog, and the door still has its clock windows
+    and its refusal to ask where the lock file cannot be read. Only the
+    TAKING is forgiven: an error the job raises inside the block is the
+    job's, and passes through."""
+    import fcntl
+    path = pathlib.Path(WORKDAY_JOB_LOCK)
+    fd = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+    except OSError as exc:
+        if fd is not None:              # (opened, and then not lockable)
+            with contextlib.suppress(OSError):
+                os.close(fd)
+            fd = None
+        print(f"warning: the Workday job could not take its lock {path} "
+              f"({type(exc).__name__}: {' '.join(str(exc).split())[:160]}) and reads without "
+              f"it; the wiring door has only its clock windows, and its refusal to ask where "
+              f"this file cannot be read, to keep away from the read", file=sys.stderr)
+    try:
+        yield
+    finally:
+        if fd is not None:
+            os.close(fd)                # (closing it lets the lock go)
+
+
+def workday_job_reading() -> bool:
+    """True while the Mac's own Workday job holds WORKDAY_JOB_LOCK. False
+    where it does not, or where no job ever made the file. Raises OSError
+    where the file is there and cannot be asked: the caller then asks no
+    Workday host, never guesses that the job is idle."""
+    import fcntl
+    try:
+        fd = os.open(pathlib.Path(WORKDAY_JOB_LOCK), os.O_RDONLY)
+    except FileNotFoundError:
+        return False
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    finally:
+        os.close(fd)
 
 
 def _utcnow() -> dt.datetime:
@@ -367,6 +515,10 @@ def _abroad(row: dict) -> bool:
             us = True
         elif len(k) <= 24:
             us = False
+    elif us is False and isinstance(hint, dict) \
+            and str(hint.get("country") or "").strip().lower().replace(".", "") in _US_COUNTRY \
+            and _roles.namesakes_only(row.get("location") or "", (row.get("title") or "").strip()):
+        us = True       # as build_board.us_of: a US namesake on a board that says the US
     return us is False
 
 
@@ -398,13 +550,38 @@ HTTP_CACHE = pathlib.Path(__file__).resolve().parent.parent / "data" / "http_cac
 # send - the domain and every host under it. Hirebridge's feed carries
 # internal requisition data beside the public ad (see fetch_hirebridge); it
 # sends no ETag today, and if it ever starts to, or answers from another of
-# its hosts, that is still not a reason to keep a copy of it.
-NEVER_CACHED = frozenset({"hirebridge.com"})
+# its hosts, that is still not a reason to keep a copy of it. A Jobvite
+# account's XML feed names each job's hiring manager, a person, on every row
+# (fetch_jobvitefeed): its host is here for the same reason. So is JobScore's
+# domain: a board's feed names its hiring team - hiring managers and
+# recruiters, with LinkedIn addresses and photos - on its entries, and a
+# posting page prints the recruiter's name (fetch_jobscore). The domain and
+# every host under it: careers.jobscore.com, where the feed and the postings
+# are, and www.jobscore.com, which serves the same feed as its self link.
+# So is ClearCompany's career-site API (fetch_clearcompany): an e-mail-to-apply
+# posting's applyLink there is an e-mail address, often a person's, and the
+# same host serves each posting's hiring team, names and photos. So is ADP
+# Workforce Now's host (fetch_adp, verify_boards._adp): its career centre's
+# content-links answer carries the employer's welcome text, and one measured
+# on 2026-11-27 put an HR mailbox in it; its JSON sends no ETag today.
+NEVER_CACHED = frozenset({"hirebridge.com", "app.jobvite.com", "jobscore.com",
+                          "careers-api.clearcompany.com", "workforcenow.adp.com"})
+# ...and PATHS whose answers are never written to the cache, on whatever host
+# serves them, for a vendor whose boards sit on the employers' own hosts and
+# name no vendor: an Eightfold posting's position_details carries "people you
+# may work with" (positionExtraDetails.pymww: employees' names and pictures,
+# where the tenant turns it on) beside the ad (fetch_eightfold), on
+# apply.ukg.com and careers.aventiv.com as on app.eightfold.ai. Compared
+# lower-cased, the path whole or as the start of a longer one.
+NEVER_CACHED_PATHS = ("/api/pcsx/position_details",)
 
 
 def never_cached(url: str) -> bool:
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
-    return any(host == d or host.endswith("." + d) for d in NEVER_CACHED)
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").lower()
+    path = (parts.path or "").lower()
+    return (any(host == d or host.endswith("." + d) for d in NEVER_CACHED)
+            or any(path == p or path.startswith(p + "/") for p in NEVER_CACHED_PATHS))
 
 
 class _Cached:
@@ -517,11 +694,31 @@ _HOST_TABLE = threading.Lock()
 # alone answered at once. Workday's limit is on the caller, not the tenant,
 # so its tenants share one gate (and one backoff). Every host not named here
 # keeps its own gate.
-_SHARED_GATES = ((re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite)\.com$"), "workday"),)
+_SHARED_GATES = ((re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite)\.com$"), "workday"),
+                 # (one gate however the address spells its host - a port, a
+                 # user part - so the pace below cannot be stepped round)
+                 (re.compile(r"^app\.jobvite\.com$"), "app.jobvite.com"))
 # A 429 that names no Retry-After still backs its gate off this long: a
 # server that says only "too many" has said to wait, and asking again at once
 # is the burst that earned the 429.
 RATE_LIMIT_PAUSE = float(os.environ.get("GOVTECH_DOCK_429_PAUSE", "15"))
+# A HOST THAT HAS SAID HOW OFTEN IT MAY BE ASKED is asked no oftener than
+# that, beside HOST_PAUSE (2026-11-23). app.jobvite.com answered a second
+# feed request a second after the first with 429 and Retry-After 30 (the
+# research of 2026-11-20), so its requests start JOBVITE_FEED_PAUSE apart:
+# fetch_jobvitefeed's one request a board, and its identity probe's.
+JOBVITE_FEED_PAUSE = 30.0
+_GATE_PAUSES = {"app.jobvite.com": JOBVITE_FEED_PAUSE}
+# WHO MAY STILL SEND, ASKED AT THE GATE AFTER ITS WAIT (review of 2026-11-28).
+# A gate key's callable is asked once a request has waited its turn - a
+# held 429 sleeps here up to 300 s - and raises to keep that request unsent.
+# The wiring door's plan installs one for "workday" (verify_boards.
+# workday_sampled): asked before the wait, its clock let requests out up to
+# a few minutes into the window around the Mac's own Workday read.
+_GATE_MAY: dict = {}
+# The last 429 each gate was answered, (monotonic, the wall clock): what a
+# caller that must stop on one - the door's plan, on Workday - reads.
+_LAST_429: dict[str, tuple[float, dt.datetime]] = {}
 
 
 def _gate_key(url: str) -> str:
@@ -536,14 +733,27 @@ def _gate_key(url: str) -> str:
 
 def _host_gate(url: str) -> None:
     host = _gate_key(url)
-    if not host or HOST_PAUSE <= 0:
+    if not host:
         return
+    # A HOST'S OWN PACE AND A 429'S HOLD ARE KEPT WHATEVER HOST_PAUSE IS: the
+    # gate is off only where all three are nothing (blind review 12,
+    # 2026-11-23: GOVTECH_DOCK_HOST_PAUSE=0 returned before either was read,
+    # and two feed requests went to app.jobvite.com back to back)
+    pause = max(HOST_PAUSE, _GATE_PAUSES.get(host, 0.0))
     with _HOST_TABLE:                       # only guards the dicts, never a sleep
-        lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+        if pause <= 0 and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
+            lock = None
+        else:
+            lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+    may = _GATE_MAY.get(host)
+    if lock is None:
+        if may is not None:
+            may(url)
+        return
     with lock:
         now = time.monotonic()
         last = _HOST_LAST.get(host)
-        wait = HOST_PAUSE - (now - last) if last is not None else 0.0
+        wait = pause - (now - last) if last is not None else 0.0
         # A SERVER'S OWN INSTRUCTION OUTRANKS OUR INTERVAL. The first version
         # folded a 429's Retry-After into _HOST_LAST as a stamp in the future,
         # written outside this lock - so a same-host worker already asleep
@@ -555,20 +765,34 @@ def _host_gate(url: str) -> None:
         wait = max(wait, hold)
         if wait > 0:
             time.sleep(wait)
+        # (after the wait, right before the send: a request that waited past
+        # what its caller allows is never sent)
+        if may is not None:
+            may(url)
         _HOST_LAST[host] = time.monotonic()
+
+
+def _held(url: str, resp) -> float | None:
+    """A 429 is an instruction: recorded where the gate reads it, and as the
+    gate's last 429 (_LAST_429). The Retry-After in seconds, where it named
+    one. robots.py records a robots.txt 429 here too (review of 2026-11-28:
+    filed as "no robots.txt", it held nothing and the requests it governed
+    went out half a second later)."""
+    wait = _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After"))
+    hold = wait or RATE_LIMIT_PAUSE
+    host = _gate_key(url)
+    with _HOST_TABLE:
+        _LAST_429[host] = (time.monotonic(), dt.datetime.now().astimezone())
+        if hold:
+            _HOST_LOCKS.setdefault(host, threading.Lock())
+            _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
+                                         time.monotonic() + min(hold, 300))
+    return wait
 
 
 def _back_off(url: str, resp) -> None:
     """A 429 is an instruction. Record it where the gate will read it."""
-    wait = _retry_after(resp.headers.get("Retry-After"))
-    hold = wait or RATE_LIMIT_PAUSE
-    if hold:
-        host = _gate_key(url)
-        with _HOST_TABLE:
-            _HOST_LOCKS.setdefault(host, threading.Lock())
-            _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
-                                         time.monotonic() + min(hold, 300))
-    raise RateLimited(url, wait)
+    raise RateLimited(url, _held(url, resp))
 
 
 def _retry_after(raw: str | None) -> float | None:
@@ -606,6 +830,10 @@ def ask_robots(url: str) -> None:
     v = robots.verdict(url)
     if v.ok:
         return
+    if v.kind == "network" and isinstance(v.error, AtsError):
+        # nothing was asked: the gate kept the robots.txt request unsent
+        # (_GATE_MAY), and that is said in its own words, not as the network
+        raise v.error
     if v.kind == "network":
         raise AtsError(v.why) from v.error        # "network error: ..." - retried
     raise RobotsRefused(v.why, v.kind, v.error)
@@ -632,6 +860,7 @@ def follow(url: str, one, *, hops: int = MAX_HOPS, may=None):
         url = _TAB_OR_BREAK.sub("", url) if isinstance(url, str) else url
         url = _browser_path(url)
         plain_address(url)
+        trinethire_not_career(url)
         if may is not None:
             may(url)
         ask_robots(url)
@@ -766,10 +995,14 @@ def _one(url: str, **kw):
         raise AtsError(f"network error: {exc}") from exc
 
 
-def resolve(url: str) -> str:
+def resolve(url: str, *, may=None) -> str:
     """Where `url` lands, every hop asked first, no body read. For a browser
-    that is about to open it: it follows redirects without asking anybody."""
-    resp = follow(url, lambda u: _one(u, stream=True))
+    that is about to open it: it follows redirects without asking anybody.
+
+    `may(u)`: a caller's own rule for every hop, asked before anything is
+    sent to it (follow). The page reader's is "still on the company's own
+    site"."""
+    resp = follow(url, lambda u: _one(u, stream=True), may=may)
     resp.close()
     return str(resp.url or url)
 
@@ -1757,11 +1990,16 @@ def fetch_workday(ref: list) -> list[dict]:
     out, seen = [], set()
     # Two targeted queries beat crawling everything; _paged then takes ALL of
     # each query rather than its first 20.
+    def page(off, t):
+        got = _post_json(api, {"limit": WD_PAGE, "offset": off, "searchText": t})
+        if off == 0 and t == WD_NAME_TERM and _WD_KEPT is not None and isinstance(got, dict):
+            # the identity probe's search, already answered (workday_kept)
+            _WD_KEPT[api] = json.loads(json.dumps({"total": got.get("total"),
+                                                   "jobPostings": got.get("jobPostings")}))
+        return got.get("jobPostings", [])
     for term in ("account executive", "sales"):
         rows = _paged(
-            lambda off, t=term: _post_json(
-                api, {"limit": WD_PAGE, "offset": off, "searchText": t}
-            ).get("jobPostings", []),
+            lambda off, t=term: page(off, t),
             lambda j: j.get("externalPath", j.get("title", "")),
             page=WD_PAGE, max_pages=WD_MAX_PAGES, label=f"{tenant}/{term}")
         for j in rows:
@@ -1832,6 +2070,167 @@ def workday_total(ref: list) -> int:
     return total
 
 
+# --- Workday: whose postings these are (the wiring door's identity probe) ----
+#
+# MEASURED 2026-11-27 (11 requests, three tenants): a posting's CXS job detail,
+# the address _workday_detail_url builds, carries a top-level hiringOrganization
+# {"name": <the tenant's own company label>, "url": ""} - "LE-1000 Blackbaud,
+# Inc." and "LE-6065 Blackbaud Pacific Pty Ltd" on Blackbaud's own site, the
+# parent's "N. Harris Computer Corporation - USA" on Cayenta's site inside
+# Harris's tenant, "ES Heil" and "AEV" on Terex's general site. The search
+# answer names nobody and has no brand facet. robots.txt allowed /wday/cxs/ on
+# all three hosts. So the name is per POSTING, and verify_boards._workday reads
+# it on a sample (the owner's ruling of 2026-11-27): ONE search for WD_NAME_TERM
+# with a small limit, then the detail of each of the first few postings it
+# lists, keeping hiringOrganization.name and nothing else of either answer.
+#
+# ASKED AS A PAGE IS, the POST included (unlike fetch_workday's _post_json):
+# robots.txt first at every hop (follow), the crawler's own name and the one
+# Workday gate (_one, _wd_send), no redirect followed - a hop is refused before
+# anything is asked of where it points - a 429 honoured at the gate and raised,
+# never asked again, and the answer read as a stream refused past
+# WD_ANSWER_MAX bytes as it arrives. Never the HTTP cache: an ad's prose can
+# name a person or a mailbox, and neither helper keeps anything.
+WD_NAME_TERM = "sales"
+WD_ANSWER_MAX = 2_000_000           # bytes of one answer (the largest measured: 13 KB)
+_WD_POSTING_PATH = re.compile(r"/job/[^\s?#\\]+")
+# ONE PLAN ASKS A BOARD ITS 'sales' SEARCH ONCE (review of 2026-11-28): inside
+# workday_kept() - the wiring door's plan, through verify_boards.
+# workday_sampled, and nothing else - the reader's first 'sales' reply (its
+# total and its rows, fetch_workday) is kept under the search's address, and
+# the probe's sample is its first rows, as the other readers' *_kept answers
+# are kept. Asked again, the same search went out twice a board a plan, on
+# the one Workday gate. robots.txt is still asked of the search's address
+# before a kept reply is read: the probe reads no search robots.txt closes.
+_WD_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def workday_kept():
+    """The reader's first 'sales' reply is the probe's search in the block
+    (see ONE PLAN ASKS A BOARD ITS 'sales' SEARCH ONCE above)."""
+    global _WD_KEPT
+    outer = _WD_KEPT
+    _WD_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _WD_KEPT = outer
+
+
+def _wd_send(url: str, body: dict):
+    """One POST of `body`, as JSON, to a Workday host: paced at the host gate
+    and named as _one names a request, no redirect followed, the answer left
+    to be read as a stream (_wd_take)."""
+    _host_gate(url)
+    try:
+        return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
+                             timeout=TIMEOUT, allow_redirects=False, stream=True)
+    except requests.RequestException as exc:
+        raise AtsError(f"network error: {exc}") from exc
+
+
+def _wd_take(url: str, one) -> dict:
+    """The JSON object ONE request to a Workday host answered, `one(u)`
+    making it with no redirect followed: robots.txt asked first (follow), a
+    redirect refused before anything is asked of where it points, a 429
+    honoured at the gate and raised, any other answer but a 200 an error, the
+    body refused past WD_ANSWER_MAX bytes as it arrives, and anything but a
+    JSON object an error. Nothing is written to the HTTP cache."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads to {str(u)[:160]} - a "
+                           f"Workday answer is read where it was asked")
+    resp = follow(url, one, may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > WD_ANSWER_MAX:
+                    raise AtsError(f"more than {WD_ANSWER_MAX:,} bytes, this reader's cap: it is "
+                                   f"not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"Workday did not answer JSON ({str(exc)[:80]}) ({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"Workday answered JSON that is not an object ({url})")
+    return got
+
+
+def workday_sample(ref, limit: int) -> tuple[str, int, list[dict]]:
+    """(the search address, the search's total, its first `limit` rows as
+    {title, path}) - ONE POST of {limit, offset 0, searchText WD_NAME_TERM} at
+    the board's own host (workday_board), asked through _wd_take. `total` is
+    the search's own count on its first reply, the only reply it is true on.
+    An answer in another shape - no total, no list of postings, a posting
+    with no title or with an externalPath that is not a posting's own
+    (/job/...), one posting listed twice, postings counted fewer than
+    listed - raises: never a guess. Inside workday_kept(), where the reader
+    asked the same search this plan, its reply is taken instead (no request
+    but robots.txt's, which the details ask anyway)."""
+    _tenant, api, _board = workday_board(ref)
+    kept = _WD_KEPT.get(api) if _WD_KEPT is not None else None
+    if kept is not None:
+        ask_robots(api)
+        got = json.loads(json.dumps(kept))
+    else:
+        got = _wd_take(api, lambda u: _wd_send(u, {"limit": limit, "offset": 0,
+                                                   "searchText": WD_NAME_TERM}))
+    total, rows = got.get("total"), got.get("jobPostings")
+    shaped = (type(total) is int and total >= 0 and isinstance(rows, list)
+              and all(isinstance(r, dict) for r in rows))
+    if not shaped or len(rows) > total:
+        raise AtsError(f"the Workday search answered no total and list of postings in the shape "
+                       f"measured ({api})")
+    out = []
+    for r in rows[:limit]:
+        title, path = r.get("title"), r.get("externalPath")
+        if not isinstance(title, str) or not title.strip() or not isinstance(path, str) \
+                or not _WD_POSTING_PATH.fullmatch(path):
+            raise AtsError(f"the Workday search listed a posting with no title or no address of "
+                           f"its own (/job/...): {str(path)[:80]!r} ({api})")
+        if any(o["path"] == path for o in out):
+            # (one job listed twice is one job: asked twice, it was counted
+            # as the two postings the rule asks for - review of 2026-11-28)
+            raise AtsError(f"the Workday search listed one posting twice: {path[:80]!r} ({api})")
+        out.append({"title": title.strip(), "path": path})
+    return api, total, out
+
+
+def workday_hired_by(api: str, path: str) -> str:
+    """The hiringOrganization.name of ONE posting's CXS job detail, as the
+    tenant wrote it ("" where it names nobody) - one GET at
+    _workday_detail_url(api, path), asked through _wd_take. Nothing else of
+    the answer is read: not the ad, not the site id (jobPostingSiteId echoes
+    the ref), not the place. An answer whose hiringOrganization is no object,
+    or whose name is no string, raises."""
+    url = _workday_detail_url(api, path)
+    got = _wd_take(url, lambda u: _one(u, stream=True))
+    org = got.get("hiringOrganization")
+    name = org.get("name") if isinstance(org, dict) else None
+    if not isinstance(name, str):
+        raise AtsError(f"the Workday posting's detail states no hiringOrganization name in the "
+                       f"shape measured ({url})")
+    return name
+
+
 def fetch_paylocity(ref: str) -> list[dict]:
     """Paylocity publishes no JSON API; the board ships its data in the page.
 
@@ -1866,35 +2265,471 @@ def fetch_paylocity(ref: str) -> list[dict]:
     return out
 
 
-def fetch_oracle(ref: str) -> list[dict]:
-    """Oracle Recruiting Cloud. `ref` is the host it was discovered on.
+# ---- oracle: Oracle Recruiting Cloud (ORC) candidate-experience sites ----------
+#
+# Oracle's own careers site (careers.oracle.com) is an ORC site: host
+# eeho.fa.us2.oraclecloud.com, site number CX_45001 (measured 2026-11-29; 7
+# requests). ORC answers every candidate-experience site, whatever employer
+# owns it, at the same two public REST resources, so this reader is generic:
+# THE HOST AND THE SITE NUMBER ARE THE REF'S, never constants here.
+#
+# THE REF is "<host>|<site number>" (`oracle_ref`): the REST host (a
+# <label>.fa.<label>.oraclecloud.com, lower-case) and the site's NUMBER, which
+# the page's <base> states as data-sitenumber. The number is not the name in
+# the site's address on every tenant (a tenant on file links its site as
+# .../sites/<name>, a name and no CX_<n> number), which is why it is stated and
+# never derived from an address. The one-string form every older ref is - a host, or
+# its https origin - stays readable as the site the old reader always asked,
+# CX_1 (ORACLE_SITE_OLD; no company on file holds one).
+#
+# WHAT IS ASKED, EVERY REQUEST A PAGE-LIKE ONE (`_ora_take`: robots.txt first
+# at every hop, the crawler's own name at the host gate, no redirect followed -
+# one to itself included - the answer read as a stream capped as it arrives,
+# nothing written to the HTTP cache; never `_get`, which follows redirects):
+#   GET /hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true
+#       [&expand=requisitionList]&finder=findReqs;siteNumber=<n>,limit=<k>,
+#       offset=0[,selectedCategoriesFacet=<id>],sortBy=POSTING_DATES_DESC
+#   GET /hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails
+#       ?onlyData=true&finder=ById;Id="<id>",siteNumber=<n>
+#
+# THE KEYWORD IS NOT A SALES SEARCH, SO IT IS NEVER ASKED. `keyword="account
+# executive"` answered 666 of Oracle's 2,880 jobs (engineers, data-centre
+# operators: it matches any text of a job, not its title), and 'sales' would
+# match most of the site. The site's own sales filter is its CATEGORY facet,
+# which the page offers every candidate: Oracle's 'Sales' (145 jobs on
+# 2026-11-29) and 'Pre Sales' (72). So the reader asks the site's categories
+# (one unfiltered answer: `oracle_site`), takes each whose name carries the
+# whole word 'sales' (`oracle_sales`; at most ORACLE_SEARCHES_MAX), and asks
+# each category ONE search, whole. Of Oracle's 145 'Sales' jobs, 111 are a
+# seller's by roles.giant_keeps (87 in the US), and the 36 seller titles in
+# the first 200 'account executive' keyword hits were ALL inside the 'Sales'
+# category. NOT FOUND BY THIS: a seller filed under a category whose name
+# lacks 'sales'. The category list is the site's top 18 (the unfiltered
+# answer's categories summed to 2,877 of 2,880 jobs, the facets of titles and
+# places stop at 18 too), so a tiny sales category could be left off it.
+#
+# A SEARCH IS READ WHOLE OR NOT AT ALL. ORC caps one answer at 200 rows
+# WITHOUT SAYING SO: limit=700 answered 200 rows of a search counting 666 and
+# echoed Limit 700. So the answer's TotalJobsCount must be exactly the rows it
+# carries, and a search counting more than ORACLE_ROWS_MAX raises - it is never
+# paged (offset pages of a date sort cut through rows posted the same day: the
+# Phenom reader's lesson) and never read in part.
+#
+# THE ZERO IS NOT MEASURED. A site whose unfiltered answer counts 0 is not read
+# as one with nothing open (a ref nobody holds could answer so): it raises.
+# So does a sales category the site's own facet counted that answers none.
+#
+# THE ROWS: Title, the posting's own page on the site -
+# https://<host>/hcmUI/CandidateExperience/en/sites/<n>/job/<Id>, which
+# answered 200 and drew that posting's own og:title (2026-11-29) - posted =
+# PostedDate (a day), the place PrimaryLocation as the site writes it ('Austin,
+# TX, United States', or 'United States' alone for a role open in many). The
+# secondary places are not read: they move, and the posting's id hashes its
+# place. The office hint is the country code the row states (PrimaryLocation
+# Country: 'US', 'IN'), never a city or a state parsed out of a string. No
+# mode (WorkplaceType is blank on every row measured) and no pay of its own.
+#
+# THE AD, behind FETCH_DETAILS like every reader whose ad is one request a
+# posting (`oracle_ad`): the detail's ExternalDescriptionStr, ExternalResponsi-
+# bilitiesStr and ExternalQualificationsStr - the three the CE page prints; the
+# pay of a posting is in the last (a range written '$<min> to $<max> per
+# annum', which salary.parse reads) - and NOTHING else of that answer:
+# it carries ExternalContactName, ExternalContactEmail and HiringManager, which
+# name people where a tenant fills them (null on the one read), and the same
+# text as the internal ad. At most ORACLE_DETAIL_MAX ads a read, asked only of
+# the rows the searches returned (and, for the role review, of the titles it
+# asks for: scope_review replaces _details), each held to be that very posting
+# (its Id, its Title). The list's ShortDescriptionStr is a recruiter's summary,
+# never the ad: a row's jd is "" until the detail is read.
+#
+# THE EMPLOYER: the feed states none (LegalEmployer, BusinessUnit, Department
+# and Organization are null on every row; the organizations facet reads
+# 'CLBPTS - All Lines of Business', an internal label). The site's own page
+# does: <meta property="og:site_name" content="Oracle"> agreeing with its
+# <title> (`oracle_said`, verify_boards._oracle), and its <base> states the
+# very host and site number the ref carries.
+ORACLE_SITE_OLD = "CX_1"
+ORACLE_ROWS_MAX = 200               # rows one answer carries (measured: limit=700 gave 200)
+ORACLE_SEARCHES_MAX = 4             # sales categories one read asks, one request each
+ORACLE_DETAIL_MAX = 300             # ads one read asks, behind FETCH_DETAILS
+ORACLE_ANSWER_MAX = 3_000_000       # bytes of one answer (200 rows: 0.4 MB)
+ORACLE_PAGE_MAX = 2_000_000         # bytes of the site's page (42 KB)
+_ORA_LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+_ORA_HOST = re.compile(rf"{_ORA_LABEL}\.fa\.{_ORA_LABEL}\.oraclecloud\.com")
+_ORA_SITE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
+_ORA_ID = re.compile(r"[0-9]{1,20}")
+_ORA_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_ORA_COUNTRY = re.compile(r"[A-Z]{2}")
+_ORA_SALES = re.compile(r"\bsales\b", re.I)
+_ORA_BASE = re.compile(r"<base\b[^<>]{0,4000}>", re.I)
+ORACLE_AD_FIELDS = ("ExternalDescriptionStr", "ExternalResponsibilitiesStr",
+                    "ExternalQualificationsStr")
 
-    UNVERIFIED for descriptions: no company on file uses this type, so there
-    was nothing live to probe. The requisition list is documented to carry a
-    ShortDescription on some tenants and not others, so it is read when present
-    and left empty when not - which is the honest outcome either way. Nobody
-    should read an empty Oracle jd as "this tenant publishes no descriptions"
-    until one has actually been looked at.
-    """
-    host = ref if ref.startswith("http") else f"https://{ref}"
-    api = (f"{host.rstrip('/')}/hcmRestApi/resources/latest/"
-           "recruitingCEJobRequisitions?onlyData=true"
-           "&finder=findReqs;siteNumber=CX_1")
-    data = _json(_get(api))
-    out = []
-    items = (data or {}).get("items") or []
-    for block in items:
-        for j in block.get("requisitionList", []) or []:
-            title = (j.get("Title") or "").strip()
-            if not title:
+
+def oracle_ref(ref) -> tuple[str, str]:
+    """(host, site number) a ref names, or AtsError: "<host>|<site number>",
+    a two-string list of the same, or the one-string form every older ref is -
+    a host, or its https origin - read as the site the old reader asked
+    (ORACLE_SITE_OLD). The host is an ORC host, <label>.fa.<label>.oraclecloud
+    .com, lower-cased; the site number letters, digits, '_' and '-' as written.
+    Nothing else: no address with a path (its site is the name in the address,
+    which is not always the number), no port, no other host."""
+    if isinstance(ref, (list, tuple)):
+        parts = [p.strip() if isinstance(p, str) else None for p in ref]
+        if len(parts) != 2 or None in parts:
+            raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is its "
+                           f"host and its site number, '<host>|<site number>')")
+        host, site = parts
+    elif isinstance(ref, str):
+        s = ref.strip()
+        if "|" in s:
+            host, _bar, site = (p.strip() for p in s.partition("|"))
+        else:
+            host, site = s.removeprefix("https://").rstrip("/"), ORACLE_SITE_OLD
+    else:
+        raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is its host "
+                       f"and its site number, '<host>|<site number>')")
+    host = host.lower()
+    if not _ORA_HOST.fullmatch(host) or not _ORA_SITE.fullmatch(site):
+        raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is a "
+                       f"<label>.fa.<label>.oraclecloud.com host and its site number, "
+                       f"'<host>|<site number>')")
+    return host, site
+
+
+def oracle_written(ref) -> str | None:
+    """Why `ref` may not be WRITTEN to a record as an Oracle board, or None:
+    the one form is '<host>|<site number>' exactly as oracle_ref reads it. A
+    bare host (or its https origin) is the old form, READ as the site CX_1 the
+    first reader assumed - a guess, which no door writes - and a spelling with
+    spaces or capitals reads as the same board and keys as another
+    (board_proposals.board_key lower-cases and strips no part), so it would
+    walk past the holder check. wire_found.ref_problem asks it at the door and
+    discover_ats at --confirm."""
+    try:
+        host, site = oracle_ref(ref)
+    except AtsError as exc:
+        return str(exc)
+    if f"{host}|{site}" != ref:
+        return (f"an Oracle Recruiting Cloud board is written as its host and its site "
+                f"number, '{host}|{site}', not {str(ref)[:120]!r}")
+    return None
+
+
+def oracle_page_url(host: str, site: str) -> str:
+    """The site's own page, which a person opens: the board's public link."""
+    return f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}"
+
+
+def oracle_posting_url(host: str, site: str, req_id: str) -> str:
+    """One posting's own page on the site (its og:title is the posting's)."""
+    return f"{oracle_page_url(host, site)}/job/{req_id}"
+
+
+def oracle_list_url(host: str, site: str, limit: int, category: int | str | None = None) -> str:
+    """The requisitions resource asked for one search: unfiltered with limit 1
+    (the descriptor and the facets only: no expand, no rows), or one category
+    (selectedCategoriesFacet=<its id>) with its rows expanded."""
+    finder = f"findReqs;siteNumber={site},limit={limit},offset=0"
+    if category is not None:
+        finder += f",selectedCategoriesFacet={category}"
+    expand = "&expand=requisitionList" if category is not None else ""
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+            f"?onlyData=true{expand}&finder={finder},sortBy=POSTING_DATES_DESC")
+
+
+def oracle_detail_url(host: str, site: str, req_id: str) -> str:
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+            f"?onlyData=true&finder=ById;Id=\"{req_id}\",siteNumber={site}")
+
+
+def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
+    """(the body, its content-type, the charset requests read) of ONE GET to
+    an ORC host, asked as a page is: robots.txt first at every hop (follow),
+    the crawler's own name at the host gate (_one), any redirect refused
+    before anything is asked of where it points - a site answers where it is
+    asked, so a hop to itself is refused too - and the body refused past `cap`
+    bytes as they arrive. A 429 is honoured at the gate and raised, any other
+    answer but a 200 is an error, and the network failing on the way is a
+    network error. Nothing is written to the HTTP cache: a detail's answer
+    can name a person (ExternalContactName, HiringManager) and is served with
+    max-age=1800."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - an Oracle "
+                           f"Recruiting Cloud site answers where it is asked, and is not read as a "
+                           f"site with nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
+        try:
+            for chunk in _answer_chunks(resp):
+                raw += chunk
+                if len(raw) > cap:
+                    raise AtsError(f"more than {cap:,} bytes, this reader's cap: it is not read, and "
+                                   f"never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
+                                   f"is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+        ctype = str((getattr(resp, "headers", None) or {}).get("content-type") or "")
+        declared = getattr(resp, "encoding", None)
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw), ctype, declared
+
+
+def _ora_json(url: str) -> dict:
+    """The JSON object one ORC answer is, or AtsError."""
+    raw, _ctype, _declared = _ora_take(url, ORACLE_ANSWER_MAX)
+    try:
+        got = json.loads(raw.decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"Oracle did not answer JSON ({str(exc)[:80]}), so it is not read ({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"Oracle answered JSON that is not an object, so it is not read ({url})")
+    return got
+
+
+def _ora_page(url: str) -> str:
+    """One page of the site (_ora_take), decoded by the one charset rule."""
+    raw, ctype, declared = _ora_take(url, ORACLE_PAGE_MAX)
+    charset = best_charset(raw, ctype, declared)
+    try:
+        return raw.decode(charset or "utf-8", errors="replace")
+    except LookupError:                            # a charset Python does not know
+        return raw.decode("utf-8", errors="replace")
+
+
+def oracle_answer(got: dict, url: str, site: str, limit: int, category: str | None = None,
+                  rows: bool = False) -> tuple[int, list[dict]]:
+    """(TotalJobsCount, the requisitions the answer carries) of one search, or
+    AtsError for an answer that is not THAT search read whole in the shape
+    measured: one item, the search's descriptor, naming this site number,
+    offset 0, the limit asked, the category asked (None: none) and no keyword;
+    a TotalJobsCount that is an integer; and, where the rows were asked for,
+    a requisitionList of exactly that many distinct postings (Id) and no more
+    than ORACLE_ROWS_MAX of them - ORC answers 200 rows to any larger limit
+    and echoes the limit asked, so the count is what says the answer is
+    short. Each refusal says why first and where last."""
+    items = got.get("items")
+    if not (isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict)):
+        raise AtsError(f"the site's answer is not in the shape measured (one search, in items), so it "
+                       f"is not read ({url})")
+    it = items[0]
+    total, said_site = it.get("TotalJobsCount"), it.get("SiteNumber")
+    if said_site != site:
+        raise AtsError(f"another site's answer: it answered the site {str(said_site)[:40]!r}, not "
+                       f"{site}, and is not read as this one ({url})")
+    echoed = it.get("SelectedCategoriesFacet")
+    if (type(it.get("Offset")) is not int or it["Offset"] != 0
+            or type(it.get("Limit")) is not int or it["Limit"] != limit
+            or (None if echoed is None else str(echoed)) != category
+            or it.get("Keyword") not in (None, "")):
+        raise AtsError(f"another search's answer: its offset, limit, category or keyword is not the "
+                       f"one asked, and it is not read as this search ({url})")
+    if type(total) is not int or total < 0:
+        raise AtsError(f"the site's answer states no count of jobs in the shape measured "
+                       f"(TotalJobsCount), so it is not read ({url})")
+    if not rows:
+        return total, []
+    reqs = it.get("requisitionList")
+    if not (isinstance(reqs, list) and all(isinstance(r, dict) for r in reqs)):
+        raise AtsError(f"the site's answer carries no list of jobs in the shape measured "
+                       f"(requisitionList), so it is not read ({url})")
+    if total > ORACLE_ROWS_MAX:
+        raise AtsError(f"the search counts {total} jobs, more than the {ORACLE_ROWS_MAX} one answer "
+                       f"carries: not read, and never read in part ({url})")
+    if len(reqs) != total:
+        raise AtsError(f"the search counts {total} jobs and its answer carries {len(reqs)}: never read "
+                       f"in part ({url})")
+    if not all(isinstance(r.get("Id"), str) for r in reqs):
+        raise AtsError(f"a row has no Id in the site's own form (digits), so the search is not read "
+                       f"in part ({url})")
+    if len({r.get("Id") for r in reqs}) != total:
+        raise AtsError(f"the search counts {total} jobs and its rows are {len({r.get('Id') for r in reqs})} "
+                       f"by Id: never read in part ({url})")
+    return total, reqs
+
+
+def oracle_site(ref) -> dict:
+    """{host, site, url, total, categories}: the site's UNFILTERED answer, one
+    request - the whole site's count of jobs, and its categories as its own
+    facet lists them, each {id, name, count}. Raises AtsError for a site that
+    answers in another shape, counts no job at all (see THE ZERO IS NOT
+    MEASURED) or lists categories in a form not measured (an integer Id, a
+    name, a count of one or more)."""
+    host, site = oracle_ref(ref)
+    url = oracle_list_url(host, site, 1)
+    got = _ora_json(url)
+    total, _ = oracle_answer(got, url, site, 1)
+    if total == 0:
+        raise AtsError(f"the site counts no job at all: a site with nothing on it is not measured, so "
+                       f"it is not read as one with nothing open ({url})")
+    facet = got["items"][0].get("categoriesFacet")
+    cats = []
+    for f in facet if isinstance(facet, list) else ():
+        ok = (isinstance(f, dict) and type(f.get("Id")) is int and f["Id"] > 0
+              and isinstance(f.get("Name"), str) and _text(f["Name"])
+              and type(f.get("TotalCount")) is int and f["TotalCount"] >= 1)
+        if not ok:
+            raise AtsError(f"the site's categories are not in the shape measured (an integer Id, a "
+                           f"Name, a TotalCount of one or more), so they are not read ({url})")
+        cats.append({"id": f["Id"], "name": _text(f["Name"]), "count": f["TotalCount"]})
+    if not isinstance(facet, list) or not cats or len({c["id"] for c in cats}) != len(cats):
+        raise AtsError(f"the site lists no categories, or one twice, so its sales filter is not "
+                       f"read ({url})")
+    return {"host": host, "site": site, "url": url, "total": total, "categories": cats}
+
+
+def oracle_total(ref) -> int:
+    """How many jobs the WHOLE site holds, by its own count: the unfiltered
+    answer's TotalJobsCount (one request). The reader asks only the sales
+    categories, so its rows say nothing of the site's size, and the door
+    (add_company.board_total) needs the size before it reads."""
+    return oracle_site(ref)["total"]
+
+
+def oracle_sales(site: dict) -> list[dict]:
+    """The site's own sales filter: each category whose name carries the whole
+    word 'sales' ('Sales', 'Pre Sales'), in the order the site lists them, or
+    AtsError where it names none or more than ORACLE_SEARCHES_MAX (never read
+    in part, and never a guess at which)."""
+    sales = [c for c in site["categories"] if _ORA_SALES.search(c["name"])]
+    if not sales:
+        raise AtsError(f"the site names no sales category among its {len(site['categories'])} "
+                       f"categories, so its sales filter cannot be asked and the site is not read "
+                       f"({site['url']})")
+    if len(sales) > ORACLE_SEARCHES_MAX:
+        raise AtsError(f"the site names {len(sales)} sales categories, more than the "
+                       f"{ORACLE_SEARCHES_MAX} one read asks: not read, and never read in part "
+                       f"({site['url']})")
+    return sales
+
+
+def oracle_row(r: dict, host: str, site: str, url: str = "the search") -> dict:
+    """One row, or AtsError for one that does not read as a posting (an Id in
+    no other form than digits, no title): a search is never read in part.
+    `_ora_id` (the Id, for oracle_ad) leaves with the read."""
+    rid, title = r.get("Id"), r.get("Title")
+    if not isinstance(rid, str) or not _ORA_ID.fullmatch(rid):
+        raise AtsError(f"a row has no Id in the site's own form (digits), so the search is not read "
+                       f"in part ({url})")
+    title = _text(title) if isinstance(title, str) else ""
+    if not title:
+        raise AtsError(f"a row has no title, so the search is not read in part ({url})")
+    where, day = r.get("PrimaryLocation"), r.get("PostedDate")
+    country = r.get("PrimaryLocationCountry")
+    return {"title": title,
+            "location": _text(where) if isinstance(where, str) else "",
+            "url": oracle_posting_url(host, site, rid),
+            "posted": posted_date(day) if isinstance(day, str) and _ORA_DAY.fullmatch(day) else None,
+            "office_hint": (office_hint(None, None, country)
+                            if isinstance(country, str) and _ORA_COUNTRY.fullmatch(country) else None),
+            "jd": "", "_ora_id": rid}
+
+
+def oracle_ad(host: str, site: str, req_id: str, title: str) -> str:
+    """The employer's own ad for one posting, from the detail resource (one
+    request): the three fields the page prints (ORACLE_AD_FIELDS), each as
+    plain text, joined by a blank line - "" where the posting gives none - or
+    AtsError for an answer that is not this very posting on this site (one
+    item, its Id and its Title the row's: _details then keeps the row as it
+    is). Nothing else of the answer is read: not ExternalContactName,
+    ExternalContactEmail or HiringManager (people), not the internal ad."""
+    if not _ORA_ID.fullmatch(req_id or ""):
+        raise AtsError(f"{req_id!r} is not a posting's Id on {host}")
+    url = oracle_detail_url(host, site, req_id)
+    items = _ora_json(url).get("items")
+    it = items[0] if isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict) else None
+    if it is None or it.get("Id") != req_id or _text(it.get("Title")) != _text(title):
+        raise AtsError(f"the detail does not answer as that posting ({req_id}) on {site} ({url})")
+    parts = [plain_html(it[k]) for k in ORACLE_AD_FIELDS if isinstance(it.get(k), str)]
+    return "\n\n".join(p for p in parts if p)
+
+
+def fetch_oracle(ref) -> list[dict]:
+    """The rows of the site's sales categories, each category read whole in
+    one answer (see the notes above): the unfiltered answer once - the site's
+    count and its categories - then one search a sales category. The ad of a
+    row only behind FETCH_DETAILS, one request a row, at most
+    ORACLE_DETAIL_MAX (a row past it keeps jd "", which says only that the
+    site was not asked)."""
+    site = oracle_site(ref)
+    host, number = site["host"], site["site"]
+    rows, seen = [], set()
+    for cat in oracle_sales(site):
+        url = oracle_list_url(host, number, ORACLE_ROWS_MAX, cat["id"])
+        total, reqs = oracle_answer(_ora_json(url), url, number, ORACLE_ROWS_MAX, str(cat["id"]), rows=True)
+        if total == 0:
+            raise AtsError(f"the site's own facet counted {cat['count']} jobs in its {cat['name']!r} "
+                           f"category and the search for it answers none: not read as an empty "
+                           f"category ({url})")
+        for r in reqs:
+            row = oracle_row(r, host, number, url)
+            if row["_ora_id"] in seen:             # a posting in two categories is one
                 continue
-            out.append({"title": title,
-                        "location": (j.get("PrimaryLocation") or "").strip(),
-                        "url": f"{host.rstrip('/')}/hcmUI/CandidateExperience/en/"
-                               f"sites/CX_1/job/{j.get('Id', '')}",
-                        "jd": plain_html(j.get("ShortDescription")
-                                         or j.get("ExternalDescriptionStr") or "")})
-    return out
+            seen.add(row["_ora_id"])
+            rows.append(row)
+        if len(seen) > site["total"]:
+            raise AtsError(f"the site's own count is not its size: its unfiltered answer counts "
+                           f"{site['total']} jobs and its sales categories read {len(seen)} of them, "
+                           f"so it is not read ({site['url']})")
+    if FETCH_DETAILS:
+        count = {"asked": 0, "past": 0}
+
+        def ad(row):
+            if count["asked"] >= ORACLE_DETAIL_MAX:
+                count["past"] += 1
+                raise AtsError(f"more than {ORACLE_DETAIL_MAX} ads in one read")
+            count["asked"] += 1
+            return oracle_ad(host, number, row["_ora_id"], row["title"]), None
+        _details(rows, ad)
+        if count["past"]:
+            print(f"  oracle: {host}: the read asked its cap of {ORACLE_DETAIL_MAX} ads and {count['past']} "
+                  f"row(s) past it keep no ad (jd \"\" is 'not asked', never 'no ad')", file=sys.stderr)
+    for r in rows:
+        r.pop("_ora_id", None)
+    return rows
+
+
+def oracle_said(ref) -> dict:
+    """{host, site, url, site_name, titles}: what the site's own page states -
+    its og:site_name and its <title>s (phenom_said: the one reader of a
+    <head>) - one request, or AtsError for a page that is not this site's: its
+    <base> (the one) must state the very site number (data-sitenumber) and
+    host (data-apibaseurl) the ref carries. A page for another site, or none,
+    states nothing for this one; and a name is never read where the page was
+    not held to the ref (verify_boards._oracle)."""
+    host, site = oracle_ref(ref)
+    url = oracle_page_url(host, site)
+    page = _ora_page(url)
+    # (the <head> only, its scripts and comments left out: a <base> a script
+    # writes into a string or a comment holds is none)
+    end = lower_same(page).find("</head")
+    head = _TAG.sub(" ", _COMMENT.sub(" ", page[:end] if end >= 0 else page[:65536]))
+    bases = _ORA_BASE.findall(head)
+    attrs = {k.lower(): (a or b) for k, a, b in _PH_ATTR.findall(bases[0])} if len(bases) == 1 else {}
+    if attrs.get("data-sitenumber") != site or attrs.get("data-apibaseurl") not in (
+            f"https://{host}:443", f"https://{host}"):
+        raise AtsError(f"not this site's page: its <base> states the site "
+                       f"{str(attrs.get('data-sitenumber'))[:40]!r} on {str(attrs.get('data-apibaseurl'))[:80]!r}"
+                       f", not {site} on https://{host}:443 ({url})")
+    name, titles = phenom_said(page)
+    return {"host": host, "site": site, "url": url, "site_name": name, "titles": titles}
 
 
 # ------------------------------------------------- server-rendered HTML boards
@@ -1921,27 +2756,152 @@ def _page_text(url: str) -> str:
 _NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 
+RIPPLING_API = "https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs"
+RIPPLING_BOARD = "https://ats.rippling.com/{slug}/jobs"
+
+
 def fetch_rippling(slug: str) -> list[dict]:
-    # Rippling boards are server-rendered; job titles appear in page text and in
-    # embedded JSON. Try embedded JSON first, fall back to text scan.
-    url = f"https://ats.rippling.com/{slug}/jobs"
+    """A Rippling board, read from the JSON its own board page reads.
+
+    THE PAGE REFUSES US, THE API DOES NOT (2026-12-19). From the 2026-12-18
+    refresh on, ats.rippling.com/<slug>/jobs answers this crawler - named
+    honestly, robots.txt asked - with a Cloudflare challenge (HTTP 403,
+    cf-mitigated: challenge) on 40 of 42 boards, from GitHub and from a Mac
+    alike: a bot check, not a rate limit. The list that page renders is
+    api.rippling.com/platform/api/ats/v1/board/<slug>/jobs, which answers the
+    same crawler with its JSON (and has no robots.txt: no rules). So the list
+    is read there. A challenge or a 403 from the API is a refusal like the
+    page's: the board is unreadable tonight, and nothing here tries around it.
+    A 404 from the API (a board it does not expose) falls back to the page,
+    once. If the page does not serve the board either - since 2026-12-18 it
+    meets the challenge - the night's record is the API's 404, the page's
+    answer after it: an unknown slug answers that 404 (measured 2026-12-19),
+    so a dead or renamed board reads as gone, not hidden among the refused
+    (blind review, 2026-12-19).
+
+    THE ROW'S IDENTITY IS THE OLD PATH'S, ON PURPOSE. Posting ids are hashed
+    from url + location (build_board.posting_id), and every Rippling row has
+    always carried the BOARD's url with no location. Promoting the posting's
+    own url, or the place the API now states, would re-key every Rippling role
+    and break every saved role and shared link pointing at one. Changing that
+    is the owner's call, not a side effect of changing where the list is read.
+    So the row is {title, "", board url}; the posting's own record rides as a
+    private key, for the description (FETCH_DETAILS).
+
+    ONE ROW A POSTING. The API lists a posting once per place it is offered
+    in, under one uuid; those are one requisition, kept once (its rows would
+    have shared an id anyway, url and location being the board's).
+    """
+    board = RIPPLING_BOARD.format(slug=slug)
+    api = RIPPLING_API.format(slug=slug)
+    try:
+        resp = _page(api, same_host=True)
+    except AtsError as exc:
+        if str(exc) != f"HTTP 404 for {api}":
+            raise                    # a refusal, a 429, a network error: as it is
+        try:
+            return _rippling_page(slug)
+        except AtsError as page:
+            raise AtsError(f"HTTP 404 for {api} (the board API does not know the board; "
+                           f"its hosted page then answered: {str(page)[:160]})") from page
+    _rippling_not_challenged(resp, api)
+    items = _json(resp)
+    if not isinstance(items, list):
+        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
+    out: list[dict] = []
+    seen: set = set()
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        name, uuid = item.get("name"), item.get("uuid")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        if isinstance(uuid, str) and uuid:
+            if uuid in seen:
+                continue             # the same posting in another place
+            seen.add(uuid)
+        out.append({"title": name, "location": "", "url": board,
+                    "_detail_url": _rippling_detail_api(slug, uuid)})
+    if FETCH_DETAILS:
+        _rippling_details(out)
+    return out
+
+
+def _rippling_refused(exc: BaseException) -> bool:
+    """Did a request to Rippling answer a refusal: a challenge, robots.txt,
+    a 401/403, or a 429 (slow down)? Any of those ends the night's asking."""
+    return isinstance(exc, RobotsRefused) or (
+        isinstance(exc, AtsError) and (
+            bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
+            or "Cloudflare challenge" in str(exc)))
+
+
+def _rippling_details(rows: list[dict]) -> None:
+    """Each posting's record, through _details, ONE AT A TIME so a refusal
+    stops the rest: after a challenge, a 403 or a 429 on one record nothing
+    more is sent to the host that refused (blind review, 2026-12-19: every
+    remaining posting was asked anyway). The rows already read keep what
+    they got; the rest keep their title and no ad, as any detail that would
+    not load."""
+    refused: list = []
+
+    def read(r):
+        try:
+            return _rippling_detail(r["_detail_url"])
+        except Exception as exc:          # noqa: BLE001 - _details swallows it
+            if _rippling_refused(exc):
+                refused.append(exc)
+            raise
+    for i, row in enumerate([r for r in rows if r["_detail_url"]]):
+        if i:
+            time.sleep(DETAIL_PAUSE)
+        _details([row], read)
+        if refused:
+            break
+
+
+_RIPPLING_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+
+
+def _rippling_detail_api(slug: str, uuid) -> str:
+    """The API's record of one posting, or "" for an id that is not one."""
+    if not isinstance(uuid, str) or not _RIPPLING_UUID.fullmatch(uuid):
+        return ""
+    return f"{RIPPLING_API.format(slug=slug)}/{uuid}"
+
+
+def _rippling_not_challenged(resp, url: str) -> None:
+    """A Cloudflare challenge is a refusal, whatever status it came with
+    (any cf-mitigated value, not only 'challenge'): the board is unreadable,
+    and nothing is asked again to get past it (_rippling_details stops at
+    the first refused record)."""
+    said = ((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+    if said:
+        raise AtsError(f"{url} answered with a Cloudflare challenge (cf-mitigated: {said[:40]}): "
+                       f"refused, read as unreadable")
+
+
+def _rippling_page(slug: str) -> list[dict]:
+    """The board's hosted page, read as it was before the API: only where the
+    API does not expose the board (a 404). The page has answered a challenge
+    since 2026-12-18, which _get raises as the HTTP 403 it is."""
+    url = RIPPLING_BOARD.format(slug=slug)
     resp = _page(url)
+    _rippling_not_challenged(resp, url)
     titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
     if not titles:
         return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
     # The same __NEXT_DATA__ block those titles were cut out of also holds each
-    # posting's own url, which is the only place a Rippling description lives.
-    # It is attached as a private key rather than as the row's url on purpose:
-    # posting ids are hashed from url + location, so promoting the per-posting
-    # url would re-key every Rippling row on the board and break every saved
-    # role and shared link pointing at one. Changing that is the owner's call,
-    # not a side effect of adding descriptions.
+    # posting's own url, whose last part is the posting's uuid: its record in
+    # the API is where a description is read (the row's url stays the board's,
+    # see fetch_rippling).
     detail = _rippling_urls(resp.text)
     out = [{"title": t, "location": "", "url": url,
-            "_detail_url": detail.get(plain(t), "")} for t in titles]
+            "_detail_url": _rippling_detail_api(
+                slug, detail.get(plain(t), "").rstrip("/").rsplit("/", 1)[-1])}
+           for t in titles]
     if FETCH_DETAILS:
-        _details([r for r in out if r["_detail_url"]],
-                 lambda r: _rippling_detail(r["_detail_url"]))
+        _rippling_details(out)
     return out
 
 
@@ -1965,42 +2925,57 @@ def _rippling_urls(raw: str) -> dict[str, str]:
 
 
 def _rippling_detail(url: str) -> tuple[str, dict | None]:
-    m = _NEXT_DATA.search(_page(url).text)
-    if not m:
+    """One posting's record in the board API (.../jobs/<uuid>): the ad, in
+    named HTML parts ({"company": ..., "role": ...}, seen 2026-12-19), and
+    payRangeDetails. A record that is not the posting asked for reads as
+    nothing."""
+    resp = _page(url, same_host=True)
+    _rippling_not_challenged(resp, url)
+    post = _json(resp)
+    if not isinstance(post, dict) or post.get("uuid") != url.rsplit("/", 1)[-1]:
         return "", None
-    api = (((json.loads(m.group(1)).get("props") or {}).get("pageProps") or {})
-           .get("apiData") or {})
-    post = api.get("jobPost") or {}
     body = post.get("description")
     if isinstance(body, dict):
-        # rippling keeps the ad in named sections (company, role, requirements)
         jd = "\n\n".join(plain_html(v) for v in body.values() if isinstance(v, str))
     else:
         jd = plain_html(body if isinstance(body, str) else "")
-    return jd.strip(), _rippling_comp(post.get("payRangeDetails")
-                                      or api.get("payRangeDetails"))
+    return jd.strip(), _rippling_comp(post.get("payRangeDetails"))
 
 
 def _rippling_comp(ranges) -> dict | None:
-    """payRangeDetails, whose filled-in shape is UNVERIFIED.
+    """payRangeDetails: one range a place the posting is offered in.
 
-    Every Rippling posting probed so far returns []. Rather than guess at key
-    names, this reads only the ones that are unambiguous and returns None for
-    anything else - in which case the description text parser still gets its
-    turn. Neither path can invent a figure; the worst case is a range we had
-    and did not use, which shows up as "not stated" and not as a wrong number.
+    THE FILLED-IN SHAPE, as seen 2026-12-19 on a Routeware posting:
+    {"location": "California Office", "currency": "USD", "frequency": "YEAR",
+    "rangeStart": 90000.0, "rangeEnd": 100000.0, "isRemote": false}. Most
+    postings return []. min/max and minValue/maxValue are still read, as
+    before. A posting with ranges for several places is given the span of
+    them where all state one currency and one period, and nothing where they
+    disagree - in which case, as with no range, the description text parser
+    gets its turn. No path can invent a figure; the worst case is a range we
+    had and did not use, which shows up as "not stated" and not as a wrong
+    number.
     """
+    got = []
     for r in ranges or []:
         if not isinstance(r, dict):
             continue
-        got = _comp(r.get("min") if "min" in r else r.get("minValue"),
-                    r.get("max") if "max" in r else r.get("maxValue"),
-                    r.get("currency") or r.get("currencyCode"),
-                    _period(r.get("interval") or r.get("period")
-                            or r.get("frequency")))
-        if got:
-            return got
-    return None
+        low = next((r[k] for k in ("rangeStart", "min", "minValue") if k in r), None)
+        high = next((r[k] for k in ("rangeEnd", "max", "maxValue") if k in r), None)
+        one = _comp(low, high, r.get("currency") or r.get("currencyCode"),
+                    _period(r.get("interval") or r.get("period") or r.get("frequency")))
+        if one:
+            got.append(one)
+    if not got:
+        return None
+    if len(got) == 1:
+        return got[0]
+    if len({(g["currency"], g["period"]) for g in got}) != 1:
+        return None
+    lows = [g["min"] for g in got if g["min"] is not None]
+    highs = [g["max"] for g in got if g["max"] is not None]
+    return _comp(min(lows) if lows else None, max(highs) if highs else None,
+                 got[0]["currency"], got[0]["period"])
 
 
 def fetch_jazzhr(slug: str) -> list[dict]:
@@ -2495,37 +3470,569 @@ def fetch_html(url: str) -> list[dict]:
 # The API is public and answers JSON, verified 2026-09-02 against Zenner USA
 # (11 requisitions) with a cid read off the company's own careers page.
 #
-# ref is the portal's `cid` - a UUID - optionally followed by "|<ccId>". Most
-# portals answer on the default ccId; the few that need another carry it.
 # Nothing here guesses a cid: it comes from a link the company published.
+#
+# MEASURED AGAIN 2026-11-27 (Hidden Level, Comtech, 120Water, Userful, a
+# made-up cid), and the reader rebuilt on it:
+#
+# THE LIST IS PAGED, 20 A PAGE, BY $skip. One request without $skip answers
+# rows 1-20 and nothing more: Hidden Level states meta.totalNumber 34 and the
+# board showed 20, Comtech 49. $top above 20 is ignored (50 and 100 both gave
+# 19 or 20 rows). The window is [$skip, $skip+19], counted from 1, so $skip=0
+# gives rows 1-19 and $skip=20 rows 20-39 - and the page asked WITHOUT $skip is
+# rows 1-20, whose last row $skip=20 asks again. So $skip is sent on EVERY
+# request, 0, 20, 40, ..., with $top=20 (what ADP's own app sends), rows are
+# kept once each by itemID (Comtech lists two "Senior Network Engineer" under
+# two ids), and the walk stops when the rows number meta.totalNumber. A walk
+# that ends short of it, an answer with no totalNumber that lists rows, a count
+# that moves between two pages, more rows than the count: each raises. A
+# partial board is never published as whole (adp_requisitions).
+#
+# THE REF IS cid[|ccId[|lang]] - the career centre and its language, as the
+# company's own link names them. Two silent losses made the language and the
+# career centre part of the ref: Userful's board answered totalNumber 0 in
+# en_US (the old reader's fixed language) and 2 postings in en_CA, the
+# language its own link names - a false zero, byte for byte an empty board's
+# answer; and 120Water's cid lists 6 postings under the ccId its link names
+# and 3 under the default, the missing three including "Strategic Account
+# Executive - State Government". A REF ON FILE BEFORE 2026-11-27 READS AS IT
+# DID: "cid" is the default career centre (ADP_CCID) in en_US, "cid|ccId"
+# that career centre in en_US; the third part, a language in ADP's own ll_CC
+# form ("en_CA"), is written only where it is not en_US, and then the ccId is
+# written in full before it, the default included ("cid|19000101_000001|
+# en_CA"; an empty middle part reads as the default). A ccId or a language
+# in any other shape raises: the default is never put in place of one the
+# link named (adp_ref). The finder writes refs the same way (adp_canonical).
+#
+# A ROW. The title (trimmed: titles come with trailing spaces); the place,
+# from each requisitionLocations[].nameCode.shortName with any "<site> - "
+# label in front of it dropped, as the reader always made it - a row's id is
+# its url and its place (build_board.posting_id), so both are made exactly
+# as before and every posting on file keeps its url, its first-seen day and
+# its opening id; the url, recruitment.html?cid=&ccId=&jobId=<itemID>&lang=,
+# in the board's own language (en_US for every board on file); the day
+# posted, from customFieldGroup's PostingDate - never postDate (_adp_posted);
+# and pay, from the row's own pay fields where the list carries them
+# (_adp_pay); and, on a row whose every place is abroad, that country in
+# office_hint (A ROW IN THE US AND ABROAD below). NEVER READ: ApplicantCount
+# (customFieldGroup.numberFields; 0.0 on every list row, 73 in a posting's
+# detail answer), a count of the people who applied - the employer's
+# internal data - and InternalPostingFlag; no row carries anything but the
+# fields named here. The detail answer (one request a posting) is not asked.
+#
+# EVERY REQUEST IS ASKED IN PLACE (_adp_api): robots.txt asked at the hop
+# (_page; the host's robots.txt is an HTML sign-in page with no rule in it,
+# measured), the crawler's own name and the host gate, and any redirect
+# refused before it is asked. A made-up cid answers HTTP 404 (measured): an
+# error, gone, never a board with nothing open. The host is in NEVER_CACHED.
+ADP_HOST = "workforcenow.adp.com"
 ADP_CCID = "19000101_000001"
+ADP_LANG = "en_US"
+ADP_PAGE = 20                # the most the list answers at once ($top above it is ignored)
+ADP_MAX_PAGES = 50           # 1,000 postings, twice the owner's giants: a ceiling, never a cut
+_ADP_API = f"https://{ADP_HOST}/mascsr/default/careercenter/public/events/staffing/v1/"
+ADP_LIST = _ADP_API + "job-requisitions"
+ADP_CONTENT = _ADP_API + "content-links/career-center"
+ADP_POSTING = f"https://{ADP_HOST}/mascsr/default/mdf/recruitment/recruitment.html"
+ADP_CID_RX = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+ADP_CC_RX = re.compile(r"[0-9]{1,20}_[0-9]{1,20}")
+ADP_LANG_RX = re.compile(r"[a-z]{2}_[A-Z]{2}")
+_ADP_ITEM = re.compile(r"[0-9]{1,24}_[0-9]{1,12}")
+# SalaryType's code, as the list states it (measured: AN 'Annually' on 7 rows,
+# HR 'Hourly' on 2); any other code is no period, and no pay is published
+_ADP_PERIODS = {"AN": "year", "HR": "hour"}
+_ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
+# A PLACE ABROAD (reader review, 2026-11-28). ADP writes a place "City,
+# Region, CC", CC an ISO country code ('Calgary, AB, CA' and 'Gatineau, QC,
+# CA', measured 2026-11-27), and the board's place reader (roles.geography,
+# roles.is_us) takes a last two-letter part for a US state: Calgary was
+# California, US, and 'KA, IN' would be Indiana. Such a label is written with
+# its country's name ('Calgary, AB, Canada'), which reads as abroad. Every
+# label ending in US, in a US territory's code (AS, GU, MP, PR, UM, VI) or in
+# anything that is no country's code ('Addison, TX', 'Bay Area') is kept
+# exactly as written, so no posting on file moves (its place is half of its
+# id; every ADP place on file ends in US, in TX or in no code at all).
+#
+# EVERY COUNTRY'S CODE (second repair pass, 2026-11-28). The table held the 26
+# codes a US state goes by too and 30 more, so ' Muscat, MA, OM', ' Al Wakrah,
+# WA, QA' and ' Managua, MN, NI' stayed as written and were US postings, and
+# ' Abu Dhabi, AZ, AE' and ' Lagos, LA, NG' had US offices (Arizona,
+# Louisiana): Comtech's own career centre lists sites in Qatar, Pakistan, the
+# UAE, Kuwait, Lebanon and Cameroon. It holds every ISO 3166-1 code now but
+# the US's and its territories', and Kosovo's XK.
+#
+# ADP'S OWN LABEL IS ITS ADDRESS AND ITS COUNTRY (repair pass, 2026-11-28).
+# The label leaves an empty part out - ' Remote, US' (cityName Remote, no
+# region), ' US' (no address at all) - and a client may type the region in
+# full: Userful's own career centre lists 'Quebec, CA', 'Victoria, British
+# Columbia, CA', 'Toronto, Ontario, CA', 'Buenos Aires, Buenos Aires City,
+# AR', 'Bangalore, Karnataka, IN' and bare 'CA', 'IN', 'IL', 'DE', 'GB', 'JO',
+# 'SA' and 'FR' among its places (its LOCATION facet, 2026-11-27, whose
+# labels its rows carry exactly), and Comtech's 'Calgary, Calgary, CA'. Each
+# read as a US state, or as nowhere. So a label ending in another country's
+# code is ADP's own - its last part the country - where it is "City, Region,
+# CC" with the region a code, as above, where it is the row's own address
+# block (cityName, then countrySubdivisionLevel1, the empty ones left out)
+# followed by the code, as every one of the 70 places read on 2026-11-27 is,
+# or those after a site's name and a comma ('Calgary - Remote, Calgary, CA',
+# a Comtech site), or where it is a code alone that no US state goes by,
+# with no address block ('GB' is the United Kingdom).
+#
+# NOTHING IN A PLACE ABROAD READS AS THE US (second repair pass, 2026-11-28).
+# Written with the country's name, ADP's own label keeps every part but one
+# the board would read as somewhere in the US (_adp_us_part): a state by its
+# code ('Madrid, MD, ES', a Comtech site, is 'Madrid, Spain', never Maryland)
+# or by its name ('Tijuana, Baja California, MX' is 'Tijuana, Mexico', never
+# a California office; 'Delaware, ON, CA' is 'ON, Canada'), or a place
+# roles.is_us reads as American (a US city, 'USA').
+#
+# A LABEL THAT IS NOT ADP'S OWN. One ending in a code a US state goes by too
+# cannot be told - Comtech's sites 'OK' and 'Dublin - CA' are typed by the
+# client, as are Zenner's 'Minol - Addison, TX'; a bare 'CA' with no address
+# is a country with no city or a site named CA - and no place is written for
+# it, never a US state, unless the label says which: its last part is the
+# row's own region (the address 'Atlanta, GA' under the label 'Minol -
+# Atlanta, GA' is the state of Georgia), or it is "City, ST" with a city the
+# board knows as American (roles.US_CITY: 'Atlanta, GA' is never Gabon) -
+# kept exactly as written, as the reader always kept them. One ending in a
+# code no US state goes by stays as written where it is more than the code
+# ('QATAR, QA'; 'Adelaide, SA' with no address of its own - a client's South
+# Australia - is not made Saudi Arabia).
+#
+# WHAT A "<SITE> - " CUT LEAVES IS THE CLIENT'S (third repair pass,
+# 2026-11-28). Zenner types its sites 'Minol - Addison, TX', and what the
+# reader leaves once it cuts the '<site> - ' label is the client's text even
+# where it reads exactly as the row's address and a code: with the address
+# Wilmington and no region, 'Minol - Wilmington, DE' was Wilmington, Germany,
+# 'Zenner - Banning, CA' Banning, Canada, and 'Minol - Indianapolis, IN'
+# Indianapolis, India, each off the US board. So there it reads as ADP's own
+# only in the "City, Region, CC" shape or as the address after a site's name
+# and a comma, and otherwise as a label that is not ADP's own, above: no
+# place where it ends in a code a US state goes by too, unless it says which,
+# and kept as written where it ends in another code. And a code alone no
+# US state goes by is a country only where nothing was cut from in front of
+# it and the row has no address, as ADP's own country-only label comes:
+# 'Remote - SE' (a Southeast territory) and 'SE' beside the address Atlanta,
+# GA stay as written, never Sweden.
+#
+# A ROW IN THE US AND ABROAD (second repair pass, 2026-11-28). A row lists
+# several places - Comtech's 'Sales Director' four US sites - and a country's
+# name anywhere in a location reads as abroad to roles.is_us, so a role open
+# in Gatineau and in Stoughton, written 'Gatineau, QC, Canada, Stoughton, MA,
+# US', left the front page and the US board. So a row lists its places abroad
+# only where it lists no other place: beside one kept as written they are
+# left out, and the row is listed at its other places exactly as before. A
+# row whose every place is abroad carries the first one's country in
+# office_hint - no office - which settles is_us where the place's words do
+# not ('Muscat, Oman' names nothing roles.NON_US knows).
+_ADP_ABROAD = {
+    "AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan",
+    "AG": "Antigua and Barbuda", "AI": "Anguilla", "AL": "Albania", "AM": "Armenia", "AO": "Angola",
+    "AQ": "Antarctica", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AW": "Aruba",
+    "AX": "Aland Islands", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados",
+    "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain",
+    "BI": "Burundi", "BJ": "Benin", "BL": "Saint Barthelemy", "BM": "Bermuda", "BN": "Brunei",
+    "BO": "Bolivia", "BQ": "Caribbean Netherlands", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan",
+    "BV": "Bouvet Island", "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada",
+    "CC": "Cocos Islands", "CD": "Democratic Republic of the Congo", "CF": "Central African Republic",
+    "CG": "Republic of the Congo", "CH": "Switzerland", "CI": "Ivory Coast", "CK": "Cook Islands",
+    "CL": "Chile", "CM": "Cameroon", "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba",
+    "CV": "Cape Verde", "CW": "Curacao", "CX": "Christmas Island", "CY": "Cyprus", "CZ": "Czechia",
+    "DE": "Germany", "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic",
+    "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "EH": "Western Sahara",
+    "ER": "Eritrea", "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji",
+    "FK": "Falkland Islands", "FM": "Micronesia", "FO": "Faroe Islands", "FR": "France", "GA": "Gabon",
+    "GB": "United Kingdom", "GD": "Grenada", "GE": "Georgia", "GF": "French Guiana", "GG": "Guernsey",
+    "GH": "Ghana", "GI": "Gibraltar", "GL": "Greenland", "GM": "Gambia", "GN": "Guinea",
+    "GP": "Guadeloupe", "GQ": "Equatorial Guinea", "GR": "Greece",
+    "GS": "South Georgia and the South Sandwich Islands", "GT": "Guatemala", "GW": "Guinea-Bissau",
+    "GY": "Guyana", "HK": "Hong Kong", "HM": "Heard Island and McDonald Islands", "HN": "Honduras",
+    "HR": "Croatia", "HT": "Haiti", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel",
+    "IM": "Isle of Man", "IN": "India", "IO": "British Indian Ocean Territory", "IQ": "Iraq",
+    "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JE": "Jersey", "JM": "Jamaica", "JO": "Jordan",
+    "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan", "KH": "Cambodia", "KI": "Kiribati",
+    "KM": "Comoros", "KN": "Saint Kitts and Nevis", "KP": "North Korea", "KR": "South Korea",
+    "KW": "Kuwait", "KY": "Cayman Islands", "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon",
+    "LC": "Saint Lucia", "LI": "Liechtenstein", "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho",
+    "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco",
+    "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MF": "Saint Martin", "MG": "Madagascar",
+    "MH": "Marshall Islands", "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar",
+    "MN": "Mongolia", "MO": "Macao", "MQ": "Martinique", "MR": "Mauritania", "MS": "Montserrat",
+    "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico",
+    "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NC": "New Caledonia", "NE": "Niger",
+    "NF": "Norfolk Island", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway",
+    "NP": "Nepal", "NR": "Nauru", "NU": "Niue", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama",
+    "PE": "Peru", "PF": "French Polynesia", "PG": "Papua New Guinea", "PH": "Philippines",
+    "PK": "Pakistan", "PL": "Poland", "PM": "Saint Pierre and Miquelon", "PN": "Pitcairn Islands",
+    "PS": "Palestine", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar",
+    "RE": "Reunion", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda",
+    "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan", "SE": "Sweden",
+    "SG": "Singapore", "SH": "Saint Helena", "SI": "Slovenia", "SJ": "Svalbard and Jan Mayen",
+    "SK": "Slovakia", "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia",
+    "SR": "Suriname", "SS": "South Sudan", "ST": "Sao Tome and Principe", "SV": "El Salvador",
+    "SX": "Sint Maarten", "SY": "Syria", "SZ": "Eswatini", "TC": "Turks and Caicos Islands",
+    "TD": "Chad", "TF": "French Southern Territories", "TG": "Togo", "TH": "Thailand",
+    "TJ": "Tajikistan", "TK": "Tokelau", "TL": "Timor-Leste", "TM": "Turkmenistan", "TN": "Tunisia",
+    "TO": "Tonga", "TR": "Turkey", "TT": "Trinidad and Tobago", "TV": "Tuvalu", "TW": "Taiwan",
+    "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "UY": "Uruguay", "UZ": "Uzbekistan",
+    "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines", "VE": "Venezuela",
+    "VG": "British Virgin Islands", "VN": "Vietnam", "VU": "Vanuatu", "WF": "Wallis and Futuna",
+    "WS": "Samoa", "XK": "Kosovo", "YE": "Yemen", "YT": "Mayotte", "ZA": "South Africa",
+    "ZM": "Zambia", "ZW": "Zimbabwe"}
+_ADP_PLACE = re.compile(r"(.+?),\s*([A-Z0-9]{1,3}),\s*([A-Z]{2})")
 
 
-def fetch_adp(ref: str) -> list[dict]:
-    cid, _, cc = str(ref).partition("|")
-    cc = cc or ADP_CCID
-    api = ("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/"
-           f"staffing/v1/job-requisitions?cid={cid}&ccId={cc}&lang=en_US&locale=en_US")
-    data = _json(_get(api))
+def _adp_address(loc) -> tuple[str, str]:
+    """(cityName, countrySubdivisionLevel1.codeValue) of a requisition
+    location's address block, each trimmed, "" where it is not there."""
+    a = loc.get("address") if isinstance(loc, dict) else None
+    a = a if isinstance(a, dict) else {}
+    sub = a.get("countrySubdivisionLevel1")
+    sub = sub.get("codeValue") if isinstance(sub, dict) else None
+    city = a.get("cityName")
+    return (city.strip() if isinstance(city, str) else "",
+            sub.strip() if isinstance(sub, str) else "")
+
+
+def _adp_us_part(part: str) -> bool:
+    """Would the board's place reader read this part of a label as somewhere
+    in the US: a state by its code or by its name (roles._codes_in, the
+    reader roles.geography counts states with), or a place roles.is_us reads
+    as American (a US city, 'USA')?"""
+    import roles as _roles
+    return bool(_roles._codes_in(part)) or _roles.is_us(part) is True
+
+
+def _adp_where(s: str, city: str = "", region: str = "", typed: bool = False) -> tuple[str, str | None]:
+    """(an ADP place label as the board reads it, the code of the country
+    abroad it names - or None), given the row's own address and whether the
+    label is what was left once the reader cut a "<site> - " label from in
+    front of it (`typed`): see A PLACE ABROAD and what follows it. ADP's own
+    label ending in another country's code is written with the country's
+    name, no part of it reading as the US; a label ending in a code a US
+    state goes by too that is not ADP's own is no place ("") unless it says
+    which; anything else exactly as written."""
+    import roles as _roles
+    parts = [p.strip() for p in s.split(",")]
+    code = parts[-1]
+    country = _ADP_ABROAD.get(code)
+    if country is None:
+        return s, None
+    tail = ", ".join([x for x in (city, region) if x] + [code])
+    own = bool(_ADP_PLACE.fullmatch(s)) or bool((city or region) and ((s == tail and not typed)
+                                                                      or s.endswith(", " + tail)))
+    if code in _roles.STATE_CODES:
+        if (not own and region == code) or (len(parts) == 2 and _roles.US_CITY.fullmatch(parts[0])):
+            return s, None                  # the state's: its own region, or a US city
+        if not own:
+            return "", None                 # cannot be told: no place, never a US state
+    elif not own and (len(parts) > 1 or typed or city or region):
+        return s, None                      # the client's words, ending in no US state's code
+    return ", ".join([p for p in parts[:-1] if p and not _adp_us_part(p)] + [country]), code
+
+
+def _adp_place(s: str, city: str = "", region: str = "") -> str:
+    """An ADP place label as the board reads it, given the row's own address
+    (_adp_where's place)."""
+    return _adp_where(s, city, region)[0]
+
+
+def adp_ref(ref) -> tuple[str, str, str]:
+    """(cid, ccId, language) the ref names, or AtsError. See THE REF above:
+    "cid" and "cid|ccId" read as they always did (the default career centre,
+    en_US), "cid|ccId|ll_CC" names the language too. The cid is a GUID
+    (lowered); a ccId or a language in another shape raises, never the
+    default in its place."""
+    parts = [p.strip() for p in ref.split("|")] if isinstance(ref, str) else []
+    cid = parts[0].lower() if parts else ""
+    cc = (parts[1] if len(parts) > 1 else "") or ADP_CCID
+    lang = (parts[2] if len(parts) > 2 else "") or ADP_LANG
+    if not (1 <= len(parts) <= 3 and ADP_CID_RX.fullmatch(cid) and ADP_CC_RX.fullmatch(cc)
+            and ADP_LANG_RX.fullmatch(lang)):
+        raise AtsError(f"not an adp board: {str(ref)[:120]!r} (an ADP board is its career centre's "
+                       f"cid, a GUID, then '|<ccId>' and '|<language>' where the company's own link "
+                       f"names them: 'cid|9200123456789_2|en_CA')")
+    return cid, cc, lang
+
+
+def adp_canonical(cid: str, cc: str = ADP_CCID, lang: str = ADP_LANG) -> str:
+    """The ref as it is written: "cid" for the default career centre in
+    en_US, "cid|ccId" for another career centre in en_US, and
+    "cid|ccId|lang" for any other language, the ccId in full. Every ref on
+    file before 2026-11-27 is spelt this way already."""
+    cc, lang = cc or ADP_CCID, lang or ADP_LANG
+    if lang != ADP_LANG:
+        return f"{cid}|{cc}|{lang}"
+    return f"{cid}|{cc}" if cc != ADP_CCID else cid
+
+
+def adp_list_url(cid: str, cc: str, lang: str, skip: int) -> str:
+    """One page of the list. $skip is ALWAYS sent (see THE LIST IS PAGED);
+    lang and locale both carry the board's language, as ADP's app sends
+    them."""
+    return (f"{ADP_LIST}?cid={cid}&ccId={cc}&lang={lang}&locale={lang}"
+            f"&$skip={skip}&$top={ADP_PAGE}")
+
+
+def adp_posting_url(cid: str, cc: str, lang: str, item: str) -> str:
+    """A posting as the career centre opens it - the form every ADP posting
+    on file was written in, in the board's own language."""
+    return f"{ADP_POSTING}?cid={cid}&ccId={cc}&jobId={item}&lang={lang}"
+
+
+def adp_content_url(cid: str, cc: str, lang: str) -> str:
+    """The career centre's branding - its logo's link and its settings - which
+    the identity probe reads for the employer's website (verify_boards._adp)."""
+    return f"{ADP_CONTENT}?cid={cid}&ccId={cc}&locale={lang}&lang={lang}"
+
+
+def _adp_api(url: str) -> dict:
+    """One answer of the career centre's public API, read in place (see EVERY
+    REQUEST IS ASKED IN PLACE above), or AtsError: anything but a 200 (a
+    made-up cid is a 404), a redirect, or an answer that is not a JSON
+    object."""
+    hops = []
+
+    def stay(u: str):
+        # THE FIRST HOP IS THE ADDRESS ASKED AND EVERY LATER ONE IS A REDIRECT,
+        # whatever address it names: one back to the very address asked (a
+        # bounce) was followed, and the address asked eleven times before
+        # 'more than 10 redirects' (reader review, 2026-11-28)
+        hops.append(u)
+        if len(hops) > 1 or u != url:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}: ADP's API answers in place, so a "
+                           f"redirect is never followed, and it is not read as a board with "
+                           f"nothing open")
+    d = _json(_page(url, same_host=True, may=stay))
+    if not isinstance(d, dict):
+        raise AtsError(f"{url} answered something other than an ADP answer (a JSON object)")
+    return d
+
+
+def adp_requisitions(cid: str, cc: str, lang: str) -> list[dict]:
+    """Every requisition of one career centre, once each, in the list's own
+    order - or AtsError. Pages of ADP_PAGE at $skip 0, 20, 40, ...; a row
+    is known by its itemID; the walk stops when the rows number the list's
+    own meta.totalNumber and raises when it cannot get there (see THE LIST IS
+    PAGED). An answer listing nothing whose count is 0 is the board's own
+    word that nothing is open (measured: a live empty career centre, and a
+    language its link does not name - which is why the language is in the
+    ref)."""
+    by_id: dict = {}
+    total = None
+    for page in range(ADP_MAX_PAGES):
+        url = adp_list_url(cid, cc, lang, page * ADP_PAGE)
+        d = _adp_api(url)
+        rows = d.get("jobRequisitions")
+        meta = d.get("meta")
+        count = meta.get("totalNumber") if isinstance(meta, dict) else None
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise AtsError(f"{url} is not an ADP job list (jobRequisitions), so it is not read")
+        if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+            raise AtsError(f"{url} states no meta.totalNumber, so whether its "
+                           f"{len(rows)} row(s) are the whole board is not known: a partial board "
+                           f"is never published as whole, and an empty list without a count is "
+                           f"never read as nothing open")
+        if total is None:
+            total = count
+        elif count != total:
+            raise AtsError(f"ADP career centre {cid}|{cc} counted {total} postings and then {count} "
+                           f"between two pages, so it is not read in part")
+        fresh = 0
+        for r in rows:
+            item = r.get("itemID")
+            if not isinstance(item, str) or not _ADP_ITEM.fullmatch(item):
+                raise AtsError(f"{url}: a row does not read as a requisition (its itemID), so the "
+                               f"board is not read in part")
+            if item not in by_id:
+                by_id[item] = r
+                fresh += 1
+        if len(by_id) >= total or not rows or not fresh:
+            break
+    n, asked = len(by_id), page + 1
+    if n > total:
+        raise AtsError(f"ADP career centre {cid}|{cc} counts {total} postings and its {asked} "
+                       f"page(s) listed {n} distinct ones, more than its own count, so what it "
+                       f"lists is not the board it counts")
+    if n < total:
+        raise AtsError(f"ADP career centre {cid}|{cc} counts {total} postings and its {asked} "
+                       f"page(s) of {ADP_PAGE} listed {n} distinct ones: a partial board is never "
+                       f"published as whole")
+    return list(by_id.values())
+
+
+def _adp_fields(r: dict, group: str) -> list[dict]:
+    """customFieldGroup[group] of a row: the dicts in it, or none."""
+    cfg = r.get("customFieldGroup")
+    got = cfg.get(group) if isinstance(cfg, dict) else None
+    return [f for f in got if isinstance(f, dict)] if isinstance(got, list) else []
+
+
+def _adp_code(f: dict) -> str:
+    """The name a custom field goes by (nameCode.codeValue)."""
+    name = f.get("nameCode")
+    return _text(name.get("codeValue")) if isinstance(name, dict) else ""
+
+
+def _adp_posted(r: dict) -> str | None:
+    """The day the career centre shows a candidate for this posting: the date
+    part of customFieldGroup.dateFields' PostingDate, as written
+    ('2026-11-12T10:34Z' is 2026-11-12) - the field ADP's own app reads for
+    the day it prints. NEVER postDate: it is the same moment 9h30 or 10h30
+    later (the step follows US daylight saving), and on 21 of Hidden Level's
+    34 rows a day later (measured 2026-11-27). A row with no PostingDate, or
+    with two that name different days, states none: None, never postDate."""
+    days = set()
+    for f in _adp_fields(r, "dateFields"):
+        if _adp_code(f) == "PostingDate":
+            m = re.match(r"([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T|$)", _text(f.get("dateValue")))
+            days.add(posted_date(m.group(1)) if m else None)
+    return days.pop() if len(days) == 1 else None
+
+
+def _adp_figure(v) -> int | float | None:
+    """A rate as the list stated it - a JSON number above zero, whole units
+    kept whole and a cents figure kept (27.74 stays 27.74: _money rounds) -
+    or None."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not v > 0 or v != v:
+        return None
+    return int(v) if float(v).is_integer() else round(float(v), 2)
+
+
+def _adp_pay(r: dict) -> dict | None:
+    """The contract's comp block from the row's own pay fields, source "ats",
+    or None. Measured 2026-11-27 on 9 of 61 rows (Hidden Level 2, Comtech 7),
+    every one in this shape: payGradeRange {minimumRate, maximumRate}, each
+    {amountValue, currencyCode}; customFieldGroup.codeFields SalaryType (AN
+    'Annually' or HR 'Hourly') and SalaryRangeType RANGE; and stringFields
+    SalaryRange, '70000.00 to 85000.00 (USD) Annually', kept as raw.
+
+    PUBLISHED ONLY WHERE THE FIELDS AGREE, as JobScore's pay is: both rates
+    (half a range is no floor and no ceiling the row stated), one currency
+    code on both, a SalaryType this reader knows (_ADP_PERIODS) whose
+    shortName, where given, says the same period, a SalaryRangeType of
+    RANGE, and a SalaryRange line that prints exactly those two figures,
+    names that code and no other, and names no other period. A row with none
+    of these fields states no pay, and none is made up for it."""
+    pg = r.get("payGradeRange")
+    if not isinstance(pg, dict):
+        return None
+    lo_rate, hi_rate = pg.get("minimumRate"), pg.get("maximumRate")
+    if not isinstance(lo_rate, dict) or not isinstance(hi_rate, dict):
+        return None
+    lo, hi = _adp_figure(lo_rate.get("amountValue")), _adp_figure(hi_rate.get("amountValue"))
+    codes = {_text(lo_rate.get("currencyCode")).upper(), _text(hi_rate.get("currencyCode")).upper()}
+    if lo is None or hi is None or len(codes) != 1 or not re.fullmatch(r"[A-Z]{3}", next(iter(codes))):
+        return None
+    currency = codes.pop()
+    if lo > hi:
+        lo, hi = hi, lo
+    said = {}
+    for f in _adp_fields(r, "codeFields"):
+        said.setdefault(_adp_code(f), []).append(f)
+    kinds, ranges = said.get("SalaryType") or [], said.get("SalaryRangeType") or []
+    if len(kinds) != 1 or len(ranges) != 1 or _text(ranges[0].get("codeValue")) != "RANGE":
+        return None
+    period = _ADP_PERIODS.get(_text(kinds[0].get("codeValue")))
+    shown = _text(kinds[0].get("shortName"))
+    if period is None or (shown and _period(shown) != period):
+        return None
+    lines = [_text(f.get("stringValue")) for f in _adp_fields(r, "stringFields")
+             if _adp_code(f) == "SalaryRange"]
+    raw = lines[0] if len(lines) == 1 else ""
+    printed = {round(float(x.replace(",", "")), 2) for x in _ADP_FIGURE.findall(raw)}
+    named = set(re.findall(r"(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])", raw))
+    if not raw or printed != {round(float(lo), 2), round(float(hi), 2)} or named != {currency} \
+            or _period(raw) != period:
+        return None
+    return {"min": lo, "max": hi, "currency": currency, "period": period,
+            "source": "ats", "raw": raw}
+
+
+def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
+    """One row a requisition (see A ROW above). A requisition with no title
+    is no posting, and is left out, as it always was."""
     out = []
-    for r in data.get("jobRequisitions") or []:
+    for r in reqs:
         title = plain(r.get("requisitionTitle") or "")
         if not title:
             continue
         # requisitionLocations[].nameCode.shortName reads "Minol - Addison, TX"
-        # - an ADP location label, a site name then a place. The address block
-        # beside it was empty on every row seen, so the label is what there is.
-        locs = []
+        # - an ADP location label, a site name then a place - and the place is
+        # kept, exactly as the reader has made it since 2026-09-02: the place
+        # is half of a posting's id. (The address block beside it was empty on
+        # Zenner's rows; on the four boards read 2026-11-27 it was filled on
+        # 63 of 70 places. It is read only to tell whether a label ending in a
+        # country's code is ADP's own - A PLACE ABROAD - and no place on file
+        # ends in one, so no id moves.)
+        locs, abroad = [], []
         for L in r.get("requisitionLocations") or []:
-            s = ((L.get("nameCode") or {}).get("shortName") or "").strip()
-            if s:
-                locs.append(s.split(" - ", 1)[-1] if " - " in s else s)
-        item = r.get("itemID") or ""
-        url = ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/"
-               f"recruitment.html?cid={cid}&ccId={cc}&jobId={item}&lang=en_US")
-        out.append({"title": title, "location": ", ".join(dict.fromkeys(locs)),
-                    "url": url, "posted": posted_date(r.get("postDate"))})
+            s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
+            place, code = _adp_where(s.split(" - ", 1)[-1] if " - " in s else s,
+                                     *_adp_address(L), typed=" - " in s) if s else ("", None)
+            if place:
+                (abroad if code else locs).append((place, code))
+        # A ROW IN THE US AND ABROAD (above): its places abroad only where it
+        # lists no other place, and then the first one's country as office_hint
+        row = {"title": title, "location": ", ".join(dict.fromkeys(p for p, _ in locs or abroad)),
+               "url": adp_posting_url(cid, cc, lang, r["itemID"]),
+               "posted": _adp_posted(r), "comp": _adp_pay(r)}
+        if abroad and not locs:
+            row["office_hint"] = office_hint(country=abroad[0][1])
+        out.append(row)
     return out
+
+
+def fetch_adp(ref) -> list[dict]:
+    cid, cc, lang = adp_ref(ref)
+    return adp_rows(adp_requisitions(cid, cc, lang), cid, cc, lang)
+
+
+def adp_links(ref) -> tuple[str, list[tuple[str, str]]]:
+    """(the address asked, [(where it was read, the link as written), ...]):
+    the employer's own website as its career centre's branding answer
+    (content-links/career-center, one request, _adp_api) links it, for the
+    identity probe (verify_boards._adp) to weigh. ADP states no employer
+    name to a public caller - client-features' CLIENT_NAME and CLIENT_ID come
+    back "", organizationalUnits is [] on every row, recruitment.html is one
+    static shell titled 'Recruitment' for every cid (measured 2026-11-27) -
+    and what the career centre does state is the website, in two settings
+    each client types for itself:
+
+      the logo's link   contentLinks[] IMG_LOGO, contentBody.links[].href
+                        (Hidden Level 'https://hiddenlevel.com/', Rekor
+                        'www.rekor.ai', Comtech 'http://www.comtech.com')
+      AdditionalContentPageURL
+                        meta.customFieldGroup.stringFields (Baron Weather,
+                        whose career centre has no content links at all)
+
+    NOTHING ELSE IS READ: not the welcome text (the employer's prose, an HR
+    mailbox in one), the social links, the brand links, the pictures' links,
+    a document's path, the account code beside the logo, or the list of
+    languages every career centre answers with; and never the static page,
+    which is every tenant's."""
+    cid, cc, lang = adp_ref(ref)
+    url = adp_content_url(cid, cc, lang)
+    d = _adp_api(url)
+    out = []
+    items = d.get("contentLinks")
+    for item in items if isinstance(items, list) else ():
+        kind = item.get("linkTypeCode") if isinstance(item, dict) else None
+        if not isinstance(kind, dict) or _text(kind.get("codeValue")) != "IMG_LOGO":
+            continue
+        body = item.get("contentBody")
+        links = body.get("links") if isinstance(body, dict) else None
+        for link in links if isinstance(links, list) else ():
+            href = link.get("href") if isinstance(link, dict) else None
+            if isinstance(href, str) and _text(href):
+                out.append(("the logo's link", _text(href)))
+    meta = d.get("meta")
+    cfg = meta.get("customFieldGroup") if isinstance(meta, dict) else None
+    for f in (cfg.get("stringFields") if isinstance(cfg, dict) else None) or ():
+        if isinstance(f, dict) and _adp_code(f) == "AdditionalContentPageURL" \
+                and isinstance(f.get("stringValue"), str) and _text(f["stringValue"]):
+            out.append(("AdditionalContentPageURL", _text(f["stringValue"])))
+    return url, out
 
 # ------------------------------------------------------------------ Gusto
 #
@@ -3394,6 +4901,371 @@ def fetch_comeet(ref) -> list[dict]:
                                        if p)})
     return out
 
+# ---- trakstar: Trakstar Hire (formerly Recruiterbox), <slug>.hire.trakstar.com
+#
+# Every tenant serves a plain public RSS 2.0 feed of its whole board at
+# https://<slug>.hire.trakstar.com/jobfeeds/<slug>: each posting's title, its
+# whole ad (escaped HTML), and its place as three separate elements, the
+# employer's own name in the channel's title ('Jobs at X') and description
+# ('Current open positions at X') even when nothing is open. Measured
+# 2026-12-02 on three tenants (RideCo 7, Selerix 0, Focus School Software 0):
+# robots.txt allows the feed (it closes /prepare* and /published_jobs_list_v2*,
+# the board's own list endpoint, which is NEVER asked), and nothing needed a
+# cookie, a token or a script. One request is the whole board: one answer held
+# all 7 of RideCo's postings, as many as its page and its sitemap list. Whether
+# the feed caps a board far larger than that is not measured.
+#
+# ASKED AS A BOUNDED STREAM THAT ANSWERS IN PLACE, as the Jobvite, JobScore and
+# amazon.jobs feeds are (_trakstar_read): robots.txt at every hop (follow), the
+# crawler's own name and the host gate (_one), the body pulled chunk by chunk
+# and refused past TRAKSTAR_FEED_MAX bytes or ANSWER_SECONDS (never pulled down
+# whole to be refused, and a host that drips cannot hold a worker for hours),
+# and NO REDIRECT FOLLOWED: the feed answers where it is asked, so a hop
+# anywhere - another host, another tenant, another port, the same host in
+# http, or the feed itself again (which follow() would ask eleven times over) -
+# is refused before it is asked anything. Never the HTTP cache: the vendor
+# does not answer a conditional ask with a 304 (measured, below), so the cache
+# saved nothing, and everything this reader believes is in the body.
+#
+# THE REF IS THE TENANT'S SLUG, lowered (a host is lower case, and the feed's
+# path ignores case: /jobfeeds/rideco and /jobfeeds/RideCo are one answer), one
+# DNS label's shape and nothing else - never an address. The feed is asked on
+# the tenant's own host, which no hop may leave. RideCo's feed, asked with its
+# own Last-Modified, answered a full 200 and not a 304 (2026-12-02; an empty
+# board's Last-Modified is the moment it was asked), which is why nothing is
+# cached.
+#
+# PARSED AS XML, BY NAME AND BY PLACE, AND NOTHING ELSE IS READ: expat with
+# namespaces, a DOCTYPE or an ENTITY declaration refused before anything it
+# declares is read, the root <rss version="2.0">, one <channel>, every <item>
+# directly under it. Of the channel its <title> and <description>, as a direct
+# child of the channel and nowhere else; of each item its <title>, <link>,
+# <guid>, <description> and the three elements of the vendor's own namespace
+# (https://recruiterbox.com/rss/job/) that say where it is: locationCity,
+# locationState, locationCountry. The characters of every other element are
+# dropped as the parser meets them (the posting's team, its type, its close
+# date, the pubDate), and a field given twice or holding markup of its own is
+# not read - and for a PLACE that is an error, not a blank (below).
+#
+# A ROW: the title; the url the public one - https, the tenant's own lower-case
+# host, /jobs/<id> with no trailing slash, the address the vendor's own
+# redirect lands on (the feed writes http:// and the name's own capitals:
+# http://RideCo.hire.trakstar.com/jobs/fk0zcqc answers 302 to
+# https://rideco.hire.trakstar.com/jobs/fk0zcqc) - its id the guid's last path
+# segment, which the link must name too; the ad the item's description, reduced
+# to text as every reader does; the place the three elements, joined (below).
+# No mode (remote and hybrid are on the board's page only, never in the feed),
+# no pay field (a '$' in the ad's text is read by plain_rows, and where the row
+# is abroad it is no pay: 7 of RideCo's 7 are in Ontario).
+#
+# NO POSTED DATE. <pubDate> is midnight in +0530, and it is not the day a job
+# was posted: a posting whose sitemap lastmod and page JSON-LD both say 2026-10-30
+# carries a pubDate of 2026-12-01 (the day it was last touched, it reads like),
+# and a day later than it was posted would put a stale job in this week's
+# list. It is not read, so the board keeps its first-seen day.
+#
+# A PLACE THE BOARD CAN READ. roles.geography reads a trailing two-letter code
+# as a US state ('Toronto, ON, CA' is California), so where the country is not
+# the United States a part that is a bare two-letter code is left out - the
+# city and what is spelt out stay ('Waterloo, Ontario, Canada') - and the
+# country goes to office_hint, where it settles is_us and what a '$' means.
+# All three elements measured are full names (Waterloo / Ontario / Canada);
+# how a US posting is written (state or code, 'United States' or 'US') is not
+# measured, and every spelling of it reads as it is.
+#
+# A PLACE THAT DOES NOT READ IS AN ERROR, NEVER A BLANK. ats._abroad says that
+# a place that says nothing is not abroad, so a Canadian posting whose place
+# the reader could not read would be listed as a US one, and nothing would
+# say so. The vendor writes the three elements on every item, empty when it
+# has nothing to say (measured: <job:closeDte/>, <job:team/>, and a place
+# given in full), so a feed with postings of which not one carries any of
+# them in the vendor's namespace (the namespace moved, the elements were
+# dropped or renamed) is an error, and so is an item whose place element is
+# given twice or holds markup of its own. An element that is there and empty is
+# a place that says nothing, and reads as one.
+#
+# AN EMPTY FEED IS A ZERO ONLY WHEN IT SAYS WHOSE IT IS: a channel with no item
+# whose title does not read 'Jobs at X' over a description that says 'Current
+# open positions at X' (the same X) is an error, never a zero - and so is
+# anything that does not read as the feed above (a page, a challenge, a feed
+# cut short, a root that is not <rss>), an <item> anywhere but directly under
+# the channel, an item that does not read as a posting of THIS tenant (no
+# title, no guid on its host, a link that names another posting), any answer
+# but a 200 (a slug that is not a tenant answers 404: gone), a redirect, and
+# an answer past the cap. A board is never read in part.
+TRAKSTAR_HOST = "hire.trakstar.com"
+TRAKSTAR_FEED = "https://{slug}.hire.trakstar.com/jobfeeds/{slug}"
+TRAKSTAR_PAGE = "https://{slug}.hire.trakstar.com/"
+TRAKSTAR_NS = "https://recruiterbox.com/rss/job/|"
+TRAKSTAR_TITLE, TRAKSTAR_BLURB = "Jobs at ", "Current open positions at "
+# Bytes of a feed read; more is refused, never read in part. A posting is 6 to
+# 10 KB of feed (RideCo's 7 are 64,897 bytes), so this is some 1,600 postings -
+# far past any board measured (JobScore's, which is the same shape, is held at
+# the same 16 MB, past the owner's giants of about 500).
+TRAKSTAR_FEED_MAX = 16_000_000
+_TRAKSTAR_SLUG = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+_TRAKSTAR_PLACE_FIELDS = ("locationCity", "locationState", "locationCountry")
+# a posting's id: the last segment of /jobs/<id> (fk0zcqc, fk0zirt, fk0zn9d)
+_TRAKSTAR_POSTING = re.compile(r"/jobs/([A-Za-z0-9]{3,20})/?")
+
+
+class _TrakstarRefused(Exception):
+    """A feed the parser stops reading at once (a DOCTYPE or an ENTITY, a root
+    that is not <rss>, an <item> out of place), raised out of an expat handler."""
+
+
+def trakstar_slug(ref) -> str:
+    """The tenant a ref names, lowered, or AtsError (for anything that is not
+    one DNS label: an address, a path, a number, a list - a ref is text)."""
+    slug = _text(ref).lower() if isinstance(ref, str) else ""
+    if not _TRAKSTAR_SLUG.fullmatch(slug) or slug in ("www", "app", "api"):
+        raise AtsError(f"not a trakstar board: {ref!r} (a Trakstar Hire board is its tenant's "
+                       f"slug, as <slug>.{TRAKSTAR_HOST} names it)")
+    return slug
+
+
+def trakstar_page(ref) -> str:
+    """The board's own careers page, where a person looks (build_board.
+    board_url): every opening on it, each linking its posting. Never the feed
+    (it is for programs) and never read by this reader."""
+    return TRAKSTAR_PAGE.format(slug=trakstar_slug(ref))
+
+
+def trakstar_feed(text: str | bytes, url: str = "the feed") -> dict:
+    """What a feed says in the places this reader reads, and nothing else:
+    {"title", "description", "items"}, each item {"title", "link", "guid",
+    "description", "locationCity", "locationState", "locationCountry"}. A
+    field is a list holding what it said each time it appeared (_MARKUP where
+    it held markup of its own).
+
+    The characters of every element not named here are never kept: the parser
+    drops them as it meets them. AtsError for a feed that declares a DOCTYPE
+    or an ENTITY, does not read as XML (cut short, a bare '&', an entity XML
+    does not define, junk after it), whose root is not <rss version="2.0">
+    holding one <channel>, or that holds an element named item anywhere but
+    directly under that channel (a posting wrapped in another element would be
+    lost while the rest were read)."""
+    feed: dict = {"title": [], "description": [], "items": []}
+    stack: list[str] = []
+    here: dict = {"item": None, "into": None, "key": None, "depth": 0, "channels": 0}
+
+    def refuse(*_args):
+        raise _TrakstarRefused("declares a DOCTYPE or an ENTITY")
+
+    def begin(into: dict, key: str):
+        into.setdefault(key, []).append([])
+        here.update(into=into, key=key, depth=len(stack))
+
+    def start(name, attrs):
+        stack.append(name)
+        depth = len(stack)
+        if depth > 1 and name.rsplit("|", 1)[-1] == "item" \
+                and (depth != 3 or name != "item" or stack[1] != "channel"):
+            raise _TrakstarRefused(f"holds an <item> other than directly under its <channel> "
+                                   f"(<{name[-60:]}> at depth {depth}), whose posting would be lost")
+        if here["into"] is not None:
+            # markup inside a field this reads: that field is not read
+            here["into"][here["key"]][-1] = _MARKUP
+            return
+        if depth == 1:
+            if name != "rss" or attrs.get("version") != "2.0":
+                raise _TrakstarRefused(f"is not an RSS 2.0 feed (its root is <{name[-60:]}>, "
+                                       f"version {str(attrs.get('version'))[:20]!r})")
+        elif depth == 2:
+            if name == "channel":
+                here["channels"] += 1
+        elif depth == 3 and stack[1] == "channel":
+            if name == "item":
+                here["item"] = {}
+            elif name in ("title", "description"):
+                begin(feed, name)
+        elif depth == 4 and here["item"] is not None and stack[2] == "item":
+            if name in ("title", "link", "guid", "description"):
+                begin(here["item"], name)
+            elif name.startswith(TRAKSTAR_NS) and name[len(TRAKSTAR_NS):] in _TRAKSTAR_PLACE_FIELDS:
+                begin(here["item"], name[len(TRAKSTAR_NS):])
+
+    def end(name):
+        depth = len(stack)
+        if here["into"] is not None and depth == here["depth"]:
+            parts = here["into"][here["key"]]
+            if isinstance(parts[-1], list):
+                parts[-1] = "".join(parts[-1])
+            here["into"] = None
+        elif depth == 3 and name == "item" and here["item"] is not None:
+            feed["items"].append(here["item"])
+            here["item"] = None
+        stack.pop()
+
+    def chars(data):
+        into = here["into"]
+        if into is not None and len(stack) == here["depth"] and isinstance(into[here["key"]][-1], list):
+            into[here["key"]][-1].append(data)
+
+    p = xml.parsers.expat.ParserCreate(namespace_separator="|")
+    p.buffer_text = True
+    p.StartDoctypeDeclHandler = refuse
+    p.EntityDeclHandler = refuse
+    p.UnparsedEntityDeclHandler = refuse
+    p.NotationDeclHandler = refuse
+    p.SetParamEntityParsing(xml.parsers.expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, chars
+    try:
+        p.Parse(text, True)
+    except _TrakstarRefused as exc:
+        raise AtsError(f"{url} {exc}: refused, and nothing it lists is read") from None
+    except xml.parsers.expat.ExpatError as exc:
+        raise AtsError(f"{url} does not read as XML ({exc}): a feed cut short, a page or not a "
+                       f"feed, and never read in part") from None
+    if here["channels"] != 1:
+        raise AtsError(f"{url} holds {here['channels']} channels, not the one a Trakstar Hire "
+                       f"feed is: it is not read")
+    return feed
+
+
+def trakstar_name(feed: dict) -> str:
+    """The employer a feed states, or "": its channel's <title> reading 'Jobs
+    at X' over a <description> reading 'Current open positions at X', the same
+    X, each given once. Both must agree; either alone, or two that differ,
+    states nobody."""
+    title = _text(html_lib.unescape(_js_one(feed, "title") or ""))
+    blurb = _text(html_lib.unescape(_js_one(feed, "description") or ""))
+    if not title.startswith(TRAKSTAR_TITLE) or not blurb.startswith(TRAKSTAR_BLURB):
+        return ""
+    name = title[len(TRAKSTAR_TITLE):]
+    return name if name and name == blurb[len(TRAKSTAR_BLURB):] else ""
+
+
+def trakstar_posting(href, slug: str) -> str | None:
+    """The id a posting's address names - http or https, the tenant's own host
+    in any capitals, /jobs/<id> with or without a last slash, no query - on
+    board `slug`; or None for any other address."""
+    try:
+        parts = urllib.parse.urlsplit(_text(href))
+        port = parts.port
+    except ValueError:
+        return None
+    m = _TRAKSTAR_POSTING.fullmatch(parts.path or "")
+    if (parts.scheme not in ("http", "https") or (parts.hostname or "").lower() != f"{slug}.{TRAKSTAR_HOST}"
+            or port or "@" in parts.netloc or parts.query or parts.fragment or not m):
+        return None
+    return m.group(1)
+
+
+def trakstar_place(city: str, state: str, country: str) -> str:
+    """A place as the board shows it: the city, the state and the country the
+    three elements gave, joined - except that where a country is given and it
+    is not the United States, no part that is a bare two-letter code stays,
+    which roles.geography reads as a US state (see A PLACE THE BOARD CAN READ
+    above). Where the country is the United States, or none is given, every
+    part stays as written."""
+    parts = [p for p in (city, state, country) if p]
+    if country and country.lower().replace(".", "") not in _US_COUNTRY:
+        parts = [p for p in parts if not re.fullmatch(r"[A-Za-z]{2}", p)]
+    return ", ".join(parts)
+
+
+def trakstar_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
+    """One row a posting, or AtsError for an item that does not read as a
+    posting of this tenant: the feed is the board, so an item it cannot read
+    is never left out of a board published as whole."""
+    rows, ids = [], set()
+    if feed["items"] and not any(k in item for item in feed["items"] for k in _TRAKSTAR_PLACE_FIELDS):
+        raise AtsError(f"{url} lists {len(feed['items'])} postings and not one carries a place in the "
+                       f"vendor's own elements (locationCity, locationState, locationCountry of "
+                       f"{TRAKSTAR_NS[:-1]}): the feed has changed shape, and a posting abroad read "
+                       f"with no place would be listed as one here, so the board is not read")
+    for item in feed["items"]:
+        title = _text(_js_one(item, "title"))
+        job = trakstar_posting(_js_one(item, "guid"), slug)
+        link = _js_one(item, "link")
+        if not title or job is None or (link is not None and trakstar_posting(link, slug) != job):
+            raise AtsError(f"{url}: an item does not read as a posting of {slug}.{TRAKSTAR_HOST} (a "
+                           f"title, a guid on its host, and a link that names the same posting), "
+                           f"so the board is not read in part")
+        if job in ids:                                  # one posting listed twice is one posting
+            continue
+        ids.add(job)
+        for k in _TRAKSTAR_PLACE_FIELDS:
+            if k in item and _js_one(item, k) is None:     # given twice, or markup of its own
+                raise AtsError(f"{url}: posting {job} gives its {k} twice or with markup in it, so its "
+                               f"place does not read, and a place that says nothing is not abroad: "
+                               f"the board is not read in part")
+        city, state, country = (_text(_js_one(item, k)) for k in _TRAKSTAR_PLACE_FIELDS)
+        rows.append({"title": title,
+                     "location": trakstar_place(city, state, country),
+                     "url": f"https://{slug}.{TRAKSTAR_HOST}/jobs/{job}",
+                     "posted": None,
+                     "mode": None,
+                     "office_hint": office_hint(city or None, state or None, country or None),
+                     # (the ad is in the answer already downloaded: always read)
+                     "jd": plain_html(_js_one(item, "description") or "")})
+    return rows
+
+
+def _trakstar_read(url: str) -> bytes:
+    """The feed's bytes, asked once: robots.txt at every hop (follow), the
+    crawler's own name and the host gate (_one); no redirect followed - the
+    feed answers in place, so a hop anywhere (another host, another tenant,
+    another port, http for https, the feed itself again) is refused before it
+    is asked anything. Read as a stream, refused past TRAKSTAR_FEED_MAX bytes
+    or ANSWER_SECONDS - never read in part, and never pulled down whole to be
+    refused. A 429 is honoured at the gate and raised as RateLimited; any other
+    answer but a 200 is an error (a slug that is not a tenant answers 404:
+    gone); the network failing on the way, mid-body included, is a network
+    error. Never the HTTP cache: _one keeps nothing."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}, which is not this tenant's own feed "
+                           f"(the feed answers in place), so it is not read as a board with nothing "
+                           f"open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
+        try:
+            for chunk in _answer_chunks(resp):
+                raw += chunk
+                if len(raw) > TRAKSTAR_FEED_MAX:
+                    raise AtsError(f"more than {TRAKSTAR_FEED_MAX:,} bytes, this reader's cap: it is "
+                                   f"not read, and never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: "
+                                   f"it is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw)
+
+
+def trakstar_board(ref) -> tuple[str, str, list[dict]]:
+    """(the feed's address, the employer it states or "", its rows), or
+    AtsError: one request, which the identity probe makes the same way."""
+    slug = trakstar_slug(ref)
+    url = TRAKSTAR_FEED.format(slug=slug)
+    feed = trakstar_feed(_trakstar_read(url), url)
+    name, rows = trakstar_name(feed), trakstar_rows(feed, slug, url)
+    if not rows and not name:
+        raise AtsError(f"{url} lists no posting and does not state whose board it is ('Jobs at X' "
+                       f"over 'Current open positions at X'), so the zero is not known")
+    return url, name, rows
+
+
+def fetch_trakstar(ref) -> list[dict]:
+    return trakstar_board(ref)[2]
+
 # ---- jobvite: jobs.jobvite.com/<slug>
 #
 # The career site's list page, server-rendered with every opening on it:
@@ -3891,6 +5763,4006 @@ def fetch_jobvite(ref) -> list[dict]:
                     if nodes else ("", None))
         _details(out, detail)
     return out
+
+# ---- jobvitefeed: a Jobvite account's XML feed,
+# app.jobvite.com/CompanyJobs/Xml.aspx?c=<company id>
+#
+# Owner, 2026-11-23, asked whether to read Tyler Technologies' openings
+# through the only place they can be read - Tyler's careers pages load a
+# Jobvite widget for one account (ci=q6NaVfwI) and link its CompanyJobs
+# pages, and name no jobs.jobvite.com career site: "Yes, build it". The ref
+# is the account's company id, eight characters, 'q', four, 'fw', one
+# (q6NaVfwI; ql9aVfwj, qtA9VfwR, qf79Vfwa, qzDaVfw1 in the research of
+# 2026-11-20). app.jobvite.com's robots.txt allows /CompanyJobs/.
+#
+# ONE REQUEST IS THE WHOLE BOARD. Measured 2026-11-23 on Tyler's: 200, one
+# answer of 2,119,266 characters, 266 <job> rows, no paging, no total. A job
+# open in several places is a parent row and one row per other place
+# (parentId; 139 of the 266, each after its parent, each the parent's title,
+# requisition, date, pay and ad, a place of its own, and a detail-url that
+# is the parent's job page): 127 jobs, one row each here, the copies' places
+# joined to the parent's.
+#
+# A PERSON'S NAME ON EVERY ROW. hiring_x0020_manager names one on all 266
+# (and on every row of Absolute's and Gigamon's feeds, 2026-11-20). So the
+# feed is read BY NAME, field by field (_JVX_FIELDS), and the characters of
+# every other field are dropped as the parser meets them: no person's name
+# is held, let alone put in a row, a note, stderr, the probe's answer or a
+# cache (app.jobvite.com is in NEVER_CACHED, and nothing of the feed is
+# written anywhere).
+#
+# PARSED AS XML, AND NOTHING ELSE IS TRUSTED: expat, with a DOCTYPE or an
+# ENTITY declaration refused before anything it declares is read (a billion
+# laughs, an external entity); read as a stream and refused past
+# JOBVITE_FEED_MAX bytes; a feed cut short, one that is not a <result> of
+# <job>s, and one that lists no job are errors, never a zero and never part
+# of a board. CDATA (detail-url, salarycurrency) is text like any other.
+#
+# PACED: app.jobvite.com answered 429 (Retry-After 30) to a second feed
+# asked a second after the first, so its gate holds requests
+# JOBVITE_FEED_PAUSE apart (_GATE_PAUSES). A 429, a 5xx and the network
+# failing are raised as every reader raises them - the nightly asks a board
+# once more on a 429 or the network, and keeps it Unknown, never "None
+# found".
+JOBVITE_FEED_HOST = "app.jobvite.com"
+JOBVITE_FEED = "https://app.jobvite.com/CompanyJobs/Xml.aspx?c={account}"
+# Bytes of a feed read, and more is refused, never read in part. Tyler's 127
+# jobs are 2.1 MB (8 KB a row); Absolute's and Gigamon's rows run to 15 KB,
+# so this reads a feed of some 2,000 rows - past the owner's giants of about
+# 500 openings, so a giant is read and counted rather than refused unseen.
+JOBVITE_FEED_MAX = 32_000_000
+# Rows that may not read as a job of this account (no id, no title, a job
+# page that is another account's) before the read is an error: the feed is
+# the board, so more is a feed this reader does not understand.
+JOBVITE_FEED_SLACK = 2
+JOBVITE_FEED_GIANT = 500     # the owner's line for giants (wire_found.GIANT)
+JOBVITE_ACCOUNT = re.compile(r"q[A-Za-z0-9]{4}fw[A-Za-z0-9]")
+# a job's id (odUyAfwZ), or a per-location copy's (<parent id>-<its own>)
+_JVX_JOB_ID = re.compile(r"[A-Za-z0-9]{5,16}(?:-[A-Za-z0-9]{5,16})?")
+# THE ONLY FIELDS EVER READ. Not hiring_x0020_manager, not apply-url,
+# briefdescription, jobtype, externalJobPostingId, agency_x0020_access, nor
+# any field a feed adds tomorrow: what is not named here is dropped unread.
+_JVX_FIELDS = frozenset({"id", "parentId", "title", "requisitionid", "category", "location",
+                         "date", "detail-url", "description", "salarymin", "salarymax",
+                         "salarycurrency", "salaryfrequency",
+                         # (whose board it is, for verify_boards: never a person)
+                         "company", "company_x0020_name"})
+# what salaryfrequency says, word for word ('Annually', 'Hourly' on Tyler's
+# 213 paid rows). _period would read 'Bi-Weekly' as a week and 'Semi-Monthly'
+# as a month, so anything else is no period, and no pay published.
+_JVX_PERIODS = {"annually": "year", "annual": "year", "yearly": "year", "monthly": "month",
+                "weekly": "week", "daily": "day", "hourly": "hour"}
+_JVX_DAY = re.compile(r"([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})")
+_JVX_FIGURE = re.compile(r"[0-9]{1,9}(?:\.[0-9]{1,4})?")
+_JVX_CODE = re.compile(r"(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])")
+
+
+class _JvxRefused(Exception):
+    """A feed the parser stops reading at once (a DOCTYPE or ENTITY, a root
+    that is not <result>), raised out of an expat handler."""
+
+
+def jobvitefeed_account(ref) -> str:
+    """The Jobvite company id a ref names, or AtsError."""
+    account = _text(ref)
+    if not JOBVITE_ACCOUNT.fullmatch(account):
+        raise AtsError(f"not a jobvite company id: {ref!r}")
+    return account
+
+
+def jobvitefeed_url(ref) -> str:
+    return JOBVITE_FEED.format(account=jobvitefeed_account(ref))
+
+
+def jobvitefeed_page(ref) -> str:
+    """Where a person can look at the account's jobs: Jobvite's own careers
+    page for it, which robots.txt allows (never the feed: it is for programs,
+    and it names a person on every row). Not opened by this reader."""
+    return f"https://{JOBVITE_FEED_HOST}/CompanyJobs/Careers.aspx?c={jobvitefeed_account(ref)}"
+
+
+def _jvx_body(url: str) -> bytes:
+    """The feed's bytes, asked once: robots.txt asked (follow), and no
+    redirect followed - the feed answers in place, so a hop anywhere is
+    refused before it is asked anything: to Jobvite's own pages, where an
+    account nobody holds is sent, or back to the feed itself, which follow()
+    asked eleven times over, at the host's 30-second pace, before it gave up
+    (blind review 12, 2026-11-23). Paced at the host's gate (_one), read as
+    a stream, and refused past JOBVITE_FEED_MAX. A 429 is honoured at the
+    gate and raised as RateLimited; any other answer but a 200 is an error;
+    the network failing on the way, mid-body included, is a network error."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url:
+            raise AtsError(f"{url} leads off to {str(u)[:120]}, which is not this account's feed "
+                           f"(an account that is not there is sent on to Jobvite's own pages), so "
+                           f"it is not read as a board with nothing open")
+        if len(hops) > 1:
+            raise AtsError(f"{url} leads off to itself again: the feed answers in place, so a "
+                           f"redirect is never followed (an account that is not there is sent on "
+                           f"to Jobvite's own pages), and it is not read as a board with nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > JOBVITE_FEED_MAX:
+                    raise AtsError(f"{url} is more than {JOBVITE_FEED_MAX:,} bytes, this reader's "
+                                   f"cap: it is not read, and never read in part")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw)
+
+
+def jobvitefeed_jobs(raw: bytes, url: str = "the feed") -> list[dict]:
+    """Every <job> of a feed, as {field: [its text, once for each time the
+    field appears]}, for the fields in _JVX_FIELDS and no others - or
+    AtsError for a feed that declares a DOCTYPE or an ENTITY, does not read
+    as XML (cut short, a bare '&', an entity XML does not define, junk after
+    it), is not a <result> of <job>s, or lists no job.
+
+    The characters of a field not named are never kept: the parser drops
+    them as it meets them, hiring_x0020_manager's included. Comments and
+    processing instructions are not text; CDATA is."""
+    jobs: list[dict] = []
+    path: list[str] = []
+    here: dict = {"job": None, "field": None}
+
+    def refuse(*_args):
+        raise _JvxRefused("declares a DOCTYPE or an ENTITY")
+
+    def start(name, _attrs):
+        path.append(name)
+        if len(path) == 1 and name != "result":
+            raise _JvxRefused(f"is not a Jobvite feed (its root is <{name[:40]}>, not <result>)")
+        if len(path) == 2:
+            here["job"] = {} if name == "job" else None
+        elif len(path) == 3 and here["job"] is not None:
+            here["field"] = name if name in _JVX_FIELDS else None
+            if here["field"]:
+                here["job"].setdefault(name, []).append([])
+
+    def end(name):
+        if len(path) == 3 and here["field"]:
+            parts = here["job"][here["field"]]
+            parts[-1] = "".join(parts[-1])
+            here["field"] = None
+        elif len(path) == 2 and here["job"] is not None:
+            jobs.append(here["job"])
+            here["job"] = None
+        path.pop()
+
+    def text(data):
+        if here["field"]:                     # (a field named, or something inside one)
+            here["job"][here["field"]][-1].append(data)
+
+    p = xml.parsers.expat.ParserCreate()
+    p.buffer_text = True
+    p.StartDoctypeDeclHandler = refuse
+    p.EntityDeclHandler = refuse
+    p.UnparsedEntityDeclHandler = refuse
+    p.NotationDeclHandler = refuse
+    p.SetParamEntityParsing(xml.parsers.expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, text
+    try:
+        p.Parse(raw, True)
+    except _JvxRefused as exc:
+        raise AtsError(f"{url} {exc}: refused, and nothing it lists is read") from None
+    except xml.parsers.expat.ExpatError as exc:
+        raise AtsError(f"{url} does not read as XML ({exc}): a feed cut short, or not a feed, "
+                       f"and never read in part") from None
+    if not jobs:
+        raise AtsError(f"{url} lists no job, so it is not read as a board with nothing open "
+                       f"(an empty feed has not been seen)")
+    return jobs
+
+
+def _jvx_first(job: dict, field: str) -> str:
+    """The first text a job gives a field, one line, or ""."""
+    for value in job.get(field) or ():
+        t = _text(value)
+        if t:
+            return t
+    return ""
+
+
+def _jvx_job_url(detail: str, account: str, job: str) -> str | None:
+    """The job's own page, https - its detail-url, http in the feed - where
+    it is this account's job page for this very job (Job.aspx, c= the
+    account, j= the job), written with those two keys and no others; None
+    for anything else, which names some other page."""
+    try:
+        parts = urllib.parse.urlsplit(detail)
+        query = urllib.parse.parse_qs(parts.query, keep_blank_values=True)
+    except ValueError:
+        return None
+    if (parts.scheme not in ("http", "https") or parts.netloc.lower() != JOBVITE_FEED_HOST
+            or parts.path.lower() != "/companyjobs/job.aspx"
+            or query.get("c") != [account] or query.get("j") != [job]):
+        return None
+    return f"https://{JOBVITE_FEED_HOST}/CompanyJobs/Job.aspx?c={account}&j={job}"
+
+
+def _jvx_day(raw: str) -> str | None:
+    """M/D/YYYY ('8/26/2026', all 266 of Tyler's) as YYYY-MM-DD, or None:
+    two-digit years and every other form are no date, never a guess."""
+    m = _JVX_DAY.fullmatch(_text(raw))
+    if not m:
+        return None
+    try:
+        return dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2))).isoformat()
+    except ValueError:
+        return None
+
+
+def _jvx_figure(raw: str) -> tuple[int | float | None, bool]:
+    """(the figure, whether it read). Blank or zero is no figure; '22.50'
+    stays 22.5 - _money rounds to whole units, which would publish a rate
+    the feed never stated."""
+    s = re.sub(r"[,\s$]", "", raw or "")
+    if not s:
+        return None, True
+    if not _JVX_FIGURE.fullmatch(s):
+        return None, False
+    v = float(s)
+    if v <= 0:
+        return None, True
+    return (int(v) if v.is_integer() else v), True
+
+
+def _jvx_currency(raw: str) -> str | None:
+    """The ISO code salarycurrency names ('US Dollar (USD US$)', 'Philippine
+    Piso (PHP ₱)', 'Canadian Dollar (CAD $)' on Tyler's), or None where it
+    names none, or more than one."""
+    t = _text(raw)
+    inside = re.findall(r"\(([^()]*)\)", t)
+    codes = {c for part in (inside or [t]) for c in _JVX_CODE.findall(part)}
+    return codes.pop() if len(codes) == 1 else None
+
+
+def _jvx_pay(job: dict, abroad: bool = False) -> dict | None:
+    """The contract's comp block from the row's own salary fields
+    (salarymin, salarymax, salarycurrency, salaryfrequency: 213 of Tyler's
+    266 rows), source "ats" as every reader's stated range is - or None
+    where the row states no figure, or a figure that does not read (half a
+    range is not published as a floor or a ceiling the row never stated). A
+    frequency not in _JVX_PERIODS leaves period None, which build_board.
+    derived drops, as it drops every reader's pay with no period.
+
+    `abroad` is where the row is (_abroad): a row the board lists outside
+    the US whose salarycurrency names no code states no pay published, as a
+    bare "$" there names no currency (_text_comp) - a block with none is
+    read as US dollars on the site (blind review 12, 2026-11-23: 'Philippine
+    Piso' with no code, on a row in the Philippines, was published as
+    between $874k and $1116k a year)."""
+    lo_raw, hi_raw = _jvx_first(job, "salarymin"), _jvx_first(job, "salarymax")
+    (lo, lo_ok), (hi, hi_ok) = _jvx_figure(lo_raw), _jvx_figure(hi_raw)
+    if not (lo_ok and hi_ok) or (lo is None and hi is None):
+        return None
+    if lo is not None and hi is not None and lo > hi:
+        lo, hi, lo_raw, hi_raw = hi, lo, hi_raw, lo_raw
+    currency = _jvx_currency(_jvx_first(job, "salarycurrency"))
+    if currency is None and abroad:
+        return None
+    period = _JVX_PERIODS.get(_jvx_first(job, "salaryfrequency").lower())
+    return {"min": lo, "max": hi, "currency": currency, "period": period, "source": "ats",
+            "raw": _raw_from(lo_raw if lo is not None else None,
+                             hi_raw if hi is not None else None, currency, period)}
+
+
+def jobvitefeed_rows(jobs: list[dict], account: str) -> tuple[list[dict], int]:
+    """(one row per job, how many of the feed's rows did not read as a job
+    of this account). A job is a parent row and its per-location copies,
+    grouped by parentId whatever their order; the parent gives the row its
+    title, date, page, category, pay and ad, and every copy's place joins
+    its own, in the feed's order, once each, as the readers that read
+    several places join them. A row with no id, a group with no title, and
+    one whose page is not this account's job page for it are not read."""
+    groups: dict[str, list[dict]] = {}
+    unread = 0
+    for job in jobs:
+        jid, parent = _jvx_first(job, "id"), _jvx_first(job, "parentId")
+        if not _JVX_JOB_ID.fullmatch(jid) or (parent and not _JVX_JOB_ID.fullmatch(parent)):
+            unread += 1
+            continue
+        groups.setdefault(parent or jid, []).append(job)
+    rows = []
+    for key, members in groups.items():
+        base = next((j for j in members if _jvx_first(j, "id") == key
+                     and not _jvx_first(j, "parentId")), members[0])
+        title = _jvx_first(base, "title")
+        url = _jvx_job_url(_jvx_first(base, "detail-url"), account, key)
+        if not title or not url:
+            unread += len(members)               # (every row of the job is lost with it)
+            continue
+        places = dict.fromkeys(p for j in [base] + [m for m in members if m is not base]
+                               for p in (_text(v) for v in j.get("location") or ()) if p)
+        row = {"title": title,
+               "location": "; ".join(places),
+               "url": url,
+               "posted": _jvx_day(_jvx_first(base, "date")),
+               "category": _jvx_first(base, "category") or None}
+        # (where the board will list it decides what a currency naming no
+        # code is: _jvx_pay)
+        row["comp"] = _jvx_pay(base, abroad=_abroad(row))
+        # THE AD IS ALWAYS READ: it is in the answer already downloaded, so it
+        # costs no request, and "the boards that hand the description over in
+        # the list response we already make are always read, flag or no flag"
+        # (FETCH_DETAILS above). Behind the flag, as first built, the nightly
+        # would have published 41 of Tyler's jobs as "We could not read this
+        # posting" with the ad in hand.
+        row["jd"] = plain_html(next((v for v in base.get("description") or () if v.strip()), ""))
+        rows.append(row)
+    return rows, unread
+
+
+# ONE PLAN ASKS THE FEED ONCE (blind review 12, 2026-11-23). The wiring door
+# reads a board (add_company.read_board) and then asks it whose it is
+# (verify_boards.board_says), and for this type both are this one feed: one
+# plan asked the same address twice, 30 seconds apart, though one answer
+# serves both. Inside jobvitefeed_kept() - wire_found.plan, and nothing else
+# - a feed read whole is kept in memory under the address it was asked at,
+# for as long as the plan runs, and asked again it is that answer. Nothing
+# is written anywhere; a read that failed raised, and is not kept; outside
+# the block every call asks.
+_JVX_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def jobvitefeed_kept():
+    """Each feed read whole is the answer to every later ask of it in the
+    block (see above). Also a decorator: each call is a block of its own."""
+    global _JVX_KEPT
+    outer = _JVX_KEPT
+    _JVX_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _JVX_KEPT = outer
+
+
+def jobvitefeed_read(ref) -> tuple[str, list[dict], list[dict], list[str]]:
+    """(the account, the feed's <job>s by field, one row per job, what was
+    noticed in words) - one request, or none inside jobvitefeed_kept() where
+    the feed was read whole already - or AtsError: more than
+    JOBVITE_FEED_SLACK rows that do not read, or none that does, is a feed
+    this reader does not understand, never part of a board or a zero."""
+    account = jobvitefeed_account(ref)
+    url = JOBVITE_FEED.format(account=account)
+    kept = _JVX_KEPT
+    if kept is not None and url in kept:
+        return kept[url]
+    jobs = jobvitefeed_jobs(_jvx_body(url), url)
+    rows, unread = jobvitefeed_rows(jobs, account)
+    if unread > JOBVITE_FEED_SLACK or not rows:
+        raise AtsError(f"{url}: {unread} of its {len(jobs)} rows did not read as a job of this "
+                       f"account (no id, no title, or a job page that is not this account's), so "
+                       f"it is not read in part")
+    notes = []
+    if unread:
+        notes.append(f"{unread} of its {len(jobs)} rows did not read as a job of this account "
+                     f"and are left out")
+    if len(rows) >= JOBVITE_FEED_GIANT:
+        notes.append(f"{len(rows)} openings: a giant by the owner's line (about "
+                     f"{JOBVITE_FEED_GIANT})")
+    if kept is not None:
+        kept[url] = (account, jobs, rows, notes)
+    return account, jobs, rows, notes
+
+
+def fetch_jobvitefeed(ref) -> list[dict]:
+    account, _jobs, rows, notes = jobvitefeed_read(ref)
+    for line in notes:
+        print(f"  jobvitefeed: {account}: {line}", file=sys.stderr)
+    return rows
+
+# ---- trinethire: TriNet Hire, app.trinethire.com/companies/<n>-<slug>/jobs/embed
+#
+# Four SLED vendors hire through TriNet Hire (research of 2026-11-23). Three
+# were wired as html pages at /companies/<n>-<slug>/jobs, the CAREER page,
+# which said "Currently no openings available." on all four boards read that
+# day while /companies/<n>-<slug>/jobs/embed listed 7, 16, 1 and 6 for the
+# same numbers: a false zero on every one. So this reads the EMBED - the list
+# the employer's own careers page frames - and never the career page, which
+# is no evidence of anything.
+#
+# ONE REQUEST IS THE WHOLE BOARD: server-rendered HTML, never paged (?page=2
+# answered Polimorphic's 16 rows again), no JSON form (embed.json: 406). Its
+# <title> is 'Open Jobs | {Company}', and its <ul id="jobs-list"> holds one
+# <li class="form-group"> a posting: <a href="/companies/<n>-<slug>/jobs/
+# <job id>-<slug>">{title}</a> and <p><strong>Location:</strong> {label} -
+# {type}</p>. The label is the name the employer gave a location record
+# ('Atlanta, GA - Remote', 'Codoxo Headquarters', 'Remote'), so it is the
+# row's location as given, never read as a city; the type after the LAST
+# ' - ' ('Full-time', 'Contractor') is no field of a row.
+#
+# THE REF IS '<number>-<slug>' AS FOUND (or the number alone), and the number
+# alone selects the board: a stale slug (5502-fraudscope serves Codoxo) and a
+# made-up one served the same list. Nothing is read from the slug, a name
+# least of all, and every hop is held to this board's own list - the same
+# number, on app.trinethire.com, at /companies/<n>[-<slug>]/jobs/embed - as
+# its tenants share one host and differ by path (as Jobvite's do). A slug
+# left empty ('<n>-': what parameterize leaves of a name with no ASCII letter
+# or digit in it) is the number alone, as the finder records it (blind
+# review 13's verifier, 2026-11-24: it had been refused, and its address
+# filed as one naming no board).
+#
+# A ZERO ONLY WHERE TRINET SAYS SO, in the shape it was measured in on two
+# empty boards (2026-11-24): the 'Open Jobs | ' title, NO <ul id="jobs-list">
+# anywhere (TriNet draws the list only when it has rows), and a <div
+# id="jobs"> whose heading reads "There are currently no open jobs
+# available." with no link, list, table, form, division or control (button,
+# input, select) inside it - the words in any other division are no zero -
+# and no posting of the board named anywhere in the RAW page (its scripts,
+# templates, noscript and comments too, a JSON '\/' read as '/'). An empty
+# jobs-list is a shape TriNet does not serve - an empty mount point a script,
+# a template or inline JSON would fill - and raises. A page without the
+# title (the career page, a challenge page, anything else), a titled page
+# with neither shape, a row that does not read as a posting of this board, a
+# posting the page names outside its list, a pager (rel=next, a pagination
+# class, a link to this board's list or career page with a query, 'View all'
+# or 'Load more'), and any answer but a 200 are errors, never a zero and
+# never part of a board.
+#
+# THE BOARD IS ITS NUMBER, compared as a number (a ref written 041234-x is
+# board 41234, whose rows TriNet writes 41234), and a slug is anything Rails'
+# parameterize leaves - letters, digits, '-' and '_', or nothing after the
+# hyphen - none of which changes the path. A posting's address carries the
+# company's CURRENT slug, which a rename changes (5502-fraudscope became
+# 5502-codoxo), so the board's ids are keyed on the number and the job id
+# alone (trinethire_posting_key, build_board.posting_id); the address
+# published is the one the list gives.
+#
+# ONE PLAN ASKS THE LIST ONCE (blind review 13, 2026-11-24): the wiring door
+# reads the board and then asks it whose it is, both this one list. Inside
+# trinethire_kept() - wire_found.plan, and nothing else - a list read whole
+# is kept in memory under the address it was asked at, as jobvitefeed_kept
+# keeps a feed; a read that failed raised and is not kept.
+#
+# THE LIST ONLY: no posting page is asked, flag or no flag. app.trinethire.com's
+# robots.txt states Cloudflare content signals (search=yes, ai-train=no,
+# ai-input not set) and turns named AI crawlers away, so whether TriNet-hosted
+# ad text is read at all is the owner's call, still pending (2026-11-24). The
+# board states no pay and no date anywhere, so a row has no jd, no comp and
+# no posted (the board keeps its first-seen day, as for every undated reader).
+TRINETHIRE_HOST = "app.trinethire.com"
+TRINETHIRE_TITLE = "Open Jobs | "
+TRINETHIRE_PAGE_MAX = 2_000_000      # characters of a page read; more is refused, never cut
+TRINETHIRE_NONE = "There are currently no open jobs available."   # TriNet's own words, measured
+_TRINET_REF = re.compile(r"([0-9]{1,12})(?:-([A-Za-z0-9-]{0,200}))?")
+# (a slug: what Rails' parameterize leaves - letters, digits, '-' and '_' -
+# or nothing at all after the hyphen; none of it changes the path)
+_TRINET_EMBED_PATH = re.compile(r"/companies/([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,200})?/jobs/embed/?")
+_TRINET_POSTING_PATH = re.compile(r"/companies/([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,200})?/jobs/"
+                                  r"([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,300})?/?")
+_TRINET_BOARD_PAGE = re.compile(r"/companies/([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,200})?/jobs(?:/embed)?/?")
+# a posting of a board, wherever a page names it: an attribute, a script's
+# JSON, a template, a comment (the path alone, on any host, its slashes as
+# '\/', '\u002f', '&#47;' or '%2F' read as '/')
+_TRINET_ANY_POSTING = re.compile(r"/companies/([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,200})?/jobs/"
+                                 r"([0-9]{1,12})(?![0-9])")
+_TRINET_SLASH = re.compile(r"\\/|\\u002f|&#0*47;|&#x0*2f;|%2f", re.I)
+_TRINET_LIST = re.compile(r"<ul\b[^<>]{0,400}?\sid\s*=\s*[\"']jobs-list[\"'][^<>]{0,400}>", re.I)
+_TRINET_JOBS_DIV = re.compile(r"<div\b[^<>]{0,400}?\sid\s*=\s*(?:\"jobs\"|'jobs'|jobs(?=[\s>]))[^<>]{0,400}>",
+                              re.I)
+_TRINET_HEADING = re.compile(r"<h[1-6](?=[\s/>])")
+_TRINET_HREF = re.compile(r"""\shref\s*=\s*(?:"([^"<>]{0,800})"|'([^'<>]{0,800})'|([^\s"'<>]{1,800}))""",
+                          re.I)
+_TRINET_WHERE = re.compile(r"<strong\b[^<>]{0,200}>\s*Location:\s*</strong\s*>", re.I)
+# A PAGE OF A LONGER LIST: a pager's rel or class, and words that ask for more
+_TRINET_PAGER = re.compile(
+    r"""\srel\s*=\s*(?:"[^"<>]{0,200}?\b(?:next|prev)\b|'[^'<>]{0,200}?\b(?:next|prev)\b|(?:next|prev)\b)"""
+    r"""|\sclass\s*=\s*["']?[^"'<>]{0,200}?(?:paginat|\bpager\b|\bpage-(?:item|link|numbers)\b"""
+    r"""|\bload-more\b|\bshow-more\b)""", re.I)
+_TRINET_MORE = re.compile(r">\s*(?:(?:view|see|show|browse)\s+(?:all|more)\b|load\s+more\b"
+                          r"|more\s+(?:jobs|openings|positions|roles|results)\b|next\s+page\b)", re.I)
+# the employment type TriNet prints after a location's last ' - ' (measured:
+# Full-time, Contractor); text after it that is no type is part of the label
+_TRINET_KINDS = frozenset({"full-time", "full time", "fulltime", "part-time", "part time", "parttime",
+                           "contractor", "contract", "temporary", "temp", "intern", "internship",
+                           "seasonal", "per diem", "per-diem", "freelance", "volunteer"})
+
+
+_TRINET_CAREER_PATH = re.compile(r"/companies/([0-9]{1,12})(?:-[A-Za-z0-9_-]{0,200})?/jobs/?")
+
+
+def trinethire_career(url) -> str | None:
+    """The board number of TriNet Hire's CAREER page at `url` -
+    app.trinethire.com/companies/<n>[-<slug>]/jobs, any query - or None for
+    any other address (its list, /jobs/embed, and a posting are not it)."""
+    try:
+        parts = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+    except ValueError:
+        return None
+    m = _TRINET_CAREER_PATH.fullmatch(parts.path or "")
+    return m.group(1) if m and (parts.hostname or "").lower() == TRINETHIRE_HOST else None
+
+
+def trinethire_not_career(url) -> None:
+    """NEVER READ TRINET'S CAREER PAGE, by any reader (follow asks this of
+    every hop before anything is sent). It said "Currently no openings
+    available." on all four boards read on 2026-11-23 while their lists
+    carried 30: read as a careers page (type html: three records on file
+    point at it) it is a false "None found" every night. Refused, it is
+    Unknown - and the render fallbacks, which open the same address through
+    ats.resolve, are refused with it (blind review 13, 2026-11-24)."""
+    number = trinethire_career(url)
+    if number is not None:
+        raise AtsError(f"{str(url)[:160]} is TriNet Hire's career page, which says it has no "
+                       f"openings whatever its list carries: never read, and never evidence of "
+                       f"zero (its list is /companies/{number}/jobs/embed, type trinethire)")
+
+
+def trinethire_ref(ref) -> tuple[str, str]:
+    """(the ref as found, the board's number), or AtsError. '<number>' or
+    '<number>-<slug>', the slug letters, digits and hyphens: never an
+    address, and never anything that changes the path it is put in. A slug
+    left empty, '<number>-', is the number alone ('41234-' is '41234', read
+    at /companies/41234/jobs/embed), as find_site_boards records it."""
+    s = _text(ref)
+    m = _TRINET_REF.fullmatch(s)
+    if not m:
+        raise AtsError(f"not a trinethire board: {ref!r} (a TriNet Hire board is "
+                       f"'<number>-<name>', as app.trinethire.com/companies/<number>-<name> names it)")
+    return (s if m.group(2) else m.group(1)), m.group(1)
+
+
+def trinethire_url(ref) -> str:
+    """The board's own list, its embed: what is read, and what a person is
+    sent to (build_board.board_url). Never /jobs, the career page, which
+    says it has no openings while the list carries them."""
+    return f"https://{TRINETHIRE_HOST}/companies/{trinethire_ref(ref)[0]}/jobs/embed"
+
+
+def _trinet_read(url: str, number: str) -> str:
+    """The list page at `url`, every hop held to this board's own embed - on
+    app.trinethire.com, at /companies/<number>[-<slug>]/jobs/embed with no
+    query - and refused before it is asked anything. robots.txt at every hop
+    (_page), the crawler's own name; any answer but a 200 is an error."""
+    def stay(u: str):
+        parts = urllib.parse.urlsplit(u)
+        m = _TRINET_EMBED_PATH.fullmatch(parts.path or "")
+        if (parts.scheme != "https" or (parts.netloc or "").lower() != TRINETHIRE_HOST
+                or not m or int(m.group(1)) != int(number) or parts.query or parts.fragment):
+            raise AtsError(f"{url} leads off to {str(u)[:160]}, which is not this board's own list "
+                           f"(/companies/{number}-<name>/jobs/embed), so it is not read as a board "
+                           f"with nothing open")
+    return _page(url, same_host=True, may=stay).text or ""
+
+
+def _trinet_posting(href: str, base: str) -> tuple[str, str, str] | None:
+    """(the posting's address, its board's number, its job id) for an href
+    that is a posting on app.trinethire.com - joined to the list's own
+    address (`base`), as a browser joins it, its query and fragment dropped
+    (?source=...) - or None."""
+    try:
+        parts = urllib.parse.urlsplit(urllib.parse.urljoin(base, html_lib.unescape(href or "").strip()))
+    except ValueError:
+        return None
+    m = _TRINET_POSTING_PATH.fullmatch(parts.path or "")
+    if parts.scheme not in ("http", "https") or (parts.netloc or "").lower() != TRINETHIRE_HOST or not m:
+        return None
+    return f"https://{TRINETHIRE_HOST}{parts.path}", m.group(1), m.group(2)
+
+
+def trinethire_location(said: str) -> str:
+    """The label of a row's 'Location:' text, '{label} - {type}': the type
+    after the LAST ' - ' is dropped only where it IS an employment type
+    (labels hold dashes of their own: 'Atlanta, GA - Remote - Full-time'),
+    and a type left blank ('Atlanta, GA - Remote - ') leaves the label whole.
+    Text after the last ' - ' that is no type ('Remote - US') is the label's.
+    The space put back in front keeps a label left blank (' - Full-time')
+    a blank label."""
+    s = _text(said)
+    if s == "-" or s.endswith(" -"):                  # the type left blank
+        return s[:-1].strip()
+    label, sep, kind = (" " + s).rpartition(" - ")
+    return label.strip() if sep and _text(kind).lower() in _TRINET_KINDS else s
+
+
+def _trinet_named(raw: str, number: str) -> set:
+    """The job id of every posting of board `number` the RAW page names
+    anywhere - a script's JSON, a template, a noscript, a comment, an
+    attribute, any host - its escaped slashes read as '/'."""
+    n, text = int(number), _TRINET_SLASH.sub("/", raw or "")
+    return {str(int(m.group(2))) for m in _TRINET_ANY_POSTING.finditer(text) if int(m.group(1)) == n}
+
+
+def _trinet_none_open(body: str, low: str) -> bool:
+    """True where the cut page is TriNet's own word that the board has nothing
+    open, as measured on two empty boards (2026-11-24): a <div id="jobs">
+    whose first heading reads exactly TRINETHIRE_NONE, holding no link, list,
+    table, form, division or control (button, input, select) of its own.
+    The words in any other division are not it. Each of these rules is
+    pinned by a case of its own (blind review 13's verifier cut the id rule,
+    and the barred tags to a, ul and li, and nothing had failed)."""
+    m = _TRINET_JOBS_DIV.search(body)
+    close = low.find("</div", m.end()) if m else -1
+    if close < 0:
+        return False
+    inner, inner_low = body[m.end():close], low[m.end():close]
+    if any(_tag_at(inner_low, t, 0) >= 0 for t in ("a", "ul", "ol", "li", "table", "form", "div",
+                                                    "button", "input", "select")):
+        return False
+    h = _TRINET_HEADING.search(inner_low)
+    h_gt = inner_low.find(">", h.end()) if h else -1
+    h_end = inner_low.find("</h", h_gt) if h_gt >= 0 else -1
+    return h_end >= 0 and _jv_text(inner[h_gt + 1:h_end]).lower() == TRINETHIRE_NONE.lower()
+
+
+def _trinet_more(body: str, outside: str, number: str, base: str) -> str:
+    """Why the cut page shows itself to be one page of a longer list, or "":
+    a pager's rel (next, prev) or class (pagination, pager, load-more), a link
+    to this board's list or career page with a query (?page=2), or words
+    that ask for more ('View all 40 jobs', 'Load more') on the page outside
+    its rows (`outside`: a posting may be titled anything)."""
+    m = _TRINET_PAGER.search(body)
+    if m:
+        return f"carries a pager ({m.group(0).strip()[:60]!r})"
+    for m in _TRINET_HREF.finditer(body):
+        try:
+            parts = urllib.parse.urlsplit(urllib.parse.urljoin(
+                base, html_lib.unescape(next((g for g in m.groups() if g is not None), "")).strip()))
+        except ValueError:
+            continue
+        page = _TRINET_BOARD_PAGE.fullmatch(parts.path or "")
+        if (page and parts.query and (parts.netloc or "").lower() == TRINETHIRE_HOST
+                and int(page.group(1)) == int(number)):
+            return f"links its own list with a query ({parts.path}?{parts.query[:40]})"
+    m = _TRINET_MORE.search(outside)
+    if m:
+        return f"asks for more ({_text(m.group(0).lstrip('>'))[:40]!r})"
+    return ""
+
+
+def trinethire_rows(page: str, number: str, url: str | None = None) -> tuple[str, list[dict]]:
+    """(the name its <title> states after 'Open Jobs | ', "" for none; one row
+    a posting) of board `number`'s list page, read from `url` (its hrefs are
+    joined to it): rows where the page is the list, none where it is
+    TriNet's own word that nothing is open, or AtsError for a page that is
+    neither, or whose list does not read whole (see above)."""
+    base = url or f"https://{TRINETHIRE_HOST}/companies/{number}/jobs/embed"
+    url = url or "the list"
+    if len(page or "") > TRINETHIRE_PAGE_MAX:
+        raise AtsError(f"{url} is more than {TRINETHIRE_PAGE_MAX:,} characters: not read, and "
+                       f"never read in part")
+    n = int(number)
+    # (the title from the CUT page: a <title> commented out, or an SVG's, is
+    # not the document's - seventh blind review's rule, held in _walk)
+    body = _cut(page or "")
+    low = lower_same(body)
+    t0 = _tag_at(low, "title", 0)
+    t1 = low.find("</title", t0) if t0 >= 0 else -1
+    gt = low.find(">", t0) if t0 >= 0 else -1
+    title = _text(html_lib.unescape(body[gt + 1:t1])) if 0 <= gt < t1 else ""
+    if not (title == TRINETHIRE_TITLE.strip() or title.startswith(TRINETHIRE_TITLE)):
+        raise AtsError(f"{url} is not a TriNet Hire list (its <title> is not 'Open Jobs | '): a "
+                       f"career page, a challenge or another page, never a board with nothing open")
+    name = title[len(TRINETHIRE_TITLE):].strip() if title.startswith(TRINETHIRE_TITLE) else ""
+    # every posting of the board the RAW page names, wherever it names it
+    named = _trinet_named(page or "", number)
+    ul = _TRINET_LIST.search(body)
+    if not ul:
+        # NOTHING OPEN, IN TRINET'S OWN WORDS: no jobs-list anywhere in the
+        # raw page (a template, a noscript or a script that holds one is a
+        # list this reader cannot see), no posting of the board named
+        # anywhere, and the 'no open jobs' heading alone in <div id="jobs">
+        more = _trinet_more(body, body, number, base)
+        if (_trinet_none_open(body, low) and not named and not more
+                and "jobs-list" not in lower_same(page or "")):
+            return name, []
+        raise AtsError(f"{url} is titled 'Open Jobs | ' but is neither its jobs-list nor TriNet's "
+                       f"own '{TRINETHIRE_NONE}' alone"
+                       + (f" ({more})" if more else f" ({len(named)} posting(s) of board {number} "
+                                                       f"named on it)" if named else "")
+                       + ": a template this reader does not know, never a board with nothing open")
+    close = low.find("</ul", ul.end())
+    if close < 0 or _tag_at(low[:close], "ul", ul.end()) >= 0:
+        raise AtsError(f"{url}: its jobs-list is cut short or holds a list of its own, so it is "
+                       f"not read in part")
+    more = _trinet_more(body, body[:ul.end()] + body[close:], number, base)
+    if more:
+        raise AtsError(f"{url} {more}: one page of a longer list is never read as the whole board")
+    inner, inner_low = body[ul.end():close], low[ul.end():close]
+    rows, ids, i = [], set(), _tag_at(inner_low, "li", 0)
+    while i >= 0:
+        nxt = _tag_at(inner_low, "li", i + 3)
+        row = inner[i:nxt if nxt >= 0 else len(inner)]
+        a = _tag_at(lower_same(row), "a", 0)
+        a_end = row.find(">", a) if a >= 0 else -1
+        a_close = lower_same(row).find("</a", a_end) if a_end >= 0 else -1
+        href = _TRINET_HREF.search(row[a:a_end + 1]) if a_end >= 0 else None
+        got = _trinet_posting(next((g for g in href.groups() if g is not None), ""), base) if href else None
+        title_ = _jv_text(row[a_end + 1:a_close]) if a_close >= 0 else ""
+        if not got or int(got[1]) != n or not title_:
+            raise AtsError(f"{url}: a row of its list does not read as a posting of board {number} "
+                           f"(its link, its board's number or its title), so the board is not read "
+                           f"in part")
+        job = str(int(got[2]))
+        if job not in ids:                             # one posting listed twice is one posting
+            ids.add(job)
+            where = _TRINET_WHERE.search(row)
+            if where:
+                p_end = lower_same(row).find("</p", where.end())
+                said = _jv_text(row[where.end():p_end if p_end >= 0 else len(row)])
+            else:
+                said = ""
+            rows.append({"title": title_, "location": trinethire_location(said), "url": got[0]})
+        i = nxt
+    if not rows:
+        # TriNet draws no jobs-list for a board with nothing open (measured
+        # 2026-11-24): an empty one is a mount point something else fills
+        raise AtsError(f"{url}: its jobs-list holds no posting, which TriNet does not serve (a "
+                       f"board with nothing open has no list at all), so it is not read as a zero")
+    # ...and every posting of the board the page names - linked, or anywhere
+    # in its raw text - is a row of its list: rows in some other markup are
+    # a template this reader does not know, never a board read in part
+    linked = set(named)
+    for m in _TRINET_HREF.finditer(body):
+        got = _trinet_posting(next((g for g in m.groups() if g is not None), ""), base)
+        if got and int(got[1]) == n:
+            linked.add(str(int(got[2])))
+    if linked - ids:
+        raise AtsError(f"{url} names {len(linked - ids)} posting(s) of board {number} its jobs-list "
+                       f"does not carry, so the list is not read as the whole board")
+    return name, rows
+
+
+_TRINET_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def trinethire_kept():
+    """Each list read whole is the answer to every later ask of it in the
+    block (see ONE PLAN ASKS THE LIST ONCE above). Also a decorator: each
+    call is a block of its own."""
+    global _TRINET_KEPT
+    outer = _TRINET_KEPT
+    _TRINET_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _TRINET_KEPT = outer
+
+
+def trinethire_board(ref) -> tuple[str, str, list[dict]]:
+    """(the list's address, the name its title states or "", its rows): one
+    request - none inside trinethire_kept() where the list was read whole
+    already - or AtsError."""
+    _ref, number = trinethire_ref(ref)
+    url = trinethire_url(ref)
+    kept = _TRINET_KEPT
+    if kept is not None and url in kept:
+        name, rows = kept[url]
+        return url, name, [dict(r) for r in rows]
+    name, rows = trinethire_rows(_trinet_read(url, number), number, url)
+    if kept is not None:
+        kept[url] = (name, [dict(r) for r in rows])
+    return url, name, rows
+
+
+def trinethire_posting_key(url) -> str | None:
+    """The posting a TriNet Hire address names, as the board knows it - its
+    company number and its job id, https://app.trinethire.com/companies/<n>/
+    jobs/<job id> - or None for any other address. The list's links carry the
+    company's CURRENT slug, which a rename changes (5502-fraudscope is now
+    5502-codoxo), and the job's slug follows its title: build_board.posting_id
+    hashes this key, so a posting keeps its id, its first-seen day and every
+    saved link across a rename. It is a key, never an address anybody is
+    sent to: the address published is the one the list gives."""
+    try:
+        parts = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+    except ValueError:
+        return None
+    m = _TRINET_POSTING_PATH.fullmatch(parts.path or "")
+    if (parts.netloc or "").lower() != TRINETHIRE_HOST or not m:
+        return None
+    return f"https://{TRINETHIRE_HOST}/companies/{int(m.group(1))}/jobs/{int(m.group(2))}"
+
+
+def fetch_trinethire(ref) -> list[dict]:
+    return trinethire_board(ref)[2]
+
+# ---- jobscore: JobScore, careers.jobscore.com/careers/<slug>
+#
+# Two companies on file hire through JobScore (research of 2026-11-23):
+# ImageTrend, read as a careers page (type html) at its hosted list - titles
+# and links, nothing else - and Finalsite, whose careers page frames
+# JobScore's widget (widgets.jobscore.com), which no careers-page reader can
+# see: no row at all. Each board publishes one Atom feed, which its own
+# hosted page links as rel=alternate and robots.txt allows (it closes
+# /apply_flow/ and nothing else):
+#
+#     GET https://careers.jobscore.com/jobs/<slug>/feed.atom
+#
+# ONE REQUEST IS THE WHOLE BOARD: no paging offered and none needed (8 of 8
+# and 14 of 14 rows against the hosted list, the same addresses, 2026-11-23;
+# 8 and 13 on 2026-11-24). Read through ats.follow and _one - robots.txt at
+# every hop, the crawler's own name, the host gate - as a stream, and the
+# feed answers in place, so any redirect (another host, another path, the
+# feed again) is refused before it is asked anything (_jobscore_read). A
+# feed past JOBSCORE_FEED_MAX bytes is refused, never read in part, and no
+# more of it is taken off the wire than the cap and one chunk (blind review
+# of 2026-11-24: read whole first, a 40 MB answer was pulled down to the last
+# byte before it was refused). A feed that says it is one page of a longer
+# one raises: one page is never the whole board - an Atom link rel first,
+# last or current, or any rel naming a next, a previous or an archive page
+# (RFC 5005's next-archive and prev-archive; a rel spelled as IANA's URI,
+# http://www.iana.org/assignments/relation/next, is the same rel, RFC 4287),
+# a self link carrying a query (?page=1), an OpenSearch totalResults above
+# the entries it holds or a startIndex past the first; and so does an
+# <entry> anywhere but directly under <feed> (wrapped in a vendor's element,
+# it would have been skipped while the rest were read).
+#
+# THE REF IS THE ACCOUNT'S SLUG ('imagetrend', 'finalsite'), AS SPELLED -
+# never lowered: JobScore minds the case of the path (asked 2026-11-24,
+# /jobs/Finalsite/feed.atom answered 404 and /jobs/finalsite/feed.atom is the
+# board), so a slug in other capitals is another address, never a guess at
+# this one (find_site_boards.LOWERED and the Lever lesson) - and held to one
+# DNS label's shape as Pinpoint's is: never an address, never anything that
+# changes the path it is put in.
+#
+# PARSED AS XML, BY NAME AND BY PLACE, AND NOTHING ELSE IS READ: expat with
+# namespaces, a DOCTYPE or an ENTITY declaration refused before anything it
+# declares is read, the root Atom's <feed>. Of the feed: its <title>,
+# <subtitle> and <link>s. Of each <entry>: its <title>, <link>s,
+# <category>s, <content> and the five fields of its <j:publicCompensation>.
+# The characters of every other element are dropped as the parser meets
+# them, so <j:hiringTeam> - hiring managers and recruiters by name, job
+# title, LinkedIn address and photo (23 people on ImageTrend's 8 entries) -
+# is never read, nor is <author><name> ('ImageTrend HR'); and jobscore.com
+# is in NEVER_CACHED, so the feed is never written to data/http_cache.
+#
+# A ROW: the title, stripped (they come with trailing spaces, one with a
+# leading tab); the url, the entry's ONE rel=alternate link, a posting of
+# this very board - https://careers.jobscore.com/careers/<slug>/jobs/
+# [<title slug>-]<22-character id> - its tracking query (?ref=rss&sid=68)
+# dropped, and NEVER the apply_url link, which points under /apply_flow/,
+# which robots.txt closes; the location, the atom#location category's term
+# as the employer typed it ('Remote in Eagan, MN', '100% Remote in the U.S',
+# 'Remote- LatAm'), no country invented; the ad, the entry's <content
+# type="html">; and pay from <j:publicCompensation>, whose salaryMinimum and
+# salaryMaximum count CENTS (5000000 is $50,000), published only where the
+# block's own <j:formatted> ('From $50,000 to $60,000 per year'), which is
+# kept as raw, agrees with all of it: the very figures, no period but the
+# block's <j:interval>, and no currency sign or code but one its
+# <j:currencyCode> is ('$' for USD, CAD and the other dollars; none named is
+# US dollars) - a comp never contradicts its own raw (blind review of
+# 2026-11-24). One row a posting id: a posting listed twice is one. An entry
+# that does not read as a posting of this board (no title, two titles, or
+# not one alternate link to a posting under /careers/<slug>/jobs/) raises: a
+# board is never read in part.
+#
+# NO POSTED DATE. The feed has no <published>; <updated> moves on every edit
+# (all 8 of ImageTrend's entries read 2026-11-10 or 2026-11-20), and the day
+# inside <id> is the day the job was CREATED (ImageTrend's Account Executive:
+# 2026-10-07, posted 2026-10-19). Neither is read, so the board keeps its
+# first-seen day. A posting page's JSON-LD states datePosted; it is not read
+# (one request a posting, and the page prints the recruiter's name), flag or
+# no flag.
+#
+# NO ZERO, BECAUSE NONE IS MEASURED. No empty JobScore board was at hand
+# (2026-11-23 and 11-24), so whether an empty feed keeps its title and
+# subtitle is not known: a feed with no <entry> raises - Unknown, never "None
+# found" - until one is read. A slug that is not there answers 404 (measured,
+# the feed and the page alike), which is gone, never a zero; so is any other
+# answer but a 200.
+#
+# WHOSE IT IS (jobscore_name): the feed's <subtitle>, the bare name, believed
+# only where its <title> reads 'Careers at ' and the same name - ImageTrend's
+# and Finalsite's, 2026-11-23 and 11-24. Never <author><name>, the slug, or
+# any person. And the feed must name this board's own hosted page as its
+# alternate link (https://careers.jobscore.com/careers/<slug>): a feed that
+# names another is not this board's, and raises.
+JOBSCORE_HOST = "careers.jobscore.com"
+JOBSCORE_FEED = "https://careers.jobscore.com/jobs/{slug}/feed.atom"
+JOBSCORE_PAGE = "https://careers.jobscore.com/careers/{slug}"
+JOBSCORE_TITLE = "Careers at "
+# Bytes of a feed read; more is refused, never read in part. A posting is 9
+# to 12 KB of feed (93 KB for ImageTrend's 8, 125 KB for Finalsite's 14), so
+# this is some 1,300 postings - past the owner's giants of about 500.
+JOBSCORE_FEED_MAX = 16_000_000
+JOBSCORE_LOCATION = "http://schemas.jobscore.com/atom#location"
+_JOBSCORE_SLUG = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
+_ATOM_NS = "http://www.w3.org/2005/Atom|"
+_JOBSCORE_NS = "http://schemas.jobscore.com/atom|"
+# OpenSearch's namespaces (1.1's, and RSS 1.0's before it), whose
+# totalResults and startIndex say how much of a longer list a page is
+_OPENSEARCH_NS = "http://a9.com/-/spec/opensearch"
+_OPENSEARCH = ("totalResults", "startIndex", "itemsPerPage")
+# a rel written as IANA's registry names it is the short rel (RFC 4287 4.2.7.2)
+_IANA_REL = ("http://www.iana.org/assignments/relation/", "https://www.iana.org/assignments/relation/")
+# a posting of board <slug>: its 22-character id last, the title's slug and a
+# hyphen before it (or nothing: a title with no ASCII letter or digit)
+_JOBSCORE_POSTING = re.compile(r"/careers/([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)/jobs/"
+                               r"(?:[a-z0-9_-]{0,300}-)?([A-Za-z0-9_-]{22})")
+# THE ONLY PAY FIELDS EVER READ, inside <j:publicCompensation>
+_JOBSCORE_PAY = ("salaryMinimum", "salaryMaximum", "interval", "currencyCode", "formatted")
+# what <j:interval> says, word for word (measured: 'per year' on all nine
+# pay blocks); anything else is no period (the figures, where the formatted
+# line agrees, are published with none)
+_JOBSCORE_PERIODS = {"per year": "year", "per month": "month", "per week": "week",
+                     "per day": "day", "per hour": "hour"}
+# THE PERIOD A FORMATTED LINE NAMES, word by word: a line naming one its
+# block's <j:interval> does not ('From $25 to $30 per hour' over 'per year')
+# states no pay. 'odd' is a period none of the five is (every two weeks,
+# biweekly, semimonthly), and never agrees with one
+_JOBSCORE_PERIOD_WORDS = {
+    **dict.fromkeys(("year", "years", "yr", "yrs", "annum", "annual", "annually", "yearly"), "year"),
+    **dict.fromkeys(("month", "months", "monthly"), "month"),
+    **dict.fromkeys(("week", "weeks", "weekly", "wk", "wks"), "week"),
+    **dict.fromkeys(("day", "days", "daily"), "day"),
+    **dict.fromkeys(("hour", "hours", "hourly", "hr", "hrs"), "hour")}
+_JOBSCORE_ODD_PERIOD = re.compile(
+    r"\b(?:bi|semi)[\s-]?(?:weekly|monthly|annual(?:ly)?|week|month)\b|\bfortnight"
+    r"|\bevery\s+(?:other|[a-z0-9]+)\s+(?:years?|months?|weeks?|days?|hours?)\b", re.I)
+# THE CURRENCIES A SIGN STANDS FOR in a formatted line: a sign not listed
+# fits no code, and a block naming no code is US dollars ('$' or nothing)
+_JOBSCORE_DOLLARS = frozenset({"USD", "CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "TWD", "BSD", "BMD",
+                               "BBD", "BZD", "JMD", "TTD", "XCD", "FJD", "LRD", "NAD", "SBD", "SRD",
+                               "GYD", "KYD", "BND", "CLP", "COP", "ARS", "UYU", "DOP", "CUP"})
+_JOBSCORE_SIGNS = {"$": _JOBSCORE_DOLLARS, "€": frozenset({"EUR"}), "£": frozenset({"GBP"}),
+                   "₹": frozenset({"INR"}), "¥": frozenset({"JPY", "CNY"}),
+                   "₱": frozenset({"PHP"}), "₩": frozenset({"KRW"})}
+_JOBSCORE_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
+_JOBSCORE_CENTS = re.compile(r"[0-9]{1,13}")
+_MARKUP = object()        # a field that held markup of its own: not read
+
+
+class _JobscoreRefused(Exception):
+    """A feed the parser stops reading at once (a DOCTYPE or an ENTITY, a root
+    that is not Atom's <feed>), raised out of an expat handler."""
+
+
+def jobscore_slug(ref) -> str:
+    """The JobScore account a ref names - its slug, as spelled: JobScore
+    minds its case - or AtsError (for anything else, a number or a list among
+    them: a ref is text)."""
+    slug = _text(ref) if isinstance(ref, str) else ""
+    if not _JOBSCORE_SLUG.fullmatch(slug):
+        raise AtsError(f"not a jobscore board: {ref!r} (a JobScore board is its account's slug, "
+                       f"as careers.jobscore.com/careers/<slug> names it)")
+    return slug
+
+
+def jobscore_url(ref) -> str:
+    """The board's feed: what is read."""
+    return JOBSCORE_FEED.format(slug=jobscore_slug(ref))
+
+
+def jobscore_page(ref) -> str:
+    """The board's hosted list, where a person looks (build_board.board_url):
+    every opening, each linking its posting. Never read by this reader."""
+    return JOBSCORE_PAGE.format(slug=jobscore_slug(ref))
+
+
+def _jobscore_read(url: str) -> bytes:
+    """The feed's bytes, asked once: robots.txt at every hop (follow), the
+    crawler's own name and the host gate (_one); no redirect followed - the
+    feed answers in place, so a hop anywhere, the feed itself again included,
+    is refused before it is asked anything. Read as a stream, as
+    _jvx_body reads a Jobvite feed, and refused past JOBSCORE_FEED_MAX
+    bytes - never read in part, and never pulled down whole to be refused. A
+    429 is honoured at the gate and raised as RateLimited; any other answer
+    but a 200 is an error (a slug that is not there answers 404: gone); the
+    network failing on the way, mid-body included, is a network error. Never
+    the HTTP cache: _one keeps nothing (and jobscore.com is NEVER_CACHED)."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}, which is not this board's own feed "
+                           f"(the feed answers in place), so it is not read as a board with "
+                           f"nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > JOBSCORE_FEED_MAX:
+                    raise AtsError(f"{url} is more than {JOBSCORE_FEED_MAX:,} bytes, this reader's "
+                                   f"cap: it is not read, and never read in part")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw)
+
+
+def jobscore_feed(raw: bytes, url: str = "the feed") -> dict:
+    """What a feed says in the places this reader reads, and nothing else:
+    {"title", "subtitle", "links", "entries"}, each entry {"title", "links",
+    "categories", "content", "content_type", "pay", "pay_blocks"}. A text
+    field is a list holding what it said each time it appeared (_MARKUP where
+    it held markup of its own); a link is (rel, href) - an Atom link with no
+    rel is 'alternate' - and a category (scheme, term).
+
+    The characters of every element not named here are never kept: the
+    parser drops them as it meets them, the hiring team's and the author's
+    included. Also kept: the feed's OpenSearch totalResults, startIndex and
+    itemsPerPage, under "opensearch". AtsError for a feed that declares a
+    DOCTYPE or an ENTITY, does not read as XML (cut short, a bare '&', an
+    entity XML does not define, junk after it), whose root is not Atom's
+    <feed>, or that holds an element named entry anywhere but an Atom <entry>
+    directly under it (a posting wrapped in another element would be lost
+    while the rest were read)."""
+    feed: dict = {"title": [], "subtitle": [], "links": [], "entries": [], "opensearch": {}}
+    stack: list[str] = []
+    here: dict = {"entry": None, "into": None, "key": None, "depth": 0}
+
+    def refuse(*_args):
+        raise _JobscoreRefused("declares a DOCTYPE or an ENTITY")
+
+    def begin(into: dict, key: str):
+        into.setdefault(key, []).append([])
+        here.update(into=into, key=key, depth=len(stack))
+
+    def rel(attrs) -> str:
+        said = _text(attrs.get("rel")).lower() or "alternate"
+        for lead in _IANA_REL:
+            said = said.removeprefix(lead)
+        return said
+
+    def start(name, attrs):
+        stack.append(name)
+        depth = len(stack)
+        if depth > 1 and name.rsplit("|", 1)[-1] == "entry" and (depth != 2 or name != _ATOM_NS + "entry"):
+            raise _JobscoreRefused(f"holds an <entry> other than directly under its <feed> "
+                                   f"(<{name[-60:]}> at depth {depth}), whose posting would be lost")
+        if here["into"] is not None:
+            # markup inside a field this reads: that field is not read
+            here["into"][here["key"]][-1] = _MARKUP
+            return
+        if depth == 1:
+            if name != _ATOM_NS + "feed":
+                raise _JobscoreRefused(f"is not an Atom feed (its root is <{name[-60:]}>)")
+            return
+        parent, entry = stack[-2], here["entry"]
+        if depth == 2:
+            if name == _ATOM_NS + "entry":
+                here["entry"] = {"title": [], "links": [], "categories": [], "content": [],
+                                 "content_type": None, "pay": {}, "pay_blocks": 0}
+            elif name in (_ATOM_NS + "title", _ATOM_NS + "subtitle"):
+                begin(feed, name[len(_ATOM_NS):])
+            elif name == _ATOM_NS + "link":
+                feed["links"].append((rel(attrs), attrs.get("href") or ""))
+            elif name.startswith(_OPENSEARCH_NS) and name.rsplit("|", 1)[-1] in _OPENSEARCH:
+                begin(feed["opensearch"], name.rsplit("|", 1)[-1])
+        elif depth == 3 and parent == _ATOM_NS + "entry" and entry is not None:
+            if name == _ATOM_NS + "title":
+                begin(entry, "title")
+            elif name == _ATOM_NS + "link":
+                entry["links"].append((rel(attrs), attrs.get("href") or ""))
+            elif name == _ATOM_NS + "category":
+                entry["categories"].append((attrs.get("scheme") or "", attrs.get("term") or ""))
+            elif name == _ATOM_NS + "content":
+                entry["content_type"] = (_text(attrs.get("type")) or "text").lower()
+                begin(entry, "content")
+            elif name == _JOBSCORE_NS + "publicCompensation":
+                entry["pay_blocks"] += 1
+        elif (depth == 4 and parent == _JOBSCORE_NS + "publicCompensation"
+              and stack[-3] == _ATOM_NS + "entry" and entry is not None
+              and name.startswith(_JOBSCORE_NS) and name[len(_JOBSCORE_NS):] in _JOBSCORE_PAY):
+            begin(entry["pay"], name[len(_JOBSCORE_NS):])
+
+    def end(name):
+        depth = len(stack)
+        if here["into"] is not None and depth == here["depth"]:
+            parts = here["into"][here["key"]]
+            if isinstance(parts[-1], list):
+                parts[-1] = "".join(parts[-1])
+            here["into"] = None
+        elif depth == 2 and name == _ATOM_NS + "entry" and here["entry"] is not None:
+            feed["entries"].append(here["entry"])
+            here["entry"] = None
+        stack.pop()
+
+    def text(data):
+        into = here["into"]
+        if into is not None and len(stack) == here["depth"] and isinstance(into[here["key"]][-1], list):
+            into[here["key"]][-1].append(data)
+
+    p = xml.parsers.expat.ParserCreate(namespace_separator="|")
+    p.buffer_text = True
+    p.StartDoctypeDeclHandler = refuse
+    p.EntityDeclHandler = refuse
+    p.UnparsedEntityDeclHandler = refuse
+    p.NotationDeclHandler = refuse
+    p.SetParamEntityParsing(xml.parsers.expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, text
+    try:
+        p.Parse(raw, True)
+    except _JobscoreRefused as exc:
+        raise AtsError(f"{url} {exc}: refused, and nothing it lists is read") from None
+    except xml.parsers.expat.ExpatError as exc:
+        raise AtsError(f"{url} does not read as XML ({exc}): a feed cut short, a challenge page or "
+                       f"not a feed, and never read in part") from None
+    return feed
+
+
+def _js_one(fields: dict, key: str):
+    """The one text a field was given, or None: absent, given more than
+    once, or holding markup of its own."""
+    got = fields.get(key) or []
+    return got[0] if len(got) == 1 and isinstance(got[0], str) else None
+
+
+def jobscore_name(feed: dict) -> str:
+    """The employer a feed states, or "": its <subtitle>, where its <title>
+    reads 'Careers at ' and the same name. Both must agree."""
+    sub = _text(html_lib.unescape(_js_one(feed, "subtitle") or ""))
+    title = _text(html_lib.unescape(_js_one(feed, "title") or ""))
+    return sub if sub and title == JOBSCORE_TITLE + sub else ""
+
+
+def jobscore_posting(href, slug: str | None = None) -> tuple[str, str] | None:
+    """(the posting's address, its 22-character id) where `href` is a
+    posting on careers.jobscore.com - https, /careers/<slug>/jobs/[<title
+    slug>-]<id>, of board `slug` when one is given - its query (?ref=rss&
+    sid=68) and fragment dropped; or None for any other address."""
+    try:
+        parts = urllib.parse.urlsplit(_text(href))
+    except ValueError:
+        return None
+    m = _JOBSCORE_POSTING.fullmatch(parts.path or "")
+    if (parts.scheme != "https" or (parts.netloc or "").lower() != JOBSCORE_HOST or not m
+            or (slug is not None and m.group(1) != slug)):
+        return None
+    return f"https://{JOBSCORE_HOST}{parts.path}", m.group(2)
+
+
+def jobscore_posting_key(url) -> str | None:
+    """The address a JobScore posting is known by - the posting's own
+    address, query dropped - or None for any other address. One address is
+    one posting (its 22-character id names it), so build_board.posting_id
+    hashes this alone, never a place beside it: a posting first read through
+    the hosted list (type html, which states no place) keeps its id, its
+    first-seen day and its saved links when the feed is read instead."""
+    got = jobscore_posting(url)
+    return got[0] if got else None
+
+
+def _jobscore_cents(raw) -> tuple[int | float | None, bool]:
+    """(whole units from a count of cents, whether it read). Blank or zero
+    is no figure; a figure in cents ('5000000') is $50,000, and '2250' stays
+    22.5 - nothing is rounded the feed did not round."""
+    s = _text(raw)
+    if not s:
+        return None, True
+    if not _JOBSCORE_CENTS.fullmatch(s):
+        return None, False
+    cents = int(s)
+    if cents <= 0:
+        return None, True
+    units = cents / 100
+    return (int(units) if units.is_integer() else round(units, 2)), True
+
+
+def _jobscore_formatted_agrees(formatted: str, period: str | None, currency: str | None) -> bool:
+    """Whether a block's formatted line says nothing its own fields do not:
+    no period but `period` (the block's <j:interval>, where it is one of the
+    five; where it is none, any the line names stands as raw), and no
+    currency sign or code but one `currency` is - a block naming no code is
+    US dollars, '$' or nothing. A sign this does not know fits no code."""
+    said = {_JOBSCORE_PERIOD_WORDS[w] for w in re.findall(r"[a-z]+", formatted.lower())
+            if w in _JOBSCORE_PERIOD_WORDS}
+    if _JOBSCORE_ODD_PERIOD.search(formatted):
+        said.add("odd")
+    if period is not None and said - {period}:
+        return False
+    want = currency or "USD"
+    signs = {ch for ch in formatted if unicodedata.category(ch) == "Sc"}
+    codes = set(re.findall(r"(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])", formatted))
+    return all(want in _JOBSCORE_SIGNS.get(s, ()) for s in signs) and codes <= {want}
+
+
+def _jobscore_pay(entry: dict, abroad: bool = False) -> dict | None:
+    """The contract's comp block from the entry's own <j:publicCompensation>,
+    source "ats" - or None where it has none, has two, or states figures that
+    do not read or that its own <j:formatted> does not state: the cents,
+    converted, must be the very figures the formatted line prints ('From
+    $50,000 to $60,000 per year'), which is kept as raw, and the line may name
+    no period but the block's interval and no currency but the block's own
+    (_jobscore_formatted_agrees): a comp never contradicts its raw. A row the
+    board lists outside the US (`abroad`) whose block names no currency code
+    states no pay published (a block with none is read as US dollars on the
+    site)."""
+    if entry.get("pay_blocks") != 1:
+        return None
+    pay = entry.get("pay") or {}
+    said = {k: _js_one(pay, k) for k in _JOBSCORE_PAY}
+    if any(said[k] is None and k in pay for k in _JOBSCORE_PAY):
+        return None                                # given twice, or holding markup
+    (lo, lo_ok), (hi, hi_ok) = _jobscore_cents(said["salaryMinimum"]), _jobscore_cents(said["salaryMaximum"])
+    if not (lo_ok and hi_ok) or (lo is None and hi is None):
+        return None
+    if lo is not None and hi is not None and lo > hi:
+        lo, hi = hi, lo
+    formatted = _text(said["formatted"])
+    printed = {round(float(f.replace(",", "")), 2) for f in _JOBSCORE_FIGURE.findall(formatted)}
+    if not formatted or printed != {round(float(x), 2) for x in (lo, hi) if x is not None}:
+        return None
+    code = _text(said["currencyCode"]).upper()
+    currency = code if re.fullmatch(r"[A-Z]{3}", code) else None
+    if currency is None and abroad:
+        return None
+    period = _JOBSCORE_PERIODS.get(_text(said["interval"]).lower())
+    if not _jobscore_formatted_agrees(formatted, period, currency):
+        return None
+    return {"min": lo, "max": hi, "currency": currency, "period": period,
+            "source": "ats", "raw": formatted}
+
+
+def _jobscore_pager(rel: str) -> bool:
+    """Whether a feed link's rel (IANA's URI form already folded) points to
+    another page of the same list: first, last or current (an archive
+    document's), or any rel naming a next, a previous or an archive page -
+    RFC 5005's next-archive and prev-archive among them."""
+    return rel in ("first", "last", "current") or any(w in rel for w in ("next", "prev", "archive"))
+
+
+def jobscore_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
+    """One row a posting of a board's feed (jobscore_feed), or AtsError for a
+    feed that is not this board's whole list (see above)."""
+    page = JOBSCORE_PAGE.format(slug=slug)
+    alternates = [_text(h).rstrip("/") for rel, h in feed["links"] if rel == "alternate"]
+    if alternates != [page]:
+        raise AtsError(f"{url} does not name this board's own page ({page}) as its one alternate "
+                       f"link ({alternates[:3]}), so it is not read as this board")
+    pager = sorted({rel for rel, _h in feed["links"] if _jobscore_pager(rel)})
+    if pager:
+        raise AtsError(f"{url} links a {pager[0]!r} page of itself: one page of a longer feed is "
+                       f"never read as the whole board")
+    for rel, href in feed["links"]:
+        try:
+            query = urllib.parse.urlsplit(_text(href)).query if rel == "self" else ""
+        except ValueError:
+            query = "unreadable"
+        if query:
+            raise AtsError(f"{url} calls itself {_text(href)[:160]!r}: a feed that knows itself by a "
+                           f"query (?page=) may be one page of a longer one, never read as the whole "
+                           f"board")
+    if not feed["entries"]:
+        raise AtsError(f"{url} lists no posting: an empty JobScore feed has not been measured, so it "
+                       f"is never read as a board with nothing open")
+    for key, most in (("totalResults", len(feed["entries"])), ("startIndex", 1)):
+        if key in feed["opensearch"]:
+            n = _text(_js_one(feed["opensearch"], key) or "")
+            if not re.fullmatch(r"[0-9]{1,9}", n) or int(n) > most:
+                raise AtsError(f"{url} says OpenSearch {key} {n[:20] or 'unreadable'!r} beside "
+                               f"{len(feed['entries'])} entries: one page of a longer list is never "
+                               f"read as the whole board")
+    rows, ids = [], set()
+    for entry in feed["entries"]:
+        title = _text(_js_one(entry, "title") or "")
+        links = [h for rel, h in entry["links"] if rel == "alternate"]
+        got = jobscore_posting(links[0], slug) if len(links) == 1 else None
+        if not title or got is None:
+            raise AtsError(f"{url}: an entry does not read as a posting of this board (a title, and "
+                           f"one alternate link to a posting under /careers/{slug}/jobs/), so the "
+                           f"board is not read in part")
+        address, job = got
+        if job in ids:                                  # one posting listed twice is one posting
+            continue
+        ids.add(job)
+        places = dict.fromkeys(p for scheme, term in entry["categories"]
+                               if scheme == JOBSCORE_LOCATION for p in (_text(term),) if p)
+        row = {"title": title, "location": "; ".join(places), "url": address}
+        # (where the board will list it decides what a block naming no
+        # currency is: _jobscore_pay)
+        row["comp"] = _jobscore_pay(entry, abroad=_abroad(row))
+        # THE AD IS ALWAYS READ: it is in the answer already downloaded
+        # (FETCH_DETAILS above)
+        content = _js_one(entry, "content")
+        if not content or entry["content_type"] not in ("html", "text"):
+            row["jd"] = ""
+        else:
+            row["jd"] = plain_html(content) if entry["content_type"] == "html" else content.strip()
+        rows.append(row)
+    return rows
+
+
+# ONE PLAN ASKS THE FEED ONCE, as for a Jobvite account's feed and a TriNet
+# Hire list: the wiring door reads the board and then asks it whose it is,
+# both this one feed. Inside jobscore_kept() - wire_found.plan, and the two
+# accept paths of a held board (one_ask_a_board) - a feed read whole is kept
+# in memory under the address it was asked at, and asked again it is that
+# answer; a read that failed raised and is not kept; nothing is written
+# anywhere; outside the block every call asks.
+_JOBSCORE_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def jobscore_kept():
+    """Each feed read whole is the answer to every later ask of it in the
+    block. Also a decorator: each call is a block of its own."""
+    global _JOBSCORE_KEPT
+    outer = _JOBSCORE_KEPT
+    _JOBSCORE_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _JOBSCORE_KEPT = outer
+
+
+def _jobscore_copy(rows: list[dict]) -> list[dict]:
+    return [dict(r, comp=dict(r["comp"]) if isinstance(r.get("comp"), dict) else r.get("comp"))
+            for r in rows]
+
+
+def jobscore_board(ref) -> tuple[str, str, list[dict]]:
+    """(the feed's address, the name it states or "", its rows): one
+    request - none inside jobscore_kept() where the feed was read whole
+    already - or AtsError."""
+    slug = jobscore_slug(ref)
+    url = JOBSCORE_FEED.format(slug=slug)
+    kept = _JOBSCORE_KEPT
+    if kept is not None and url in kept:
+        name, rows = kept[url]
+        return url, name, _jobscore_copy(rows)
+    feed = jobscore_feed(_jobscore_read(url), url)
+    rows = jobscore_rows(feed, slug, url)
+    name = jobscore_name(feed)
+    if kept is not None:
+        kept[url] = (name, _jobscore_copy(rows))
+    return url, name, rows
+
+
+def fetch_jobscore(ref) -> list[dict]:
+    return jobscore_board(ref)[2]
+
+
+@contextlib.contextmanager
+def one_ask_a_board():
+    """jobvitefeed_kept, trinethire_kept, jobscore_kept, clearcompany_kept,
+    eightfold_kept and phenom_kept at once: inside it, a board those readers
+    read whole is asked once, however many times it is read and then asked
+    whose it is. For the paths that read a board and then probe it -
+    accepting a held board at the desk (admin.act_board_proposal) and by a
+    ruling (proposal_rulings._accept_board): a Jobvite feed and a JobScore
+    feed name people, and the second ask was the same answer again (blind
+    review of 2026-11-24); a ClearCompany site's three answers and an
+    Eightfold career site's page and first list page were asked twice too
+    (blind review of the Eightfold reader, 2026-11-27). And phenom_kept,
+    defined below: a Phenom site's unfiltered page, asked for its size, for
+    what its own API is asked with, and for its name. Also a decorator."""
+    with jobvitefeed_kept(), trinethire_kept(), jobscore_kept(), clearcompany_kept(), \
+            eightfold_kept(), phenom_kept():
+        yield
+# ---- clearcompany: ClearCompany career sites, apply.clearcompany.com/<slug>
+#
+# Two companies on file hire through ClearCompany (research of 2026-11-23):
+# Rehrig Pacific links its hosted site; Clearfield frames a legacy HRM Direct
+# board (<label>.hrmdirect.com/employment/, which ClearCompany owns), and that
+# address redirects to the hosted site. Both were type html: Rehrig showed 9
+# rows, the widget's first page of 10, of 115; Clearfield showed none of 5.
+#
+# THREE REQUESTS A BOARD, every one through _page (robots.txt asked at every
+# hop, the crawler's own name, the host gate):
+#   1. the hosted page, https://apply.clearcompany.com/<slug>: a server-drawn
+#      shell of about 5 KB with no posting in it, read for its widget's site id
+#      (<script src=".../js/v1/career-site.js?hosted=true" data-site-id=GUID>),
+#      its <title> ('<brand> - Careers', an en dash) and its footer's
+#      a.cc-home link, the employer's own website;
+#   2. https://careers-api.clearcompany.com/v1/settings/<site id>: the site's
+#      settings, brandFullName among them;
+#   3. https://careers-api.clearcompany.com/v1/<site id>?pageIndex=0&
+#      pageSize=1000&source=CJB-0: the list, {results, totalCount, ...}, each
+#      posting's whole ad in it. pageSize=1000 was honoured (Rehrig's 115 in one
+#      answer); the order is NOT stable between two requests, so the list is
+#      read whole only when its rows number its own totalCount. Fewer, and the
+#      next pages are asked at the same size, deduplicated by id, and the read
+#      raises unless they make up exactly totalCount: a partial board is never
+#      published as whole.
+# Measured 2026-11-23 on both boards (Clearfield 5, Rehrig 115).
+#
+# THE REF IS THE HOSTED SITE'S SLUG ('rehrig', 'clearfield'), as an address on
+# apply.clearcompany.com names it: the finder takes it from a link there or
+# from the address a legacy HRM Direct board's redirect lands on, never from
+# a guess (the tenant label matched the slug on 2 of 2 sites, which proves
+# nothing). Never 'internal', which robots.txt closes. The site id is lifted
+# from the hosted page each read and never stored.
+#
+# NEVER THE TENANT HOST. applyLink and jobPortalUrl point at
+# <tenant>.clearcompany.com, whose robots.txt says Disallow: / to everybody: it
+# is never asked, never a ref, and never a row's url. A row's url is the
+# hosted site's own posting address, https://apply.clearcompany.com/<slug>?
+# jobId=<id>, which robots.txt allows. An e-mail-to-apply posting's applyLink
+# is an e-mail address, often a person's: it is never read, and nothing from
+# careers-api.clearcompany.com is ever written to the HTTP cache (NEVER_CACHED;
+# the same host serves a posting's hiring team, names and photos, at
+# /v1/insights/team/<id>, which no reader asks - every hop of a read is held
+# to the very address it asked).
+#
+# A ROW: positionTitle (the server leaves stray spaces on it), the place from
+# locations[] (clearcompany_place) - never the server's `location` string,
+# whose whitespace is mangled ('Erie  PA', 'Hope Mills\t NC'); the ad from the
+# list's own description (no second request); a date only where the row
+# carries postedDate (both measured sites switch it off, and the feed leaves
+# out what a site does not show). No pay field is read: salaryRangeLow,
+# salaryRangeHigh and salaryType were on no measured row and the widget prints
+# USD and CAD both as '$', so pay comes from the ad's own text through
+# plain_rows, as for every reader whose feed states none - and where the row
+# is abroad (its office_hint's country, ats._abroad) a bare '$' is no pay.
+# departmentName (cost centres: '101004 Kenosha Production') and the
+# requisition number are not read.
+#
+# A PLACE THE BOARD CAN READ (blind review of the reader, 2026-11-24). The
+# country is an ISO-2 code, and roles.geography reads a trailing two-letter
+# code as a US state: 'Toronto, ON, CA' was a California office and
+# 'Calgary, AB, CA' and 'Pune, MH, IN' US ones. So a US place is 'City, ST'
+# (or 'Statewide (ST)'); a place abroad is its city alone - its subdivision
+# can be a US code too, Tamil Nadu's TN - and its country goes in office_hint
+# and nowhere in the text, where it settles is_us and what a '$' means.
+# A NATIONWIDE PLACE IS NO WAY OF WORKING. The widget shows one as
+# 'Remote (US)', but it is a place an employer picked, not a mode: three of
+# Rehrig's five are a forklift job, a yard driver and a warehouse associate
+# its own On-Site/Hybrid/Remote field calls On-Site. It is written 'US'
+# (abroad: nothing), which geography reads as no mode, and the row's mode is
+# only ever the posting's own answer to a field that IS that question
+# (clearcompany_mode), through work_mode; the site's other custom fields are
+# not read.
+#
+# A ZERO HAS NOT BEEN SEEN. Neither board was empty, so an empty list raises,
+# kept Unknown and never "None found", as an empty Jobvite feed does. Every
+# other failure raises too: a slug that is gone (404 on the hosted page), a
+# site id that is gone (404 on both API calls), a hosted page with no site id
+# or with two, a list in another shape, a count the rows do not make up, a
+# redirect off the board's own addresses. A closed posting's address still
+# answers 200, titled plain 'Careers', so no posting page is ever read for
+# whether it is open.
+#
+# ONE PLAN ASKS EACH BOARD ONCE: inside clearcompany_kept() - wire_found.plan,
+# and nothing else - a board read whole is kept in memory under its hosted
+# address, so the wiring door's read and its probe (verify_boards) take one
+# answer, as trinethire_kept and jobvitefeed_kept keep theirs.
+CLEARCOMPANY_HOST = "apply.clearcompany.com"
+CLEARCOMPANY_API_HOST = "careers-api.clearcompany.com"
+CLEARCOMPANY_PAGE_SIZE = 1000
+# pages of CLEARCOMPANY_PAGE_SIZE asked when the first answer falls short of
+# its own count (none was needed on either board measured)
+CLEARCOMPANY_MAX_PAGES = 10
+CLEARCOMPANY_PAGE_MAX = 2_000_000        # characters of a hosted page read; more is refused
+CLEARCOMPANY_TITLE_TAIL = " – Careers"   # an en dash, as the hosted page writes it
+CLEARCOMPANY_BOOTSTRAP = "careers-content.clearcompany.com/js/v1/career-site.js"
+_CC_SLUG = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,80})")
+_CC_CLOSED = frozenset({"internal"})      # robots.txt: Disallow: /internal/
+_CC_GUID = r"[0-9A-Fa-f]{8}-(?:[0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}"
+_CC_GUID_RX = re.compile(_CC_GUID)
+_CC_SCRIPT = re.compile(r"<script\b([^<>]{0,4000})>", re.I)
+_CC_A = re.compile(r"<a\b([^<>]{0,4000})>", re.I)
+_CC_SITE_ATTR = re.compile(r"""(?:^|\s)data-site-id\s*=\s*(?:"(""" + _CC_GUID + r""")"|'("""
+                           + _CC_GUID + r""")'|(""" + _CC_GUID + r""")(?=[\s>/]|$))""", re.I)
+_CC_SRC = re.compile(r"""(?:^|\s)src\s*=\s*(?:"([^"<>]{0,2000})"|'([^'<>]{0,2000})'|([^\s"'<>]{1,2000}))""",
+                     re.I)
+_CC_HREF = re.compile(r"""(?:^|\s)href\s*=\s*(?:"([^"<>]{0,2000})"|'([^'<>]{0,2000})'|([^\s"'<>]{1,2000}))""",
+                      re.I)
+_CC_CLASS = re.compile(r"""(?:^|\s)class\s*=\s*(?:"([^"<>]{0,400})"|'([^'<>]{0,400})'|([^\s"'<>]{1,400}))""",
+                       re.I)
+
+
+def clearcompany_slug(ref) -> str:
+    """The hosted site's slug a ref names, or AtsError: one label of letters,
+    digits and hyphens, never 'internal' (robots.txt closes it), never an
+    address."""
+    s = _text(ref) if isinstance(ref, str) else ""
+    if not _CC_SLUG.fullmatch(s) or s.lower() in _CC_CLOSED:
+        raise AtsError(f"not a clearcompany board: {ref!r} (a ClearCompany board is the slug "
+                       f"of its hosted site, apply.clearcompany.com/<slug>)")
+    return s
+
+
+def clearcompany_url(ref) -> str:
+    """The hosted site: what is read first, and what a person is sent to
+    (build_board.board_url). Never the tenant host, which robots.txt closes."""
+    return f"https://{CLEARCOMPANY_HOST}/{clearcompany_slug(ref)}"
+
+
+def clearcompany_posting_url(slug: str, job_id: str) -> str:
+    """A posting's own address on the hosted site, the id lower-cased: the
+    address the server itself gives a posting (its canonical link). Never
+    applyLink or jobPortalUrl, which are on the tenant host robots.txt closes."""
+    return f"https://{CLEARCOMPANY_HOST}/{slug}?jobId={job_id.lower()}"
+
+
+def clearcompany_hosted_slug(url) -> str | None:
+    """The slug of a hosted site's address - apply.clearcompany.com/<slug>,
+    /<slug>/redirect, any query - or None (another host, another path,
+    'internal')."""
+    try:
+        parts = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+    except ValueError:
+        return None
+    m = re.fullmatch(r"/([A-Za-z0-9](?:[A-Za-z0-9-]{0,80}))(?:/redirect)?/?", parts.path or "")
+    if (parts.scheme not in ("http", "https") or (parts.hostname or "").lower() != CLEARCOMPANY_HOST
+            or not m or m.group(1).lower() in _CC_CLOSED):
+        return None
+    return m.group(1)
+
+
+def clearcompany_posting_key(url) -> str | None:
+    """The posting a ClearCompany hosted-site address names, as the board
+    knows it - https://apply.clearcompany.com/<slug>?jobId=<id>, both lower-
+    cased, every other query left out - or None for any other address. The
+    html reader that read these boards before (Rehrig's) wrote the same
+    posting as ?noheader=False&jobId=<id>; build_board matches the posting
+    on this, so a posting keeps its first-seen day whichever way its address
+    was written. A key, never an address anybody is sent to."""
+    slug = clearcompany_hosted_slug(url)
+    if slug is None:
+        return None
+    try:
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
+    except ValueError:
+        return None
+    ids = {v.lower() for k, vs in query.items() if k.lower() == "jobid" for v in vs}
+    if len(ids) != 1 or not _CC_GUID_RX.fullmatch(next(iter(ids))):
+        return None
+    return f"https://{CLEARCOMPANY_HOST}/{slug.lower()}?jobId={ids.pop()}"
+
+
+def clearcompany_posting_forms(url) -> list[str]:
+    """Every address the ClearCompany posting `url` names has been written as
+    on this board, or [] for an address that names no posting
+    (clearcompany_posting_key): this reader's ?jobId=<id>, and the careers
+    page's widget's ?noheader=False&jobId=<id> (every one of the 42 Rehrig
+    ids the snapshots held by 2026-11-24) and ?noheader=True&jobId=<id> (the
+    framed form) - the slug as `url` writes it and lower-cased, the id
+    lower-cased (as the list, the widget and the canonical link write it) and
+    upper-cased. A snapshot under data/history keeps a posting's id alone,
+    hashed from its address as it was written, so build_board.carry_first_seen
+    looks an earlier night up under each of these. Keys, never addresses
+    anybody is sent to."""
+    key = clearcompany_posting_key(url)
+    if key is None:
+        return []
+    slug, job = clearcompany_hosted_slug(url), key.rsplit("jobId=", 1)[1]
+    return list(dict.fromkeys(
+        f"https://{CLEARCOMPANY_HOST}/{s}?{q}jobId={j}"
+        for s in (slug, slug.lower()) for j in (job, job.upper())
+        for q in ("", "noheader=False&", "noheader=True&")))
+
+
+def _cc_attr(rx, attrs: str) -> str:
+    m = rx.search(attrs or "")
+    return html_lib.unescape(next((g for g in m.groups() if g is not None), "")).strip() if m else ""
+
+
+def clearcompany_site_id(page: str, url: str = "the hosted page") -> str:
+    """The site id the hosted page's widget is drawn for, lower-cased - the
+    data-site-id (or ?siteId=) of its career-site.js script - or AtsError for
+    a page with none (an offline site, another page) or naming two. Read off
+    the page as a browser runs it: a script inside a comment is none."""
+    ids = set()
+    for m in _CC_SCRIPT.finditer(_COMMENT.sub(" ", page or "")):
+        attrs = m.group(1)
+        src = _cc_attr(_CC_SRC, attrs)
+        try:
+            parts = urllib.parse.urlsplit(urllib.parse.urljoin(f"https://{CLEARCOMPANY_HOST}/", src))
+            query = urllib.parse.parse_qs(parts.query)
+        except ValueError:
+            continue
+        if f"{(parts.hostname or '').lower()}{parts.path.lower()}" != CLEARCOMPANY_BOOTSTRAP:
+            continue                       # (the widget's own bootstrap, and nothing else)
+        said = _CC_SITE_ATTR.search(attrs)
+        if said:
+            ids.add(next(g for g in said.groups() if g is not None).lower())
+        ids |= {v.lower() for k, vs in query.items() if k.lower() == "siteid"
+                for v in vs if _CC_GUID_RX.fullmatch(v.strip())}
+    if len(ids) != 1:
+        raise AtsError(f"{url} " + ("draws no ClearCompany career site (no career-site.js with a "
+                                    "site id): an offline site or another page, never a board "
+                                    "with nothing open" if not ids else
+                                    f"names {len(ids)} ClearCompany sites, so which is the board "
+                                    f"is not known"))
+    return ids.pop()
+
+
+def clearcompany_page_name(page: str) -> str:
+    """The name the hosted page's <title> states before ' - Careers' (an en
+    dash), unescaped, one line - or "" for any other title (a closed posting's
+    and an unknown one's are the bare word 'Careers')."""
+    body = _COMMENT.sub(" ", page or "")
+    low = lower_same(body)
+    t0 = _tag_at(low, "title", 0)
+    gt = low.find(">", t0) if t0 >= 0 else -1
+    t1 = low.find("</title", gt) if gt >= 0 else -1
+    title = _text(html_lib.unescape(body[gt + 1:t1])) if 0 <= gt < t1 else ""
+    if not title.endswith(CLEARCOMPANY_TITLE_TAIL):
+        return ""
+    return title[:-len(CLEARCOMPANY_TITLE_TAIL)].strip()
+
+
+def clearcompany_home(page: str) -> str | None:
+    """The employer's website the hosted page's footer links ('Visit our home
+    page', a.cc-home), as the employer's settings wrote it - or None. An
+    address, never a name. What it names is verify_boards._site's to judge,
+    as for ashby's and jazzhr's: a link written '//www.x/' or 'www.x' still
+    names a website, and dropped it let a namesake pass on its name alone
+    (blind review of the probe, 2026-11-24). A link with another scheme
+    (javascript:, mailto:) or an '@' in it names none."""
+    for m in _CC_A.finditer(_COMMENT.sub(" ", page or "")):
+        attrs = m.group(1)
+        if "cc-home" not in _cc_attr(_CC_CLASS, attrs).lower().split():
+            continue
+        href = _cc_attr(_CC_HREF, attrs)
+        try:
+            parts = urllib.parse.urlsplit(href)
+        except ValueError:
+            return None
+        if not href or "@" in href or parts.scheme.lower() not in ("", "http", "https"):
+            return None
+        return "https:" + href if href.startswith("//") else href
+    return None
+
+
+def _cc_hosted(slug: str) -> tuple[str, str]:
+    """(the hosted page, where it landed). Every hop held to this site's own
+    addresses - apply.clearcompany.com, /<slug> or /<slug>/redirect, this very
+    slug in any case - and refused before it is asked anything."""
+    url = f"https://{CLEARCOMPANY_HOST}/{slug}"
+
+    def stay(u: str):
+        there = clearcompany_hosted_slug(u)
+        if there is None or there.lower() != slug.lower() or not u.startswith("https://"):
+            raise AtsError(f"{url} leads off to {str(u)[:160]}, which is not this site's own page, "
+                           f"so it is not read as a board with nothing open")
+    resp = _page(url, same_host=True, may=stay)
+    page = resp.text or ""
+    if len(page) > CLEARCOMPANY_PAGE_MAX:
+        raise AtsError(f"{url} is more than {CLEARCOMPANY_PAGE_MAX:,} characters: not read, and "
+                       f"never read in part")
+    return page, str(getattr(resp, "url", "") or url)
+
+
+def _cc_api(url: str):
+    """One answer of ClearCompany's career-site API, read in place: robots.txt
+    asked (_page), and any redirect refused before it is asked - the API
+    answers where it is asked, and its host also serves a posting's hiring
+    team, which nothing here asks."""
+    def stay(u: str):
+        if u != url:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}: the API answers in place, so a "
+                           f"redirect is never followed, and it is not read as a board with "
+                           f"nothing open")
+    return _json(_page(url, same_host=True, may=stay))
+
+
+def clearcompany_settings(site_id: str) -> dict:
+    d = _cc_api(f"https://{CLEARCOMPANY_API_HOST}/v1/settings/{site_id}")
+    if not isinstance(d, dict):
+        raise AtsError(f"the settings of ClearCompany site {site_id} are not an object")
+    return d
+
+
+def _cc_list_url(site_id: str, index: int) -> str:
+    return (f"https://{CLEARCOMPANY_API_HOST}/v1/{site_id}?pageIndex={index}"
+            f"&pageSize={CLEARCOMPANY_PAGE_SIZE}&source=CJB-0")
+
+
+def _cc_page_of(site_id: str, index: int) -> tuple[list, int]:
+    url = _cc_list_url(site_id, index)
+    d = _cc_api(url)
+    results = d.get("results") if isinstance(d, dict) else None
+    total = d.get("totalCount") if isinstance(d, dict) else None
+    if (not isinstance(results, list) or not all(isinstance(j, dict) for j in results)
+            or not isinstance(total, int) or isinstance(total, bool) or total < 0
+            or d.get("currentPageIndex") not in (index, None)):
+        raise AtsError(f"{url} is not a ClearCompany job list (results, totalCount, its page "
+                       f"index), so it is not read")
+    return results, total
+
+
+def clearcompany_jobs(site_id: str) -> list[dict]:
+    """Every posting of the site, once each, or AtsError: the first page at
+    CLEARCOMPANY_PAGE_SIZE, and where it falls short of its own totalCount
+    the next pages at the same size, deduplicated by id. The union must be
+    exactly totalCount; anything else is a board that did not read whole."""
+    results, total = _cc_page_of(site_id, 0)
+    if total == 0 and not results:
+        raise AtsError(f"ClearCompany site {site_id} lists no job: an empty ClearCompany board has "
+                       f"not been measured, so it is kept Unknown and never read as a zero")
+    by_id: dict = {}
+    for j in results:
+        by_id.setdefault(_text(j.get("id")).lower(), j)
+    index = 1
+    while len(by_id) < total and index < CLEARCOMPANY_MAX_PAGES \
+            and index * CLEARCOMPANY_PAGE_SIZE < total:
+        more, again = _cc_page_of(site_id, index)
+        if again != total:
+            raise AtsError(f"ClearCompany site {site_id} counted {total} and then {again} between "
+                           f"two pages, so it is not read in part")
+        if not more:
+            break
+        for j in more:
+            by_id.setdefault(_text(j.get("id")).lower(), j)
+        index += 1
+    # (said for what it is, one answer or several: the owner's queue shows it -
+    # blind review of the reader, 2026-11-24)
+    n, asked = len(by_id), ("its one answer" if index == 1 else f"its {index} pages")
+    if n > total:
+        raise AtsError(f"ClearCompany site {site_id} counts {total} postings and {asked} of up to "
+                       f"{CLEARCOMPANY_PAGE_SIZE} gave {n} distinct ones, more than its own count, "
+                       f"so what it lists is not the board it counts")
+    if n < total and index == 1:
+        raise AtsError(f"ClearCompany site {site_id} counts {total} postings and its one answer of "
+                       f"up to {CLEARCOMPANY_PAGE_SIZE} gave {n} distinct ones, fewer than its own "
+                       f"count where one page holds them all, so the board is not read in part")
+    if n < total:
+        raise AtsError(f"ClearCompany site {site_id} counts {total} postings and {asked} of "
+                       f"{CLEARCOMPANY_PAGE_SIZE} gave {n} distinct ones between them: the order is "
+                       f"not stable between requests, and a partial board is never published as "
+                       f"whole")
+    return list(by_id.values())
+
+
+def clearcompany_place(loc) -> tuple[str, tuple | None]:
+    """(a place as the board shows it, what it names as (city, subdivision,
+    country) or None) for one of a posting's locations[]. In the US
+    'Kenosha, WI', 'Statewide (MN)', and a nationwide place 'US'; abroad the
+    city alone, or nothing - never the ISO-2 country or a subdivision code,
+    which roles.geography reads as a US state - its country carried in what
+    it names (see A PLACE THE BOARD CAN READ above). A country that is not
+    stated leaves the place as written ('City, ST')."""
+    if not isinstance(loc, dict):
+        return "", None
+    city, sub, country = (_text(loc.get(k)) for k in ("city", "subdivision", "country"))
+    k = country.lower().replace(".", "")
+    us, abroad = k in _US_COUNTRY, bool(k) and k not in _US_COUNTRY
+    if loc.get("isNationwide") is True:
+        return ("US" if us else ""), ((None, None, country) if country else None)
+    if loc.get("isStatewide") is True and sub:
+        return ("" if abroad else f"Statewide ({sub})"), (None, sub, country or None)
+    place = city if abroad else ", ".join(p for p in (city, sub) if p)
+    return place, ((city or None, sub or None, country or None) if (city or sub or country) else None)
+
+
+def clearcompany_mode(job: dict) -> str | None:
+    """How the posting is worked, as its own answer says - or None. Only an
+    answer to a custom field whose NAME is the question itself, every part of
+    it a work_mode word and two or more of them ('On-Site/Hybrid/Remote', as
+    Rehrig's site asks it), answered with one of those words, through
+    work_mode; two such answers that differ are none. Nothing is inferred
+    from a place (a nationwide place is not remote: A NATIONWIDE PLACE IS NO
+    WAY OF WORKING above), and no other custom field is read."""
+    said = set()
+    answers = job.get("customFieldAnswers")
+    for a in answers if isinstance(answers, list) else ():
+        name = a.get("customFieldName") if isinstance(a, dict) else None
+        answer = a.get("customFieldOptionName") if isinstance(a, dict) else None
+        if not isinstance(name, str) or not isinstance(answer, str):
+            continue
+        asks = [work_mode(p) for p in re.split(r"\s*(?:/|,|\|)\s*|\s+or\s+", name.strip(), flags=re.I)]
+        if len(asks) < 2 or None in asks or len(set(asks)) != len(asks):
+            continue
+        got = work_mode(answer)
+        if got in asks:
+            said.add(got)
+    return said.pop() if len(said) == 1 else None
+
+
+def clearcompany_rows(jobs: list[dict], slug: str, url: str = "the list") -> list[dict]:
+    """One row a posting, or AtsError for a row that does not read as one (no
+    id in the site's own form, no title): the list is the board, so a row it
+    cannot read is never left out of a board published as whole. The office
+    hint is the first place that names a city or a subdivision, else the
+    first that names a country alone (a nationwide place: is_us and what a
+    '$' means settle on it)."""
+    rows = []
+    for j in jobs:
+        jid, title = _text(j.get("id")).lower(), _text(j.get("positionTitle"))
+        if not _CC_GUID_RX.fullmatch(jid) or not title:
+            raise AtsError(f"{url}: a row does not read as a posting (its id or its title), so the "
+                           f"board is not read in part")
+        places, named = [], []
+        for loc in j.get("locations") if isinstance(j.get("locations"), list) else ():
+            place, where = clearcompany_place(loc)
+            if place:
+                places.append(place)
+            if where is not None:
+                named.append(where)
+        office = next((w for w in named if w[0] or w[1]), None) or next(iter(named), None)
+        desc = j.get("description")
+        rows.append({"title": title,
+                     # (one place a posting names twice is written once)
+                     "location": "; ".join(dict.fromkeys(places)),
+                     "url": clearcompany_posting_url(slug, jid),
+                     "posted": posted_date(j.get("postedDate")) if j.get("postedDate") else None,
+                     "mode": clearcompany_mode(j),
+                     "office_hint": office_hint(*office) if office else None,
+                     # (the ad is in the answer already downloaded: always read)
+                     "jd": plain_html(desc) if isinstance(desc, str) else ""})
+    return rows
+
+
+def clearcompany_brands(settings: dict) -> list[str]:
+    """The brands the site's own brand filter lists (filterOptions.brand),
+    one each, blanks (the 'All Brands' default) left out. A site listing more
+    than one names several companies, and verify_boards says so."""
+    opts = settings.get("requisitionList") if isinstance(settings, dict) else None
+    opts = opts.get("search") if isinstance(opts, dict) else None
+    opts = opts.get("filterOptions") if isinstance(opts, dict) else None
+    brand = opts.get("brand") if isinstance(opts, dict) else None
+    return list(dict.fromkeys(_text(o.get("text")) for o in brand or ()
+                              if isinstance(o, dict) and _text(o.get("text")))) \
+        if isinstance(brand, list) else []
+
+
+_CC_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def clearcompany_kept():
+    """Each board read whole is the answer to every later ask of it in the
+    block (see ONE PLAN ASKS EACH BOARD ONCE above). Also a decorator."""
+    global _CC_KEPT
+    outer = _CC_KEPT
+    _CC_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _CC_KEPT = outer
+
+
+def clearcompany_board(ref) -> dict:
+    """{slug, url, landed, site_id, page_name, home, brand, brands, rows}: the
+    hosted page, the settings and the list, three requests - none inside
+    clearcompany_kept() where the board was read whole already - or AtsError.
+    `page_name` is what the hosted page's <title> names, `brand` the settings'
+    brandFullName, `home` the footer's website: verify_boards weighs them;
+    nothing here reads a name for anything else."""
+    slug = clearcompany_slug(ref)
+    url = f"https://{CLEARCOMPANY_HOST}/{slug}"
+    kept = _CC_KEPT
+    if kept is not None and url.lower() in kept:
+        got = kept[url.lower()]
+        return dict(got, rows=[dict(r) for r in got["rows"]])
+    page, landed = _cc_hosted(slug)
+    site = clearcompany_site_id(page, url)
+    settings = clearcompany_settings(site)
+    rows = clearcompany_rows(clearcompany_jobs(site), slug, url)
+    got = {"slug": slug, "url": url, "landed": landed, "site_id": site,
+           "page_name": clearcompany_page_name(page), "home": clearcompany_home(page),
+           "brand": _text(settings.get("brandFullName")) if isinstance(settings.get("brandFullName"), str) else "",
+           "brands": clearcompany_brands(settings), "rows": rows}
+    if kept is not None:
+        kept[url.lower()] = dict(got, rows=[dict(r) for r in rows])
+    return got
+
+
+def fetch_clearcompany(ref) -> list[dict]:
+    return clearcompany_board(ref)["rows"]
+
+# ---- phenom: Phenom career sites, on the employer's own careers host
+#
+# Six companies on file have one (research of 2026-11-23; four more pages read
+# 2026-11-27): Conduent (430 open by its own count), Fiserv (411), Snowflake
+# (381), Adobe (256), Qualtrics (177) and WEX (86). All six were type html and
+# read 0 to 10 rows: a Phenom page draws its rows in the browser from JSON the
+# page itself carries, and none of a page's ten titles is in its markup.
+#
+# THE REF IS THE SITE'S OWN baseUrl, https://<host>[/<prefix>]/<cc>/<lang>/
+# (https://careers.conduent.com/us/en/, https://www.qualtrics.com/careers/us/
+# en/), as the page's inline `var phApp = phApp || {...}` object states it
+# (phenom_app, read with json's raw_decode as verify_boards._embedded reads
+# inline JSON; phenom_base: a lower-case host, a two-letter country and
+# language, the last slash). One /<cc>/<lang>/ is one locale's board, and its
+# count is that locale's. Phenom fronts another system - Oracle HCM
+# (Conduent), Workday (WEX, Fiserv, Adobe), Greenhouse (Qualtrics), Ashby
+# (Snowflake) - and a row's applyUrl is that system's address (a
+# myworkdayjobs.com one, Ashby's, ?gh_jid=): never read, never a row's url,
+# never followed.
+#
+# EACH SEARCH IS READ WHOLE, IN ONE ANSWER OF THE SITE'S OWN API (2026-11-28).
+# The reader first walked keyword pages ten rows at a time (?keywords=<term>
+# &from=0, 10, ...) and refused every night on Snowflake, Qualtrics and Fiserv:
+# a ten-row page is ranked otherwise than the whole result (Snowflake's page 1
+# held the whole read's first ten in another order, Qualtrics' not even the
+# same ten), so offset pages cut through rows of tied score and no offset walk
+# can be trusted; a sort is no cure (it sorts on a date cut to the day: 23 of
+# Snowflake's 33 page boundaries fell inside a tie). The page's own JSON API
+# answered every search whole in one request on all three (hits = totalHits =
+# rows = distinct jobSeqNo on all nine answers; a repeat gave the same 338 in
+# the same order): POST <phApp.widgetApiEndpoint> with Phenom's refineSearch
+# body (phenom_body: ddoKey 'refineSearch', the term, from 0, size
+# PHENOM_SEARCH_MAX, the site's own ranking - sortBy '' - and the site's own
+# refNum, pageId, facets, locale, country, deviceType and siteType), one POST a
+# term. EVERY SITE VALUE IS LIFTED FROM THE SITE'S OWN UNFILTERED SEARCH PAGE,
+# the one page a read asks (phenom_site, phenom_api), never guessed and never
+# another site's: the endpoint held to the site's own host and prefix,
+# https://<host>[/<prefix>]/widgets (www.qualtrics.com/careers/widgets, under
+# /careers/, never the host root); the locale and country to the baseUrl's;
+# pageId as last assigned inline ('page11' becomes 'page11-ds'; Fiserv's
+# 'page23' is given inline as 'page23'), every assignment found whatever its
+# shape and the last held to the one measured, phApp.pageId = "<id>" - and
+# phApp's own only where none is given; the facets its siteConfig's
+# enabledFacets where siteConfig answered, and only where it answered an
+# error instead (Fiserv's search page) its search's aggregations' fields. A
+# page stating one of them in no measured shape fails the read, nothing falls
+# back to another, and nothing is POSTed (blind review of 2026-11-28). No cookie
+# or CSRF token is sent (none was needed on the eleven POSTs measured on
+# 2026-11-28: nine on Snowflake, Qualtrics and Fiserv, two on Conduent).
+#
+# THE POST IS ASKED AS A PAGE IS (_ph_post, through _ph_take): robots.txt first
+# at every hop (follow; the stock file closes */px-widgets, never /widgets),
+# the crawler's own name at the host gate (_ph_send), any redirect refused
+# before anything is asked of where it points, the answer read as a stream
+# and refused past PHENOM_PAGE_MAX bytes as it arrives (the largest measured,
+# 435 rows, was 1.36 MB) - never ats._post_json, which asks robots.txt
+# nothing, lets the library follow redirects and takes a body whole. AN ANSWER
+# IS READ ONLY WHOLE (phenom_answer): status 200, its hits its rows, its
+# totalHits its distinct postings by jobSeqNo, its eid.query the term sent
+# (the API echoes no data.keywords; eid.query stated the term on all nine
+# answers), its totalHits within PHENOM_SEARCH_MAX - a search counting more
+# raises, never read in part - and EVERY ROW THIS SITE'S TENANT'S: the answer
+# names no baseUrl, so what ties its rows to the site whose page named the
+# employer is the refNum that page states, which begins every jobSeqNo (all
+# 2,308 rows of the nine answers, and Conduent's 62 postings; blind review of
+# 2026-11-28). Anything else - another status, a short answer, a search it
+# did not ask, a row with no jobSeqNo, jobId or title, a row of another
+# tenant, a redirect, a refusal - raises: never a zero and never a short
+# board. Each refusal says why first and where last (the door keeps a read's
+# first 70 characters). One answer is one snapshot, so the drift an offset
+# walk could not see (a posting closing mid-walk shifting the offsets) is
+# gone with the walk.
+#
+# A POSTING IS ITS jobSeqNo, NOT ITS jobId. Snowflake counts postings: 8 of its
+# jobIds in 'account executive' carried two postings each on 2026-11-28 (one
+# in Madrid and one in Milano; 'Senior Solution Engineer - Acquisition' and
+# '- Expansion'), each its own jobSeqNo. So rows are keyed, and deduplicated
+# across the two searches, by jobSeqNo. ITS ADDRESS NAMES THAT ONE POSTING
+# (phenom_address_id): where a jobSeqNo is its jobId's own and nothing more -
+# the site's refNum, the jobId's letters and digits, its siteType and its
+# locale, as every row read on Conduent, Qualtrics, Fiserv and WEX is - that
+# jobId names one posting, and the address is baseUrl + 'job/' + jobId + '/'
+# + the slug: the form the board already holds (Conduent's and Adobe's
+# rows), the canonical and og:url of Conduent's and Qualtrics' postings and
+# what Conduent's sitemap lists; on Fiserv the form its own urlMap names, and
+# its page answers as that very posting (2026-11-28), though Fiserv's
+# canonical writes the jobSeqNo. Where the jobSeqNo carries more (Snowflake's
+# every row: a posting's own suffix), a jobId can be two postings, and the
+# address is baseUrl + 'job/' + jobSeqNo + '/' + the slug: Snowflake's
+# canonical and og:url (2026-11-28), and the only address naming the posting.
+# The slug is the title with every run of non-alphanumerics a '-'
+# (phenom_posting_url).
+#
+# THE READER READS PART OF THE BOARD BY DESIGN, as fetch_workday does: its rows
+# say nothing about the board's size, which phenom_total asks (totalHits on
+# the UNFILTERED search page, the whole locale board, one request), and the
+# wiring door asks it first (wire_found.PARTIAL). That totalHits counts
+# POSTINGS, the unit the rows are keyed on (Snowflake's board: 385 postings
+# under 376 jobIds), and the identity probe's n is the same number from the
+# same page. SO THAT COUNT MUST HOLD WHAT IS READ OF THE BOARD (blind review of
+# 2026-11-28): the two searches are part of the board (on 2026-11-28
+# Snowflake's read 347 postings of 385 and Fiserv's 219 of 435; Qualtrics'
+# 162, of 177 the night before), and postings read past it - a page in the
+# zero shape, or counting fewer - say it is not the board's size:
+# fetch_phenom raises, and the door skips the board unreadable rather than
+# wire it on a size its own read disproves.
+#
+# A SEARCH WITH NOTHING IN IT IS ONE SHAPE: status 200, hits 0, totalHits 0,
+# jobs [] and the term stated (WEX's page, 2026-11-27, and the API's shape for
+# every count). Anything else raises, never a zero.
+#
+# A ROW: the title; url as above; the place (phenom_place); posted =
+# dateCreated, or the earlier of it and postedDate where both are read - never
+# postedDate alone (a mass refresh: all 50 Qualtrics rows read
+# 2026-11-20T18:08:59, 127 of 148 on 2026-11-28) and never a posting's JSON-LD
+# datePosted (rewritten daily). descriptionTeaser is an ML-written summary and
+# never the ad, so a row's jd is "" - nothing for the pay parser or the
+# classifier to read as the employer's words - until FETCH_DETAILS reads the
+# posting's own ddo.jobDetail.data.job.description at the row's address, one
+# request a posting, only where that page answers as that very posting (its
+# jobId, and its jobSeqNo: phenom_ad).
+#
+# THE PLACE IS THE ONE THE SITE'S OWN CARD SHOWS (blind review of 2026-11-27).
+# WEX's every row reads location 'Remote, Maine, United States of America',
+# city 'Remote', state 'Maine' and address 'Remote Address, Remote, ME 99999':
+# a placeholder, under roles WEX places in Portland, ME and anywhere in the
+# US. Its own places are in locationName ('US - Remote', 'Portland, ME |
+# Boston, MA'), the field its page's jobwidgetsettings names for its cards;
+# Fiserv's names location and multi_location, and the other four sites name
+# no card fields (and fill no locationName). So the place is locationName,
+# each of its ' | ' parts once, where the page's cards show it - or, on a page
+# naming no card fields, where the row carries one - and else location (or
+# cityStateCountry) and each multi_location[] once (phenom_place). And a
+# state beside a city that names no place, or in a placeholder address, is
+# no office's state: the office hint leaves it out. Which fields the cards
+# show is read off the unfiltered page (_ph_shows).
+#
+# PEOPLE: Snowflake's rows carry hiringManagerName, and Qualtrics' postings
+# recruiterNames, coordinatorDetails and sourcerDetails. None is read, and no
+# Phenom page or answer is written to the HTTP cache (_ph_take asks by _one or
+# _ph_send, which keep nothing: the hosts are each employer's own, which
+# NEVER_CACHED cannot list). The pages send no ETag or Last-Modified anyway.
+#
+# ONE PLAN ASKS THE UNFILTERED PAGE ONCE: inside phenom_kept() - wire_found.plan
+# and one_ask_a_board - what phenom_site read is kept in memory (its count, the
+# two names its <head> states, which place its cards show and the API's site
+# values, never the page), so the door's size gate (add_company.board_total),
+# its read (add_company.read_board) and its probe (verify_boards) take one
+# answer.
+PHENOM_TERMS = ("account executive", "sales")    # fetch_workday's two searches
+PHENOM_SEARCH_MAX = 600                          # postings one search is read to, whole; more raises
+PHENOM_PAGE_MAX = 3_000_000                      # bytes of a page or an answer; more is refused as it arrives
+_PH_BASE = re.compile(r"https://((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})"
+                      r"((?:/[a-z0-9-]{1,80}){0,4}?)/([a-z]{2})/([a-z]{2})/")
+_PH_APP = re.compile(r"\bvar\s+phApp\s*=\s*phApp\s*\|\|\s*")
+_PH_DDO = re.compile(r"\bphApp\.ddo\s*=\s*")
+_PH_JOB_ID = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_-]{0,127})")
+# a jobSeqNo: letters and digits (Snowflake's, the longest measured, are 82)
+_PH_SEQ = re.compile(r"[A-Za-z0-9]{1,200}")
+_PH_POSTING = re.compile(r"(https://[a-z0-9.-]+(?:/[a-z0-9-]{1,80}){0,4}?/[a-z]{2}/[a-z]{2}/)job/"
+                         r"([A-Za-z0-9](?:[A-Za-z0-9_-]{0,127}))(?:/[^/?#]*)?/?", re.I)
+_PH_RUN = re.compile(r"[^A-Za-z0-9]+")
+_PH_META = re.compile(r"<meta\b[^<>]{0,4000}>", re.I)
+_PH_ATTR = re.compile(r"""([\w:-]{1,60})\s{0,8}=\s{0,8}(?:"([^"]*)"|'([^']*)')""")
+_PH_TITLE = re.compile(r"<title\b[^<>]{0,400}>([^<]{0,400})</title\s*>", re.I)
+# the API's site values, each in the shape measured on five sites. The pageId:
+# every inline assignment of it is found, in any shape (an operator before its
+# '=', phApp['pageId'], a variable, single quotes), never a comparison - and
+# the last must be the one measured, phApp.pageId = "<id>" (blind review of
+# 2026-11-28: a later assignment in another shape was passed over unseen)
+_PH_PAGE_ID_SET = re.compile(r"\bphApp\s*(\.\s*pageId\b|\[\s*[\"']pageId[\"']\s*\])\s*"
+                             r"([-+*/%&|^?]{0,3})=(?!=)\s*([^;<\n]{0,80})")
+_PH_PAGE_ID = re.compile(r"\"([A-Za-z0-9_-]{1,40})\"\s*")
+_PH_PAGE_ID_FORM = re.compile(r"[A-Za-z0-9_-]{1,40}")
+_PH_REF_NUM = re.compile(r"[A-Za-z0-9]{2,40}")
+_PH_WORD = re.compile(r"[a-z]{1,20}")
+_PH_FIELD = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,39}")
+# a place part that names no place: Snowflake's state 'Not Applicable', and a
+# way of working written where a city or state goes (WEX's city 'Remote',
+# Conduent's state 'Remote US', Qualtrics' city 'United States (Remote)')
+_PH_NO_PLACE = frozenset({"not applicable", "n/a", "na", "none", "null", "-"})
+# an address that is a placeholder, not a place: WEX's 'Remote Address,
+# Remote, ME 99999, United States of America' on every row
+_PH_NO_ADDRESS = re.compile(r"\bremote address\b|\b99999\b", re.I)
+
+
+def phenom_base(ref) -> str:
+    """The site's baseUrl a ref names, exactly as phApp states it, or
+    AtsError: https, a lower-case host, at most four lower-case path segments
+    before a two-letter country and language, the last slash, nothing else."""
+    s = ref if isinstance(ref, str) else ""
+    m = _PH_BASE.fullmatch(s)
+    if not m or not _HOSTNAME.fullmatch(m.group(1)):
+        raise AtsError(f"not a phenom board: {ref!r} (a Phenom board is its site's baseUrl, "
+                       f"https://<host>[/<prefix>]/<cc>/<lang>/, lower-case, with its last slash)")
+    return s
+
+
+def phenom_off_site(ref, website) -> str | None:
+    """None where the Phenom site `ref` is on the company's own website's
+    domain - its host the website's host (a leading www. aside) or a host
+    under it (careers.conduent.com under conduent.com; www.qualtrics.com) -
+    and else WHICH HALF FAILED, in words (blind review of 2026-11-27: one
+    sentence for every failure said a site on a domain of theirs was not).
+    Check 1's half for this type (wire_found, at the plan and again at the
+    write): a Phenom site sits on its employer's own host, so one on another
+    company's domain is not this company's board. A website on file that is
+    a page inside a larger site (it has a path, a locale's included) names no
+    domain of its own, so nothing is held to it: the owner looks."""
+    try:
+        host = urllib.parse.urlsplit(phenom_base(ref)).hostname or ""
+    except AtsError:
+        return f"{str(ref)[:120]!r} is not a Phenom site's baseUrl"
+    w = website.strip() if isinstance(website, str) else ""
+    if not w:
+        return "no website is on file for them, so no domain of theirs is named to hold its host to"
+    try:
+        parts = urllib.parse.urlsplit(w if "//" in w else "https://" + w)
+        site = (parts.hostname or "").lower().rstrip(".")
+    except ValueError:
+        site, parts = "", None
+    if parts is None or not _HOSTNAME.fullmatch(site):
+        return f"their website on file ({w[:120]}) names no host to hold its host to"
+    if parts.path.strip("/") or parts.query:
+        return (f"their website on file ({w[:120]}) is a page inside a larger site, not a domain, "
+                f"so no domain of theirs is named to hold its host to")
+    bare = site.removeprefix("www.")
+    if host == bare or host.endswith("." + bare):
+        return None
+    return (f"it is on {host}, which is neither their website's host ({site}) nor a host under "
+            f"it: a Phenom site sits on its employer's own host, so one on another domain is not "
+            f"shown to be theirs")
+
+
+def phenom_on_site(ref, website) -> bool:
+    """Is the Phenom site `ref` on the company's own website's domain
+    (phenom_off_site says no reason against it)?"""
+    return phenom_off_site(ref, website) is None
+
+
+def phenom_search_url(base: str) -> str:
+    """The site's UNFILTERED search page, the whole locale board: the one page
+    a read asks (phenom_site), and the board's public link
+    (build_board.board_url)."""
+    return f"{base}search-results"
+
+
+def phenom_posting_url(base: str, posting: str, title: str) -> str:
+    """A posting's own address on the site: baseUrl + job/<the id its address
+    carries, phenom_address_id>/<the title, every run of non-alphanumerics a
+    '-'>. Never the row's applyUrl."""
+    slug = _PH_RUN.sub("-", title or "").strip("-")
+    return f"{base}job/{posting}/{slug}" if slug else f"{base}job/{posting}"
+
+
+def phenom_posting_key(url) -> str | None:
+    """The posting a Phenom posting address names - its site's baseUrl and
+    the id its address carries (a jobId, or a jobSeqNo where the jobId is not
+    one posting), lower-cased, the title's slug left out (it moves with a
+    retitle) - or None for any other address. The html reader that read these
+    sites before wrote the same posting with no place; build_board matches
+    the posting on this, so it keeps its first-seen day when its company moves
+    to this reader. A key, never an address anybody is sent to."""
+    m = _PH_POSTING.fullmatch(url.strip()) if isinstance(url, str) else None
+    if not m:
+        return None
+    try:
+        phenom_base(m.group(1).lower())
+    except AtsError:
+        return None
+    return f"{m.group(1).lower()}job/{m.group(2).lower()}"
+
+
+def phenom_posting_forms(url) -> list[str]:
+    """The addresses a Phenom posting `url` has been written as on this board:
+    the address itself, which the html reader and this one both write as the
+    site's own link does (every html row on file for Conduent and Adobe is in
+    the form phenom_posting_url builds) - or [] for an address that names no
+    posting (phenom_posting_key). build_board.carry_first_seen looks an
+    earlier night up under it. Keys, never addresses anybody is sent to."""
+    return [url.strip()] if phenom_posting_key(url) else []
+
+
+def phenom_title_cuts(title) -> list[tuple[str, str]]:
+    """Every (head, tail) a Phenom posting's own title splits into at a space:
+    the html reader that read these sites before often cut a title at a line
+    of its card and wrote the rest as the place (Conduent's 'Medical Services
+    Specialist with Czech and English Language (100%' in 'Remote)', Adobe's
+    'Sr. Full Stack Engineer' in '(Back-end), Agentic Governance'), so the
+    snapshot id of such a night is the head as the title and the tail as the
+    place (blind review of 2026-11-27). build_board.carry_first_seen looks an
+    earlier night up under each, by its exact id - the company, that head
+    and the address with that tail. Keys, never a title anybody reads."""
+    t = title if isinstance(title, str) else ""
+    return [(t[:i], t[i + 1:]) for i, ch in enumerate(t) if ch == " " and t[:i].strip()
+            and t[i + 1:].strip()][:40]
+
+
+def phenom_app(page: str) -> dict | None:
+    """The page's own `var phApp = phApp || {...}` object - where the page
+    carries exactly one - or None."""
+    marks = list(_PH_APP.finditer(page or "")) if isinstance(page, str) else []
+    if len(marks) != 1:
+        return None
+    try:
+        got = json.JSONDecoder().raw_decode(page, marks[0].end())[0]
+    except ValueError:
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def _ph_take(url: str, one) -> tuple[bytes, str, str | None]:
+    """(the body, its content-type, the charset requests read) of ONE request
+    to the site, `one(u)` making it with no redirect followed - _one for a
+    page, _ph_send for a POST to its API, each under the crawler's own name at
+    the host gate: robots.txt asked at every hop (follow), any redirect
+    refused before anything is asked of where it points - a site answers its
+    own pages and its API where they are asked, so a hop to itself is refused
+    too - and the body refused past PHENOM_PAGE_MAX bytes as they arrive,
+    never pulled down whole to be refused (as a Jobvite or a JobScore feed is
+    read: blind review of 2026-11-27). A 429 is honoured at the gate and
+    raised; any other answer but a 200 is an error; the network failing on
+    the way, mid-body included, is a network error. Never the HTTP cache:
+    neither keeps anything (PEOPLE above)."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - a Phenom "
+                           f"site answers where it is asked, and it is not read as a board with "
+                           f"nothing open")
+    resp = follow(url, one, may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > PHENOM_PAGE_MAX:
+                    raise AtsError(f"more than {PHENOM_PAGE_MAX:,} bytes, this reader's cap: it "
+                                   f"is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+        ctype = str((getattr(resp, "headers", None) or {}).get("content-type") or "")
+        declared = getattr(resp, "encoding", None)
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw), ctype, declared
+
+
+def _ph_read(url: str) -> str:
+    """One page of the site (_ph_take, one request a hop by _one), decoded by
+    the one charset rule (best_charset)."""
+    raw, ctype, declared = _ph_take(url, lambda u: _one(u, stream=True))
+    charset = best_charset(raw, ctype, declared)
+    try:
+        return raw.decode(charset or "utf-8", errors="replace")
+    except LookupError:                            # a charset Python does not know
+        return raw.decode("utf-8", errors="replace")
+
+
+def _ph_send(url: str, body: dict):
+    """One POST of `body`, as JSON, to the site's own API: paced at the host
+    gate and named as _one names a request, no redirect followed, the answer
+    left to be read as a stream (_ph_take)."""
+    _host_gate(url)
+    try:
+        return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
+                             timeout=TIMEOUT, allow_redirects=False, stream=True)
+    except requests.RequestException as exc:
+        raise AtsError(f"network error: {exc}") from exc
+
+
+def _ph_post(url: str, body: dict) -> dict:
+    """The site's API's answer to one POST, a JSON object, or AtsError: asked
+    as a page is (_ph_take, one request a hop by _ph_send: robots.txt first,
+    the crawler's own name, the host gate, no redirect, the stream cap) -
+    never by ats._post_json, which asks robots.txt nothing, lets the library
+    follow redirects and takes a body whole (2026-11-28)."""
+    raw, _ctype, _declared = _ph_take(url, lambda u: _ph_send(u, body))
+    try:
+        got = json.loads(raw.decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"the API did not answer JSON ({str(exc)[:80]}), so the search is not "
+                       f"read ({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"the API answered JSON that is not an object, so the search is not read "
+                       f"({url})")
+    return got
+
+
+def _ph_ddo(page: str, url: str) -> dict:
+    """The page's own phApp.ddo object, where it carries exactly one, or AtsError."""
+    marks = list(_PH_DDO.finditer(page))
+    if len(marks) != 1:
+        raise AtsError(f"not a Phenom page in the shape measured: it carries {len(marks) or 'no'} "
+                       f"phApp.ddo block(s), not one, so it is not read ({url})")
+    try:
+        got = json.JSONDecoder().raw_decode(page, marks[0].end())[0]
+    except ValueError as exc:
+        raise AtsError(f"its phApp.ddo block is not JSON ({str(exc)[:80]}), so it is not read "
+                       f"({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"its phApp.ddo block is not an object, so it is not read ({url})")
+    return got
+
+
+def _ph_count(n) -> bool:
+    return type(n) is int and n >= 0
+
+
+def _ph_shows(ddo: dict) -> str | None:
+    """Which place a site's own job cards show, as its page's
+    jobwidgetsettings names their fields: 'locationName' (WEX's), 'location'
+    for a page naming card fields without it (Fiserv's: location and
+    multi_location), or None for a page that names none (the other four)."""
+    said = ddo.get("jobwidgetsettings")
+    data = said.get("data") if isinstance(said, dict) else None
+    fields = data.get("fields") if isinstance(data, dict) else None
+    names = {f.get("name") for f in fields if isinstance(f, dict)} if isinstance(fields, list) else set()
+    names.discard(None)
+    if not names:
+        return None
+    return "locationName" if "locationName" in names else "location"
+
+
+def phenom_search(page: str, url: str, base: str,
+                  term: str | None) -> tuple[list[dict], int, str | None]:
+    """(the rows on one search page, the search's totalHits, which place its
+    cards show - _ph_shows), or AtsError for a page that is not this site's
+    answer to this search in the shape measured: its phApp naming this
+    baseUrl, one ddo, eagerLoadRefineSearch with status 200, hits the rows on
+    the page, totalHits, and the keyword it answered echoed as the one asked
+    ('' unfiltered). A search with nothing in it is its one measured shape:
+    hits 0, totalHits 0, jobs []."""
+    app = phenom_app(page)
+    if app is None or app.get("baseUrl") != base:
+        raise AtsError(f"not this Phenom site's page: its phApp object is missing or names "
+                       f"{str((app or {}).get('baseUrl'))[:120]!r}, not {base} ({url})")
+    ddo = _ph_ddo(page, url)
+    block = ddo.get("eagerLoadRefineSearch")
+    data = block.get("data") if isinstance(block, dict) else None
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    hits = block.get("hits") if isinstance(block, dict) else None
+    total = block.get("totalHits") if isinstance(block, dict) else None
+    said = data.get("keywords") if isinstance(data, dict) else None
+    if (not isinstance(block, dict) or type(block.get("status")) is not int
+            or block.get("status") != 200 or not _ph_count(hits) or not _ph_count(total)
+            or not isinstance(jobs, list) or not all(isinstance(j, dict) for j in jobs)
+            or len(jobs) != hits or len(jobs) > total or not isinstance(said, str)):
+        raise AtsError(f"not a Phenom search answer in the shape measured (status 200, hits the rows "
+                       f"it carries, totalHits, jobs, keywords), so it is not read ({url})")
+    if _text(said).casefold() != _text(term or "").casefold():
+        raise AtsError(f"another search's answer: it answered the search {said[:80]!r}, not "
+                       f"{term or ''!r} - a search that dropped its keyword (as s=1 does) is not read "
+                       f"as that search ({url})")
+    return jobs, total, _ph_shows(ddo)
+
+
+def _ph_facets(ddo: dict, url: str) -> list[str]:
+    """The fields the site's own search counts by, or AtsError: its
+    siteConfig's refineSearch enabledFacets where siteConfig answered
+    (status 'success': Snowflake's, Qualtrics'), and only where it answered an
+    error instead (an HTTP status and its error, as Fiserv's search page's
+    500 'Error in WS call') its search's aggregations' fields. Either one in
+    no shape measured - none, an empty list, a field in no measured form, an
+    aggregation that is no object - or a siteConfig that is neither fails
+    the read, and nothing falls back (blind review of 2026-11-28)."""
+    def named(said, what: str) -> list[str]:
+        if not (isinstance(said, list) and said
+                and all(isinstance(f, str) and _PH_FIELD.fullmatch(f) for f in said)):
+            raise AtsError(f"the page names no search facets in the shape measured ({what}), so its "
+                           f"API is not asked ({url})")
+        return list(dict.fromkeys(said))
+    sc = ddo.get("siteConfig")
+    status = sc.get("status") if isinstance(sc, dict) else None
+    if status == "success":
+        data = sc.get("data")
+        settings = data.get("siteSettings") if isinstance(data, dict) else None
+        refine = settings.get("refineSearch") if isinstance(settings, dict) else None
+        return named(refine.get("enabledFacets") if isinstance(refine, dict) else None,
+                     "its siteConfig answered, and its enabledFacets are not a list of fields")
+    if type(status) is int and status >= 400 and isinstance(sc.get("error"), str):
+        block = ddo.get("eagerLoadRefineSearch")
+        found = block.get("data") if isinstance(block, dict) else None
+        agg = found.get("aggregations") if isinstance(found, dict) else None
+        return named([a.get("field") if isinstance(a, dict) else None for a in agg]
+                     if isinstance(agg, list) else None,
+                     "its siteConfig answered an error, and its search's aggregations name no fields")
+    raise AtsError(f"the page names no search facets in the shape measured (its siteConfig answered "
+                   f"neither its facets nor an error), so its API is not asked ({url})")
+
+
+def phenom_api(page: str, url: str, base: str) -> dict:
+    """What the site's own API is asked with, every value lifted from its
+    search page (see EACH SEARCH IS READ WHOLE above) - {endpoint, refNum,
+    locale, country, deviceType, siteType, pageName, pageId, fields} - or
+    AtsError naming the first value the page does not state in the shape
+    measured, or states as another site's. Each refusal says why first and
+    where last: the door keeps a read's first 70 characters (blind review of
+    2026-11-28)."""
+    app = phenom_app(page)
+    if app is None or app.get("baseUrl") != base:
+        raise AtsError(f"not this Phenom site's page by its own phApp, so nothing is asked of its "
+                       f"API ({url})")
+    m = _PH_BASE.fullmatch(base)
+    if m is None:
+        raise AtsError(f"not a phenom board: {base!r}")
+    host, prefix, cc, lang = m.groups()
+    want = f"https://{host}{prefix}/widgets"
+    said = app.get("widgetApiEndpoint")
+    if said != want:
+        raise AtsError(f"its API is not this site's own: the page states widgetApiEndpoint "
+                       f"{str(said)[:120]!r}, not {want}, and an address the page does not state, "
+                       f"or another site's, is never asked ({url})")
+    ref_num = app.get("refNum")
+    if not isinstance(ref_num, str) or not _PH_REF_NUM.fullmatch(ref_num):
+        raise AtsError(f"the page states no refNum in the site's own form, so its API is not asked "
+                       f"({url})")
+    if app.get("locale") != f"{lang}_{cc}" or app.get("country") != cc:
+        raise AtsError(f"not this board's locale: the page states the locale "
+                       f"{str(app.get('locale'))[:20]!r} and the country {str(app.get('country'))[:20]!r}, "
+                       f"not {lang}_{cc}, and its API is not asked for another locale's board ({url})")
+    if app.get("pageName") != "search-results":
+        raise AtsError(f"not the site's search page by its own pageName, so its API is not asked as "
+                       f"one ({url})")
+    words = {k: app.get(k) for k in ("deviceType", "siteType")}
+    for k, v in words.items():
+        if not isinstance(v, str) or not _PH_WORD.fullmatch(v):
+            raise AtsError(f"the page states no {k} in the shape measured, so its API is not asked "
+                           f"({url})")
+    given = _PH_PAGE_ID_SET.findall(page)
+    if given:                          # the last assignment is the one, in the one shape measured
+        how, op, value = given[-1]
+        took = _PH_PAGE_ID.fullmatch(value) if how == ".pageId" and not op else None
+        page_id = took.group(1) if took else None
+    else:
+        page_id = app.get("pageId")
+    if not isinstance(page_id, str) or not _PH_PAGE_ID_FORM.fullmatch(page_id):
+        raise AtsError(f"the page states no pageId in the shape measured (its last inline "
+                       f"assignment, else its phApp's), so its API is not asked ({url})")
+    fields = _ph_facets(_ph_ddo(page, url), url)
+    return {"endpoint": said, "refNum": ref_num, "locale": app["locale"], "country": cc,
+            "deviceType": words["deviceType"], "siteType": words["siteType"],
+            "pageName": "search-results", "pageId": page_id, "fields": fields}
+
+
+def phenom_body(api: dict, term: str) -> dict:
+    """Phenom's refineSearch body for one search read whole: the term, from 0,
+    PHENOM_SEARCH_MAX rows, the site's own ranking (sortBy ''), and every site
+    value as phenom_api lifted it from the site's own page."""
+    return {"lang": api["locale"], "deviceType": api["deviceType"], "country": api["country"],
+            "pageName": api["pageName"], "ddoKey": "refineSearch", "sortBy": "", "subsearch": "",
+            "from": 0, "jobs": True, "counts": True, "all_fields": list(api["fields"]),
+            "size": PHENOM_SEARCH_MAX, "clearAll": False, "jdsource": "facets",
+            "isSliderEnable": False, "pageId": api["pageId"], "siteType": api["siteType"],
+            "keywords": term, "global": True, "selected_fields": {}, "locationData": {},
+            "refNum": api["refNum"]}
+
+
+def _ph_jid(j: dict, url: str) -> str:
+    jid = j.get("jobId")
+    if not isinstance(jid, str) or not _PH_JOB_ID.fullmatch(jid):
+        raise AtsError(f"a row has no jobId in the site's own form, so the search is not read in "
+                       f"part ({url})")
+    return jid
+
+
+def _ph_seq(j: dict, url: str) -> str:
+    seq = j.get("jobSeqNo")
+    if not isinstance(seq, str) or not _PH_SEQ.fullmatch(seq):
+        raise AtsError(f"a row has no jobSeqNo in the site's own form (letters and digits), so the "
+                       f"search is not read in part ({url})")
+    return seq
+
+
+def phenom_answer(got: dict, url: str, term: str, ref_num: str) -> list[dict]:
+    """Every row of one search, from its API's one answer, or AtsError for an
+    answer that is not that search read whole (see AN ANSWER IS READ ONLY
+    WHOLE above): status 200, eid.query the term sent, a totalHits within
+    PHENOM_SEARCH_MAX, hits and the rows both that totalHits, the rows that
+    many postings by jobSeqNo - and every jobSeqNo this site's tenant's, the
+    refNum its page states first in it (every row of the nine answers
+    measured, and of Conduent's: the answer names no baseUrl, so this is what
+    ties its rows to the site whose page named the employer; blind review of
+    2026-11-28). Each refusal says why first and where last."""
+    block = got.get("refineSearch") if isinstance(got, dict) else None
+    data = block.get("data") if isinstance(block, dict) else None
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    eid = block.get("eid") if isinstance(block, dict) else None
+    query = eid.get("query") if isinstance(eid, dict) else None
+    status = block.get("status") if isinstance(block, dict) else None
+    hits = block.get("hits") if isinstance(block, dict) else None
+    total = block.get("totalHits") if isinstance(block, dict) else None
+    if (type(status) is not int or status != 200 or not _ph_count(hits) or not _ph_count(total)
+            or not isinstance(jobs, list) or not all(isinstance(j, dict) for j in jobs)
+            or not isinstance(query, str)):
+        raise AtsError(f"the search {term!r} was not answered in the shape measured (status 200, "
+                       f"hits, totalHits, jobs, eid.query), so it is not read ({url})")
+    if _text(query).casefold() != _text(term).casefold():
+        raise AtsError(f"another search's answer: it answered the search {query[:80]!r}, not "
+                       f"{term!r}, and is not read as this one ({url})")
+    if total > PHENOM_SEARCH_MAX:
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings, more than the "
+                       f"{PHENOM_SEARCH_MAX} one answer is read to: not read, and never read in part "
+                       f"({url})")
+    if hits != total or len(jobs) != total:
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings and answered {len(jobs)} "
+                       f"rows ({hits} by its own hits): never read in part ({url})")
+    postings = {_ph_seq(j, url) for j in jobs}
+    if len(postings) != total:
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings and its rows are "
+                       f"{len(postings)} by jobSeqNo: never read in part ({url})")
+    other = sorted(s for s in postings if not s.upper().startswith(ref_num.upper()))
+    if other:
+        raise AtsError(f"another tenant's rows: {len(other)} of {total} jobSeqNo in the search "
+                       f"{term!r} do not begin with this site's refNum {ref_num} ({other[0][:40]}), so "
+                       f"the answer is not this site's board and is not read ({url})")
+    return jobs
+
+
+def phenom_address_id(j: dict, api: dict, url: str = "the search") -> str:
+    """The id a posting's address carries (see A POSTING IS ITS jobSeqNo
+    above): its jobId where its jobSeqNo is the jobId's own and nothing more
+    - the site's refNum, the jobId's letters and digits, its siteType and its
+    locale - and else its jobSeqNo, the one id naming that posting."""
+    jid, seq = _ph_jid(j, url), _ph_seq(j, url)
+    own = api["refNum"] + _PH_RUN.sub("", jid) + api["siteType"] + api["locale"].replace("_", "")
+    return jid if seq.upper() == own.upper() else seq
+
+
+def _ph_part(raw) -> str:
+    t = _text(raw) if isinstance(raw, str) else ""
+    return "" if t.lower() in _PH_NO_PLACE or "remote" in t.lower() else t
+
+
+def phenom_place(j: dict, shows: str | None = None) -> tuple[str, dict | None]:
+    """(the place as the site's own card shows it, an office_hint), `shows`
+    being what the page's cards show (_ph_shows; see THE PLACE above). Where
+    they show locationName - or, on a page naming no card fields, where the
+    row carries one - the place is its ' | ' parts, each once (WEX's 'US -
+    Remote', 'Portland, ME; Boston, MA'), and nothing else: the row's
+    location there is a placeholder. Else it is the row's location (or
+    cityStateCountry) and each multi_location[] once, '; ' between. The hint
+    is the row's own city, state and country, a part that names no place
+    (_PH_NO_PLACE, a way of working) left out, a state beside a city that
+    names no place or in a placeholder address (_PH_NO_ADDRESS) left out too,
+    and never a country the row does not state (Qualtrics' 'United States
+    (Remote)' is a city with no country)."""
+    named = _text(j.get("locationName")) if isinstance(j.get("locationName"), str) else ""
+    if shows == "locationName" or (shows is None and named):
+        place = "; ".join(dict.fromkeys(_text(p) for p in named.split("|") if _text(p)))
+    else:
+        primary = _text(j.get("location")) if isinstance(j.get("location"), str) else ""
+        if not primary and isinstance(j.get("cityStateCountry"), str):
+            primary = _text(j.get("cityStateCountry"))
+        multi = j.get("multi_location")
+        more = [_text(x) for x in multi if isinstance(x, str) and _text(x)] \
+            if isinstance(multi, list) else []
+        place = "; ".join(dict.fromkeys(([primary] if primary else []) + more))
+    city_said = _text(j.get("city")) if isinstance(j.get("city"), str) else ""
+    city = _ph_part(city_said)
+    address = _text(j.get("address")) if isinstance(j.get("address"), str) else ""
+    placeholder = bool(city_said and not city) or bool(_PH_NO_ADDRESS.search(address))
+    return place, office_hint(city, "" if placeholder else _ph_part(j.get("state")),
+                              _ph_part(j.get("country")))
+
+
+def phenom_posted(j: dict) -> str | None:
+    """dateCreated, or the earlier of it and postedDate where both read -
+    never postedDate alone (a mass refresh moves it: see the note above)."""
+    made = posted_date(j.get("dateCreated")) if isinstance(j.get("dateCreated"), str) else None
+    if not made:
+        return None
+    said = posted_date(j.get("postedDate")) if isinstance(j.get("postedDate"), str) else None
+    return min(made, said) if said else made
+
+
+def phenom_row(j: dict, base: str, api: dict, url: str = "the search",
+               shows: str | None = None) -> dict:
+    """One row, or AtsError for one that does not read as a posting (no
+    jobSeqNo or jobId in the site's form, no title): a search is never read
+    in part. No teaser, no applyUrl, no person: see the notes above.
+    `_ph_ids` (the jobId and jobSeqNo, for phenom_ad) leaves with the read."""
+    title = _text(j.get("title")) if isinstance(j.get("title"), str) else ""
+    ids = (_ph_jid(j, url), _ph_seq(j, url))
+    if not title:
+        raise AtsError(f"a row has no title, so the search is not read in part ({url})")
+    place, hint = phenom_place(j, shows)
+    address = phenom_posting_url(base, phenom_address_id(j, api, url), title)
+    return {"title": title, "location": place, "url": address, "posted": phenom_posted(j),
+            "office_hint": hint, "jd": "", "_detail_url": address, "_ph_ids": ids}
+
+
+def phenom_ad(url: str, base: str, job_id: str, seq: str) -> str:
+    """The employer's own ad, one posting's ddo.jobDetail.data.job.description,
+    read at the row's own address only under FETCH_DETAILS - "" where the page
+    gives none - or AtsError for a page that is not this very posting on this
+    site (_details then keeps the row as it is): its job states the row's
+    jobId, and its jobSeqNo wherever it states one, and always where the
+    address carries the jobSeqNo (two Snowflake postings share one jobId).
+    Nothing else on the page is read: not its companyName, its client, its
+    people or its JSON-LD."""
+    m = _PH_POSTING.fullmatch(url)
+    if not m or m.group(1) != base or m.group(2) not in (job_id, seq):
+        raise AtsError(f"{url} is not that posting of {base}")
+    page = _ph_read(url)
+    app = phenom_app(page)
+    job = _ph_ddo(page, url).get("jobDetail") if app and app.get("baseUrl") == base else None
+    job = ((job.get("data") if isinstance(job, dict) else None) or {}).get("job")
+    said = job.get("jobSeqNo") if isinstance(job, dict) else None
+    if (not isinstance(job, dict) or job.get("jobId") != job_id
+            or (said is not None and said != seq) or (m.group(2) == seq and said != seq)):
+        raise AtsError(f"{url} does not answer as that posting on {base}")
+    desc = job.get("description")
+    return plain_html(desc) if isinstance(desc, str) else ""
+
+
+def fetch_phenom(ref) -> list[dict]:
+    """The rows of the site's two searches, each read whole in one answer of
+    its own API (see the notes above): the unfiltered page once - none inside
+    phenom_kept() where it was read already - then one POST a term."""
+    site = phenom_site(ref)
+    base, api = site["base"], site["api"]
+    if api is None:
+        raise AtsError(site["api_error"])
+    rows, seen = [], set()
+    for term in PHENOM_TERMS:
+        said = f"{api['endpoint']} ({term!r})"
+        got = _ph_post(api["endpoint"], phenom_body(api, term))
+        for j in phenom_answer(got, api["endpoint"], term, api["refNum"]):
+            seq = _ph_seq(j, said)
+            if seq in seen:                    # the two searches overlap heavily
+                continue
+            seen.add(seq)
+            rows.append(phenom_row(j, base, api, said, site["shows"]))
+        # THE BOARD'S OWN COUNT HOLDS WHAT IS READ OF IT (blind review of
+        # 2026-11-28): two searches of one board are part of it, so postings
+        # past the unfiltered page's count (a page in the zero shape, eager
+        # loading off) say that count is not the board's size - and the size
+        # gate and the probe both took it. Unreadable, never wired on it;
+        # after the first search past it, the second is not asked.
+        if len(seen) > site["total"]:
+            raise AtsError(f"the board's own count is not its size: its unfiltered search page counts "
+                           f"{site['total']} postings and its searches read {len(seen)} of them, so it "
+                           f"is not read ({site['url']})")
+    if FETCH_DETAILS:
+        _details(rows, lambda r: (phenom_ad(r["_detail_url"], base, *r["_ph_ids"]), None))
+    for r in rows:
+        r.pop("_ph_ids", None)
+    return rows
+
+
+def phenom_said(page: str) -> tuple[str, list[str]]:
+    """(its og:site_name, its <title>s) as the page's <head> states them, its
+    scripts, styles and comments left out - "" and [] where it states none.
+    Read for verify_boards, which weighs them; nothing here reads a name for
+    anything else."""
+    low = lower_same(page or "")
+    end = low.find("</head")
+    head = (page or "")[:end] if end >= 0 else (page or "")
+    head = _TAG.sub(" ", _COMMENT.sub(" ", head))
+    site = ""
+    for tag in _PH_META.findall(head):
+        if "og:site_name" not in tag.lower():
+            continue
+        attrs = {k.lower(): (a or b) for k, a, b in _PH_ATTR.findall(tag)}
+        if (attrs.get("property") or attrs.get("name") or "").lower() == "og:site_name":
+            site = _text(html_lib.unescape(attrs.get("content") or ""))
+            break
+    titles = [_text(html_lib.unescape(t)) for t in _PH_TITLE.findall(head)][:4]
+    return site, [t for t in titles if t]
+
+
+_PH_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def phenom_kept():
+    """Each unfiltered page read is the answer to every later ask of it in the
+    block (see ONE PLAN ASKS THE UNFILTERED PAGE ONCE above). Also a decorator."""
+    global _PH_KEPT
+    outer = _PH_KEPT
+    _PH_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _PH_KEPT = outer
+
+
+def _ph_copy(site: dict) -> dict:
+    api = site.get("api")
+    return dict(site, titles=list(site["titles"]),
+                api=dict(api, fields=list(api["fields"])) if isinstance(api, dict) else None)
+
+
+def phenom_site(ref) -> dict:
+    """{base, url, total, site_name, titles, shows, api, api_error}: the
+    site's UNFILTERED search page, one request - none inside phenom_kept()
+    where it was read already - or AtsError for a page that is not this
+    site's search. `total` is its totalHits, the whole locale board's count of
+    postings; `site_name` and `titles` what its <head> states (phenom_said);
+    `shows` which place its cards show (_ph_shows); `api` what its own API is
+    asked with (phenom_api), or None with `api_error` saying why the page
+    states it in no shape measured - which fails the read, never the size
+    or the name."""
+    base = phenom_base(ref)
+    url = phenom_search_url(base)
+    kept = _PH_KEPT
+    if kept is not None and url in kept:
+        return _ph_copy(kept[url])
+    page = _ph_read(url)
+    _rows, total, shows = phenom_search(page, url, base, None)
+    site, titles = phenom_said(page)
+    try:
+        api, api_error = phenom_api(page, url, base), None
+    except AtsError as exc:
+        api, api_error = None, str(exc)
+    got = {"base": base, "url": url, "total": total, "site_name": site, "titles": titles,
+           "shows": shows, "api": api, "api_error": api_error}
+    if kept is not None:
+        kept[url] = _ph_copy(got)
+    return got
+
+
+def phenom_total(ref) -> int:
+    """How many postings the WHOLE locale board holds, by its own count: the
+    unfiltered search page's totalHits (see THE READER READS PART above) -
+    postings, the unit the reader keys on, and the identity probe's n."""
+    return phenom_site(ref)["total"]
+# ---- amazonjobs: ONE Amazon business's roles on amazon.jobs (2026-11-29)
+#
+# The owner (2026-11-29): the giants that sell to state and local government
+# are read, sales-family roles only; AWS had no reader (its careers page on
+# file was type html). amazon.jobs is every Amazon business's careers site -
+# 4,784 AWS roles in the USA beside retail, advertising, devices - so THE
+# TRAP IS A BOARD THAT IS NOT ONE BUSINESS'S: the ref is the business the
+# feed itself tags each row with (business_category: 'aws'), the site's own
+# filter, and every row is held to it.
+#
+# THE FIELD THAT STATES THE BUSINESS IS business_category, AND company_name
+# IS NOT IT (measured 2026-11-29 on 275 AWS rows and 89 of every business):
+# company_name is the employing LEGAL ENTITY. AWS-tagged rows state 'Amazon
+# Web Services, Inc.' (119 of 127 in its sales category), 'Amazon Development
+# Center U.S., Inc.', 'Amazon Web Services, Inc. - A97', 'Amazon Data
+# Services, Inc.' and 'Amazon.com Services LLC' - which is also what
+# retail's rows state - and one row tagged 'no-business-category' states
+# 'Amazon Web Services, Inc.'. Filtering on the name would have dropped real
+# AWS rows and kept another business's; the site's own AWS page lists
+# exactly the business_category rows.
+#
+# THE FEED, GET https://www.amazon.jobs/en/search.json (robots.txt closes only
+# /internal; the crawler's own name is answered): base_query (the term),
+# loc_query, country=USA, business_category[]=aws, category[]=<slug>,
+# result_limit (AT MOST 100: more is HTTP 200 with `error` set, hits 0 and
+# jobs null - not a zero), offset, sort. The answer: error, hits, facets,
+# content, jobs, job_posting_search_request (the search it answered, as JSON
+# text: query, filterFacets, start, size, locationFacets). hits is a count
+# capped at 10,000. A row carries the whole ad (description,
+# basic_qualifications, preferred_qualifications), and the pay as text at the
+# end of it, 'USA, TX, Austin - 100,000.00 - 150,000.00 USD annually' (no
+# field): salary.parse reads it off 91 of the 127 sales rows, through
+# plain_rows.
+#
+# SALES SEARCHES ONLY, three, each whole: the site's own sales category
+# (category[]=sales-advertising-account-management: 127 AWS rows in the USA)
+# and the terms 'account executive' (48) and 'account manager' (141), which
+# find a seller filed in another category ('Principal ProServe Account
+# Executive', Solutions Architect). Never 'sales' (704) or the whole board.
+# A search is read by offsets of 100 and is whole or it raises: the count may
+# not pass AMAZONJOBS_SEARCH_MAX, may not move between pages, the rows must
+# be exactly the count and distinct. At most AMAZONJOBS_REQUESTS_MAX requests
+# a read (5 today). Every request is a page's (robots.txt at every hop, the
+# crawler's own name at the host gate, no redirect followed, the answer read
+# as a bounded stream), never ats._post_json or _get.
+AMAZONJOBS_HOST = "www.amazon.jobs"
+AMAZONJOBS_PAGE = 100                  # the feed's own largest result_limit
+AMAZONJOBS_SEARCH_MAX = 300            # rows one search is read to, whole; a count past it raises
+AMAZONJOBS_REQUESTS_MAX = 12           # requests one read may make
+AMAZONJOBS_ANSWER_MAX = 6_000_000      # bytes of one answer (100 rows: 1.1 MB)
+AMAZONJOBS_COUNTRY = "USA"
+AMAZONJOBS_BUSINESSES = frozenset({"aws"})          # the businesses a ref may name
+AMAZONJOBS_SALES = ("sales-advertising-account-management", "Sales, Advertising, & Account Management")
+AMAZONJOBS_SEARCHES = ((None, AMAZONJOBS_SALES), ("account executive", None), ("account manager", None))
+_AJ_PATH = re.compile(r"/en/jobs/([0-9]{5,12})/([a-z0-9][a-z0-9-]{0,200})")
+
+
+def amazonjobs_ref(ref) -> str:
+    """The business a ref names, as written, or AtsError for any other string:
+    amazon.jobs carries every Amazon business, and a board is one business's
+    rows - never the site's, never a business nobody measured."""
+    if not isinstance(ref, str) or ref not in AMAZONJOBS_BUSINESSES:
+        raise AtsError(f"{str(ref)[:60]!r} is not a business this amazon.jobs reader is built for "
+                       f"({', '.join(sorted(AMAZONJOBS_BUSINESSES))}): the site carries every Amazon "
+                       f"business, and a board is one business's rows")
+    return ref
+
+
+def amazonjobs_url(ref, term=None, category=None, offset: int = 0, limit: int | None = None) -> str:
+    """The feed's address for one page of one search of one business."""
+    limit = AMAZONJOBS_PAGE if limit is None else limit
+    pairs = [("base_query", term or ""), ("loc_query", ""), ("country", AMAZONJOBS_COUNTRY),
+             ("business_category[]", amazonjobs_ref(ref))]
+    if category:
+        pairs.append(("category[]", category[0]))
+    pairs += [("result_limit", str(limit)), ("offset", str(offset)), ("sort", "relevant")]
+    return f"https://{AMAZONJOBS_HOST}/en/search.json?" + urllib.parse.urlencode(pairs)
+
+
+def amazonjobs_page(ref) -> str:
+    """Where a person looks for the business's sales roles on the site itself."""
+    pairs = [("base_query", ""), ("loc_query", ""), ("country", AMAZONJOBS_COUNTRY),
+             ("business_category[]", amazonjobs_ref(ref)), ("category[]", AMAZONJOBS_SALES[0])]
+    return f"https://{AMAZONJOBS_HOST}/en/search?" + urllib.parse.urlencode(pairs)
+
+
+def _aj_get(url: str) -> dict:
+    """The feed's answer to ONE GET, a JSON object, or AtsError: asked as a
+    page is (follow: robots.txt first at every hop, the crawler's own name at
+    the host gate), any redirect refused - to itself too - before anything is
+    asked of where it points, the body refused past AMAZONJOBS_ANSWER_MAX
+    bytes as it arrives, a 429 honoured at the gate and raised. Never the
+    HTTP cache, never ats._post_json or _get."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - the feed "
+                           f"answers where it is asked, and a hop is not read as a business with "
+                           f"nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
+        try:
+            for chunk in _answer_chunks(resp):
+                raw += chunk
+                if len(raw) > AMAZONJOBS_ANSWER_MAX:
+                    raise AtsError(f"more than {AMAZONJOBS_ANSWER_MAX:,} bytes, this reader's cap: it "
+                                   f"is not read, and never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
+                                   f"is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"the feed did not answer JSON ({str(exc)[:80]}), so the search is not read "
+                       f"({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"the feed answered JSON that is not an object, so the search is not read ({url})")
+    return got
+
+
+def _aj_ask(url: str, spent: list) -> dict:
+    """_aj_get, counted: the read's requests may not pass AMAZONJOBS_REQUESTS_MAX."""
+    if spent[0] >= AMAZONJOBS_REQUESTS_MAX:
+        raise AtsError(f"more than {AMAZONJOBS_REQUESTS_MAX} requests for one amazon.jobs read: not "
+                       f"read, and never read in part ({url})")
+    spent[0] += 1
+    return _aj_get(url)
+
+
+def amazonjobs_echo(raw):
+    """What the feed says it answered - job_posting_search_request, JSON text -
+    as (query, {facet: [values]}, start, size, [[(facet, [values])]] for the
+    country), or None where it is not in the shape measured."""
+    try:
+        req = json.loads(raw)["jobPostingSearchRequest"]
+        filters = {f["name"]: [v["name"] for v in f["values"]] for f in req["filterFacets"]}
+        where = [[(g["name"], [v["name"] for v in g["values"]]) for g in grp]
+                 for grp in req["locationFacets"]]
+        return req["query"], filters, str(req["start"]), str(req["size"]), where
+    except (TypeError, KeyError, ValueError, AttributeError):
+        return None
+
+
+def amazonjobs_answer(got: dict, url: str, biz: str, term, category, offset: int, limit: int,
+                      count: int | None = None) -> tuple:
+    """(hits, the page's rows) of one answer, or AtsError for one that is not
+    that page of that search of that business, read whole: no `error` (the
+    feed answers HTTP 200 with an error, hits 0 and jobs null for a result_limit
+    over 100 - not a zero), hits an integer within AMAZONJOBS_SEARCH_MAX (a
+    count past it is never read in part), the search it says it answered the
+    one asked (term, business, category, offset, size, country), the page
+    exactly the rows the count leaves from the offset, and every row a
+    posting of THIS business - and, where `count` is given (the first page's),
+    the same count. Each refusal says why first and where last."""
+    label = f"{term!r}" if term else f"the {category[1]!r} category" if category else "the whole business"
+    err, hits, jobs = got.get("error"), got.get("hits"), got.get("jobs")
+    if "error" not in got:
+        raise AtsError(f"the search {label} was not answered in the shape measured (an `error` key, an "
+                       f"integer hits, a list of rows), so it is not read ({url})")
+    if err is not None:
+        raise AtsError(f"the feed answered an error ({str(err)[:80]!r}), so the search {label} is not "
+                       f"read as one with nothing in it ({url})")
+    if (type(hits) is not int or hits < 0 or not isinstance(jobs, list)
+            or not all(isinstance(j, dict) for j in jobs)):
+        raise AtsError(f"the search {label} was not answered in the shape measured (an integer hits, a "
+                       f"list of rows), so it is not read ({url})")
+    filters = {"businessCategory": [biz]}
+    if category:
+        filters["category"] = [category[1]]
+    if amazonjobs_echo(got.get("job_posting_search_request")) != (
+            term or "", filters, str(offset), str(limit), [[("normalizedCountryCode", [AMAZONJOBS_COUNTRY])]]):
+        raise AtsError(f"another search's answer: the feed does not say it answered the search {label} "
+                       f"of {biz!r} at offset {offset}, so it is not read as this one ({url})")
+    if count is not None and hits != count:
+        raise AtsError(f"the count of the amazon.jobs search {label} moved from {count} to {hits} "
+                       f"between pages, so it is not read ({url})")
+    if hits > AMAZONJOBS_SEARCH_MAX:
+        raise AtsError(f"the amazon.jobs search {label} counts {hits} postings, more than the "
+                       f"{AMAZONJOBS_SEARCH_MAX} one search is read to: not read, and never read in "
+                       f"part ({url})")
+    want = max(0, min(limit, hits - offset))
+    if len(jobs) != want:
+        raise AtsError(f"the amazon.jobs search {label} counts {hits} postings and answered {len(jobs)} "
+                       f"rows at offset {offset}, where {want} follow: never read in part ({url})")
+    for j in jobs:
+        amazonjobs_check(j, biz, category, label, url)
+    return hits, jobs
+
+
+def amazonjobs_check(j: dict, biz: str, category, label: str, url: str) -> None:
+    """AtsError unless the row is a posting of THIS business in the shape
+    measured: its address /en/jobs/<number>/<slug> naming the number the row
+    states, a title, an employing entity, business_category the business and,
+    in a category's search, job_category that category."""
+    m = _AJ_PATH.fullmatch(j.get("job_path")) if isinstance(j.get("job_path"), str) else None
+    if (not m or not isinstance(j.get("id_icims"), str) or m.group(1) != j["id_icims"]
+            or not isinstance(j.get("title"), str) or not _text(j["title"])
+            or not isinstance(j.get("company_name"), str) or not _text(j["company_name"])):
+        raise AtsError(f"a row of the search {label} is not a posting in the shape measured (an address "
+                       f"/en/jobs/<number>/<slug> naming its own number, a title, a company_name), so "
+                       f"the search is not read in part ({url})")
+    if j.get("business_category") != biz:
+        raise AtsError(f"another business's row: a row of the search {label} is tagged "
+                       f"{str(j.get('business_category'))[:40]!r}, not {biz!r}, and amazon.jobs carries "
+                       f"every Amazon business - the answer is not this business's board ({url})")
+    if category and j.get("job_category") != category[1]:
+        raise AtsError(f"a row of the search {label} is in the category {str(j.get('job_category'))[:60]!r}, "
+                       f"so the answer is not that category's ({url})")
+
+
+def amazonjobs_search(biz: str, term, category, spent: list) -> list[dict]:
+    """Every row of ONE search, offsets of AMAZONJOBS_PAGE, read whole or not
+    at all: the walk ends where the count says it does (never on a short page),
+    the count may not move between pages, and the rows must be exactly the
+    count, each posting once. A TERM search with nothing in it (hits 0, jobs
+    [], its echo) is the one zero; the site's own sales CATEGORY with nothing
+    in it is not (see below)."""
+    rows, first, offset = [], None, 0
+    label = f"{term!r}" if term else f"the {category[1]!r} category"
+    while True:
+        url = amazonjobs_url(biz, term, category, offset, AMAZONJOBS_PAGE)
+        hits, jobs = amazonjobs_answer(_aj_ask(url, spent), url, biz, term, category, offset,
+                                       AMAZONJOBS_PAGE, first)
+        first = hits if first is None else first
+        rows += jobs
+        offset += AMAZONJOBS_PAGE
+        if offset >= first:
+            break
+    if category and not first:
+        # THE SITE'S OWN SALES CATEGORY ANSWERING NOTHING IS A FILTER THAT MOVED, never a category with
+        # nothing open (review of 2026-11-29): it holds 76 of the 77 sellers measured, 127 AWS rows in the
+        # USA on 2026-11-29, as IBM's Sales area and Oracle's own sales categories are refused at zero
+        # ("a read that produced nothing is never not hiring"). The echo proves only the search that was
+        # asked, not that the category it names still holds anything, so a read that got only the two
+        # term searches' rows would be a one-row board with no error. A TERM search may answer nothing.
+        raise AtsError(f"the amazon.jobs search {label} counts no posting, which has not been seen "
+                       f"(127 for AWS on 2026-11-29): the site's own sales category answering nothing "
+                       f"is a filter that moved, and is not read as a category with nothing open "
+                       f"({amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)})")
+    ids = [j["id_icims"] for j in rows]
+    if len(rows) != first or len(set(ids)) != first:
+        raise AtsError(f"the amazon.jobs search {label} counts {first} postings and its pages hold "
+                       f"{len(set(ids))} distinct of {len(rows)} rows: never read in part "
+                       f"({amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)})")
+    return rows
+
+
+def amazonjobs_place(j: dict) -> str:
+    """The row's own place, then each other place a posting open in several
+    is listed at (`locations`, each a JSON text), each once."""
+    primary = _text(j.get("location")) if isinstance(j.get("location"), str) else ""
+    more = []
+    for raw in j.get("locations") if isinstance(j.get("locations"), list) else []:
+        try:
+            got = json.loads(raw) if isinstance(raw, str) else None
+        except ValueError:
+            got = None
+        if isinstance(got, dict) and isinstance(got.get("location"), str) and _text(got["location"]):
+            more.append(_text(got["location"]))
+    return "; ".join(dict.fromkeys(([primary] if primary else []) + more))
+
+
+def amazonjobs_ad(j: dict) -> str:
+    """The ad as the posting page shows it: the description, then the basic
+    and the preferred qualifications under their headings. The feed carries
+    all three on every row (275 of 275); pay is stated in the text, never in
+    a field, and is read from this text alone (plain_rows)."""
+    parts = []
+    for key, head in (("description", ""), ("basic_qualifications", "Basic Qualifications"),
+                      ("preferred_qualifications", "Preferred Qualifications")):
+        body = plain_html(j[key]) if isinstance(j.get(key), str) else ""
+        if body:
+            parts.append(f"{head}\n{body}" if head else body)
+    return "\n\n".join(parts)
+
+
+def amazonjobs_posting(j: dict) -> dict:
+    """One row. The address is the site's own posting page (job_path), never
+    url_next_step (the apply form, on account.amazon.jobs); posted is
+    posted_date, 'June 11, 2026' (updated_time is a relative 'about 5 hours'
+    and never read); the place the row's own and each other place of it; the
+    hint from city, state and country_code, a 'Virtual Location - <state>' no
+    city. No mode (the feed's location type calls one 'Virtual Location' row
+    ONSITE) and no comp: pay is read from the ad's text by plain_rows."""
+    def part(key):
+        return _text(j.get(key)) if isinstance(j.get(key), str) else ""
+    city = part("city")
+    if city.lower().startswith("virtual location"):
+        city = ""
+    return {"title": _text(j["title"]), "location": amazonjobs_place(j),
+            "url": f"https://{AMAZONJOBS_HOST}{j['job_path']}",
+            "posted": _dated(j.get("posted_date"), "%B %d, %Y") if isinstance(j.get("posted_date"), str) else None,
+            "office_hint": office_hint(city, part("state"), part("country_code")),
+            "jd": amazonjobs_ad(j)}
+
+
+def fetch_amazonjobs(ref) -> list[dict]:
+    """One business's sales roles: the three searches of AMAZONJOBS_SEARCHES,
+    each read whole, a posting once however many of them list it. A read that
+    lists nothing raises - an AWS with no sales opening is a filter that moved,
+    never "not hiring"."""
+    biz = amazonjobs_ref(ref)
+    spent, seen, rows = [0], set(), []
+    for term, category in AMAZONJOBS_SEARCHES:
+        for j in amazonjobs_search(biz, term, category, spent):
+            if j["id_icims"] not in seen:
+                seen.add(j["id_icims"])
+                rows.append(amazonjobs_posting(j))
+    if not rows:
+        raise AtsError(f"amazon.jobs listed nothing for {biz!r} in any of its three sales searches: that "
+                       f"is a filter that moved, not a business with nothing open, and is not read as one "
+                       f"({amazonjobs_page(biz)})")
+    return rows
+
+
+def amazonjobs_total(ref) -> int:
+    """How many roles the WHOLE business lists in the USA by the feed's own
+    count (the sales searches say nothing of its size: 4,784 for AWS against
+    its 127 sales rows): one request for one row. The count is the answer, so
+    it may pass AMAZONJOBS_SEARCH_MAX, which a search read in rows may not;
+    everything else is held as for a search: no error, the search it says it
+    answered the one asked, the one row a posting of the business. Never zero."""
+    biz, spent = amazonjobs_ref(ref), [0]
+    url = amazonjobs_url(biz, None, None, 0, 1)
+    got = _aj_ask(url, spent)
+    hits, jobs = got.get("hits"), got.get("jobs")
+    if got.get("error") is not None or type(hits) is not int or not isinstance(jobs, list) \
+            or not all(isinstance(j, dict) for j in jobs):
+        raise AtsError(f"the business's size was not answered in the shape measured (no error, an "
+                       f"integer hits, a list of rows), so it is not read ({url})")
+    if amazonjobs_echo(got.get("job_posting_search_request")) != (
+            "", {"businessCategory": [biz]}, "0", "1", [[("normalizedCountryCode", [AMAZONJOBS_COUNTRY])]]):
+        raise AtsError(f"another search's answer: the feed does not say it answered the whole business "
+                       f"{biz!r}, so its count is not read as this one's ({url})")
+    if hits < 1 or len(jobs) != 1:
+        raise AtsError(f"the feed counts {hits} postings for {biz!r} and listed {len(jobs)}: not read as "
+                       f"a business with nothing open ({url})")
+    amazonjobs_check(jobs[0], biz, None, "the whole business", url)
+    return hits
+
+
+def amazonjobs_identity(ref) -> dict:
+    """{names, hits, rows, whole}: what the board states of its employer, read
+    off ONE request - the first page of the first search (the sales category):
+    every distinct company_name its rows state (the employing legal entity,
+    never the business: see THE FIELD THAT STATES THE BUSINESS), its count,
+    and whether that page is the whole search. Never the ref."""
+    biz, spent = amazonjobs_ref(ref), [0]
+    term, category = AMAZONJOBS_SEARCHES[0]
+    url = amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)
+    hits, jobs = amazonjobs_answer(_aj_ask(url, spent), url, biz, term, category, 0, AMAZONJOBS_PAGE)
+    if not jobs:
+        raise AtsError(f"amazon.jobs listed nothing for {biz!r} in its sales category: it states no "
+                       f"employer, and is not read as a business with nothing open ({url})")
+    return {"names": sorted({_text(j["company_name"]) for j in jobs}), "hits": hits,
+            "rows": len(jobs), "whole": hits <= len(jobs)}
+
+
+# ---- ibmcareers: IBM's own careers search, https://www.ibm.com/careers/search
+#
+# IBM sells to state and local government and is one of the ten giants the
+# owner lifted the giants skip for (2026-11-29, roles.SLED_GIANTS), on one
+# condition: SALES-FAMILY ROLES ONLY. It is on file as type html
+# (https://www.ibm.com/us-en/careers), which reads nothing: the careers
+# search is a JavaScript page that asks one search API for its rows. The
+# owner's answer to a reader for it was "Yes, build the four". This is that
+# reader. Measured 2026-11-29, read-only, 24 requests in all (the build's budget
+# was 30), every one through the repo's own gates.
+#
+# THE API is POST https://www-api.ibm.com/search/api/v2, an Elasticsearch-
+# style body (appId 'careers', scope 'careers2'), the site's own. Its answer
+# is {took, timed_out, _shards, hits: {total: {value, relation}, hits: [...]},
+# aggregations}. WHAT EACH field_keyword_NN IS was read off the answer's own
+# aggregation buckets, not guessed: _05 the COUNTRY ('India' 3,618, 'United
+# States' 1,430 of 5,716), _08 the PROFESSIONAL AREA ('Software Engineering'
+# 2,292, 'Consulting' 1,574, ..., 'Sales' 78), _17 how the role is worked
+# ('Hybrid', 'Remote', '' - blank is not 'onsite'), _18 the level
+# ('Professional', 'Internship', 'Entry Level'), and _19, a row's own place
+# text ('Yorktown Heights, US', 'No City, US', 'Multiple Cities').
+#
+# SALES ONLY, ASKED AS THE SITE ASKS IT: ONE SEARCH, the site's own filter for
+# its Sales area in the United States - a bool filter of two terms,
+# field_keyword_08 'Sales' and field_keyword_05 'United States', and no
+# keyword - never the board's 5,716 rows. 32 postings on 2026-11-29 (78 'Sales'
+# on the whole board), read whole in ONE answer at size IBMC_SEARCH_MAX.
+# WHY THE AREA AND NOT KEYWORD SEARCHES: a keyword search of this API matches
+# a posting's body text ('account executive' counts 385 postings, 60 of them
+# in Sales), so it returns the board's other areas and cannot be read whole.
+# And the area misses no seller: a title search of the seller phrases
+# giant_keeps can keep (account executive, account manager, sales
+# representative / manager / director, seller, territory manager, regional or
+# enterprise sales, named account) over the United States with the Sales area
+# EXCLUDED counted 0 postings, and the same search without the exclusion
+# counted 12, every one in Sales (2026-11-29). The cut to sellers is the
+# board build's (roles.giant_keeps); this reader does not apply it: 12 of the
+# 32 are sellers today.
+#
+# THE REQUEST IS THE SITE'S AND NOTHING ELSE: its keys (appId, scopes, query,
+# aggs, size, sort, lang, localeSelector, sm, _source), its _source list, its
+# sort, its empty keyword (sm.query ''), and as aggs the two facets whose
+# buckets prove the filter (the area and the country). The one thing that
+# differs is size: the site asks 30; the gateway answered 100 and refused 300
+# (HTTP 400), and size 0 (HTTP 400): so a count is asked with size 1.
+#
+# AN ANSWER IS READ ONLY WHOLE (ibmcareers_answer): status 200, not timed out,
+# every shard answering, hits.total exact ('eq', never 'at least'), the rows
+# exactly that many and distinct by _id, a count within IBMC_SEARCH_MAX (a
+# search counting more raises, never read in part), and THE FILTER PROVEN BY
+# THE ANSWER ITSELF: the aggregations hold ONE bucket for the area, 'Sales',
+# and ONE for the country, 'United States', each counting every row (a filter
+# the API dropped would show the other areas and countries), and every row
+# states the area itself. Another status, a 202, a short answer, a shape
+# change, non-JSON, a redirect, robots.txt refusing, a 429 (honoured at the
+# gate) or a 5xx raises, kept Unknown, its words the reason first and the
+# address last (the door keeps a read's first 70 characters).
+#
+# A ZERO HAS NOT BEEN SEEN FOR THIS SEARCH, so it raises, as Eightfold's does:
+# a renamed area ('Sales' to something else) answers 0 and would read as a
+# giant with nobody to sell for, and "a read that produced nothing is never
+# not hiring". Unknown, with the reason; the next night asks again.
+#
+# THE ROWS: the title; the address the feed states, https://careers.ibm.com/
+# careers/JobDetail?jobId=<digits>, held to exactly that form (a row naming
+# any other address raises) and rebuilt from the jobId, the posting being its
+# jobId; the place as the feed writes it, with IBM's placeholder 'No City'
+# left out ('No City, US' is 'US'; 'Multiple Cities' is kept) and the country
+# the answer's own filter proved, in the office hint only (never written into
+# the place); mode from field_keyword_17 ('Remote', 'Hybrid'; blank is none);
+# NO posted date (the feed states none and none is made up) and no pay.
+#
+# THE AD IS NOT KEPT (jd is ""): the feed's description is a 250-character
+# excerpt that ends '...' and, on every seller, is the same 'At IBM Global
+# Sales, we bring together...' paragraph, some of it damaged by an encoding
+# slip in the feed itself; keeping it would mark an ad as read when none was.
+# The ad is on the posting page, and the crawler's own name is not served it:
+# both postings asked on 2026-11-29 (careers.ibm.com robots.txt allows
+# /careers and /*/careers) answered one redirect to the /en_US/ form and then
+# HTTP 202 with an EMPTY text/html body. That is a fact to report and is not
+# worked around (no browser, no other name). So the role review reads an IBM
+# row by its title, and a generic title with no ad is UNCLEAR, never B2B.
+#
+# THE POSTING'S EMPLOYER IS NOT STATED BY THE FEED, so there is no identity
+# probe (verify_boards states none, and says so): the host is the proof - the
+# API and the board are IBM's own, appId 'careers' on www-api.ibm.com, and the
+# ref is exactly the one page that asks it, so the only way to read this as
+# somebody else's board is to wire the type to another company. That is held
+# at check 1 (ibmcareers_off_site: the website on file is exactly https://www.
+# ibm.com or https://ibm.com, its home page or one locale root - never a page
+# inside it, a unit's subdomain, plain http, a port or a login). Some titles
+# carry ' - Confluent' or
+# ' - Hashicorp' (IBM has acquired both; neither has a record on file): they
+# are IBM's own postings on IBM's own board, and kept.
+#
+# THE REQUESTS: ONE search a read (1.1 KB asked, about 50 KB answered) and
+# ONE ask for the board's own count (ibmcareers_total, the door's size
+# question), both through the helper below - robots.txt asked at every hop
+# (www-api.ibm.com serves its home page at /robots.txt: no rules, allowed),
+# the crawler's own name at the host gate, no redirect followed, the answer
+# read as a stream refused past IBMC_PAGE_MAX bytes as it arrives. Never
+# ats._post_json, which asks robots.txt nothing.
+IBMC_PAGE = "https://www.ibm.com/careers/search"
+IBMC_HOSTS = ("ibm.com", "www.ibm.com")     # the whole network location a website on file may have (ibmcareers_off_site)
+IBMC_API = "https://www-api.ibm.com/search/api/v2"
+IBMC_AREA = ("field_keyword_08", "Sales")              # the site's Professional Area facet, its sales value
+IBMC_COUNTRY = ("field_keyword_05", "United States")   # the site's Country facet
+IBMC_SEARCH_MAX = 100       # rows one answer is read to, whole (the gateway answered 100, refused 300); more raises
+IBMC_PAGE_MAX = 1_000_000   # bytes of one answer; more is refused as it arrives (100 rows measured: about 50 KB)
+IBMC_SOURCE = ("_id", "title", "url", "description", "language", "entitled", "field_keyword_17",
+               "field_keyword_08", "field_keyword_18", "field_keyword_19")      # the site's own list
+_IBMC_POSTING = re.compile(r"https://careers\.ibm\.com/careers/JobDetail\?jobId=([0-9]{1,12})")
+_IBMC_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
+_IBMC_LOCALE = re.compile(r"/(?:[a-z]{2}-[a-z]{2}/?)?")      # IBM's home page, or a locale's: /us-en
+_IBMC_NO_CITY = frozenset({"no city", "multiple cities"})
+
+
+def ibmcareers_ref(ref) -> str:
+    """The one ref this type has, IBM's careers search page - what a person
+    opens - or AtsError for anything else: the API and the filter are IBM's
+    own, so nothing is derived from another string."""
+    if ref != IBMC_PAGE:
+        raise AtsError(f"not the IBM careers search: {str(ref)[:120]!r} (the one board this reader "
+                       f"reads is {IBMC_PAGE})")
+    return IBMC_PAGE
+
+
+def ibmcareers_url(ref) -> str:
+    """The board's public link: the careers search page itself."""
+    return ibmcareers_ref(ref)
+
+
+def ibmcareers_off_site(ref, website) -> str | None:
+    """None where this board is shown to be the company's own - the ref IBM's
+    careers search, and the website on file ibm.com's own, its home page or a
+    locale's root ('https://www.ibm.com/us-en') - and else WHICH HALF FAILED,
+    in words. Check 1's half for this type (wire_found, at the plan and again
+    at the write): the feed names no employer, so the host is the proof, and
+    a record whose website is a page inside ibm.com (a product's, a
+    consultancy's), a site of its own inside it (research.ibm.com, a unit's
+    subdomain) or another domain is not IBM: wiring it here would read IBM's
+    board as somebody else's.
+
+    ONE STRICT RULE, NOT A LIST OF CASES (review of 2026-11-29: the first one
+    passed every *.ibm.com home page, plain http, a port and a login): the
+    website's address is https:// - or none, read as https - and then
+    EXACTLY ibm.com or www.ibm.com, its whole network location, so a
+    subdomain, a port, a login or a trailing dot is another address; and
+    its path is the home page or one locale's root, no query."""
+    try:
+        ibmcareers_ref(ref)
+    except AtsError:
+        return f"{str(ref)[:120]!r} is not the IBM careers search"
+    w = website.strip() if isinstance(website, str) else ""
+    if not w:
+        return "no website is on file for them, so IBM's own site is not shown to be theirs"
+    try:
+        parts = urllib.parse.urlsplit(w if "//" in w else "https://" + w)
+        site = (parts.hostname or "").lower().rstrip(".")
+    except ValueError:
+        site = ""
+    if not site or not (site == "ibm.com" or site.endswith(".ibm.com")):
+        return (f"their website on file ({w[:120]}) is not ibm.com's: the IBM careers search is IBM's "
+                f"own board and states no employer, so a record on another domain is not shown to be IBM")
+    if parts.scheme != "https" or parts.netloc.lower() not in IBMC_HOSTS:
+        return (f"their website on file ({w[:120]}) is not ibm.com's own address, https://www.ibm.com "
+                f"or https://ibm.com exactly: a site of its own inside ibm.com (a unit's subdomain), "
+                f"another scheme, a port or a login is not the company's home - the IBM careers "
+                f"search is the whole company's board, not a unit's")
+    if parts.query or not _IBMC_LOCALE.fullmatch(parts.path or "/"):
+        return (f"their website on file ({w[:120]}) is a page inside ibm.com, not its home page or a "
+                f"locale's root: the IBM careers search is the whole company's board, not a unit's")
+    return None
+
+
+def ibmcareers_body(filtered: bool) -> dict:
+    """The site's own request body (see THE REQUEST above): the Sales area of
+    the United States - the filter, no keyword - at IBMC_SEARCH_MAX rows; or,
+    unfiltered, the board's own count, at size 1 (size 0 is refused)."""
+    query: dict = {"bool": {"must": []}}
+    if filtered:
+        query["bool"]["filter"] = [{"term": {IBMC_AREA[0]: IBMC_AREA[1]}},
+                                   {"term": {IBMC_COUNTRY[0]: IBMC_COUNTRY[1]}}]
+    return {"appId": "careers", "scopes": ["careers2"], "query": query,
+            "aggs": {f: {"terms": {"field": f, "size": 60}} for f in (IBMC_AREA[0], IBMC_COUNTRY[0])},
+            "size": IBMC_SEARCH_MAX if filtered else 1,
+            "sort": [{"_score": "desc"}, {"pageviews": "desc"}], "lang": "zz", "localeSelector": {},
+            "sm": {"query": "", "lang": "zz"}, "_source": list(IBMC_SOURCE)}
+
+
+def _ibmc_post(body: dict) -> dict:
+    """The API's answer to one POST, a JSON object, or AtsError: asked as a
+    page is - robots.txt first at every hop (follow), the crawler's own name at
+    the host gate (_ph_send), any redirect refused before anything is asked of
+    where it points (a hop to itself included), a 429 honoured at the gate, any
+    status but 200 an error (a 202 included), the answer read as a stream and
+    refused past IBMC_PAGE_MAX bytes as it arrives. Never ats._post_json."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != IBMC_API or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {IBMC_API} leads off to {str(u)[:160]} - the IBM "
+                           f"careers search answers where it is asked, and it is not read as a board "
+                           f"with nothing open")
+    resp = follow(IBMC_API, lambda u: _ph_send(u, body), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(IBMC_API, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {IBMC_API}")
+        raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
+        try:
+            for chunk in _answer_chunks(resp):
+                raw += chunk
+                if len(raw) > IBMC_PAGE_MAX:
+                    raise AtsError(f"more than {IBMC_PAGE_MAX:,} bytes, this reader's cap: it is not "
+                                   f"read, and never read in part ({IBMC_API})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
+                                   f"is not read, and never read in part ({IBMC_API})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"the API did not answer JSON ({str(exc)[:80]}), so the search is not read "
+                       f"({IBMC_API})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"the API answered JSON that is not an object, so the search is not read "
+                       f"({IBMC_API})")
+    return got
+
+
+def _ibmc_envelope(got: dict) -> tuple[int, str, list]:
+    """(hits.total.value, its relation, the rows) of one answer in the shape
+    measured, or AtsError: not timed out, every shard answering, a count that
+    is an integer, rows that are objects."""
+    shards = got.get("_shards")
+    hits = got.get("hits")
+    total = hits.get("total") if isinstance(hits, dict) else None
+    rows = hits.get("hits") if isinstance(hits, dict) else None
+    value = total.get("value") if isinstance(total, dict) else None
+    relation = total.get("relation") if isinstance(total, dict) else None
+    if (got.get("timed_out") is not False or not isinstance(shards, dict)
+            or type(shards.get("total")) is not int or shards["total"] < 1
+            or shards.get("successful") != shards["total"] or shards.get("failed") != 0
+            or type(value) is not int or value < 0 or not isinstance(relation, str)
+            or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)):
+        raise AtsError(f"the IBM careers search was not answered in the shape measured (not timed out, "
+                       f"every shard answering, hits.total.value and .relation, hits.hits), so it is not "
+                       f"read ({IBMC_API})")
+    return value, relation, rows
+
+
+def _ibmc_buckets(got: dict, field: str) -> dict:
+    """{key: doc_count} of one aggregation of the answer, or AtsError."""
+    aggs = got.get("aggregations")
+    agg = aggs.get(field) if isinstance(aggs, dict) else None
+    buckets = agg.get("buckets") if isinstance(agg, dict) else None
+    if not isinstance(buckets, list) or not all(
+            isinstance(b, dict) and isinstance(b.get("key"), str) and type(b.get("doc_count")) is int
+            for b in buckets):
+        raise AtsError(f"the IBM careers search's answer carries no {field} aggregation in the shape "
+                       f"measured, so the filter is not proven and it is not read ({IBMC_API})")
+    return {b["key"]: b["doc_count"] for b in buckets}
+
+
+def ibmcareers_answer(got: dict) -> list[tuple[str, dict]]:
+    """[(jobId, _source)] of the Sales search, from its one answer, or
+    AtsError for an answer that is not that search read whole (see AN ANSWER
+    IS READ ONLY WHOLE above). A posting is its jobId: two rows naming one are
+    one posting. Each refusal says why first and where last."""
+    value, relation, rows = _ibmc_envelope(got)
+    if relation != "eq":
+        raise AtsError(f"the IBM careers search counts {value} postings, and only 'at least' "
+                       f"({relation!r}): never read in part ({IBMC_API})")
+    if value > IBMC_SEARCH_MAX:
+        raise AtsError(f"the IBM careers search counts {value} postings, more than the {IBMC_SEARCH_MAX} "
+                       f"one answer is read to: not read, and never read in part ({IBMC_API})")
+    if value == 0:
+        raise AtsError(f"the IBM careers search counts no Sales posting in the United States, which has "
+                       f"not been seen (32 on 2026-11-29) and is not read as nobody hiring - a renamed "
+                       f"area answers the same ({IBMC_API})")
+    ids = [r.get("_id") for r in rows]
+    if len(rows) != value or not all(isinstance(i, str) and _IBMC_ID.fullmatch(i) for i in ids) \
+            or len(set(ids)) != value:
+        raise AtsError(f"the IBM careers search counts {value} postings and answered {len(rows)} rows "
+                       f"({len(set(map(str, ids)))} distinct by _id): never read in part ({IBMC_API})")
+    for field, key in (IBMC_AREA, IBMC_COUNTRY):
+        if _ibmc_buckets(got, field) != {key: value}:
+            raise AtsError(f"the IBM careers search's filter is not shown to hold: its {field} buckets "
+                           f"are not one, {key!r}, counting all {value} rows, so it is not read "
+                           f"({IBMC_API})")
+    out, seen = [], set()
+    for r in rows:
+        src = r.get("_source")
+        if not isinstance(src, dict) or not _text(src.get("title")):
+            raise AtsError(f"a row has no title, so the search is not read in part ({IBMC_API})")
+        m = _IBMC_POSTING.fullmatch(src.get("url")) if isinstance(src.get("url"), str) else None
+        if not m:
+            raise AtsError(f"a row's address is not a posting page of careers.ibm.com in the form "
+                           f"measured, so the search is not read in part ({IBMC_API})")
+        if src.get(IBMC_AREA[0]) != IBMC_AREA[1]:
+            raise AtsError(f"a row of another area: one of {value} rows does not state "
+                           f"{IBMC_AREA[0]} {IBMC_AREA[1]!r}, so the answer is not the Sales search "
+                           f"and is not read ({IBMC_API})")
+        if m.group(1) in seen:                     # one posting, listed twice
+            continue
+        seen.add(m.group(1))
+        out.append((m.group(1), src))
+    return out
+
+
+def ibmcareers_place(raw) -> tuple[str, dict]:
+    """(the place, the office hint) of one row, all of them in the United
+    States (the answer's own filter proved it). The place is the feed's own
+    text with IBM's placeholder city left out: 'Yorktown Heights, US' stays,
+    'No City, US' is 'US', 'Multiple Cities' stays. The hint names the city
+    where the feed does, never a state (the feed gives none) and the country
+    the filter proved - never written into the place."""
+    parts = [p.strip() for p in _text(raw).split(",") if p.strip()]
+    named = [p for p in parts if p.lower() != "no city"]
+    city = named[0] if named and named[0].lower() not in _IBMC_NO_CITY | {"us"} else None
+    return ", ".join(named), office_hint(city, None, IBMC_COUNTRY[1])
+
+
+def fetch_ibmcareers(ref) -> list[dict]:
+    """The rows of IBM's Sales area in the United States, read whole in one
+    answer of the careers search's own API (see the notes above). jd is ""
+    always: the feed carries no ad (THE AD IS NOT KEPT), and nothing here
+    reads a posting page."""
+    ibmcareers_ref(ref)
+    rows = []
+    for job_id, src in ibmcareers_answer(_ibmc_post(ibmcareers_body(True))):
+        place, hint = ibmcareers_place(src.get("field_keyword_19"))
+        rows.append({"title": _text(src["title"]), "location": place,
+                     "url": f"https://careers.ibm.com/careers/JobDetail?jobId={job_id}",
+                     "posted": None, "mode": work_mode(src.get("field_keyword_17")),
+                     "office_hint": hint, "jd": ""})
+    return rows
+
+
+def ibmcareers_total(ref) -> int:
+    """How many postings the WHOLE board holds, by its own count: the
+    unfiltered ask's hits.total (5,716 on 2026-11-29) - the door's size
+    question, since the rows say nothing of the board's size (wire_found.
+    PARTIAL). One request. Raises AtsError when the board will not answer, or
+    when its own facets no longer list the area and the country this reader
+    filters on: 'the size is unknown' is the caller's answer to give."""
+    ibmcareers_ref(ref)
+    got = _ibmc_post(ibmcareers_body(False))
+    value, relation, rows = _ibmc_envelope(got)
+    if relation not in ("eq", "gte") or value < 1 or len(rows) > 1:
+        raise AtsError(f"the IBM careers search's own count is not in the shape measured (an exact or "
+                       f"'at least' count of one or more, one row asked), so the size is not known "
+                       f"({IBMC_API})")
+    for field, key in (IBMC_AREA, IBMC_COUNTRY):
+        if _ibmc_buckets(got, field).get(key, 0) < 1:
+            raise AtsError(f"the IBM careers search's own {field} facet no longer lists {key!r}, so "
+                           f"the filter this reader asks is not the site's ({IBMC_API})")
+    return value
+
+
+# ---- eightfold: Eightfold career sites, https://<host>/careers?domain=<group>
+#
+# Four companies on file hire through Eightfold (research of 2026-11-23): UKG
+# (apply.ukg.com, 251 open), Curriculum Associates (careers.curriculumassociates
+# .com, 59), Aventiv (careers.aventiv.com, 20) and Eightfold itself (the shared
+# host app.eightfold.ai, 43). All four were type html and read 17, 0, 0 and 15
+# rows: the careers page is a JavaScript shell, and the list is the PCSX
+# search feed its own script asks for.
+#
+# THE REF IS THE CAREERS PAGE WITH ITS GROUP, https://<host>/careers?domain=
+# <group>: one string a person can open. The group is lifted from the page
+# itself - window._EF_GROUP_ID, confirmed by the page's <code id="pcsx-data">
+# (HTML-escaped JSON: configs.pcsxConfig.enabled true, and its domain the
+# same group) - and NEVER derived from a website: asked ?domain=eightfold.ai,
+# app.eightfold.ai answered as group volkscience.com. The shared host serves
+# every tenant by ?domain=, so the ref carries the group, and every request
+# of a read - the page, the list, an ad - asks with that one group.
+#
+# EVERY READ ASKS THE CAREERS PAGE FIRST, and it must still answer as the
+# ref's own group with PCSX on: the shared host answers a group it does not
+# know as its default tenant (eightfold.ai came back as volkscience.com), so
+# a tenant that left would otherwise read as Eightfold's own postings. A page
+# without pcsx-data, with PCSX off, or answering as another group raises:
+# unreadable, never a zero. Then the list, through _page (robots.txt asked at
+# every hop - robots.txt allows /careers and /api/pcsx on every host measured -
+# the crawler's own name, the host gate), every hop held to the very address
+# asked:
+#   GET https://<host>/api/pcsx/search?domain=<group>&query=&location=
+#       &start=<offset>&sort_by=timestamp
+# {status: 200, data: {positions: [10 rows], count: <total>}}. The page size
+# is fixed at 10 (num= is ignored), so the board is walked by offset through
+# _paged, deduplicated on id, and the walk stops at the count it states (no
+# request past the end; past the end the feed answers positions [] with the
+# count unchanged, measured on Aventiv at start=20). The union must be
+# exactly data.count, and the count must not move between pages: anything
+# else is a board that did not read whole, never published as whole. NEVER
+# /api/apply/v2/jobs: it answered 403 on two tenants.
+#
+# A ZERO HAS NOT BEEN SEEN. None of the four was empty, so a count of 0
+# raises - kept Unknown, never "None found" - until an empty board is read,
+# whatever the page lists beside it; and so does any page listing more rows
+# than its count leaves from its offset (7 rows of a board counting 0, or of
+# one counting 3): what it lists is not the board it counts (blind review of
+# the reader, 2026-11-27: a count of 0 beside a page of rows read as a board
+# with nothing open, and the probe said n=0).
+#
+# A ROW: positions[].name; the posting's own page, https://<host>/careers/job/
+# <id> (positionUrl; the bare address loaded on the shared host as on the
+# custom ones); the place from locations[] as the tenant writes it ('Sydney,
+# NSW,Australia', 'KY,United States', or nothing at all - never a country the
+# row does not name); the office hint from standardizedLocations[] ('Pune, MH,
+# IN', 'NY,US', 'US'), never written into the place, where roles.geography
+# would read 'IN' as Indiana; workLocationOption as the mode (remote_local and
+# remote_global are remote, which work_mode does not read). THE POSTED DAY IS
+# postedTs, the board's own publish date (the posting page's JSON-LD
+# datePosted is the same second). It moves when the employer posts the job
+# again, which is the employer publishing it again; creationTs is when the
+# requisition was made, which no board shows as a posting date, and it is
+# never read (ONLY THE PUBLISH DATE, NEVER THE UPDATE DATE, above).
+#
+# THE AD ONLY BEHIND FETCH_DETAILS: one request a posting, /api/pcsx/
+# position_details?position_id=<id>&domain=<group>&hl=en, of which ONLY
+# data.jobDescription is read; pay comes from that text alone, through
+# plain_rows (no measured tenant states pay in a field). That answer also
+# carries positionExtraDetails.pymww, "people you may work with" - employees'
+# names and pictures where a tenant turns it on (all four measured have it
+# off) - so nothing else in it is read, and no answer from that path is ever
+# written to the HTTP cache, whatever host serves it (NEVER_CACHED_PATHS: a
+# custom host names no vendor). The list and the page name nobody.
+#
+# ONE PLAN ASKS EACH BOARD ONCE: inside eightfold_kept() - wire_found.plan,
+# and accepting a held board (one_ask_a_board) - the careers page and the
+# list's first page are kept in memory under the ref, and the board's rows
+# once it is read whole, so the door's count (add_company.board_total, asked
+# before the read so a giant is never walked), its read and its identity
+# probe (verify_boards) take one answer. Kept under the ref, never the host:
+# the shared host serves every tenant.
+EIGHTFOLD_SHARED_HOST = "app.eightfold.ai"
+EIGHTFOLD_PAGE_SIZE = 10          # fixed by the server: num=50 still answered 10
+# offsets walked at most: 1,000 postings, twice the owner's giants line. A
+# board that counts more is not walked at all (it raises, saying its count)
+EIGHTFOLD_MAX_PAGES = 100
+EIGHTFOLD_PAGE_MAX = 4_000_000    # characters of a careers page read (UKG's: 243 KB)
+_EF_GROUP = re.compile(r"[a-z0-9][a-z0-9.-]{0,252}")
+_EF_GROUP_ID = re.compile(r'window\._EF_GROUP_ID\s{0,8}=\s{0,8}"([a-z0-9][a-z0-9.-]{0,252})"')
+_EF_PCSX_OPEN = '<code id="pcsx-data"'
+_EF_POSTING = re.compile(r"/careers/job/([0-9]{1,20})")
+_EF_MODES = {"onsite": "onsite", "hybrid": "hybrid",
+             "remote_local": "remote", "remote_global": "remote"}
+# the word a careers page's card prints for a way of working (eightfold_card):
+# measured on UKG's for hybrid and remote_local, and nothing for onsite;
+# remote_global is not measured and taken as remote_local's word
+_EF_CARD_MODES = {"hybrid": "Hybrid", "remote_local": "Remote", "remote_global": "Remote"}
+# the most words render_fetch.split_location takes off a card's end as its
+# place: it scans the last 8, and has since the render fallback landed
+# (2026-08-18), before the first snapshot of an Eightfold board was kept
+_EF_HTML_TAIL = 8
+_EF_COUNTRY = re.compile(r"[A-Z]{2}")
+_WORKDAY_HOST = re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite)\.com$")
+
+
+def eightfold_ref(ref) -> tuple[str, str]:
+    """(host, group) for an eightfold ref - https://<host>/careers?domain=
+    <group> and nothing else: no port, no user part, no other query, no
+    fragment - or AtsError. The group is lower-cased, as a domain is."""
+    s = ref.strip() if isinstance(ref, str) else ""
+    try:
+        parts = urllib.parse.urlsplit(s)
+        query = urllib.parse.parse_qs(parts.query, keep_blank_values=True, strict_parsing=True)
+    except ValueError:
+        parts, query = None, {}
+    host = (parts.hostname or "") if parts else ""
+    group = (query.get("domain") or [""])[0].strip().lower() if list(query) == ["domain"] else ""
+    if (not parts or parts.scheme != "https" or parts.netloc.lower() != host
+            or not _HOSTNAME.fullmatch(host) or _WORKDAY_HOST.search(host)
+            or parts.path != "/careers" or parts.fragment or len(query.get("domain") or ()) != 1
+            or not _EF_GROUP.fullmatch(group)):
+        raise AtsError(f"not an eightfold board: {str(ref)[:160]!r} (an Eightfold board is its "
+                       f"careers page with its group, https://<host>/careers?domain=<group>, the "
+                       f"group as the page's own window._EF_GROUP_ID names it)")
+    return host, group
+
+
+def eightfold_url(ref) -> str:
+    """The careers page a ref names, written one way: what every read asks
+    first, and what a person is sent to (build_board.board_url)."""
+    host, group = eightfold_ref(ref)
+    return f"https://{host}/careers?domain={group}"
+
+
+def eightfold_pcsx(page: str, url: str = "the careers page") -> dict:
+    """The page's <code id="pcsx-data"> as JSON, or AtsError: exactly one such
+    block, its text HTML-unescaped and read whole as one object. Found by
+    looking for its close once (never a lazy pattern over the page)."""
+    page = page if isinstance(page, str) else ""
+    at = page.find(_EF_PCSX_OPEN)
+    if at < 0 or page.find(_EF_PCSX_OPEN, at + 1) >= 0:
+        raise AtsError(f"{url} carries {'no' if at < 0 else 'more than one'} <code id=\"pcsx-data\">: "
+                       f"not an Eightfold career site this reader knows, so it is not read as a "
+                       f"board with nothing open")
+    start = page.find(">", at)
+    end = page.find("</code>", start + 1) if start >= 0 else -1
+    if start < 0 or end < 0 or "<" in page[at + 1:start]:
+        raise AtsError(f"{url}: its pcsx-data block does not close, so it is not read")
+    try:
+        got = json.loads(html_lib.unescape(page[start + 1:end]))
+    except ValueError as exc:
+        raise AtsError(f"{url}: its pcsx-data block is not JSON, so it is not read") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"{url}: its pcsx-data block is not an object, so it is not read")
+    return got
+
+
+def eightfold_group(page: str, url: str = "the careers page") -> str:
+    """The group a careers page answers as, or AtsError: its window.
+    _EF_GROUP_ID (one value, however often written), confirmed by its
+    pcsx-data - PCSX switched on (configs.pcsxConfig.enabled true) and the
+    block's domain the same group. A page without PCSX has no list this
+    reader can read: it raises, never a zero."""
+    ids = set(_EF_GROUP_ID.findall(page if isinstance(page, str) else ""))
+    if len(ids) != 1:
+        raise AtsError(f"{url} names {'no' if not ids else 'more than one'} window._EF_GROUP_ID: "
+                       f"not one Eightfold career site, so it is not read")
+    group = ids.pop()
+    data = eightfold_pcsx(page, url)
+    cfg = data.get("configs") if isinstance(data.get("configs"), dict) else {}
+    pcsx = cfg.get("pcsxConfig") if isinstance(cfg.get("pcsxConfig"), dict) else {}
+    if pcsx.get("enabled") is not True:
+        raise AtsError(f"{url}: its PCSX career site is not switched on (pcsxConfig.enabled), so "
+                       f"it has no list this reader can read; never read as a board with nothing open")
+    said = data.get("domain")
+    if not isinstance(said, str) or said.strip().lower() != group:
+        raise AtsError(f"{url}: its window._EF_GROUP_ID ({group}) and its pcsx-data domain "
+                       f"({str(said)[:80]!r}) do not agree, so it is not read")
+    return group
+
+
+def eightfold_brand(data: dict) -> str:
+    """branding.companyName in a page's pcsx-data, or "": what verify_boards
+    weighs against the page's title. Nothing here reads a name for anything
+    else."""
+    cfg = data.get("configs") if isinstance(data, dict) else None
+    pcsx = cfg.get("pcsxConfig") if isinstance(cfg, dict) else None
+    brand = pcsx.get("branding") if isinstance(pcsx, dict) else None
+    name = brand.get("companyName") if isinstance(brand, dict) else None
+    return _text(name) if isinstance(name, str) else ""
+
+
+def _ef_stay(url: str):
+    def stay(u: str):
+        if u != url:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}: an Eightfold career site answers "
+                           f"where it is asked, so a redirect is never followed, and it is not read "
+                           f"as a board with nothing open")
+    return stay
+
+
+def eightfold_careers(host: str, group: str) -> tuple[str, dict]:
+    """(the careers page, its pcsx-data), the page asked with the ref's own
+    group and held to it: one request, read in place, or AtsError."""
+    url = f"https://{host}/careers?domain={group}"
+    page = _page(url, same_host=True, may=_ef_stay(url)).text or ""
+    if len(page) > EIGHTFOLD_PAGE_MAX:
+        raise AtsError(f"{url} is more than {EIGHTFOLD_PAGE_MAX:,} characters: not read, and never "
+                       f"read in part")
+    said = eightfold_group(page, url)
+    if said != group:
+        raise AtsError(f"{url} answers as group {said}, not {group}: the ref is not that board's "
+                       f"own group (a shared host answers a group it does not know as another "
+                       f"tenant), so it is not read")
+    return page, eightfold_pcsx(page, url)
+
+
+def eightfold_search_url(host: str, group: str, start: int) -> str:
+    return (f"https://{host}/api/pcsx/search?domain={group}&query=&location="
+            f"&start={start}&sort_by=timestamp")
+
+
+def eightfold_page_of(host: str, group: str, start: int) -> tuple[list, int]:
+    """(the positions at `start`, the count the feed states), one request
+    read in place, or AtsError for an answer in any other shape."""
+    url = eightfold_search_url(host, group, start)
+    d = _json(_page(url, same_host=True, may=_ef_stay(url)))
+    data = d.get("data") if isinstance(d, dict) else None
+    rows = data.get("positions") if isinstance(data, dict) else None
+    count = data.get("count") if isinstance(data, dict) else None
+    if (not isinstance(d, dict) or d.get("status") != 200 or not isinstance(rows, list)
+            or not all(isinstance(p, dict) for p in rows) or not isinstance(count, int)
+            or isinstance(count, bool) or count < 0 or len(rows) > EIGHTFOLD_PAGE_SIZE):
+        raise AtsError(f"{url} is not an Eightfold search answer (status 200, data.positions, "
+                       f"data.count), so it is not read")
+    if count == 0:
+        raise AtsError(f"the Eightfold board {host} (group {group}) counts no posting: an empty "
+                       f"Eightfold board has not been measured, so it is kept Unknown and never "
+                       f"read as a zero, whatever its page lists")
+    if len(rows) > max(count - start, 0):
+        raise AtsError(f"{url} lists {len(rows)} posting(s) at start={start} of a board it counts "
+                       f"{count}: what it lists is not the board it counts, so it is not read")
+    return rows, count
+
+
+def _ef_id(p: dict):
+    pid = p.get("id")
+    return pid if isinstance(pid, int) and not isinstance(pid, bool) and pid > 0 else None
+
+
+def eightfold_positions(host: str, group: str, first: list, count: int) -> list[dict]:
+    """Every posting of the board, once each, or AtsError: pages of 10 by
+    offset through _paged, deduplicated by id, asked no further than the
+    count the first page states (`first` and `count`: that page's answer,
+    eightfold_page_of(host, group, 0), never 0), and the union exactly that
+    count."""
+    where = f"the Eightfold board {host} (group {group})"
+    if count > EIGHTFOLD_PAGE_SIZE * EIGHTFOLD_MAX_PAGES:
+        raise AtsError(f"{where} counts {count} postings, more than this reader walks "
+                       f"({EIGHTFOLD_PAGE_SIZE * EIGHTFOLD_MAX_PAGES:,} at {EIGHTFOLD_PAGE_SIZE} a "
+                       f"page): a giant, not read in part")
+
+    def page(offset: int) -> list:
+        if offset >= count:
+            return []                     # the count is the end: nothing is asked past it
+        rows, again = (first, count) if offset == 0 else eightfold_page_of(host, group, offset)
+        if again != count:
+            raise AtsError(f"{where} counted {count} and then {again} between two pages, so it "
+                           f"is not read in part")
+        if any(_ef_id(p) is None for p in rows):
+            raise AtsError(f"{where}: a row at start={offset} has no position id, so the board "
+                           f"is not read in part")
+        return rows
+    got = _paged(page, _ef_id, page=EIGHTFOLD_PAGE_SIZE, max_pages=EIGHTFOLD_MAX_PAGES + 1,
+                 label=where)
+    if len(got) != count:
+        raise AtsError(f"{where} counts {count} postings and its pages gave {len(got)} distinct "
+                       f"ones, so what it lists is not the board it counts; a partial board is "
+                       f"never published as whole")
+    return got
+
+
+def eightfold_place(raw) -> tuple | None:
+    """(city, subdivision, country) one of standardizedLocations[] names -
+    'Pune, MH, IN', 'NY,US', 'US' - or None ('Remote', anything else). The
+    country an ISO-2 code; read for the office hint, never for the place."""
+    parts = [p.strip() for p in raw.split(",")] if isinstance(raw, str) else []
+    if not parts or not all(parts) or not _EF_COUNTRY.fullmatch(parts[-1]) or len(parts) > 3:
+        return None
+    return ((parts[0] if len(parts) == 3 else None),
+            (parts[-2] if len(parts) >= 2 else None), parts[-1])
+
+
+def eightfold_mode(raw) -> str | None:
+    """workLocationOption as a way of working: onsite, hybrid, and both
+    remote forms (remote_local, remote_global) remote; anything else None."""
+    return _EF_MODES.get(raw.strip().lower()) if isinstance(raw, str) else None
+
+
+def eightfold_rows(positions: list[dict], host: str, url: str = "the board") -> list[dict]:
+    """One row a posting, or AtsError for a row that does not read as one of
+    this board's (no id, no name, a positionUrl that is not its own /careers/
+    job/<id>): the list is the board, so a row it cannot read is never left
+    out of a board published as whole."""
+    rows = []
+    for p in positions:
+        pid, name = _ef_id(p), p.get("name")
+        path = p.get("positionUrl")
+        if (pid is None or not isinstance(name, str) or not _text(name)
+                or (path is not None and path != f"/careers/job/{pid}")):
+            raise AtsError(f"{url}: a row does not read as one of its postings (its id, its name "
+                           f"or its own address), so the board is not read in part")
+        said = p.get("locations") if isinstance(p.get("locations"), list) else []
+        places = [_text(s) for s in said if isinstance(s, str) and _text(s)]
+        named = [w for w in (eightfold_place(s) for s in p.get("standardizedLocations") or []
+                             if isinstance(s, str)) if w]
+        office = next((w for w in named if w[0] or w[1]), None) or next(iter(named), None)
+        ts = p.get("postedTs")
+        rows.append({"title": _text(name),
+                     "location": "; ".join(dict.fromkeys(places)),
+                     "url": f"https://{host}/careers/job/{pid}",
+                     "posted": (posted_date(ts) if isinstance(ts, int) and not isinstance(ts, bool)
+                                and ts > 0 else None),
+                     "mode": eightfold_mode(p.get("workLocationOption")),
+                     "office_hint": office_hint(*office) if office else None,
+                     "_ef_id": pid, "_ef_card": eightfold_card(p)})
+    return rows
+
+
+def eightfold_card(p: dict) -> str:
+    """The text the careers page's card for the feed's posting `p` reads, as
+    the careers page's reader (type html: render_fetch, a link's innerText,
+    whitespace collapsed) took it off the drawn page: its name, its first
+    place with ' + N more' for the others, its department, and the word for
+    its way of working ('Hybrid'; 'Remote' for remote_local; nothing on site),
+    each that it has, a space apart. Measured on UKG's careers page: of the 93
+    open postings its feed listed on 2026-11-23 and 11-27, 57 have html rows
+    on the boards of 08-18 to 11-27, 82 rows; 79 wrote a place
+    eightfold_html_places gives for this card (73 split to exactly their
+    title and place), and the other 3 were written from a card that has
+    changed since (a place added, two titles edited). remote_global's word
+    is not measured. Eightfold's own page draws another card ('Bengaluru, KA,
+    IN', 'Posted N days ago'), whose html rows all wrote no place. A key
+    build_board.carry_first_seen looks an earlier night up by, never shown
+    to anybody."""
+    said = p.get("locations") if isinstance(p.get("locations"), list) else []
+    places = [_text(s) for s in said if isinstance(s, str) and _text(s)]
+    where = (places[0] + (f" + {len(places) - 1} more" if len(places) > 1 else "")
+             if places else "")
+    mode = p.get("workLocationOption")
+    parts = (p.get("name"), where, p.get("department"),
+             _EF_CARD_MODES.get(mode.strip().lower()) if isinstance(mode, str) else None)
+    return _text(" ".join(x for x in parts if isinstance(x, str) and _text(x)))
+
+
+def eightfold_posting_key(url) -> str | None:
+    """The posting an Eightfold address names - https://<host>/careers/job/
+    <id>, any query - as 'eightfold:<host>/<id>', or None for any other
+    address: build_board.carry_first_seen matches a posting on it when its
+    company moves from its careers page (type html, whose rows are these same
+    addresses under other titles and places) to this reader."""
+    try:
+        parts = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+    except ValueError:
+        return None
+    m = _EF_POSTING.fullmatch(parts.path or "")
+    host = (parts.hostname or "").lower()
+    if parts.scheme not in ("http", "https") or not m or not _HOSTNAME.fullmatch(host):
+        return None
+    return f"eightfold:{host}/{int(m.group(1))}"
+
+
+def eightfold_posting_forms(url) -> list[str]:
+    """Every address the Eightfold posting `url` names has been written as on
+    this board, or [] for an address that names no posting
+    (eightfold_posting_key): https://<host>/careers/job/<id>, the form this
+    reader writes and the one the careers page's reader (type html) took off
+    the page - every UKG and Eightfold row on every board from 2026-08-18 to
+    11-27, with no query. A snapshot under data/history keeps a posting's id
+    alone, hashed from that address and the place written beside it, so
+    build_board.carry_first_seen looks an earlier night up under this form
+    with each place eightfold_html_places gives (blind review of the reader,
+    2026-11-27: 11 of 30 sampled postings took a later day than the
+    snapshots held). Keys, never addresses anybody is sent to."""
+    key = eightfold_posting_key(url)
+    if key is None:
+        return []
+    host, pid = key[len("eightfold:"):].split("/", 1)
+    return [f"https://{host}/careers/job/{pid}"]
+
+
+def eightfold_html_places(card) -> list[str]:
+    """Every place the careers page's reader (type html) can have written
+    beside an Eightfold posting whose card reads `card` (eightfold_card, or
+    None where the row had none): no place; 'Remote'; and each run of the
+    card's last 1 to 8 words, as plain() leaves it - render_fetch.
+    split_location takes a card's place off its end, at most 8 words of it
+    (_EF_HTML_TAIL), at the first split whose tail starts with Remote or reads
+    as a capitalised place with a comma, and no job word. So UKG's html rows
+    wrote no place (no tail read as one: no comma, a lower-case word like
+    'more', a job word like 'Success'), 'Remote' (a remote card), or the
+    place, department and way of working glued ('Paris,NA,France Legal
+    Hybrid'), sometimes from inside the title on ('II Pune City,India
+    Customer Delivery/Implementation Services'): 157, 147 and 172 of its 476
+    html rows on the boards of 2026-08-18 to 11-27 (second blind review of
+    the reader, 2026-11-27: with no place and the reader's own tried alone,
+    11 of 30 sampled open postings took a later day than a board or
+    snapshot held). 'Remote' is tried with no card too, and whatever the card
+    says: a remote card split there whatever its title read.
+    build_board.carry_first_seen hashes each with the posting's address
+    (eightfold_posting_forms) under its company, as a snapshot does; keys,
+    never a place anybody is shown."""
+    words = card.split() if isinstance(card, str) else []
+    tails = (" ".join(words[i:]) for i in range(max(1, len(words) - _EF_HTML_TAIL), len(words)))
+    return list(dict.fromkeys(["", "Remote", *(plain(t) for t in tails)]))
+
+
+def eightfold_details_url(host: str, group: str, pid: int) -> str:
+    return (f"https://{host}/api/pcsx/position_details?position_id={pid}&domain={group}"
+            f"&hl=en")
+
+
+def _ef_ad(host: str, group: str, pid: int) -> tuple[str, None]:
+    """One posting's ad: data.jobDescription of its position_details, and
+    nothing else of that answer (it can name the people a candidate would
+    work with: see THE AD ONLY BEHIND FETCH_DETAILS above)."""
+    url = eightfold_details_url(host, group, pid)
+    d = _json(_page(url, same_host=True, may=_ef_stay(url)))
+    data = d.get("data") if isinstance(d, dict) else None
+    if not isinstance(data, dict) or _ef_id(data) != pid:
+        raise AtsError(f"{url} is not this posting's details")
+    jd = data.get("jobDescription")
+    return (plain_html(jd) if isinstance(jd, str) else ""), None
+
+
+_EF_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def eightfold_kept():
+    """Each board read whole is the answer to every later ask of it in the
+    block (see ONE PLAN ASKS EACH BOARD ONCE above). Also a decorator."""
+    global _EF_KEPT
+    outer = _EF_KEPT
+    _EF_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _EF_KEPT = outer
+
+
+def _ef_front(host: str, group: str, url: str) -> dict:
+    """{page, brand, first, count}: the careers page held to the ref's own
+    group, and the list's first page with the count it states - two
+    requests, none inside eightfold_kept() where this board's were asked
+    already - or AtsError. What the read, the count and the probe all begin
+    with (ONE PLAN ASKS EACH BOARD ONCE above)."""
+    kept = _EF_KEPT
+    if kept is not None and url in kept:
+        if "failed" in kept[url]:
+            # the same failure, not a second ask: the door's count failed, and
+            # its read is that answer again
+            raise kept[url]["failed"]
+        return kept[url]
+    try:
+        page, data = eightfold_careers(host, group)
+        first, count = eightfold_page_of(host, group, 0)
+    except Exception as exc:
+        if kept is not None:
+            kept[url] = {"failed": exc}
+        raise
+    front = {"page": page, "brand": eightfold_brand(data), "first": first, "count": count}
+    if kept is not None:
+        kept[url] = front
+    return front
+
+
+def eightfold_board(ref) -> dict:
+    """{url, host, group, page, brand, count, rows}: the careers page, then
+    the list whole - 1 + ceil(count/10) requests, none inside eightfold_kept()
+    where they were asked already - or AtsError. `page` and `brand` are for
+    verify_boards, which weighs them; nothing here reads a name."""
+    host, group = eightfold_ref(ref)
+    url = f"https://{host}/careers?domain={group}"
+    front = _ef_front(host, group, url)
+    if "rows" not in front:
+        positions = eightfold_positions(host, group, front["first"], front["count"])
+        rows = eightfold_rows(positions, host, url)
+        if _EF_KEPT is not None and _EF_KEPT.get(url) is front:
+            front["rows"] = [dict(r) for r in rows]
+    else:
+        rows = [dict(r) for r in front["rows"]]
+    return {"url": url, "host": host, "group": group, "page": front["page"],
+            "brand": front["brand"], "count": len(rows), "rows": rows}
+
+
+def eightfold_identity(ref) -> dict:
+    """{url, host, group, page, brand, count} for the identity probe: the
+    careers page and the list's first page, whose data.count is the board's
+    own count - two requests, or none inside eightfold_kept() where they were
+    asked already - or AtsError (an empty board is not measured)."""
+    host, group = eightfold_ref(ref)
+    url = f"https://{host}/careers?domain={group}"
+    front = _ef_front(host, group, url)
+    return {"url": url, "host": host, "group": group, "page": front["page"],
+            "brand": front["brand"], "count": front["count"]}
+
+
+def eightfold_total(ref) -> int:
+    """The number of postings an Eightfold board states it holds - data.count
+    of its list's first page, after its careers page answered as the ref's
+    own group (a shared host answers a group it does not know as another
+    tenant, whose count this would be) - or AtsError. Two requests, which
+    the read then takes inside eightfold_kept(): what the wiring door asks
+    first, so a board past the owner's giants line is never walked
+    (add_company.board_total; blind reviews of 2026-11-27)."""
+    return eightfold_identity(ref)["count"]
+
+
+def fetch_eightfold(ref) -> list[dict]:
+    b = eightfold_board(ref)
+    rows = b["rows"]
+    if FETCH_DETAILS:
+        _details(rows, lambda r: _ef_ad(b["host"], b["group"], r["_ef_id"]))
+    for r in rows:
+        r.pop("_ef_id", None)
+    return rows
+
 
 # ---- successfactors: SAP SuccessFactors' Career Site Builder (CSB), a career
 # site on the employer's own careers host (jobs.gainwelltechnologies.com,
@@ -5203,9 +11075,15 @@ def successfactors_unify(origin: str) -> list[dict]:
         else:
             unread.append(got[0])
         if len(unread) > SF_SLACK:
-            raise AtsError(f"{origin}: {len(unread)} of the {len(urls)} postings its sitemap lists "
-                           f"did not read as postings ({unread[0]} the first): read in part, so "
-                           f"not read")
+            # (no total of postings is known yet - an address still to come
+            # may land on a requisition another had, and be that posting
+            # again - so the sitemap is counted in addresses, as the refusal
+            # after the loop says them beside its postings: one board's shape
+            # was '3 of the 5 postings' here and '3 of the 4 postings (5
+            # addresses ...)' there, review 11's verifier, 2026-11-23)
+            raise AtsError(f"{origin}: {len(unread)} of the postings its sitemap lists ({len(urls)} "
+                           f"addresses) did not read as postings ({unread[0]} the first): read in "
+                           f"part, so not read")
     # ONE POSTING COUNTS ONCE, closed or open: what is counted below is of the
     # postings the sitemap lists once each, an address landing on a
     # requisition another had being that posting again (blind review 11,
@@ -5303,8 +11181,17 @@ FETCHERS = {
     "pinpoint": fetch_pinpoint,
     "zohorecruit": fetch_zohorecruit,
     "comeet": fetch_comeet,
+    "trakstar": fetch_trakstar,
     "jobvite": fetch_jobvite,
+    "jobvitefeed": fetch_jobvitefeed,
+    "trinethire": fetch_trinethire,
+    "jobscore": fetch_jobscore,
+    "clearcompany": fetch_clearcompany,
+    "phenom": fetch_phenom,
+    "eightfold": fetch_eightfold,
+    "amazonjobs": fetch_amazonjobs,
     "successfactors": fetch_successfactors,
+    "ibmcareers": fetch_ibmcareers,
 }
 
 

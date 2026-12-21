@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-05-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Inc. Announces Completion of Comprehensive Recapitalization and Debt Refinancing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/track-group-inc.-announces-completion-of-comprehensive-recapitalization-and-debt-refinancing"
+  },
+  {
+   "date": "2026-02-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 1st Quarter Fiscal 2026 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/track-group-reports-1st-quarter-fiscal-2026-financial-results"
+  },
+  {
+   "date": "2025-12-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports Fiscal 2025 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/track-group-reports-fiscal-2025-financial-results"
+  },
+  {
+   "date": "2024-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 2nd Quarter Fiscal 2024 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+2nd+Quarter+Fiscal+2024+Financial+Results"
+  },
+  {
+   "date": "2024-02-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 1st Quarter Fiscal 2024 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+1st+Quarter+Fiscal+2024+Financial+Results"
+  },
+  {
+   "date": "2023-12-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports Fiscal 2023 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+Fiscal+2023+Financial+Results"
+  },
+  {
+   "date": "2023-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 3rd Quarter Fiscal 2023 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+3rd+Quarter+Fiscal+2023+Financial+Results"
+  },
+  {
+   "date": "2023-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 2nd Quarter Fiscal 2023 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+2nd+Quarter+Fiscal+2023+Financial+Results"
+  },
+  {
+   "date": "2023-02-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 1st Quarter Fiscal 2023 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+1st+Quarter+Fiscal+2023+Financial+Results"
+  },
+  {
+   "date": "2022-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports Fiscal 2022 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+Fiscal+2022+Financial+Results"
+  },
+  {
+   "date": "2022-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 3rd Quarter Fiscal 2022 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/Track+Group+Reports+3rd+Quarter+Fiscal+2022+Financial+Results"
+  },
+  {
+   "date": "2022-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Track Group Reports 2nd Quarter Fiscal 2022 Financial Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackgrp.com/2022/05/13/track-group-reports-2nd-quarter-fiscal-2022-financial-results/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Track Group builds electronic monitoring devices and software for tracking individuals, describing its core offering as a monitoring device alongside tracking tools. The company also offers Socrates 360, an application providing education, employment, and life skills tools for people in custody and after release into the community. Track Group ties its GPS technology to domestic violence protection efforts, including real-time notification to victims when an attacker is nearby, and offers an app aimed at giving victims early warning.",
+   "The company describes its product line as a set of GPS tracking devices, mobile applications, and tracking focused software and analytics. Track Group identifies itself as a global participant in offender tracking and monitoring services."
+  ],
+  "quote": {
+   "text": "The world\u2019s first early warning app for victims of domestic violence.",
+   "url": "https://www.trackgrp.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.trackgrp.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trackgrp.com"
+   ],
+   [
+    "https://www.trackgrp.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

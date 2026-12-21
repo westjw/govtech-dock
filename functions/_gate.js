@@ -52,9 +52,12 @@
  * sent a link. It names nothing about the board. A refused endpoint or a
  * non-GET gets JSON. Every refusal is noindex and no-store.
  *
- * LAUNCH IS ONE LINE: set GATED to false and push, then narrow the Access
- * application back to /admin (DEPLOY.md). selftest drives the gate in
- * whichever state it is in, so the flip needs no test edit.
+ * LAUNCH IS ONE LINE, AND IT IS BOARDS_OPEN, NOT GATED (owner, 2026-12-11,
+ * option C: "Open the job and company pages, keep the landing page as the
+ * front door"). Set BOARDS_OPEN to true and push (DEPLOY.md §5). GATED stays
+ * true: false is option B, the whole site with no gate at all. Access stays
+ * on /admin either way. selftest drives the gate with the switch both ways,
+ * whichever is committed, so the flip needs no test edit.
  *
  * TWO SIGN-INS OPEN THE BOARDS SINCE 2026-11-13: ours, and Access. Every
  * Access sign-in takes a Zero Trust seat and the free plan has 50, after
@@ -69,12 +72,40 @@ import { verify, tokenOf } from "./_access.js";
 import { SITE, NAME } from "./_brand.js";
 import { sessionOf, ours as ourCookie, onSite, unseal, SESSION, PENDING } from "./_session.js";
 import { CARD_CSS, FORM_CSS, emailForm, themeOf, themeSwitch } from "./_card.js";
+import { siteKey, widget } from "./_turnstile.js";
 
 export const GATED = true;
 
+/* LAUNCH, OPTION C: THE BOARDS OPEN TO READ, ONE SWITCH (owner, 2026-12-11:
+ * "Open the job and company pages, keep the landing page as the front
+ * door"). False, today: the boards are for signed-in members, as since
+ * 2026-10-22. True: a visitor with no sign-in may READ the boards - the app
+ * at / with any address but the bare front door (which stays the landing
+ * page), the company, conference and state pages, and the files those draw
+ * (BOARD, below). Everything else keeps its sign-in: every endpoint under
+ * /api/ (a new alert subscription, saved roles, /api/me, ratings, Job
+ * Hunter's), /claim, /alerts without a subscriber's own link, /beta, and
+ * /admin, which Access guards as well. Flip it once the legal pages are
+ * live; flipping it back and pushing is the rollback (DEPLOY.md §5).
+ * build_site reads it too (boards_signed_in): robots.txt, the sitemap and
+ * the front page's links follow it in the same deploy. */
+export const BOARDS_OPEN = false;
+
+/* JOB HUNTER'S SIGN-IN (owner, 2026-11-23, design C) adds the last four:
+ * Access trades a code at /oidc/token server to server and reads /oidc/jwks
+ * and the discovery document, none of it with a sign-in of ours, and Access
+ * sends a person to /oidc/authorize BEFORE they have one, which it then asks
+ * for itself (functions/oidc/). Each checks what it needs on its own.
+ *
+ * THE CRAWLER'S TWO (Web Bot Auth, owner 2026-12-19): its page, /crawler,
+ * which its User-Agent links, and its key directory, which Cloudflare and
+ * any site read with no sign-in to check a signed request is ours
+ * (scripts/bot_auth.py). Both public by nature; neither names the board. */
 export const OPEN = new Set(["/admin/api/whoami", "/admin/api/login", "/api/whoami",
   "/signin", "/signin/email", "/signin/check", "/signin/code", "/signin/link", "/signin/out", "/signin/theme",
-  "/signin/google", "/signin/google/callback"]);
+  "/signin/google", "/signin/google/callback",
+  "/oidc/authorize", "/oidc/token", "/oidc/jwks", "/.well-known/openid-configuration",
+  "/crawler", "/.well-known/http-message-signatures-directory"]);
 
 /* "CONTINUE WITH GOOGLE" ON THE LANDING PAGE AND THE SIGN-IN PAGES (owner,
  * 2026-11-02: "Can I have the cloudflare sign in and future google sign in on
@@ -125,6 +156,33 @@ export const PUBLIC = [
   /^\/data\/sectors\.json$/,
 ];
 
+/* THE BOARDS, TO READ, once BOARDS_OPEN is true: what the board app, the
+ * company, conference and state pages, and the feeds a reader subscribes to
+ * are, and the files they draw. Matched like PUBLIC, on the RAW path with a
+ * closed character set and no leading dot, so no encoded slash, dot segment
+ * or other spelling reaches anything else through it; GET and HEAD only.
+ * Not here, so still signed-in: /api/ (every endpoint), /alerts and /claim
+ * (their token links pass on their own, above), /landing (served at /
+ * only), /beta, /admin, the meta-*.json indexes the middleware reads
+ * itself, the rest of data/ and the logos waiting for review in
+ * assets/logos/review/. */
+const SEG = "[A-Za-z0-9_-][A-Za-z0-9._-]*";
+export const BOARD = [
+  /^\/(index\.html)?$/,                       // the app (the bare / is the landing, answered first)
+  new RegExp(`^/(c|e|s)/${SEG}$`),            // company, conference and state pages; a floor's .ics
+  new RegExp(`^/cal/${SEG}\\.ics$`),          // the calendar feeds
+  /^\/(conferences\.ics|feed\.xml)$/,
+  /^\/data\/(board|company-names)\.json$/,
+  new RegExp(`^/data/detail/${SEG}\\.json$`),
+  new RegExp(`^/assets/logos/${SEG}\\.(png|svg|jpe?g|webp|gif|ico)$`),
+  /^\/assets\/og\/[a-z]+\.png$/,
+];
+
+export function isBoard(request) {
+  const raw = new URL(request.url).pathname;
+  return BOARD.some((rx) => rx.test(raw));
+}
+
 /* The front door: / with no query, or only the tracking parameters a
  * shared link picks up. /?tab=jobs, /?role=... and every other query is the
  * board, deep-linked, and needs a sign-in like any board page. */
@@ -168,7 +226,7 @@ const esc = (s) =>
 export { CARD_CSS };
 
 export function holdingPage(url, status, line, heading = "Sign in to see this page.", google = GOOGLE,
-                            theme = "dark", pending = false) {
+                            theme = "dark", pending = false, turnstile = "") {
   // Back to the page they asked for once they are signed in. The sign-in
   // only follows a same-site path (_to.js), so this cannot become an open
   // redirect. Our own sign-in since 2026-11-13; /admin/api/login is the
@@ -191,7 +249,9 @@ export function holdingPage(url, status, line, heading = "Sign in to see this pa
     ? `<a class="btn" href="/signin/check">Type the code from your email</a>
 <p class="or">or send a new email</p>
 ` : "";
-  const box = inline ? codeFirst + emailForm(here) : "";
+  // THE BOT CHECK'S WIDGET in the box once both of its values are set
+  // (functions/_turnstile.js: `turnstile` is its site key, "" while it is off)
+  const box = inline ? codeFirst + emailForm(here, "", widget(turnstile, theme)) : "";
   // THE SIGN-IN PAGE IS OPTION 1 of the landing canvas (owner, 2026-10-22: "I do
   // love 1 sign in"). It names nothing about the page asked for - that page is
   // not public - and carries no script, so the holding policy (no script at
@@ -233,7 +293,7 @@ async function refuse(request, env, url, status, error, line, heading) {
   if (page) {
     let pending = false;
     try { pending = !!(await unseal(env, "pending", ourCookie(request, PENDING))); } catch { pending = false; }
-    return holdingPage(url, status, line, heading, GOOGLE, themeOf(request), pending);
+    return holdingPage(url, status, line, heading, GOOGLE, themeOf(request), pending, siteKey(env));
   }
   return new Response(JSON.stringify({ error }), {
     status, headers: { ...HEADERS, "content-type": "application/json" } });
@@ -289,7 +349,11 @@ async function isSubscriberLink(request, url) {
     && TOKEN_ACTIONS.has(body.action) && typeof body.token === "string" && TOKEN.test(body.token);
 }
 
-const SIGN_IN_LINE = "The job, company and conference boards are for signed-in members. "
+/* With the boards open the card is met only at the doors that still need a
+ * sign-in, so it names those instead of the boards. */
+const SIGN_IN_LINE = (BOARDS_OPEN
+  ? "Job alerts, saved roles and company claims are for signed-in members. "
+  : "The job, company and conference boards are for signed-in members. ")
   + (GOOGLE ? "Signing in is free: Google, or your email and a one-time code. No password."
             : "Signing in is free: your email and a one-time code, no password.");
 
@@ -322,6 +386,10 @@ export async function gate(request, env) {
     if (page) return page;
   }
   if (reading && isPublicFile(request)) return null;
+  // LAUNCH, OPTION C: the boards to anyone, signed in or not, and so to a
+  // sign-in that cannot be checked just now too (a public page does not
+  // wait on Access's keys); the bare / was answered above
+  if (BOARDS_OPEN && reading && isBoard(request)) return null;
   if (unverifiable) {
     return refuse(request, env, url, 503, "sign_in_unverifiable",
       "Your sign-in could not be checked just now. Try again in a minute.",

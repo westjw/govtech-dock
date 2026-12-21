@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "OnBoardGOV is a centralized board and committee management system designed specifically for cities, counties, towns, and special districts. It replaces spreadsheets, PDFs, shared drives, and email with one system for tracking board memberships, terms, applications, and documents. It is built for city and county clerks and managers, administrators and board coordinators, and staff responsible for appointments, compliance, and public transparency.",
+   "The company also offers ClerkBase PUC, which gives access to dockets, orders, and filings from the RI Division of Public Utilities & Carriers and the Public Utilities Commission. The product is aimed at legal counsel who need to quickly find case-relevant regulatory information. The homepage also states the company hosts public documents such as agendas and minutes online for governments."
+  ],
+  "quote": {
+   "text": "OnBoardGOV is a centralized board and committee management system designed specifically for cities, counties, towns, and special districts.",
+   "url": "https://clerkbase.com/products/onboard/"
+  },
+  "sources": [
+   {
+    "url": "https://www.clerkbase.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://clerkbase.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://clerkbase.com/products/onboard/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://clerkbase.com/products/clerkbase-puc/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://clerkbase.com/products/onboard/"
+   ],
+   [
+    "https://clerkbase.com/products/clerkbase-puc/",
+    "https://www.clerkbase.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

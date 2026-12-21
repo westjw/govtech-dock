@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond prediction: How VODA.ai advanced water asset decision-making in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/ai-decision-support-water-utilities-2026/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How we built VODA.ai Advisor: AI for water utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/how-we-built-ai-for-water-utilities/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How AI is Helping Water Utilities Protect Revenue, One Meter at a Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/how-ai-is-helping-water-utilities-protect-revenue-one-meter-at-a-time/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beneath the Surface: Why America\u2019s Water Industry Should Bet on AI to Solve a Crisis Decades in the Making",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/beneath-the-surface-why-americas-water-industry-should-bet-on-ai-to-solve-a-crisis-decades-in-the-making/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Running a Utility Taught Me About Aligning Water Investments with Community Values",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/what-running-a-utility-taught-me-about-aligning-water-investments-with-community-values/"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Justify Pipe Replacement Budgets to Councils & Boards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/how-to-justify-pipe-replacement-budgets-to-councils-boards/"
+  },
+  {
+   "date": "2026-07-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "No Margin for Error: The Compounding Pressures on Western Water Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/no-margin-for-error-the-compounding-pressures-on-western-water-utilities/"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VODA.ai introduces Advisor, a conversational and agentic decision support AI for water utilities and engineering consultants",
+   "kind": "product",
+   "kind_rule": "introduces",
+   "url": "https://voda.ai/voda-ai-introduces-advisor-a-conversational-and-agentic-decision-support-ai-for-water-utilities-and-engineering-consultants/"
+  },
+  {
+   "date": "2026-06-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VODA.ai launches AI revenue recovery solution to help \u2013 water utilities capture revenue hidden in degrading meters",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://voda.ai/voda-ai-launches-ai-powered-revenue-recovery-solution-to-help-water-utilities-capture-revenue-hidden-in-degrading-meters/"
+  },
+  {
+   "date": "2026-04-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top Questions Utilities Are Asking About AI for Risk Prediction (Part 2) Cost, ROI, and Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/top-questions-utilities-are-asking-about-ai-for-risk-prediction-part-2-cost-roi-and-adoption/"
+  },
+  {
+   "date": "2026-03-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Northeast\u2019s Toughest Water Infrastructure Challenges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/the-northeasts-toughest-water-infrastructure-challenges/"
+  },
+  {
+   "date": "2026-03-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top Questions Utilities Are Asking About AI for Risk Prediction (Part 1) Data, Accuracy, and Integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://voda.ai/top-questions-utilities-are-asking-about-ai-for-risk-prediction-part-1-data-accuracy-and-integration/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "VODA.ai sells decision support software to water utilities. The point is helping engineers decide which pipes to replace, assess, monitor or investigate next.",

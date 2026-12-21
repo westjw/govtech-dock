@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "45 December Citizen Notification Ideas for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gogovapps.com/blog/december-citizen-notifications-2026"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gogovapps.com/blog/ipaws-relay-is-here-official-fema-alerts-on-the-channels-your-community-uses"
-  },
-  {
-   "date": "2026-05-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Citizen Notifications Showcase: Memorial Day 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gogovapps.com/blog/citizen-notifications-showcase-memorial-day-2026"
   }
  ],
  "profile": {

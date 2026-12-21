@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-23",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "We listened to workplace and asset leaders for 600-plus episodes. Here\u2019s what they taught us",
+   "first_seen": "2026-12-19",
+   "headline": "How to implement a prescriptive maintenance plan",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/insights-for-workplace-leaders/"
+   "url": "https://eptura.com/discover-more/blog/how-to-implement-a-prescriptive-maintenance-plan/"
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Digital inspection checklists: Standardizing evidence, follow-up, and accountability",
+   "first_seen": "2026-12-19",
+   "headline": "How to make AI agents part of everyday workplace workflows",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/digital-inspection-checklists/"
+   "url": "https://eptura.com/discover-more/blog/making-ai-agents-part-of-workplace-workflows/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Need better workflows and asset intelligence? Start with stronger work order automation",
+   "first_seen": "2026-12-15",
+   "headline": "How to tackle operational drag in the workplace",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/work-order-automation/"
+   "url": "https://eptura.com/discover-more/blog/tackling-operational-drag-in-the-workplace/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "What 44% of employees in a seven-country survey say about workspace availability",
+   "first_seen": "2026-12-12",
+   "headline": "How IT can scale identity, access, and administration across locations for enterprise workplace onboarding",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/what-employees-say-about-workspace-availability/"
+   "url": "https://eptura.com/discover-more/blog/how-it-scales-iaa-for-workplace-onboarding/"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "The three big questions for FM leaders at IFMA World Workplace 2026 (and where to find the answers)",
+   "first_seen": "2026-12-10",
+   "headline": "Eptura Named a Leader in IDC MarketScape for AI-Enabled CMMS Applications",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/the-three-big-questions-at-ifma-world-workplace-2026/"
+   "url": "https://eptura.com/news/eptura-named-leader-idc-cmms-2026/"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Microsoft Ignite 2026: Your workplace in Microsoft 365",
+   "first_seen": "2026-12-10",
+   "headline": "Booked but empty: How to identify and fix meeting room availability problems",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/microsoft-ignite-2026/"
+   "url": "https://eptura.com/discover-more/blog/how-to-identify-and-fix-meeting-room-availability-problems/"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Eptura Advances Unified Worktech Platform with New AI, Benchmarking, and Enterprise Integrations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/news/eptura-announces-lease-benchmarking-ai-integrations/"
-  },
-  {
-   "date": "2026-11-10",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Asset management in the supply chain means more than maintenance",
+   "first_seen": "2026-12-09",
+   "headline": "How to plan shutdown maintenance with safety, uptime, and restart readiness",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/importance-of-asset-management-in-supply-chain/"
+   "url": "https://eptura.com/discover-more/blog/planning-shutdown-maintenance-with-readiness/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "How to fix maintenance contracts and service agreements",
+   "first_seen": "2026-12-07",
+   "headline": "This year in FM trends: How lessons from 2026 should shape priorities for 2027",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/how-to-fix-maintenance-contracts-and-service-agreements/"
+   "url": "https://eptura.com/discover-more/blog/this-year-in-fm-trends-2026/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Meeting room management across APAC\u2019s uneven workweek",
+   "first_seen": "2026-12-03",
+   "headline": "The Expansion Paradox: How to choose space planning software for dynamic demand",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/meeting-room-management-across-apac-workweek/"
+   "url": "https://eptura.com/discover-more/blog/how-to-choose-space-planning-software/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How to fix maintenance contracts and service agreements",
+   "first_seen": "2026-12-02",
+   "headline": "Create maintenance failure codes that reveal recurring issues across sites",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/maintenance-contracts-everything-you-need-to-know/"
+   "url": "https://eptura.com/discover-more/blog/failure-codes/"
   },
   {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Eptura Names First Chief AI Officer",
-   "kind": "leadership",
-   "kind_rule": "Names",
-   "url": "https://eptura.com/news/eptura-names-first-chief-ai-officer/"
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "How to choose operational lease administration software for today\u2019s CRE challenges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/choosing-operational-lease-administration-software-for-cre-challenges/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "What to look for when integrating EAM and ERP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/eam-and-erp-integration-buyers-guide/"
   }
  ],
  "profile": {

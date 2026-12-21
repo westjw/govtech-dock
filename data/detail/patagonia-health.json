@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-22",
+   "headline": "8 Best EHRs for Mental Health in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://patagoniahealth.com/blog/top-ehrs-for-mental-health"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "2027 Trends in Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://patagoniahealth.com/blog/behavioral-health-trends"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Major Healthcare Regulations for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://patagoniahealth.com/blog/major-healthcare-regulations"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -80,33 +107,40 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://patagoniahealth.com/blog/overcoming-barriers-to-healthcare-access-and-equity-for-native-populations"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Top 8 Mental Health EHRs in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://patagoniahealth.com/blog/top-ehrs-for-mental-health"
-  },
-  {
-   "date": "2026-06-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "How to Choose a Behavioral Health EHR That Fits Your Clinic",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://patagoniahealth.com/blog/choosing-a-behavioral-health-ehr-for-your-clinic"
-  },
-  {
-   "date": "2026-05-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "EHR Modernization for State and Metro Health Departments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://patagoniahealth.com/blog/ehr-modernization-for-state-and-metro-public-health-departments"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Patagonia Health provides an integrated EHR solution combined with practice management and billing software intended to reduce administrative work for health organizations. The solution is built for public health departments, behavioral health agencies, tribal health centers, and school health systems, with scalable features for multi-location or state-wide organizations. Public health departments use it to access clinical tools, forms and reporting for public health programs and to meet funding requirements, while school health systems use it for immunization tracking, communicable disease management, and Medicaid billing.",
+   "Alongside the software, Patagonia Health offers clinical, billing, and practice management expertise, including training and support for the transition to a new system."
+  ],
+  "quote": {
+   "text": "Unify school-based health programs with a single EHR designed for districts, counties, and states.",
+   "url": "https://patagoniahealth.com/"
+  },
+  "sources": [
+   {
+    "url": "https://patagoniahealth.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://patagoniahealth.com/why-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://patagoniahealth.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://patagoniahealth.com/"
+   ],
+   [
+    "https://patagoniahealth.com/why-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

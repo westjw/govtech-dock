@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Express Lanes Legitimacy: Five Questions the Public Keeps Asking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/12/01/express-lanes-legitimacy-five-questions-the-public-keeps-asking/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "A Data- and AI-Driven Model for Consistent Toll Customer Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/11/23/a-data-and-ai-driven-model-for-consistent-toll-customer-service/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Emovis UK Takes Gold and Silver at the 2026 ECCCSAs in London",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/11/19/emovis-uk-takes-gold-and-silver-at-the-2026-ecccsas-in-london/"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Emovis Wraps Up 2026 at IBTTA\u2019s 94th Annual Meeting in Arlington",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/11/17/emovis-wraps-up-2026-at-ibttas-94th-annual-meeting-in-arlington/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Emovis extends Mersey Gateway toll operations contract in the UK by five years",
+   "kind": "contract",
+   "kind_rule": "extends Mersey Gateway toll operations contract",
+   "url": "https://emovis.com/2026/11/10/emovis-extends-mersey-gateway-toll-operations-contract-in-the-uk-by-five-years/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Driving Tolling Insights: Building Customer-Centric Tolling Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/11/03/driving-tolling-insights-building-customer-centric-tolling-organizations/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Emovis brings its experience to Innovation Showcase 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/10/28/emovis-brings-its-experience-to-innovation-showcase-2026/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Toll Revenue Leakage: 4 Leaks AI Is Closing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/10/27/toll-revenue-leakage-4-leaks-ai-is-closing/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Operational Challenges of Express Lanes Operators Today",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/10/23/operational-challenges-of-express-lanes-operators-today/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Emovis Brings Global Operations Leaders Together to Strengthen the Next Stage of Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://emovis.com/2026/10/15/emovis-brings-global-operations-leaders-together-to-strengthen-the-next-stage-of-growth/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Emovis sells tolling and mobility technology and operating services to road operators and transport agencies around the world. Its remit covers the tolling chain from roadside systems and revenue collection through enforcement and customer service.",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Automating the Routine, Elevating the Engineer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://biarrinetworks.com/articles/automating-the-routine-elevating-the-engineer?hsLang=en"
+  },
+  {
    "date": "2026-10-09",
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://biarrinetworks.com/articles/insight-fiber-connect-2024?hsLang=en"
-  },
-  {
-   "date": "2024-07-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Data-Driven Design: The Backbone of Your FTTH Project - Part 3",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://biarrinetworks.com/articles/data-driven-design-the-backbone-of-your-ftth-project-part-3?hsLang=en"
   }
  ],
  "profile": {

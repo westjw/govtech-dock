@@ -20,12 +20,21 @@
   },
   {
    "date": "2025-12-18",
-   "date_source": "card-date",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "InfoReady Recognized for Growth, Leadership & Impact",
+   "headline": "2025 Company Results & Milestones",
    "kind": "press",
    "kind_rule": null,
    "url": "https://inforeadycorp.com/newsroom/infoready-achieves-national-recognition-growth-leadership-impact?hsLang=en"
+  },
+  {
+   "date": "2025-05-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Research and Process Management at the College Level",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blog.inforeadycorp.com/post/research-and-process-management-at-the-college-level"
   },
   {
    "date": "2025-04-10",
@@ -98,15 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/research-development-with-small-teams"
-  },
-  {
-   "date": "2025-01-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "2024 Company Results & Milestones",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://inforeadycorp.com/newsroom/record-growth-and-expanded-impact-in-2024?hsLang=en"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "InfoReady is a platform higher education teams use to manage decisions for internal funding, awards, and recognition programs from start to finish. It brings applications, submissions, reviews, and decisions into one secure system covering internal funding, limited submissions, recognition programs and fellowships. Administrators can build forms, routing and reports without IT support, while automated notifications and tracking move competitions and award processes forward.",
+   "Provost offices use the platform for faculty awards, strategic funding decisions, seed and pilot grants, and student academic nominations and awards."
+  ],
+  "quote": {
+   "text": "InfoReady is the platform higher education teams use to make decisions for internal funding, awards, and recognition programs from start to finish.",
+   "url": "https://www.inforeadycorp.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.inforeadycorp.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions/research-office?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions/provost-office?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.inforeadycorp.com"
+   ],
+   [
+    "https://inforeadycorp.com/solutions/provost-office?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

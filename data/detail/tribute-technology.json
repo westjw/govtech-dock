@@ -1,0 +1,143 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Tech Insider December 2026 | Warm Wishes for the Holiday Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-december-2026-warm-wishes-for-the-holiday-season"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "2026 Changed the Conversation. 2027 Will Change How We Do Business",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/2026-changed-the-conversation-2027-will-change-how-we-do-business"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tribute Technology Puts AI to Work in Tribute Management Software: Write the Obituary Once, Get the Schedule Automatically",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/press-release-ai-event-creation"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider October 2026 | See You at NFDA, New Webinar & AI Event Creation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-october-2026"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Facebook Is Limiting Link Posts: What It Means for Your Obituaries",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/facebook-is-limiting"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider September 2026 | Built to Scale: The Website, Software & Marketing Trio Every Growing Funeral Home Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-september"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider August 2026 | A Quarter Billion Radio Listeners, One Click Away",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-august"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tribute Technology Customers Gain Access to America's Largest Audio Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/customers-gain-access-to-americas-largest-audio-network"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Trend ReCON 2026 Recap: Funeral Directors Connect and Learn in Nashville",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tribute-technology-s-trend-recon-2026-gives-funeral-directors-a-place-to-connect-learn-and-grow-together-in-nashville"
+  },
+  {
+   "date": "2025-12-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Heritage Family Expands Television-Based Death Notices Nationwide Through Partnership with Chptr and Tribute Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/heritagepartnership-withchptr-tributetechnology"
+  },
+  {
+   "date": "2025-10-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "ObituaryShare Partners with Tribute Technology to Help Funeral Homes Reach More Families",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/obituaryshare-partners-with-tribute-technology-to-help-funeral-homes-reach-more-families"
+  },
+  {
+   "date": "2025-10-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Anthem Partners Announces Partnership with Chptr to Expand Digital Memorial Offerings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/anthem-partners-announces-partnership-with-chptr-to-expand-digital-memorial-offerings"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Tribute Technology provides a combined website and management platform built specifically for the funeral profession. The platform bundles management software, AI tools, online payment options, eCommerce, and personalized products for families into a single system. A cloud-based digital whiteboard lets a business manage operations rather than just individual cases.",
+   "Tribute Technology also offers marketing services through a partner to help funeral businesses reach families and communities. The company describes itself as the operating system connecting funeral homes and cremation businesses to the families and neighborhoods they serve."
+  ],
+  "quote": {
+   "text": "Tribute Websites bring stunning, completely customizable designs onto a single platform created specifically for the funeral profession.",
+   "url": "https://www.tributetech.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tributetech.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tributetech.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tributetech.com"
+   ],
+   [
+    "https://www.tributetech.com",
+    "https://www.tributetech.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

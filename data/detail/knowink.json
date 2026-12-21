@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Introducing Poll Workers Are U.S.",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://knowink.com/introducing-poll-workers-are-u-s/"
+  },
+  {
+   "date": "2026-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Rockford debuts new Poll Pads as early voting begins for March election",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knowink.com/rockford-debuts-new-poll-pads-as-early-voting-begins-for-march-election/"
+  },
+  {
+   "date": "2025-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "More Pennsylvania voters than ever will use electronic pollbooks this November",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knowink.com/more-pennsylvania-voters-than-ever-will-use-electronic-pollbooks-this-november/"
+  },
+  {
+   "date": "2025-07-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "America\u2019s Most Trusted (and #1) Poll Book",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knowink.com/americas-most-trusted-and-1-poll-book/"
+  },
+  {
+   "date": "2025-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Bexar County Approves KNOWiNK Technology to Enhance Voting Accessibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knowink.com/bexar-county-approves-knowink-technology-to-enhance-voting-accessibility/"
+  },
+  {
+   "date": "2025-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "KNOWiNK\u2019s Electronic Poll Book First-in-Nation to Achieve EAC Certification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://knowink.com/knowinks-electronic-poll-book-first-in-nation-to-achieve-eac-certification/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "KNOWiNK sells the Poll Pad electronic poll book system, which handles voter check-in and verification at the polls. Poll Pad is offered as a replacement for paper poll books, which the page calls a cause of long lines at the polls and of inefficient election record keeping. Poll Pad includes ePulse, a centralized election management interface supporting real-time data transfer and audit capabilities.",

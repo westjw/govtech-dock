@@ -42,8 +42,9 @@ export const CSP_MODE = "enforce";
 export const NO_FRAME = new Set(["/alerts", "/alerts.html", "/claim", "/claim.html"]);
 const FRAME = "frame-ancestors 'none'";
 /* The sign-in pages too (2026-11-13): their cookies are Lax, so a framed
- * one sets nothing, but a sign-in form is no page to put inside another. */
-export const framed = (path) => NO_FRAME.has(path) || /^\/(admin|signin)(\/|$)/.test(path);
+ * one sets nothing, but a sign-in form is no page to put inside another.
+ * And Job Hunter's sign-in (2026-11-23): its pages carry a one-time code. */
+export const framed = (path) => NO_FRAME.has(path) || /^\/(admin|signin|oidc)(\/|$)/.test(path);
 
 let MANIFEST = null;            // per isolate; a failure is retried next time
 
@@ -92,8 +93,19 @@ export async function policyFor(request, env, { holding = false } = {}) {
   if (typeof tpl !== "string") return null;
   const origin = new URL(request.url).origin;
   if (!/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin)) return null;
-  return tpl.replaceAll("{{NONCE}}", nonce()).replaceAll("{{ORIGIN}}", origin);
+  return withBotCheck(kind, env, tpl.replaceAll("{{NONCE}}", nonce()).replaceAll("{{ORIGIN}}", origin));
 }
+
+/* THE SIGN-IN BOT CHECK'S TWO ORIGINS (owner, 2026-12-11: Cloudflare
+ * Turnstile on sign-in). The sign-in pages and the gate's card carry the
+ * email form, and once both of the check's values are set the form carries
+ * Turnstile's widget: a script from challenges.cloudflare.com and the frame
+ * it draws. Their policies gain exactly those two entries then, and only
+ * then (the landing page shares the holding policy and loads neither); with
+ * either value missing every policy is the manifest's, unchanged. Imported
+ * here, beside the one line that uses it. */
+import { siteKey, withTurnstile, KINDS as BOT_CHECKED } from "./_turnstile.js";
+const withBotCheck = (kind, env, p) => (BOT_CHECKED.has(kind) && siteKey(env) ? withTurnstile(p) : p);
 
 /* AN SVG IS A DOCUMENT. Opened directly, one served from this origin runs
  * its own script with our cookies. The logos come from company websites

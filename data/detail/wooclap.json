@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-11-07",
+   "headline": "Top 5 Interactive Presentation Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/top-interactive-presentation-tools/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Inclusive active learning: what it takes to bring every student in",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/inclusive-active-learning/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Personalized learning in education: how to reach every student",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/inclusion-and-personalization/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Wooclap 2026 in review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/wooclap-2026-in-review/"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "index-text",
+   "first_seen": "2026-11-29",
+   "headline": "From expertise to teaching: helping specialists share what they know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/expertise-pedagogy/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-11-29",
+   "headline": "Teaching languages in the age of AI: what if the real challenge is preserving cognitive effort?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/teaching-languages-ai/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -8,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/sales-presentation-software/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Teaching languages in the age of AI: what if the real challenge is preserving cognitive effort?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/teaching-languages-ai/"
   },
   {
    "date": "2026-11-17",
@@ -35,15 +80,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/how-to-make-a-presentation-interactive/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "Top 5 Interactive Presentation Tools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/top-interactive-presentation-tools/"
   },
   {
    "date": "2026-11-11",
@@ -71,42 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/memorization-techniques/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Digital Ecosystem: How Wooflash Fits In",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/wooflash-digital-ecosystem/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Corporate training solutions: success stories from our partners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/corporate-training-solutions-success-stories/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Digital Transformation in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/digital-transformation-in-higher-education/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "What's new in Wooclap in october: a new way to read your polls, a cleaner screen, and attendance checks at any point in your session",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/new-in-wooclap-october-2026/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Wooclap offers live classroom polling and interactive activities that let every learner respond in real time during a session. The platform provides more than twenty question types along with AI tools that help facilitators choose formats and generate questions from existing materials. It integrates with tools instructors and trainers already use, including presentation software, video meeting platforms, and learning management systems.",
+   "Wooclap is built for educators at institutions, supporting classroom sessions from individual classrooms up to entire campuses. It is also built for corporate Learning and Development departments that want to build training sessions and gather input from teams during onboarding, events, and workshops. The company addresses both small teams and large organizations seeking engagement during training and brainstorming sessions."
+  ],
+  "quote": {
+   "text": "Engage your audience. Make learning active .",
+   "url": "https://www.wooclap.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.wooclap.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wooclap.com"
+   ],
+   [
+    "https://www.wooclap.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

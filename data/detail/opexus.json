@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "OPEXUS builds case management software for government agencies covering FOIA requests, audits, investigations, correspondence, and workforce management. Its FOIAXpress product targets federal open records processing while eCASE Correspondence handles Congressional and White House requests. The company also sells eCASE Contracts for filing and retrieving contract documents in compliance with federal acquisition regulations.",
+   "Another product, eCASE eComplaint, manages the full lifecycle of EEO complaints for agency workforce offices. These tools are offered as a configurable platform rather than custom-built software, reducing the need for coding."
+  ],
+  "quote": {
+   "text": "GET GOVERNMENT UNSTUCK",
+   "url": "https://www.opexustech.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.opexustech.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.opexustech.com/product/correspondence/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.opexustech.com/product/contracts/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.opexustech.com/product/eeo-complaints/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.opexustech.com",
+    "https://www.opexustech.com/product/contracts/"
+   ],
+   [
+    "https://www.opexustech.com/product/eeo-complaints/",
+    "https://www.opexustech.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

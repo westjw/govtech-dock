@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JuryQ in the News: Angelina County Launches a New Jury Summons System",
+   "kind": "contract",
+   "kind_rule": "County Launches",
+   "url": "https://juryq.com/juryq-in-the-news-angelina-county/"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Juror Tracking Software: Track Every Juror in Real Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/juror-tracking-software-track-every-juror-in-real-time/"
+  },
+  {
+   "date": "2026-11-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Jury Management System: A Modern Guide for Courts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/jury-management-system-a-modern-guide-for-courts/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Jury Software for Courts: How JuryQ Modernizes Jury Duty",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/jury-software-for-courts-how-juryq-modernizes-jury-duty/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Use a Jury Duty Online Portal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/how-to-use-a-jury-duty-online-portal/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Jury Management Software Improves the Juror Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/how-jury-management-software-improves-the-juror-experience/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How a Jury Management System Connects Summonses to Service Completion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/how-a-jury-management-system-connects-summonses-to-service-completion/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Courts Can Evaluate Jury Software for Everyday Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/how-courts-can-evaluate-jury-software-for-everyday-operations/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How a Jury Duty Management System Enhances Jury Pool Management?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://juryq.com/how-a-jury-duty-management-system-enhances-jury-pool-management/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "JuryQ sells jury management software that courts run from summons through selection to juror payment. The platform bundles summons templates carrying scannable QR codes, juror apps for iOS and Android, a web option for people without smartphones, a clerk dashboard, kiosk check-in and digital payment. Pricing is described as all-inclusive and set by county population tier, and every plan carries a 2-month pilot.",

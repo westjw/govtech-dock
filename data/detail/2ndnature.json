@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-10-19",
+   "date": "2026-12-20",
    "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "A Dry Weather Screening Program That Runs on a Calendar",
+   "first_seen": "2026-12-20",
+   "headline": "IDDE Dye Testing Documentation Software for Field Records",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ry-weather-screening-program/"
+   "url": "https://www.2ndnaturewater.com/blog/idde-dye-testing-documentation-software-for-field-records/"
   },
   {
-   "date": "2026-10-16",
+   "date": "2026-12-19",
    "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Municipal Stormwater Compliance Tools: A Practical Buyer\u2019s Guide",
+   "first_seen": "2026-12-19",
+   "headline": "Trace Sanitary Sewer Cross Connections in Storm Drains",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/municipal-stormwater-compliance-tools-a-practical-buyers-guide/"
+   "url": "https://www.2ndnaturewater.com/blog/trace-sanitary-sewer-cross-connections-in-storm-drains/"
   },
   {
-   "date": "2026-10-15",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Stormwater Compliance Software Onboarding: A Municipal Checklist",
+   "first_seen": "2026-12-19",
+   "headline": "How to Map Your Stormwater Network and Outfalls",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-software-onboarding-a-municipal-checklist/"
+   "url": "https://www.2ndnaturewater.com/blog/how-to-map-your-stormwater-network-and-outfalls/"
   },
   {
-   "date": "2026-10-14",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "Stormwater Software Alternatives: Compare Tools by Workflow and Fit",
+   "first_seen": "2026-12-19",
+   "headline": "How to Follow Outfall Dry Weather Screening Protocols",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-software-alternatives-compare-tools-by-workflow-and-fit/"
+   "url": "https://www.2ndnaturewater.com/blog/how-to-follow-outfall-dry-weather-screening-protocols/"
   },
   {
-   "date": "2026-10-13",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "How to Prepare for an MS4 Audit: A 2026 Readiness Checklist",
+   "first_seen": "2026-12-19",
+   "headline": "Illicit Discharge Detection and Elimination Workflow",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/how-to-prepare-for-an-ms4-audit-a-2026-readiness-checklist/"
+   "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-detection-and-elimination-workflow/"
   },
   {
-   "date": "2026-10-12",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Stormwater Reporting Mistakes to Avoid: 2026 Guide",
+   "first_seen": "2026-12-15",
+   "headline": "Water stewardship performance measurement: What to track",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-reporting-mistakes-to-avoid-2026-guide/"
+   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-performance-measurement-what-to-track/"
   },
   {
-   "date": "2026-10-11",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "MS4 Reporting Documentation Checklist: Build a Defensible Evidence File",
+   "first_seen": "2026-12-15",
+   "headline": "Track Corporate Water Goals With Accounting and ESG Metrics",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-reporting-documentation-checklist-build-a-defensible-evidence-file/"
+   "url": "https://www.2ndnaturewater.com/blog/track-corporate-water-goals-with-accounting-and-esg-metrics/"
   },
   {
-   "date": "2026-10-10",
+   "date": "2026-12-13",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "MS4 Annual Report Requirements: A Practical Guide for 2026",
+   "first_seen": "2026-12-15",
+   "headline": "MS4 Meaning and the Role of Stormwater Systems in Water Quality",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-annual-report-requirements-a-practical-guide-for-2026/"
+   "url": "https://www.2ndnaturewater.com/blog/ms4-meaning-and-the-role-of-stormwater-systems-in-water-quality/"
   },
   {
-   "date": "2026-10-09",
+   "date": "2026-12-12",
    "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "Stormwater Compliance Data Challenges: Causes, Risks, and Practical Solutions",
+   "first_seen": "2026-12-12",
+   "headline": "MS4 Reporting Requirements for Annual Reports and Compliance",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-data-challenges-causes-risks-and-practical-solutions/"
+   "url": "https://www.2ndnaturewater.com/blog/ms4-reporting-requirements-for-annual-reports-and-compliance/"
   },
   {
-   "date": "2026-10-08",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "MS4 Compliance Tracking Tools: Compare Workflows, Not Just Features",
+   "first_seen": "2026-12-11",
+   "headline": "Automate MS4 Reporting with Dashboards and Annual Report Tools",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-compliance-tracking-tools-compare-workflows-not-just-features/"
+   "url": "https://www.2ndnaturewater.com/blog/automate-ms4-reporting-with-dashboards-and-annual-report-tools/"
   },
   {
-   "date": "2026-10-07",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "MS4 Compliance Software: Guide for Municipal Programs",
+   "first_seen": "2026-12-10",
+   "headline": "Common MS4 Reporting Mistakes in Inspections and Outreach",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-compliance-software-guide-for-municipal-programs/"
+   "url": "https://www.2ndnaturewater.com/blog/common-ms4-reporting-mistakes-in-inspections-and-outreach/"
   },
   {
-   "date": "2026-04-21",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Where Should Your Next Stormwater Dollar Go? There's Now a Patented Way to Answer That",
+   "first_seen": "2026-12-09",
+   "headline": "Municipal NPDES Compliance Software for Reporting and Permit Limits",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/patented-stormwater-resiliency-analysis/"
+   "url": "https://www.2ndnaturewater.com/blog/municipal-npdes-compliance-software-for-reporting-and-permit-limits/"
   }
  ],
  "profile": {

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Hurricane Recovery to Resilience: How Safety Harbor Turned to Solar Lighting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/safety-harbor-solar-lighting-hurricane-recovery/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Solar Street Light Pole Design: The Complete Fonroche System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/solar-street-light-pole-manufacturer-checklist/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Solar Lighting for Alabama HOAs & Residential Communities | Fonroche",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/solar-light-manufacturers-usa-buyer-guide/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Comparing LED Street Light Manufacturers for Solar Roadway Projects",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/comparing-led-street-light-manufacturers/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Choosing Solar Street Lighting \u2013 Our Project Design",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/how-to-choose-solar-street-light-manufacturer/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Los Angeles Is Taking Street Lighting Off the Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/los-angeles-solar-streetlight-transformation/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Can Existing Street Lights Be Retrofitted with Solar? What to Consider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/can-existing-street-lights-be-retrofitted-with-solar-what-to-consider/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Plan Solar Walkway Lighting for Virginia Commercial and Institutional Properties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/how-to-plan-solar-walkway-lighting-for-virginia-commercial-and-institutional-properties/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Solar Lighting for Virginia Waterfront Promenades and Public Gathering Spaces",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/solar-lighting-for-virginia-waterfront-promenades-and-public-gathering-spaces/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Solar Lighting for Virginia HOA Amenities: Community Walkways, Recreation Areas and Shared Spaces",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fonrochesolarlighting.com/solar-lighting-for-virginia-hoa-amenities-community-walkways-recreation-areas-and-shared-spaces/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Fonroche Lighting America designs and sells off-grid solar lighting for streets and roadways, parking lots, parks, pathways, campuses and other public infrastructure. The range runs from SmartLight solar streetlights to NOWATT solar bollards and solar studs.",

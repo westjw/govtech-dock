@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to Enable and Manage SharePoint Item-Level Permissions: Native Methods, Automation, and Decision Matrix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coreview.com/blog/enable-sharepoint-item-level-permissions"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "How to Use Microsoft Graph: Reasons, Methods and Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coreview.com/blog/how-to-use-microsoft-graph-api-manage-sharepoint-item-level-permissions"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -8,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coreview.com/blog/five-microsoft-365-attack-vectors"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-07",
+   "headline": "CoreView launches free Tenant Observer for Microsoft 365",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.coreview.com/news/coreview-launches-free-tenant-observer"
   },
   {
    "date": "2026-11-09",
@@ -80,33 +107,37 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coreview.com/blog/new-ai-threats-facing-microsoft-365-tenants"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Four Ways to Monitor Entra ID Conditional Access Policy Changes \u2013 Full Step-by-Step Instructions and Hidden Gaps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coreview.com/blog/four-ways-to-monitor-entra-id-conditional-access-policy-changes"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "What am I using today in my Microsoft 365 subscription? How do I get more out of my investment?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coreview.com/blog/microsoft-365-subscription-get-more-out-of-my-investment"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "SharePoint Item-Level Permissions Best Practices in an AI World",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coreview.com/blog/sharepoint-item-level-permissions-best-practices-in-an-ai-world"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CoreView is a SaaS platform for managing and securing Microsoft 365 tenants, addressing configuration drift and unauthorized changes. The platform aligns tenant configurations with security baselines and detects exposure points such as guest users and external sharing. It also provides backup and restore of tenant configurations along with a forensic audit trail of changes.",
+   "The company positions itself as a SaaS platform for Microsoft 365 Tenant Resilience. It automates processes with prebuilt workflow actions to reduce manual administration and ticket escalations. It also helps organizations optimize license usage to reduce costs and attack surface."
+  ],
+  "quote": {
+   "text": "We are the leading SaaS platform for Microsoft 365 Tenant Resilience.",
+   "url": "https://www.coreview.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.coreview.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.coreview.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.coreview.com/"
+   ],
+   [
+    "https://www.coreview.com/about-us",
+    "https://www.coreview.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

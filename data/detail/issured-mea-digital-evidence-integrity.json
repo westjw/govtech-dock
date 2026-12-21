@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When Communities Move, Investigations Must Keep Pace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/when-communities-move-investigations-must-keep-pace/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Best Use of AI in Policing May Be the Work Officers Shouldn\u2019t Be Doing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/ai-in-policing-reducing-administrative-work/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Small Department. Big Mission.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/technology-small-rural-police-departments/"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Evidence Is Real. Can You Prove It?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/digital-evidence-integrity-law-enforcement/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Collapse of Digital Trust in Legal Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/the-collapse-of-digital-trust-why-zero-trust-is-becoming-important-in-legal-and-corporate-investigations/"
+  },
+  {
+   "date": "2026-05-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Trust & Confidence In Digital Evidence Matters More Than Ever",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/why-trust-confidence-in-digital-evidence-matters-more-than-ever/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "6 Ways to Save Time in Digital Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/6-ways-to-save-time-in-digital-investigations/"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shallowfakes: Why the Quietest Manipulation Is Often the Most Dangerous",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/shallowfakes-why-the-quietest-manipulation-is-often-the-most-dangerous/"
+  },
+  {
+   "date": "2026-02-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Evidential Integrity in the Age of Disinformation and Synthetic Media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mea-integrity.com/evidential-integrity-in-the-age-of-disinformation-and-synthetic-media/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Issured sells software under the Mea name that captures and seals images, video, audio and documents from devices a customer already owns. The same material can then be shared, transferred, stored, audited and validated.",

@@ -1,0 +1,218 @@
+[
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "CIMS Cemetery",
+  "verdict": "vendor",
+  "why": "CIMS Cemetery Software: cemetery records/mapping software, already on the board (IIMC program exhibitor list)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Cities Digital",
+  "verdict": "unsure",
+  "why": "split: reader vendor (Cities Digital (citiesdigital.com now cdi.support): Laserfiche document-management sales and support for government); skeptic unsure (cdi.support is a Laserfiche reseller with IT, Fortinet and scanning services; no product of its own seen, reseller vs vendor is a call for a person)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Cloud IT/Civic Assist",
+  "verdict": "unsure",
+  "why": "split: reader vendor (CivicAssist (civicassist.ai, titled 'AI for Municipalities & Civic Organizations'); page is script-only, Cloud IT link unconfirmed); skeptic unsure (civicassist.ai gives only a title, no text or links; clouditsolutions.com is empty; product and the Cloud IT link unconfirmed)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Columbia So. University",
+  "verdict": "supplier",
+  "why": "Columbia Southern University, a university (IIMC program exhibitor list)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Comon Sense AI",
+  "verdict": "vendor",
+  "why": "Misspelling of Common Sense AI, on the board: AI agents for records/FOIA and meeting work (IIMC exhibitor list)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Deluxe",
+  "verdict": "unsure",
+  "why": "Bare name on IIMC program; likely Deluxe Corp (checks, payments) but deluxe.com did not answer, gov product unconfirmed",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Election Security Exchange",
+  "verdict": "supplier",
+  "why": "Ready for Tuesday's election-security training and resources programme (readyfortuesday.com Programs; prior NASS read)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Encode Plus",
+  "verdict": "vendor",
+  "why": "enCodePlus: online code management, codification and zoning GIS software for cities (encodeplus.com; IIMC sponsor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "eScribe Software, Ltd.",
+  "verdict": "vendor",
+  "why": "Meeting and agenda management software for local government (IIMC Premier Diamond sponsor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "IIMC Foundation",
+  "verdict": "supplier",
+  "why": "IIMC's own charitable foundation, listed as a sponsor on the program; a foundation, not a product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "JCG",
+  "verdict": "unsure",
+  "why": "Bare acronym on IIMC program; jcgtech.com is a Florida software-consulting/staffing firm, match unconfirmed",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "MCCi Innovations",
+  "verdict": "vendor",
+  "why": "MCCi: document management and process automation for government, on the board (IIMC co-sponsor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Minutes Solutions",
+  "verdict": "supplier",
+  "why": "Professional minute-taking service (minutessolutions.com), a service not a product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "MIT Election Data/Science",
+  "verdict": "supplier",
+  "why": "MIT Election Data and Science Lab, a university research programme",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "NAGARA",
+  "verdict": "supplier",
+  "why": "National Association of Government Archives and Records Administrators, an association",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Open Gov",
+  "verdict": "vendor",
+  "why": "OpenGov: budgeting, permitting, procurement cloud software for local gov, on the board (IIMC co-sponsor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Open Meetings Tech",
+  "verdict": "unsure",
+  "why": "No website on IIMC program; openmeetingstech.com and variants did not answer; product vs service unknown",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Perdue Brandon",
+  "verdict": "supplier",
+  "why": "Perdue Brandon Fielder Collins & Mott, a law firm (delinquent tax collection)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "PolyMorphic",
+  "verdict": "vendor",
+  "why": "Likely Polimorphic (polimorphic.com): AI voice/chat and CRM for local gov incl. clerks, on the board; program spells it PolyMorphic",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Public Input",
+  "verdict": "vendor",
+  "why": "PublicInput: community engagement and public-comment platform, on the board (IIMC exhibitor list)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Ready For Tuesday",
+  "verdict": "supplier",
+  "why": "Election-readiness guides, training and assessments for election offices (readyfortuesday.com; .org refused by robots)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "SoSu.TV",
+  "verdict": "supplier",
+  "why": "Full-service video production/livestreaming company in Reno (sosu.tv); prior 3CMA read: supplier",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Televic",
+  "verdict": "vendor",
+  "why": "Council-chamber conference and voting systems with software (IIMC Premier Diamond sponsor; prior NSBA read vendor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_IIMC_2026.json",
+  "event": "IIMC 2026",
+  "name": "Voting Works",
+  "verdict": "vendor",
+  "why": "VotingWorks: open-source voting systems and audit tools for election offices, on the board",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ }
+]

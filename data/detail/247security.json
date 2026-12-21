@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2023-04-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Top 10 Webflow Template Categories",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247securityinc.com/post/top-10-webflow-template-categories"
+  },
+  {
+   "date": "2023-04-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Result Driven Webflow Templates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247securityinc.com/post/result-driven-webflow-templates"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "247Security sells video recording systems for vehicle fleets, and school bus video is the product it puts at the front of its site. Its school bus offering pairs on-vehicle cameras with cloud fleet management software. Public transit and motor coach operators are a second market listed on the site.",

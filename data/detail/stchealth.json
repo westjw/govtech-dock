@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "WHAT WE LEARNED, 2026 Edition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/12/09/what-we-learned-2026-edition/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Future of Health Data: \u201cEverything to Everyone\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/11/18/the-future-of-health-data-everything-to-everyone/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Big Thinking on Littles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/10/15/big-thinking-on-littles/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Is AI Coming for Your Job?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/08/26/is-ai-coming-for-your-job/"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "It Doesn\u2019t Need to be Hard",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/07/16/it-doesnt-need-to-be-hard/"
+  },
+  {
+   "date": "2026-04-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "You\u2019re Such an Epi",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/04/15/youre-such-an-epi/"
+  },
+  {
+   "date": "2026-02-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Go High and Go Low:",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2026/02/19/go-high-and-go-low/"
+  },
+  {
+   "date": "2021-02-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Comment on STChealth Forms Strategic Alliance to Help Businesses Return to Work After COVID-19 Disruption by Larry",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2020/06/12/stchealth-forms-strategic-alliance-to-help-businesses-return-to-work-after-covid-19-disruption/#comment-4216"
+  },
+  {
+   "date": "2020-04-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Comment on Have we passed the peak? by Omar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2020/04/17/have-we-passed-the-peak/#comment-2548"
+  },
+  {
+   "date": "2020-03-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Comment on U.S. CASES KEEP CLIMBING, BUT TESTING LAGS by Ocean",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2020/03/18/u-s-cases-keep-climbing-but-testing-lags/#comment-2457"
+  },
+  {
+   "date": "2020-03-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Comment on STChealth Assembles Coronavirus Preparedness Task Force by John Crawford",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2020/03/10/stchealth-assembles-coronavirus-preparedness-task-force/#comment-2433"
+  },
+  {
+   "date": "2020-03-07",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Comment on Covid-19 Pandemic Plan by Bradley Tritle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stchealth.com/2020/03/06/covid-19-pandemic-plan/#comment-2408"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "STChealth sells vaccine intelligence for monitoring, managing, and mobilizing immunization data. The platform connects consumers, providers, and public health, which the homepage frames as a comprehensive view of the vaccination record. Reports and dashboards carry that data, described as easy to understand and aimed at clear and quick answers.",

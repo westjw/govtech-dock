@@ -79,8 +79,14 @@ def placed(p: dict) -> tuple:
 
 
 def key_for(store: dict, cid: str) -> str | None:
-    """The stored key for a company's shortlist, whichever brief built it."""
-    for k in (f"rival:{cid}", f"rivweb:{cid}"):
+    """The stored key for a company's shortlist, whichever brief built it.
+
+    THE SOURCED ANSWER WINS. This looked for `rival:` (the roster pass, no web,
+    no sources) before `rivweb:` (the web pass, every edge fetched and its quote
+    checked), so a company with both would have been written from the unsourced
+    one the moment its web shortlist was accepted (found 2026-12-01, before the
+    first web batch landed: 129 companies had both)."""
+    for k in (f"rivweb:{cid}", f"rival:{cid}"):
         if k in store:
             return k
     return None
@@ -169,6 +175,17 @@ def resolve_add(add: dict, by_host: dict, by_name: dict | None = None) -> str | 
     return None
 
 
+def _visible(html_source: str) -> str:
+    """The text of a page as it reads, tags and entities removed, scripts and
+    styles dropped (so nothing hidden in them counts as on the page)."""
+    import html as _html
+    import re as _re
+    t = _re.sub(r"(?is)<(script|style|noscript|template)[^>]*>.*?</\1\s*>", " ", html_source or "")
+    t = _re.sub(r"(?s)<!--.*?-->", " ", t)
+    t = _re.sub(r"<[^>]+>", " ", t)
+    return _html.unescape(t)
+
+
 def verify_sources(store: dict, category: str | None, limit: int) -> int:
     """Fetch each add's source page and hold the quote against it.
 
@@ -194,10 +211,17 @@ def verify_sources(store: dict, category: str | None, limit: int) -> int:
                 a["unverified"] = f"could not fetch the source: {str(exc)[:90]}"
                 done += 1
                 continue
-            hay = agents._pf_norm(text) if hasattr(agents, "_pf_norm") else \
-                " ".join(text.split()).casefold()
-            needle = agents._pf_norm(quote) if hasattr(agents, "_pf_norm") else \
-                " ".join(quote.split()).casefold()
+            norm = agents._pf_norm if hasattr(agents, "_pf_norm") else \
+                (lambda t: " ".join((t or "").split()).casefold())
+            # THE PAGE AS A PERSON READS IT, not its HTML source. This held the quote
+            # against the normalised SOURCE, so a sentence the markup splits
+            # ("ESO Fire RMS vs. <b>RedAlert</b> Comparison Chart") was "not on the
+            # page" while sitting plainly on it: 74 of 274 real quotes were refused
+            # that way on 2026-12-01 (SourceForge, Panorama), and only quotes that
+            # happened to be unbroken in the source were passing. Scripts and styles
+            # are removed first so data hidden in them cannot stand in for the page.
+            hay = norm(_visible(text))
+            needle = norm(quote)
             if needle and needle in hay:
                 a["verified_on"] = dt.date.today().isoformat()
                 a.pop("unverified", None)
@@ -342,8 +366,19 @@ def write_accepted(store: dict, ids: list[str], by: str, why: str,
         # or the page cannot tell "nobody competes with them" from "nobody
         # has looked" - which are the two states this whole engine exists to
         # keep apart.
-        index[cid]["competitors_none_found"] = bool(
-            p.get("none_found") or not p.get("rivals"))
+        #
+        # A WEB SHORTLIST HAS NO `rivals` FIELD, so `not p.get("rivals")` was
+        # True for every one of them and a company that had just been given
+        # three sourced competitors was ALSO stamped "none found" (found
+        # 2026-12-01 reading this before the first web batch landed). A web
+        # answer is empty only when it asserted none_found AND no edge was
+        # written, resolved or awaiting.
+        if p.get("add") is not None or p.get("keep") is not None:
+            index[cid]["competitors_none_found"] = bool(
+                p.get("none_found") and not index[cid].get("competitors"))
+        else:
+            index[cid]["competitors_none_found"] = bool(
+                p.get("none_found") or not p.get("rivals"))
         p["status"] = "accepted"
         p["ruled_by"], p["ruled_on"], p["ruled_why"] = by, today, why
         wrote += 1

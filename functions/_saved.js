@@ -7,6 +7,8 @@
  * and these tombstones, so a second copy of these rules would be a second
  * place for them to drift.
  */
+import { renamePair } from "./_renamed.js";
+
 export const MAX_SAVED = 500;          // a person's shortlist, not a scrape target
 export const MAX_ID = 300;
 
@@ -75,6 +77,22 @@ function cleanOffice(o) {
 
 const when = (r) => String(r.saved_at || r.saved_on || "");
 
+/* A SAVED ROLE'S COPY OF ITS GROUP, under the name the group carries now
+ * (functions/_renamed.js). The copy was taken when the role was saved, and a
+ * sector or sub-sector renamed since would otherwise be shown, synced and
+ * exported under a name the board no longer has. Applied on the way in
+ * (cleanSaved) and on the way out of both stores, so a row stored before the
+ * rename reads right before anybody re-saves it. A category since split
+ * leaves its sector alone, which is what the group is now. */
+export function renameSaved(row, map) {
+  if (!row || typeof row !== "object" || typeof row.sector !== "string") return row;
+  const [s, c] = renamePair(row.sector, row.category, map);
+  if (s === row.sector && c === row.category) return row;
+  const out = { ...row, sector: s };
+  if (typeof c === "string" && c) out.category = c; else delete out.category;
+  return out;
+}
+
 export function cleanSaved(raw, now = Date.now(), limit = MAX_SAVED) {
   if (!Array.isArray(raw)) return [];
   const seen = new Set();
@@ -99,7 +117,7 @@ export function cleanSaved(raw, now = Date.now(), limit = MAX_SAVED) {
     const o = cleanOffice(item.office);
     if (o !== undefined) row.office = o;
     if (item.quota_carrying === true) row.quota_carrying = true;
-    out.push(row);
+    out.push(renameSaved(row));
   }
   // NEWEST KEPT at the cap, as the tombstones are: a browser holding more than
   // 500 used to send its oldest 500 and drop the rest without a word. The cut

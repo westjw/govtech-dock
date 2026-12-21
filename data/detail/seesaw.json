@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-12-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-20",
+   "headline": "Protected: Preparing for England\u2019s new national curriculum: start with the evidence you already have",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/preparing-for-new-national-curriculum-england/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Technology Students Pick Up and Put Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-connect-close-out-video/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-20",
+   "headline": "Protected: Intentional Tech for Young Learners: Why Seesaw is Focusing on \u201cCapture, Connect, and Close Out\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-connect-close-out/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Leadership Spotlight: Lake Washington School District",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/lake-washington-leadership-spotlight/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Abdul Chohan joins Seesaw as Vice President of Global Education",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://seesaw.com/blog/abdul-chohan-joins-seesaw/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Protected: Learning worth talking about: how Learners\u2019 Trust uses Seesaw across 21 schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learners-trust/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How International Schools Group Helps Students Use Arabic with Confidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/international-schools-group-arabic/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Capturing Hands-On Learning with Seesaw",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-hands-on-learning/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Learning Today, Skills for Tomorrow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learning-today-skills-for-tomorrow/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Device: Keeping the Focus on Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/beyond-the-device/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Learning Together in Iceland: Bringing Seesaw Training to K\u00f3pavogur",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/learning-together-in-iceland/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DfE Inclusion Strategy 2026: what school leaders need to know this September",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/dfe-inclusion-strategy-2026/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Seesaw is a platform that captures student learning as it happens and gives families a real-time window into the classroom. It combines assignments and portfolios built for K-6, along with literacy activities, English language development tools, and support for differentiated instruction and IEPs. It also includes premium instructional tools with standards-based reporting and AI-enhanced features intended to save teacher time.",
+   "The platform is positioned as built for districts, emphasizing student safety and privacy alongside family messaging and portfolio sharing. It integrates with common school systems such as Schoology, Canvas, Google Classroom, and Microsoft SSO. The page addresses prospective customers ranging from a single school to an entire district seeking a connected view of student learning."
+  ],
+  "quote": {
+   "text": "Seesaw is the platform that captures authentic learning as it happens and gives families a real-time window into the classroom.",
+   "url": "https://seesaw.com"
+  },
+  "sources": [
+   {
+    "url": "https://seesaw.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://seesaw.com"
+   ],
+   [
+    "https://seesaw.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

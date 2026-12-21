@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VodafoneZiggo Delivers Record 5G Site Rollouts with Sitetracker",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sitetracker.com/vodafoneziggo-delivers-record-5g-site-rollouts-with-sitetracker/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TCS becomes first Sitetracker partner enabled on Scout, taking joint agentic AI solutions to Sitetracker\u2019s largest global customers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sitetracker.com/tcs-scout-ai-partnership/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Sitetracker sells one platform for planning, building, operating, and maintaining critical infrastructure. The company describes itself as a global software company that helps organizations do that work faster and more profitably. Functions listed across the lifecycle include site management, project management, financial management, and field work management.",

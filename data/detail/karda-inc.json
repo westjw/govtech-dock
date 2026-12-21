@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2024-11-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Hidden Cost of Paperwork: Streamlining Police Documentation to Enhance Public Safety and Officer Well-being",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kardanalytics.com/the-hidden-cost-of-paperwork-streamlining-police-documentation-to-enhance-public-safety-and-officer-well-being/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "KARDA sells an AI-powered police report automation platform that turns body camera footage into court-ready reports. The platform applies natural language processing and machine learning, and it integrates with RMS and CAD systems. The home page states that reports are compatible with popular RMS and that the service is FBI CJIS compliant with end-to-end encryption.",

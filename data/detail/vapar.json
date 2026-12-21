@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "Meet the newest addition to our team: Lisa White",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vapar.co/blog/meet-the-newest-addition-to-our-team-lisa-white"
+  },
+  {
    "date": "2026-10-20",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Meet the newest addition to our team: Fiona Wu",
    "kind": "press",
@@ -10,7 +19,7 @@
    "url": "https://vapar.co/blog/meet-the-newest-addition-to-our-team-fiona-wu"
   },
   {
-   "date": "2026-05-06",
+   "date": "2025-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Expert-in-the-Loop AI for Sewer Inspections: Supporting Engineering Decisions",
@@ -19,7 +28,7 @@
    "url": "https://vapar.co/blog/expert-in-the-loop-ai-for-sewer-inspection-why-engineers-still-matter"
   },
   {
-   "date": "2026-03-16",
+   "date": "2025-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Meet the newest addition to our team: Piotr Szczepanski",
@@ -28,7 +37,7 @@
    "url": "https://vapar.co/blog/meet-the-newest-addition-to-our-team-piotr-szczepanski"
   },
   {
-   "date": "2026-02-17",
+   "date": "2025-06-12",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Proactive Sewer Pipe Maintenance for Long-Term Savings",
@@ -37,7 +46,7 @@
    "url": "https://vapar.co/blog/prevent-costly-sewer-pipe-repairs"
   },
   {
-   "date": "2026-02-17",
+   "date": "2025-05-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Exploring Manhole Inspection Technologies: From Remote Cameras to AI-Powered Condition Assessment",
@@ -46,7 +55,7 @@
    "url": "https://vapar.co/blog/manhole-inspection-technology-advancements"
   },
   {
-   "date": "2026-02-17",
+   "date": "2025-05-19",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What is Wastewater? Exploring Its Origins, Challenges, and Solutions",
@@ -98,15 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vapar.co/blog/meet-the-newest-addition-to-our-team-scotty-hunt"
-  },
-  {
-   "date": "2025-03-25",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "CCTV Pipe Inspection in Sydney: The Key to Efficient Pipe Maintenance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vapar.co/blog/cctv-pipe-inspection-sydney"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VAPAR provides AI-powered software that analyzes CCTV inspection footage of sewer and stormwater pipes to assess pipe condition and flag defects. The platform converts inspection results into repair recommendations and risk-based priorities that integrate with GIS and asset management systems. It is built for organizations that own and manage gravity pipe networks, including municipalities, cities, and utilities.",
+   "Field teams use the software to process inspections quickly instead of manually coding defects on site. Capital planning teams use it to turn inspection data into risk-based renewal programs that support funding decisions. Asset managers and consulting teams also rely on the structured condition data for long-term planning and reporting across projects."
+  ],
+  "quote": {
+   "text": "Fix your pipes before they fail",
+   "url": "https://vapar.co"
+  },
+  "sources": [
+   {
+    "url": "https://vapar.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/solutions/field-operations-maintenance",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/solutions/capital-works-rehabilitation-planning",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vapar.co/product"
+   ],
+   [
+    "https://vapar.co",
+    "https://vapar.co/solutions/capital-works-rehabilitation-planning"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

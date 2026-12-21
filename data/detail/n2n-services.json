@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "A Security Advisory for Higher Education: Your Helpdesk Is the New Front Door",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://n2nservices.com/press/helpdesk-ai-attackers-advisory"
+  },
+  {
    "date": "2026-11-08",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://n2nservices.com/press/ellucian-lightleap-expansion"
-  },
-  {
-   "date": "2025-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "El Camino College Union: AI combats enrollment fraud at ECC and other California colleges",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://n2nservices.com/press/el-camino-college-union"
   }
  ],
  "profile": {

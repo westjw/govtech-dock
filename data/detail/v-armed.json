@@ -27,5 +27,35 @@
    "kind_rule": null,
    "url": "https://www.v-armed.com/2024/03/agency-completes-upgrade-to-fully-wireless/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "V-Armed provides multi-person, custom virtual reality training simulations for law enforcement and first responders. The company is a New York-based virtual reality technology firm specializing in immersive training for law enforcement, first responders, and military applications. Its software allows departments to create custom scenarios and environments, train up to ten team members at a time, and review performance with after-action review.",
+   "V-Armed was established in 2016 as part of the Animated Storyboards Inc. group, which has experience in the 3D animation and motion capture market. As an approved vendor of the Department of Homeland Security, the company partners with police departments and government agencies to build VR training scenarios."
+  ],
+  "quote": {
+   "text": "Multi-person, custom virtual reality training simulations for law enforcement and first responders.",
+   "url": "https://www.v-armed.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.v-armed.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.v-armed.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.v-armed.com"
+   ],
+   [
+    "https://www.v-armed.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

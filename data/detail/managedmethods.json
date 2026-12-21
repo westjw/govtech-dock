@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How to Prevent Students From Bypassing School Web Filtering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/prevent-students-from-bypassing-school-web-filtering/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-20",
+   "headline": "Introducing Email Threat Intelligence: A Smarter Way to Understand Phishing Risk in K-12",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://managedmethods.com/blog/email-threat-intelligence-k12-phishing-analytics/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "In the News | ManagedMethods Wins Six Platinum Awards in the 2026 T.H.E. Journal and Campus Technology Product of the Year Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/in-the-news-award-the-journal-campus-safety-product-of-the-year-awards-2026/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "What\u2019s The Best Content Filter For Schools?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/content-filter-for-schools/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "The K\u201312 Buyer\u2019s Guide to Web Filtering and Classroom Management Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/k12-web-filtering-classroom-management-buyers-guide/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Understanding CIPA Compliance for K-12 Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/the-k-12-guide-to-cipa-compliant-content-filters/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "What K\u201312 IT Leaders Really Need From a Web Filter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/k12-web-filtering-it-leaders/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Don\u2019t Get Caught By This $400 Xbox Gift Card Scam",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/xbox-gift-card-scam/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "In the News | ManagedMethods Wins 2026 LTC Alliance Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/in-the-news-2026-ltc-alliance-award/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -8,15 +89,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/cybersecurity-models/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Introducing Email Threat Intelligence: A Smarter Way to Understand Phishing Risk in K-12",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://managedmethods.com/blog/email-threat-intelligence-k12-phishing-analytics/"
   },
   {
    "date": "2026-11-18",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/cloud-application-security-checklist/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Choosing Classroom Technology: A Friendly Guide for K\u201312 Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/how-to-evaluate-k12-edtech-tools/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "A Guide to Digital Rights and Responsibilities for Educators and Students",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/digital-rights-and-responsibilities/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "How Classroom Manager Gives Teachers More Control",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/classroom-management-tools-for-teachers/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "How Phishing Attacks Turn Into School District Data Breaches",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/how-phishing-attacks-turn-into-school-district-data-breaches/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "How to Stop an Internal Breach From Compromised Accounts\u200b & Why MFA Isn\u2019t Enough",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/stop-an-internal-breach-from-compromised-accounts-at-your-school/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-16",
-   "headline": "Phishing Incident Response for K\u201312 Schools: What to Do After You Detect an Account Takeover",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/phishing-incident-response-for-k-12-schools/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "How to Block Distracting Websites and Improve Student Focus in the Classroom",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/how-to-block-distracting-websites-in-the-classroom/"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "index-text",
-   "first_seen": "2026-10-07",
-   "headline": "In the News | Classroom Manager Wins Tech & Learning 2026 Back to School Award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/in-the-news-award-back-to-school-award-2026/"
   }
  ],
  "profile": {

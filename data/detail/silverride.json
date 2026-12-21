@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-11-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Establishes Dedicated Safety and Compliance Leadership Role, Appoints Wesley Shimek as Director",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://silverride.com/wesley-shimek/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Appoints William \u201cBill\u201d Law as Director of Paratransit Operations, East Coast",
+   "kind": "leadership",
+   "kind_rule": "as Director of",
+   "url": "https://silverride.com/william-law/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Salesforce Cofounder Dave Moellenhoff Joins SilverRide Board as Company Scales Its Technology Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/dave/"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Names Sooketoo Bhuta as Chief Product & Technology Officer",
+   "kind": "leadership",
+   "kind_rule": "as Chief",
+   "url": "https://silverride.com/sooketoo-bhuta/"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Promotes Laura Williams To Chief Of Staff",
+   "kind": "leadership",
+   "kind_rule": "Promotes",
+   "url": "https://silverride.com/laura/"
+  },
+  {
+   "date": "2026-05-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Promotes Tanya Castle to Vice President of Growth",
+   "kind": "leadership",
+   "kind_rule": "Promotes",
+   "url": "https://silverride.com/tanya/"
+  },
+  {
+   "date": "2026-05-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Expands to Pacific Northwest in Partnership with MV",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/pacific-northwest/"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ADA@35: We Reached A Milestone \u2013 Now Let\u2019s Finish What We Started",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/ada35-we-reached-a-milestone-now-lets-finish-what-we-started/"
+  },
+  {
+   "date": "2026-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Expands MV Transportation Partnership for SamTrans Redi-Wheels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/samtrans/"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide Celebrates PACE Reaching 200 Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/npa200/"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Melissa Solla Recognized by Influential Women",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/melissasolla/"
+  },
+  {
+   "date": "2026-01-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "SilverRide\u2019s 2025 in Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://silverride.com/2025review/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SilverRide runs an assisted transportation platform for older adults and people with disabilities, licensed as a Transportation Network Company in 18 states. The driver network is made up of credentialed independent contractors using their own vehicles across 35+ major metro areas.",

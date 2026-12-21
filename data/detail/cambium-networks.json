@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-15",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Univastu Acquisition of Cambium Networks\u2019 ePMP, Enterprise and cnMaestro",
    "kind": "funding",

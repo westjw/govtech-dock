@@ -108,5 +108,35 @@
    "kind_rule": "taps",
    "url": "https://theroutingcompany.com/newsroom/techcrunch-zoox"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The Routing Company builds a routing algorithm that powers on-demand fleets and reoptimizes constantly to match real-time demand. Its Pingo platform is designed to move more riders using fewer vehicles while keeping arrival times workable for passengers. The technology is also offered through licensing, with the company pointing to a license agreement with Zoox as an example of this arrangement.",
+   "Pingo is built as one platform meant to run on-demand, flex, fixed, and paratransit transit services together. Riders use Ride Pingo to book and track trips across these different transit modes in a single app. Drivers use Drive Pingo for navigation and pickup flow, while operators use Pingo OS to configure services, monitor fleets, manage call-center bookings, and generate reports."
+  ],
+  "quote": {
+   "text": "Our Pingo\u2122 platform moves more people in fewer vehicles without sacrificing ETAs.",
+   "url": "https://theroutingcompany.com"
+  },
+  "sources": [
+   {
+    "url": "https://theroutingcompany.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://theroutingcompany.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://theroutingcompany.com"
+   ],
+   [
+    "https://theroutingcompany.com/products"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

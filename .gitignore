@@ -49,6 +49,9 @@ public/
 /data/.publish_base/
 /data/publish_state.tmp
 /data/.admin.lock
+# ...and the journal's own lock (journal.journal_lock), held by every writer
+# of the live journal and its archive
+/data/.journal.lock
 
 # GATE STAMPS: "--gate has printed IN THIS CHECKOUT". Committed, they had
 # printed in every clone and worktree, so a fresh worktree's --land passed a
@@ -61,3 +64,20 @@ public/
 # Beta codes in plain text: minted by scripts/beta_codes.py for the owner only;
 # the site keeps its own copy in KV. Never in this public repository.
 data/beta_codes.jsonl
+
+# The page reader's trial output (scripts/page_reader.py --trial): an artifact
+# to read, uploaded by page-read-trial.yml, never committed - the nightly's
+# `git add -A` must not pick up a copy somebody made locally.
+/trial-results.json
+/data/page_reads.tmp
+
+# THE PRIVATE BACKUP NEVER ENTERS THIS REPOSITORY (owner, 2026-12-14: "Your
+# Mac (nightly export, never in the public repo)"). Every alert subscriber's
+# address and token, every claim, every saved role. scripts/backup_private.py
+# refuses a folder inside any git work tree; these lines are the second lock,
+# for a copy somebody drags in by hand. Every file it writes ends in one of
+# these (check_a_private_backup_cannot_be_committed).
+sledjobs-private-backup/
+.sledjobs-private-backup
+*.private.json
+*.private.sql

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Earning government\u2019s trust starts with listening, PayIt CEO says",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://payitgov.com/news/earning-governments-trust-starts-with-listening-payit-ceo-says/"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "index-text",
    "first_seen": "2026-10-28",
@@ -98,15 +107,40 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/blog/digital-government-discovery-in-the-ai-era/"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "time",
-   "first_seen": "2026-09-11",
-   "headline": "How investing in the resident experience enables digital government automation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://payitgov.com/blog/how-investing-in-the-resident-experience-enables-digital-government-automation/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "PayIt is a customer experience and payments platform for state and local government. Agencies use it to bring services online, reduce manual work, and collect revenue faster, all through a single resident profile that works across agencies and jurisdictions. The platform supports property tax, utilities, courts, tickets and fines, motor vehicle services, and outdoors licensing transactions.",
+   "On the solutions page, PayIt covers courts, tickets and fines, property tax, motor vehicle services, conservation licensing, utility bill payment, licenses and permits, and tolling. The platform is described as highly configurable so it can be used for virtually any type of interaction regardless of how complex an agency's business rules are."
+  ],
+  "quote": {
+   "text": "PayIt is a customer experience and payments platform for state and local government.",
+   "url": "https://www.payitgov.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.payitgov.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.payitgov.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.payitgov.com/our-story/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.payitgov.com"
+   ],
+   [
+    "https://www.payitgov.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

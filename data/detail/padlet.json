@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Padlet offers boards as a way to collect, organize, and share thoughts. The company also offers sandboxes, described as digital canvases for whiteboards, lessons, and activities. The product is positioned broadly as visual collaboration for creative work and education, rather than being tied to one specific sector on this page.",
+   "The homepage states the product is used by a large number of people worldwide, though it does not specify who those users are or whether they are individuals, schools, or organizations. The site allows free sign up, and also offers a path to request pricing for larger deployments."
+  ],
+  "quote": {
+   "text": "Visual collaboration for creative work and education",
+   "url": "https://padlet.com"
+  },
+  "sources": [
+   {
+    "url": "https://padlet.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.padlet.com/about/apps",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://padlet.com"
+   ],
+   [
+    "https://padlet.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

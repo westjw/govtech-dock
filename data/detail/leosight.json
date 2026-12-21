@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "LeoSight and Skydio Integrate Autonomous Drone Intelligence to Strengthen Public Safety Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.leosight.com/newsroom/leosight-skydio-integrate-autonomous-drone-intelligence"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/fire-tornado-agencies-coordinate-reponse-in-real-time"
-  },
-  {
-   "date": "2026-03-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "New Funding Available for Public Safety Technology, Drones, and Real-Time Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.leosight.com/blog/doj-fy25-edward-byrne-memorial-justice-grant-program"
   }
  ],
  "profile": {

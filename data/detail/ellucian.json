@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Artificial Intelligence, Migration and Modernization, Student Information Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/what-student-information-system-higher-ed"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Heroes of Higher Ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/heroes-higher-ed-tom-kruse-loras-college"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Institutional Success Through a Central Workspace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/institutional-success-through-central-workspace"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Student Success and Retention, Thought Leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/student-retention-institutional-transformation"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Artificial Intelligence, Thought Leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/before-you-buy-ai-for-higher-education-12-questions-every-institution-should-ask"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "How Institutions Use Engagement Scoring to Strengthen Alumni Connections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/universities-strengthen-alumni-connections-engagement-scoring"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Artificial Intelligence, Business Operations and Efficiency, Financial Management, Human Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/understanding-erp-systems-edtech"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-11-26",
+   "headline": "Business Operations and Efficiency, Partners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/ellucian-marketplace-pre-built-integrations-higher-ed"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/fighting-every-student-dr-darla-keel"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Artificial Intelligence, Data Security and Privacy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/cybersecurity-awareness-month-key-insights-universities"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Shifting Mindsets: Turning Internal Roadblocks Into Academic Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/overcoming-barriers-academic-success"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Ellucian Student Named Best SaaS Product for Education in 2026 SaaS Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/newsroom/ellucian-student-named-best-saas-product-education-2026-saas-awards"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Artificial Intelligence, Business Operations and Efficiency, Change Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/aligning-people-platforms-ai-change-higher-education"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "How I Found the Motivation to Keep Going in My Studies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/finding-motivation-and-resilience-student"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Artificial Intelligence, Student Information Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/introducing-2026-product-innovation-update"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What the ED\u2013DOL Interagency Agreement Means for Institutional Leaders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/ed-dol-interagency-agreement-higher-education"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Heroes of Higher Ed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/joe-bradley-carroll-community-college-student-success"
   }
  ],
  "profile": {

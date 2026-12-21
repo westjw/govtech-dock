@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Canibuild Partners with Carahsoft to Help U.S. Government Agencies Accelerate Permitting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canibuild.com/en-us/resources/insights/canibuild-carahsoft-partnership-government-permitting/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Pre-Approved ADU and Home Plans: 7 Lessons from LA County on Building a Program Residents Actually Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canibuild.com/en-us/resources/insights/pre-approved-adu-plans-lessons-from-la-county/"
+  },
+  {
    "date": "2026-10-19",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "Quoting Software for Builders: How ADU Builder Superior Granny Flats Cut Quote Times From 2 Hours to Under 30 Minutes",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "time",
+   "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "How Canibuild's Same-Day Zoning Check Is Cutting Into LA County's Wildfire Rebuild Permitting Backlog",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-08-20",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Construction Estimating Software: What It Is, How It Works, and How to Choose the Right One",
    "kind": "press",
@@ -47,7 +65,7 @@
   },
   {
    "date": "2026-05-20",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "From Software as a Service to Service as a Software in Construction",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-04-09",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Canibuild Builder Productivity 2025",
    "kind": "press",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-04-09",
-   "date_source": "card-date",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "AI Instantly Checks Site and Unlocks 195+ Rebuild Options for LA Families",
    "kind": "press",
@@ -89,24 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://canibuild.com/en-us/resources/insights/site-feasibility-software-2026-construction-landscape/"
-  },
-  {
-   "date": "2026-03-24",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Home Building Software That Scaled Murphy Builders for Hypergrowth | Canibuild",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://canibuild.com/en-us/resources/insights/home-building-software-murphy-builders/"
-  },
-  {
-   "date": "2025-11-18",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "HOA Management Check for Builders: New Canibuild Addon to Avoid HOA Surprises",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://canibuild.com/en-us/resources/insights/hoa-management-check-for-builders/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Canibuild offers an AI planning intelligence platform that assesses whether a residential site can support a planned construction project. The platform includes SiteCheck, which gives instant, parcel-specific insights into zoning, setbacks, overlays, and buildability so teams can price and quote faster. It also includes ShowLot, a digital showroom that helps website visitors match their property to compatible home designs and turns them into qualified sales inquiries, and InstaDocs, which generates submission-ready documentation such as CAD files and architectural drawing packs.",
+   "These tools are built for builders and contractors across several project types, including home builders, ADU and backyard unit builders, pool builders, and shed and garage builders. For home builders, the platform supports checking lot feasibility, placing house designs to scale, and producing a site plan and quote in a single meeting. For pool builders, it supports testing pool sizes against easements, slope, and boundary clearances before a site visit is scheduled."
+  ],
+  "quote": {
+   "text": "Everything you need to answer \u201cCan we build here?\u201d",
+   "url": "https://canibuild.com/en-us/"
+  },
+  "sources": [
+   {
+    "url": "https://canibuild.com/en-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/sitecheck/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/showlot/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://canibuild.com/en-us/products/sitecheck/",
+    "https://canibuild.com/en-us/products/showlot/"
+   ],
+   [
+    "https://canibuild.com/en-us/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

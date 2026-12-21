@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-03-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-20",
+   "headline": "LGR\u2019s four phases of financial alignment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.civica.com/en-us/insights/lgr-four-phases-of-financial-alignment/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Civica makes software that public bodies use to deliver critical services to citizens around the world. It says over 6,000 public bodies use that software to help provide critical services to over 100 million citizens.",

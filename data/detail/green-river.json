@@ -1,0 +1,70 @@
+{
+ "news": [
+  {
+   "date": "2024-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Green River is Now 100% Employee Owned\u200b",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://greenriver.com/green-river-is-now-100-employee-owned/"
+  },
+  {
+   "date": "2023-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Education Resource Strategies (ERS)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://greenriver.com/education-resource-strategies-ers/"
+  },
+  {
+   "date": "2023-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Reach Out and Read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://greenriver.com/reach-out-and-read/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Green River builds and sustains software and data systems for mission-driven organizations, spanning application development, data engineering, systems design, secure hosting, and ongoing stewardship. Their solutions span custom software development, data pipelines and warehousing, analytics and dashboards, security and compliance, systems integration, and strategic technology advising. One product area, developed with homeless service organizations, is Open Path, which supports coordination and outcome tracking to help agencies secure stable housing.",
+   "Green River partners with government, nonprofit, and social-impact organizations to architect and sustain these systems."
+  ],
+  "quote": {
+   "text": "We build custom software for ending homelessness.",
+   "url": "https://greenriver.com"
+  },
+  "sources": [
+   {
+    "url": "https://greenriver.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://greenriver.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://greenriver.com/portfolio/clients/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://greenriver.com/company/blog/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://greenriver.com",
+    "https://greenriver.com/solutions/"
+   ],
+   [
+    "https://greenriver.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

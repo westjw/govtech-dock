@@ -13,7 +13,32 @@
    "xlsx": {
     "head": "C0392B",
     "band": "FDEDEC"
-   }
+   },
+   "buyer_words": [
+    "public safety",
+    "police",
+    "law enforcement",
+    "sheriff",
+    "first responder",
+    "firefighter",
+    "fire department",
+    "fire service",
+    "fire rescue",
+    "fire and EMS",
+    "EMS",
+    "emergency medical services",
+    "911",
+    "9-1-1",
+    "PSAP",
+    "emergency communications",
+    "emergency dispatch",
+    "emergency management",
+    "department of corrections",
+    "departments of corrections",
+    "correctional",
+    "jail",
+    "detention center"
+   ]
   },
   {
    "name": "Public Works",
@@ -27,7 +52,29 @@
    "xlsx": {
     "head": "1F618D",
     "band": "EBF5FB"
-   }
+   },
+   "buyer_words": [
+    "public works",
+    "water utility",
+    "water utilities",
+    "wastewater",
+    "stormwater",
+    "water and sewer",
+    "drinking water",
+    "solid waste",
+    "sanitation",
+    "street maintenance",
+    "department of transportation",
+    "departments of transportation",
+    "state DOT",
+    "traffic engineering",
+    "traffic engineer",
+    "city engineer",
+    "county engineer",
+    "municipal fleet",
+    "government fleet",
+    "public fleet"
+   ]
   },
   {
    "name": "General Gov",
@@ -49,7 +96,44 @@
    "xlsx": {
     "head": "1E8449",
     "band": "E9F7EF"
-   }
+   },
+   "buyer_words": [
+    "local government",
+    "municipal government",
+    "city government",
+    "county government",
+    "state government",
+    "cities and counties",
+    "municipalities",
+    "city hall",
+    "city manager",
+    "county administrator",
+    "city clerk",
+    "county clerk",
+    "municipal finance",
+    "city finance",
+    "government finance",
+    "government procurement office",
+    "public procurement office",
+    "municipal procurement",
+    "government purchasing",
+    "municipal purchasing",
+    "election officials",
+    "election administrators",
+    "elections office",
+    "voter registration",
+    "public library",
+    "public libraries",
+    "librarian",
+    "permitting",
+    "building department",
+    "code enforcement",
+    "business licensing",
+    "cemetery",
+    "cemeteries",
+    "animal shelter",
+    "animal services"
+   ]
   },
   {
    "name": "Parks & Rec",
@@ -72,7 +156,26 @@
    "xlsx": {
     "head": "CA6F1E",
     "band": "FDF2E9"
-   }
+   },
+   "buyer_words": [
+    "parks and recreation",
+    "parks and rec",
+    "park district",
+    "parks department",
+    "recreation department",
+    "recreation center",
+    "community center",
+    "state parks",
+    "city parks",
+    "public parks",
+    "youth sports",
+    "aquatics",
+    "campground",
+    "outdoor recreation",
+    "destination marketing",
+    "tourism",
+    "visitors bureau"
+   ]
   },
   {
    "name": "K-12 Schools",
@@ -85,7 +188,27 @@
    "xlsx": {
     "head": "6C3483",
     "band": "F4ECF7"
-   }
+   },
+   "buyer_words": [
+    "K-12",
+    "K12",
+    "school district",
+    "public schools",
+    "school system",
+    "school superintendent",
+    "district superintendent",
+    "superintendent of schools",
+    "assistant superintendent",
+    "deputy superintendent",
+    "school board",
+    "school bus",
+    "school buses",
+    "student transportation",
+    "pupil transportation",
+    "charter schools",
+    "primary and secondary schools",
+    "teachers"
+   ]
   },
   {
    "name": "Transit & Parking",
@@ -100,7 +223,32 @@
    "xlsx": {
     "head": "148F77",
     "band": "E8F8F5"
-   }
+   },
+   "buyer_words": [
+    "public transit",
+    "transit agency",
+    "transit agencies",
+    "transit authority",
+    "transit authorities",
+    "transit system",
+    "transit operator",
+    "transit riders",
+    "public transportation",
+    "paratransit",
+    "microtransit",
+    "bus rapid transit",
+    "light rail",
+    "commuter rail",
+    "parking enforcement",
+    "parking authority",
+    "parking authorities",
+    "parking operator",
+    "parking management",
+    "municipal parking",
+    "on-street parking",
+    "curb management",
+    "micromobility"
+   ]
   },
   {
    "name": "Utilities & Energy",
@@ -114,7 +262,23 @@
    "xlsx": {
     "head": "B7950B",
     "band": "FEF9E7"
-   }
+   },
+   "buyer_words": [
+    "electric utility",
+    "electric utilities",
+    "public utility",
+    "public utilities",
+    "municipal utility",
+    "municipal utilities",
+    "gas utility",
+    "gas utilities",
+    "utility companies",
+    "investor-owned utilities",
+    "electric cooperative",
+    "electric co-op",
+    "public power",
+    "grid operator"
+   ]
   },
   {
    "name": "Airports & Aviation",
@@ -128,7 +292,13 @@
    "xlsx": {
     "head": "5B2C6F",
     "band": "F3EAF7"
-   }
+   },
+   "buyer_words": [
+    "airport",
+    "aviation",
+    "airport authority",
+    "airport authorities"
+   ]
   },
   {
    "name": "Courts & Justice",
@@ -141,7 +311,33 @@
    "xlsx": {
     "head": "884EA0",
     "band": "F5EEF8"
-   }
+   },
+   "buyer_words": [
+    "courts",
+    "court system",
+    "courtroom",
+    "trial court",
+    "state court",
+    "judicial",
+    "judiciary",
+    "judges",
+    "prosecutor",
+    "prosecuting attorney",
+    "district attorney",
+    "public defender",
+    "probation",
+    "parole",
+    "pretrial",
+    "criminal justice",
+    "justice agencies",
+    "justice system",
+    "clerk of court",
+    "clerks of court",
+    "legal aid",
+    "court administrator",
+    "court clerk",
+    "court case management"
+   ]
   },
   {
    "name": "Health & Human Services",
@@ -158,7 +354,28 @@
    "xlsx": {
     "head": "117A65",
     "band": "E8F6F3"
-   }
+   },
+   "buyer_words": [
+    "health and human services",
+    "human services",
+    "social services",
+    "child welfare",
+    "child support",
+    "Medicaid",
+    "SNAP",
+    "WIC",
+    "TANF",
+    "public health",
+    "health department",
+    "behavioral health",
+    "caseworker",
+    "case worker",
+    "foster care",
+    "unemployment insurance",
+    "workforce development",
+    "aging services",
+    "family services"
+   ]
   },
   {
    "name": "Higher Education",
@@ -171,7 +388,23 @@
    "xlsx": {
     "head": "2471A3",
     "band": "EAF2F8"
-   }
+   },
+   "buyer_words": [
+    "higher education",
+    "higher ed",
+    "universities",
+    "colleges and universities",
+    "community college",
+    "university system",
+    "public universities",
+    "institutions of higher education",
+    "registrar's office",
+    "university registrar",
+    "college registrar",
+    "admissions office",
+    "financial aid office",
+    "campus safety"
+   ]
   },
   {
    "name": "Housing & Community Dev",
@@ -183,7 +416,26 @@
    "xlsx": {
     "head": "A04000",
     "band": "FBEEE6"
-   }
+   },
+   "buyer_words": [
+    "housing authority",
+    "housing authorities",
+    "public housing",
+    "affordable housing",
+    "housing agencies",
+    "community development",
+    "economic development",
+    "planning department",
+    "urban planning",
+    "city planner",
+    "land use",
+    "zoning",
+    "code enforcement",
+    "building department",
+    "permitting",
+    "HUD",
+    "CDBG"
+   ]
   }
  ],
  "tags": {
@@ -202,5 +454,6 @@
    "federal": "federal agencies. OUT OF SCOPE for this board and unassigned on every record: nothing in this dataset establishes it, and solesourcejobs.com is becoming the federal board.",
    "private": "commercial buyers alongside government. Unassignable today: `names_other_buyers` is null on all 366 answered records, so there is no evidence to read it off."
   }
- }
+ },
+ "renamed": {}
 }

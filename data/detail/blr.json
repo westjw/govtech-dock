@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BLR provides compliance expertise, operational tools, and training courses for HR and EHS teams through a single provider. Its products include EHS Hero, a compliance content and management tool covering auditing, incident tracking, and training, and HR Hero, a compliance and HR resource platform delivering attorney-reviewed policies and tools. TrainingToday delivers eLearning for HR, EHS, and soft skills development, along with a custom-branded learning management system offering learning paths and reporting.",
+   "On the EHS management page, the company describes software that centralizes safety data, tracks incidents and near misses, and automates OSHA 300 and 301 forms. BLR also offers to white-label its compliance solutions for professional associations, insurance providers, HR and safety consultants, HR technology companies, and PEOs."
+  ],
+  "quote": {
+   "text": "Safety management. Simplified compliance. Stronger teams.",
+   "url": "https://blr.com/solutions/ehs-management/"
+  },
+  "sources": [
+   {
+    "url": "https://blr.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://blr.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://blr.com/solutions/ehs-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://blr.com/solutions/ehs-management/audits-and-inspections/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://blr.com/",
+    "https://blr.com/solutions/"
+   ],
+   [
+    "https://blr.com/solutions/ehs-management/",
+    "https://blr.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ZENNER USA designs and manufactures metering products for the water and gas industry, including meter reading systems and submetering products. The company manufactures residential ultrasonic meters, positive displacement meters, commercial ultrasonic meters, and turbine meters and strainers in bronze and cast iron. Its product lines also include fire hydrant meters, hydrant gate valves, remote readers, electronic registers, and cellular registers for automated meter reading.",
+   "ZENNER USA operates U.S. production facilities in Huntsville, TX, and Banning, CA, allowing products to meet Buy America standards. The company serves utilities that account for and bill water usage, positioning its technology to meet precision needs across the water and gas sectors."
+  ],
+  "quote": {
+   "text": "ZENNER USA is the only manufacturer committed to matching meter technology for all North American conditions.",
+   "url": "https://www.zennerusa.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://zennerusa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zennerusa.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zennerusa.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.zennerusa.com/about",
+    "https://www.zennerusa.com/products"
+   ],
+   [
+    "https://www.zennerusa.com/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

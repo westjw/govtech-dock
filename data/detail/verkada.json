@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Verkada\u2019s latest research reveals nearly 30% of Americans have avoided a healthcare facility over safety concerns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verkada.com/blog/verkadas-latest-research-reveals-nearly-30-of-americans-have-avoided-a-healthcare-facility-over-safety-concerns/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Celebrating Verkada's 2026 Safety Champions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verkada.com/blog/celebrating-verkadas-2026-safety-champions/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "Engineering for an 80,000-Seat Arena: How We Tuned Verkada\u2019s Video Pipeline for an NFL Stadium",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verkada.com/blog/tuning-video-pipeline-for-an-nfl-stadium/"
+  },
+  {
    "date": "2026-11-04",
    "date_source": "index-text",
    "first_seen": "2026-11-04",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verkada.com/blog/open-platform-updates-september-2026/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Introducing the AW33 Wireless Access Controller",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.verkada.com/blog/introducing-the-aw33-wireless-access-controller/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Announcing the Upcoming Thermal Camera Series",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verkada.com/blog/thermal-camera-series/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Introducing Maps: Spatial Awareness Across Your Physical Sites",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.verkada.com/blog/introducing-maps-in-command/"
   }
  ],
  "profile": {

@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-06-30",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "\u201cIt gives people a safety net\u201d \u2013 a care coordinator\u2019s experience of rolling out CareLoop",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/careloop-in-the-nhs"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "How the US is rethinking support for people living with psychosis",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/living-with-psychosis-us"
+  },
+  {
+   "date": "2026-06-11",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "A seat at the table: lived experience as expertise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/a-seat-at-the-table-lived-experience-as-expertise"
+  },
+  {
+   "date": "2026-05-15",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "CareLoop Health partners with Ohio State University Wexner Medical Center to launch major US study for first-episode psychosis relapse prevention",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://careloop.health/blog/ohio-state-university-partnership"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "Person to person: peer support in digital health adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/person-to-person-peer-support-in-digital-health-adoption"
+  },
+  {
+   "date": "2026-03-05",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "The future of peer support in the NHS: relieving pressure on overstretched clinicians",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/peer-support-in-the-nhs"
+  },
+  {
+   "date": "2026-01-27",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "Two new advocacy organisation partnerships launched to strengthen user involvement",
+   "kind": "product",
+   "kind_rule": "launched",
+   "url": "https://careloop.health/blog/partnerships-user-involvement"
+  },
+  {
+   "date": "2026-01-21",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "How CareLoop will positively impact health inequalities in severe mental illness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/health-inequalities-in-mental-illness"
+  },
+  {
+   "date": "2025-11-13",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "An interview with Professor Richard Drake: The role of CareLoop in the past and in the future",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/professor-richard-drake-the-role-of-careloop-in-the-past-and-in-the-future"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "time",
+   "first_seen": "2026-12-18",
+   "headline": "How CareLoop can complement clinical care: a carer perspective",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://careloop.health/blog/anita-stephen-the-carer-perspective"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CareLoop Health sells a real-time monitoring and relapse prevention tool for people living with severe mental illness. The company describes a platform that integrates P4 medicine: predictive, preventative, personalised, and participatory.",

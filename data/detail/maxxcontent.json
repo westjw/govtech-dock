@@ -1,0 +1,84 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Learning Management System Security Checklist for Corrections: 10 Questions to Ask Before You Sign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maxxcontent.com/post/learning-management-system-security-checklist-for-corrections-10-questions-to-ask-before-you-sign"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Build What Can Stand: A Different Look at Reentry Readiness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maxxcontent.com/post/build-what-can-stand-a-different-look-at-reentry-readiness"
+  },
+  {
+   "date": "2026-05-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Now Available Only on MaxxLMS",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://www.maxxcontent.com/post/now-available-only-on-maxxlms"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Workforce Development for Incarcerated Persons Will Change Your Talent Pipeline",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maxxcontent.com/post/why-workforce-development-for-incarcerated-persons-will-change-your-talent-pipeline"
+  },
+  {
+   "date": "2026-02-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Digital Skills Training Is the Missing Piece in Your Reentry Education Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maxxcontent.com/post/why-digital-skills-training-is-the-missing-piece-in-your-reentry-education-strategy"
+  },
+  {
+   "date": "2025-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Ultimate Guide to Cognitive Behavioral Therapy in Corrections: A Pathway to Reduce Recidivism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.maxxcontent.com/post/the-ultimate-guide-to-cognitive-behavioral-therapy-in-corrections-a-pathway-to-reduce-recidivism"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "MaxxContent delivers digital educational resources that aid in reducing recidivism and promoting successful re-entry. The company provides an array of educational and self-improvement digital courses on its secure LMS to improve the lives of students of all ages involved in the justice system, including jails, prisons, probation and re-entry. At no cost to the justice-involved learner or their families, it provides self-improvement and rehabilitative digital courses such as CRI, SkillSoft, 2nd Opportunity and i-Pathways.",
+   "Users of MaxxLMS, both admins and students, can access the system with Single Sign On capabilities and secure hosting on GovCloud. The system motivates students with completion certificates and badges as part of its design for facility administrators and learners."
+  ],
+  "quote": {
+   "text": "MaxxContent provides an array of educational and self-improvement digital courses on our secure LMS to improve the lives of students of all ages involved in the justice system, including: jails, prisons, probation and re-entry.",
+   "url": "https://www.maxxcontent.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.maxxcontent.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.maxxcontent.com/"
+   ],
+   [
+    "https://www.maxxcontent.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nuvve Launches Astrea, a Standalone Company Built to Help Co-ops and Municipal Utilities Forecast Up to Two Weeks In Advance",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://nuvve.com/nuvve-launches-astrea-standalone-company-built-help-co-ops-and/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nuvve Launches AI-Powered Forecasting Platform to Optimize Battery Value and Grid Resiliency",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://nuvve.com/nuvve-launches-ai-powered-forecasting-platform-optimize-battery/"
+  },
+  {
+   "date": "2026-05-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NUVVE JAPAN Appoints Shigeki Mori, Former THECOO CFO, as Executive Officer of Finance",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://nuvve.com/nuvve-japan-appoints-shigeki-mori-former-thecoo-cfo-executive/"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Socorro Awarded State Funding for Grid Modernization Project in Partnership with Socorro Electric Cooperative and Nuvve",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nuvve.com/city-socorro-awarded-state-funding-grid-modernization-project/"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "NUVVE JAPAN Secures Second Milestone Payment for Mino BESS Project; Construction Progressing on Schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nuvve.com/nuvve-japan-secures-second-milestone-payment-mino-bess-project/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Nuvve Announces Third European BESS Project in Weeks, Crossing 150 MW of Combined Capacity Under OMNIA Global Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nuvve.com/nuvve-announces-third-european-bess-project-weeks-crossing-150/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Nuvve sells battery energy storage, energy hubs that combine batteries and electric vehicle charging with solar panels, and vehicle-to-grid smart charging. The home page describes the company as one that powers the future of flexible energy by turning buildings, batteries, and even electric vehicles (EV) into dynamic grid resources. Products and services listed in the site navigation include energy management, batteries and V2G, fleet charging management, chargers, procurement, and funding and financing.",

@@ -1,0 +1,133 @@
+{
+ "news": [
+  {
+   "date": "2026-09-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "A Near-Miss Number That Didn't Add Up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/blog/a-near-miss-number-that-didn-t-add-up"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Roads That Get Better With Age",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/blog/roads-that-get-better-with-age"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Commsignia Unveils New Era of Roadway Intelligence at ITS America 2026: Bridging the Data Gap Between Automakers and Smart Cities",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://commsignia.com/news/commsignia-evolves"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Commsignia Trust Engine Unlocks System-Level Roadway Intelligence for Road Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/news/commsignia-trust-engine"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Commsignia Accelerates Automotive V2X Adoption with Production-Proven Hybrid Connectivity at ITS America 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/news/commsignia-accelerates-automotive-v2x-adoption-with-production-proven-hybrid-connectivity-at-its-america-2026"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Commsignia Unveils Emergency Safety Suite at ITS America to Slash Response Times and Protect First Responders",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://commsignia.com/news/commsignia-unveils-emergency-safety-suite-at-its-america-to-slash-response-times-and-protect-first-responders"
+  },
+  {
+   "date": "2026-03-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Calculating the ROI of Transit Signal Priority",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/blog/calculating-the-roi-of-transit-signal-priority"
+  },
+  {
+   "date": "2025-11-27",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Commsignia achieves BABA compliance: V2X hardware accelerates connected infrastructure deployment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/news/commsignia-achieves-baba-compliance-us-made-v2x-hardware-accelerates-connected-infrastructure-deployment"
+  },
+  {
+   "date": "2025-11-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "New report: Intersection fatalities persist due to disconnected technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/news/new-report-intersection-fatalities-persist-due-to-disconnected-technologies"
+  },
+  {
+   "date": "2024-07-24",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Innovation on the road - if done right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://commsignia.com/blog/innovation-on-the-road-if-done-right"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Commsignia builds a platform for roadway intelligence that connects road users and road operators through V2X and cloud connectivity. Its Roadway Intelligence Suite fuses sensor, camera, and V2X data into one operational picture delivered through the Commsignia Portal. The company also sells a V2X Roadside Unit, an edge computing device, along with software to configure, monitor and manage those units and other ITS equipment.",
+   "The Emergency Safety Suite fuses V2X with cloud network intelligence to grant coordinated signal priority across transit corridors for emergency vehicles. It also broadcasts digital alerts to civilian dashboards to prompt drivers to clear lanes and warns crews of hidden hazards before they are visible."
+  ],
+  "quote": {
+   "text": "One Screen. One Truth. Zero Blind Spots.",
+   "url": "https://commsignia.com/"
+  },
+  "sources": [
+   {
+    "url": "https://commsignia.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/roadway-intelligence-suite",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/emergency-safety-suite",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/fleet-suite",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://commsignia.com/",
+    "https://commsignia.com/solutions/roadway-intelligence-suite"
+   ],
+   [
+    "https://commsignia.com/solutions/emergency-safety-suite"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

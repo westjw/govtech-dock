@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "E-Ring offers Capture Connect, a technology built on the Capture platform that unifies local government services for citizens. The suite includes a digital assistant offering both a website chat option and a phone option so residents can access information and complete tasks through their preferred medium. Connect centralizes local government interactions into a single interface so citizens do not need to navigate multiple websites.",
+   "E-Ring also provides a web-based CAMA system that consolidates CAMA data, GIS, deeds, images, and documents into one platform. Additional products include Billings & Collections, a property tax administration system, and Permits & Inspections, which manages the permitting process and generates related documents online. The company also lists a system integrating maps and assessment data to manage liens and a case management system incorporating document management, GIS, and permits and inspections."
+  ],
+  "quote": {
+   "text": "For any local government website",
+   "url": "https://www.ering-cad.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ering-cad.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ering-cad.com/"
+   ],
+   [
+    "https://www.ering-cad.com/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

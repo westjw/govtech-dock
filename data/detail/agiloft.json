@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Agiloft Earns \"A\" Grade and Positive Outlook from MGI Research, Citing Above-Market Growth and Healthcare Strength",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://agiloft.com/news/agiloft-earns-a-grade-and-positive-outlook-from-mgi-research"
+  },
+  {
+   "date": "2026-12-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Advantage is in Your Contracts: What a US Open Championship Taught Us About Enterprise Agility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/what-a-us-open-championship-taught-us-about-enterprise-agility"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-08",
+   "headline": "Agiloft Named to Inc.\u2019s 2026 Best in Business List in Best AI Implementation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://agiloft.com/news/agiloft-named-to-inc-2026-best-in-business-list"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "You Negotiated the Contract Value. Who's Making Sure You Actually Get It?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/you-negotiated-the-contract-value-make-sure-you-actually-get-it"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-03",
+   "headline": "Agiloft Named a Leader in IDC MarketScape for Worldwide Contract Life-Cycle Management Software for Corporate Legal 2026-2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://agiloft.com/news/agiloft-named-a-leader-in-idc-marketscape-2026-2027"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -62,51 +107,6 @@
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://agiloft.com/news/agiloft-appoints-jeff-romano-as-cco"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-27",
-   "headline": "Agiloft Announces 2026 Pacesetter Award Winners Unleashing Contract Data to Drive Enterprise Value",
-   "kind": "contract",
-   "kind_rule": "Award Winners Unleashing Contract",
-   "url": "https://agiloft.com/news/2026-pacesetter-award-winners"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-29",
-   "headline": "Agiloft Named Contributing Partner in PwC Global Digital Procurement Survey Report Marking CLM's Rise as a Standalone Investment Priority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://agiloft.com/news/agiloft-named-contributing-partner-in-pwc-survey-report"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Introducing Agiloft Astra: AI Powered Contract Intelligence, Now for Everyone",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://agiloft.com/blog/introducing-astra-ai-powered-contract-intelligence"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Transforming contract review at NetApp with Agiloft Astra",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://agiloft.com/blog/transforming-contract-review-at-netapp-with-astra"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Introducing Agiloft Astra: AI Powered Contract Intelligence, Now for Everyone",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://agiloft.com/posts/introducing-astra-ai-powered-contract-intelligence"
   }
  ],
  "profile": {

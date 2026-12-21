@@ -114,6 +114,7 @@ jobs:
 
       - name: Read each company's own site in a browser
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           PART: ${{ matrix.part }}
           PARTS: ${{ strategy.job-total }}
           BUDGET: ${{ inputs.budget }}

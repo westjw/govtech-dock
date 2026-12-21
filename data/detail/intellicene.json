@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What We Heard from Security Teams in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellicene.com/blog/what-we-heard-from-security-teams-in-2026/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "What Does a More Connected Security Operation Look Like?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellicene.com/blog/what-does-a-more-connected-security-operation-look-like/"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "index-text",
    "first_seen": "2026-11-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://intellicene.com/blog/headed-to-isc-west-heres-what-to-expect-from-intellicene/"
-  },
-  {
-   "date": "2026-02-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Moment Between Alert and Action",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intellicene.com/blog/the-moment-between-alert-and-action/"
-  },
-  {
-   "date": "2026-01-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "For Casinos, Security Isn\u2019t A Game",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intellicene.com/blog/for-casinos-security-isnt-a-game/"
   }
  ],
  "profile": {

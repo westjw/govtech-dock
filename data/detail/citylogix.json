@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-01-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CRH Ventures partners with Citylogix to accelerate digital transformation in road infrastructure management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://citylogix.com/crh-ventures-partners-with-citylogix-to-accelerate-digital-transformation-in-road-infrastructure-management/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Citylogix sells municipal asset and work order management software, pitched at communities of every size. It also collects the data that feeds the software, driving streets with LiDAR and 360-degree imaging to map road conditions and right-of-way assets.",

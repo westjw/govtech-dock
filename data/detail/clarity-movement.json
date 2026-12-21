@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-03",
    "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Best solar-powered air quality sensors for outdoor use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clarity.io/blog/best-solar-powered-air-quality-sensors-for-outdoor-use"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Air quality monitoring subscription services: Cost vs. buying air monitoring equipment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clarity.io/blog/air-quality-monitoring-subscription-services-cost-vs-buying-air-monitoring-equipment"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Multi-pollutant and air toxics monitoring: Measuring many pollutants at once",
    "kind": "press",
@@ -89,24 +107,41 @@
    "kind": "product",
    "kind_rule": "update",
    "url": "https://www.clarity.io/blog/webinar-recap-built-for-fire-season-wildfire-smoke-monitoring-product-update"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "The economic benefits of climate and clean air action: A new report by UNEP and CCAC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clarity.io/blog/the-economic-benefits-of-climate-and-clean-air-action-a-new-report-by-unep-and-ccac"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Methane monitoring 101: How to detect, measure, and mitigate emissions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clarity.io/blog/methane-monitoring-101-how-to-detect-measure-and-mitigate-emissions"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Clarity provides an air quality monitoring system combining solar-powered sensing hardware, cloud-based software, and expert air quality support. The Node-S is the flagship outdoor monitor, delivering calibrated PM2.5 and NO2 data using solar power and cellular connectivity so it can run without external power or Wi-Fi.",
+   "Clarity also sells Add-On Modules, including a Dust Module for PM10, a Wind & Met Module for wind speed and direction, and a Black Carbon Module, that plug into the Node-S system. Measurements upload to a cloud platform for data transmission, storage, processing, and a dashboard for visualization and sensor network management."
+  ],
+  "quote": {
+   "text": "A truly self-sufficient IoT air quality monitoring system with solar harvesting, internal battery, and global cellular communications",
+   "url": "https://www.clarity.io/products/clarity-node-s"
+  },
+  "sources": [
+   {
+    "url": "https://www.clarity.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.clarity.io/products/clarity-node-s",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.clarity.io/products/clarity-wind-module",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.clarity.io/"
+   ],
+   [
+    "https://www.clarity.io/products/clarity-wind-module",
+    "https://www.clarity.io/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

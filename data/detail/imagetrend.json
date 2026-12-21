@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "From the Field to the ED: Where Hospital-EMS Data Sharing Breaks Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/hospital-ems-data-disconnect/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "ImageTrend Carelytics Wins 2026 EMS World Innovation Award for Showing EMS What Happens After the Handoff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/press-releases/carelytics-2026-emsworld-innovation/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Connected Hospital and EMS Data: A More Complete View of Care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/hospital-ems-data-patient-pathways/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "When Every Call Counts, Agencies Count on ImageTrend: Three G2 Winter 2027 Badges for EMS and Fire Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/winter-2027-g2-badges/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "Experience From the Field, Built Into Everything We Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/sales-engineering-team-spotlight/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "The Next Phase of NERIS: Better Data, Better Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/next-phase-neris-data/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagetrend.com/blog/ems-documentation-quality-cqi-workflow/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "From Scheduled Reports to Unified Analytics for Fire and EMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/connecting-fire-ems-data-insights/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "The Hidden Cost of Compliance Gaps in Ontario EMS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/compliance-gaps-ontario-ems/"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "EMS World 2026 Recap: Big Stages, Bold Ideas and Real Talk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/ems-world-expo-2026-recap/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Pediatric Air Medical Intubation: Findings From a National Study",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/pediatric-air-medical-intubation-study/"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "How a Fire and EMS LMS Brings Agency Training Into One Clear View",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/fire-and-ems-lms-training-readiness/"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Top 10 NERIS FAQs: Common Questions About NERIS Fire Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/neris-fire-reporting-faqs/"
   }
  ],
  "profile": {

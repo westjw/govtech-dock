@@ -13,12 +13,19 @@ on:
     # digest between about 05:30 and 10:30 ET. 05:23 UTC is after midnight ET
     # in both summer and winter, so even an on-time start never stamps
     # yesterday's date onto today's snapshot.
+    # The delays did not stay that short (12-05 to 12-10: 14:32 to 21:03 UTC),
+    # so the digests now have a morning job of their own, digest.yml, which
+    # takes over from the send step below on the MORNING_DIGESTS switch.
     - cron: "23 5 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
   issues: write
+  # to ask whether this morning's digest.yml runs were dry runs (the digests'
+  # send step, send_digests.morning_ran_dry: the day the switch is turned on
+  # is not a broken trigger)
+  actions: read
 
 concurrency:
   # ONE GROUP ACROSS EVERY JOB THAT COMMITS INTO data/. Neither workflow
@@ -153,6 +160,7 @@ jobs:
         # the runner's temp directory (never committed) and the build step
         # below takes it instead of asking again (ats.UNIFY_NIGHT).
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
         run: python scripts/refresh.py --ci --force --render-budget 600
 
@@ -193,9 +201,11 @@ jobs:
         # continue-on-error because a logo is never worth a day's crawl.
         continue-on-error: true
         timeout-minutes: 20
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: python scripts/fetch_logos.py --limit 80
 
-      - name: Build the job board and market intel
+      - name: Build the job board
         id: build
         # Keeps every posting, not only AE reqs: the board and the intel both
         # depend on knowing what KIND of hiring a company is doing.
@@ -204,9 +214,46 @@ jobs:
         # step above and for the same measured reason: 6% of attempts yield.
         # The same GOVTECH_DOCK_UNIFY_NIGHT as the refresh step: a Unify board
         # it read whole is not asked again tonight (ats.UNIFY_NIGHT).
+        #
+        # THE PAGE READER IS ON HERE, AND ONLY HERE (owner, 2026-12-08: "keep
+        # building that up until its live"). --page-reader and PAGE_READER=1
+        # are two of its three switches; the third is the key, the repository
+        # secret ANTHROPIC_API_KEY, handed to THIS step and no other (selftest
+        # holds that). Until the secret exists the variable is empty, the
+        # reader says "nothing read" and the board is byte for byte the board
+        # a run without the flag builds. With it: at most 150 model calls and
+        # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.39 to
+        # $0.56 when all 150 are used, at the measured $0.0026-$0.0037 a
+        # call, 900 s of the browser (--page-reader-budget, its default) and
+        # 60 minutes in all (page_reader.MAX_MINUTES). Its spend is logged to
+        # data/llm_log.jsonl and its answers kept in data/page_reads.json, both
+        # committed by the data commit below - or, when that commit does not
+        # happen, by the last step. A spend limit, a bad key or a
+        # rate-limit storm stops it asking after three calls in a row come
+        # back with nothing; what it read before stands. The browsers this
+        # step launches (the render pre-pass, the reader's draw) are handed
+        # the environment without the key (render_fetch.browser_env).
+        #
+        # THE BACKLOG, 2026-12-15: 715 boards read as unreadable on the board,
+        # 694 of them careers pages, and 450 of those the reader had never
+        # tried (150 calls is about 85 pages a night, and the 12-13 and 12-14
+        # nights failed before it ran). The owner, 2026-12-15: "yes, raise
+        # the reader limit". So 350 calls and $1.50 a night until every one
+        # has been tried once; then these two lines come out and the defaults
+        # (150 / $1.00) stand again. On 12-12 the reader's 150 calls took 29
+        # minutes and $0.50, so its own 60-minute cap (MAX_MINUTES, unchanged)
+        # is what ends a night, near 300 calls and $1.00: the run gets longer,
+        # about half an hour, inside the job's 300 minutes. 350 stays under
+        # llm.MAX_CALLS (400 a process). Open-problems row reader-backlog-cap
+        # says when.
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
-        run: python scripts/build_board.py --render-budget 900
+          PAGE_READER: "1"
+          PAGE_READER_MAX_CALLS: "350"
+          PAGE_READER_MAX_USD: "1.50"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/build_board.py --render-budget 900 --page-reader
 
       - name: Record what is in the queues
         # AFTER the board is rebuilt, because half the queues are derived from
@@ -218,6 +265,7 @@ jobs:
         run: python scripts/queue_stats.py
 
       - name: Commit the refreshed data
+        id: data
         # BEFORE the spreadsheet and everything after it, deliberately: the
         # fetch takes ~40 minutes and is the part that cannot be re-created
         # for free. A crash in any later step once discarded a whole day's
@@ -364,17 +412,128 @@ jobs:
       # prints that alerts are not configured and exits 0: a job board whose
       # daily refresh fails because nobody set up email would be a worse
       # trade than one that quietly sends no email.
+      #
+      # THE MORNING TAKES THIS OVER ON ONE SWITCH (owner, 2026-12-11: "Send
+      # them in the morning"). digest.yml sends at 06:30 Eastern from the
+      # board this run commits. Until the repository variable MORNING_DIGESTS
+      # is "1" this step sends, as it always has, and the morning job does a
+      # dry run; once it is "1", this step does the dry run and the morning
+      # sends. send_digests.py decides from that one value for both, so no
+      # value can make both send or neither, and each claims the day with the
+      # tag digests/<Eastern date> before the first mail, so a switch flipped
+      # between this evening and tomorrow morning cannot send twice in a day.
+      # And once the morning sends, this step from 09:00 New York time on (the
+      # morning window has passed) STANDS IN for a weekday no morning run
+      # claimed, sending only what that morning would have (the roles through
+      # last night), so a switch flipped after a dry morning or a morning that
+      # never ran costs nobody their digest. Standing in, it asks GitHub whether
+      # this morning's digest.yml runs were dry runs (gh run list, so GH_TOKEN):
+      # the day the switch is turned on, which is a notice and not a warning.
       - name: Send alert digests
+        id: digests
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          MORNING_DIGESTS: ${{ vars.MORNING_DIGESTS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
           if [ -n "$CF_API_TOKEN" ] && [ -n "$RESEND_KEY" ]; then
-            python scripts/send_digests.py --send
+            python scripts/send_digests.py --send --sender nightly
           else
-            python scripts/send_digests.py
+            python scripts/send_digests.py --sender nightly
+          fi
+
+      - name: Say if the alert digests need a look (a stand-in, an unsettled claim, a KV blip)
+        # SAID, NEVER FAILED (review, 2026-12-14). This step ended in exit 1,
+        # and role-review.yml runs only after a daily-refresh that SUCCEEDED,
+        # so every night the nightly stood in also skipped the role review and
+        # its quick rebuild. What the owner needs is to hear it: a warning on
+        # the run, a line in its summary, and ONE open issue, assigned (GitHub
+        # mails the owner about an issue only when assigned), with a comment
+        # for each later night until it is closed. Nothing here can fail.
+        #   stood_in=1          MORNING_DIGESTS is "1", no morning run had
+        #                       claimed today by the send step, so the nightly
+        #                       sent them (the Worker's token, or GitHub
+        #                       dropping the fallback schedule)
+        #   claim_trouble=sent  the morning is not live and the day could not
+        #                       be claimed after three tries, so the nightly
+        #                       sent anyway, as before the claim existed (a tag
+        #                       ruleset: DEPLOY.md §3g, step 0)
+        #   claim_trouble=held  standing in, the day could not be claimed, so
+        #                       nothing was sent: a morning run may have
+        #   digest_trouble=...  Cloudflare KV would not give the list of
+        #                       subscriptions (keys), read one (unreadable) or
+        #                       record a send that went out (at_risk), after
+        #                       three tries; digest_said is the send step's own
+        #                       words, what happened and what to do
+        #                       (send_digests.kv_trouble). The send step exited
+        #                       1 over these until review 2026-12-14, which
+        #                       failed the nightly and skipped the role review.
+        #                       Any of the others may come with it: each is its
+        #                       own warning and its own paragraph of the issue.
+        # THE DAY THE SWITCH IS TURNED ON IS NO ALARM (review, 2026-12-14). Flipped
+        # after 09:00, that morning's digest.yml runs did dry runs (the switch was
+        # off when they ran), and the nightly rightly stands in; blaming the
+        # Worker's token was a false alarm. A run of digest.yml today that
+        # SUCCEEDED was such a dry run: a sending one succeeds only after claiming
+        # the day or finding it claimed, and then the nightly could not have stood
+        # in (a claim nobody could settle fails the morning's run; with no secrets
+        # set neither job sends, so none stands in). The send step asks GitHub
+        # ONCE (send_digests.morning_ran_dry) and, when it lists one, leaves the
+        # run's notice and tells this step (morning_dry=1), which puts the same
+        # line in the summary and opens no issue for the stand-in; when it lists
+        # none, or cannot say, both steps warn and the issue stands. One answer,
+        # so the send step's words and this step's never disagree.
+        if: ${{ always() && (steps.digests.outputs.stood_in == '1' || steps.digests.outputs.claim_trouble != '' || steps.digests.outputs.digest_trouble != '') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TROUBLE: ${{ steps.digests.outputs.claim_trouble }}
+          STOOD_IN: ${{ steps.digests.outputs.stood_in }}
+          MORNING_DRY: ${{ steps.digests.outputs.morning_dry }}
+          DIGEST_TROUBLE: ${{ steps.digests.outputs.digest_trouble }}
+          DIGEST_SAID: ${{ steps.digests.outputs.digest_said }}
+        run: |
+          DAY=$(date +%F)
+          BODY=""
+          say() {
+            echo "::warning::$1"
+            echo "$1" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$BODY" ]; then BODY="$BODY"$'\n\n'"$1"; else BODY="$1"; fi
+          }
+          if [ "$TROUBLE" = "sent" ]; then
+            say "$DAY: the nightly could not claim the day's alert digests (the tag digests/$DAY) after three tries, and sent them anyway, as before the morning job existed. If a repository ruleset covers tags, let GitHub Actions create digests/* (DEPLOY.md §3g, step 0); if not, GitHub did not answer and nothing is needed."
+          elif [ "$TROUBLE" = "held" ]; then
+            say "$DAY: no morning run had claimed the day's alert digests by the nightly's send step, and the nightly could not claim the day either (three tries), so it sent nothing: a morning run may have. If none did, those roles go out in the next digest. Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md)."
+          elif [ "$STOOD_IN" = "1" ] && [ "$MORNING_DRY" = "1" ]; then
+            # the send step left the run's notice; this is its line in the summary
+            NOTE="$DAY: this morning's alert digest run (digest.yml) was a dry run, because MORNING_DIGESTS was not yet 1 when it ran, so the nightly sent the day's digests (the roles through last night): the switch was turned on after this morning's run; nothing is wrong."
+            echo "$NOTE"
+            echo "$NOTE" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$STOOD_IN" = "1" ]; then
+            say "$DAY: no morning run sent the day's alert digests, so the nightly did (the roles through last night). Check digest.yml's runs and the Worker sledjobs-digest-clock (deploy/digest-cron/README.md): its GitHub token may have expired."
+          fi
+          if [ -n "$DIGEST_TROUBLE" ]; then
+            # the subscriptions Cloudflare KV would not list, read or record: the send step's own words
+            KV_SAID="$DIGEST_SAID"
+            if [ -z "$KV_SAID" ]; then
+              KV_SAID="the Send alert digests step could not list, read or record every alert subscription in Cloudflare KV ($DIGEST_TROUBLE); its log says which, and what to do."
+            fi
+            say "$DAY: $KV_SAID"
+          fi
+          if [ -z "$BODY" ]; then
+            exit 0
+          fi
+          TITLE="The alert digests need a look"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$BODY" || echo "Could not comment on issue #$N; the warning above stands."
+          else
+            gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || echo "Could not open an issue; the warning above stands."
           fi
 
       # ---------------------------------------- the board this run built
@@ -392,6 +551,67 @@ jobs:
         # when a step after the build failed (the digests' KV write has).
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python scripts/selftest.py
+
+      - name: Keep what the page reader read when the data was not committed
+        # THE READER'S ANSWERS AND ITS BILL ARE KEPT WHATEVER FAILED. The build
+        # step's page reader writes data/page_reads.json (what each careers
+        # page said, and the night it last took a turn) and appends a line per
+        # model call to data/llm_log.jsonl, and both reach main only through
+        # the data commit above. A night that fails after the reader ran - the
+        # build raising after it, the data commit's rebase stopping for a
+        # person, a timeout or a cancel - lost both with the runner: the next
+        # night asked the same pages again and paid again (up to $1.00 a
+        # night), and the month's spend log under-counted what the Console
+        # billed (blind review, 2026-12-08). Here they go to main ALONE, on
+        # main as it is now; nothing else this run wrote, and nothing at all
+        # when the reader changed neither file (no key, nothing read). The
+        # shape of role-review.yml's last step; selftest drives this script
+        # (check_a_failed_night_keeps_what_the_page_reader_read).
+        #
+        # THE ANSWERS GO ON BY RECORD, NEVER BY COPY. The runner's file was
+        # copied over main's, so a record main gained since the night began
+        # was lost (review, 2026-12-08). merge_decisions.py --carry puts on
+        # main only the records this run changed against $GITHUB_SHA, by
+        # merge_data's rule; where main changed the same record, main's stands.
+        if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rebase --abort 2>/dev/null || true
+          KEEP="$RUNNER_TEMP/page-reader-kept"
+          mkdir -p "$KEEP"
+          : > "$KEEP/spend.mine"
+          if [ -f data/llm_log.jsonl ]; then cp data/llm_log.jsonl "$KEEP/spend.mine"; fi
+          READS=0
+          if [ -f data/page_reads.json ]; then
+            if ! git show "$GITHUB_SHA:data/page_reads.json" > "$KEEP/reads.start" 2>/dev/null; then
+              rm -f "$KEEP/reads.start"
+            fi
+            if ! cmp -s data/page_reads.json "$KEEP/reads.start"; then
+              cp data/page_reads.json "$KEEP/reads.mine"
+              READS=1
+            fi
+          fi
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          touch data/llm_log.jsonl
+          grep -vxF -f data/llm_log.jsonl "$KEEP/spend.mine" > "$KEEP/spend.new" || true
+          if [ -s "$KEEP/spend.new" ]; then cat "$KEEP/spend.new" >> data/llm_log.jsonl; fi
+          if [ "$READS" = "1" ]; then
+            # (a side that is not JSON carries nothing, and the bill still goes)
+            python scripts/merge_decisions.py --carry data/page_reads.json "$KEEP/reads.start" "$KEEP/reads.mine" \
+              || echo "The page reader's answers could not be carried onto main; its spend lines still are."
+          fi
+          git add -- data/llm_log.jsonl
+          if [ -f data/page_reads.json ]; then git add -- data/page_reads.json; fi
+          if git diff --cached --quiet; then
+            echo "Nothing the page reader read or spent is missing from main."
+            exit 0
+          fi
+          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
 
       # ------------------------------------------------------------- deploy
       # There is no deploy step here on purpose. Cloudflare Pages is connected

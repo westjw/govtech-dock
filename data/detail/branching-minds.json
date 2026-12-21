@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "5 Leadership Moves for a Mid-Year Reset",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/leadership-moves-mid-year-reset"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Branching Minds Acquires IEP&Me, Joining Forces to Expand Student Support Beyond MTSS and Into Special Programs",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.branchingminds.com/news/branching-minds-acquires-iepandme"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "3 Tips for Leading Your District Through Turnover, Budget Cuts, and Mandates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/leading-district-turnover-budget-cuts-mandates"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Free Virtual MTSS Summit 2026 Set for Dec. 3 with Keynote by Former Virginia State Superintendent Dr. James Lane",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/news/free-virtual-mtss-summit-2026"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How 5 Districts Built Connected Systems for Student Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/connected-systems-student-safety-threat-assessment-mtss"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Branching Minds Names Mitch Benson Chief Executive Officer; Co-Founder Maya Gat Becomes Chief Innovation Officer and Executive Chair",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://www.branchingminds.com/news/branching-minds-names-mitch-benson-ceo"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Branching Minds Named to Fortune's 2026 Best Workplaces in Education & Training\u2122 List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/news/fortune-2026-best-workplaces-education-training"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why Even the Best Threat Assessment Process Fails Without a Culture of Trust",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/threat-assessment-culture-of-trust"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Build Math Confidence in Secondary Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/math-mindset-skill-gap-curriculum"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Branching Minds Named to Fortune's 2026 Best Small Workplaces\u2122 List for the Second Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/news/fortune-2026-best-small-workplaces"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "6 Tips for Administrators to Sustain MTSS Buy-In Across Your District",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/mtss-leaders-keep-buy-in-year-one"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "RIP PBIS: 4 Ways to Derail a Campus Behavior Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.branchingminds.com/blog/rip-pbis-4-ways-to-derail-a-campus-behavior-plan"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Branching Minds sells a comprehensive MTSS and RTI software platform built to help school districts centralize student data, intervention planning, progress monitoring, attendance, behavior, and student support. The platform integrates with existing school systems such as student information systems, benchmarks, screeners, and behavior tools to reduce manual data work.",
+   "It also includes AI tools, the Meeting Assistant and Dottie AI, meant to help educators prepare for MTSS meetings and track student risk and progress. District and school leaders can use dashboards to monitor MTSS implementation, student outcomes, attendance trends, and intervention effectiveness across every school in a district."
+  ],
+  "quote": {
+   "text": "Branching Minds brings together academic, behavior, and attendance data, intervention planning, and student safety assessments in one place.",
+   "url": "https://www.branchingminds.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.branchingminds.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.branchingminds.com"
+   ],
+   [
+    "https://www.branchingminds.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

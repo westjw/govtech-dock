@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Wavepoint Solutions sells a radar-based gunshot detection system that tracks the bullet in flight rather than listening for the sound of a shot. The system locates a shooter in under two seconds and calculates the bullet's trajectory and the azimuth to the shooter using digital signal processing. A located alert can feed a video management system, Real-Time Crime Center or dispatch floor through an open API, and the sensors can be fixed to a pole or wall, mounted on a trailer, or man-portable.",
+   "The technology was originally developed for the U.S. Army for ground troop detection of snipers before being adapted for municipal and domestic use. Wavepoint works with municipal police departments, sheriff's offices, state agencies, and college and university public safety teams, alongside private security operations, event and venue security, and diplomatic and government facilities."
+  ],
+  "quote": {
+   "text": "Track the Bullet, Not the Sound.",
+   "url": "https://wavepointsolution.com/"
+  },
+  "sources": [
+   {
+    "url": "https://wavepointsolution.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wavepointsolution.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wavepointsolution.com/"
+   ],
+   [
+    "https://wavepointsolution.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "PayNearMe Named Highly Commended for Best Consumer Payments Solution at 2026 PayTech Awards USA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payments-paytech-awards-2026/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Payment Operations Costs: How Automation Helps Close The Payment Experience Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payment-operations-costs/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Payment Support Costs: How Support Helps Close the Payment Experience Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payment-support-costs/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Payment Friction: How Customer Experience Helps Close the Payment Experience Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payment-friction-customer-experience/"
+  },
+  {
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/what-ai-looks-like-in-payments-in-2026/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "How a Top 20 Bank Transformed Payments Into a Strategic Advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/blog/how-a-top-20-bank-transformed-payments-into-a-strategic-advantage/"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "Why Payment Experience Management Will Determine Which Credit Unions Win the Next Generation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/blog/why-payment-experience-management-will-determine-which-credit-unions-win-the-next-generation/"
-  },
-  {
-   "date": "2026-08-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "Spotlight Series: A Conversation with Carley Parker",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/blog/spotlight-series-a-conversation-with-carley-parker/"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Payment Experience Gap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/resources/the-payment-experience-gap/"
   }
  ],
  "profile": {

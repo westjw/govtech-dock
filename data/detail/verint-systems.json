@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Be Careful What You Optimize For \u2013 The Biggest AI ROI Often Comes from Unexpected Places",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/measuring-ai-roi-voice-of-customer/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Customers Are Sending Personal AI Agents. Is Your Contact Center Ready?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/personal-ai-agents-customer-service/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Automated QA: 5 Hurdles and How to Build a Winning Business Case",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/automated-qa-hurdles-roi-business-case/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Contact Center Scheduling: A WFM Expert\u2019s Guide to Building Better Schedules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/call-center-scheduling/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -71,42 +107,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verint.com/resources/how-to-turn-customer-conversations-into-impactful-roi-with-cx-intelligence/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Verint Master Class: How AI Transforms Quality Scoring into Quality Excellence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/resources/verint-master-class-how-ai-transforms-quality-scoring-into-quality-excellence/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Beyond Recording: Turning Compliance Data into Conduct Risk Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/blog/compliance-data-conduct-risk-intelligence/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Data, Not Opinions: How WFM Leaders Earn a Seat at the Table",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/blog/workforce-managers-seat-at-the-table/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "AI Is Making Contact Center Agents Better \u2014 Now Quality Programs Need to Catch Up",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/blog/ai-call-center-coaching-agent-performance/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Verint sells a contact center AI platform that combines automation, analytics, and workforce engagement tools for customer experience operations. Its product set includes bots that automate call summaries and quality evaluations, speech analytics, workforce management, and an open AI platform called Da Vinci built on a CX Data Hub. Case studies describe deployments such as Wrap Up Bot summarizing calls for agents and Quality Bot automating call evaluations for compliance and performance review.",
+   "Case study listings reference government and public services customers alongside private sector clients."
+  ],
+  "quote": {
+   "text": "Verint\u2019s CX Automation Platform brings AI, automation, and analytics together in one place",
+   "url": "https://www.verint.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.verint.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verint.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.verint.com/",
+    "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/"
+   ],
+   [
+    "https://www.verint.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

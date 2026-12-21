@@ -67,29 +67,42 @@ import agents                                                   # noqa: E402
 import fetch_profiles as fp                                     # noqa: E402
 import promote_candidates as pc                                 # noqa: E402
 import proposal_rulings                                         # noqa: E402
+import sled_review                                              # noqa: E402
 
 MIN_QUOTE = 25
 
 
-def cards(store: dict) -> list[tuple[str, dict]]:
+def cards(store: dict, keys=None) -> list[tuple[str, dict]]:
+    """Every card in the store, or, with `keys`, only those (a round's own)."""
     return [(k, p) for k, p in store.items()
-            if isinstance(p, dict) and p.get("kind") == "card"]
+            if isinstance(p, dict) and p.get("kind") == "card" and (keys is None or k in keys)]
 
 
-def pending(store: dict) -> list[tuple[str, dict]]:
-    return [(k, p) for k, p in cards(store) if p.get("status") == "pending"]
+def pending(store: dict, keys=None) -> list[tuple[str, dict]]:
+    return [(k, p) for k, p in cards(store, keys) if p.get("status") == "pending"]
 
 
 # ------------------------------------------------------------- verify --
 
-def page_text(url: str, fetch=None) -> tuple[str | None, str | None]:
-    """(normalised text, why not). `fetch(url)` stands in for the crawler."""
+def page_text(url: str, fetch=None, may=None) -> tuple[str | None, str | None]:
+    """(normalised text, why not). `fetch(url)` stands in for the crawler;
+    without it the crawler reads the page with `may` asked of every redirect
+    hop (sled_review.stay_on: a hop off the company's own site is a page that
+    did not read)."""
     if not url:
         return None, "the card names no website"
-    got = (fetch or fp.grab)(url)
+    got = fetch(url) if fetch else fp.grab(url, may=may)
     if got.get("unread"):
         return None, f"the site did not read: {got['unread']}"
     return agents._pf_norm(got.get("text") or ""), None
+
+
+def _host(url) -> str:
+    import urllib.parse as up
+    try:
+        return (up.urlsplit(str(url or "")).hostname or "").lower() or "an unreadable address"
+    except ValueError:
+        return "an unreadable address"
 
 
 def evidence_on_page(quote: str, text: str) -> bool:
@@ -100,33 +113,54 @@ def evidence_on_page(quote: str, text: str) -> bool:
     return q in text
 
 
-def verify(store: dict, limit: int | None = None, fetch=None, by: str = "agent:card-door") -> dict:
-    """Stamp `evidence_verified` on every pending card not yet checked."""
+def verify(store: dict, limit: int | None = None, fetch=None, by: str = "agent:card-door",
+           keys=None) -> dict:
+    """Stamp `evidence_verified` on every pending card not yet checked - or,
+    with `keys`, only on those (a round's own cards: the weekly conference
+    scrub never stamps a card it did not write).
+
+    ON THE COMPANY'S OWN SITE, AND NOWHERE ELSE (the weekly scrub's break-test,
+    2026-12-16). A cited page (evidence_url, saw.url) is read only when it is on
+    the card's website's own site (fetch_profiles.same_site): a news article or a
+    directory listing cited as saw.url read as "the quote is on the company's
+    own site", which is the one thing this stamp says. And every page is read
+    with sled_review.stay_on(website) asked of each redirect hop, so a page on
+    the site that 301s to a parent company is a page that did not read, never
+    the parent's words filed as this company's. A card with no website has no
+    own site, and nothing verifies it (nothing publishes without a confirmed
+    website: owner, 2026-10-04)."""
     on = dt.date.today().isoformat()
     done = {"verified": 0, "not_on_page": 0, "unread": 0}
-    todo = [(k, p) for k, p in pending(store) if "evidence_verified" not in p]
+    todo = [(k, p) for k, p in pending(store, keys) if "evidence_verified" not in p]
     for k, p in todo[:limit] if limit else todo:
+        site = (p.get("website") or "").strip()
         # THE PAGE THE RESEARCHER CITED FIRST, then the website. A state-and-
         # local page two clicks in is where a vendor says who it sells to;
         # looking only at the homepage called verbatim quotes "not on the page"
         # (batch 003 of the 2026-10-10 research, Argyle and Armis).
-        pages = [u for u in (p.get("evidence_url"), (p.get("saw") or {}).get("url"), p.get("website")) if u]
-        pages = list(dict.fromkeys(pages))
-        text, why, found, where = None, "the card names no page", False, None
+        cited = [u for u in (p.get("evidence_url"), (p.get("saw") or {}).get("url")) if u]
+        off = [u for u in cited if not (site and fp.same_site(u, site))]
+        pages = list(dict.fromkeys([u for u in cited if u not in off] + ([site] if site else [])))
+        may = sled_review.stay_on(site) if site else None
+        text, found, where = None, False, None
+        why = "the card names no page" if site else "the card names no website"
         for u in pages:
-            text, why = page_text(u, fetch)
+            text, why = page_text(u, fetch, may=may)
             if text is not None and evidence_on_page(p.get("evidence") or "", text):
                 found, where = True, u
                 break
+        away = (f"; the page it cites is on {_host(off[0])}, not the company's own site, and was not read"
+                if off else "")
         if found:
             p["evidence_verified"], p["evidence_why"] = True, f"the quote is on {where}"
             done["verified"] += 1
         elif text is None:
-            p["evidence_verified"], p["evidence_why"] = False, why
+            p["evidence_verified"], p["evidence_why"] = False, why + away
             done["unread"] += 1
         else:
             p["evidence_verified"] = False
-            p["evidence_why"] = "the quote is not on the page the crawler reads at the cited page or the website"
+            p["evidence_why"] = ("the quote is not on the page the crawler reads at the cited page or the website"
+                                 + away)
             done["not_on_page"] += 1
         p["evidence_checked_on"] = on
     if any(done.values()):
@@ -144,8 +178,11 @@ def verify(store: dict, limit: int | None = None, fetch=None, by: str = "agent:c
 def second_read(store: dict, reads: list[dict], by: str) -> dict:
     """Record a blind second reader's verdict beside each card.
 
-    `reads`: [{key, verdict, why}]. Agreement is the same verdict; anything
-    else is a split the person sees in the gate.
+    `reads`: [{key, verdict, why}, and optionally sector and category].
+    Agreement is the same verdict; anything else is a split the person sees
+    in the gate. The second reader's sector and category, when it gives them,
+    are kept beside its verdict (the weekly scrub lands a govtech card only
+    when they match the card's); agreement stays the verdict alone.
     """
     out = {"agree": 0, "split": 0, "unknown": 0}
     for r in reads:
@@ -156,6 +193,9 @@ def second_read(store: dict, reads: list[dict], by: str) -> dict:
         agree = (r.get("verdict") == p.get("verdict"))
         p["second_read"] = {"verdict": r.get("verdict"), "why": (r.get("why") or "")[:200],
                             "by": by, "agree": agree}
+        for f in ("sector", "category"):
+            if r.get(f):
+                p["second_read"][f] = r[f]
         out["agree" if agree else "split"] += 1
     bad = agents.save(store, "card-second-read", why=json.dumps(out), by=by,
                       force=(out["agree"] + out["split"]) > 25)
@@ -167,15 +207,25 @@ def second_read(store: dict, reads: list[dict], by: str) -> dict:
 # ---------------------------------------------------------------- gate --
 
 def passes(p: dict) -> bool:
+    """A pending card that may land: high confidence, its quote on its page, the second
+    reader agreeing - and NOT HELD BY THE WEEKLY SCRUB (whole-scrub review, 2026-12-17):
+    a card its filters held (a quote naming no SLED buyer, the readers' sectors split, a
+    name spelled differently, not this board) carries `held_by_scrub` {code, day}, and is
+    an exception for a person, never one --land takes, nor one the scrub counts as his
+    held pile."""
     return (p.get("status") == "pending" and p.get("confidence") == "high"
             and p.get("evidence_verified") is True
-            and (p.get("second_read") or {}).get("agree") is True)
+            and (p.get("second_read") or {}).get("agree") is True
+            and not p.get("held_by_scrub"))
 
 
-def gate(store: dict, seed: int = 0) -> dict:
-    rows = cards(store)
+def gate(store: dict, seed: int = 0, keys=None) -> dict:
+    """What a person reads before --land, exception first. With `keys`, only
+    those cards (a round's own): the weekly scrub's gate shows and samples the
+    cards it wrote, never the 1,400 on file and the owner's held pile."""
+    rows = cards(store, keys)
     refused = [(k, p) for k, p in rows if p.get("status") == "refused"]
-    pend = pending(store)
+    pend = pending(store, keys)
     low = [(k, p) for k, p in pend if (p.get("confidence") or "unsure") != "high"]
     unverified = [(k, p) for k, p in pend if p.get("confidence") == "high"
                   and p.get("evidence_verified") is not True]
@@ -183,6 +233,7 @@ def gate(store: dict, seed: int = 0) -> dict:
              and p.get("evidence_verified") is True
              and (p.get("second_read") or {}).get("agree") is not True]
     landing = [(k, p) for k, p in pend if passes(p)]
+    held_by_scrub = [(k, p) for k, p in pend if p.get("held_by_scrub")]
     rng = random.Random(seed or dt.date.today().toordinal())
     sample = rng.sample(landing, max(1, int(len(landing) * SAMPLE))) if landing else []
 
@@ -197,6 +248,15 @@ def gate(store: dict, seed: int = 0) -> dict:
             print(f"       second reader: {sr.get('verdict')} - {(sr.get('why') or '')[:100]}")
 
     print(f"GATE REVIEW: research cards  ({len(rows)} on file, {len(pend)} pending)")
+    if held_by_scrub:
+        by_code: dict[str, int] = {}
+        for _, p in held_by_scrub:
+            c = str((p.get("held_by_scrub") or {}).get("code") or "held")
+            by_code[c] = by_code.get(c, 0) + 1
+        print(f"\n== 0. Held by the weekly scrub's filters (exceptions, never landed by --land): "
+              f"{len(held_by_scrub)} ==")
+        for c, n in sorted(by_code.items()):
+            print(f"   {n:4}  {c}")
     print(f"\n== 1. Refused by the door: {len(refused)} ==")
     by_rule: dict[str, int] = {}
     for _, p in refused:
@@ -218,9 +278,10 @@ def gate(store: dict, seed: int = 0) -> dict:
         show(p)
     READ.write_text(json.dumps({"on": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
                                 "landing": len(landing)}))
-    print(f"\n  Land this round's own cards:  python3 scripts/promote_cards.py --land --keys FILE --by owner"
-          f"\n  Land all {len(landing)} that pass (the held pile included):"
-          f"  python3 scripts/promote_cards.py --land --all-gated --by owner")
+    print("\n  Land this round's own cards:  python3 scripts/promote_cards.py --land --keys FILE --by owner")
+    if keys is None:
+        print(f"  Land all {len(landing)} that pass (the held pile included):"
+              f"  python3 scripts/promote_cards.py --land --all-gated --by owner")
     return {"refused": refused, "low": low, "unverified": unverified, "split": split,
             "landing": landing, "sample": sample}
 

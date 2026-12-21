@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-10-14",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Trapeze MPS Debuts Connected Platform to Reimagine Fixed Route Scheduling at APTA TRANSform & EXPO 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trapezegroup.com/news/trapeze-mps-debuts-connected-platform-to-reimagine-fixed-route-scheduling-at-apta-transform-expo-2026/"
+  },
+  {
    "date": "2026-02-10",
-   "date_source": "dateline",
+   "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "Trapeze Workforce Management Appoints Paola Realpozo as General Manager",
    "kind": "leadership",
@@ -11,12 +20,60 @@
   },
   {
    "date": "2025-09-18",
-   "date_source": "dateline",
+   "date_source": "og:published",
    "first_seen": "2026-09-09",
    "headline": "Trapeze Workforce Management: Delivering a Modernized Cloud Platform for Public Transit with Microsoft",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trapezegroup.com/news/trapeze-workforce-management-delivering-a-modernized-cloud-platform-for-public-transit-with-microsoft/"
+  },
+  {
+   "date": "2024-07-31",
+   "date_source": "og:published",
+   "first_seen": "2026-12-15",
+   "headline": "Trapeze Group MPS Wins Silver Stevie\u00ae Award in 2024 Stevie Awards for Sales and Customer Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trapezegroup.com/news/trapeze-group-mps-wins-silver-steviea-award-in-2024-stevie-awards-for-sales-and-customer-service/"
+  },
+  {
+   "date": "2024-04-08",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Preteckt and Trapeze Group EAM announce collaboration to help transit agencies save time, money, and resources with predective maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trapezegroup.com/news/preteckt-and-trapeze-group-eam-announce-collaboration-to-help-transit-agencies-save-time-money-and-resources-with-predective-maintenance/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Trapeze Group provides technology for public transit agencies to manage their operations. Its offerings include paratransit and on-demand transportation solutions for agencies. It also offers an EAM system built for the complexity of transit and rail assets. A Risk, Incident, and Safety Compliance tool helps agencies manage safety and incidents with automation and real-time data.",
+   "The company positions itself as focused specifically on transit agencies and the communities they serve. It describes its work as spanning three decades of focus solely on the transit industry. The company is part of a larger group focused on moving people, described as a Modaxo company."
+  ],
+  "quote": {
+   "text": "Transit and rail assets are complex. Your EAM system doesn't need to be.",
+   "url": "https://trapezegroup.com"
+  },
+  "sources": [
+   {
+    "url": "https://trapezegroup.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trapezegroup.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://trapezegroup.com"
+   ],
+   [
+    "https://trapezegroup.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

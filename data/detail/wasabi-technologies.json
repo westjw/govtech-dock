@@ -63,5 +63,45 @@
    "kind_rule": null,
    "url": "https://wasabi.com/press-releases/fenway-bowl-announces-wasabi-technologies-as-title-sponsor/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Wasabi sells S3-compatible cloud object storage designed to serve as a single tier for both hot and archival data, eliminating separate storage tiers and retrieval delays. The storage is built for AI data pipelines, covering training datasets, checkpoints, inference logs, and model artifacts, and works with GPU clouds and AI frameworks. It also functions as ransomware-resistant backup storage with immutability features and integrates with major backup software vendors.",
+   "Wasabi markets long-term archive storage for compliance, business continuity, and freeing up on-premises capacity, with object-level immutability tied to regulatory adherence. The archiving product is pitched to organizations needing accessible long-term storage without the cost and complexity of traditional cold storage tiers or tape."
+  ],
+  "quote": {
+   "text": "The AI Storage Cloud Without the Hyperscaler Tax",
+   "url": "https://wasabi.com/"
+  },
+  "sources": [
+   {
+    "url": "https://wasabi.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wasabi.com/solutions/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wasabi.com/solutions/cyber-resilient-storage",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wasabi.com/solutions/active-archiving",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wasabi.com/solutions/active-archiving",
+    "https://wasabi.com/solutions/ai",
+    "https://wasabi.com/solutions/cyber-resilient-storage"
+   ],
+   [
+    "https://wasabi.com/solutions/active-archiving"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

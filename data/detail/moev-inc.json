@@ -1,32 +1,146 @@
 {
+ "news": [
+  {
+   "date": "2026-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. is excited to exhibit at the 2026 CALACT Maintenance Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news"
+  },
+  {
+   "date": "2026-07-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Machine Learning Engineer (AWS/MLOps) - Job Description",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-36---job-opening"
+  },
+  {
+   "date": "2026-02-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. was featured in Reliable Business Arena\u2019s market report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-35"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at the California Transit Association\u2019s Fall Conference & Expo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-34"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at CALACT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-33"
+  },
+  {
+   "date": "2025-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV participated with an exhibit booth at APTA TRANSform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-32"
+  },
+  {
+   "date": "2025-05-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc is excited to exhibit at the 2025 CTAA EXPO and CALACT Spring Meeting Bus Show in San Diego!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-31"
+  },
+  {
+   "date": "2025-04-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc is excited to exhibit at ACT Expo in Anaheim",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-30"
+  },
+  {
+   "date": "2025-02-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV to Present AI-Powered Transit Bus Fleet Charging Solution at California Energy Commission\u2019s EPIC Showcase",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-28"
+  },
+  {
+   "date": "2024-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV Inc. Listed as one of \"10 EV charging companies gaining steam\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-27"
+  },
+  {
+   "date": "2024-12-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV is listed in the \"Top Companies in the EV-Charging Network Market\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-26"
+  },
+  {
+   "date": "2024-09-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "MOEV is Exhibiting its AI platform, MOEV.AI\u2122, at APTA Transform 2024!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.moev.ai/news/moev-news-25"
+  }
+ ],
  "profile": {
   "paragraphs": [
-   "Moev sells mobile EV charging, sending a van with a charger to the vehicle instead of asking the driver to find a public charger. The site sets out three modes: scheduled top-ups at home, planned routes for fleets, and emergency roadside power for a driver who has run out. Pricing is set in an admin console and shown to the customer before the session rather than after it.",
-   "Fleet work is described as multi-EV depots and lots served on a recurring schedule, with mixed connectors handled in a single visit. Emergency roadside work is dispatched by phone and brings enough charge to reach the nearest fast-charger or the driver's home. A session is run by a Moev driver who connects the charger, reports kWh while it runs, and leaves an itemized receipt.",
-   "Coverage is given as Chicago Southland, with dispatch 7 days a week. Requests from outside that area are invited, and expansion is described as following where the calls come from."
+   "MOEV.AI is a cloud-native platform built with artificial intelligence and machine learning, purpose-built for bus and truck fleet operators, delivering coordinated charging, yard management, and dispatch in one system. The platform dynamically schedules and balances EV charging across a depot to reduce energy costs and demand charges while keeping every vehicle ready for service. It also analyzes real-time telematics, terrain, driver behavior, traffic, and weather data to predict vehicle range and automatically dispatch the optimal vehicle for each route.",
+   "On the products page, MOEV.AI is described as a cloud-native AI and machine-learning platform designed for transit bus fleets that unifies data from telematics, CAD/AVL, enterprise asset and fuel management systems, chargers, and other sources. Its predictive models forecast each vehicle's remaining range and energy needs for every block or route, then assign the ideal bus and generate cost-efficient charging schedules. The system also calculates optimal parking and charger assignments and coordinates fueling, cleaning, and maintenance workflows to reduce operating costs and boost fleet availability."
   ],
   "quote": {
-   "text": "No public chargers, no waiting in line.",
-   "url": "https://moev.co"
+   "text": "MOEV.AI is a cloud-native AI and machine-learning platform designed for transit bus fleets",
+   "url": "https://www.moev.ai/products"
   },
   "sources": [
    {
-    "url": "https://moev.co",
+    "url": "https://moev.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.moev.ai/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.moev.ai/about",
     "fetched_on": null
    }
   ],
   "paragraph_sources": [
    [
-    "https://moev.co"
+    "https://moev.ai/"
    ],
    [
-    "https://moev.co"
-   ],
-   [
-    "https://moev.co"
+    "https://www.moev.ai/products"
    ]
   ],
-  "written_on": "2026-11-10",
+  "written_on": "2026-12-08",
   "by_kind": "site"
  }
 }

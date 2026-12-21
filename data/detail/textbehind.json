@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TextBehind provides software and services designed to manage postal mail and other communication services for correctional institutions nationwide. TextBehind began in 2012 building affordable and convenient services to connect family and friends with incarcerated loved ones.",
+   "News coverage referenced on the site describes county jails switching to virtual letter and mail screening systems to prevent contraband. Other coverage describes a jail launching a mail screening service to prevent contraband. The company also reports expanding across multiple state departments of corrections and county correctional facilities."
+  ],
+  "quote": {
+   "text": "TextBehind \u00ae is the only system you will ever need to achieve 100% contraband elimination.",
+   "url": "https://textbehind.com"
+  },
+  "sources": [
+   {
+    "url": "https://textbehind.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://textbehind.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://textbehind.com",
+    "https://textbehind.com/about-us"
+   ],
+   [
+    "https://textbehind.com",
+    "https://textbehind.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

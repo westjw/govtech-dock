@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "New Mexico Youth Soccer Association Taps PlayMetrics as Its Membership and Competition Operations Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/new-mexico-youth-soccer-association-taps-playmetrics"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Dixie Softball Selects PlayMetrics to Bring Membership and Operations to One Platform",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://home.playmetrics.com/blog/dixie-softball-selects-playmetrics"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PlayMetrics Selected to Power Oregon Youth Soccer Association's Membership and Competition Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/playmetrics-selected-to-power-oregon-youth-soccer-association-s-membership-and-competition-operations"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SAY Soccer Names PlayMetrics as Its Membership Software",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://home.playmetrics.com/blog/say-soccer-names-playmetrics-as-its-membership-software"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Cal South Adopts PlayMetrics as Its Statewide Membership and Competition Operations Software",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://home.playmetrics.com/blog/cal-south-adopts-playmetrics-as-its-statewide-software"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PlayMetrics Focuses Portfolio With Latest Divestitures, Reinforcing Investment in Core Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/playmetrics-focuses-portfolio-with-latest-divestitures-reinforcing-investment-in-core-platform"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PlayMetrics Named Georgia Soccer\u2019s Membership and Competition Operations Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/playmetrics-named-georgia-soccers-membership-and-competition-operations-platform"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PROFILES: Interview with Tom Wagenhauser",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/profiles/tom-wagenhauser"
+  },
+  {
+   "date": "2026-07-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PROFILES: Interview with Alex Sumner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/profiles/alex-sumner"
+  },
+  {
+   "date": "2026-07-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Making Change Happen Now, Not Next Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/making-change-happen-now-not-next-season"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Pop Warner Strengthens its Operational Foundation with PlayMetrics as Official Technology Provider",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/pop-warner-strengthens-its-operational-foundation-with-playmetrics"
+  },
+  {
+   "date": "2026-06-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PlayMetrics Selected to Power Tennessee State Soccer Association\u2019s Membership and Competition Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/playmetrics-selected-to-power-tennessee-state-soccer-association"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "PlayMetrics is a platform built to handle the operational complexities of running a club, league, tournament, or governing body in youth sports. The system covers registration and payments, tryouts and team formation, communication through a mobile app, financials and reporting, event and game scheduling, coaching and player development, in-house leagues and tournaments, fields and court planning, compliance and risk management, and club resources and forms. The company states that organizations across a wide range of sports, from volleyball to rugby to synchronized swimming, use the platform regardless of sport.",
+   "PlayMetrics positions itself as a single system meant to replace fragmented tools used by staff, members, coaches, executives, and boards of youth sports organizations."
+  ],
+  "quote": {
+   "text": "PlayMetrics is purpose-built to simplify the unique complexities of running a club, league, tournament, or governing body.",
+   "url": "https://home.playmetrics.com"
+  },
+  "sources": [
+   {
+    "url": "https://home.playmetrics.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://home.playmetrics.com"
+   ],
+   [
+    "https://home.playmetrics.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

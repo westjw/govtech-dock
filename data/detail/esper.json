@@ -9,5 +9,45 @@
    "kind_rule": null,
    "url": "https://www.esper.com/resources/blog/policymakers-win-big-with-final-arpa-ruling"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Esper provides a platform that manages the policy lifecycle for government agencies, covering drafting, routing, approval, and publication of regulations. The platform functions as a system of record rather than an add-on layer, capturing institutional policy knowledge so it persists through staff turnover. It includes a structured workflow engine with configurable, multi-stage approval processes, full version control, and audit trails.",
+   "Esper also publishes regulations as accessible citizen-facing portals so the public can search and navigate agency rules. State and local government bodies use these portals, including state regulation registers and agency-specific codes and policy forms. The company describes its AI as trained on years of proprietary government policy data rather than generic public text, aimed at drafting, routing, and answering policy questions."
+  ],
+  "quote": {
+   "text": "SUPERINTELLIGENCE FOR GOVERNMENT",
+   "url": "https://www.esper.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.esper.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.esper.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.esper.com/platform/esper-in-action",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.esper.com/platform/point-of-view",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.esper.com",
+    "https://www.esper.com/platform"
+   ],
+   [
+    "https://www.esper.com/platform/esper-in-action",
+    "https://www.esper.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

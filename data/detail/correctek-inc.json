@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CorrecTek provides electronic health record software built for complex care environments that require specialized health information management. The Spark platform is ONC Certified for Health IT and EPCS Certified, supporting electronic prescribing of controlled substances. The system is configurable, covering patient intake, charting templates, documentation flows and reporting, and is offered either as a one-time purchase or a lease.",
+   "The company partners with correctional facilities, juvenile detention centers, transitional care centers, and behavioral health organizations to manage recordkeeping and compliance. More than 120 organizations across 30 states and Puerto Rico use these EHR solutions."
+  ],
+  "quote": {
+   "text": "CorrecTek's Spark EHR software is purpose-built for complex care environments that demand a specialized approach to health information management.",
+   "url": "https://correctek.com"
+  },
+  "sources": [
+   {
+    "url": "https://correctek.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://correctek.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://correctek.com"
+   ],
+   [
+    "https://correctek.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

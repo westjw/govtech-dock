@@ -9,5 +9,35 @@
    "kind_rule": null,
    "url": "https://www.helpseeker.org/blog/how-it-all-broke-a-groundbreaking-report-on-fixing-social-policy-governance-in-canada"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "HelpSeeker provides social-services software, community data and housing-planning solutions for Canadian municipalities, nonprofits and social-service organizations. Its Mareto product is fully customizable case management software designed for Social Services to manage client journeys from intake to final outcome. Navigi is described as a search engine to quickly find all of the social support services in a community, while Karto is a data and analytics platform for understanding community needs.",
+   "Karto in particular is built as municipal planning software for housing and homelessness, helping communities model housing need, forecast homelessness and calculate the cost of deeply affordable housing. It is used by housing and homelessness teams, housing development teams, and municipal finance teams to set assumptions, build project pipelines, and review costs and obligations."
+  ],
+  "quote": {
+   "text": "Karto helps communities model housing need, forecast homelessness and calculate the long-term cost of deeply affordable housing, providing the evidence to set priorities and advocate for funding.",
+   "url": "https://www.helpseeker.org/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.helpseeker.org",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.helpseeker.org/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.helpseeker.org"
+   ],
+   [
+    "https://www.helpseeker.org/products"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

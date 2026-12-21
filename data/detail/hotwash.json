@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Hotwash is built to capture the lessons from fire incidents and training before they fade, turning crew input into material departments can act on. The product works in three steps: crews record their perspective by voice at the tailboard, Hotwash turns that into a report by morning, and findings flow into training, task books, and policy recommendations. Those captured debriefs are also built into drills tied to real incidents and matched to job performance requirements, with documentation that supports company-level training records.",
+   "Fire departments across the country use Hotwash to turn incident lessons into training and to speed up after-action review. Departments report that the tool lets them share lessons across all shifts rather than keeping them confined to the crew that was on the call. Other departments describe the review process shrinking from days or weeks down to under an hour after adopting the platform."
+  ],
+  "quote": null,
+  "sources": [
+   {
+    "url": "https://www.hotwash.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hotwash.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hotwash.com/customers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hotwash.com/"
+   ],
+   [
+    "https://www.hotwash.com/customers"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

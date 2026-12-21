@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-10-26",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Security Is an Ongoing Operational Discipline",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/security-is-an-ongoing-operational-discipline/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Featured Commentary: Congress is already paying for loan systems. It should pay for one.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/featured-commentary-congress-is-already-paying-for-loan-systems-it-should-pay-for-one/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Press Release: Sara Parrish Joins Allocore as Managing Director",
+   "kind": "leadership",
+   "kind_rule": "as Managing Director",
+   "url": "https://allocore.com/insights/press-release-sara-parrish-joins-allocore-as-managing-director/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Trust Through Change: The Hidden Challenge of Student Lending",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/trust-through-change-the-hidden-challenge-of-student-lending/"
+  },
+  {
+   "date": "2026-06-25",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Federal Modernization Is Raising the Stakes for States",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/federal-modernization-is-raising-the-stakes-for-states/"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Press Release: Allocore Launches MCP-Based AI Tools to Simplify Lending and Servicing",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://allocore.com/insights/press-release-allocore-launches-mcp-based-ai-tools-to-simplify-lending-and-servicing/"
+  },
+  {
+   "date": "2026-06-12",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "USDA and Allocore Partner to Transform Financial Assistance for Rural America",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/press-release-usda-and-allocore-partner-to-transform-financial-assistance-for-rural-america/"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Advisory Board Insight: Advancing the Future of Federal Lending",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://allocore.com/insights/advisory-board-insight-advancing-the-future-of-federal-lending/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Allocore sells software that runs government loan, grant and fraud programs, aimed at the largest and most complex of them. The company applies experience from the financial industry to modernize federal systems.",

@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Leidos building low-signature air defense for Marines",
+   "first_seen": "2026-12-19",
+   "headline": "Leidos names Bain\u2019s Michael Sion chief strategy and development officer",
+   "kind": "leadership",
+   "kind_rule": "names",
+   "url": "https://leidos.com/insights/leidos-names-bains-michael-sion-chief-strategy-and-development-officer"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Leidos missile sensor advances U.S. Army precision strike capabilities",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-building-low-signature-air-defense-marines"
+   "url": "https://leidos.com/insights/leidos-missile-sensor-advances-us-army-precision-strike-capabilities"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Leidos celebrates three years of RMIT aviation scholarships with $450,000 investment in future talent",
+   "first_seen": "2026-12-16",
+   "headline": "Contained cyber breach or enterprise-wide compromise?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-celebrates-three-years-rmit-aviation-scholarships-450000-investment-future-talent"
+   "url": "https://leidos.com/insights/contained-cyber-breach-or-enterprise-wide-compromise"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Leidos continuing support for NASA flight hardware, logistics",
+   "first_seen": "2026-12-16",
+   "headline": "Leidos to develop mobile long-range surveillance system for U.S. Army",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-continuing-support-nasa-flight-hardware-logistics"
+   "url": "https://leidos.com/insights/leidos-develop-mobile-long-range-surveillance-system-us-army"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Beyond service: Veterans shaping what comes next",
+   "first_seen": "2026-12-15",
+   "headline": "How Leidos volunteers gave back in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/beyond-service-veterans-shaping-what-comes-next"
+   "url": "https://leidos.com/insights/how-leidos-volunteers-gave-back-2026"
   },
   {
-   "date": "2026-11-09",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Leidos wins $672 million contract to modernize airport checkpoint security",
-   "kind": "contract",
-   "kind_rule": "wins $672 million contract",
-   "url": "https://leidos.com/insights/leidos-wins-672-million-contract-modernize-airport-checkpoint-security"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-07",
-   "headline": "Energy concierge: Trust and savings for utilities",
+   "first_seen": "2026-12-19",
+   "headline": "Powering Connection at the Ameren Illinois Business Symposium",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/energy-concierge-trust-and-savings-utilities"
+   "url": "https://leidos.com/insights/powering-connection-ameren-illinois-business-symposium"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Leidos introduces HeadWay Dispatch for AI agent oversight",
-   "kind": "product",
-   "kind_rule": "introduces",
-   "url": "https://leidos.com/insights/leidos-introduces-headway-dispatch-ai-agent-oversight"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Leidos delivers strong Q3, enhances 2026 outlook for third straight quarter",
+   "first_seen": "2026-12-11",
+   "headline": "Advancing cancer care, from the lab to the community",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-delivers-strong-q3-enhances-2026-outlook-third-straight-quarter"
+   "url": "https://leidos.com/insights/advancing-cancer-care-lab-community"
   },
   {
-   "date": "2026-11-02",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Leidos mobilizes supply chain to scale production of thousands of U.S. cruise missiles",
+   "first_seen": "2026-12-09",
+   "headline": "Leidos to expand U.S. Navy undersea autonomy with Sea Dart production",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-mobilizes-supply-chain-scale-production-thousands-us-cruise-missiles"
+   "url": "https://leidos.com/insights/leidos-expand-us-navy-undersea-autonomy-sea-dart-production"
   },
   {
-   "date": "2026-10-30",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "Keeping the power on and the mission moving",
+   "first_seen": "2026-12-09",
+   "headline": "What it takes to build the future of air traffic control",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/keeping-power-and-mission-moving"
+   "url": "https://leidos.com/insights/what-it-takes-build-future-air-traffic-control"
   },
   {
-   "date": "2026-10-29",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "5 ways pipeline safety management systems deliver value",
+   "first_seen": "2026-12-03",
+   "headline": "Leidos to boost Pentagon\u2019s GPS-denied navigation by mapping Earth\u2019s magnetic field",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://leidos.com/insights/5-ways-pipeline-safety-management-systems-deliver-value"
+   "url": "https://leidos.com/insights/leidos-boost-pentagons-gps-denied-navigation-mapping-earths-magnetic-field"
   },
   {
-   "date": "2026-10-28",
+   "date": "2026-12-01",
    "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "U.S. Cyber Command selects Leidos to deploy unified cyber planning platform",
-   "kind": "contract",
-   "kind_rule": "selects",
-   "url": "https://leidos.com/insights/us-cyber-command-selects-leidos-deploy-unified-cyber-planning-platform"
+   "first_seen": "2026-12-01",
+   "headline": "Leidos continues advancing Eglin AFB weapons testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-continues-advancing-eglin-afb-weapons-testing"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "MissionHawk puts autonomous flight on a smartphone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/missionhawk-puts-autonomous-flight-smartphone"
   }
  ]
 }

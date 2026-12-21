@@ -1,10 +1,55 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Medicaid Work Requirements: 7 Ways Workforce Boards Can",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "WIOA in 2027: What Workforce Boards Should Watch This Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/whats-happening-to-wioa"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "New Data: What State Workforce CIOs Are Prioritizing in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/new-data-what-state-workforce-cios-are-prioritizing-in-2027"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Apprenticeship Pay-for-Performance Funds: How Sponsors Can",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/pay-for-performance-apprenticeships"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "How Ed Tech in Adult Education Makes Programs More",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/tech-makes-adult-education-programs-more-equitable-and-accessible"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "You Got the Grant. Now What? A Guide to Launching a Newly",
+   "headline": "How to launch a newly funded program",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/you-got-the-grant-now-what"
@@ -17,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-10-30",
@@ -40,7 +94,7 @@
    "date": "2026-10-07",
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
-   "headline": "Download the Braided Funding Toolkit for Workforce",
+   "headline": "\"Download the free Braided Funding Toolkit\"",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/a-braided-funding-guide-for-workforce-organizations"
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/naswa2026-workforce-outcomes-tracking"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "From Participation to Outcomes: Why Workforce Programs Need",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/workforce-outcomes-tracking-measure-what-matters"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Braided Funding vs. Blended Funding: How Workforce Organizations Track, Manage, and Scale Multiple Grants",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/braided-funding-guide-for-workforce-development"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Connecting Colorado: One Year into a Statewide Workforce Modernization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/connecting-colorado-workforce-modernization"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Apprenticeship Compliance Software: What to Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/apprenticeship-compliance-software"
-  },
-  {
-   "date": "2026-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Business Case for Modern Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/case-management-software-benefits-for-better-workforce-outcomes"
-  },
-  {
-   "date": "2026-06-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "preparing for Workforce Pell implementation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/2026-workforce-pell-eligibility-implementation-guide"
   }
  ],
  "profile": {

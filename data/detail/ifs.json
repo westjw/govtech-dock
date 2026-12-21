@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "IFS sells enterprise software that embeds Industrial AI into asset and service operations, covering asset lifecycle management, field service management, and enterprise service management. The company targets asset-intensive sectors including aerospace and defence, construction and engineering, energy and utilities, manufacturing, transportation, and telecom. A flagship offering, IFS Intelligence, lets users ask questions in natural language and delegate work to AI agents within governed controls across business processes.",
+   "IFS also offers Continuous Asset Decision Intelligence, built with AVEVA, to help organizations decide whether to repair, defer, or replace assets using operational and capital planning data. This product is built for regulated utilities, oil and gas pipeline and upstream operations, power generation, and mining and heavy industrial sectors facing capital pressure."
+  ],
+  "quote": {
+   "text": "CADI connects operational intelligence, enterprise execution and strategic capital planning in one decision flow, from sensor to boardroom.",
+   "url": "https://www.ifs.com/en/products/alm/continuous-asset-decision-intelligence"
+  },
+  "sources": [
+   {
+    "url": "https://www.ifs.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ifs.com/en/products/ai/ifs-intelligence",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ifs.com/en/products/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ifs.com/en/products/alm/continuous-asset-decision-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ifs.com",
+    "https://www.ifs.com/en/products/ai/ifs-intelligence"
+   ],
+   [
+    "https://www.ifs.com/en/products/alm/continuous-asset-decision-intelligence"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

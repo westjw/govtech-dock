@@ -1,13 +1,22 @@
 {
  "news": [
   {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "Connecting Laboratory and Field Activities with LabWare Mobile",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.labware.com/blog/connecting-laboratory-and-field-activities-with-labware-mobile"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Exploring AI for Water Quality Analysis: LabWare in Action at Wetterskip Fryslan",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/exploring-ai-for-water-quality-analysis-labware-in-action-at-wetterskip-fryslan"
+   "url": "https://www.labware.com/blog/exploring-ai-for-water-quality-analysis-labware-in-action-at-wetterskip-fryslan"
   },
   {
    "date": "2026-11-12",
@@ -16,7 +25,7 @@
    "headline": "LabWare 2026 China CEC: Customers, Compliance & Community in Changsha",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/chinacec26"
+   "url": "https://www.labware.com/blog/chinacec26"
   },
   {
    "date": "2026-11-03",
@@ -25,7 +34,7 @@
    "headline": "How Sanofi is Accelerating Global Laboratory Deployment with LabWare",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/how-sanofi-is-accelerating-global-laboratory-deployment-with-labware"
+   "url": "https://www.labware.com/blog/how-sanofi-is-accelerating-global-laboratory-deployment-with-labware"
   },
   {
    "date": "2026-10-27",
@@ -34,7 +43,7 @@
    "headline": "Beyond Accreditation: Turning ISO/IEC 17025 into Everyday Practice",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/beyond-accreditation-iso-17025"
+   "url": "https://www.labware.com/blog/beyond-accreditation-iso-17025"
   },
   {
    "date": "2026-10-24",
@@ -43,7 +52,7 @@
    "headline": "ALCOA+ and FAIR Data Principles: Why Regulated Labs Need Both",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/fair-alcoa-plus"
+   "url": "https://www.labware.com/blog/fair-alcoa-plus"
   },
   {
    "date": "2026-10-22",
@@ -52,7 +61,7 @@
    "headline": "Beyond Electronic Signatures: Why Faster Laboratory Approvals Require More Than a Digital Signature",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/beyond-electronic-signatures"
+   "url": "https://www.labware.com/blog/beyond-electronic-signatures"
   },
   {
    "date": "2026-10-11",
@@ -79,7 +88,7 @@
    "headline": "LabWare Launches LabWare WATER, a Modern Compliance Solution for Municipal Water Utilities",
    "kind": "product",
    "kind_rule": "Launches",
-   "url": "http://www.labware.com/blog/labware-launches-labware-water"
+   "url": "https://www.labware.com/blog/labware-launches-labware-water"
   },
   {
    "date": "2026-08-21",
@@ -88,25 +97,50 @@
    "headline": "LabWare 2026 Asia Pacific CEC: Where Labs, Technology & People Connect",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/apcec26"
+   "url": "https://www.labware.com/blog/apcec26"
   },
   {
    "date": "2026-07-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
-   "headline": "How Does a LIMS Work?",
+   "headline": "A More Complex Definition of a \"Drug\"",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.labware.com/blog/how-does-a-lims-work"
-  },
-  {
-   "date": "2026-07-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "LIS vs LIMS: What's the Difference and Which Does Your Lab Need?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.labware.com/blog/lis-vs-lims"
+   "url": "https://www.labware.com/blog/how-does-a-lims-work?hsLang=en"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "LabWare provides a laboratory informatics platform covering LIMS, ELN, mobile and AI tools that connects instruments, systems and data for laboratories. The company markets this platform to organizations across many industries and sizes, including biobanking, clinical research, and quality and compliance functions. A recent announcement on the homepage describes a new cloud platform aimed at municipal water utilities for sampling, testing and compliance documentation.",
+   "LabWare was founded in 1987 and has focused since then on building laboratory informatics solutions for laboratory managers, scientists and analysts. The company now offers SaaS LIMS solutions and uses machine learning and artificial intelligence to help labs turn data into insight and action."
+  ],
+  "quote": {
+   "text": "LabWare Launches LabWare WATER, a Modern Compliance Solution for Municipal Water Utilities",
+   "url": "https://www.labware.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.labware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labware.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labware.com/about/partners",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.labware.com"
+   ],
+   [
+    "https://www.labware.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

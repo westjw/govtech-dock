@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "9 AI Technologies Transforming Commercial Real Estate Right Now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/nine-ai-technologies-that-are-transforming-commercial-real-estate-right-now/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-15",
+   "headline": "How Austin Taught AI Its Land Development Code and Cut Zoning Review Time in Half",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/austin-ai-zoning-review/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "Make Your Zoning Code Machine-Readable for Best Results with Automated Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/machine-readable-zoning-code/"
+  },
+  {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "The Australian Financial Review Ranks Archistar on its 2026 AFR Fast 100 List",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Burlington\u2019s AI Building Permit Review: Better Submissions, Faster Turnaround",
    "kind": "press",
@@ -20,12 +47,57 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Burlington, Wanneroo, and Burnaby Demonstrate Award-Winning Planning Innovation and Service",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.archistar.ai/blog/award-winning-planning-innovation/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "What is the Archistar Digital AI Permitting Transformation (ADAPT) Framework?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/digital-ai-permitting/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Why Building Departments Should Push AI Adoption Decisions \u201cTo the Edge\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/ai-adoption-in-building-departments/"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Shadow AI: Why Uploading Submission Documents into ChatGPT Is a Bad Idea",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/shadow-ai/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Already Zoned: Australia\u2019s \u201cMiddle-Ring\u201d Suburbs Can Take 3.6 Million More Housing Units",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/missing-middle-housing-australia/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "The City of Markham, Ontario, Launches AI-Powered Zoning Review for Building Permits",
+   "kind": "contract",
+   "kind_rule": "City of Markham, Ontario, Launches",
+   "url": "https://www.archistar.ai/blog/markham-building-permits/"
   },
   {
    "date": "2026-09-01",
@@ -35,24 +107,6 @@
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.archistar.ai/blog/city-of-cambridge-ontario/"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Importance of Data Interoperability Before Implementing AI for Building Permit Review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.archistar.ai/blog/data-interoperability-for-ai-permit-review/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Harris County, Texas, Selects AI PreCheck to Modernize Permitting",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.archistar.ai/blog/harris-county-permitting/"
   }
  ],
  "profile": {

@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Rekor Systems Announces Agreement with Majority of Noteholders to Defer Principal Repayment for Six Mon",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rekor.ai/post/rekor-systems-announces-agreement-with-majority-of-noteholders-to-defer-principal-repayment-for-six-months"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "index-text",
    "first_seen": "2026-11-16",
-   "headline": "Rekor Commits to Mandatory Privacy Protections, Offering a New Path to Adopt or Restore ALPR",
+   "headline": "Rekor Commits to Mandatory Privacy Protections, Offering Communities a New Path to Adopt or Restore ALPR",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rekor.ai/post/rekor-commits-to-mandatory-privacy-protections-offering-communities-a-new-path-to-adopt-or-restore-alpr"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rekor.ai/post/rekor-expands-patented-verification-technology-into-voice-opening-new-market-for-gosecure-tm"
-  },
-  {
-   "date": "2026-08-10",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Rekor Systems to Announce Second Quarter Fiscal 2026 Results",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.rekor.ai/post/rekor-systems-to-announce-second-quarter-fiscal-2026-results"
   }
  ],
  "profile": {

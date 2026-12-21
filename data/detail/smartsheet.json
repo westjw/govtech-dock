@@ -1,8 +1,53 @@
 {
  "news": [
   {
-   "date": "2026-11-10",
+   "date": "2026-12-18",
    "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Smartsheet Launches Plugins That Bring the Full Marketing Lifecycle and Approved Assets into ChatGPT for Marketing",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-launches-plugins-bring-full-marketing-lifecycle-and-approved-assets"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-10",
+   "headline": "Smartsheet Named a Leader in the IDC MarketScape: Worldwide Team Collaboration Applications 2026-2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-named-leader-idc-marketscape-worldwide-team-collaboration"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Smartsheet Appoints Aleksandra Hochstein as Regional Vice President, DACH",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-appoints-aleksandra-hochstein-regional-vice-president-dach"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Smartsheet Launches Plugin for Google Cloud\u2019s Gemini Agent",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-launches-plugin-google-clouds-gemini-agent"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Smartsheet Supports Claude Auto-Connect, Giving Teams Instant Access to Smartsheet in Claude",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-supports-claude-auto-connect-giving-teams-instant-access-smartsheet"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Smartsheet Integrates With Claude Sheets, Making It Easy to Start Projects in Claude and Launch Workflows Across Teams with Smartsheet",
    "kind": "product",
@@ -11,7 +56,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "dateline",
+   "date_source": "index-text",
    "first_seen": "2026-11-04",
    "headline": "Smartsheet Adds New AI Agents, Integrations and Security Advancements at ENGAGE 2026",
    "kind": "press",
@@ -62,33 +107,45 @@
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://www.smartsheet.com/content-center/news/smartsheet-names-new-leaders-across-apac-and-japan-demand-surges-technology"
-  },
-  {
-   "date": "2026-06-11",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Adds ChatGPT, Microsoft Copilot and Google Cloud Gemini Enterprise Connections for its MCP Server",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-adds-chatgpt-microsoft-copilot-and-google-cloud-gemini-enterprise"
-  },
-  {
-   "date": "2026-05-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Appoints Josh Schauer as Chief Financial Officer",
-   "kind": "leadership",
-   "kind_rule": "as Chief",
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-appoints-josh-schauer-chief-financial-officer"
-  },
-  {
-   "date": "2026-04-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Research Reveals Traditional Thinking on Metrics is Holding AI Adoption Back",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-research-reveals-traditional-thinking-metrics-holding-ai-adoption"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Smartsheet offers an AI-powered work management platform that brings intelligence to the projects, portfolios, and processes that run a business. The platform provides project and portfolio management, resource planning, centralized dashboards, and content management tools. It includes flexible views such as Timeline, Grid, Card, Gantt, or Calendar for tracking and visualizing work.",
+   "Smartsheet AI is embedded across the platform and connects to external AI tools so teams can get answers and take action from live project data. Features like Smart Assist, Smart Columns, and Dashboard Builder let users summarize data, surface risks, and generate stakeholder-ready dashboards automatically."
+  ],
+  "quote": {
+   "text": "AI that connects systems, runs projects, and helps teams act faster",
+   "url": "https://www.smartsheet.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.smartsheet.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform/features/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform/features",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smartsheet.com/platform",
+    "https://www.smartsheet.com/"
+   ],
+   [
+    "https://www.smartsheet.com/platform/features/ai"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

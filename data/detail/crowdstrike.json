@@ -1,112 +1,152 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Java4Shell (CVE-2026-114938): CrowdStrike Detects Exposure and Post-Exploitation Activity",
+   "first_seen": "2026-12-19",
+   "headline": "Investigate AI Threats with Falcon Guardian and CrowdStrike MCP",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-java4shell-cve-2026-114938/"
+   "url": "https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-15",
    "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "NGINX2Root: Identify and Protect with the CrowdStrike Falcon Platform",
+   "first_seen": "2026-12-16",
+   "headline": "CrowdStrike Capabilities Aligned to the CISA Logging Reference Architecture",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-nginx2root-cve-2026-123007/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-cisa-logging-reference-architecture/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-14",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "CrowdStrike Brings the Human Advantage to AI Detection and Response",
+   "first_seen": "2026-12-15",
+   "headline": "How the Falcon Platform Defends Against CVE-2026-142748 (NemesIIS)",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-brings-human-advantage-aidr/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "CrowdStrike Is Building the Engine of the Agentic SOC with Falcon Next-Gen SIEM",
+   "first_seen": "2026-12-10",
+   "headline": "CrowdStrike\u2019s OpenClaw Research Exposes the Limits of LLM Self-Enforced Security",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-siem/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Hidden in the Weights: Supply Chain Risk from Backdoored LoRA Models",
+   "first_seen": "2026-12-10",
+   "headline": "New Details Emerge on VAPOR PANDA\u2019s Ongoing Global ARTEX Campaign",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models/"
+   "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-09",
    "date_source": "index-text",
-   "first_seen": "2026-11-14",
-   "headline": "Inside Falcon AI Gateway: One Control Point for AI Traffic",
+   "first_seen": "2026-12-09",
+   "headline": "CrowdStrike Named a Market Shaper in the Gartner\u00ae Emerging Market Quadrant for AI TRiSM Services as of November 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/falcon-ai-gateway-one-control-point-for-ai-traffic/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-market-shaper-gartner-emerging-market-quadrant-ai-trism-services/"
   },
   {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-12",
-   "headline": "CrowdStrike Named a Leader in the 2026 IDC MarketScape for Worldwide Augmented Identity Security Solutions",
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "The Rise of ARTEX: How Security Leaders Must Respond",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-idc-marketscape-worldwide-augmented-identity-security-solutions/"
+   "url": "https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-09",
    "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "How Adversaries Are Turning the Vulnerability Ecosystem Against Defenders",
+   "first_seen": "2026-12-09",
+   "headline": "CrowdStrike Responds to Mass Opportunistic Exploitation of CVE-2026-142748 (NemesIIS) Globally",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/adversaries-turn-vulnerability-ecosystem-against-defenders/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "CrowdStrike Introduces Agentic Adversary Emulation to Counter AI-Enabled Adversaries",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-agentic-adversary-emulation-counters-ai-enabled-adversaries/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "CrowdStrike Extends the Agentic SOC to Detect and Stop Agent Insider Threats",
+   "first_seen": "2026-12-08",
+   "headline": "CrowdStrike Partners with CMU's CyLab to Advance the Science of Autonomous Cyber Defense",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-detects-and-stops-agent-insider-threats/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-and-carnegie-mellon-cylab-autonomous-cyber-defense/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "New Falcon Cloud Security Innovations Secure the Cloud AI Runs On",
+   "first_seen": "2026-12-08",
+   "headline": "CrowdStrike Advances Open Standards for AI Agent Security",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/falcon-cloud-security-innovations-secure-cloud-ai-runs-on/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-open-standards-ai-agent-security/"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-07",
    "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "CrowdStrike Brings Enterprise Browser Security to the Falcon Platform",
+   "first_seen": "2026-12-07",
+   "headline": "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-brings-enterprise-browser-security-to-falcon-platform/"
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "CrowdStrike Integrates SGNL into Falcon to Advance Continuous Identity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CrowdStrike sells the Falcon platform, built around a single sensor that captures telemetry across endpoints, identity, SaaS, and cloud to detect and stop threats. The endpoint security line includes Falcon Insight XDR, Falcon Device Control, Falcon for Mobile, and Falcon Firewall Management, along with next-gen antivirus and a 24/7 managed detection and response service called Falcon Complete. Recent additions include Falcon Guardian, an AI Detection and Response solution for securing AI agents at runtime, and an Agentic Identity Provider that assigns identities and access controls to AI agents.",
+   "The company also offers protections against software supply chain attacks, blocking malicious npm and PyPI packages across Windows, macOS, and Linux endpoints."
+  ],
+  "quote": {
+   "text": "Secure the endpoint. Stop the breach.",
+   "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/"
+  },
+  "sources": [
+   {
+    "url": "https://www.crowdstrike.com/en-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.crowdstrike.com/en-us/platform/",
+    "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+    "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/"
+   ],
+   [
+    "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

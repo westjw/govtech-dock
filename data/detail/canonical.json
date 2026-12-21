@@ -1,0 +1,76 @@
+{
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Canonical launches the Ubuntu Certified Security Scanner Program",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://canonical.com/blog/canonical-launches-the-ubuntu-certified-security-scanner-program"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Quectel and Canonical partner to accelerate IoT development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canonical.com/blog/quectel-and-canonical-accelerate-iot-development"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Canonical releases Ubuntu 26.10 Stonking Stingray",
+   "kind": "product",
+   "kind_rule": "releases",
+   "url": "https://canonical.com/blog/canonical-releases-ubuntu-26-10-stonking-stingray"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Canonical named a Challenger in the 2026 Gartner\u24c7 Magic Quadrant\u2122 for Server Virtualization Platforms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canonical.com/blog/canonical-a-challenger-in-2026-gartner-magic-quadrant-for-server-virtualization-platforms"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Canonical offers Ubuntu as a foundational open source operating system for building infrastructure and applications. It provides a composable approach to application modernization, giving customers artifacts to build, deploy, and operate containerized apps. Canonical also delivers solutions for accelerating AI and data-driven workflows, including a data and MLOps portfolio.",
+   "The company extends its offerings to IoT and edge devices, helping customers build, secure, and scale device fleets throughout their lifecycle. Canonical also sells Ubuntu Pro for Devices, a subscription offering long-term security maintenance and compliance automation tools for manufacturers facing the EU Cyber Resilience Act. Solutions are organized by category, covering cloud and infrastructure, data and AI, and devices and IoT, and are marketed across industries including public services."
+  ],
+  "quote": {
+   "text": "Meet stringent compliance requirements and deliver better public services with open source.",
+   "url": "https://canonical.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://canonical.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canonical.com/solutions/open-source-security/cyber-resilience-act",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canonical.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://canonical.com/"
+   ],
+   [
+    "https://canonical.com/",
+    "https://canonical.com/solutions/open-source-security/cyber-resilience-act",
+    "https://canonical.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

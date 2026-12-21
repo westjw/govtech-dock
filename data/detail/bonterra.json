@@ -1,8 +1,80 @@
 {
  "news": [
   {
-   "date": "2026-11-16",
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "5 signs you\u2019re applying for grants you can\u2019t win and what to do instead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/5-signs-youre-applying-for-grants-you-cant-win"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "CRM data migration: What nonprofits need to know before switching systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/crm-data-migration"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Reduce your regulatory risk with medical grants software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/reduce-your-regulatory-risk-medical-grants-software"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "4 ways to streamline the medical affairs grantmaking process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/medical-grantmaking-process"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "What\u2019s next in social good?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/whats-next-in-social-good"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Methodology: Bonterra\u2019s 2027 Predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/methodology-bonterras-2027-predictions"
+  },
+  {
+   "date": "2026-12-04",
    "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "GivingTuesday is behind us. Your relationship with new donors is just beginning.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/givingtuesday-is-behind-us-your-relationship-with-new-donors-is-just-beginning"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "7 volunteer management best practices for nonprofit organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/volunteer-management-best-practices"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Social work case notes format: Examples, key elements, and best practices",
    "kind": "press",
@@ -11,7 +83,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Being Bonterra: Honoring a legacy with veteran Sarah Newton",
    "kind": "press",
@@ -20,7 +92,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "How to write a grant proposal that helps nonprofits win funding",
    "kind": "press",
@@ -29,84 +101,12 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "How to start a nonprofit: A step-by-step guide for first-time founders",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/how-to-start-a-nonprofit"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "New donor onboarding kit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/new-donor-onboarding-kit"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "20 church fundraising ideas for youth groups, building projects, and community events",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/church-fundraising-ideas"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "One number, five desks: How program data becomes proof of collective impact.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/resources/one-number-five-desks-how-program-data-becomes-proof-of-collective-impact"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "Volunteer recruitment strategies: 13 proven ways to attract more volunteers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/volunteer-recruitment"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "index-text",
-   "first_seen": "2026-10-07",
-   "headline": "8 creative fundraising goal tracker ideas to inspire your donors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/fundraising-goal-tracker-ideas"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Being Bonterra: Juan Zapata on heritage as a building block and the power of \u201cwe\u201d",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/being-bonterra-juan-zapata-on-heritage-as-a-building-block-and-the-power-of-we"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The participation plateau: Why most CSR initiatives fall short and what high-performing programs do differently",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/resources/participation-gap-why-csr-programs-fall-short-what-top-programs-do"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "What enterprise CSR leaders are getting wrong when they evaluate platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/what-csr-leaders-get-wrong-when-evaluating-csr-platforms"
   }
  ],
  "profile": {

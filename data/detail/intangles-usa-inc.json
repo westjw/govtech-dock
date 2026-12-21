@@ -1,13 +1,22 @@
 {
  "news": [
   {
-   "date": "2026-10-22",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Fleet Management Software Integrates Fuel Monitoring to Prevent Fuel Theft",
+   "first_seen": "2026-10-13",
+   "headline": "Swift Logistics Fleet Manager Pankaj Yadav Shares His Experience with Intangles on TrucksDekho",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.intangles.ai/blog/how-fleet-management-software-integrates-fuel-monitoring-to-prevent-fuel-theft/"
+   "url": "https://www.intangles.ai/news/swift-logistics-fleet-manager-pankaj-yadav-shares-his-experience-with-intangles-on-trucksdekho/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Intangles Launches Its AIS-140 Range, Bringing Greater Choice to Fleet Operators",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.intangles.ai/news/intangles-launches-its-ais-140-range-bringing-greater-choice-to-fleet-operators/"
   },
   {
    "date": "2026-10-22",
@@ -26,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intangles.ai/news/anups-thoughts-on-bus-safety-and-the-need-for-advanced-solutions/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Swift Logistics Fleet Manager Pankaj Yadav Shares His Experience with Intangles on TrucksDekho",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.intangles.ai/news/swift-logistics-fleet-manager-pankaj-yadav-shares-his-experience-with-intangles-on-trucksdekho/"
   },
   {
    "date": "2026-10-07",
@@ -91,8 +91,8 @@
    "url": "https://www.intangles.ai/news/intangles-wins-best-cloud-project-automotive-tech-award-at-the-india-devops-show-2025/"
   },
   {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
+   "date": "2026-08-17",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Safe Following Distance for Commercial Trucks: The FMCSA Rule, the Seconds Formula, and Fleet Policy",
    "kind": "press",
@@ -100,13 +100,13 @@
    "url": "https://www.intangles.ai/blog/safe-following-distance-for-commercial-trucks-the-fmcsa-rule-the-seconds-formula-and-fleet-policy/"
   },
   {
-   "date": "2026-08-15",
+   "date": "2026-07-16",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "How GPS Fleet Tracking Works: Technology, Benefits and Best Practices",
+   "headline": "Telematics Explained: How Data Intelligence is Transforming Modern Fleet Operations",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.intangles.ai/blog/how-gps-fleet-tracking-works-technology-benefits-and-best-practices/"
+   "url": "https://www.intangles.ai/blog/telematics-explained-how-data-intelligence-is-transforming-modern-fleet-operations/"
   }
  ],
  "profile": {

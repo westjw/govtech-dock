@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "INRIX provides cloud-based location intelligence applications that turn connected vehicle and device data into traffic and mobility insights. Its product suite includes real-time traffic monitoring, signal analytics built on anonymous vehicle data, curb and parking analytics, and roadway planning tools. One flagship application, Mission Control, combines traffic flow information with real-time roadway alerts to help transportation professionals monitor conditions and respond to incidents.",
+   "The company positions these tools for transportation agencies of varying size and budget, replacing costly physical sensor networks. Products extend to parking, delivery routing, and investor-focused geolocation datasets, reflecting a broad commercial and public-sector customer base."
+  ],
+  "quote": {
+   "text": "INRIX Mission Control\u2122 combines traffic flow information with real-time roadway alerts across all road types to help transportation professionals gain unparalleled visibility into what\u2019s happening on their roadways.",
+   "url": "https://inrix.com/products/mission-control/"
+  },
+  "sources": [
+   {
+    "url": "https://inrix.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inrix.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inrix.com/products/iq-location-intelligence-solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inrix.com/products/mission-control/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://inrix.com/products/iq-location-intelligence-solutions/",
+    "https://inrix.com/products/",
+    "https://inrix.com/products/mission-control/"
+   ],
+   [
+    "https://inrix.com/products/mission-control/",
+    "https://inrix.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

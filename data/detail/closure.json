@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Closure provides software that lets investigators securely analyze case evidence such as bodycam footage, phone extractions, and jail calls after uploading it to the platform. The platform turns scattered data points like ALPR hits, cell site records, and points of interest into a timeline, and it transcribes and translates audio and video evidence for search and review. It also supports drafting warrants from case facts and redacting documents, images, audio, and video before a case is shared.",
+   "Closure is built with a zero access architecture so that only the uploading entity, such as a police agency, can see its own data."
+  ],
+  "quote": {
+   "text": "The Digital Analyst for Law Enforcement",
+   "url": "https://www.closure-intel.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.closure-intel.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.closure-intel.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.closure-intel.com/"
+   ],
+   [
+    "https://www.closure-intel.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

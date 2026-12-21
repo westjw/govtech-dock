@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SLED job board and market intelligence dataset.
+"""Build the SLED job board dataset.
 
 refresh.py answers one question per company: is anyone hiring an AE? That is the
 right question for a prospecting tracker and the wrong one for a job board,
@@ -48,8 +48,10 @@ import ats            # noqa: E402
 import board_proposals  # noqa: E402
 import roles          # noqa: E402
 import news           # noqa: E402
+import placements     # noqa: E402
 import salary         # noqa: E402
 import tags           # noqa: E402
+import group_names    # noqa: E402
 import hq_employers   # noqa: E402
 from conference_sectors import CROSSWALK as CONF_SECTORS  # noqa: E402
 
@@ -66,12 +68,121 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HISTORY = DATA / "history"
 
+# {DATA as a string: {sector: [pattern]}}, schema.json's buyer_words compiled
+# once per data directory (see buyer_patterns).
+_BUYER_PATTERNS: dict = {}
+
+
+def buyer_patterns() -> dict:
+    """The role rule's words: {sector: [pattern]} from each sector's
+    `buyer_words` in schema.json (placements.buyer_patterns), read once per
+    run. Keyed by DATA so a check pointing the build at a copy reads its own."""
+    key = str(DATA)
+    if key not in _BUYER_PATTERNS:
+        try:
+            schema = json.loads((DATA / "schema.json").read_text())
+        except (OSError, json.JSONDecodeError):
+            schema = {}
+        _BUYER_PATTERNS[key] = placements.buyer_patterns(schema)
+    return _BUYER_PATTERNS[key]
+
+
+# {DATA as a string: ((stat of buyer_reads.json, stat of schema.json), (reads, renamed))}
+_BUYER_READS: dict = {}
+
+
+def _stat(path: pathlib.Path):
+    try:
+        st = path.stat()
+        return (st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        return None
+
+
+def buyer_reads() -> tuple[dict, dict]:
+    """(the model's buyer reads, schema.json's `renamed` map) for file_roles: data/
+    buyer_reads.json (review_roles.buyer_phase; placements.BUYER_READS_FILE), {} when
+    it is absent or unreadable, so every role files exactly as the matcher files it.
+    Read again only when either file changes: a redraw files its rows one at a time
+    (quick_rebuild's restamp). Keyed by DATA, like buyer_patterns."""
+    key = str(DATA)
+    path, schema_path = DATA / placements.BUYER_READS_FILE, DATA / "schema.json"
+    stamp = (_stat(path), _stat(schema_path))
+    held = _BUYER_READS.get(key)
+    if held is None or held[0] != stamp:
+        try:
+            reads = json.loads(path.read_text()) if stamp[0] is not None else {}
+        except (OSError, json.JSONDecodeError):
+            reads = {}
+        try:
+            renamed = (json.loads(schema_path.read_text()) or {}).get("renamed")
+        except (OSError, json.JSONDecodeError, AttributeError):
+            renamed = None
+        held = _BUYER_READS[key] = (stamp, (reads if isinstance(reads, dict) else {},
+                                            renamed if isinstance(renamed, dict) else {}))
+    return held[1]
+
+
+def file_roles(postings: list[dict]) -> None:
+    """THE ROLE RULE (owner, 2026-12-15): "Its main group gets all roles; other
+    groups get a role only when the job ad names that buyer".
+
+    Every row arrives stamped with its company's whole `also` (a crawl, a
+    redraw's restamp, an HQ job). Here each keeps only the extras
+    its own text names the buyer of: the groups the crawl read off its title
+    and description (`buyers_in_ad`, kept on rows of companies with an extra
+    group, since a redraw no longer has the description), and its title read
+    again now - the whole text for an HQ job or a row read before the crawl
+    kept the list. A second sub-group of the main group stays, because the
+    main group gets every role. `also` leaves here as {sector, category}
+    only: the evidence on a company's extras never rides on a posting. A
+    HAND CAPTURE is filed here as any row whose description the board does
+    not hold (review, 2026-12-15): it keeps no ad text (manual_row drops it),
+    so it keeps its main group's own sub-groups and another group only where
+    its title names that buyer (merge_manual stamps it with its company's
+    `also` and files it through here).
+
+    The board's sector filter (index.html inSector) and the alert digest
+    (digest.matches) both read this `also`, so a group's view and its email
+    follow the one rule. Idempotent: a board_payload of a board_payload is
+    the same board.
+
+    THE MODEL'S READ FIRST, WHERE THERE IS ONE (owner, 2026-12-15: "yes, build the
+    model read"): the groups a role's ad names are placements.ad_names - the model's
+    checked read of the role's ad (data/buyer_reads.json, review_roles.buyer_phase)
+    where one applies to the row (its ad unchanged since, the group asked about),
+    else exactly the matcher above. admin.sort_companies files by the same helper."""
+    pats = reads = renamed = None
+    for p in postings:
+        if not isinstance(p, dict) or not p.get("also"):
+            continue
+        if pats is None:
+            pats = buyer_patterns()
+            reads, renamed = buyer_reads()
+        named = placements.ad_names(p, reads, pats, renamed)
+        p["also"] = placements.role_also(p["also"], p.get("sector"), named)
+
+
 # sector -> buyer motion tier. 1 = municipal SaaS full-cycle, 2 = adjacent.
 TIER = {"General Gov": 1, "Public Works": 1, "Parks & Rec": 1,
         "Public Safety": 2, "Transit & Parking": 2, "K-12 Schools": 2,
         # Municipal utilities and airports are public-sector buyers with the same
         # procurement motion, one step further from the city-hall relationship.
-        "Utilities & Energy": 2, "Airports & Aviation": 2}
+        "Utilities & Energy": 2, "Airports & Aviation": 2,
+        # THE OWNER'S TIER RULING (2026-12-15, "set tiers as suggested"): a group
+        # takes the tier of the group most of its companies came from. Housing &
+        # Community Dev is 1 (it takes Permitting from General Gov); Courts &
+        # Justice is 2 (it becomes Courts, Corrections & Justice and takes the
+        # Corrections companies from Public Safety). Libraries, Clerk, Records &
+        # Elections and Roads & Traffic are 1 when the regroup adds them.
+        "Courts & Justice": 2, "Housing & Community Dev": 1,
+        # NO TIER PRINTED, AS BEFORE: no ruling for these yet, and a tier is
+        # printed on every company page (build_site, index.html), so None until
+        # he rules. A sector schema.json adds gets a key here too, None until he
+        # rules: selftest holds a key for every sector it names, each 1, 2 or
+        # None, and the tiered ones to his rulings
+        # (check_the_sector_maps_follow_the_schema).
+        "Health & Human Services": None, "Higher Education": None}
 
 # Which applicant-tracking systems actually rank applicants. A resume seeded with
 # exact keywords helps on the first two and does close to nothing on the third.
@@ -103,13 +214,16 @@ _PROMOTE_ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "gnahiring.com", "trakstar.com",
-    "oraclecloud.com", "paycomonline.net",
+    "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "hirebridge.com",
     "isolvedhire.com",
     "pinpointhq.com",
     "zohorecruit.com",
     "comeet.co",
     "successfactors.eu", "sapsf.com", "sapsf.eu", "sapsf.cn",
+    # (Eightfold's shared host, app.eightfold.ai, serves every tenant's career
+    # site by ?domain=, and Eightfold AI is a company on file: 2026-11-27)
+    "eightfold.ai",
 )
 
 _SLUG_GENERIC = {
@@ -372,6 +486,16 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
     read (it is written after the render), nor is anything older than the
     window, so a page that stops yielding leaves the front of the queue by
     itself.
+
+    NOT A COMPANY WHOSE POSTINGS THAT NIGHT CAME FROM THE PAGE READER (the
+    snapshot's `page_reader` list). Those roles are in the same history with
+    nothing on the id to say who read them, so every company the reader read
+    became a "yielder" for 21 nights and went to the FRONT of this queue,
+    where its render finds nothing every time (that is why the reader had it):
+    with ~180 of them the 900 s render budget is spent before the ~870 pages
+    that have never had a render get one. The two queues are separate: the
+    reader's own order is page_reader.order. A night the render itself read
+    the company still counts.
     """
     history = HISTORY if history is None else history
     try:
@@ -387,10 +511,13 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
         except (OSError, json.JSONDecodeError):
             continue
         day = snap.get("date") or f.stem
+        by_reader = snap.get("page_reader")
+        by_reader = {x for x in by_reader if isinstance(x, str)} \
+            if isinstance(by_reader, list) else set()
         for i in snap.get("ids") or []:
             if isinstance(i, str) and "::" in i:
                 co = i.split("::")[0]
-                if day > out.get(co, ""):
+                if co not in by_reader and day > out.get(co, ""):
                     out[co] = day
     return out
 
@@ -419,6 +546,99 @@ def board_url(c: dict) -> str | None:
             return ats.successfactors_origin(ref) + "/search/"
         except ats.AtsError:
             return c.get("website")
+    if kind == "jobvitefeed":
+        # the ref is a Jobvite company id; a person looks at Jobvite's own
+        # careers page for the account, never the feed (it is for programs,
+        # and names a person on every row); a ref that is no id: their website
+        try:
+            return ats.jobvitefeed_page(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "trinethire":
+        # the board's own list, its embed - the page the reader reads, every
+        # opening on it, each linking its posting and its form - and never
+        # /jobs, TriNet's career page, which tells a person "Currently no
+        # openings available." while the list carries them (2026-11-23); a
+        # ref that is no board: their website
+        try:
+            return ats.trinethire_url(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "jobscore":
+        # the board's hosted list on careers.jobscore.com, every opening on
+        # it, each linking its posting - never the feed, which is for
+        # programs and names a hiring team; a ref that is no slug: their
+        # website
+        try:
+            return ats.jobscore_page(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "trakstar":
+        # the tenant's own careers page, <slug>.hire.trakstar.com: every opening
+        # on it, each linking its posting - never the feed, which is for
+        # programs, and never a ref that is no slug (an address would have been
+        # published as it stood): their website
+        try:
+            return ats.trakstar_page(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "clearcompany":
+        # the hosted site, apply.clearcompany.com/<slug>: every opening, each
+        # linking its posting and its form - never the tenant host
+        # (<tenant>.clearcompany.com), which robots.txt closes; a ref that is
+        # no board: their website
+        try:
+            return ats.clearcompany_url(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "phenom":
+        # the site's own search page, every opening on its locale board, on
+        # the employer's own careers host - never a row's applyUrl, which is
+        # the system behind the site (a Workday, Greenhouse or Ashby address);
+        # a ref that is no site: their website
+        try:
+            return ats.phenom_search_url(ats.phenom_base(ref))
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "amazonjobs":
+        # the site's own search for the business's sales roles, on the site
+        # the reader reads - never a row's apply address (account.amazon.jobs);
+        # a ref that is no business: their website
+        try:
+            return ats.amazonjobs_page(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "ibmcareers":
+        # IBM's own careers search, https://www.ibm.com/careers/search, the
+        # page that asks the API the reader asks; a ref that is not it: their
+        # website
+        try:
+            return ats.ibmcareers_url(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "oracle":
+        # the candidate site's own page, https://<host>/hcmUI/CandidateExperience/
+        # en/sites/<site number>: the site the reader reads (the old one-string
+        # form, a bare host, is the site CX_1); a ref that is no site: their website
+        try:
+            return ats.oracle_page_url(*ats.oracle_ref(ref))
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "eightfold":
+        # the careers page with its group, https://<host>/careers?domain=<group>:
+        # every opening, each linking its own page; a ref that is no board:
+        # their website
+        try:
+            return ats.eightfold_url(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "html" and ats.trinethire_career(ref) is not None:
+        # a careers page on file that is TriNet's career page links the same
+        # board's list, its embed: that page says there are no openings
+        # whatever the list carries (blind review 13, 2026-11-24: three
+        # records point at it)
+        parts = urllib.parse.urlsplit(ref)
+        return f"https://{ats.TRINETHIRE_HOST}{parts.path.rstrip('/')}/embed"
     if isinstance(ref, str) and ref.startswith("http"):
         return ref
     pat = {"greenhouse": "https://job-boards.greenhouse.io/{r}",
@@ -468,7 +688,7 @@ def board_url(c: dict) -> str | None:
 # So: `sled_only: true` on a company keeps the roles that name the public sector
 # and drops the rest. The company still appears with an honest count.
 SLED_ROLE = re.compile(
-    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|"
+    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|\bSLG\b|\bSLTT\b|\bpub[- ]?sec\b|"
     r"\bgov(ernments?|tech|t)?\b|"
     r"civic|municipal|federal|public safety|\bK-?12\b|higher[- ]ed", re.I)
 
@@ -495,13 +715,73 @@ SLED_ROLE = re.compile(
 FEDERAL_ROLE = re.compile(
     r"\bfederal\b(?!\s+(way|heights|hill|hts\b))|national security|"
     r"intelligence community|\bDoD\b|civilian agenc|\bCONUS\b|"
-    r"department of defen[cs]e", re.I)
+    r"department of defen[cs]e|"
+    # the services and the new name, as AWS and Oracle title their federal seats
+    # (2026-11-30: "Account Executive, AWS NATSEC", "Account Manager, USAF",
+    # "Senior Sales Executive - 4th Estate", "Department of War"). "DoW" alone is
+    # NOT here: Dow Jones and Dow Chemical are companies, not the Pentagon.
+    r"department of war|\bNATSEC\b|\b4th estate\b|\bUSAF\b|\bair force\b|\bspace force\b|"
+    r"\bmarine corps\b|\bcoast guard\b|\bU\.?S\.? (army|navy)\b|"
+    # CLEARANCE AND COMMAND WORDS (2026-12-08). Once the board carries every family, an
+    # engineer's title says federal the way a seller's never had to: "Software Engineer
+    # (TS/SCI)", "Cleared Software Engineer", "Data Scientist - Full Scope Poly",
+    # "Systems Engineer, USSOCOM". Only federal and defence work carries these. NOT
+    # here: "DHS" (a state's Department of Human Services is the buyer this board is
+    # for), FedRAMP and StateRAMP (states buy on them too), a bare "Secret" ("Secret"
+    # is only federal as "Top Secret" or "Secret clearance"; "Secretary" is never a
+    # match), and a bare "clearance" (a retailer's clearance, a customs or site
+    # clearance). "Cleared" is a whole word: "Uncleared" and "Clearance" are not it.
+    r"\bTS\s*[/-]?\s*SCI\b|\btop[- ]secret\b|\bsecret clearance\b|\bsecurity clearance\b|"
+    r"\bpolygraph\b|\b(full[- ]scope|CI|counter[- ]?intelligence)\s+poly\b|\bcleared\b|"
+    r"\b(US)?SOCOM\b|\bINDOPACOM\b|"
+    # THE US GOVERNMENT BY NAME, AND DEFENCE BESIDE "GOVERNMENT" (2026-12-08). "Government"
+    # alone places a title in SLED, so Palantir's "Forward Deployed Software Engineer - US
+    # Government" (43 postings), GitLab's "U.S. Government Support", Planet's "US Government
+    # Defense & Intelligence" and Echodyne's "Defense & Government" showed as SLED work.
+    # "US"/"U.S." right before "Government" (or "Gov", "Govt"), and "USG"; defence,
+    # military, intelligence or national security joined to "Government" by "&", "and" or
+    # "/", either way round; "Armed Forces"; military recruiting (EAB sells it to the
+    # services). NOT "US State & Local Government" or "US Public Sector" (the word after US
+    # is not Government), not "GovCloud", and not "Business Intelligence and Government"
+    # (a reporting team, not the intelligence community). Nor where a word before it makes
+    # the defence or the intelligence a state's or a business's (blind review, 2026-12-08):
+    # "Public Defense" (county public defenders), "Public Safety Intelligence", "Location",
+    # "Market", "Competitive", "Crime" or "Criminal Intelligence". Military recruiting only
+    # as EAB names what it sells ("Military Recruitment & Marketing Solutions"): a
+    # "Talent Acquisition Partner, Military Recruiting" hires veterans for the company.
+    r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|"
+    # "USG" never in a title that names a university or Georgia: the University System of
+    # Georgia (USG) is a state system and a buyer this board is for (blind review of the fix)
+    r"^(?!.*\b(universit(y|ies)|georgia)\b).*?\bUSG\b|"
+    r"(?<!business )(?<!artificial )(?<!public )(?<!safety )(?<!location )(?<!market )"
+    r"(?<!competitive )(?<!crime )(?<!criminal )"
+    r"\b(defen[cs]e|military|intelligence|national security)"
+    r"\s*(&|and|/)\s*gov(ernment|t)?\b|"
+    r"\bgov(ernment|t)?\s*(&|and|/)\s*(defen[cs]e|military)\b|"
+    r"\barmed forces\b|\bmilitary\s+recruit(ing|ment)\s*((&|and)\s*marketing|solutions)\b", re.I)
 AMBIGUOUS_SCOPE = FEDERAL_ROLE        # the old name, for anything still reading it
 
 NOT_OUR_GOV = re.compile(
     r"\bASEAN\b|\bEMEA\b|\bAPAC\b|\bLATAM\b|\bUK\b|Tokyo|Japan|Singapore|"
-    r"Korea|India|Australia|Canada|Germany|France|Netherlands|Nordics|Ireland|"
-    r"Brazil|Mexico|Dubai|\bUAE\b|Israel", re.I)
+    r"Korea|\bIndia\b|Australia|Canada|Germany|France|Netherlands|Nordics|Ireland|"
+    r"Brazil|(?<!New )\bMexico\b|Dubai|\bUAE\b|Israel|"
+    # ANOTHER COUNTRY'S STATES AND PEOPLES (2026-12-08): Thales's "Client Executive - NSW
+    # State Government" and "QLD State Government" showed as SLED roles in the US list.
+    # Whole words: AUS, NSW, QLD, Queensland, New South Wales, Tasmania; VIC and Victoria
+    # only beside "State" or "Government" (Victoria is a US town too); German (never
+    # Germantown, a US town), DACH, British, Scotland, Scottish, New Zealand, Europe, EU.
+    # NEVER "Commonwealth" (Massachusetts, Virginia, Pennsylvania and Kentucky are
+    # commonwealths), "Indian" (tribal governments are this board's buyers), "England"
+    # (New England) or "Wales" alone (a US town). And an "International" public sector or
+    # government, either way round (Dataminr's "Customer Success Manager, International
+    # Public Sector" is a London seat; review_roles._NOT_LOCAL_GOV reads it the same way),
+    # never a bare "International": International Falls, Minnesota is a US city.
+    r"\bAUS\b|\bNSW\b|\bQLD\b|\bvic(toria|torian)?\s+(state\s+)?gov(ernment|t)?\b|"
+    r"\b(state|gov(ernment|t)?)\W{1,3}VIC\b|"
+    r"\bQueensland\b|New South Wales|\bTasmania|\bGerman\b|\bDACH\b|\bBritish\b|"
+    r"\bScot(land|tish)\b|New Zealand|\bEurope|\bEU\b|"
+    r"\binternational\s+(public[- ]sector|gov(ernments?|t)?)\b|"
+    r"\b(public[- ]sector|gov(ernments?|t)?)\W{1,3}international\b(?!\W{1,2}falls\b)", re.I)
 
 
 def opening_id(company_id: str, title: str) -> str:
@@ -526,6 +806,24 @@ def opening_id(company_id: str, title: str) -> str:
     return f"{company_id}::{title}"
 
 
+def posting_key(url) -> str | None:
+    """What a posting's address NAMES, for the platforms whose one posting is
+    written more than one way - a TriNet Hire posting by its company number
+    and job id, a ClearCompany posting by its slug and job id, a Phenom
+    posting by its site's baseUrl and jobId, an Eightfold posting by its host
+    and position id (2026-11-27: UKG's and Eightfold's careers pages, type
+    html, listed /careers/job/<id> under titles with the place and the
+    department glued on, so the reader's rows match none of them by id) - or
+    None for any other address. carry_first_seen matches a posting on it when
+    the reader or the place written beside it changed. posting_id hashes only
+    TriNet's (see there). (A Phenom posting's address is the same under the
+    html reader and its own, and the place is not: the html rows on file
+    carry none, or the tail of a title the html reader cut -
+    carry_first_seen.)"""
+    return (ats.trinethire_posting_key(url) or ats.clearcompany_posting_key(url)
+            or ats.phenom_posting_key(url) or ats.eightfold_posting_key(url))
+
+
 def posting_id(company_id: str, title: str, url: str | None, location: str) -> str:
     """One id per requisition, stable across runs.
 
@@ -542,10 +840,46 @@ def posting_id(company_id: str, title: str, url: str | None, location: str) -> s
     content rather than from its position in the list, because an id that
     churns when a board reorders breaks every saved role and every shared link
     on every refresh, and turns the daily history diff into noise.
+
+    ONE ADDRESS IS KEYED ON WHAT IT NAMES, not on how it is spelled: a TriNet
+    Hire posting's address carries the company's CURRENT slug, which a rename
+    changes (5502-fraudscope became 5502-codoxo), so it is hashed as its
+    company number and job id (ats.trinethire_posting_key) and keeps its id,
+    its first-seen day and its saved links across a rename (blind review 13,
+    2026-11-24). Every other address is hashed as it is - a ClearCompany
+    posting's too. Keyed on its slug and job id, Rehrig Pacific's eight rows
+    on file (its careers page's, ?noheader=False&jobId=<id>, no place) took
+    new ids at the first build after the reader merged, before any board was
+    wired, and moved again when the reader gave them a place (blind review of
+    the identity, 2026-11-24): saved roles key on the id. Hashed as written,
+    they keep their ids until the company is moved to its reader, and move
+    once then, keeping their first-seen day and their opening id
+    (carry_first_seen matches them on posting_key).
+
+    A JOBSCORE POSTING IS ITS ADDRESS ALONE (ats.jobscore_posting_key): one
+    address is one posting - its 22-character id names it - so the place
+    beside it is no part of its key. The hosted list a careers page reader
+    reads states no place, and the feed states one, so keyed with its place
+    a posting would move ids the night its company moves from type html to
+    jobscore: its first-seen day reset, and every saved role and shared link
+    to it broken (2026-11-24: ImageTrend's 7 on the board, first seen 09-25
+    to 11-03, would all have). Keyed on its address it is the same posting,
+    id and day, under either reader. A rename of the account's slug, or a
+    title slug JobScore writes anew, moves the address and so the id; the
+    first-seen day is carried across by the 22-character job id
+    (carry_first_seen).
     """
-    key = f"{url or ''}\n{location or ''}"
-    disc = hashlib.blake2s(key.encode("utf-8"), digest_size=4).hexdigest()
-    return f"{opening_id(company_id, title)}::{disc}"
+    return f"{opening_id(company_id, title)}::{posting_disc(url, location)}"
+
+
+def posting_disc(url: str | None, location: str) -> str:
+    """The last part of posting_id: the posting's address and place hashed,
+    the part a snapshot's id carries of them (carry_first_seen looks a
+    posting's earlier nights up by it)."""
+    posting = ats.jobscore_posting_key(url)
+    key = (f"{posting}\n" if posting else
+           f"{ats.trinethire_posting_key(url) or url or ''}\n{location or ''}")
+    return hashlib.blake2s(key.encode("utf-8"), digest_size=4).hexdigest()
 
 
 # THE LONGEST LOCATION A POSTING PUBLISHES. A board may list every office a
@@ -829,6 +1163,31 @@ def phase(families: dict) -> str:
     return "mixed: building and selling at once"
 
 
+# THE FAMILIES THE PHASE TURNS ON, one of each kind (phase() above): a seller's, a
+# builder's, a delivery role's, and one that only adds to the total
+_PHASE_POLES = ("gtm", "engineering", "cs", "other")
+
+
+def hiring_phase(families: dict, cut: int) -> "str | None":
+    """phase() of a company's WHOLE hiring (2026-12-08), or None where it cannot be read.
+
+    `families` counts each opening once: the roles shown and the roles that wait to be
+    read (mark_waiting). `cut` is at most how many of its roles this board drops and
+    keeps no note of: a listed giant's non-sellers, a sled_only title filter's drops, a
+    person's ruling out, federal roles. Their families are not known, so the phase is
+    given only where it reads the same whichever family every one of them is in (each
+    region of phase() is convex, so testing each family at its extreme tests every mix
+    of them); otherwise None, and the site gives no phase rather than a tilted one."""
+    base = phase(families)
+    if cut > 0:
+        for fam in _PHASE_POLES:
+            f = collections.Counter(families)
+            f[fam] += cut
+            if phase(f) != base:
+                return None
+    return base
+
+
 
 
 def _event_tags(source: str | None, issued: set | None = None) -> list:
@@ -1006,6 +1365,11 @@ def manual_row(mp: dict) -> dict:
     row["opening_id"] = opening_id(mp["company_id"], row["title"])
     row["id"] = posting_id(mp["company_id"], row["title"],
                            mp.get("url"), mp.get("location") or "")
+    # THE DAY A PERSON FOUND IT (2026-12-08), which the role page prints as "found by hand
+    # on <date>". first_seen is the night it first shows on the board, as for any row
+    # (date_captures, carry_first_seen), so the alerts mail it once.
+    if mp.get("first_seen"):
+        row["found_on"] = mp["first_seen"]
     return row
 
 
@@ -1070,7 +1434,8 @@ def count_openings(postings: list[dict], orgs: list[dict]) -> dict[str, list[dic
         o["quota_roles"] = e["quota"]
         o["quota_postings"] = e["quota_postings"]
         o["families"] = dict(e["families"])
-        o["phase"] = phase(e["families"])
+        # (the phase is not set here: it reads the company's whole hiring, the roles that
+        # wait to be read too, so mark_waiting sets it once the notes are known; 2026-12-08)
     return groups
 
 
@@ -1283,13 +1648,14 @@ def conference_rows(cat: list, orgs: list, companies: list) -> list:
 # scripts/quick_rebuild.py both build every organization through org_record()
 # below; the only thing they hand it differently is `crawl`.
 
-# THE SIX FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
+# THE FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
 # is derived from companies.json and the side files next to it; these come
 # off the fetch itself (what the board answered, what the filters dropped,
-# whether the roles came from storage). A redraw carries them from the last
-# crawl's board rather than inventing them.
+# whether the roles came from storage, what the page reader read). A redraw
+# carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
-                "offtopic_dropped", "federal_dropped", "scan_lead")
+                "offtopic_dropped", "federal_dropped", "scan_lead",
+                "page_read", "on_giants_board")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1319,6 +1685,7 @@ def board_owners(companies: list) -> tuple[dict, set]:
     # The board belongs to whoever the slug names. Everyone else sharing it is
     # marked and contributes nothing, rather than silently doubling the total.
     shared: dict[tuple, list] = collections.defaultdict(list)
+    sites = board_proposals.eightfold_sites(companies)
     for c in companies:
         kind = (c.get("ats") or {}).get("type")
         ref = (c.get("ats") or {}).get("ref")
@@ -1326,8 +1693,11 @@ def board_owners(companies: list) -> tuple[dict, set]:
             continue
         # by the door's own LOOSE key: one board under two spellings is one
         # board (Aladtec and TCP Software both read tcpsoftware.com/careers,
-        # one with www.; a Comeet board is one uid in either of its forms)
-        shared[board_proposals.board_key(kind, ref)].append(c)
+        # one with www.; a Comeet board is one uid in either of its forms) -
+        # and a careers page on file that IS an Eightfold career site on file
+        # is that board (board_proposals.share_key: UKG Telestaff on UKG's
+        # careers page keeps following UKG once UKG reads its Eightfold board)
+        shared[board_proposals.share_key(kind, ref, sites)].append(c)
 
     owns: dict[str, str] = {}          # company id -> id of the board's owner
     unowned: set[str] = set()          # holders the slug does not name
@@ -1419,7 +1789,9 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     _news_items, _news_state, _news_on = news_for_board(c, ctx["news"])
     o = {
         "id": c["id"], "name": c["name"], "sector": c["sector"],
-        "category": c["category"], "also": c.get("also") or None,
+        # the extra groups as {sector, category}: their quotes and links stay
+        # in companies.json, or every organization would carry them
+        "category": c["category"], "also": placements.also_pairs(c.get("also")),
         "location": c.get("location"),
         "year_founded": c.get("year_founded"), "description": c.get("description"),
         "website": None if c.get("website") in ctx.get("hidden_links", ()) else c.get("website"),
@@ -1531,6 +1903,8 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
         # lives in the admin, and the public card never saw it.
         "probe": _probe_state(c["id"], ctx["discovery"]) if no_board else None,
         "enumerable": crawl["enumerable"],
+        # (`page_read` is added below, and only where the page reader read
+        # this company's careers page)
         # A LEAD, WHERE WE HAVE ONE AND CANNOT TURN IT INTO A POSTING.
         # 89 companies are in this state: a page scan found a
         # quota-carrying title in the text of their careers page, but the
@@ -1590,15 +1964,225 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # website since the read publishes nothing, the mark included.
     if (ctx.get("hq_verified") or {}).get(c["id"]) and (c.get("website") or "").strip():
         o["hq_verified"] = ctx["hq_verified"][c["id"]]
+    # WHAT THE PAGE READER READ ON THEIR CAREERS PAGE, only where it read
+    # one (scripts/page_reader.py): {"kind": "listings" | "none_posted",
+    # "on": the day the page was last opened}. "none_posted" is "no roles
+    # listed on their careers page (read <on>)" and never "not hiring". A key
+    # only where there is one, so a board built with the reader off is byte
+    # for byte the board it was.
+    if crawl.get("page_read"):
+        o["page_read"] = crawl["page_read"]
+    # A LISTED GIANT'S POSTINGS THEIR BOARD LISTS ({giant's name: postings}, 2026-12-08),
+    # left off here because the giant's own read carries them (roles.giants_posting): the
+    # card says whose board they are on (build_site.scope_note), never that our title
+    # filter dropped them. A key only where there is one.
+    if crawl.get("on_giants_board"):
+        o["on_giants_board"] = crawl["on_giants_board"]
+    # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
+    # company stays out of the school groups. Its quote and link ride along so
+    # the page can say where it comes from. A key only where there is one.
+    lab = c.get(placements.SCHOOLS_LABEL)
+    if isinstance(lab, dict) and not placements.schools_label_problem(lab):
+        o[placements.SCHOOLS_LABEL] = {"quote": lab["quote"][:300], "url": lab["url"]}
     return o
 
 
-def out_of_scope(title: str, rid: str, oid: str, scope: dict,
-                 sled_only: bool) -> str | None:
-    """"federal" or "offtopic" for a posting this board does not carry, else None.
+def no_read_why(note: dict, profiles, home: set) -> "str | None":
+    """Why NO NIGHTLY READ reaches the role behind a waiting note, or None where one does
+    (review finding #17, 2026-12-08), so the site promises a read only where one comes
+    (build_site.scope_note). The daily review reads SELLERS not placed outside the US
+    (scope_review.review_set), the roles that are not sellers' at a MIXED company, not
+    placed outside the US (scope_review.staff_set, since 2026-12-11: the owner's "read
+    each one and show the SLED ones"), and works out who buys from a company only where
+    nobody has yet and one of its waiting roles is not placed outside the US
+    (review_roles.staff_queue). So:
+      "abroad"   a seller placed outside the US; a role that is not a seller's, placed
+                 outside the US, at a mixed company; or any role at a company nobody has
+                 worked out whose every waiting role is placed outside the US (`home`:
+                 the companies with a waiting role that is not)
+      "b2b"      not a seller's, at a company profiled business-first (roles.HOLD_BUYERS
+                 that are not roles.STAFF_READ_BUYERS)
+      "marker"   not a seller's, at a government-first company: such a role waits only
+                 where its title carries one of the profile's own markers of work
+                 outside state and local government (roles.hold_for)
+      "unknown"  not a seller's, at a company a person profiled as "unknown" (no read
+                 lands one, review_roles.agree; nothing reads it again)
+    A listed giant keeps no note of a role that is not a seller's (roles.giant_drops).
+    On a profile file that will not read (`profiles` None, a crawl failing open) only a
+    seller placed outside the US is told apart."""
+    cid, title = note.get("company_id"), note.get("title") or ""
+    if roles.is_quota_carrying(title):
+        return "abroad" if note.get("is_us") is False else None
+    if roles.sled_giant(cid) or not isinstance(profiles, dict):
+        return None
+    prof = profiles.get(cid)
+    if not isinstance(prof, dict):
+        return None if cid in home else "abroad"
+    buyers = prof.get("buyers")
+    if buyers in roles.STAFF_READ_BUYERS:
+        # MIXED (2026-12-11): the nightly review reads it, unless it is placed outside the US
+        return "abroad" if note.get("is_us") is False else None
+    if buyers in roles.HOLD_BUYERS:
+        return "b2b"
+    if buyers in roles.STAFF_SHOW_BUYERS:
+        return "marker"
+    return "unknown"
 
-    The narrowing filters, lifted out of main()'s posting loop so a redraw
-    applies exactly the rule a crawl does to the rows it already holds.
+
+# the reasons no_read_why gives, in the order the site says them (build_site.scope_note)
+NO_READ = ("b2b", "marker", "abroad", "unknown")
+
+
+def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=None,
+                 scope: dict | None = None, let_in: list = ()) -> None:
+    """`unread_waiting` on a company with roles WAITING TO BE READ (HOLD UNTIL READ, every
+    family since 2026-12-08): how many OPENINGS, one note each in data/held_roles.json,
+    whatever their place. A key only where there is one, removed where there is none;
+    the crawl and the redraw both set it from the notes they write, so the two agree.
+    Those openings' postings are inside the company's offtopic_dropped as before (a
+    count of postings, and the card's "our public-sector title filter does not keep");
+    this lets a card say "N roles wait to be read" apart from that.
+
+    `unlisted` (2026-12-08), {why: how many} of those NO NIGHTLY READ REACHES
+    (no_read_why: "b2b", "marker", "abroad", "unknown"; `profiles` is
+    data/scope_profiles.json), so the site must not promise one (build_site.scope_note).
+    A key only where there is one, as unread_waiting; the rest wait for a read.
+
+    And `phase`, THE COMPANY'S WHOLE HIRING (hiring_phase, 2026-12-08): the openings shown
+    (`postings`), the ones waiting, and the ones LET IN that no crawl has drawn yet
+    (`let_in`, held_roles.json's: a redraw after the nightly review lets in the roles of a
+    company it understood as government-first, and the next crawl draws them), each
+    counted once. Read off the roles shown alone, a company whose engineers wait while its
+    sellers show read as a sales push (Echodyne, Genetec, UKG: review finding #8). A role
+    this board drops with no note is dropped only by a listed giant's cut, a sled_only
+    title filter, a person's ruling out (`scope`, data/scope_decisions.json) or the federal
+    rule (out_of_scope, giant_cut), so only there can the phase turn on roles nobody
+    counted: at most every federal posting, every dropped posting past one per waiting
+    opening at a giant or a sled_only company, and one opening per ruling out (a ruling is
+    keyed by one posting or one opening, out_of_scope). A board searched for sales roles
+    only (roles.SALES_ONLY_ATS) gets no phase at all: the search never saw the rest of its
+    hiring, and nothing counts what it missed. `phase_unlisted`, where a phase
+    is given: how many of the roles it reads are not listed here (waiting or let in), so
+    the site can say the phase counts them."""
+    one = _one_per_opening(notes)
+    n = collections.Counter(r.get("company_id") for r in one)
+    rulings_out = collections.Counter(str(k).split("::")[0] for k, v in (scope or {}).items()
+                                      if not (v or {}).get("in_scope"))
+    seen = collections.defaultdict(set)
+    for p in postings:
+        seen[p.get("company_id")].add(p.get("opening_id"))
+    others = collections.defaultdict(collections.Counter)
+    for r in list(one) + list(let_in or ()):
+        cid, oid = r.get("company_id"), r.get("opening_id")
+        if oid not in seen[cid]:
+            seen[cid].add(oid)
+            others[cid][roles.family(r.get("title") or "") or "other"] += 1
+    home = {r.get("company_id") for r in one if r.get("is_us") is not False}
+    unlisted = collections.defaultdict(collections.Counter)
+    for r in one:
+        why = no_read_why(r, profiles, home)
+        if why:
+            unlisted[r.get("company_id")][why] += 1
+    for o in orgs:
+        cid = o.get("id")
+        o.pop("unread_waiting", None)
+        o.pop("unlisted", None)
+        o.pop("phase_unlisted", None)
+        if n.get(cid):
+            o["unread_waiting"] = n[cid]
+        if unlisted.get(cid):
+            o["unlisted"] = {k: unlisted[cid][k] for k in NO_READ if unlisted[cid][k]}
+        # what the board dropped and kept no note of, at most (see above)
+        cut = o.get("federal_dropped") or 0
+        if roles.sled_giant(cid) or o.get("sled_only"):
+            cut += max(0, (o.get("offtopic_dropped") or 0) - n.get(cid, 0))
+        else:
+            cut += rulings_out.get(cid, 0)
+        # A BOARD WE SEARCH FOR SALES ROLES ONLY (roles.SALES_ONLY_ATS: Workday, Phenom,
+        # Amazon, IBM, Oracle) never fetched the rest of the company's hiring, and no count
+        # bounds what it missed, so its sellers read as a sales push: no phase (blind
+        # review of the merged branch, 2026-12-08)
+        if o.get("ats") in roles.SALES_ONLY_ATS:
+            o["phase"] = None
+            continue
+        o["phase"] = hiring_phase(collections.Counter(o.get("families") or {}) + others[cid], cut)
+        if o["phase"] and others[cid]:
+            o["phase_unlisted"] = sum(others[cid].values())
+
+
+def scope_profiles(strict: bool = False) -> dict | None:
+    """data/scope_profiles.json as a dict ({} when there is none yet), read each time it is
+    asked, so a profile landed an hour ago holds in the redraw that follows. A file that
+    will not read (not JSON, not a dict): a redraw (strict) refuses, since it would drop
+    the notes of every company the file holds; a crawl gets None, says so, and FAILS OPEN
+    (roles.hold_for: the giants hold, a role already waiting keeps waiting, every other
+    role shows as it did before 2026-12-08)."""
+    path = DATA / "scope_profiles.json"
+    try:
+        profiles = json.loads(path.read_text()) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        profiles = None
+    if not isinstance(profiles, dict):
+        if strict:
+            raise RuntimeError(f"{path.name} will not read; a redraw would drop the notes of "
+                               f"every company it holds")
+        print(f"  WARNING: {path.name} will not read; only the listed giants are held, and "
+              f"only the roles already waiting keep waiting", file=sys.stderr)
+        return None
+    return profiles
+
+
+def held_ids(strict: bool = False) -> set:
+    """The companies whose SELLERS show only once read (roles.held_companies): the listed
+    giants and the companies profiled mixed or business-first. On a profile file that will
+    not read, a crawl holds the giants alone (scope_profiles)."""
+    return roles.held_companies(scope_profiles(strict) or {})
+
+
+def read_in_ids() -> set:
+    """The openings a reader called SLED or MIXED WITH THE ROLE'S OWN WORDS (a quote), from
+    data/scope_reviews.json. At a held company these show: the reading IS the ruling in, so
+    a profile landing later cannot hide a role somebody already read, and nothing has to
+    be written down twice. A SLED or MIXED read with no quote (the vendor alone said so)
+    does not show a role at a company that sells to business too: it waits to be read again."""
+    path = DATA / "scope_reviews.json"
+    try:
+        reviews = json.loads(path.read_text()) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        print(f"  WARNING: {path.name} will not read; no role is shown on its word", file=sys.stderr)
+        reviews = {}
+    return {k for k, v in (reviews.items() if isinstance(reviews, dict) else [])
+            if isinstance(v, dict) and v.get("verdict") in ("SLED", "MIXED")
+            and str(v.get("quote") or "").strip()}
+
+
+def placed_in_sled(title: str) -> bool:
+    """Does the title itself place the role in this board's public sector: SLED_ROLE, and
+    not another country's (NOT_OUR_GOV)? Such a role shows at any company."""
+    return bool(SLED_ROLE.search(title)) and not NOT_OUR_GOV.search(title)
+
+
+def out_of_scope(title: str, rid: str, oid: str, scope: dict, sled_only: bool,
+                 hold: "roles.Hold | None" = None, read_in=frozenset()) -> str | None:
+    """"federal", "offtopic" or "unread" for a posting this board does not carry, else None.
+
+    THE ONE RULE, for the crawl (main()), the redraw and the takeover (quick_rebuild) and a
+    hand capture (merge_manual) alike, so the two builds can never drift:
+      1. A person's ruling (scope_decisions.json, by posting id then opening id) wins both
+         ways; with none, a FEDERAL_ROLE title is "federal" at every company.
+      2. sled_only (Anthropic, OpenAI): only a title that places the role in the public
+         sector (SLED_ROLE, not NOT_OUR_GOV) stays, every family; the rest "offtopic".
+      3. HOLD UNTIL READ (owner, 2026-11-30 "hide until read"; 2026-12-08 every family):
+         `hold` is the company's roles.hold_for(); None exempts the posting (a hand
+         capture: a person looked at the page). A role a reader read in (`read_in`, the
+         opening ids of build_board.read_in_ids) or whose title places it in the public
+         sector shows. Otherwise a SELLER waits at a held company (hold.sellers), a role
+         that is NOT a seller's waits unless its company is government-first and not a
+         giant (hold.staff), and even there when its title carries one of that profile's
+         federal_markers or private_markers (hold.markers), as a seller there does (review
+         of 2026-12-08: read before it shows). A waiting role is "unread": dropped like
+         "offtopic" and counted with it, and the caller keeps a note of it
+         (data/held_roles.json, held_note) so the daily review can still read it.
     """
     # Scope rulings are looked up by both ids, most specific first.
     # admin.py keys a new ruling by the posting id it saw on the board,
@@ -1624,7 +2208,168 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict,
                 return "offtopic"
         elif not SLED_ROLE.search(title) or NOT_OUR_GOV.search(title):
             return "offtopic"
-    return None
+        return None
+    if hold is None or oid in read_in or placed_in_sled(title):
+        return None
+    if hold.waiting is not None and oid in hold.waiting:
+        # the profile file will not read (a crawl fails open): what waited keeps waiting
+        return "unread"
+    if roles.is_quota_carrying(title):
+        # a SELLER waits at a held company (since 2026-11-30), and at a government-first one
+        # when its title carries one of that profile's markers (review of 2026-12-08): the
+        # nightly review reads it, waiting, before it shows
+        return "unread" if hold.sellers or (hold.markers is not None and hold.markers.search(title)) else None
+    if not hold.staff:
+        # GOVERNMENT-FIRST: its staff work for a public-sector business and show,
+        # unless the title is one of the company's federal seats or private lines by its
+        # own profile
+        return "unread" if hold.markers is not None and hold.markers.search(title) else None
+    return "unread"
+
+
+def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in, giants=None) -> bool:
+    """Does the role behind a kept note still wait today: its company on file, and
+    out_of_scope saying "unread" for it there (a giant's role that is not a seller's is
+    cut for good, roles.giant_drops, and never waits; nor does a listed giant's posting
+    filed under another company, roles.giants_posting over `giants`, the giant_boards).
+    The crawl asks it of the notes of a board that did not answer, the redraw of every
+    note it kept."""
+    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
+        return False
+    title = note.get("title") or ""
+    # a note IS a role that waited: on a profile file that will not read, it keeps waiting
+    hold = roles.hold_for(c["id"], profiles, {note["opening_id"]} if profiles is None else None)
+    return (out_of_scope(title, note.get("id"), note["opening_id"], scope, bool(c.get("sled_only")),
+                         hold, read_in) == "unread"
+            and not roles.giant_drops(c["id"], title))
+
+
+def note_let_in(note: dict, c: dict | None, scope: dict, profiles, read_in, giants=None) -> bool:
+    """Has the role behind a note been LET IN since (a person or a reader ruled it in, its
+    company was understood as government-first, its title now places it): out_of_scope
+    says nothing against it at its company. Its note moves to the file's `let_in` until a
+    crawl reads that board. The row that crawl draws is dated the night it first shows on
+    the board (the board and the snapshots, never the note: 2026-12-08), so the next digest
+    mails it once; the note's date stands only if the role waits again. (A listed giant's
+    posting filed under another company is never let in there: roles.giants_posting.)"""
+    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
+        return False
+    title = note.get("title") or ""
+    # a note IS a role that waited: on a profile file that will not read, it keeps waiting
+    hold = roles.hold_for(c["id"], profiles, {note["opening_id"]} if profiles is None else None)
+    return (out_of_scope(title, note.get("id"), note["opening_id"], scope, bool(c.get("sled_only")),
+                         hold, read_in) is None
+            and not roles.giant_drops(c["id"], title))
+
+
+def us_of(loc: str, title: str, hint) -> bool | None:
+    """Is this posting in the US: the location text first, then the country the board itself
+    sent (Lever sends an ISO-2 for every posting and no city). One reading, for the row and
+    for the note of a role that waits."""
+    us = roles.is_us(loc, title)
+    if us is None and hint and hint.get("country"):
+        k = str(hint["country"]).strip().lower().replace(".", "")
+        if k in ("us", "usa", "united states", "united states of america"):
+            us = True
+        elif len(k) <= 24:
+            # A named country that is not the US. Length-capped so a
+            # sentence in a country field cannot assert "not US".
+            us = False
+    elif us is False and hint and str(hint.get("country") or "").strip().lower().replace(".", "") \
+            in ("us", "usa", "united states", "united states of america") \
+            and roles.namesakes_only(loc, title):
+        # the board says the US, and the only foreign word is a city the US has too:
+        # "Ontario" with country US is Ontario, California (2026-12-08)
+        us = True
+    return us
+
+
+def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, us,
+              read_by: str | None = None) -> dict:
+    """What the daily review needs of a role that waits to be read (data/held_roles.json):
+    the fields scope_review.pending() asks of a board row, and no more. `read_by`
+    ("page-reader") rides along where a reader of the PAGE found the row: the review's
+    brief then says the role has no ad of its own (scope_review.brief).
+
+    Its quota_carrying, family and seniority are the role's own (roles), as a board row
+    carries them, since every family waits (2026-12-08): the daily review reads the
+    sellers among the notes and no other (scope_review.review_set), and a reader of the
+    file can tell a waiting engineer from a waiting seller."""
+    note = {"id": rid, "opening_id": oid, "company": c["name"], "company_id": c["id"],
+            "title": title, "family": roles.family(title),
+            "quota_carrying": roles.is_quota_carrying(title),
+            "seniority": roles.seniority(title), "is_us": us,
+            "location": published_location(loc), "url": safe_url(url),
+            "first_seen": day, "source": "ats"}
+    if read_by:
+        note["read_by"] = read_by
+    return note
+
+
+def opening_since(notes: list) -> dict:
+    """{(company id, opening id): the earliest first_seen any of `notes` holds for that
+    opening}: the previous file's notes and `let_in` entries, each of which stands for its
+    whole opening (write_held_roles)."""
+    since: dict = {}
+    for r in notes:
+        k, s = (r.get("company_id"), r.get("opening_id")), r.get("first_seen")
+        if k[0] and k[1] and s and s < since.get(k, "9999"):
+            since[k] = s
+    return since
+
+
+def _one_per_opening(rows: list, since: dict | None = None) -> list:
+    """ONE NOTE PER OPENING, THE MOST US-LEANING POSTING OF IT: the review reads an opening
+    that has a US or unplaced posting (scope_review.review_set), so a Munich sibling must
+    not be the note that stands for a Washington opening. Sorted, the same bytes on a rerun.
+
+    IT KEEPS THE OPENING'S EARLIEST DATE (2026-12-08): the earliest first_seen of any of its
+    postings, and of `since` (opening_since: the previous file's), so a new posting of a
+    waiting opening (a lower id, another city) or the noted posting closing does not reset
+    the date the review reads it by, oldest first."""
+    one: dict = {}
+    first: dict = dict(since or {})
+    for r in sorted(rows, key=lambda r: (r["company_id"], r["opening_id"], r.get("is_us") is False, r["id"])):
+        k = (r["company_id"], r["opening_id"])
+        one.setdefault(k, r)
+        s = r.get("first_seen")
+        if s and s < first.get(k, "9999"):
+            first[k] = s
+    return [dict(r, first_seen=first[k]) if first.get(k) and first[k] != r.get("first_seen") else r
+            for k, r in one.items()]
+
+
+def write_held_roles(rows: list, day: str, path: pathlib.Path | None = None,
+                     let_in: list | None = None, since: list | None = None) -> int:
+    """data/held_roles.json: one note per OPENING waiting to be read (`roles`), sorted, so a
+    rerun that changes nothing writes the same bytes. Returns how many. `since`: the notes
+    and `let_in` entries of the file this replaces, whose earliest date per opening a note
+    keeps (_one_per_opening).
+
+    `let_in`, written only where there is one: the notes of roles that left the wait (ruled
+    in, read in, their company understood as government-first) that no crawl has drawn
+    yet, since a redraw cannot draw a row it never stored. A crawl drops one once it reads
+    that company's board. IT DATES NO POSTING (2026-12-08): the row the crawl draws is dated
+    the night it first shows on the board, so the alerts mail it once; the entry keeps the
+    note's date for a role that waits again before it is drawn. The review never reads them."""
+    path = path or (DATA / "held_roles.json")
+    doc = {"generated": day, "roles": _one_per_opening(
+        # a note kept from before 2026-12-08 said quota_carrying true of every role and no
+        # family: each is the title's own, as the note of a role set aside today says
+        [{**r, "family": roles.family(r.get("title") or ""),
+          "quota_carrying": roles.is_quota_carrying(r.get("title") or ""),
+          "seniority": roles.seniority(r.get("title") or "")} for r in rows],
+        opening_since(since or []))}
+    if let_in:
+        seen: dict = {}
+        for r in sorted(let_in, key=lambda r: (r["company_id"], r["id"], r.get("first_seen") or "")):
+            seen.setdefault(r["id"], r)
+        doc["let_in"] = [{k: r.get(k) for k in ("id", "opening_id", "company_id", "title", "url", "first_seen")}
+                         for r in seen.values()]
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n")
+    tmp.replace(path)
+    return len(doc["roles"])
 
 
 def ruled_out(companies: list, man: dict | None) -> tuple[list, dict | None, list]:
@@ -1665,7 +2410,7 @@ def read_in_full(orgs: list[dict]) -> set:
 
 def merge_manual(postings: list[dict], man: dict | None,
                  orgs: list[dict] | None = None,
-                 scope: dict | None = None) -> tuple[int, int]:
+                 scope: dict | None = None, giants: dict | None = None) -> tuple[int, int]:
     """Append manual.json's captures to `postings`. Returns (added, already_fetched).
 
     A CAPTURE AT A COMPANY READ IN FULL TONIGHT IS LEFT OFF. A capture exists
@@ -1682,9 +2427,34 @@ def merge_manual(postings: list[dict], man: dict | None,
     2026-10-27 SLED review ruled both B2B, because both were captured by
     hand. out_of_scope() is asked of every capture now, with its company's
     sled_only, exactly as main() asks it of a fetched row.
+
+    A CAPTURE IS FILED WHERE ITS COMPANY IS FILED TONIGHT (2026-12-15). The
+    name, sector and category stamped into manual.json are the company's as
+    they stood the day it was captured, and nothing restamped them: six
+    greehill captures published under "Parks & Rec / Park Ops & Safety Tech",
+    a category schema.json no longer holds, and three of CourtReserve's sat
+    under the category it had left. Each takes its organization's name,
+    sector and category, as a crawled row takes its company's, so a desk move
+    or a rename reaches a capture on the next build. ITS GROUPS FOLLOW THE
+    ROLE RULE AS A CRAWLED ROW'S DO (review, 2026-12-15): "Its main group gets
+    all roles; other groups get a role only when the job ad names that buyer".
+    A capture is stamped with its company's `also` and filed by file_roles, as
+    a crawled row whose description the board does not hold: it keeps a
+    second sub-group of its main group, and another group only where its own
+    title names that buyer (a capture keeps no ad text: manual_row drops it).
+    With `also` None, CourtReserve's three captures left its second Parks &
+    Rec sub-group's filter and EverDriven's twelve its Transportation one,
+    where a crawled row of either stays.
+
+    A CAPTURE WHOSE COMPANY HAS NO ORGANIZATION TONIGHT IS LEFT OFF, as a
+    ruled-out company's are (ruled_out): it would publish under a company the
+    board has no card for, filed where nobody restamps it. A desk merge
+    re-points the dropped twin's captures to the survivor (admin.act_merge);
+    any still left are counted and said.
     """
-    manual_count = manual_dupes = retired = scoped = 0
+    manual_count = manual_dupes = retired = scoped = cut = elsewhere = unfiled = 0
     sled = {o["id"] for o in orgs or [] if o.get("sled_only")}
+    filed = {o["id"]: o for o in orgs or []}
     seen_ids = {p["id"] for p in postings}
     if man is None:
         return manual_count, manual_dupes
@@ -1692,6 +2462,10 @@ def merge_manual(postings: list[dict], man: dict | None,
     for mp in man.get("postings", []):
         if mp.get("company_id") in full:
             retired += 1
+            continue
+        o = filed.get(mp.get("company_id"))
+        if o is None:
+            unfiled += 1
             continue
         # manual.py keys a hand-captured row company::title, which names
         # the opening rather than the requisition. Re-key it the same way
@@ -1707,13 +2481,33 @@ def merge_manual(postings: list[dict], man: dict | None,
         # A capture is filtered when it lands (admin.act_capture), but only by
         # the rule as it stood that day: "Exciting opportunities await you."
         # and "Aira Tech Corp." were captured 2026-09-15 and published for
-        # three weeks. So the build asks again, with today's rule.
-        if roles.not_a_listing(mp.get("title") or "", mp.get("company")):
+        # three weeks. So the build asks again, with today's rule - and with
+        # the company's name tonight as well as the one stamped that day, as a
+        # crawled row is asked with its company's (DebtBook is Monetary now).
+        if roles.not_a_listing(mp.get("title") or "", o.get("name"), mp.get("company")):
             continue
         row = manual_row(mp)
+        row["company"] = o.get("name") or row.get("company")
+        row["sector"], row["category"] = o.get("sector"), o.get("category")
+        row["also"] = o.get("also") or None
+        file_roles([row])
+        # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
+        # captured it, which is a reading of its own.)
         if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],
                                               scope, row.get("company_id") in sled):
             scoped += 1
+            continue
+        # A CAPTURE AT A LISTED GIANT IS KEPT SELLERS ONLY TOO: the cut follows
+        # the company's id however its board is read (roles.giant_drops, the
+        # owner's ruling of 2026-11-29), and a title captured by hand off the
+        # page no fetcher can read was the one way round it
+        if roles.giant_drops(row.get("company_id"), row["title"]):
+            cut += 1
+            continue
+        # ...and a listed giant's posting captured under another company is the giant's
+        # (roles.giants_posting over `giants`, the giant_boards): its own read carries it
+        if roles.giants_posting(row.get("company_id"), row.get("url"), giants):
+            elsewhere += 1
             continue
         # ONE ID, ONE ROW, across both sources. A captured posting is kept
         # because the fetcher could not read the company; when the fetcher
@@ -1732,10 +2526,30 @@ def merge_manual(postings: list[dict], man: dict | None,
     if retired:
         print(f"  {retired} captured posting(s) left off: their company's own feed "
               f"was read in full and does not list them")
+    if unfiled:
+        print(f"  {unfiled} captured posting(s) left off: their company is not on this "
+              f"board (merged away, removed, or not drawn tonight)")
     if scoped:
         print(f"  {scoped} captured posting(s) left off: out of scope (federal, "
               f"sled_only, or a scope ruling)")
+    if cut:
+        print(f"  {cut} captured posting(s) left off: a listed giant is kept to "
+              f"sellers' titles (roles.giant_keeps)")
+    if elsewhere:
+        print(f"  {elsewhere} captured posting(s) left off: on a listed giant's own board, "
+              f"which the giant's own read carries (roles.giants_posting)")
     return manual_count, manual_dupes
+
+
+def date_captures(postings: list[dict], day: str) -> None:
+    """A CAPTURE STARTS AT THE RUN'S DAY (2026-12-08), as a fetched row starts at tonight:
+    `day` is the crawl's night, or the night of the crawl a redraw redraws.
+    carry_first_seen then moves it to an earlier night the board listed it on. The day a
+    person found it stays in `found_on` (manual_row)."""
+    for p in postings:
+        if p.get("source") == "manual":
+            # never before the day a person found it (blind check of the fix, 2026-12-08)
+            p["first_seen"] = max(day, p.get("found_on") or day)
 
 
 def load_hq_employers() -> dict | None:
@@ -1855,7 +2669,10 @@ def history_first_seen(history: pathlib.Path | None = None) -> tuple[dict, dict]
     Granicus printed "first read here 1 day ago" over postings in our
     snapshots since 08-24 (launch audit 2, 2026-10-09). Exact ids only: the id
     holds the title, url and place, so a match is the same posting. A title
-    that merely recurs is not.
+    that merely recurs is not. (carry_first_seen also matches a posting whose
+    address names it - a ClearCompany posting's job id, an Eightfold
+    posting's position id - on the address and place alone, under each way
+    they have been written: see there.)
 
     `history` defaults to HISTORY as it stands when CALLED: a default bound at
     import kept reading the real data/history inside the suite's sandbox.
@@ -1957,16 +2774,49 @@ def mark_read_since(orgs: list[dict], postings: list[dict], by_co: dict) -> None
 
 
 def carry_first_seen(postings: list[dict], prev_postings: list[dict],
-                     nights: dict | None = None) -> None:
+                     nights: dict | None = None, cards: dict | None = None) -> None:
     """Give every posting the earliest first_seen the previous board, or any
-    snapshot in `nights` ({id: night}, from history_first_seen), held for it."""
-    prev, legacy = {}, {}
+    snapshot in `nights` ({id: night}, from history_first_seen), held for it.
+    `cards` ({posting id: card}, main() fills it from the rows) is the text
+    a careers page's card read for an Eightfold posting (ats.eightfold_card),
+    from which the places its html rows were written with are tried.
+
+    A JOBSCORE POSTING IS ALSO KNOWN BY ITS 22-CHARACTER JOB ID, within its
+    company: its id hashes its whole address (posting_id), the account's
+    slug and the title's slug in it, so a company renaming its JobScore
+    account, or JobScore writing the title's slug anew, gives the same
+    posting a new id - and, matched on ids alone, a new first-seen day on
+    the night of the rename (blind review of 2026-11-24). The job id carries
+    the day across. (The id itself still moves: keyed on the job id instead,
+    ImageTrend's 7 postings on the board would all have moved ids the night
+    their company moved from html to jobscore.)"""
+    prev, legacy, jobs, named = {}, {}, {}, {}
     for p in prev_postings:
         seen = p.get("first_seen")
         if not seen:
             continue
         if p["id"] not in prev or seen < prev[p["id"]]:
             prev[p["id"]] = seen
+        job = ats.jobscore_posting(p.get("url"))
+        if job:
+            key = (p.get("company_id"), job[1])
+            if key not in jobs or seen < jobs[key]:
+                jobs[key] = seen
+        # THE SAME POSTING UNDER ANOTHER READER (2026-11-24). A company moved
+        # from its careers page (type html) to its board's own reader is read
+        # again posting by posting, and the id - its url and its place - is
+        # not what the page gave: Rehrig Pacific's html rows are
+        # ?noheader=False&jobId=<id> with no place, the ClearCompany reader's
+        # ?jobId=<id> in Kenosha, WI. Tyler Technologies' 129 postings were
+        # all dated the night it moved to its Jobvite feed (11-24). Where the
+        # address names the posting itself (posting_key: the vendor's own job
+        # id), the same company's posting under that key is the same posting,
+        # whatever its place reads now, and keeps the earliest date held for it.
+        key = posting_key(p.get("url"))
+        if key and p.get("company_id"):
+            k = (p["company_id"], key)
+            if k not in named or seen < named[k]:
+                named[k] = seen
         # Rows written before ids carried a requisition discriminator have
         # id == company::title exactly. Without this fallback the very
         # first run under the new scheme matches nothing, resets every
@@ -1978,20 +2828,154 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         if p["id"] == opening_id(p.get("company_id"), p.get("title")):
             if p["id"] not in legacy or seen < legacy[p["id"]]:
                 legacy[p["id"]] = seen
+    by_address = None
     for p in postings:
         was = prev.get(p["id"]) or legacy.get(p.get("opening_id"))
+        exact = bool(prev.get(p["id"]))      # the capture guard below reads only this match
+        if not was:
+            job = ats.jobscore_posting(p.get("url"))
+            was = jobs.get((p.get("company_id"), job[1])) if job else None
+        if not was and p.get("company_id"):
+            key = posting_key(p.get("url"))
+            was = named.get((p["company_id"], key)) if key else None
+        # A CAPTURE IS DATED THE FIRST NIGHT A CRAWL LISTED IT (2026-12-08). A redraw draws a
+        # new capture under the night of the crawl it redraws, and the review's redraw runs
+        # after that night's digest has gone out, so carried from that board a capture found
+        # after the digest kept a date every window had passed: 143 of the 263 in manual.json
+        # reached no daily digest. A capture's date off the last board counts once a
+        # snapshot, the crawl's own record of what it listed, holds it; until then the crawl
+        # dates it tonight. The day a person found it is `found_on`. Only the exact-id match
+        # off the last board: a date carried by the JobScore job id, the posting key or the
+        # legacy id follows a posting the board listed under another id, and dropping it
+        # mailed that posting again as new (blind check of the fix, 2026-12-08).
+        if exact and was and nights is not None and p.get("source") == "manual" and p["id"] not in nights:
+            was = None
         # a snapshot only ever moves a date EARLIER, never past one held
         night = (nights or {}).get(p["id"])
+        # ...AND ON AN EARLIER NIGHT (blind verification, 2026-11-25). A
+        # snapshot keeps a posting's id alone, hashed from its address as the
+        # reader of that night wrote it, so one the careers page showed on an
+        # earlier night but not on the previous board was dated the night of
+        # the move: Rehrig's careers page showed 8-10 of its 115 postings a
+        # night, 30 of the 115 are in the snapshots under their html ids and 8
+        # were on the board of 11-24, so 22 were re-dated. A ClearCompany
+        # posting is looked up under every address it has been written as
+        # (ats.clearcompany_posting_forms), with no place or its own, by the
+        # company and the address's hash: the address names the job, so
+        # whatever its title read then (Rehrig retitles), it is the same
+        # posting. Another job, or another company, is another hash.
+        # (and a Phenom posting under the address both readers write it as,
+        # with no place - the html reader's - or its own: 2026-11-27)
+        # So is an Eightfold posting (ats.eightfold_posting_forms), whose html rows
+        # glued the place and the department to the title, and on Eightfold's
+        # own careers page "Posted N days ago" too, so its html id moved every
+        # night (blind review of the reader, 2026-11-27: of 30 sampled
+        # postings, 11 would have taken a later day than the snapshots held).
+        # AND UNDER EVERY PLACE THE HTML ROW CAN HAVE WRITTEN (second blind
+        # review, 2026-11-27): UKG's html rows wrote 'Remote' (147 of its 476)
+        # or the place, department and way of working glued (172: 'Noida,UP,
+        # India Accounting/Finance Hybrid'), which no place tried here matched,
+        # so 11 of 30 sampled open postings were still re-dated. The card the
+        # careers page drew is rebuilt from the feed (`cards`), and the place
+        # is looked up as each way the html reader could have split it off
+        # (ats.eightfold_html_places): of the 63 open UKG and Eightfold
+        # postings read on 11-23 and 11-27 that a board or snapshot held
+        # earlier, 57 keep the earliest night held, none an earlier one. A
+        # card that read otherwise on a night (a place added, a title edited)
+        # matches that night only where its place still does (3 keep a later
+        # night), and the snapshots of 08-18 to 08-22, written before ids
+        # carried an address, hold none to match (3 first seen on one of those
+        # nights keep a later one).
+        cc = ats.clearcompany_posting_forms(p.get("url")) if nights else []
+        ph = [] if cc or not nights else ats.phenom_posting_forms(p.get("url"))
+        ef = [] if cc or ph or not nights else ats.eightfold_posting_forms(p.get("url"))
+        forms = cc or ph or ef
+        places = ["", p.get("location") or ""]
+        if ef:
+            places += ats.eightfold_html_places((cards or {}).get(p.get("id")))
+        if forms and by_address is None:
+            by_address = _nights_by_address(nights)
+        for form in forms:
+            for loc in dict.fromkeys(places):
+                n = by_address.get((p.get("company_id"), posting_disc(form, loc)))
+                if n and (not night or n < night):
+                    night = n
+        # ...AND A PHENOM POSTING WHOSE TITLE THE HTML READER CUT (blind review
+        # of 2026-11-27): it wrote the tail of a long title as the place -
+        # Conduent's 'Medical Services Specialist with Czech and English
+        # Language (100%' in 'Remote)', on the snapshots since 2026-08-26 and
+        # open still - so its snapshot id is neither place above. Each cut of
+        # the reader's own title at a space is looked up as that night's exact
+        # id: the company, the head as the title, the address and the tail as
+        # its place (ats.phenom_title_cuts). The address names the job, so
+        # another job or company is another id.
+        if forms and ats.phenom_posting_key(p.get("url")) and p.get("company_id"):
+            for head, tail in ats.phenom_title_cuts(p.get("title")):
+                for form in forms:
+                    n = nights.get(posting_id(p["company_id"], head, form, tail))
+                    if n and (not night or n < night):
+                        night = n
         if night and (not was or night < was) and night < (p.get("first_seen") or "9999"):
             was = night
-        # A CAPTURE KEEPS ITS OWN DATE when that is earlier: the role page
-        # prints it as "found by hand on <date>", and a carried date can be the
-        # night a fetcher first read the same posting - EverDriven's capture of
-        # 09-02 was printing 09-03 (fourth review, 2026-10-08).
-        if was and p.get("source") == "manual" and p.get("first_seen"):
-            was = min(was, p["first_seen"])
+        # (A capture kept its own date when that was earlier, for the role page's "found by
+        # hand on <date>": EverDriven's capture of 09-02 was printing 09-03, the night a
+        # fetcher first read it, fourth review 2026-10-08. The page prints `found_on` now.)
         if was:
             p["first_seen"] = was
+
+
+def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list) -> None:
+    """`waited_since` (2026-12-08): the earliest night the board read a posting WHILE IT
+    WAITED (data/held_roles.json), where that is before the night it first showed
+    (first_seen). The alerts mail by first_seen, the night a role first shows; momentum's
+    rule 7 reads the earlier of the two, so a role let in from waiting is not counted as
+    one its company just opened. Set where it is earlier than first_seen, else removed.
+
+    A posting the last board holds keeps that board's (a row's dates never move after it
+    is drawn, so the crawl and a redraw agree). One it does not takes the earliest of
+    `notes` (the previous file's notes and `let_in` entries, each standing for its whole
+    opening: by posting id, and by company + opening) and of the last board's
+    `waited_since` for its opening. build_site strips it from the public copy."""
+    held = {p.get("id"): p.get("waited_since") for p in prev_postings if p.get("id")}
+    by_id: dict = {}
+    for r in notes:
+        s = r.get("first_seen")
+        if s and r.get("id") and s < by_id.get(r["id"], "9999"):
+            by_id[r["id"]] = s
+    by_opening = opening_since(notes)
+    for p in prev_postings:
+        k, s = (p.get("company_id"), p.get("opening_id")), p.get("waited_since")
+        if k[0] and k[1] and s and s < by_opening.get(k, "9999"):
+            by_opening[k] = s
+    for p in postings:
+        if p.get("id") in held:
+            w = held[p["id"]]
+        else:
+            w = min(filter(None, (by_id.get(p.get("id")),
+                                  by_opening.get((p.get("company_id"), p.get("opening_id"))))),
+                    default=None)
+        if w and w < (p.get("first_seen") or ""):
+            p["waited_since"] = w
+        else:
+            p.pop("waited_since", None)
+
+
+def first_read(p: dict) -> str | None:
+    """The earliest night this board read a posting, shown or waiting: the earlier of
+    first_seen and waited_since (carry_waited_since)."""
+    return min(filter(None, (p.get("first_seen"), p.get("waited_since"))), default=None)
+
+
+def _nights_by_address(nights: dict) -> dict:
+    """{(company id, posting_disc): first night} from history_first_seen's
+    {id: night}, an id being company::title::posting_disc: what a snapshot
+    keeps of a posting's address and place, whatever its title."""
+    out: dict = {}
+    for i, day in nights.items():
+        k = (i.split("::", 1)[0], i.rsplit("::", 1)[-1])
+        if day < out.get(k, "9999"):
+            out[k] = day
+    return out
 
 
 def fill_geography(postings: list[dict]) -> None:
@@ -2099,8 +3083,15 @@ def board_totals(postings: list[dict], groups: dict) -> dict:
     # sentence that makes 470 checkable.
     fam_totals = collections.Counter(rows[0].get("family") or "other"
                                      for rows in groups.values())
-    sector_totals = collections.Counter(rows[0].get("sector")
-                                        for rows in groups.values())
+    # EVERY GROUP AN OPENING IS FILED UNDER, as the board's own sector filter
+    # and home's department cards count it (inSector): its main group, and an
+    # extra group where its ad names that buyer (file_roles). An opening can
+    # count in two, so these add up to more than `openings` and must never be
+    # printed as a split of it. Counting the main group alone showed one
+    # number here and another on the department card for the same sector.
+    sector_totals = collections.Counter(
+        sec for rows in groups.values()
+        for sec in dict.fromkeys(s for p in rows for s in placements.filing_sectors(p)))
     # Where the pay numbers came from. "ats" is the board's own field, "text" is
     # salary.py reading it out of the description - a weaker claim, and the site
     # should be able to say which it is showing rather than presenting both as
@@ -2156,6 +3147,9 @@ def board_payload(generated: str, orgs: list[dict], postings: list[dict],
     for p in postings:
         if isinstance(p, dict) and isinstance(p.get("location"), str):
             p["location"] = published_location(p["location"])
+    # each row's groups, by the owner's role rule - here, where the crawl and
+    # a redraw both hand their rows, and before the totals count them
+    file_roles(postings)
     return {
         "generated": generated,
         "logos": logos_manifest(),
@@ -2191,6 +3185,10 @@ def board_payload(generated: str, orgs: list[dict], postings: list[dict],
         # live, or null for this site's own /claim (hq_employers.CLAIMS_ON_HQ).
         "claim_at": hq_employers.claim_at(),
         "hq_post_at": hq_employers.POST_AT,
+        # OLD GROUP NAMES -> NEW (schema.json `renamed`), for the page to read
+        # a link, a saved search or a saved role made before a rename. Only
+        # while there is one: an empty map leaves board.json as it was.
+        **group_names.for_board(),
         "organizations": orgs,
         "postings": postings,
     }
@@ -2245,6 +3243,73 @@ def strip_details(orgs: list[dict]) -> None:
         o.pop("profile", None)
 
 
+def giant_cut(c: dict, title: str, tally: dict) -> bool:
+    """Is this row dropped because its company is a giant kept sales-family
+    roles only? Counted in `tally` either way, for a listed giant alone.
+
+    THE OWNER'S RULING OF 2026-11-29: the giants skip is lifted for the giants
+    that sell to state and local government (roles.SLED_GIANTS, by id), and
+    such a board is kept sales-family roles only - a posting that is not a
+    SELLER'S (roles.giant_keeps: a title in a sales family that carries a
+    number, which the family alone is not at a giant) never reaches the
+    company's postings. Dropped HERE, where the board is read, so the role
+    review, the board and the counts downstream only ever see the survivors;
+    and counted, because a drop nobody counts is the "wrong out of scope"
+    this crawl cannot see: a giant that lists 900 roles and keeps none says
+    so every night (giants_cut_lines), and its card says it lists roles this
+    board does not show (the caller counts the drops with the title filters').
+    A company that is not listed is never touched."""
+    cid = c.get("id")
+    if not roles.sled_giant(cid):
+        return False
+    row = tally.setdefault(cid, [c.get("name") or cid, 0, 0])
+    drop = roles.giant_drops(cid, title)
+    row[2 if drop else 1] += 1
+    return drop
+
+
+def giants_cut_lines(tally: dict) -> list:
+    """The nightly's words for what "sales-family roles only" took off the
+    listed giants' boards: one total and a line a company, or nothing where
+    no listed giant's board was read."""
+    if not tally:
+        return []
+    kept = sum(k for _n, k, _d in tally.values())
+    dropped = sum(d for _n, _k, d in tally.values())
+    lines = [f"{dropped} posting(s) that are no seller's title dropped from {len(tally)} "
+             f"giant(s) kept sales-family roles only (owner, {roles.SLED_GIANTS_RULING}); "
+             f"{kept} kept for the role review:"]
+    for name, k, d in sorted(tally.values(), key=lambda x: (-x[2], str(x[0]))):
+        lines.append(f"   {str(name)[:26]:<26} kept {k:>4}, dropped {d}"
+                     + ("   <- EVERY ROW DROPPED: no seller's title was read"
+                        if d and not k else ""))
+    return lines
+
+
+def giant_label(gid: str) -> str:
+    """The name a card gives a listed giant's board (on_giants_board): the owner's list."""
+    return roles.SLED_GIANTS.get(gid, gid)
+
+
+def add_on_giants_board(was, tally) -> dict | None:
+    """A company's on_giants_board with `tally` ({giant's name: postings}) added, keys sorted
+    as the crawl writes them, or None (the redraw and the takeover count as the crawl does)."""
+    out = collections.Counter(was or {})
+    out.update(tally or {})
+    return dict(sorted((k, v) for k, v in out.items() if v)) or None
+
+
+def giants_elsewhere_lines(tally) -> list:
+    """The nightly's words for the listed giants' postings filed under another company and
+    left off there (roles.giants_posting): one line, or nothing."""
+    if not tally:
+        return []
+    return [f"{sum(tally.values())} posting(s) on a listed giant's own board left off under "
+            f"another company (the giant's own read carries them): "
+            + ", ".join(f"{name} {n} ({roles.SLED_GIANTS.get(g, g)}'s)"
+                        for (name, g), n in sorted(tally.items(), key=lambda x: (-x[1], str(x[0]))))]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -2267,6 +3332,21 @@ def main() -> int:
                          "~27s a page, so an uncapped render phase can run "
                          "longer than the entire parallel fetch.")
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--page-reader", dest="page_reader", action="store_true",
+                    help="read the html boards nothing else could with the "
+                         "model-assisted page reader (scripts/page_reader.py). "
+                         "OFF unless this flag AND PAGE_READER=1 AND an API "
+                         "key are all present: it spends money")
+    ap.add_argument("--page-reader-budget", dest="page_reader_budget",
+                    type=float, default=900,
+                    help="seconds the page reader may spend drawing pages in "
+                         "a browser (default 900)")
+    ap.add_argument("--page-reader-calls", dest="page_reader_calls", type=int,
+                    help="model calls the page reader may make this run "
+                         "(env PAGE_READER_MAX_CALLS; default 150)")
+    ap.add_argument("--page-reader-usd", dest="page_reader_usd", type=float,
+                    help="dollars the page reader may spend this run "
+                         "(env PAGE_READER_MAX_USD; default 1.00)")
     a = ap.parse_args()
 
     # Only ever turned ON here. ats.py reads GOVTECH_DOCK_JD_DETAILS at import,
@@ -2277,11 +3357,43 @@ def main() -> int:
         ats.FETCH_DETAILS = True
 
     companies = json.loads((DATA / "companies.json").read_text())
+    on_file_ids = {c["id"] for c in companies}      # before --company or --limit narrows the run
+    every_company = {c["id"]: c for c in companies}
     # A person's rulings on whether a posting belongs on this board at all.
     # Keyed by posting id (company::title), so a role that reposts under the
     # same title keeps its ruling and is not asked about twice.
     scope_path = DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
+    # HOLD UNTIL READ (roles.hold_for; owner, 2026-11-30, every family since 2026-12-08):
+    # how each company's unread roles wait, and a note of each one that does, for the daily
+    # review (data/held_roles.json)
+    profiles = scope_profiles()     # None: it will not read, and the crawl fails open
+    read_in = read_in_ids()
+    # each listed giant's own board, off the whole file (before --company narrows the run):
+    # a posting on one filed under another company is the giant's (roles.giants_posting)
+    giants_boards = roles.giant_boards(every_company.values())
+    held_rows: list[dict] = []
+    answered: set = set()           # companies whose board answered this run
+    held_path = DATA / "held_roles.json"
+    try:
+        held_doc = json.loads(held_path.read_text()) if held_path.exists() else {}
+        prev_notes = held_doc.get("roles") or []
+        prev_let = held_doc.get("let_in") or []
+    except (OSError, json.JSONDecodeError, AttributeError):
+        prev_notes, prev_let = [], []
+    # a NOTE keeps its date, and so does the note of a role let in that waits again before a
+    # crawl draws it (never a row on the board: see the carry below)
+    prev_first: dict = {}
+    for r in prev_let + prev_notes:
+        if r.get("id") and r.get("first_seen") and r["first_seen"] < prev_first.get(r["id"], "9999"):
+            prev_first[r["id"]] = r["first_seen"]
+    # ON A PROFILE FILE THAT WILL NOT READ, what already waits keeps waiting (roles.hold_for)
+    noted: dict = collections.defaultdict(set)
+    for r in prev_notes:
+        noted[r.get("company_id")].add(r.get("opening_id"))
+
+    def hold_of(cid):
+        return roles.hold_for(cid, profiles, noted.get(cid) if profiles is None else None)
     if a.company:
         companies = [c for c in companies if c["id"] == a.company]
     if a.limit:
@@ -2289,6 +3401,9 @@ def main() -> int:
 
     today = dt.date.today().isoformat()
     postings, orgs, unreadable, rendered = [], [], 0, 0
+    # {posting id: the careers page card a reader row says it reads}: what
+    # carry_first_seen looks an earlier night up by (ats.eightfold_card)
+    cards: dict = {}
     render_skipped = 0
     promoted = 0
     promoted_names: list[str] = []
@@ -2343,6 +3458,7 @@ def main() -> int:
     # the discovery log and manual.json's hand checks. Read once, up front.
     man = load_manual()
     companies, man, ruled = ruled_out(companies, man)
+    on_file_ids -= set(ruled)         # a company a person ruled out of scope keeps no notes
     ctx = run_context(companies, man)
     owns, unowned = ctx["owns"], ctx["unowned"]
 
@@ -2414,7 +3530,55 @@ def main() -> int:
         if not a.dry_run:
             _save_render_attempts(attempts)
 
+    # ------------------------------------------------------------------
+    # THE PAGE READER (scripts/page_reader.py), for the html boards the plain
+    # read and the browser both got nothing from: a careers page that lists
+    # its roles as plain text, or says there are none, or lists nothing.
+    #
+    # OFF UNLESS THREE THINGS AGREE: --page-reader, PAGE_READER=1 and a key
+    # (page_reader.enabled). With any one missing the module is not even
+    # imported and this run is the run it always was. Never on a dry run: a
+    # run that writes nothing must not spend.
+    # ------------------------------------------------------------------
+    page_reads: dict[str, dict] = {}
+    if a.page_reader and not a.dry_run:
+        import page_reader
+        if page_reader.enabled(a.page_reader):
+            unread = [c for c, jobs, err, enumerable, may_render in fetched
+                      if (c.get("ats") or {}).get("type") == "html"
+                      and isinstance((c.get("ats") or {}).get("ref"), str)
+                      and c["id"] not in owns
+                      and not jobs and not rendered_rows.get(c["id"])]
+            # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
+            # that has already read every board; whatever goes wrong inside it
+            # (its cache, a page, the model's door), the board is still built,
+            # with what is ON FILE for those pages (page_reader.on_file: last
+            # night's answers, not read tonight), never with the page-read
+            # roles dropped for a night.
+            try:
+                page_reads = page_reader.read_boards(
+                    unread, today=today,
+                    budget=page_reader.caps_from(a.page_reader_calls, a.page_reader_usd),
+                    draw_seconds=a.page_reader_budget, workers=a.workers,
+                    on_file=companies)
+            except Exception as exc:               # noqa: BLE001
+                try:
+                    page_reads = page_reader.on_file(unread, today=today, everyone=companies)
+                except Exception:                  # noqa: BLE001
+                    page_reads = {}
+                print(f"  page reader: failed ({type(exc).__name__}); nothing read tonight, "
+                      f"{len(page_reads)} answer(s) on file carried", flush=True)
+        else:
+            print("  page reader: --page-reader was passed, and PAGE_READER=1 "
+                  "or the API key is missing; nothing read", flush=True)
+
     boards_read = 0
+    # what each listed giant's board lost to "sales-family roles only"
+    # (giant_cut): {company id: [name, rows kept, rows dropped]}, said below
+    giants_cut = {}
+    # a listed giant's posting filed under another company (roles.giants_posting), left off
+    # there: {(company name, giant id): postings}, said below
+    giants_elsewhere: collections.Counter = collections.Counter()
     for c, jobs, err, enumerable, may_render in fetched:
         # THE ANSWER OFF THE WIRE, taken before anything below can rewrite it.
         # Three separate lines in this loop set `err = None`, and only one of
@@ -2437,6 +3601,18 @@ def main() -> int:
             jobs = rendered_rows[c["id"]]
             if jobs:
                 err = None
+        # WHAT THE PAGE READER READ, where it was this company's turn. Roles
+        # it found on the page are this run's jobs, marked so every row says
+        # who read it; they go through the same title, scope and family
+        # rules as any other row below.
+        page_read = None
+        pr = page_reads.get(c["id"]) if not jobs and not shared else None
+        if pr and pr["kind"] == "listings":
+            jobs = ats.plain_rows([dict(r, read_by="page-reader")
+                                   for r in pr["roles"]])
+            if jobs:
+                err = None
+                page_read = {"kind": "listings", "on": pr["on"]}
         # A BOARD THAT WILL NOT ENUMERATE IS NOT A COMPANY WITHOUT JOBS. The
         # refresh pass renders these pages and stores what it finds, so when
         # enumeration comes back empty the role is often already on file with
@@ -2492,8 +3668,22 @@ def main() -> int:
         # already running. A counter placed after the code that rewrites its
         # input measures the rewrite.
         rendered_ok = bool(rendered_rows.get(c["id"]))
-        if not no_board and not shared and (not fetch_err or rendered_ok):
+        # "NO ROLES LISTED ON THE PAGE" IS A READ, and only where nothing
+        # else has a role to show: roles on file from an earlier read stand
+        # (promoted just above), because one reading of a page that found
+        # nothing does not close a posting somebody else saw.
+        if pr and pr["kind"] == "none_posted" and not jobs:
+            page_read = {"kind": "none_posted", "on": pr["on"]}
+            err = None
+        # ...AND A READ THIS RUN ONLY IF THE PAGE WAS OPENED THIS RUN. An
+        # answer carried from an earlier night keeps its date on the company
+        # page and is not one of tonight's reads.
+        page_read_ok = bool(page_read and pr["fetched"])
+        if not no_board and not shared and (not fetch_err or rendered_ok or page_read_ok):
             boards_read += 1
+            # the board answered THIS run (fetch_err, not the rewritten err: an html board that
+            # failed and a board promoted from storage both clear err): its notes are rewritten
+            answered.add(c["id"])
 
         if err and not jobs:
             if kind == "html":
@@ -2501,11 +3691,15 @@ def main() -> int:
                 err = None
             else:
                 unreadable += 1
-        if not jobs and kind == "html" and not err:
+        # (a page the reader read as listing nothing IS enumerated: its zero
+        # is what the page says, dated, not a read that failed)
+        if not jobs and kind == "html" and not err and not page_read:
             enumerable = False
 
         sled_only = bool(c.get("sled_only"))
         dropped_offtopic = 0
+        # a listed giant's postings on this board, by the giant's name (on_giants_board)
+        on_giant: collections.Counter = collections.Counter()
         # FEDERAL ROLES ARE COUNTED, NOT JUST DROPPED. "A wrong 'out of scope'
         # is invisible: the company stops appearing, nothing errors, no count
         # looks odd, and nothing ever contradicts it." A number per company is
@@ -2515,6 +3709,19 @@ def main() -> int:
         # question they were waiting on is answered, so nothing increments it
         # any more - and a counter that can only ever be zero is dead code
         # shaped like a measurement, so it is gone rather than left at 0.
+        #
+        # THE AD OF EACH OPENING, as the role review's buyer read gets it (scope_review.
+        # ads_for: the FIRST row of the feed whose title is the opening's, exactly, with an
+        # ad), so every row of an opening advertised in several places carries the digest
+        # of the one ad its read is made from (blind review, 2026-12-15: each row's own ad
+        # left the read applying to one row of a multi-location opening, the rest on the
+        # matcher for good). Only at a company with an extra, where ad_sha is kept below.
+        opening_ad: dict = {}
+        if c.get("also"):
+            for j in jobs:
+                t, jd = j.get("title"), j.get("jd")
+                if isinstance(t, str) and t == t.strip() and isinstance(jd, str) and jd:
+                    opening_ad.setdefault(opening_id(c["id"], t), jd)
         for j in jobs:
             title = (j.get("title") or "").strip()
             if roles.not_a_listing(title, c.get("name")):
@@ -2523,14 +3730,45 @@ def main() -> int:
             url = j.get("url") or board_url(c)
             oid = opening_id(c["id"], title)
             rid = posting_id(c["id"], title, url, loc)
+            # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY (roles.giants_posting,
+            # 2026-12-08): the giant's own read carries it, under the giant's rules, so
+            # here it is left off, never noted, and counted by the giant's name apart from
+            # the title filters' drops, so the card says whose board it is on (the redraw,
+            # the takeover and a hand capture ask the same)
+            giant = roles.giants_posting(c["id"], url, giants_boards)
+            if giant:
+                on_giant[giant_label(giant)] += 1
+                giants_elsewhere[(c.get("name") or c["id"], giant)] += 1
+                continue
             # Federal first and on every company, then sled_only and a
             # person's scope ruling, which beats the pattern both ways. See
             # out_of_scope(), which a redraw applies to stored rows too.
-            why = out_of_scope(title, rid, oid, scope, sled_only)
+            why = out_of_scope(title, rid, oid, scope, sled_only, hold_of(c["id"]), read_in)
+            if why == "unread" and roles.giant_drops(c["id"], title):
+                # a giant's role that is not a seller's does not wait: the giant cut
+                # below drops it for good, and counts it where it always did
+                why = None
             if why == "federal":
                 dropped_federal += 1
                 continue
             if why:
+                dropped_offtopic += 1
+                # WAITING TO BE READ, not refused: keep a note of every role the
+                # review has not read, seller or not (held_roles.json; 2026-12-08)
+                if why == "unread":
+                    held_rows.append(held_note(c, rid, oid, title, loc, url,
+                                               prev_first.get(rid) or today,
+                                               us_of(loc, title, j.get("office_hint")),
+                                               read_by=j.get("read_by")))
+                    if isinstance(j.get("_ef_card"), str):
+                        cards[rid] = j["_ef_card"]
+                continue
+            # A LISTED GIANT IS KEPT SALES-FAMILY ROLES ONLY (giant_cut; the
+            # owner's ruling of 2026-11-29), counted and said below - and
+            # counted with the title filters' drops too (offtopic_dropped), or
+            # a giant cut to nothing says "empty right now" on its card, the
+            # false empty this card was fixed for on 2026-10-07
+            if giant_cut(c, title, giants_cut):
                 dropped_offtopic += 1
                 continue
             fam = roles.family(title)
@@ -2564,16 +3802,7 @@ def main() -> int:
             # The country is useful on its own, though, and is the honest way
             # to settle is_us for a row whose location text says nothing -
             # Lever sends one for every posting and no city at all.
-            us = roles.is_us(loc, title)
-            if us is None and hint and hint.get("country"):
-                k = str(hint["country"]).strip().lower().replace(".", "")
-                if k in ("us", "usa", "united states",
-                         "united states of america"):
-                    us = True
-                elif len(k) <= 24:
-                    # A named country that is not the US. Length-capped so a
-                    # sentence in a country field cannot assert "not US".
-                    us = False
+            us = us_of(loc, title, hint)
             postings.append({
                 # `scope_pending` USED TO RIDE HERE. It meant "kept by the
                 # pattern, but the pattern is not sure", and federal was the
@@ -2614,6 +3843,35 @@ def main() -> int:
                 "also": c.get("also") or None,
                 "first_seen": today, "source": "ats",
             })
+            if j.get("read_by"):
+                # who read this row off the page, where it was not a board's
+                # own feed or links: the role review reads this
+                postings[-1]["read_by"] = j["read_by"]
+            # THE GROUPS THIS AD NAMES THE BUYER OF, read off its title and
+            # description while the description is still here (it never leaves
+            # this loop), for file_roles(). Only where the company has an extra
+            # group for it to decide, so the board grows by these rows alone.
+            if c.get("also"):
+                jd = j.get("jd") if isinstance(j.get("jd"), str) else ""
+                named = placements.buyers_named(f"{title}\n{jd}", buyer_patterns())
+                if named:
+                    postings[-1][placements.AD_NAMES] = named
+                # AND WHICH AD IT WAS: the digest of the same cut of the ad the role
+                # review sends its buyer read (review_roles.buyer_ad_sha), so a read of
+                # an older ad is never applied to this one (placements.read_of): the
+                # OPENING'S ad (opening_ad above), the one the read is made from, on
+                # every row of it. On the rows buyers_in_ad may be kept on (the company
+                # has an extra), not only where an extra sits in another group: a sector
+                # moved at the desk changes which extras are in another group, and a
+                # redraw, which has no ad, must keep exactly the rows a crawl would draw
+                ad = opening_ad.get(oid) or ""
+                if ad.strip():
+                    import review_roles                    # noqa: E402 - it imports this module
+                    sha = review_roles.buyer_ad_sha(ad)
+                    if sha:
+                        postings[-1][placements.AD_SHA] = sha
+            if isinstance(j.get("_ef_card"), str):
+                cards[rid] = j["_ef_card"]
 
         # THE ORGANIZATION, built by org_record() - the one builder a redraw
         # shares. Only `crawl` comes from this run's fetch; see CRAWL_FIELDS.
@@ -2621,8 +3879,10 @@ def main() -> int:
             "unreadable": err,
             "roles_from_storage": from_storage or None,
             "enumerable": enumerable,
+            "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
             "federal_dropped": dropped_federal or None,
+            "on_giants_board": dict(sorted(on_giant.items())) or None,
             # a lead only where the board handed us nothing to publish
             "scan_lead": _scan_lead(c) if not jobs else None,
         }))
@@ -2632,18 +3892,32 @@ def main() -> int:
     # run means the fetcher still cannot see the company, not that the role closed.
     # Only `manual.py none` closes a manual posting. The hand-check date rides on
     # each org already: org_record() read it from `man` through run_context().
-    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope)
+    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope, giants_boards)
+    date_captures(postings, today)
     # Jobs employers posted on SLED HQ (scripts/hq_jobs.py read the feed).
     hq_count, hq_dropped = merge_hq(postings, load_hq(), companies)
     if hq_count or hq_dropped:
         print(f"  SLED HQ: {hq_count} job(s) listed, {hq_dropped} dropped at build")
 
-    # carry first_seen forward so a posting keeps its original date
+    # carry first_seen forward so a posting keeps its original date: A POSTING ON THE BOARD
+    # IS DATED THE NIGHT IT FIRST SHOWED ON THE BOARD, by the last board and the snapshots
+    # alone, never by a note (2026-12-08). A role that waited and is let in (ruled in, read
+    # in, its company understood as government-first) is dated tonight, the night it first
+    # shows, so the digest (first_seen >= the day after the last send) mails it exactly once;
+    # dated by its note, a waiting time that spanned a send kept it out of every digest. A
+    # role that left the board and comes back keeps its earlier night, as it always did. The
+    # night a let-in role first WAITED rides beside it as `waited_since`, for momentum's
+    # rule 7 (carry_waited_since). A NOTE set aside tonight is dated by the board (the
+    # earliest night it read the row, first_read), the snapshots, the notes and `let_in`,
+    # so a role that showed until tonight waits under the date it was first seen.
     prev_path = DATA / "board.json"
     nights, read_from = history_first_seen()
-    carry_first_seen(postings,
-                     json.loads(prev_path.read_text()).get("postings", [])
-                     if prev_path.exists() else [], nights)
+    on_board = (json.loads(prev_path.read_text()).get("postings", [])
+                if prev_path.exists() else [])
+    carry_first_seen(postings, on_board, nights, cards)
+    carry_waited_since(postings, on_board, prev_notes + prev_let)
+    carry_first_seen(held_rows, [dict(p, first_seen=first_read(p)) for p in on_board]
+                     + prev_notes + prev_let, nights, cards)
 
     fill_geography(postings)
 
@@ -2680,7 +3954,13 @@ def main() -> int:
             print(f"   ({len(unowned)} of those boards are held arbitrarily: the slug "
                   f"names none of the companies sharing it)")
 
-    filtered = [o for o in orgs if o.get("offtopic_dropped")]
+    # (the listed giants are said by giants_cut_lines below: they are no
+    # "horizontal vendor marked sled_only"). ONLY the companies marked sled_only: since
+    # 2026-12-08 a role waiting to be read is inside offtopic_dropped at every company
+    # (said by the "wait to be read" line), and a company whose roles wait is not a
+    # horizontal vendor for it
+    filtered = [o for o in orgs if o.get("offtopic_dropped") and not roles.sled_giant(o.get("id"))
+                and (every_company.get(o.get("id")) or {}).get("sled_only")]
     if filtered:
         tot = sum(o["offtopic_dropped"] for o in filtered)
         print(f"{tot} off-topic posting(s) dropped from {len(filtered)} horizontal "
@@ -2690,6 +3970,11 @@ def main() -> int:
             # so the kept side has to be postings too or the pair reads wrong.
             print(f"   {o['name'][:26]:<26} kept {o['open_postings']:>3}, "
                   f"dropped {o['offtopic_dropped']}")
+
+    for line in giants_cut_lines(giants_cut):
+        print(line)
+    for line in giants_elsewhere_lines(giants_elsewhere):
+        print(line)
 
     # FEDERAL, SAID OUT LOUD EVERY BUILD. The owner ruled federal out of scope
     # on 2026-09-12 and these roles are removed silently otherwise - which is
@@ -2779,6 +4064,28 @@ def main() -> int:
     # claims. It is smaller. That is the point.
     payload["boards_read"] = boards_read
 
+    # a company whose board did not answer tonight keeps the notes it had, of each role
+    # that still waits there (note_waits: the same rule as a row read tonight), and a
+    # role let in since (ruled in, read in, its company understood as government-first)
+    # keeps its note in `let_in` until a crawl reads its board (the row that crawl draws
+    # is dated by the board and the snapshots, above, not by this)
+    by_id = {i: c for i, c in every_company.items() if i in on_file_ids}
+    let_in = [r for r in prev_let if r.get("company_id") in on_file_ids
+              and r.get("company_id") not in answered]
+    for r in prev_notes:
+        cid = r.get("company_id")
+        if cid not in on_file_ids or cid in answered:
+            continue
+        if note_waits(r, by_id.get(cid), scope, profiles, read_in, giants_boards):
+            held_rows.append(r)
+        elif note_let_in(r, by_id.get(cid), scope, profiles, read_in, giants_boards):
+            let_in.append(r)
+    # how many roles wait at each company, from the notes about to be written (the redraw
+    # sets it the same way)
+    # (and each company's phase, over its roles shown, waiting and let in alike)
+    mark_waiting(payload["organizations"], held_rows, payload["postings"], profiles, scope,
+                 let_in=let_in)
+
 
     DATA.mkdir(exist_ok=True)
     HISTORY.mkdir(exist_ok=True)
@@ -2805,6 +4112,12 @@ def main() -> int:
           f"news and profile are no longer in board.json")
 
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
+    waiting = write_held_roles(held_rows, today, let_in=let_in, since=prev_notes + prev_let)
+    if waiting:
+        sellers = sum(1 for r in _one_per_opening(held_rows) if roles.is_quota_carrying(r.get("title") or ""))
+        print(f"  {waiting} role(s) wait to be read, {sellers} of them sellers (data/held_roles.json)")
+    by_reader = sorted({p["company_id"] for p in postings
+                        if p.get("read_by") == "page-reader"})
     # snapshot only the ids: enough for repost detection, small enough to keep
     (HISTORY / f"{today}.json").write_text(json.dumps(
         # `hiring` rides along for build_site's sanity gate. Its leg for "a big
@@ -2814,8 +4127,15 @@ def main() -> int:
         # meta.json because the gate must compare against the best of the last
         # week: a broken run writes a collapsed snapshot too, and comparing
         # against yesterday alone lets a bad day disarm the gate on the next.
-        {"date": today, "ids": sorted(p["id"] for p in postings),
-         "hiring": sum(1 for o in orgs if o.get("open_roles"))}, indent=1) + "\n")
+        dict({"date": today, "ids": sorted(p["id"] for p in postings),
+              "hiring": sum(1 for o in orgs if o.get("open_roles")),
+              # the scope rule that drew tonight's board: after a rescope the gate counts
+              # only nights drawn under the record's scope (build_site._gate_week)
+              "scope": roles.BOARD_SCOPE},
+             # who the PAGE READER read tonight, and only on a night it read
+             # somebody (so a night without it writes the file it always
+             # wrote): recent_yielders keeps them out of the render queue's front
+             **({"page_reader": by_reader} if by_reader else {})), indent=1) + "\n")
     # WHAT CAME OFF. The board could say what arrived and never what left, so
     # a role a reader saw yesterday simply vanished. A posting leaving is not
     # a role filled - a board that stops answering looks the same from here -

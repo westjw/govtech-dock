@@ -3,8 +3,160 @@
  "conference": "IEDC Annual",
  "found": true,
  "source_url": "https://neworleans.iedconline.org/exhibitors",
- "source_note": "Read from https://neworleans.iedconline.org/exhibitors by scripts/sweep_exhibitors.py. 19 name(s), 17 with a website the page itself linked. Quality: good (26% carry a corporate marker, 0% name a site section). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://neworleans.iedconline.org/exhibitors by scripts/sweep_exhibitors.py. 19 name(s), 17 with a website the page itself linked. Quality: good (26% carry a corporate marker, 0% name a site section). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 36 name(s) re-swept from https://neworleans.iedconline.org/exhibitors by scripts/sweep_exhibitors.py on 2026-12-15; 9 a reader had dropped stayed dropped.",
  "exhibitors": [
+  {
+   "name": "ADVAN",
+   "website": "https://advanresearch.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: ADVAN Research: the IEDC page says it delivers foot traffic, spend and location analytics for civics and economic development and public sector teams; its site lists a Civic & Public Sector line of data platforms (UI + dataset)",
+   "read": {
+    "verdict": "vendor",
+    "why": "ADVAN Research: the IEDC page says it delivers foot traffic, spend and location analytics for civics and economic development and public sector teams; its site lists a Civic & Public Sector line of data platforms (UI + dataset)",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "AIM",
+   "website": "http://www.aim-intel.com"
+  },
+  {
+   "name": "aLocal Solutions",
+   "website": "https://alocal.ai/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: IEDC page: market and economic forecasts, business intelligence and net economic impact analytics shown on maps and tables for a community; alocal.ai is titled 'AI-Powered Economic Analytics' (the page renders no text to our reader)",
+   "read": {
+    "verdict": "vendor",
+    "why": "IEDC page: market and economic forecasts, business intelligence and net economic impact analytics shown on maps and tables for a community; alocal.ai is titled 'AI-Powered Economic Analytics' (the page renders no text to our reader)",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Butler Snow LLP",
+   "website": "https://www.butlersnow.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: law firm (butlersnow.com: business law and litigation practice areas): professional services",
+   "read": {
+    "verdict": "supplier",
+    "why": "law firm (butlersnow.com: business law and litigation practice areas): professional services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Chmura",
+   "website": "https://www.chmura.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Chmura Economics & Analytics (chmura.com): JobsEQ labor market software for economic and workforce development, plus consulting; already on the board as Chmura Economics & Analytics, so this floor name is that company",
+   "read": {
+    "verdict": "vendor",
+    "why": "Chmura Economics & Analytics (chmura.com): JobsEQ labor market software for economic and workforce development, plus consulting; already on the board as Chmura Economics & Analytics, so this floor name is that company",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "CIDEP",
+   "website": "https://www.cidepiqc.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: cidepiqc.com: trade and foreign direct investment services (investment attraction, export support, strategy): consulting, not a tech product",
+   "read": {
+    "verdict": "supplier",
+    "why": "cidepiqc.com: trade and foreign direct investment services (investment attraction, export support, strategy): consulting, not a tech product",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "CivicServe",
+   "website": "https://www.civicserve.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: IEDC page: 'a purpose-built technology solution designed to centralize your economic development operations'. Its own site could not be read: robots.txt refuses our crawler on www.civicserve.com",
+   "read": {
+    "verdict": "vendor",
+    "why": "IEDC page: 'a purpose-built technology solution designed to centralize your economic development operations'. Its own site could not be read: robots.txt refuses our crawler on www.civicserve.com",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "CloudOffix",
+   "website": "https://www.cloudoffix.com",
+   "is_govtech": true,
+   "is_govtech_why": "reader: CloudOffix: AI-native business operations platform; the IEDC page and its site name tailored solutions for economic development agencies (business engagement, program management, impact tracking)",
+   "read": {
+    "verdict": "vendor",
+    "why": "CloudOffix: AI-native business operations platform; the IEDC page and its site name tailored solutions for economic development agencies (business engagement, program management, impact tracking)",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Cornerstone",
+   "website": "https://cornerstonechemco.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: cornerstonechemco.com redirects to Cornerstone Energy Park, an 800-acre industrial park and chemical maker in Waggaman LA marketing sites to tenants (IEDC page says the same): real estate/industry, not a tech vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "cornerstonechemco.com redirects to Cornerstone Energy Park, an 800-acre industrial park and chemical maker in Waggaman LA marketing sites to tenants (IEDC page says the same): real estate/industry, not a tech vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "DDG",
+   "website": "https://duplantisdesigngroup.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Duplantis Design Group: architecture, civil/coastal engineering, surveying and program management firm: engineering services",
+   "read": {
+    "verdict": "supplier",
+    "why": "Duplantis Design Group: architecture, civil/coastal engineering, surveying and program management firm: engineering services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Dealroom.co",
+   "website": "https://dealroom.co/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Dealroom: startup and ecosystem data platform; its site offers the 'Dealroom Ecosystem Platform ... to measure and grow your local tech ecosystem' with 100+ ecosystem partners, exhibited to economic developers at IEDC",
+   "read": {
+    "verdict": "vendor",
+    "why": "Dealroom: startup and ecosystem data platform; its site offers the 'Dealroom Ecosystem Platform ... to measure and grow your local tech ecosystem' with 100+ ecosystem partners, exhibited to economic developers at IEDC",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Economic Impact Catalyst",
+   "website": "https://www.economicimpactcatalyst.com"
+  },
+  {
+   "name": "Esri",
+   "website": "https://www.esri.com/en-us/industries/economic-development/overview"
+  },
+  {
+   "name": "ExecutivePulse",
+   "website": "http://www.executivepulse.com"
+  },
+  {
+   "name": "Findem:",
+   "website": "https://www.findem.ai/solutions/regional-talent",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Findem (findem.ai/solutions/regional-talent): 'Regional Workforce Development Platform', and the IEDC page offers regions an AI job board, talent network and people intelligence for workforce development: a software product",
+   "read": {
+    "verdict": "vendor",
+    "why": "Findem (findem.ai/solutions/regional-talent): 'Regional Workforce Development Platform', and the IEDC page offers regions an AI job board, talent network and people intelligence for workforce development: a software product",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Geographic Solutions",
+   "website": "https://www.geographicsolutions.com/"
+  },
   {
    "name": "GIS WebTech",
    "website": "https://www.linkedin.com/company/gis-webtech/"
@@ -26,6 +178,37 @@
    }
   },
   {
+   "name": "Homefield",
+   "website": "https://www.homefieldfund.com/",
+   "read": {
+    "verdict": "unsure",
+    "why": "two different stories in its own words: the IEDC page says it helps ecosystem builders launch and manage investment funds and invests 1% in each (fund services), while homefieldfund.com redirects to homefield.io, titled 'Impact reporting for entrepreneur programs', which renders no text to our reader; whether it sells a software product to public bodies is on neither page",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Impact Marketplace",
+   "website": "http://www.impactmarketplace.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: the IEDC page calls it a New Markets Tax Credit advisory firm guiding project sponsors to NMTC financing; its site is a deal platform for sponsors, CDEs and investors: finance advisory, not a government tech vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "the IEDC page calls it a New Markets Tax Credit advisory firm guiding project sponsors to NMTC financing; its site is a deal platform for sponsors, CDEs and investors: finance advisory, not a government tech vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "IMPLAN",
+   "website": "https://implan.com/"
+  },
+  {
+   "name": "Lightcast",
+   "website": "https://lightcast.io/"
+  },
+  {
    "name": "Localintel",
    "website": "https://www.localintel.com/"
   },
@@ -39,6 +222,58 @@
     "why": "split: reader vendor (domain of Localintel, econ-dev data and mapping SaaS); skeptic not_a_company (bare domain string per rule; real vendor Localintel behind it, rename rather than delete)",
     "by": "agent:reader+skeptic",
     "on": "2026-10-10"
+   }
+  },
+  {
+   "name": "New Majority Ventures",
+   "website": "https://www.newmajorityventures.net/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: founder accelerator: coaching, capital and programmes for founders from marginalized communities (newmajorityventures.net), run with economic development partners: services",
+   "read": {
+    "verdict": "supplier",
+    "why": "founder accelerator: coaching, capital and programmes for founders from marginalized communities (newmajorityventures.net), run with economic development partners: services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Open Rewards",
+   "website": "https://www.openrewards.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: openrewards.com: 'Your City's Shop Local Program', 'the fintech layer for cities'; a city or county launches the program (rewards app, branded cards, economic data): software sold to local government",
+   "read": {
+    "verdict": "vendor",
+    "why": "openrewards.com: 'Your City's Shop Local Program', 'the fintech layer for cities'; a city or county launches the program (rewards app, branded cards, economic data): software sold to local government",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "PDDG",
+   "website": "https://pddesign.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: pddesign.com: marketing communications agency (marketing, design, PR): agency services",
+   "read": {
+    "verdict": "supplier",
+    "why": "pddesign.com: marketing communications agency (marketing, design, PR): agency services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Placer.ai",
+   "website": "https://www.placer.ai/"
+  },
+  {
+   "name": "ResearchFDI",
+   "website": "https://researchfdi.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: researchfdi.com: international investment attraction agency, lead generation, consulting and training for economic development organizations: services",
+   "read": {
+    "verdict": "supplier",
+    "why": "researchfdi.com: international investment attraction agency, lead generation, consulting and training for economic development organizations: services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {
@@ -58,6 +293,42 @@
    }
   },
   {
+   "name": "Resonance",
+   "website": "https://resonanceco.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: resonanceco.com: place strategy and destination development consultancy for cities and developments: consulting",
+   "read": {
+    "verdict": "supplier",
+    "why": "resonanceco.com: place strategy and destination development consultancy for cities and developments: consulting",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Revby LLC",
+   "website": "https://revby.co/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: revby.co: implementation partner delivering small business technical assistance programmes (advising, coaching, workshops) for economic development organizations: services",
+   "read": {
+    "verdict": "supplier",
+    "why": "revby.co: implementation partner delivering small business technical assistance programmes (advising, coaching, workshops) for economic development organizations: services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Revelio Labs",
+   "website": "https://www.reveliolabs.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Revelio Labs: workforce intelligence data and the Revelio Terminal; the IEDC page says it provides governments and agencies labor market intelligence, and its site lists Government & Policy among buyers",
+   "read": {
+    "verdict": "vendor",
+    "why": "Revelio Labs: workforce intelligence data and the Revelio Terminal; the IEDC page says it provides governments and agencies labor market intelligence, and its site lists Government & Policy among buyers",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
    "name": "ROI Research on Investment",
    "website": "https://researchoninvestment.com/",
    "is_govtech": false,
@@ -67,6 +338,90 @@
     "why": "investment-attraction research consultancy for EDOs",
     "by": "agent:reader+skeptic",
     "on": "2026-10-10"
+   }
+  },
+  {
+   "name": "Rollie",
+   "website": "https://www.rolliejobs.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: rolliejobs.com: AI-powered community job boards and workforce intelligence; 'Who We Help' lists Governments, Economic Development, Workforce Development: software sold to public bodies",
+   "read": {
+    "verdict": "vendor",
+    "why": "rolliejobs.com: AI-powered community job boards and workforce intelligence; 'Who We Help' lists Governments, Economic Development, Workforce Development: software sold to public bodies",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Sitehunt",
+   "website": "https://sitehunt.io",
+   "is_govtech": true,
+   "is_govtech_why": "reader: sitehunt.io: AI-powered property database and RFI management platform for economic development professionals: software",
+   "read": {
+    "verdict": "vendor",
+    "why": "sitehunt.io: AI-powered property database and RFI management platform for economic development professionals: software",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "SourceLink",
+   "website": "https://www.joinsourcelink.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: IEDC page: technology built for economic and community development - CRM and shared CRM systems, Resource Navigator, community websites, up to statewide systems - plus consulting. Its own site could not be read: robots.txt on www.joinsourcelink.com did not answer (network error), twice",
+   "read": {
+    "verdict": "vendor",
+    "why": "IEDC page: technology built for economic and community development - CRM and shared CRM systems, Resource Navigator, community websites, up to statewide systems - plus consulting. Its own site could not be read: robots.txt on www.joinsourcelink.com did not answer (network error), twice",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "TPMA",
+   "website": "http://tpma-inc.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: TPMA Inc (tpma-inc.com): consulting firm for workforce, education and economic development strategy and evaluation: consulting",
+   "read": {
+    "verdict": "supplier",
+    "why": "TPMA Inc (tpma-inc.com): consulting firm for workforce, education and economic development strategy and evaluation: consulting",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "University of Oklahoma’s Economic Development Institute",
+   "website": "https://www.ou.edu/pacs/edi",
+   "is_govtech": false,
+   "is_govtech_why": "reader: OU's Economic Development Institute (ou.edu/pacs/edi): a professional certificate training programme for economic developers: a university programme",
+   "read": {
+    "verdict": "supplier",
+    "why": "OU's Economic Development Institute (ou.edu/pacs/edi): a professional certificate training programme for economic developers: a university programme",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Vibemap",
+   "website": "https://vibemap.com/",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Vibemap: subscription GeoAI platform (event calendars, business listings, interactive maps, digital passports) sold to destinations and downtown districts, per its site and the IEDC page: software",
+   "read": {
+    "verdict": "vendor",
+    "why": "Vibemap: subscription GeoAI platform (event calendars, business listings, interactive maps, digital passports) sold to destinations and downtown districts, per its site and the IEDC page: software",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Violet PR",
+   "website": "http://www.violetpr.com",
+   "is_govtech": false,
+   "is_govtech_why": "reader: violetpr.com: boutique public relations agency specializing in economic development: PR services",
+   "read": {
+    "verdict": "supplier",
+    "why": "violetpr.com: boutique public relations agency specializing in economic development: PR services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {
@@ -80,6 +435,10 @@
     "by": "agent:reader+skeptic",
     "on": "2026-10-10"
    }
+  },
+  {
+   "name": "ZoomGrants™",
+   "website": "https://www.zoomgrants.com/"
   }
  ],
  "why": "28% carry a corporate marker, 0% name a site section, 11% use the words a site names itself with - this reads as the association's own navigation rather than a floor",

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Robis Elections provides the AskED product suite, which includes an electronic poll book, a help desk management tool, an election asset tracking system, and an application for monitoring voting locations. The company describes the ePollbook as a tool to accurately process voters, the help desk module to manage issues quickly, the materials tracker to track complete history of election assets, and the universal remote app to monitor voting locations.",
+   "Robis Elections was established in 1991 and has built its business around solving Election Day issues on-site and off-site for election officials. The company states that the AskED product suite tracks and eliminates problems while showing what is happening at every voting location in real time. Robis Elections partners with jurisdictions across the United States, each with their own requirements, including transitions from precincts to vote centers."
+  ],
+  "quote": {
+   "text": "jurisdictions can track and eliminate problems while seeing exactly what\u2019s happening at every location in real-time.",
+   "url": "https://www.robiselections.com/company"
+  },
+  "sources": [
+   {
+    "url": "https://www.robiselections.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.robiselections.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.robiselections.com"
+   ],
+   [
+    "https://www.robiselections.com/company"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

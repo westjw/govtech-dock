@@ -227,12 +227,12 @@
  },
  {
   "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
   "name": "Member's Only Special Offer: Switchboard Live",
-  "verdict": "unsure",
-  "why": "split: reader vendor (Switchboard Live, cloud multistreaming platform; member offer); skeptic unsure (Promo page title, not exhibitor listing; Switchboard Live is generic multistreaming SaaS)",
-  "disputed": "vendor",
-  "by": "agent:reader",
-  "on": "2026-10-15"
+  "verdict": "not_a_company",
+  "why": "a link in NATOA's Members menu (member discount offer), not on the 2026 exhibitors or sponsors list; read 2026-12-16 by Claude and a second reader",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
  },
  {
   "file": "exhibitors_NATOA_2026.json",
@@ -321,5 +321,194 @@
   "why": "Bare domain; likely Tightrope Media Systems, re-harvest name",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "AI-Media",
+  "verdict": "vendor",
+  "why": "LEXI AI captioning and translation platform sold to government agencies (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "American Tower",
+  "verdict": "supplier",
+  "why": "Tower and communications real-estate owner (NATOA exhibitor blurb); infrastructure, not a tech product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "B&H Photo Video",
+  "verdict": "supplier",
+  "why": "Electronics and AV gear retailer (NATOA exhibitor blurb); a reseller",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Best Best & Krieger LLP",
+  "verdict": "supplier",
+  "why": "Law firm advising public agencies on telecom (NATOA exhibitor and sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Bloom Sluggett",
+  "verdict": "supplier",
+  "why": "Law firm (Mike Watza, counsel to Michigan municipalities on rights-of-way), NATOA sponsor page",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Bradley Werner",
+  "verdict": "supplier",
+  "why": "Law firm representing local governments on cable and rights-of-way (NATOA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Comcast Cable",
+  "verdict": "supplier",
+  "why": "Residential cable/internet provider (NATOA sponsor blurb); the franchisee, not a gov product vendor",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "CTC Technology & Energy",
+  "verdict": "supplier",
+  "why": "Communications engineering consulting firm (NATOA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "ENCO",
+  "verdict": "vendor",
+  "why": "Automated captioning (enCaption) and playout software for municipalities and broadcasters (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Epiphan Video",
+  "verdict": "vendor",
+  "why": "Video encoders with cloud management (Edge, Unify); site has Government and Courts solutions (epiphan.com; NATOA exhibitor)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Federal Communications Commission",
+  "verdict": "agency",
+  "why": "Federal Communications Commission, a federal agency (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "GFiber",
+  "verdict": "supplier",
+  "why": "Fiber internet service provider (NATOA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Keller and Heckman",
+  "verdict": "supplier",
+  "why": "Regulatory law firm with a communications practice (NATOA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Key Code Media",
+  "verdict": "supplier",
+  "why": "AV and broadcast systems integrator (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Link Electronics",
+  "verdict": "vendor",
+  "why": "Closed-caption encoders and ACE automated captioning engine for government broadcasters (NATOA blurb; linkelectronics.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Municipal Captioning Inc.",
+  "verdict": "supplier",
+  "why": "Advice, resale and integration of captioning/accessibility tech for PEG channels (NATOA blurb, municipalcaptioning.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Ooma/2600Hz",
+  "verdict": "vendor",
+  "why": "Cloud VoIP/UCaaS platform (Kazoo) and AirDial fire/life-safety lines with device manager (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "TelVue Corporation",
+  "verdict": "vendor",
+  "why": "Broadcast servers, streaming and captioning for government/community channels (NATOA exhibitor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Utah Scientific",
+  "verdict": "supplier",
+  "why": "Broadcast video routing and master-control hardware maker for M&E (NATOA blurb; utahscientific.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Wilson Williams Fellman Dittman",
+  "verdict": "supplier",
+  "why": "Colorado law firm for telecom and local-government law (NATOA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NATOA_2026.json",
+  "event": "NATOA 2026",
+  "name": "Wireless Infrastructure Association",
+  "verdict": "supplier",
+  "why": "Wireless Infrastructure Association, a trade body (workforce programs), NATOA sponsor",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
  }
 ]

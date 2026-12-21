@@ -19,6 +19,15 @@
    "url": "http://www.muellerwaterproducts.com/press-releases/mueller-water-products-participate-baird-2026-global-industrial-conference"
   },
   {
+   "date": "2026-11-01",
+   "date_source": "index-text",
+   "first_seen": "2026-11-10",
+   "headline": "Mueller Water Products is providing notice of a recent data security incident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.muellerwaterproducts.com/news/mueller-water-products-providing-notice-recent-data-security-incident"
+  },
+  {
    "date": "2026-10-23",
    "date_source": "index-text",
    "first_seen": "2026-11-04",
@@ -48,11 +57,11 @@
   {
    "date": "2026-09-21",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Mueller Water Products is providing notice of a recent data security incident",
+   "first_seen": "2026-12-07",
+   "headline": "Solution breathes new life into worn-out hydrants",
    "kind": "press",
    "kind_rule": null,
-   "url": "http://www.muellerwaterproducts.com/news/mueller-water-products-providing-notice-recent-data-security-incident"
+   "url": "http://www.muellerwaterproducts.com/news/solution-breathes-new-life-worn-out-hydrants"
   },
   {
    "date": "2026-09-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.muellerwaterproducts.com/news/new-pressure-verification-tool-improves-pipeline-safety"
-  },
-  {
-   "date": "2026-08-01",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Understanding Butterfly Valves in Data Center Cooling Applications",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.muellerwaterproducts.com/news/understanding-butterfly-valves-data-center-cooling-applications-0"
   }
  ],
  "profile": {

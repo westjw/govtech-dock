@@ -279,5 +279,21 @@
   "why": "acedes.org is a Colombian consulting association; link to a WasteExpo exhibitor unconfirmed",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_WasteExpo_2027.json",
+  "name": "Battery Network, The",
+  "verdict": "supplier",
+  "why": "battery collection and recycling service, not a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_WasteExpo_2027.json",
+  "name": "BEICAD Plasma Molecular Disintegrator",
+  "verdict": "supplier",
+  "why": "plasma waste-disintegration equipment, treatment hardware rather than a software or data product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

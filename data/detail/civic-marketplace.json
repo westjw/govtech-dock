@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How residents are using AI to interact with their local governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/how-residents-are-using-ai-to-interact-with-their-local-governments"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "How a Texas municipality built a data-driven roadmap to strengthen its P-Card program with Calyptus Consulting Group",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/texas-municipality-strengthens-p-card-program-with-calyptus"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Answer on time. Get seen first.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/responsive-supplier-badge"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Getting quotes just got easier",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/whats-new-getting-quotes-just-got-easier"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "When the applicant is an AI agent: identifying and authorizing AI agents in government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/when-the-applicant-is-an-ai-agent-identifying-and-authorizing-ai-agents-in-government"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "How two cities made their websites work for every resident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/how-two-cities-made-their-websites-work-for-every-resident"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -13,7 +67,7 @@
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "How Coastal Carolina University Is Using Word Wizards to Deliver Accessible STEM Course Materials Before Semester Launch",
+   "headline": "How Coastal Carolina University Is using Word Wizards to deliver accessible STEM course materials before semester launch",
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-coastal-carolina-university-is-using-word-wizards-to-deliver-accessible-stem-course-materials-before-semester-launch"
@@ -49,64 +103,10 @@
    "date": "2026-10-30",
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
-   "headline": "New for Agencies: 7 Updates to Help You Find and Buy What You Need, Faster",
+   "headline": "New for Agencies: 7 updates to help you find and buy what you need, faster",
    "kind": "product",
-   "kind_rule": "Updates",
+   "kind_rule": "updates",
    "url": "https://civicmarketplace.com/news/new-for-agencies-7-updates-to-help-you-find-and-buy-what-you-need-faster"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Make It Easy to Say Yes: Takeaways from TXShare Office Hours Session 3 Winning Your First Cooperative Quote",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/make-it-easy-to-say-yes-takeaways-from-txshare-office-hours-session-3-winning-your-first-cooperative-quote"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How Prince William County Handled Nearly 40,000 Resident Conversations With AI in Its First Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/how-prince-william-county-handled-nearly-40-000-resident-conversations-with-ai-in-its-first-year"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "What AI means to municipal procurement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/what-ai-means-to-municipal-procurement"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Stand Out To Government Buyers: Takeaways From The TXShare Office Hours Session",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/stand-out-to-government-buyers-takeaways-from-the-txshare-office-hours-session"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Civic Marketplace Connectors Bring Local Government Procurement Into Claude, ChatGPT, and Copilot",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/civic-marketplace-connectors-bring-local-government-procurement-into-claude-chatgpt-and-copilot"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "TXShare Supplier Series: Cooperative Purchasing 101",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/txshare-supplier-series-cooperative-purchasing-101"
   }
  ],
  "profile": {

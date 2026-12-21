@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2021-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Piper Networks Receives World\u2019s First SIL-4 Safety Certification for Ultra Wideband Train Control System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pipernetworks.com/blog/2021/08/31/piper-networks-receives-worlds-first-sil-4-safety-certification-for-ultra-wideband-train-control-system/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Piper Networks is a rail engineering solutions provider and systems integrator working in transportation technologies. Five primary product lines cover Vital Train Positioning, Maintenance of Way (MOW) Protection, Automatic Train Protection (ATP), Grade Crossing Safety, and Passenger Information Display Systems (PIDS). Those systems combine real-time location technologies including UWB, BLE, GPS-RTK, LTE, RFID, HD cameras and LiDAR.",

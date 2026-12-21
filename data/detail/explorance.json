@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Teaching Effectiveness & Student Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/centralized-vs-decentralized-surveys-higher-education"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Explorance Blue 9.9: More Connected, with Clearer Insights and Easier Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/explorance-blue-99-more-connected-clearer-insights"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "Student Response Rates and Engagement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/how-to-raise-course-evaluation-response-rates"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-26",
+   "headline": "Student Response Rates and Engagement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/psychological-safety-in-student-feedback"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/news/transforming-manual-course-evaluations-at-prism-career-institute-with-explorance-blue"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Learning Measurement and Skills",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/blog/explorance-metrics-that-matter-10-0-prove-your-training-is-closing-the-skills-gap"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Learning Measurement and Skills",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/blog/beyond-training-a-new-framework-for-connecting-skills-to-business-impact"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Explorance Blue 9.8: Built Around Customer Needs, Designed for Better Feedback",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/blog/explorance-blue-9-8-built-around-customer-needs-designed-for-better-feedback"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Creating a Future-Ready Evaluation Process at South Texas College of Law Houston with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/creating-a-future-ready-evaluation-process-at-south-texas-college-of-law-houston-with-explorance-blue"
   }
  ],
  "profile": {

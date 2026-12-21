@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Causeway one.network is a platform that road agencies, utilities, and contractors use to communicate right of way disruptions. The Traffic Management tool helps road agencies and contractors plan, coordinate and communicate right of way interventions, from work zones to sporting events, through a collaborative map-based interface. The platform lets agencies curate road event data, maintain work zone data feeds, and integrate with navigation apps such as Google Maps, Apple Maps, Waze, TomTom and Here.",
+   "A Plan Share module streamlines permit management for the supply chain and the public with map-based experiences and dashboards. The company connects road operators, contractors, utility companies, traffic management specialists and the public to improve safety and keep traffic moving."
+  ],
+  "quote": {
+   "text": "One platform to plan, monitor, communicate and analyse traffic disruptions.",
+   "url": "https://one.network/"
+  },
+  "sources": [
+   {
+    "url": "https://one.network/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://us.one.network/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://us.one.network/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://one.network/",
+    "https://us.one.network/product"
+   ],
+   [
+    "https://us.one.network/product",
+    "https://us.one.network/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Fund a Short-Term Rental Program Responsibly",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/how-to-fund-a-short-term-rental-program-responsibly"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "5 Ways Municipal Software Can Help Stretch Your Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/5-ways-municipal-software-can-help-stretch-your-budget"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Reactive vs. Preventive Maintenance for Municipal Facilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/reactive-vs-preventive-maintenance-for-municipal-facilities"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "Is Your Municipal Fleet Ready for Winter?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/is-your-municipal-fleet-ready-for-winter"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cloudpermit.com/blog/why-permitting-capacity-matters-for-housing-growth"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "Small Municipalities Should Think Bigger",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/small-municipalities-should-think-bigger-about-technology"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Numbers Every Municipal Leader Should Be Watching",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/the-numbers-every-municipal-leader-should-be-watching"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Technology Improves Workflows for Building & Code Staff",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/how-technology-improves-workflows-for-building-and-code-staff"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Hidden Costs of Outdated Municipal Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/the-hidden-costs-of-outdated-municipal-software"
   }
  ],
  "profile": {

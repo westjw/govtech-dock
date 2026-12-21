@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "What I Learned About Leadership from the CEOs of Republic Services and Casella",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everestlabs.ai/blog/leadership-lessons-republic-services-casella"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -46,6 +55,15 @@
    "url": "https://www.everestlabs.ai/blog/why-2026-could-be-the-chatgpt-moment-for-the-industrial-world"
   },
   {
+   "date": "2026-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Predictive Maintenance in MRFs: How AI Prevents Costly Downtime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everestlabs.ai/blog/predictive-maintenance-in-mrfs-how-ai-prevents-costly-downtime"
+  },
+  {
    "date": "2026-10-12",
    "date_source": "index-text",
    "first_seen": "2026-11-03",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everestlabs.ai/news/everestlabs-adds-ai-agent-to-its-mrf-robotics-offerings"
-  },
-  {
-   "date": "2026-05-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Downtime: The Silent Cost Draining Your MRF Revenue Every Single Day",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everestlabs.ai/blog/downtime-the-silent-cost-draining-your-mrf-revenue-every-single-day"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "4 Things AI Can Do For Recycling Plants That You Might Not Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everestlabs.ai/blog/4-things-ai-can-do-for-recycling-plants-that-you-might-not-know"
   }
  ],
  "profile": {

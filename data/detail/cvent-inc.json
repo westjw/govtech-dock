@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://www.cvent.com/en/blog/insights/cvent-transient-insider-2027-rfp-season-insights"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Cvent markets a platform for education institutions to run orientations, professional development sessions, and alumni weekends on one system. The education offering includes branded event websites, built-in AI for event creation, day-of check-in and badging, automated payment processing, and analytics with surveys and dashboards. It also covers security and integration features, including encrypted attendee data and VPAT-verified accessibility for event features.",
+   "Beyond education, Cvent sells a broader suite of event marketing and management products covering venue sourcing, registration, onsite check-in, and post-event reporting. These products serve event professionals, marketers, and hospitality teams who run in-person, virtual, and hybrid events of varying scale."
+  ],
+  "quote": {
+   "text": "From orientations and professional development to alumni weekends, run every event on one platform.",
+   "url": "https://www.cvent.com/en/event-marketing-management/education-solutions"
+  },
+  "sources": [
+   {
+    "url": "https://www.cvent.com/en/event-marketing-management/education-solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cvent.com/en/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cvent.com/en/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cvent.com/en/platform/planners",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cvent.com/en/event-marketing-management/education-solutions"
+   ],
+   [
+    "https://www.cvent.com/en/products",
+    "https://www.cvent.com/en/platform"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

@@ -91,6 +91,15 @@
    "url": "https://pratus.disastertech.com/blog/qa-with-intern-shagun-sengupta"
   },
   {
+   "date": "2021-07-06",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Disaster Tech Announces the Appointment of Carolyn Parent as New Board Member",
+   "kind": "product",
+   "kind_rule": "Announces the",
+   "url": "https://pratus.disastertech.com/blog/disaster-tech-announces-the-appointment-of-carolyn-parent-as-new-board-member"
+  },
+  {
    "date": "2021-03-25",
    "date_source": "time",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pratus.disastertech.com/blog/pratus-and-fathom-better-together-for-operational-readiness"
-  },
-  {
-   "date": "2021-03-25",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Industry Leader Angela Barrow Joins PRATUS\u00ae as Senior Advisor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pratus.disastertech.com/blog/industry-leader-angela-barrow-joins-pratus-as-senior-advisor"
   }
  ],
  "profile": {

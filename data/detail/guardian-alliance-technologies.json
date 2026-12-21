@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Candidates Are Still Out There",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2026/12/01/the-candidates-are-still-out-there/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Campus Security Starts With Who You Hire",
+   "kind": "leadership",
+   "kind_rule": "Hire",
+   "url": "https://guardianalliancetechnologies.com/2026/11/30/campus-security-starts-with-who-you-hire/"
+  },
+  {
+   "date": "2026-08-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Philadelphia Inquirer Features Guardian\u2019s Work With the Philadelphia Police Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2026/08/16/philadelphia-inquirer-features-guardians-work-with-the-philadelphia-police-department/"
+  },
+  {
+   "date": "2024-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Delaware Association of Chiefs of Police Announces Statewide Recruitment and Retention Initiative",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2024/08/01/the-delaware-association-of-chiefs-of-police-announces-statewide-recruitment-and-retention-initiative/"
+  },
+  {
+   "date": "2023-06-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guardian Alliance Technologies and All-Star Talent Forge Groundbreaking Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2023/06/22/guardian-alliance-technologies-and-all-star-talent-forge-groundbreaking-partnership/"
+  },
+  {
+   "date": "2023-02-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guardian Alliance Technologies, Inc. Welcomes David Green to Advisory Board",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://guardianalliancetechnologies.com/2023/02/16/guardian-alliance-technologies-inc-welcomes-david-green-to-advisory-board/"
+  },
+  {
+   "date": "2022-07-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National Association of Women Law Enforcement Executives (NAWLEE) and Guardian Alliance Technologies Announce Strategic Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2022/07/28/national-association-of-women-law-enforcement-executives-nawlee-and-guardian-alliance-technologies-announce-strategic-partnership/"
+  },
+  {
+   "date": "2022-06-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guardian Alliance Technologies Announces The Addition Of More Than 80 New Agencies So Far In 2022",
+   "kind": "product",
+   "kind_rule": "Announces The",
+   "url": "https://guardianalliancetechnologies.com/2022/06/07/guardian-alliance-technologies-announces-the-addition-of-more-than-80-new-agencies-so-far-in-2022/"
+  },
+  {
+   "date": "2022-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guardian Alliance Technologies Announces Miller Mendel Patent Invalidated By Federal Judge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2022/04/22/guardian-alliance-technologies-announces-miller-mendel-patent-invalidated-by-federal-judge/"
+  },
+  {
+   "date": "2021-11-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Guardian Makes Access To National Decertification Index A Standard Part Of Powerful Free Triage Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guardianalliancetechnologies.com/2021/11/17/guardian-adds-access-to-national-decertification-index-a-standard-part-of-powerful-free-triage-center/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Guardian Alliance Technologies sells background investigation software built for law enforcement agencies, fire departments and other public safety agencies. The company describes it as an end-to-end background investigation solution that gives agencies a way to pre-screen, investigate and approve applicants. It is sold on monthly and annual plans. The site says over 1,500 agencies nationwide use it.",

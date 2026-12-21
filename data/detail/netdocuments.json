@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Your clients check invoices with AI. Now your firm can, too.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netdocuments.com/blog/your-clients-check-invoices-with-ai-now-your-firm-can-too/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Context lives here: the 2027 Legal Tech Trends Report is live",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netdocuments.com/blog/context-lives-here-the-2027-legal-tech-trends-report-is-live/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "time",
    "first_seen": "2026-11-16",
@@ -17,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.netdocuments.com/blog/inspire-emea-2026-scaling-the-value-of-legal-ai/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "Claude for Legal and NetDocuments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netdocuments.com/blog/claude-for-legal-and-netdocuments/"
   },
   {
    "date": "2026-10-23",
@@ -80,33 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.netdocuments.com/blog/openai-for-law-better-legal-ai-starts-with-better-context/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Context is centre stage: Key takeaways from ALPMA 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netdocuments.com/blog/context-is-centre-stage-key-takeaways-from-alpma-2026/"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Context Changes Everything: What Legal Tech\u2019s Biggest Week Taught Us About AI\u2019s Next Chapter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netdocuments.com/blog/context-changes-everything-legal-ais-next-chapter/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "NetDocuments Expands Its MCP Ecosystem \u2014 Giving Every AI Tool Better Legal Context",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netdocuments.com/blog/netdocuments-expands-mcp-ecosystem-legal-ai-context/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "NetDocuments offers a cloud-native document management system built for law firms and in-house legal teams. The platform also serves public sector organizations, helping them manage documents more efficiently and enhance transparency. The system includes document and knowledge management, collaboration tools, and legal AI-powered automated workflows.",
+   "Core features include cloud document management with version control, search, and collaboration on documents from anywhere. The platform connects with over 150 other technologies including Microsoft 365, DocuSign, and practice management systems. It also offers email management that automatically files emails and attachments into the right matter or project."
+  ],
+  "quote": {
+   "text": "Manage documents more efficiently and enhance transparency to better serve the public interest.",
+   "url": "https://www.netdocuments.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.netdocuments.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/legal-ai-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/document-knowledge-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/email-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.netdocuments.com"
+   ],
+   [
+    "https://www.netdocuments.com/solutions/document-knowledge-management/",
+    "https://www.netdocuments.com",
+    "https://www.netdocuments.com/solutions/email-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

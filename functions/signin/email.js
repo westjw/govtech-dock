@@ -38,6 +38,17 @@
  * on the same personal keys: the second write is refused, nothing is sent
  * for it, and the page says the email may be on its way already.
  *
+ * THE DAILY NUMBER IS THE OWNER'S TO SET: SIGNIN_MAILS_PER_DAY, a plain
+ * Pages variable, replaces ALL_PER_DAY when it is a number above zero. 60
+ * fits Resend's free 100 a day; on a paid plan with no daily cap it goes up
+ * (DEPLOY.md §3a says to what, and why Workers Paid comes first: every
+ * sign-in spends three KV writes, and the free plan has 1,000 a day).
+ *
+ * THE BOT CHECK COMES FIRST (functions/_turnstile.js, owner 2026-12-11), once
+ * both of its values are set: after the address is read and before any
+ * allowance is, so a request it refuses reads and spends nothing, and sends
+ * nothing. Off, this endpoint is exactly what it was.
+ *
  * Anyone may sign in, so this answers honestly: there is no account whose
  * existence the reply could give away.
  */
@@ -45,6 +56,7 @@ import { sameSitePath } from "../_to.js";
 import { send, shell, button, callerNet, FONT, SITE, NAME } from "../_mail.js";
 import { validEmail } from "../_address.js";
 import { GOOGLE } from "../_gate.js";
+import { siteKey, checkHuman } from "../_turnstile.js";
 import { configured, fromOurPage, seal, codeFor, showCode, random, sha256u, now, setCookie,
          PENDING, LINK_MINUTES } from "../_session.js";
 import { signinForm, messagePage, redirect, backToSignin } from "../_signin_page.js";
@@ -113,12 +125,15 @@ export async function onRequestPost({ request, env }) {
   try { form = await request.formData(); } catch { form = null; }
   const field = (k) => { const v = form && form.get(k); return typeof v === "string" ? v : ""; };
   const to = sameSitePath(field("to"), url.origin);
+  // every page this answers with is the sign-in form again, with the bot
+  // check's widget when it is on, so the person can press the button again
+  const turnstile = siteKey(env);
+  const again = (email, status, message) => signinForm(to, { email, status, message, turnstile });
   const typed = field("email").slice(0, 254);
   const email = validEmail(typed);
-  if (!email) {
-    return signinForm(to, { email: typed, status: 400,
-      message: "That does not look like an email address. Check it and try again." });
-  }
+  if (!email) return again(typed, 400, "That does not look like an email address. Check it and try again.");
+  const human = await checkHuman(request, env, form);
+  if (human) return again(email, human.status, human.message);
   const all = Number(env.SIGNIN_MAILS_PER_DAY) > 0 ? Number(env.SIGNIN_MAILS_PER_DAY) : ALL_PER_DAY;
   const caps = [
     ["all", `cap:signin-all:${day()}`, all],
@@ -130,13 +145,12 @@ export async function onRequestPost({ request, env }) {
   const link = `${SITE}/signin/link?t=${await seal(env, "link", pending)}`;
   const letter = mail(link, await codeFor(env, pending));
   const cookie = setCookie(PENDING, await seal(env, "pending", pending), LINK_MINUTES * 60);
-  const busy = () => signinForm(to, { email, status: 503,
-    message: `Email sign-in is busy just now. Try again in a minute${orGoogle(GOOGLE)}.` });
+  const busy = () => again(email, 503, `Email sign-in is busy just now. Try again in a minute${orGoogle(GOOGLE)}.`);
   const counts = [];
   try {
     for (const [why, k, cap] of caps) {
       const n = Number.parseInt(await env.ALERTS.get(k), 10) || 0;
-      if (n >= cap) return signinForm(to, { email, status: 429, message: REFUSED[why](GOOGLE) });
+      if (n >= cap) return again(email, 429, REFUSED[why](GOOGLE));
       counts.push([why, k, n]);
     }
   } catch { return busy(); }
@@ -157,15 +171,14 @@ export async function onRequestPost({ request, env }) {
     try {
       await env.ALERTS.put(k, String(n + 1), ttl);
     } catch {
-      return signinForm(to, { email, status: 429,
-        message: "If you just asked, the email is on its way: check your inbox. Otherwise try again in a minute." });
+      return again(email, 429,
+        "If you just asked, the email is on its way: check your inbox. Otherwise try again in a minute.");
     }
   }
   let sent = false;
   try { sent = await send(env, email, ...letter); } catch { sent = false; }
   if (!sent) {
-    return signinForm(to, { email, status: 502,
-      message: "We could not send the email just now. Try again in a minute." });
+    return again(email, 502, "We could not send the email just now. Try again in a minute.");
   }
   // ON TO A GET PAGE, so a reload never sends the form (and the email) again
   return redirect("/signin/check", [["Set-Cookie", cookie]]);

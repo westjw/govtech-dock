@@ -1,22 +1,22 @@
 {
  "news": [
   {
-   "date": "2026-09-29",
-   "date_source": "time",
-   "first_seen": "2026-10-09",
-   "headline": "Releases Company news, straight from Neara.",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://neara.com/newsroom/press-releases"
-  },
-  {
-   "date": "2026-09-10",
+   "date": "2026-11-12",
    "date_source": "time",
    "first_seen": "2026-10-09",
    "headline": "Thought Leadership Perspectives on the grid under pressure.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://neara.com/newsroom/thought-leadership"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "time",
+   "first_seen": "2026-10-09",
+   "headline": "Releases Company news, straight from Neara.",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://neara.com/newsroom/press-releases"
   },
   {
    "date": "2026-02-10",

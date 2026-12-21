@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Chevin Fleet Solutions named Fleet News Fleet Recommended for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chevinfleet.com/en-us/blog/chevin-fleet-solutions-named-fleet-news-fleet-recommended-for-2027/"
+  },
+  {
    "date": "2026-11-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chevinfleet.com/en-us/blog/chevin-fleet-solutions-to-exhibit-at-government-fleet-expo-conference-2026/"
-  },
-  {
-   "date": "2026-02-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Chevin Fleet Solutions to Exhibit at EUFMC 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.chevinfleet.com/en-us/blog/chevin-fleet-solutions-to-exhibit-at-eufmc-2026/"
   }
  ],
  "profile": {

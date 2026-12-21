@@ -1,0 +1,70 @@
+{
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Managing the Transition to Post-Quantum Cryptography at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.telos.com/blog/2026/12/09/managing-the-transition-to-post-quantum-cryptography-at-scale/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Meet FedRAMP 20x and Rev. 5 Requirements Under the 2026 Consolidated Rules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.telos.com/blog/2026/12/01/how-to-meet-fedramp-20x-and-rev-5-requirements-under-the-2026-consolidated-rules/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Getting TSA PreCheck Before the Holiday Travel Rush",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.telos.com/blog/2026/11/16/tsa-precheck-holiday-travel-guide/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What\u2019s New in Xacta 3.1.1: Faster Compliance Automation, Better Risk Visibility, and Centralized Remediation Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.telos.com/blog/2026/10/20/whats-new-in-xacta-3-1-1-faster-compliance-automation-better-risk-visibility-and-centralized-remediation-management/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Telos Corporation offers security solutions including Xacta, a cyber risk management and compliance tool used to manage assessment and authorization processes.",
+   "Telos supplies secure networks, secure mobility, and cloud security services, including message handling systems for mission-critical communications. The company provides digital identity and access services, including fingerprint submission channeling, airport employee vetting, Census enumerator screening, and TSA PreCheck enrollment support. Xacta is positioned as a cyber risk management and compliance solution used across a range of federal agencies to meet frameworks such as the NIST Risk Management Framework and FedRAMP."
+  ],
+  "quote": {
+   "text": "Telos is an authorized provider of TSA PreCheck\u00ae enrollment services for travelers.",
+   "url": "https://telos.com"
+  },
+  "sources": [
+   {
+    "url": "https://telos.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.telos.com/solutions/federal-government/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://telos.com"
+   ],
+   [
+    "https://www.telos.com/solutions/federal-government/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

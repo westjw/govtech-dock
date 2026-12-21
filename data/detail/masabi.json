@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Masabi\u2019s 2026 In Review: Making Transit Easier To Ride at More Agencies Than Ever",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.masabi.com/news/masabis-2026-in-review-making-transit-easier-to-ride-at-more-agencies-than-ever/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Masabi Powering Journeys: A Brand Evolution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.masabi.com/news/masabi-powering-journeys-a-brand-evolution/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "time",
+   "first_seen": "2026-11-30",
+   "headline": "IndyGo Launches Open Payments Across Indianapolis Network, Powered by Masabi",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.masabi.com/news/indygo-launches-open-payments-across-indianapolis-network-powered-by-masabi/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "time",
    "first_seen": "2026-11-17",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.masabi.com/blog/start-small-deliver-fast-mobile-first-approach-to-regional-fare-collection-for-uk-bus-franchises"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Start small, deliver fast: Mobile-First Approach to Regional Fare Collection for UK Bus Franchises",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.masabi.com/news/start-small-deliver-fast-mobile-first-approach-to-regional-fare-collection-for-uk-bus-franchises/"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Total Cost of Ownership Analysis: SaaS Platforms vs Bespoke Design-Build Fare Collection Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.masabi.com/resources/total-cost-of-ownership-analysis-saas-platforms-vs-bespoke-design-build-fare-collection-systems/"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Reducing Cash Onboard Public Transit: Balancing Equity and Efficiency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.masabi.com/resources/reducing-cash-onboard-public-transit/"
   }
  ],
  "profile": {

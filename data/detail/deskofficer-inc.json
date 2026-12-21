@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DeskOfficer answers an agency's non-emergency and administrative phone lines using a natural voice, following rules the agency writes itself. It answers routine front desk questions such as records requests, office hours and report guidance, and routes callers to the right department when needed. On non-emergency lines it resolves parking, noise and general information calls and logs non-urgent reports for patrol review.",
+   "Calls needing judgment, discretion or authority, such as officer complaints or custody status requests, are transferred to staff with full context attached."
+  ],
+  "quote": {
+   "text": "Every call answered.",
+   "url": "https://deskofficer.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://deskofficer.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deskofficer.ai/solutions/front-desk-call-support",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deskofficer.ai/solutions/non-emergency-call-handling",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deskofficer.ai/solutions/jail-call-handling",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://deskofficer.ai/",
+    "https://deskofficer.ai/solutions/front-desk-call-support",
+    "https://deskofficer.ai/solutions/non-emergency-call-handling"
+   ],
+   [
+    "https://deskofficer.ai/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

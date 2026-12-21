@@ -1,8 +1,35 @@
 {
  "news": [
   {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Transit payment providers are not all equal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://littlepay.com/resource-hub/blog/articles/transit-payment-providers-are-not-all-equal/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-11-26",
+   "headline": "Discovery Days 2026: One day to every day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://littlepay.com/resource-hub/blog/articles/discovery-days-2026-one-day-to-every-day/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "What we heard at Transport Ticketing North America 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://littlepay.com/resource-hub/blog/articles/what-we-heard-at-transport-ticketing-north-america-2026/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Littlepay\u2019s eCommerce Platform Helps Charlotte Area Transit System to Modernize Mobile Ticketing",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Awards for Littlepay\u2019s payment innovations",
    "kind": "press",
@@ -19,8 +46,8 @@
    "url": "https://littlepay.com/resource-hub/blog/articles/awards-for-littlepays-payment-innovations/"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date": "2026-11-16",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Washington\u2019s Tap. Ride. Go. story: beyond the fare gate",
    "kind": "press",
@@ -28,8 +55,8 @@
    "url": "https://littlepay.com/resource-hub/blog/articles/washingtons-tap-ride-go-story-beyond-the-fare-gate/"
   },
   {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
+   "date": "2026-11-11",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Stagecoach selects Littlepay as payments partner",
    "kind": "contract",
@@ -37,8 +64,8 @@
    "url": "https://littlepay.com/resource-hub/blog/articles/stagecoach-selects-littlepay-as-payments-partner/"
   },
   {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
+   "date": "2026-10-05",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "TCF 2026: Littlepay\u2019s Project Coral update and the next steps for connected travel",
    "kind": "product",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://littlepay.com/resource-hub/blog/articles/littlepay-and-modeshift-establish-reusable-model-for-deploying-open-loop-transit-payments-across-europe/"
-  },
-  {
-   "date": "2026-07-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Andy Burnham\u2019s government could mean for UK transport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://littlepay.com/resource-hub/blog/articles/what-andy-burnhams-government-could-mean-for-uk-transport/"
-  },
-  {
-   "date": "2026-04-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Littlepay selected for Project Coral, a landmark DfT-funded national programme enabling contactless travel across multiple operators",
-   "kind": "contract",
-   "kind_rule": "selected for",
-   "url": "https://littlepay.com/resource-hub/blog/articles/littlepay-selected-for-landmark-dft-funded-national-programme/"
-  },
-  {
-   "date": "2026-04-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Is a PSP? The Complete Guide to Payment Service Providers in Transit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://littlepay.com/resource-hub/blog/articles/what-is-a-psp-the-complete-guide-to-payment-service-providers-in-transit/"
   }
  ],
  "profile": {

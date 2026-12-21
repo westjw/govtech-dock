@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "PBC Launches \u2018Green To The Scene\u2019",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://appinfoinc.com/news_link/pbc-launches-green-to-the-scene/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How a Connected Emergency Vehicle Preemption System Works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://appinfoinc.com/how-preemption-system-works/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "94% of Transportation Professionals Expect AI to Play Major Role in Traffic Signal Timing Within Five Years, Applied Information Survey Finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://appinfoinc.com/94-of-transportation-professionals-expect-ai-to-play-major-role-in-traffic-signal-timing-within-five-years-applied-information-survey-finds/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI expected to run traffic signal timing, survey of 500 finds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://appinfoinc.com/news_link/ai-expected-to-run-traffic-signal-timing-survey-of-500-finds/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "MassDOT has installed 90 wrong-way driving detection systems since June",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://appinfoinc.com/news_link/massdot-has-installed-90-wrong-way-driving-detection-systems-since-june/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Applied Information\u2019s Glance\u00ae C-V2X RSU OmniAir Certification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://appinfoinc.com/applied-informations-glance-c-v2x-rsu-omniair-certification/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Applied Information Launches Transportation Industry Survey on the Future of Traffic Operations",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://appinfoinc.com/transportation-industry-survey-future-traffic-operations/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Applied Information makes traffic technology that turns intersections, school zones and connected vehicles into one real-time system. The customers are cities, which manage their traffic and ITS assets through a web-based application called Glance.",

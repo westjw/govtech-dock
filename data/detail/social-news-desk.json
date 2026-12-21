@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "How Newsrooms Handle Corrections on Social Media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/how-newsrooms-handle-corrections-on-social-media/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "One Story Card, Every Station\u2019s Logo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/one-story-card-every-stations-logo/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Run Your Newsroom Social Desk Like A Beat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/run-your-newsroom-social-desk-like-a-beat/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Year-End Social Media Review for Newsrooms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/year-end-social-media-review-for-newsrooms/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socialnewsdesk.com/blog/new-look-new-features-snds-mobile-site-gets-an-upgrade/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How AI Workflows Help Newsrooms Scale Publishing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/how-ai-workflows-help-newsrooms-scale-publishing/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "How WFMZ-TV / 69NEWS Publishes Breaking News Faster with Social News Desk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/how-wfmz-tv-69news-publishes-breaking-news-faster-with-social-news-desk/"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Election Season Social Coverage: A Pre-Midterm Workflow Stress Test",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/election-season-social-coverage-a-pre-midterm-workflow-stress-test/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Social Search Is Changing News Discovery: What It Means for Newsrooms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/social-search-is-changing-news-discovery-what-it-means-for-newsrooms/"
   }
  ],
  "profile": {

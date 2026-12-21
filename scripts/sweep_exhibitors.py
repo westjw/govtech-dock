@@ -57,6 +57,7 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import ats                                              # noqa: E402
+import privacy                                          # noqa: E402
 
 # ANCHORED. A substring match here deletes real companies: "register" would
 # take out Registration Systems, "contact" would take out Contact Technologies.
@@ -231,6 +232,12 @@ def looks_like_a_name(s: str, host: str | None = None) -> bool:
     # capture files - and caught a second time when this very comment quoted
     # two of them as examples.
     if "@" in s and re.search(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}", s):
+        return False
+    # NOR A NAME WITH A PHONE NUMBER IN IT (whole-scrub review, 2026-12-17): "<a sign
+    # company> (602) 555-0187" off an exhibitor list reached the reads trail, the staged
+    # floor and suppliers.json, all tracked. The name is not cut down to its words: which
+    # of them are the company's is a guess.
+    if privacy.phone_in(s):
         return False
     # A name has letters. A price, a booth number and a date do not qualify.
     if not re.search(r"[A-Za-z]{2}", s):
@@ -708,11 +715,18 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     one a reader judged comes back with the verdict, so nobody reads it twice.
     """
     import promote_candidates as pc
+    import read_floor as rf
     known = {pc.norm(e.get("name") or ""): e.get("name") for e in old.get("exhibitors") or []}
-    reads = {}
+    reads, coded = {}, {}
     rec = DATA / "conference_intake" / "reads" / out.name.replace("exhibitors_", "")
     try:
-        reads = {pc.norm(r.get("name") or ""): r for r in json.loads(rec.read_text())}
+        prior = json.loads(rec.read_text())
+        reads = {pc.norm(r.get("name") or ""): r for r in prior if r.get("name")}
+        # A PERSON'S NAME IS KEPT AS A CODE (read_floor.name_sha), so it is matched
+        # as one: a dropped person on a page re-read weekly stays dropped, and is
+        # never staged, read and billed again (break-test of the weekly scrub,
+        # 2026-12-16)
+        coded = {r["name_sha"]: r for r in prior if r.get("name_sha")}
     except Exception:                                   # noqa: BLE001
         pass
     new, skipped = [], 0
@@ -720,8 +734,10 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
         k = pc.norm(e.get("name") or "")
         if not k or pc.same_company(k, known):
             continue
-        r = reads.get(k)
-        if r and r.get("verdict") == "not_a_company":
+        r = reads.get(k) or (coded.get(rf.name_sha(e.get("name"))) if coded else None)
+        # A NAME A READER TOOK FOR A PERSON'S stays off the floor even while it is held
+        # (`unsure`): put back, it is on a public file again, labelled or not
+        if r and (r.get("verdict") == "not_a_company" or r.get("person")):
             skipped += 1
             continue
         e = dict(e)
@@ -937,6 +953,31 @@ def sweep(conf: dict) -> dict:
     return staged
 
 
+def stage_write(st: dict, tag) -> bool:
+    """Put one swept result into its staged file, through merge_into.
+
+    The write half of the sweep, on its own so that a second caller
+    (scripts/floor_recheck.py) stages a floor by exactly the same rules - a
+    re-read ADDS names and never replaces a find, a refusal never overwrites a
+    find - instead of by a copy of them. True when a file was written.
+    """
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
+    out = DATA / f"exhibitors_{safe}.json"
+    st = merge_into(st, out)
+    if st is None:
+        return False
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(st, indent=1) + "\n")
+    try:
+        json.loads(tmp.read_text())
+    except json.JSONDecodeError:
+        tmp.unlink(missing_ok=True)
+        print(f"        refused: {out.name} did not parse", file=sys.stderr)
+        return False
+    tmp.replace(out)
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true", help="what is ready to sweep")
@@ -984,20 +1025,7 @@ def main() -> int:
             missed += 1
             print(f"  {'refused':9} {str(tag)[:24]:26} {str(st['why'])[:58]}")
         if a.write:
-            safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
-            out = DATA / f"exhibitors_{safe}.json"
-            st = merge_into(st, out)
-            if st is None:
-                continue
-            tmp = out.with_suffix(".tmp")
-            tmp.write_text(json.dumps(st, indent=1) + "\n")
-            try:
-                json.loads(tmp.read_text())
-            except json.JSONDecodeError:
-                tmp.unlink(missing_ok=True)
-                print(f"        refused: {out.name} did not parse", file=sys.stderr)
-                continue
-            tmp.replace(out)
+            stage_write(st, tag)
 
     print(f"\n  {found} directory(ies) read, {missed} not")
     if a.write:

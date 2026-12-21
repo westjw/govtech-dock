@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Read the issue HEat Index, Issue 132 \u2013 CTA Passes Senate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/heat-index-issue-132-cta-passes-senate/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-12",
+   "headline": "Read the issue HEat Index, Issue 131 \u2013 Record Completion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/heat-index-issue-131-record-completion/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Read the announcement Evisions\u2019 Core Suite Is Now Fully Verified for Ellucian SaaS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/evisions-core-suite-is-now-fully-verified-for-ellucian-saas/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Read AI Readiness Starts Before the Prompt",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/ai-readiness-starts-before-the-prompt/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/stop-rebuilding-history-every-reporting-season/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Read Client Spotlight: Empowering Self-Service Reporting at Washburn University",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/client-spotlight-washburn-university/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Read the issue HEat Index, Issue 126 \u2013 New Earnings Test Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/heat-index-issue-126-new-earnings-test-data/"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Read Higher Ed Does Not Have a Data Problem. It Has a Trust Problem.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/higher-ed-does-not-have-a-data-problem-it-has-a-trust-problem/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Read the issue HEat Index, Issue 125 \u2013 ACTS Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/heat-index-issue-125-acts-reporting/"
   }
  ],
  "profile": {

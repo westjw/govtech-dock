@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "DFR Is Hard on Batteries. Here\u2019s How We Engineered Around It.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brincdrones.com/news/dfr-is-hard-on-batteries-heres-how-we-engineered-around-it/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "BRINC Announces RoboSwap Nest for Responder Drone, Removing the Need to Charge your DFR Drone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brincdrones.com/news/brinc-roboswap-drone-battery-swapping/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",

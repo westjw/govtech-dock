@@ -1,0 +1,107 @@
+{
+ "news": [
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The 1099 Threshold Just Jumped to $2,000: What Booster Club and PTO Treasurers Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/the-1099-threshold-just-jumped-to-2-000-what-booster-club-and-pto-treasurers-need-to-know"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Palm Springs Unified Streamlines SCO Registration and Equips Its Clubs with BoosterHub's DistrictHub",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/palm-springs-unified-streamlines-sco-registration-and-equips-its-clubs-with-boosterhubs-districthub"
+  },
+  {
+   "date": "2025-09-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Dual Perspectives: When BoosterHub Employee Meets Real-World Booster Volunteer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/dual-perspectives-when-boosterhub-employee-meets-real-world-booster-volunteer"
+  },
+  {
+   "date": "2025-08-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How Liberty P.A.T.S. Booster Club Transformed Their Operations with BoosterHub",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/how-liberty-p-a-t-s-booster-club-transformed-their-operations-with-boosterhub"
+  },
+  {
+   "date": "2025-08-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How CABBA Doubled It's Impact: 100% Year-Over-Year Growth For Collegiate Booster Club Through Digital Transformation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/how-caaba-doubled-its-impact-100-year-over-year-growth-for-collegiate-booster-club-through-digital-transformation"
+  },
+  {
+   "date": "2025-08-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Small Steps to Massive Growth: How Enloe Athletic Booster Club Used BoosterHub's MVP Package to Raise $150K in 90 Days",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/small-steps-to-massive-growth-how-enloe-athletic-booster-club-used-boosterhubs-mvp-package-to-raise-150k-in-90-days"
+  },
+  {
+   "date": "2025-05-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Building a Better System: How One Robotics Program Engineered a 111% Fundraising Increase",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/building-a-better-system-how-one-robotics-program-engineered-a-111-fundraising-increase"
+  },
+  {
+   "date": "2024-11-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Broadneck Music Booster Club Cuts Admin Time by 75% with All-in-One Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/broadneck-music-boosters-cuts-admin-time-by-75-with-all-in-one-platform"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "BoosterHub offers an all-in-one app meant to replace many separate tools used by booster clubs and PTOs. The platform includes tools for messaging, email, chat, calendars, file storage and volunteer sign-up. It also provides commerce tools such as an online store, payment plans, ticketing and concession sales support.",
+   "Financial oversight features include integrated accounting, cash accountability tools and digital document trails for running a nonprofit responsibly. Clients described on the site include athletic booster clubs, band and music boosters, and multi-sport booster organizations at individual schools. A case studies page also highlights booster club fundraising strategies and organizational practices shared across schools and teams."
+  ],
+  "quote": {
+   "text": "Replace 18+ Apps with an All-In-One Solution",
+   "url": "https://www.boosterhub.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.boosterhub.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.boosterhub.com/"
+   ],
+   [
+    "https://www.boosterhub.com/",
+    "https://www.boosterhub.com/booster-club-academy/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

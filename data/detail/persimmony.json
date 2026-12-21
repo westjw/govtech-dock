@@ -45,5 +45,44 @@
    "kind_rule": "Introducing",
    "url": "http://www.persimmony.com/resources/new-brand"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Persimmony sells case management software that documents client interactions and consolidates scheduling, medical records, and financial systems into one platform. The case management product includes compliance and reporting tools such as audit trails and program-specific logic. It is aimed at public health, social services, and healthcare teams seeking to streamline documentation and reporting.",
+   "Persimmony also sells a Performance & Budget grant tracking product that gives real-time visibility into grant performance for public health programs and government-funded initiatives. That product offers line-item budgeting, subcontractor management, and custom KPI dashboards for tracking multiple funding sources. A third product, Time Study software, helps staff track reimbursable time and claim against multiple funding programs."
+  ],
+  "quote": {
+   "text": "The only FFP-compliant time study software",
+   "url": "https://www.persimmony.com/products/time-study"
+  },
+  "sources": [
+   {
+    "url": "https://www.persimmony.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.persimmony.com/products/case-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.persimmony.com/products/performance-budget",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.persimmony.com/products/time-study",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.persimmony.com/products/case-management"
+   ],
+   [
+    "https://www.persimmony.com/products/performance-budget",
+    "https://www.persimmony.com/products/time-study"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

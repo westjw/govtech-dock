@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Gridtwin provides software that pairs map-first workflows with automated network analysis, allowing users to screen sites, forecast energy growth, and manage interconnection. The platform returns connectable capacity and line-item costs quickly, letting users re-run scenarios and avoid spending on infeasible sites. Cost estimates are itemized using utility-specific pricing so developers can act on real numbers before filing an application.",
+   "For utilities, the software reduces the burden of interconnection queues because developers can simulate impacts and costs themselves. It also automates the publishing of hosting capacity maps and forecasts DER growth by ranking potential projects against network constraints."
+  ],
+  "quote": {
+   "text": "Interconnection answers in minutes \u2014 not months",
+   "url": "https://gridtwin.com"
+  },
+  "sources": [
+   {
+    "url": "https://gridtwin.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://gridtwin.com"
+   ],
+   [
+    "https://gridtwin.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

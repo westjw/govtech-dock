@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Announces Leadership Succession: Chris Rieth named CEO, Co-Founder Kamran Saddique named President and Head of New Markets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-announces-leadership-succession-chris-rieth-named-ceo-co-founder-kamran-saddique-named-president-and-head-of-new-markets/"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Named to Inc. 5000 for Fourth Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-named-to-inc-5000-for-fourth-consecutive-year/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Appoints Amy Tong to Board of Advisors to Lead National Push on Innovation-Driven Procurement",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://authorium.com/authorium-appoints-amy-tong-to-board-of-advisors-to-lead-national-push-on-innovation-driven-procurement/"
+  },
+  {
+   "date": "2026-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Names Chi\u2011Kai Chien to Vice President of Engineering",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://authorium.com/authorium-names-chi-kai-chien-to-vice-president-of-engineering/"
+  },
+  {
+   "date": "2026-03-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Achieves FedRAMP High Authorization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-achieves-fedramp-high-authorization/"
+  },
+  {
+   "date": "2026-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Named to GovTech 100 for Third Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-named-to-govtech-100-for-third-consecutive-year/"
+  },
+  {
+   "date": "2025-12-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Showcased at Texas Department of Information Resources\u2019 Innovation Lab for Exploring Emerging Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-showcased-dir-innovation-lab/"
+  },
+  {
+   "date": "2025-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Ranks No. 882 on the 2025 Inc. 5000 List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-ranks-no-882-on-the-2025-inc-5000-list/"
+  },
+  {
+   "date": "2025-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Appoints Alexis Bonnell to Board of Directors",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://authorium.com/authorium-appoints-alexis-bonnell-to-board-of-directors/"
+  },
+  {
+   "date": "2025-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Selected by California for GenAI-enabled Legislative Analysis",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://authorium.com/authorium-selected-by-california-for-genai-enabled-legislative-analysis/"
+  },
+  {
+   "date": "2025-05-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "State Picks Authorium for GenAI Analysis of Legislation",
+   "kind": "contract",
+   "kind_rule": "State Picks",
+   "url": "https://authorium.com/state-picks-authorium-for-genai-analysis-of-legislation/"
+  },
+  {
+   "date": "2025-04-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Authorium Celebrates Groundbreaking Start to 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://authorium.com/authorium-celebrates-groundbreaking-start-to-2025/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Authorium sells government agencies a platform meant to connect the flow of public funds across the administrative functions that carry it. The company builds only for government and describes itself as a public benefit company. State and local governments are named as buyers.",

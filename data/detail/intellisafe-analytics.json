@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2025-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Receives 2025 West Virginia Export Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/intellisafe-analytics-receives-2025-west-virginia-export-award/"
+  },
+  {
+   "date": "2025-06-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Receives NSC MSD Solutions Pilot Grant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/intellisafe-analytics-receives-nsc-msd-solutions-pilot-grant/"
+  },
+  {
+   "date": "2025-06-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "National Science Foundation (NSF) Awards IntelliSafe Analytics $1 million+ SBIR Phase II Grant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/nsf-awards-intellisafe-analytics-1-million-sbir-grant/"
+  },
+  {
+   "date": "2024-09-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Finalist of WT Innovation World Cup in US",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/wt-world-cup-finalist/"
+  },
+  {
+   "date": "2024-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Receives Matching SBDC WV Grant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/intellisafe-analytics-receives-matching-sbdc-wv-grant/"
+  },
+  {
+   "date": "2024-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Presented at Carolinas AGC Technology Series",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/intellisafe-analytics-joined-carolinas-agc-technology-series/"
+  },
+  {
+   "date": "2024-03-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "IntelliSafe Analytics Makes Top 20 Industrial Workplace Safety Startups",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/intellisafe-analytics-makes-top-20-industrial-workplace-safety-startups/"
+  },
+  {
+   "date": "2024-01-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Q1 IntelliSafe Analytics Newsletter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intellisafeanalytics.com/q1-intellisafe-newsletter/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "IntelliSafe Analytics builds a wearable device for workplace safety, described on its own page as patented, human-centered AI wearable tech that collects and analyzes physiological and behavioral data. The collected information is described as the engine for the company's artificial intelligence models.",

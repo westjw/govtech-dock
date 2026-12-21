@@ -1,0 +1,124 @@
+{
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Who Controls the Permit Review Clock? How to Measure City Time vs. Applicant Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/who-controls-the-permit-review-clock/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Building Permit Software Isn\u2019t Fixing Permit Delays. Here\u2019s Why.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/building-permit-software-why-permits-are-delayed/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Tennessee Public Chapter 1044: What Changes for Development Review in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/tennessee-public-chapter-1044/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Electronic Plan Review vs. AI Plan Review: What\u2019s the Difference?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/electronic-plan-review-vs-ai-plan-review/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Getting started with AI shouldn't take a year.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/resources/procurement/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Do Permit Shot Clocks Work? And If So, Why Doesn\u2019t Every State Have One?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/do-permit-shot-clocks-work/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Permit Shot Clocks Explained: How Review Deadlines Work and What Happens When They\u2019re Missed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/permit-shot-clock/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Before the Clock Starts: How AI PreCheck Cuts Correction Cycles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/permit-precheck-shot-clocks/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How to Choose AI Plan Review Software for Your Building Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/how-to-choose-ai-plan-review-software/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "CivicPlus Brings AI to Building Plan Review with CodeComply.Ai",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://codecomply.ai/civicplus-codecomply-partnership/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "CodeComply offers one AI platform covering every stage of permitting, from design through submission, review, and approval, automating code checks so plans move faster. The platform analyzes plans against ICC, NFPA, ADA, FHA, and local codes, and offers continuous code checks during design along with version comparison tools for reviewers.",
+   "The company describes three products covering both sides of the permitting counter: one for applicants checking submissions before intake, one for building department reviewers, and one for architects and engineers testing designs before submission. It is built to work alongside the permitting portal a jurisdiction already uses rather than replace it."
+  ],
+  "quote": {
+   "text": "Permits in days, not months.",
+   "url": "https://www.codecomply.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.codecomply.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://codecomply.ai/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.codecomply.ai"
+   ],
+   [
+    "https://codecomply.ai/company/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

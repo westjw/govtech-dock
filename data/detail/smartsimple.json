@@ -1,0 +1,98 @@
+{
+ "news": [
+  {
+   "date": "2023-06-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "News & updates: June 2023",
+   "kind": "product",
+   "kind_rule": "updates",
+   "url": "https://www.smartsimple.com/blog/blog/news-updates-june-2023"
+  },
+  {
+   "date": "2023-01-31",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Unite 2023 May 25th to 26th | Global Community Conference, Barcelona",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/unite-2023-global-community-conference-barcelona-may"
+  },
+  {
+   "date": "2022-11-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SmartSimple to further strengthen authentication with platform-wide rollout of MFA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/smartsimple-further-strengthen-authentication-with-platform-wide-rollout-of-mfa"
+  },
+  {
+   "date": "2022-09-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "A Truly Global Gathering Planned at SmartSimple\u2019s 2022 Unite EMEA Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/smartsimple-unite-emea-conference-2022"
+  },
+  {
+   "date": "2022-05-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How to Successfully Automate your Granting Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/how-to-successfully-automate-your-granting-process"
+  },
+  {
+   "date": "2020-11-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How SmartSimple Cloud\u2019s Committee Manager Module Simplifies Research Reviewer Assignments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/how-smartsimple-cloud-committee-manager-module-simplifies-research-reviewer-assignments"
+  },
+  {
+   "date": "2020-08-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Simplifying Collaboration Using Invitations in SmartSimple Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsimple.com/blog/simplifying-collaboration-using-invitations"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "SmartSimple offers a grants management platform described as grants management made simple, now enhanced with AI-enriched workflows. The platform is organized into solutions tailored for different kinds of organizations, each built around process automation and workflows for operational data. One edition is built for federal, state, local, and tribal governments to streamline administration and reporting across the grants lifecycle.",
+   "Other editions serve foundations and grantmakers seeking to maximize efficiency and measurement across the grants lifecycle, and research foundations and institutions managing research grant administration. A further edition measures the impact of corporate and employee giving for purpose-driven companies, alongside a Salesforce-based offering called SmartSimple Cloud for complex administrative operations. SmartSimple is part of the Foundant family of products, delivering flexible technology to organizations with complex funding, research, and impact management needs."
+  ],
+  "quote": {
+   "text": "Grants management made simple",
+   "url": "https://www.smartsimple.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.smartsimple.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsimple.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smartsimple.com"
+   ],
+   [
+    "https://www.smartsimple.com",
+    "https://www.smartsimple.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

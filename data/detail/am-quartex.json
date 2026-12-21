@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AM Quartex is a digital asset management and website creation system that lets organisations showcase their digital archives and expand access to important digital assets. The platform is cloud-based and fully hosted, and is positioned as easy to configure without specialist IT knowledge. It includes features for access and discovery such as transcription and search tools, as well as digital asset management features like metadata and access controls.",
+   "AM Quartex is marketed separately to universities and colleges, academic libraries, and to galleries, museums and archives. Case studies describe the platform being adopted by university libraries and public libraries for their collections and institutional repositories. A public library is also named among the customers using the platform to share local history collections with their community."
+  ],
+  "quote": {
+   "text": "Celebrate and share unique primary sources from your digital archives in AM Quartex, a secure, accessible and feature-rich digital asset management (DAM) and website creation system in one.",
+   "url": "https://www.amdigital.co.uk/am-quartex"
+  },
+  "sources": [
+   {
+    "url": "https://www.amdigital.co.uk/am-quartex",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.amdigital.co.uk/insights/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.amdigital.co.uk/am-quartex"
+   ],
+   [
+    "https://www.amdigital.co.uk/am-quartex",
+    "https://www.amdigital.co.uk/insights/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

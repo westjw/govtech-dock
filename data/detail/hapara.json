@@ -108,5 +108,30 @@
    "kind_rule": null,
    "url": "https://hapara.com/blog/how-appleton-area-school-district-uses-hapara/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "H\u0101para sells classroom management software meant to keep students engaged and safe, whether they are in the room or learning remotely. The buyers are schools and districts, whose technology teams can block harmful, inappropriate or distracting content and set policies to match how classes are run.",
+   "Teachers see how students are using a Chrome or Edge browser, can look into their Google Drives, and can leave formative feedback. The monitoring piece, Highlights, gives educators visibility into browsing activity on Chromebooks. It can also be installed on Microsoft Edge at schools using Microsoft 365 for Education. Beyond the classroom view, designated staff are alerted to warning signs in student browsing and digital content so they can offer immediate help. A digital hall pass adds real-time visibility into student movement around the building.",
+   "The company puts its reach at 2.2 million learners. Those districts span more than 40 countries, with the majority in the United States, New Zealand, Australia and Canada. Pasadena Unified School District is among the districts named on the site. One customer story explains why Elizabethton City Schools chose the software."
+  ],
+  "quote": {
+   "text": "Manage digital distractions and student safety, with one solution",
+   "url": "https://hapara.com"
+  },
+  "sources": [],
+  "paragraph_sources": [
+   [
+    "https://hapara.com"
+   ],
+   [
+    "https://hapara.com"
+   ],
+   [
+    "https://hapara.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

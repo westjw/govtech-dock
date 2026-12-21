@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "75% fewer risk alerts to review. 60% less time to coordinate incident response.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/75-fewer-risk-alerts-to-review-60-less-time-to-coordinate-incident-response/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How a composite organization achieved 375% ROI with Everbridge CEM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/how-a-composite-organization-achieved-375-roi-with-everbridge-cem/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "Direct to extension callback and why it\u2019s important",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/direct-to-extension-callback-and-why-its-important/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-14",
+   "headline": "From compliance to care: Why 911 is now a workplace safety issue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/from-compliance-to-care-why-911-is-now-a-workplace-safety-issue/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-04",
+   "headline": "Myth vs. reality: 10 Myths about AI in critical event management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/10-risks-shaping-resilience-in-2027/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The EU Cyber Resilience Act: From reporting obligations to supply-chain resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/the-eu-cyber-resilience-act-from-reporting-obligations-to-supply-chain-resilience/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "AI innovation is accelerating. AI governance can\u2019t wait.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/ai-innovation-is-accelerating-ai-governance-cant-wait/"
+  },
+  {
    "date": "2026-11-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
@@ -8,15 +71,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/the-readiness-gap-how-poor-handoffs-slow-organizational-resilience/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "10 risks shaping resilience in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/10-risks-shaping-resilience-in-2027/"
   },
   {
    "date": "2026-11-04",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/the-security-gap-most-mid-size-companies-dont-see-coming/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Physical controls in information security: An assessment guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/physical-controls-in-information-security-an-assessment-guide/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What access schedule and role-based access control design works for labs, offices, and restricted zones?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/what-access-schedule-and-role-based-access-control-design-works-for-labs-offices-and-restricted-zones/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "ASIS asked security leaders: If 82% have an active assailant plan, why do only 39% feel ready?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/asis-asked-security-leaders-if-82-have-an-active-assailant-plan-why-do-only-39-feel-ready/"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Everbridge Security Operations team earns a perfect +100 Net Promoter Score",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/everbridge-security-operations-team-earns-a-perfect-100-net-promoter-score/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Why 12 European countries put their trust in Everbridge for public warning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/how-12-european-countries-are-strengthening-public-warning-with-everbridge/"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Everbridge Assist named finalist at the 2026 ITIJ Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/everbridge-assist-named-finalist-at-the-2026-itij-awards/"
   }
  ],
  "profile": {

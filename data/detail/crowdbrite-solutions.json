@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Crowdbrite offers an online and mobile tool meant to bring plans and projects to life for comprehensive plans, capital improvement programs and major development projects. The company provides a goal-driven set of solutions including turning existing plans into digital, interactive documents and reviving outdated plans that have been shelved. For capital improvement work, the platform builds project dashboards covering transportation and mobility projects, community-wide initiatives, priority planning areas and catalyst projects.",
+   "For complex or major projects, Crowdbrite offers custom solutions such as Buildbrite for urban placemaking with developers and builders, full-service engagement management of entire community processes, and training on meeting facilitation and stakeholder analysis. Subscription pricing is offered starting at a stated monthly rate, alongside tools like password protected video conferencing integration for teams."
+  ],
+  "quote": {
+   "text": "Bring your plans to life.",
+   "url": "https://www.crowdbrite.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.crowdbrite.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdbrite.com/blog/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.crowdbrite.com",
+    "https://www.crowdbrite.com/blog/about"
+   ],
+   [
+    "https://www.crowdbrite.com/blog/about",
+    "https://www.crowdbrite.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Paradigm Software provides the WeighStation software suite, which covers the entire process from capturing transactions and invoicing to payments and regulatory reporting. The solution includes expansion modules for accounts receivable, distributed messaging, credit card processing, license plate recognition, machine learning, and web reporting. The scale software is built for landfills, transfer stations, recycling centers, and similar facilities, with optional modules to fit different operational needs.",
+   "A cloud module lets operators process transactions outside the scale house on mobile devices, tablets, and laptops. The Stratus suite adds web reporting, electronic billing, and electronic bill payment so accounts can view statements and pay invoices online."
+  ],
+  "quote": {
+   "text": "Outweighing the competition for over 30 years",
+   "url": "https://www.paradigmsoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.paradigmsoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paradigmsoftware.com/Solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paradigmsoftware.com/Solutions/Stratus",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paradigmsoftware.com/Solutions/WeighPay",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.paradigmsoftware.com/",
+    "https://www.paradigmsoftware.com/Solutions"
+   ],
+   [
+    "https://www.paradigmsoftware.com/Solutions",
+    "https://www.paradigmsoftware.com/Solutions/Stratus"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

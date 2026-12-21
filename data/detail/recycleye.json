@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "QuantiSort 2.0 achieves 97% purity on fibre clean up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/fibre-cleanup-quantisort/"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recovering beverage cartons from the paper stream- Iren, Parma",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/iren-parma-case-study-ai-robotic-carton-sorting/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Collected but not recycled: how AI Vision and optical sorting for cartons are closing the processing gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/optical-sorting-for-cartons/"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "QualiBot at SFS Valencia: taking people off recycling\u2019s toughest line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/qualibot-at-sfs-valencia-taking-people-off-recyclings-toughest-line-robotic-waste-sorting/"
+  },
+  {
+   "date": "2026-07-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DMR: QuantiSort 2.0\u00ae helps you sort more waste, at higher speeds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/ai-optical-sorters-for-dmr/"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "CP Group Acquires Recycleye",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://recycleye.com/cp-group-acquires-recycleye-recycleye-acquisitions/"
+  },
+  {
+   "date": "2026-02-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Construction and Demolition Sorting Demo Day at Recycleye HQ- 23rd April 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/construction-and-demolition-sorting-demo-day-at-recycleye-hq-23rd-april-2026/"
+  },
+  {
+   "date": "2026-01-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recycleye WEEE and Metals Sorting Demo Day \u2014 26th March 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/recycleye-weee-demo-day-26-march-2026-2/"
+  },
+  {
+   "date": "2025-09-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recycleye Returns to the Resource & Waste Management Expo \u2013 17-18th September 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/recycleye-returns-to-the-resource-waste-management-expo-17-18th-september-2025-2/"
+  },
+  {
+   "date": "2025-07-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Recycleye and STADLER install first AI optical sorter for C&D waste\u00a0at Heydt facility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://recycleye.com/recycley-stadler-first-ai-optical-sorter-cd-waste-heydt/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Recycleye builds AI-powered sorting equipment and analytics for waste management businesses. Its equipment includes retrofittable 6-axis robots designed to target and pick DMR. An optical sorter provides high-volume air jet sorting at speed. Recycleye Vision AI scans 100% of objects to provide QA and trend insights.",

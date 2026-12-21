@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers procurement software built for the public sector, covering sourcing, contracts, purchasing, and invoicing. Its sourcing tools centralize procurement requests and speed up solicitation creation for government teams. The platform also connects agencies to a large supplier network for bid outreach and evaluation.",
+   "Contract management features track suppliers and stakeholders from award to renewal with automated workflows. A marketplace module lets staff make compliant purchases from approved suppliers at pre-negotiated pricing. Invoicing tools aim to simplify invoice intake, approvals, and reconciliation to reduce errors and speed payments."
+  ],
+  "quote": {
+   "text": "Procurement Software for the Public Sector",
+   "url": "https://ionwave.net"
+  },
+  "sources": [
+   {
+    "url": "https://ionwave.net",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://ionwave.net"
+   ],
+   [
+    "https://ionwave.net"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

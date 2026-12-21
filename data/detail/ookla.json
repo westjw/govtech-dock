@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Ookla provides crowdsourced network performance, quality, and availability data along with controlled drive and walk mobile network testing and benchmarking. The company offers service monitoring, customer engagement, and disruption management tools alongside Wi-Fi network performance, design, troubleshooting, and optimization solutions. Its data is used to help organizations pinpoint unserved and underserved areas for broadband and mobile investment and monitor spectrum allocation and usage.",
+   "Network planning and optimization teams use Ookla data to prioritize network improvements and pinpoint unserved or underserved areas for investment or regulatory compliance. Competitive benchmarking teams use Ookla to monitor network performance for their own network and competitor networks across coverage, consumer sentiment, and gaming and video experience."
+  ],
+  "quote": {
+   "text": "Ookla data empowers governments and regulators to pinpoint unserved and underserved areas for broadband and mobile investment, monitor spectrum allocation and usage, showcase network improvements over time, and utilize simple visualizations to monitor compliance.",
+   "url": "https://www.ookla.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ookla.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ookla.com/solutions/network-planning-optimization",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ookla.com/solutions/competitive-benchmarking",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ookla.com/solutions/third-party-validation-awards-and-claims",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ookla.com"
+   ],
+   [
+    "https://www.ookla.com/solutions/network-planning-optimization",
+    "https://www.ookla.com/solutions/competitive-benchmarking"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

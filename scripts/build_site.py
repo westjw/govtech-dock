@@ -131,11 +131,12 @@ a{{color:var(--link)}}</style></head><body>
      how the owner and anyone he has enrolled get in; a code is how everyone
      else does, without being added to an Access policy first.
 
-     IT GATES THIS PAGE AND NOTHING ELSE. Nobody's resume, fact bank or
-     employment history sits behind it - job-hunter's server binds 127.0.0.1
-     deliberately - so the worst a forged localStorage flag buys is a look at
-     this paragraph. The day there is data behind it, this is NOT what should
-     be standing in front. */
+     IT GATES THIS PAGE AND NOTHING ELSE. Job Hunter, which does hold
+     resumes, is live at hunter.<domain> behind Cloudflare Access, which
+     signs people in with this board and is handed a code only for the
+     Users board's hunter or owner role (functions/oidc/authorize.js). So
+     the worst a forged localStorage flag buys is a look at this paragraph:
+     this is not, and must not become, what stands in front of Job Hunter. */
   const KEY = "sledjobs.beta.v1";
   let held = null;
   try {{ held = JSON.parse(localStorage.getItem(KEY) || "null"); }} catch (e) {{}}
@@ -383,7 +384,15 @@ DROP_ORG_DEAD = {
     "board_owner", "quota_postings", "open_postings",
     "sled_only", "linkedin", "ats_note",
 }
-DROP_POSTING = {"opening_locations", "opening_postings", "captured_from"}
+# waited_since is DROPPED, since 2026-12-08: the night a let-in role first waited,
+# which momentum reads off data/board.json for rule 7; the page never does.
+# buyers_in_ad is DROPPED, since 2026-12-15: the groups a role's ad names the buyer
+# of, which build_board.file_roles has already turned into the role's `also` and a
+# redraw reads off data/board.json; the page never does. ad_sha is DROPPED too, the
+# same day (the model's buyer read): the digest of the ad the crawl read, which
+# file_roles holds a read of the role to (placements.read_of); the page never does.
+DROP_POSTING = {"opening_locations", "opening_postings", "captured_from", "waited_since",
+                "buyers_in_ad", "ad_sha"}
 
 
 def sanitize(board: dict) -> dict:
@@ -433,6 +442,123 @@ class StaleData(Exception):
     pass
 
 
+# A RESCOPE IS NOT A BROKEN FETCHER. On 2026-12-08 the owner widened the board from
+# sellers to every SLED role ("the point of sledjobs is bigger than just sales"), and a
+# role that is not a seller's now waits (data/held_roles.json) until its company is known
+# to sell to state and local government first or its title places it there. board.json
+# fell from about 15,000 postings to about 3,000 on purpose, and the best-of-the-week
+# baseline below would have refused every night for a week (and a red refresh skips the
+# spreadsheet, the AE email, the digests and the role review). `--force` is all-or-
+# nothing and leaves the gate blind on the very nights a fetcher could also break.
+#
+# So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose,
+# from the rescoped board itself (`python3 scripts/build_site.py --rescope WHY --by WHO`,
+# write_rebaseline below): {"on": "YYYY-MM-DD", "by": ..., "why": ..., "scope": S,
+# "postings": N, "hiring": H, "companies": {id: n}}, the rescoped board's own counts, per
+# company too, and S the scope rule's name (roles.BOARD_SCOPE).
+# From then on the gate compares only against snapshots dated AFTER `on` that carry the
+# same `scope` (the crawl writes it into each; one without it is older code's, the old
+# scope, 2026-12-08), and against the record's counts themselves while the week still
+# spans that day, so every leg stays armed
+# from the first night: a rescoped board that then loses a quarter of its postings, 40% of
+# its companies, or 5% of its postings to boards that would not read, is refused exactly
+# as before. The record answers one change: a later rescope writes a new one. A record
+# that will not read, or lacks a real date no later than tomorrow, a reason, positive
+# counts or the code's own scope, is IGNORED, which is the safe side: the gate then
+# compares against the old week and refuses.
+# selftest: check_the_gate_takes_a_rescope_as_its_new_baseline.
+REBASELINE = "gate_rebaseline.json"
+
+
+def rebaseline() -> dict | None:
+    """The person-written rescope record (above), or None when there is none or it is not whole."""
+    try:
+        d = json.loads((ROOT / "data" / REBASELINE).read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    on, post, hiring, cos = d.get("on"), d.get("postings"), d.get("hiring"), d.get("companies")
+
+    def count(n) -> bool:
+        return isinstance(n, int) and not isinstance(n, bool) and n > 0
+
+    def real_day(s) -> bool:
+        # a real calendar day, and not after tomorrow (tomorrow for a clock in another
+        # timezone): a mistyped year sorts after every snapshot and would pin the gate to
+        # the record's counts until that day (2026-12-08)
+        if not (isinstance(s, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", s)):
+            return False
+        try:
+            return dt.date.fromisoformat(s) <= dt.date.today() + dt.timedelta(days=1)
+        except ValueError:
+            return False
+
+    # the record names the scope it was written for, and it must be the code's own
+    # (roles.BOARD_SCOPE): a record for another scope excuses nothing
+    if not (real_day(on) and d.get("scope") == _roles.BOARD_SCOPE
+            and count(post) and count(hiring)
+            and isinstance(cos, dict) and cos
+            and all(isinstance(k, str) and count(v) for k, v in cos.items())
+            and str(d.get("why") or "").strip() and str(d.get("by") or "").strip()):
+        return None
+    return d
+
+
+def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> dict:
+    """Write the rescope record (above) from `board`'s own counts, counted as the gate
+    counts them: postings, companies showing an opening, and postings per company by the
+    company half of each posting id (as a history snapshot's ids are read). `on` is today:
+    every snapshot dated on or before it is the old scope's, and so is every later one
+    that does not carry `scope` (roles.BOARD_SCOPE, which the crawl writes into each
+    snapshot). Returns the record."""
+    postings = board.get("postings", [])
+    cos: dict[str, int] = {}
+    for post in postings:
+        cid = str(post.get("id") or "").split("::")[0]
+        if cid:
+            cos[cid] = cos.get(cid, 0) + 1
+    rec = {"on": on or dt.date.today().isoformat(), "by": by.strip(), "why": why.strip(),
+           "scope": _roles.BOARD_SCOPE,
+           "postings": len(postings),
+           "hiring": sum(1 for o in board.get("organizations", []) if o.get("open_roles")),
+           "companies": dict(sorted(cos.items()))}
+    (ROOT / "data" / REBASELINE).write_text(json.dumps(rec, indent=1) + "\n")
+    return rec
+
+
+def drawn_under(date: str, snap, rb: dict) -> bool:
+    """Whether a history snapshot (`snap`, read; `date`, its night) is a night of the
+    rescope record `rb`'s scope: dated after its `on` AND carrying its `scope`.
+    A DATE ALONE DOES NOT SAY WHICH SCOPE DREW A NIGHT (2026-12-08): the old code's nightly
+    can still write a snapshot dated after the record, until the change merges, and its
+    ~15,000 ids would then become the baseline for a week. A snapshot without the record's
+    `scope` (older code wrote none) is the old scope's. The gate's week and the watchdog's
+    one-run cliff (watchdog.cliff_baseline) both ask this."""
+    return date > rb["on"] and isinstance(snap, dict) and snap.get("scope") == rb["scope"]
+
+
+def _gate_week() -> tuple[list, dict | None, bool]:
+    """(the snapshots the gate compares against, the rescope record, whether the week
+    still spans the rescope): the 7 newest before tonight's, less any dated on or before
+    a rescope, and less any not drawn under the record's scope."""
+    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
+    week = snaps[-8:-1] if len(snaps) >= 2 else []
+    rb = rebaseline()
+    if not rb:
+        return week, None, False
+
+    def drawn(sp) -> bool:
+        try:
+            return drawn_under(sp.stem, json.loads(sp.read_text()), rb)
+        except (OSError, json.JSONDecodeError):
+            return False
+
+    after = [sp for sp in week if sp.stem > rb["on"] and drawn(sp)]
+    # the record itself stands in the week until seven snapshots after it have filled it
+    return after, rb, len(after) < 7
+
+
 def previous_snapshot() -> tuple[str, int] | None:
     """The strongest recent snapshot BEFORE today's, as (date, count).
 
@@ -443,11 +569,9 @@ def previous_snapshot() -> tuple[str, int] | None:
     actually recover or a person looks and forces it - which is the entire
     point of having a gate.
     """
-    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
-    if len(snaps) < 2:
-        return None
-    best = None
-    for sp in snaps[-8:-1]:
+    week, rb, spans = _gate_week()
+    best = (rb["on"], rb["postings"]) if spans else None
+    for sp in week:
         d = json.loads(sp.read_text())
         n = len(d.get("ids", []))
         if best is None or n > best[1]:
@@ -468,11 +592,9 @@ def previous_hiring() -> int | None:
     tell a collapse from a first run, and inventing a baseline would be the
     kind of made-up number this project refuses.
     """
-    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
-    if len(snaps) < 2:
-        return None
-    best = None
-    for sp in snaps[-8:-1]:
+    week, rb, spans = _gate_week()
+    best = rb["hiring"] if spans else None
+    for sp in week:
         try:
             n = json.loads(sp.read_text()).get("hiring")
         except (json.JSONDecodeError, OSError):
@@ -524,9 +646,13 @@ def sanity_check(board: dict) -> list[str]:
         # average - the same reason previous_snapshot() takes the best rather
         # than yesterday. An average lets a run that already broke drag the
         # baseline down and disarm the gate on the next one.
-        snaps = sorted((ROOT / "data" / "history").glob("*.json"))
-        was: dict[str, int] = {}
-        for sp in snaps[-8:-1]:
+        # (only the snapshots after a rescope: before it a company's count held roles the
+        # board now keeps waiting, which no unreadable board lost)
+        week, rb, spans = _gate_week()
+        # while the week spans a rescope, its record's per-company counts stand in for
+        # the snapshots before it (or this leg would sleep through the first night)
+        was: dict[str, int] = dict(rb["companies"]) if spans else {}
+        for sp in week:
             seen: dict[str, int] = {}
             for pid in json.loads(sp.read_text()).get("ids", []):
                 cid = pid.split("::")[0]
@@ -771,7 +897,9 @@ def write_meta_index(out: pathlib.Path, board: dict) -> dict:
                         # q: quota-carrying roles, so a link preview can say
                         # "sales roles" only about sales roles. It said "N open
                         # sales roles" with N = every open role (Aurelian: 8,
-                        # all engineering and product; launch audit 2).
+                        # all engineering and product; launch audit 2). Since
+                        # 2026-12-08 the preview leads with every open role (r)
+                        # and says how many of them carry a quota.
                         **({"q": o["quota_roles"]} if o.get("quota_roles") else {}),
                         **({"p": 1} if has_static_page(o) else {}),
                         **({"w": _reg_host(o.get("website"))} if _reg_host(o.get("website")) else {})}
@@ -917,12 +1045,29 @@ def _page(title: str, desc: str, canonical: str, body: str, brand: dict,
 # in. (The hiring-phase cell that this paragraph used to explain was removed
 # on 2026-10-19, owner: "kill this"; the strip is three cells, as in co().)
 
-FAM = {"gtm": "GTM", "cs": "Customer Success", "ops": "Ops / RevOps",
-       "engineering": "Engineering", "product": "Product & Design",
-       "data": "Data & Research", "policy": "Policy & Gov Affairs",
-       "ga": "G&A", "exec": "Executive", "field": "Field & implementation",
-       "other": "Unclassified"}
-SALES_FAMILIES = {"gtm", "field"}
+# The Role filter's plain words, in its order: roles.ROLE_LABEL, the one table
+# the app, the alerts page and the emails read too (2026-12-08).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import roles as _roles  # noqa: E402
+FAM = dict(_roles.ROLE_LABEL)
+FAM_ORDER = {k: i for i, k in enumerate(FAM)}
+# THE BOARDS WE READ FOR THEIR SALES ROLES ONLY (2026-12-08, when the board
+# opened on every SLED role): these readers ask for sales searches or sales
+# categories only (scripts/ats.py: fetch_workday's "account executive" and
+# "sales", PHENOM_TERMS, AMAZONJOBS_SEARCHES, IBMC_AREA, oracle_sales), and a
+# listed giant keeps its sellers only (roles.SLED_GIANTS, owner 2026-11-29).
+# A company page says so instead of "all N readable". index.html salesOnlyRead
+# is the same rule (selftest::check_role_labels).
+SALES_ONLY_ATS = _roles.SALES_ONLY_ATS     # one set, in roles.py since 2026-12-08
+
+
+def sales_only_read(o: dict) -> str:
+    """The source cell's words for a board read for sales roles only, or ""."""
+    if o.get("id") in _roles.SLED_GIANTS:
+        return "sales roles only"
+    if o.get("ats") in SALES_ONLY_ATS:
+        return "searched for sales roles only"
+    return ""
 # Verkada alone carries 247 openings and Motorola 354, which is more list
 # than anybody reads to the end of. The cut is by OPENING, and the page says
 # where the rest are.
@@ -1324,27 +1469,96 @@ def _posts_at_phrase(pa: dict) -> str:
     return f"they post on {html.escape(pa.get('label') or 'another site')}"
 
 
+def none_listed(o: dict) -> str:
+    """What a careers page the page reader read as listing nothing says, or
+    "". The page lists no roles; that is all we know, and it is dated. NEVER
+    "not hiring": a company hires in places its careers page does not show.
+    index.html's noneListed() is the same sentence."""
+    r = o.get("page_read") or {}
+    if r.get("kind") != "none_posted":
+        return ""
+    return ("No roles listed on their careers page"
+            + (f" (read {r['on']})" if r.get("on") else "") + ".")
+
+
+# WHY A ROLE THAT WAITS IS NOT LISTED, where no nightly read reaches it (build_board.
+# no_read_why; review finding #17 and its second round, 2026-12-08): the clause after
+# "N roles are not listed:", for one role and for more, in build_board.NO_READ's order.
+# index.html's NOT_LISTED is the same words.
+NOT_LISTED = {
+    "b2b": ("they also sell to businesses, and this board lists only their roles tied to "
+            "state and local government",) * 2,
+    "marker": ("its title names work outside state and local government",
+               "their titles name work outside state and local government"),
+    "abroad": ("it is placed outside the US, where we do not read a role to see whether it "
+               "is tied to state and local government",
+               "they are placed outside the US, where we do not read a role to see whether "
+               "it is tied to state and local government"),
+    "unknown": ("we could not work out who buys from them",) * 2,
+}
+
+
+def waiting_split(o: dict) -> tuple:
+    """(how many of a company's waiting roles a nightly read reaches, [(why, how many)] of
+    the rest): its `unread_waiting` and `unlisted` (build_board.mark_waiting), the rest
+    never more than what waits. index.html's waitingSplit() is the same."""
+    left = o.get("unread_waiting") or 0
+    u = o.get("unlisted") if isinstance(o.get("unlisted"), dict) else {}
+    rest = []
+    for why in NOT_LISTED:
+        k = min(int(u.get(why) or 0), left)
+        if k > 0:
+            rest.append((why, k))
+            left -= k
+    return left, rest
+
+
 def scope_note(o: dict) -> str:
     """Why a board we read shows fewer roles than it lists, or "". The board
     is not empty; this board leaves some of it out, and says how many and why.
     index.html's scopeNote() is the same sentence."""
     fed = o.get("federal_dropped") or 0
     off = o.get("offtopic_dropped") or 0
-    if not (fed or off):
+    # BY CASE (2026-12-08, review finding #17): a role a nightly read reaches waits to be
+    # read; one no read reaches (`unlisted`, build_board.no_read_why: not a seller's at a
+    # company that also sells to businesses, or whose title names its work outside state
+    # and local government; placed outside the US; at a company nobody could work out) is
+    # said to be not listed, and why, with no promise of a read.
+    wait, rest = waiting_split(o)
+    # a listed giant's postings their board lists, left off because we read them on the
+    # giant's own board (build_board's on_giants_board, 2026-12-08): never the title filter
+    giants = sorted((k, n) for k, n in (o.get("on_giants_board") or {}).items() if n)
+    if not (fed or off or giants):
         return ""
     # WHAT THE FILTER DID, NOT WHERE THE BOARD'S SCOPE ENDS. This said the
     # roles were outside this board's scope, which was false for OpenGov's and
     # Granicus's account executives: they are dropped by the sled_only title
     # filter, which is misapplied on 159 companies pending the owner's ruling
     # (review, 2026-10-07). Postings, because offtopic_dropped counts rows.
+    # The roles WAITING since 2026-12-08 (build_board.mark_waiting: openings
+    # whose company or title nothing has placed in SLED yet) are inside
+    # offtopic_dropped, a count of postings, and are said apart from it.
     bits = []
     if off:
-        bits.append(f"{off} posting{'' if off == 1 else 's'} our public-sector "
+        bits.append(f"{off} posting{'' if off == 1 else 's'} "
+                    f"{'that wait or that ' if wait else ''}our public-sector "
                     f"title filter does not keep")
     if fed:
         bits.append(f"{fed} federal posting{'' if fed == 1 else 's'}, which "
                     f"belong{'s' if fed == 1 else ''} on a federal board")
-    return "Of what their board lists, this board leaves out " + " and ".join(bits) + "."
+    out = ("Of what their board lists, this board leaves out " + " and ".join(bits) + "."
+           if bits else "")
+    for name, n in giants:
+        out += ((" " if out else "") + f"Their board lists {n} posting{'' if n == 1 else 's'} "
+                f"from {name}'s own job board, which we read under {name}.")
+    if wait:
+        out += (f" {wait} of their roles wait{'s' if wait == 1 else ''} to be read: we do "
+                f"not yet know who buys from them, or they sell to businesses as well, so a "
+                f"role shows here once it has been read.")
+    for i, (why, k) in enumerate(rest):
+        who = ("other role" + ("" if k == 1 else "s")) if (i or wait) else "of their roles"
+        out += f" {k} {who} {'is' if k == 1 else 'are'} not listed: {NOT_LISTED[why][k != 1]}."
+    return out
 
 
 def no_board_note(o: dict) -> str:
@@ -1813,8 +2027,8 @@ def _co_rivals(o: dict, n_in_cat: int, by_id: dict) -> str:
 
 def _co_roles_html(o: dict, mine: list, readable: bool, now: dt.date) -> str:
     """The Open roles section body. ONE ROW PER OPENING, grouped by family
-    the way the app groups them, sales families first the way this page
-    always led, and cut at CO_ROLE_CAP with the rest pointed at the board.
+    the way the app groups them, the biggest group first (sales families led
+    until 2026-12-08), and cut at CO_ROLE_CAP with the rest pointed at the board.
 
     The app's rows are postings, and its "N roles" per group counts them.
     Here the rows are openings and the counts are openings: Xplor advertised
@@ -1840,6 +2054,8 @@ def _co_roles_html(o: dict, mine: list, readable: bool, now: dt.date) -> str:
         elif readable and scope_note(o):
             why = ("Their board is one we read every night, and it lists roles this "
                    "board does not show. " + scope_note(o))
+        elif readable and none_listed(o):
+            why = esc(none_listed(o))
         elif readable:
             why = "Their board is one we read every night and it is empty right now."
         else:
@@ -1867,7 +2083,10 @@ def _co_roles_html(o: dict, mine: list, readable: bool, now: dt.date) -> str:
                           key=lambda g: (not g[0].get("quota_carrying"),
                                          g[0].get("title") or ""))
         fams.append((fam, openings))
-    fams.sort(key=lambda fo: (fo[0] not in SALES_FAMILIES, -len(fo[1])))
+    # BY SIZE, the biggest group first, ties in the Role filter's order. Sales
+    # families led until 2026-12-08, when the board opened on every SLED role;
+    # index.html's co() orders them the same way.
+    fams.sort(key=lambda fo: (-len(fo[1]), FAM_ORDER.get(fo[0], len(FAM_ORDER))))
     left = CO_ROLE_CAP
     out = ""
     for fam, openings in fams:
@@ -2060,7 +2279,8 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
         src_note = _posts_at_phrase(pa) if pa else esc(no_board_note(o))
     elif readable:
         src_val = ats[:1].upper() + ats[1:] if ats else "Not on file"
-        src_note = (f"read nightly{f' · all {open_} readable' if open_ else ''}"
+        so = sales_only_read(o)
+        src_note = (f"read nightly{f' · {so}' if so else f' · all {open_} readable' if open_ else ''}"
                     if ats and ats not in ("html", "unknown")
                     else "a page we scan, not a board we can enumerate")
     else:
@@ -2141,6 +2361,14 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
                        f'{esc(str(a.get("category") or ""))}</span></div>'
                        for a in o["also"] if isinstance(a, dict))
         rail += f"<section><h2>Also filed under</h2>{rows}</section>"
+    # SELLS TO: SCHOOLS (owner, 2026-12-15): a label and never a filing, as on
+    # the app's page - the school groups are kept for school products
+    lab = o.get("schools_label") if isinstance(o.get("schools_label"), dict) else None
+    if lab:
+        said = (f'In their words: &ldquo;{esc(str(lab["quote"]))}&rdquo; '
+                f'({_ext_link(lab.get("url"), "source")}). ' if lab.get("quote") else "")
+        rail += (f'<section><h2>Sells to: schools</h2><p class="note">{said}Not listed '
+                 f'under the school groups, which are kept for school products.</p></section>')
     rail += _co_rivals(o, in_cat, by_id)
     # WHO SAYS SO, on the page a stranger from search actually lands on. A
     # description we wrote from their site and one the company sent are
@@ -2180,9 +2408,10 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
     else:
         rail += ('<section class="coclaim">'
                  f'<h3>Work at {esc(o["name"])}?</h3>'
-                 '<p>Claim this page and you can correct what it says, post your '
-                 'open roles, and tell us if we have filed you in the wrong place. '
-                 'It takes an email at your own domain, and no password.</p>'
+                 '<p>Claim this page now and you can correct what it says, link '
+                 'roles from your own careers site, and tell us if we have filed '
+                 'you in the wrong place. It takes an email at your own domain, '
+                 'and no password. Posting jobs is coming soon.</p>'
                  f'<a class="cobtn" href="{esc(claim_href(o["id"]))}">'
                  'Claim this page</a></section>')
     # "Roles read from unknown nightly" is what the app prints for a readable
@@ -2196,8 +2425,8 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
              f'{f"Roles read from {esc(ats)} nightly." if nightly else "Roles are checked by hand."}'
              f'</p></section>')
 
-    foot = (f'<p class="coprov cofoot">Listed on {esc(brand["name"])}, which tracks sales '
-            f'roles at state and local government technology companies. '
+    foot = (f'<p class="coprov cofoot">Listed on {esc(brand["name"])}, which tracks open '
+            f'roles at technology companies that serve state and local government. '
             f'<a href="/?co={q_id}">See this company in the board</a>, where the roles '
             f'are filterable and kept current.</p>')
 
@@ -2303,9 +2532,9 @@ def write_company_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
 def write_state_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
     """One no-JS page per state that has an office posting.
 
-    "Govtech sales jobs in California" is the highest-intent question this
-    dataset can answer and no competitor answers it, but a JavaScript-rendered
-    single page can never rank for any of the forty-two.
+    "Govtech jobs in California" is the highest-intent question this dataset
+    can answer and no competitor answers it, but a JavaScript-rendered single
+    page can never rank for any of the forty-two.
 
     Built from `office`, not `work_mode`: a bare city is an office and 79% of
     postings never state a mode, so gating on the words "hybrid" or "onsite"
@@ -2319,19 +2548,13 @@ def write_state_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
     d = out / "s"
     d.mkdir(parents=True, exist_ok=True)
 
-    # SALES ROLES, because that is what the page says it is. The board carries
-    # every posting on purpose - knowing what KIND of hiring a company is doing
-    # is the point of the market view - but a page headed "Govtech sales jobs in
-    # California" that lists Backend Software Engineer and Administrative
-    # Coordinator is promising one thing and delivering another. gtm is sales,
-    # marketing and BD; field is implementation and services, which is the
-    # nearest neighbour a seller actually looks at.
-    SALES = {"gtm", "field"}
-    by_state: dict = {}
-    for p_ in board.get("postings", []):
-        st = (p_.get("office") or {}).get("state")
-        if st and p_.get("family") in SALES:
-            by_state.setdefault(st, []).append(p_)
+    # EVERY SLED ROLE WITH A DESK IN THE STATE, since 2026-12-08, when the
+    # board opened on every SLED role. Until then this page was "Govtech sales
+    # jobs in X" and kept gtm and field only, because a page promising sales
+    # roles that listed Backend Software Engineer promised one thing and
+    # delivered another; the page and its words now cover every family, and
+    # state_postings is the one list the sitemap and the app's How page read.
+    by_state = state_postings(board)
     n = 0
     for st, ps in sorted(by_state.items()):
         name = code_to_name.get(st, st)
@@ -2363,15 +2586,14 @@ def write_state_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
                       f'<div class="meta">{html.escape(titles)}{more}</div></li>')
         line = (f"{len(opens)} open role{'s' if len(opens) != 1 else ''} across "
                 f"{len(cos)} compan{'ies' if len(cos) != 1 else 'y'}"
-                + (f", {quota} quota-carrying" if quota else ""))
-        body = (f'<h1>Govtech sales jobs in {html.escape(name)}</h1>'
+                + (f", {quota} of them {'a sales role' if quota == 1 else 'sales roles'} "
+                   f"with a quota" if quota else ""))
+        body = (f'<h1>Govtech jobs in {html.escape(name)}</h1>'
                 f'<p class="kv">{line}</p>'
-                f'<p>Sales, business development and field roles at companies '
-                f'selling technology to state and local government, with someone '
-                f'sitting in {html.escape(name)}. Roles that never state a '
-                f'location are not counted here, and neither are the engineering '
-                f'and back-office openings these companies also carry, so this is '
-                f'a floor rather than a total.</p>'
+                f'<p>Open roles at technology companies that serve state and local '
+                f'government, with someone sitting in {html.escape(name)}. Roles '
+                f'that never state a location are not counted here, so this is a '
+                f'floor rather than a total.</p>'
                 f'<ul>{items}</ul>'
                 # THE OFFICE FILTER, which is what this page counts by. It
                 # linked st=, the board's TERRITORY filter: /s/tx's 101 roles
@@ -2379,15 +2601,28 @@ def write_state_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
                 # opened the whole national board (launch audit 2).
                 f'<div class="note"><a href="/?off={urllib.parse.quote(st)}">'
                 f'See offices in {html.escape(name)} on the live board</a>, kept '
-                f'current. It opens on the quota-carrying roles; &ldquo;Any role&rdquo; '
-                f'there shows the rest.</div>')
+                f'current.</div>')
         (d / f"{st.lower()}.html").write_text(_page(
-            f"Govtech sales jobs in {name} · {brand['name']}",
-            f"{line}. Sales roles at state and local government technology "
-            f"companies with a desk in {name}.",
+            f"Govtech jobs in {name} · {brand['name']}",
+            f"{line}. Open roles at technology companies that serve state and "
+            f"local government, with a desk in {name}.",
             f"{site}/s/{st.lower()}", body, brand, "jobs"))
         n += 1
     return n
+
+
+def state_postings(board: dict) -> dict:
+    """{state code: the postings with an office there}, every SLED family.
+
+    The one list behind the /s/<state> pages, the sitemap's state urls and the
+    app's How page links (index.html how() keeps the same rule: a posting
+    with an office state). It kept gtm and field only until 2026-12-08."""
+    by_state: dict = {}
+    for p_ in board.get("postings", []):
+        st = (p_.get("office") or {}).get("state")
+        if st:
+            by_state.setdefault(st, []).append(p_)
+    return by_state
 
 
 def _rfc822(day) -> str:
@@ -2402,7 +2637,7 @@ def _rfc822(day) -> str:
 
 
 def write_feeds(out: pathlib.Path, board: dict, brand: dict) -> dict:
-    """An RSS feed of the new quota roles, and calendar feeds for the floors.
+    """An RSS feed of the new roles, and calendar feeds for the floors.
 
     A subscribed feed is a foothold in somebody's week that renews itself. A
     one-off .ics download is forgotten by Friday, and a board with no feed is a
@@ -2415,8 +2650,10 @@ def write_feeds(out: pathlib.Path, board: dict, brand: dict) -> dict:
     """
     site = brand["site"].rstrip("/")
     gen = board.get("generated") or dt.date.today().isoformat()
+    # EVERY NEW SLED ROLE since 2026-12-08 (quota-carrying ones until then):
+    # board.json carries SLED roles only, so a role on it is one of them
     fresh = [p_ for p_ in board.get("postings", [])
-             if p_.get("first_seen") == gen and p_.get("quota_carrying")]
+             if p_.get("first_seen") == gen]
     fresh.sort(key=lambda p_: (p_.get("company") or "", p_.get("title") or ""))
     # NO SILENT CAP. It stopped at 60, sorted by company name, so on 10-09
     # Urban SDK, Versaterm, Workday and Xylem - companies late in the
@@ -2440,13 +2677,15 @@ def write_feeds(out: pathlib.Path, board: dict, brand: dict) -> dict:
                   f"    <pubDate>{stamp}</pubDate>\n"
                   f"    <description>{html.escape(desc)}</description>\n"
                   f"  </item>\n")
+    # the site's one line, from brand.json even when a caller's brand is partial
+    what = brand.get("what") or json.loads((ROOT / "data" / "brand.json").read_text())["what"]
     (out / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0"><channel>\n'
-        f"  <title>{html.escape(brand['name'])}: new quota-carrying roles</title>\n"
+        f"  <title>{html.escape(brand['name'])}: new roles</title>\n"
         f"  <link>{site}/</link>\n"
-        f"  <description>Sales roles at state and local government technology "
-        f"companies, first seen on the most recent run"
+        f"  <description>{html.escape(what.rstrip('.'))}, first seen on "
+        f"the most recent run"
         + (f": the first {CAP} of {len(fresh):,} by company name; the rest are "
            f"on the board" if len(fresh) > CAP else "") + ".</description>\n"
         f"  <lastBuildDate>{stamp}</lastBuildDate>\n"
@@ -2882,9 +3121,9 @@ def _conference_body(c: dict, tag: str, roster: list, hiring: list,
         lede = (("This edition has ended. " if ended else "")
                 + f'{where}We read this floor: <b>{len(roster)}</b> '
                 f'{"company" if len(roster) == 1 else "companies"} on file'
-                + (f', <b>{n_hire}</b> of them hiring a seller today'
+                + (f', <b>{n_hire}</b> of them hiring today'
                    if n_hire else
-                   ', and none of them is hiring a seller today')
+                   ', and none of them has a role open today')
                 + '.')
     else:
         state = '<span class="cfx-state"><i></i>Floor not read yet</span>'
@@ -2937,10 +3176,11 @@ def _conference_body(c: dict, tag: str, roster: list, hiring: list,
     if swept:
         rows = []
         for o in roster[:10]:
-            # the company's quota-carrying roles, as its own page counts them:
-            # the column printed every open role, so Motorola's 359 sat under
-            # a "sales roles" heading beside a company page saying 62
-            n = o.get("quota_roles") or 0
+            # the company's open roles, as its own page counts them, under a
+            # heading that says so: the column once printed every open role
+            # under "sales roles" (Motorola's 359 beside a page saying 62).
+            # Sellers only until 2026-12-08.
+            n = o.get("open_roles") or 0
             place = " / ".join(x for x in (o.get("sector"), o.get("category")) if x)
             # LINK ONLY WHERE A PAGE WAS WRITTEN. has_static_page is the one
             # gate on whether /c/<id>.html exists, and this roster linked every
@@ -2982,9 +3222,9 @@ def _conference_body(c: dict, tag: str, roster: list, hiring: list,
             f'<section class="cfx-sec"><h2>Who exhibits here &middot; hiring first'
             f'<span>{len(roster)} '
             f'{"company" if len(roster) == 1 else "companies"}'
-            f'{f" &middot; {n_hire} hiring a seller" if n_hire else ""}</span></h2>'
+            f'{f" &middot; {n_hire} hiring" if n_hire else ""}</span></h2>'
             f'<table class="cfx-roster"><thead><tr><th>Company</th>'
-            f'<th>On the board</th><th class="n">Quota-carrying roles</th></tr></thead>'
+            f'<th>On the board</th><th class="n">Open roles</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>{more}'
             f'<p class="cfx-more">These are the exhibitors <em>we</em> track from '
             f'this show, not the show&rsquo;s own list. A short roster here means '
@@ -3224,22 +3464,22 @@ def write_conference_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
         tag = c.get("tag") or c.get("event_tag")
         if not tag:
             continue
-        # sellers first: a quota-carrying role, then any open role at all
+        # the most open roles first (sellers first until 2026-12-08)
         roster = sorted(by_tag.get(tag, []),
-                        key=lambda o: (-(o.get("quota_roles") or 0), -(o.get("open_roles") or 0),
-                                       o.get("name") or ""))
+                        key=lambda o: (-(o.get("open_roles") or 0), o.get("name") or ""))
         if not conference_gets_a_page(c, by_tag):
             continue      # nothing to say that the catalogue tab does not say
-        # HIRING A SELLER means a quota-carrying role. This took any open role:
-        # APCO's page said 9 of 32 were "hiring a seller today" where 5 were,
-        # counting Aurelian's eight engineering and product openings among
-        # them (launch audit 2, 2026-10-09).
-        hiring = [o for o in roster if o.get("quota_roles")]
+        # HIRING means a role open, of any SLED family, since 2026-12-08, when
+        # the board opened on every SLED role. Until then it meant a seller,
+        # and the words said "hiring a seller": they took any open role once
+        # while saying a seller (APCO, launch audit 2, 2026-10-09), so the
+        # words and the count move together.
+        hiring = [o for o in roster if o.get("open_roles")]
         # The <meta description> is what a search result and a link unfurl
         # show, so it says the one thing this page can answer that nothing
         # else can - and says it about US, never about the show's floor.
         line = (f"{len(hiring)} of the {len(roster)} exhibitors we track here "
-                f"are hiring a seller" if roster else "No exhibitors tracked here yet")
+                f"are hiring" if roster else "No exhibitors tracked here yet")
         span = _ics_range(c.get("dates"))
         peers = [x for x in dept_index.get(c.get("department") or "", [])
                  if x.get("tag") != tag and conference_gets_a_page(x, by_tag)]
@@ -3260,8 +3500,7 @@ def write_conference_pages(out: pathlib.Path, board: dict, brand: dict) -> int:
             # hiring said it too (review of launch audit 3)
             f"{c.get('name') or tag}{': who is hiring' if hiring else ''} · {brand['name']}",
             (f"{line}. " + (f"{c.get('dates')}, {c.get('city')}. " if c.get("dates") else "")
-             + ("Sales roles at the govtech companies on this floor." if hiring
-                else "" if roster else "We have not read this floor yet.")).rstrip(),
+             + ("" if roster else "We have not read this floor yet.")).rstrip(),
             f"{site}/e/{_slugify(tag)}", body, brand, "conferences",
             css=_default_css(brand) + CFPAGE_CSS, wrap=False))
         events[tag] = {"n": c.get("name") or tag, "p": _slugify(tag), "l": line,
@@ -3352,12 +3591,13 @@ def write_noscript(out: pathlib.Path, board: dict, brand: dict) -> int:
     anchor = m.group(0)
 
     name = brand.get("name") or "SLED JOBS"
-    # COUNTED AS THE BOARD OPENS: quota-carrying roles not placed outside the
-    # US, by opening (index.html boardDefault). It printed every opening of
-    # every family, 6,656 under "every open sales role" beside a home card
-    # saying 552 (launch audit 2, 2026-10-09).
+    # COUNTED AS THE BOARD OPENS: every SLED role not placed outside the US,
+    # by opening (index.html boardDefault; quota-carrying ones until
+    # 2026-12-08). It once printed every opening of every family worldwide,
+    # 6,656 under "every open sales role" beside a home card saying 552
+    # (launch audit 2, 2026-10-09).
     sell = [p_ for p_ in board.get("postings") or []
-            if p_.get("quota_carrying") and p_.get("is_us") is not False]
+            if p_.get("is_us") is not False]
     n_roles = len({p_.get("opening_id") or p_.get("id") for p_ in sell})
     n_cos = len({p_.get("company_id") for p_ in sell})
     # The states that actually have a page, read off what write_state_pages
@@ -3375,14 +3615,14 @@ def write_noscript(out: pathlib.Path, board: dict, brand: dict) -> int:
     block = (
         '<noscript><div class="nojs">'
         f'<h1>{html.escape(name)}</h1>'
-        f'<p>Every open sales role at state and local government technology '
-        f'companies. <strong>{n_roles:,} open sales roles</strong> at '
+        f'<p>{html.escape(brand.get("what") or "")} '
+        f'<strong>{n_roles:,} open roles</strong> not placed outside the US, at '
         f'{n_cos:,} companies, out of '
         f'{len(board.get("organizations") or []):,} we track, rebuilt every '
         f'night.</p>'
         '<p>This page normally assembles itself in your browser. With '
         'JavaScript off, these pages need none:</p>'
-        f'<h2>Sales roles by state</h2><ul class="nojs-cols">{links}</ul>'
+        f'<h2>Roles by state</h2><ul class="nojs-cols">{links}</ul>'
         '<h2>Everything else</h2><ul>'
         '<li><a href="/feed.xml">The newest roles, as a feed</a></li>'
         '<li><a href="/sitemap.xml">Every company, state and conference page</a></li>'
@@ -3512,6 +3752,19 @@ def google_sign_in() -> bool:
     return m.group(1) == "true"
 
 
+def boards_version(html: str, public: bool) -> str:
+    """landing.html carries both versions of every line the launch switch
+    changes, between <!--boards-shut--> and <!--boards-open--> markers (owner,
+    2026-12-11, option C: "Open the job and company pages, keep the landing
+    page as the front door"). Keep the one functions/_gate.js says - shut
+    while boards_signed_in(), open once BOARDS_OPEN is true - and drop the
+    markers. The same rule as sign_in_version, for the same reason: the file
+    is served as built, and a page carrying both would say both."""
+    keep, drop = ("open", "shut") if public else ("shut", "open")
+    html = re.sub(rf"<!--boards-{drop}-->.*?<!--/boards-{drop}-->", "", html, flags=re.S)
+    return re.sub(rf"<!--/?boards-{keep}-->", "", html)
+
+
 def sign_in_version(html: str, google: bool) -> str:
     """landing.html carries both versions of every line "Continue with Google"
     changes, between <!--google-on--> and <!--google-off--> markers (owner,
@@ -3524,23 +3777,176 @@ def sign_in_version(html: str, google: bool) -> str:
     return re.sub(rf"<!--/?google-{keep}-->", "", html)
 
 
-def ship_file(name: str, out: pathlib.Path) -> None:
-    """One of SHIP into the output, landing.html with its sign-in chosen."""
+# THE FRONT PAGE'S TWO TICKERS (owner, 2026-12-08: "can we get some of the new
+# jobs shown on there every day and the upcoming conferences? have like a
+# ticker of the new jobs posted recently and the conferences that are
+# happening that week"; each job shows "title, company, salary if you got it").
+#
+# The page runs no script, so the lanes are written into it when the site is
+# built, from that night's board: the nightly crawl commits board.json, Pages
+# rebuilds, and the front page carries the new roles. This is the one place
+# board rows reach a page a visitor with no sign-in can read, so it carries
+# only what the owner named: a role's title, its company and the pay the
+# posting states. Each item links to the sign-in, which returns the person to
+# that role or that conference's page - or, once the boards are open
+# (functions/_gate.js BOARDS_OPEN), to the page itself (_door).
+TICKER_JOBS = 18          # the newest roles on the front page, one per company
+TICKER_WEEK_MAX = 12      # conferences in this week's lane at most
+TICKER_NEXT = 4           # the next ones, shown on a week with none
+_TICKER_GO = ('<svg class="job-go" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" '
+              'fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" '
+              'stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>')
+
+
+def ticker_jobs(board: dict, n: int = TICKER_JOBS) -> list:
+    """The newest roles for the front page: placed in the US (a showcase names
+    no role abroad or unplaced), one per company, newest first; within a day
+    those that state their pay first, then in an order drawn fresh for each
+    board day, so the same companies do not lead every night (A-Z would put
+    the A's first for good). The draw hangs on the board's date alone: one
+    board always builds one page. Every row on board.json is a SLED role
+    (2026-12-08), so nothing else is filtered."""
+    import hashlib
+    day = _board_day(board).isoformat()
+    rows = [p for p in board.get("postings") or []
+            if p.get("is_us") is True and p.get("title") and p.get("company")
+            and p.get("company_id") and p.get("id")]
+    rows.sort(key=lambda p: hashlib.sha256(f"{day}|{p['id']}".encode()).hexdigest())
+    rows.sort(key=lambda p: bool(_pay_text(p.get("comp"))), reverse=True)
+    rows.sort(key=lambda p: str(p.get("first_seen") or "")[:10], reverse=True)
+    seen, out = set(), []
+    for p in rows:
+        if p["company_id"] in seen:
+            continue
+        seen.add(p["company_id"])
+        out.append(p)
+        if len(out) >= n:
+            break
+    return out
+
+
+def ticker_conferences(cons: list, today: dt.date) -> tuple[str, list]:
+    """("week", the conferences on this Monday-to-Sunday week) or ("next", the
+    next few to start after it), each a (row, (first day, last day)). Dates
+    are read by _ics_range only, so an event whose dates will not parse, or
+    are not announced, is never placed on a week."""
+    mon = today - dt.timedelta(days=today.weekday())
+    sun = mon + dt.timedelta(days=6)
+    dated = []
+    for c in cons:
+        r = _ics_range(c.get("dates") or "")
+        if r and c.get("tag") and (c.get("name") or c.get("tag")):
+            dated.append((c, r))
+    key = lambda x: (x[1][0], str(x[0].get("name") or x[0]["tag"]).lower())  # noqa: E731
+    week = sorted(((c, r) for c, r in dated if r[0] <= sun and r[1] >= mon), key=key)
+    if week:
+        return "week", week[:TICKER_WEEK_MAX]
+    return "next", sorted(((c, r) for c, r in dated if r[0] > sun), key=key)[:TICKER_NEXT]
+
+
+def _signin_to(path: str) -> str:
+    """The sign-in, returning the person to `path` (functions/_to.js keeps it on this site)."""
+    import brand
+    return brand.SITE + "/signin?to=" + urllib.parse.quote(path, safe="")
+
+
+def _door(path: str) -> str:
+    """Where a front-page item opens `path`: through the sign-in while the
+    boards are signed-in, the page itself once they are open."""
+    import brand
+    return _signin_to(path) if boards_signed_in() else brand.SITE + path
+
+
+def _ticker_job(p: dict, still: bool) -> str:
+    e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    href = _door("/?role=" + urllib.parse.quote(str(p["id"]), safe=""))
+    pay = _pay_text(p.get("comp"))
+    pay = f'<span class="job-p"><span class="sr">, pay </span>{e(pay)}</span>' if pay else ""
+    tab = ' tabindex="-1"' if still else ""
+    return (f'<li class="job"><a href="{e(href)}"{tab}><span class="job-t">{e(p["title"])}</span>'
+            f'<span class="job-c"><span class="sr"> at </span>{e(p["company"])}</span>{pay}{_TICKER_GO}</a></li>')
+
+
+def _ticker_conf(c: dict, still: bool) -> str:
+    e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    href = _door(f"/e/{_slugify(c['tag'])}")
+    city = (f'<span class="conf-c"><span class="sr">, </span>{e(c["city"])}</span>'
+            if str(c.get("city") or "").strip() else "")
+    tab = ' tabindex="-1"' if still else ""
+    return (f'<li class="conf"><a href="{e(href)}"{tab}><span class="conf-n">{e(c.get("name") or c["tag"])}</span>'
+            f'<span class="conf-d"><span class="sr">, </span>{e(c["dates"])}</span>{city}</a></li>')
+
+
+def _board_day(board: dict) -> dt.date:
+    """The day the board was read: the week the conferences lane is for. The
+    board's own date, not the clock's, so one board always builds one page."""
+    try:
+        return dt.date.fromisoformat(str(board.get("generated") or "")[:10])
+    except ValueError:
+        return dt.datetime.now(dt.timezone.utc).date()
+
+
+def fill_landing(page: str, board: dict) -> str:
+    """landing.html with its two lanes stamped from `board`. Each lane's items
+    sit twice between its markers (the second list is aria-hidden, so its
+    links leave the tab order); a lane with nothing for tonight is dropped
+    whole. A page whose markers are not all there stops the build: it would
+    ship a front page with an empty board on it."""
+    jobs = ticker_jobs(board)
+    when, cons = ticker_conferences(board.get("conferences") or [], _board_day(board))
+    lanes = {"jobs": [lambda still, p=p: _ticker_job(p, still) for p in jobs],
+             "conferences": [lambda still, c=c: _ticker_conf(c, still) for c, _ in cons]}
+    for name, items in lanes.items():
+        marks = re.findall(rf"<!--ticker:{name}-->.*?<!--/ticker:{name}-->", page, flags=re.S)
+        lane = re.findall(rf"<!--lane:{name}-->.*?<!--/lane:{name}-->", page, flags=re.S)
+        if len(marks) != 2 or len(lane) != 1 or not all(m in lane[0] for m in marks):
+            raise SystemExit(f"landing.html has lost its {name} lane's markers (two ticker:{name} "
+                             f"inside one lane:{name}); refusing to ship a front page without it")
+        if not items:
+            page = page.replace(lane[0], "")
+            continue
+        # the first copy is the one read and tabbed through; the second, in the
+        # aria-hidden list, only carries the loop round, so its links take no focus
+        before, between, after = re.split(rf"<!--ticker:{name}-->.*?<!--/ticker:{name}-->", page, flags=re.S)
+        page = (before + "\n" + "\n".join(f(False) for f in items) + "\n"
+                + between + "\n" + "\n".join(f(True) for f in items) + "\n" + after)
+        page = re.sub(rf"<!--/?lane:{name}-->", "", page)
+    label = "Conferences this week" if when == "week" else "Next conferences"
+    page = re.sub(r"<!--ticker:conferences-label-->.*?<!--/ticker:conferences-label-->", label, page, flags=re.S)
+    return page
+
+
+def ship_file(name: str, out: pathlib.Path, board: dict | None = None) -> None:
+    """One of SHIP into the output, landing.html with its sign-in and its
+    launch version chosen and its two tickers filled from `board`
+    (data/board.json when not given)."""
     if name == "landing.html":
-        (out / name).write_text(sign_in_version((ROOT / name).read_text(), google_sign_in()))
+        if board is None:
+            board = json.loads((ROOT / "data" / "board.json").read_text())
+        page = boards_version(sign_in_version((ROOT / name).read_text(), google_sign_in()),
+                              not boards_signed_in())
+        (out / name).write_text(fill_landing(page, board))
     else:
         shutil.copy2(ROOT / name, out / name)
 
 
 def boards_signed_in() -> bool:
     """Whether the boards are for signed-in members only: functions/_gate.js
-    GATED, read off the source the Function runs, so the crawl files and
-    the gate cannot disagree."""
+    GATED, and BOARDS_OPEN not yet switched on (launch, option C, owner
+    2026-12-11), read off the source the Function runs, so the crawl files,
+    the front page's links and the gate cannot disagree."""
     src = (ROOT / "functions" / "_gate.js").read_text()
     m = re.search(r"^export const GATED = (true|false);", src, re.M)
-    if not m:
-        raise SystemExit("functions/_gate.js declares no GATED; refusing to guess what is public")
-    return m.group(1) == "true"
+    o = re.search(r"^export const BOARDS_OPEN = (true|false);", src, re.M)
+    if not m or not o:
+        raise SystemExit("functions/_gate.js declares no GATED or no BOARDS_OPEN; "
+                         "refusing to guess what is public")
+    return m.group(1) == "true" and o.group(1) == "false"
+
+
+# What robots.txt keeps crawlers off once the boards are public: the doors
+# that keep a sign-in (functions/_gate.js) or carry a token in the address.
+SIGNED_IN_DOORS = ("/admin", "/alerts", "/api/", "/beta", "/claim", "/oidc/", "/signin")
 
 
 # CLOUDFLARE SERVES THE EXTENSIONLESS FORM AND 308s THE OTHER.
@@ -3589,7 +3995,8 @@ def write_crawl_files(out: pathlib.Path, board: dict, brand: dict) -> dict:
         return {"urls": len(urls), "companies": 0}
     # The app's own tabs (index.html TABS). "market" and "alerts" were listed
     # here and neither is a tab: both opened the job list (2026-10-06).
-    for tab in ("jobs", "companies", "conferences", "intel"):
+    # The Market intel tab (?tab=intel) was taken out 2026-12-15.
+    for tab in ("jobs", "companies", "conferences"):
         urls.append((f"{site}/?tab={tab}", "daily", "0.8"))
     # every company that HAS a page, not every company that is hiring - the
     # 1,810-near-identical-documents argument dies once a page carries a
@@ -3601,9 +4008,7 @@ def write_crawl_files(out: pathlib.Path, board: dict, brand: dict) -> dict:
     # never runs JavaScript can actually read.
     for o in sorted(hiring, key=lambda x: -(x.get("open_roles") or 0)):
         urls.append((f"{site}/c/{urllib.parse.quote(o['id'])}", "weekly", "0.6"))
-    for st in sorted({(p_.get("office") or {}).get("state")
-                      for p_ in board.get("postings", [])
-                      if p_.get("family") in ("gtm", "field")} - {None, ""}):
+    for st in sorted(set(state_postings(board)) - {None, ""}):
         urls.append((f"{site}/s/{st.lower()}", "weekly", "0.6"))
     # A SUBSET OF WHAT THE PAGE WRITER WRITES. Listing a row that never got a
     # page hands Google a canonical address that 404s; 17 of 138 once did.
@@ -3677,10 +4082,16 @@ def write_crawl_files(out: pathlib.Path, board: dict, brand: dict) -> dict:
     for u, seen in unread:
         urls.append((u, "daily", "0.7", seen))
     _write_sitemap(out, urls)
+    # THE DOORS THAT KEEP THEIR SIGN-IN once the boards open (functions/
+    # _gate.js BOARDS_OPEN): every company page links to /claim?co= and
+    # /alerts?company=, so a crawler following them would spend a Function
+    # request on a noindex sign-in card each, thousands a crawl
     (out / "robots.txt").write_text(
-        "# Every page here is public and meant to be found.\n"
+        "# Every board page here is public and meant to be found. The doors\n"
+        "# below need a sign-in or carry a token, so crawlers are kept off them.\n"
         "User-agent: *\n"
         "Allow: /\n"
+        + "".join(f"Disallow: {d}\n" for d in SIGNED_IN_DOORS) +
         "# data/ is NOT disallowed: the board draws every role page from\n"
         "# data/board.json, and a crawler that may not fetch it renders an\n"
         "# error message instead of the role.\n"
@@ -3698,7 +4109,25 @@ def main() -> int:
                          "have looked and the drop is real.")
     ap.add_argument("--check-only", action="store_true",
                     help="run the gate and exit; write nothing")
+    ap.add_argument("--rescope", metavar="WHY",
+                    help="the board's scope changed on purpose: write data/"
+                         f"{REBASELINE} from data/board.json's own counts and exit "
+                         "(needs --by)")
+    ap.add_argument("--by", help="who decided the rescope (with --rescope)")
     a = ap.parse_args()
+
+    if a.rescope is not None:
+        if not (a.rescope.strip() and (a.by or "").strip()):
+            ap.error("--rescope needs a reason and --by someone")
+        rec = write_rebaseline(json.loads((ROOT / "data" / "board.json").read_text()),
+                               a.by, a.rescope)
+        if rebaseline() is None:
+            print(f"data/{REBASELINE} was written but is not whole (an empty board?): "
+                  f"the gate will ignore it", file=sys.stderr)
+            return 1
+        print(f"wrote data/{REBASELINE}: on {rec['on']}, {rec['postings']} postings at "
+              f"{rec['hiring']} companies with an opening")
+        return 0
 
     board_src = json.loads((ROOT / "data" / "board.json").read_text())
     objections = sanity_check(board_src)
@@ -3726,7 +4155,7 @@ def main() -> int:
     (out / "data").mkdir(parents=True)
 
     for name in SHIP:
-        ship_file(name, out)
+        ship_file(name, out, board_src)
 
     # the mascot: favicon, hero and the four expression heads
     mascot = ROOT / "assets" / "mascot"

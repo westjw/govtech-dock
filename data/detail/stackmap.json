@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-04-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Empowering Student Independence with Smart Wayfinding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2026/4/10/empowering-student-independence-with-smart-wayfinding"
+  },
+  {
+   "date": "2026-01-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "StackMap Reflecting and Looking toward 2026: A Year of Progress, Partnership, and Purpose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2026/1/15/stackmap-reflecting-and-looking-toward-2026-a-year-of-progress-partnership-and-purpose"
+  },
+  {
+   "date": "2025-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Librarians Are Thinking About Right Now: Insights From Core Forum & Access Services 2025",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/11/25/what-librarians-are-thinking-about-right-now-insights-from-core-forum-amp-access-services-2025"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Team Spotlight: David \u2013 Software Engineer at StackMap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/10/21/team-spotlight-david-software-engineer-at-stackmap"
+  },
+  {
+   "date": "2025-09-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hays Public Library Enhances Wayfinding with StackMap and TLC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/9/11/hays-public-library-enhances-wayfinding-with-stackmap-and-tlc"
+  },
+  {
+   "date": "2025-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "A Conversation between StackMap and Library Thought Leader, Marshall Breeding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/8/21/a-conversation-between-stackmap-and-library-thought-leader-marshall-breeding"
+  },
+  {
+   "date": "2025-06-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "StackMap Brings Efficient Signage and Staff Training along with Maps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/6/19/stackmap-brings-efficient-signage-and-staff-training-along-with-maps"
+  },
+  {
+   "date": "2025-05-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Turning a Maze into a Map: StackMap Guides the Way at Hamilton Public",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/5/16/turning-a-maze-into-a-map-stackmap-guides-the-way-at-hamilton-public"
+  },
+  {
+   "date": "2025-04-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Early Adoption, Lasting Impact: Algonquin Leads Consortium to Better Wayfinding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/4/23/early-adoption-lasting-impact-algonquin-leads-consortium-to-better-wayfinding"
+  },
+  {
+   "date": "2025-03-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From SirsiDynix, to Polaris, to Vega, StackMap Makes the Transition Smooth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/3/28/from-sirsidynix-to-polaris-to-vega-stackmap-makes-the-transition-smooth"
+  },
+  {
+   "date": "2025-02-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Multilingual Mapping and Custom Support in Tel Aviv",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/2/19/multilingual-mapping-and-custom-support-in-tel-aviv"
+  },
+  {
+   "date": "2025-01-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Big Transition Ahead? No Better Time to Get StackMap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackmap.io/blog/2025/1/17/big-transition-ahead-no-better-time-to-get-stackmap"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "StackMap sells indoor mapping software for libraries, described on its own pages as a unified platform of indoor mapping tools shaped to a library community's needs. The Collection Mapping product connects to a library catalog, discovery and mobile search to provide a map and written directions to any item. Explore puts a library's physical space and resources on a kiosk, mobile device, or web browser.",

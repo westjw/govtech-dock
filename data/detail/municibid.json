@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Where Can I Buy Government Surplus Vehicles Online?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://municibid.com/blog/where-to-buy-government-surplus-vehicles-online"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Great American Digital Corridors: A $20M USDOT Grant With No Local Match",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://municibid.com/blog/great-american-digital-corridors-program"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Rock Salt Prices in 2026: What Towns Are Paying Per Ton",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://municibid.com/blog/rock-salt-prices-2026"
+  },
+  {
    "date": "2026-11-22",
    "date_source": "time",
    "first_seen": "2026-11-22",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://municibid.com/blog/skid-steer-rental-cost-analysis-buy-vs-rent"
-  },
-  {
-   "date": "2026-07-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Government Surplus Recovery: Why Some Agencies Underperform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municibid.com/blog/government-surplus-recovery-why-agencies-underperform"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Dump Truck for Sale: Complete Buyer's Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municibid.com/blog/dump-truck-for-sale-buyers-guide"
-  },
-  {
-   "date": "2026-07-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Celebrating 20 Years of Municibid: Our Anniversary Picnic Recap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municibid.com/blog/celebrating-20-years-of-municibid-our-anniversary-picnic-recap"
   }
  ],
  "profile": {

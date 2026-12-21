@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "EV range drops in the cold. How do models with heat pumps compare?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/ev-heat-pump-range-efficiency/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Geotab's response to .NET Framework vulnerability (CVE-2026-142748)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/nemesiis-vulnerability-response-cve-2026-142748/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The electrification answers already in your fleet data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/fleet-electrification-planning-telematics-data/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "AI agent security: three risks and three controls for governing AI agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/ai-agent-security/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Solving for the way customers work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/minds-behind-the-miles-ana-villegas/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/pre-trip-inspection-cdl/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "9 best DOT compliance software tools for fleets [2026]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/best-dot-compliance-software/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "Connecting Fleets Without Slowing Them Down",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/minds-behind-the-miles-melissa-hoffman/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "OTR trucking: How to improve driver safety and fleet efficiency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/otr-trucking/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "How to start a trucking business: Step-by-step guide for owner operators",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/how-to-start-a-trucking-business/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Geotab's Response to PHP Vulnerabilities (CVE-2026-109618, CVE-2026-109619)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/php-vulnerability-response-cve-2026-109618-109619/"
   }
  ],
  "profile": {

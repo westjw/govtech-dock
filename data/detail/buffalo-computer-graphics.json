@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What to Expect From an Emergency Management Plan Design Partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-plan-design-partner"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Exercise and Training Services: Building Readiness Before the Next Incident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/exercise-training-services-readiness"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Activation Support Emergency Management: A Guide to EOC Surge Capacity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/activation-support-emergency-management-eoc-surge"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "What Does an ICS Trained FEMA Certified Support Team Actually Do?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/ics-trained-fema-certified-support"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "A Buyer's Guide to Emergency Management Plan Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-plan-development-guide"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Risk Assessment Emergency Management: Purpose, Process, and Methodologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/risk-assessment-emergency-management"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Choosing an Emergency Management Partner: Moving Beyond Transactional Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-partner-software"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-25",
+   "headline": "What Does True Interoperability Across Emergency Response Systems Look Like?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/true-interoperability-emergency-response-systems"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "Choosing an Emergency Management Vendor With True GIS and API Expertise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-vendor-gis-expertise"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -26,87 +107,37 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/power-bi-arcgis-online-emergency-management"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "How to Integrate 911 Dispatch Data Into Your Incident Management System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/how-to-integrate-911-dispatch-data-into-your-incident-system"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "How API Integrations Improve Emergency Response Coordination",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/api-integrations-emergency-response-teams-need-to-coordinate"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "What Is GIS Emergency Management and Why It Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/gis-emergency-management-what-it-is-and-why-it-matters"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Why GIS Software for Emergency Management Is Critical for Modern Incident Response",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/gis-software-for-emergency-management-why-it-is-critical"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "What Is Interoperability in Emergency Management?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/interoperability-in-emergency-management-why-it-matters"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "What Is ECDIS and Why Electronic Charting Matters for Modern Vessels",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/electronic-chart-display-and-information-system-ecdis-guide"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "After Action Report Template: How to Document Lessons Learned",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/after-action-report-template-how-to-capture-lessons-learned"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "How Navigation Simulators Prepare Mariners for Real-World Conditions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/navigation-simulator-how-it-prepares-mariners-for-real-seas"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "Emergency Management Plan Template: What to Include",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/emergency-management-plan-template-sections"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Buffalo Computer Graphics builds software for emergency response and maritime simulation, operating as one company with two platforms. The DLAN platform is incident management software for emergency managers, responders, hospitals, and utilities, while a separate maritime line offers radar, communications, and navigation training tools. DLAN itself is described as a secure, web-based platform that integrates the tools needed to manage incidents of any size.",
+   "The incident management division covers the full emergency lifecycle, from preparedness and planning through mitigation and reporting. Features include real-time dashboards, mobile and offline access, and integration with 911, weather, and GIS systems."
+  ],
+  "quote": {
+   "text": "DLAN is our secure, web-based platform integrating all tools needed to manage incidents of any size.",
+   "url": "https://www.bcgeng.com/im/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.bcgeng.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bcgeng.com/im/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bcgeng.com",
+    "https://www.bcgeng.com/im/products"
+   ],
+   [
+    "https://www.bcgeng.com/im/products"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

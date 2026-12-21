@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Valuebase builds software for property tax assessment offices, combining AI appraisal assistance, ratio study tools, and data enrichment into a suite used to produce defensible property values. The core offering includes ValPal, an AI appraisal assistant that checks taxpayer appraisals against standards, a ratio study tool that calculates statistics and flags outlier sales, and an effective age calculator for consistent depreciation estimates. Beyond the free tools, the paid product delivers custom valuation models, data quality scoring, enrichment features tagged onto parcels, neighborhood redrawing, and map visualization that integrates with existing CAMA systems.",
+   "The company describes itself as having grown from a research group studying how modern techniques could transform property assessment into a company building valuation models based on machine learning and regression analysis. Its process is centered on market analysis followed by building models tailored to each jurisdiction it serves."
+  ],
+  "quote": {
+   "text": "What if you could walk into every board hearing with a defensible value?",
+   "url": "https://www.valuebase.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.valuebase.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.valuebase.ai/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.valuebase.ai"
+   ],
+   [
+    "https://www.valuebase.ai/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

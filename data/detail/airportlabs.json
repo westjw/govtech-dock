@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Why does a single delay affect 10 other flights?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/why-does-a-single-delay-affect-10-other-flights"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Why \"on time\" means something different for operations than for you, the passenger",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/why-on-time-means-something-different-for-operations-than-for-you-the-passenger"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Community App Forum 2026: What Airports From 14 Countries Shared at Lisbon Airport",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/airport-community-app-forum-2026-lisbon-airport"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "index-text",
    "first_seen": "2026-11-05",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airportlabs.com/post/when-the-screens-lose-power-reaching-passengers-without-a-display"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FIDS Offline Mode: What Happens When the Flight Data Stops",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/fids-offline-mode-what-happens-when-the-flight-data-stops"
-  },
-  {
-   "date": "2026-08-14",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FIDS Resilience: What Happens to Your Screens When One Component Fails",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/fids-resilience-what-happens-to-your-screens-when-one-component-fails"
-  },
-  {
-   "date": "2026-08-07",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Architecture Of A Connected Airport: What Real-Time Data Integration Looks Like In Practice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/the-architecture-of-a-connected-airport-what-real-time-data-integration-looks-like-in-practice-7a811"
   }
  ],
  "profile": {

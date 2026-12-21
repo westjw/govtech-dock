@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Willowglen builds control and automation software, including the SentientQ platform, for large-scale, mission-critical industrial projects. Its metro and heavy rail products are built for passenger and cargo rail operations, integrating sub-systems for rail applications. The company also offers products for the energy industry that let operators monitor and control systems with real-time data integration.",
+   "Willowglen has delivered SCADA systems and related control technology since 1971, with deployments spanning rail, energy, water, and oil and gas sectors. Historical projects show its SCADA products controlling metro lines, electrical grids, and pipelines for operators across several countries."
+  ],
+  "quote": {
+   "text": "SentientQ is Willowglen\u2019s solution for addressing all of the challenges found in large-scale automation projects; bringing security, transparency and consistency to complex and diverse environments.",
+   "url": "https://willowglensystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://willowglensystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://willowglensystems.com/company/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://willowglensystems.com/company/history/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://willowglensystems.com"
+   ],
+   [
+    "https://willowglensystems.com/company/about-us/",
+    "https://willowglensystems.com/company/history/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

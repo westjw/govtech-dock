@@ -90,5 +90,35 @@
    "kind_rule": null,
    "url": "https://www.convey911.com/blog/text-languages"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Convey911 provides a web-based communications platform that supports text, multimedia, video, and location-sharing with integrated language translation covering over 185 languages and dialects. The company offers a cloud-based text-to-911 service with automatic language detection and translation, along with over-the-phone interpretation and mass multilingual messaging tools. These tools are built to help call takers and dispatchers communicate in nearly any language across text, video, and voice using a proprietary translation engine.",
+   "Convey911 provides language translation and communications tools for public safety, law enforcement, and government services, with a focus on 911 and public safety agencies. The company describes itself as a communications and language translation solution for emergency services, local government agencies, and enterprises."
+  ],
+  "quote": {
+   "text": "Enabling public safety to communicate in any language over text, video, and voice",
+   "url": "https://www.convey911.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.convey911.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.convey911.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.convey911.com/"
+   ],
+   [
+    "https://www.convey911.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

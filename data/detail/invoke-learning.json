@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Migrating Your Systems? Don't Leave Your Data Behind.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://invokelearning.com/resources/blog/migrating-your-systems-dont-leave-your-data-behind"
+  },
+  {
    "date": "2026-10-21",
    "date_source": "time",
    "first_seen": "2026-10-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://invokelearning.com/press/invokelearning-adds-evisions-as-partner?hsLang=en"
-  },
-  {
-   "date": "2025-06-04",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Invoke Learning and Macmillan Learning Announce Strategic Partnership to Advance Student Engagement and Success in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://invokelearning.com/press/macmillan-learning-partnership-announcement?hsLang=en"
   }
  ],
  "profile": {

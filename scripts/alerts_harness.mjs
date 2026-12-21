@@ -119,6 +119,16 @@ out.settingsNamesDown = { ok: down.ok, names: down.company_names };
 out.settingsOwnerTag = down.owner_tag
   === await (await import("../functions/api/saved.js")).ownerTag("pat@example.org");
 delete env.ASSETS;
+/* THE QUOTA TICK BELONGS TO SALES & MARKETING (2026-12-08): every
+   quota-carrying title is a sales one, so quota-only beside another Role
+   would mail nothing, ever. The stored prefs for each pairing. */
+out.quotaPrefs = {};
+for (const [k, fam] of [["engineering", "engineering"], ["gtm", "gtm"], ["any", null], ["bogus", "nope"]]) {
+  await post({ action: "update", token, prefs: { cadence: "weekly", family: fam, quota_only: true } });
+  const pr = JSON.parse(KV.get("sub:" + token).v).prefs || {};
+  out.quotaPrefs[k] = { family: pr.family ?? null, quota_only: pr.quota_only };
+}
+await post({ action: "update", token, prefs: { cadence: "weekly" } });
 
 /* 5. An already-subscribed address: one settings mail, then a cooldown. */
 const before = sent.length;

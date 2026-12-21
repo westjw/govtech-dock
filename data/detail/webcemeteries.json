@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "webCemeteries sells a cloud-based system for managing cemetery records, maps, and operations, combining maps, owners, deceased records, work orders, and contracts in one integrated platform. The management product includes digital mapping, work order assignment and tracking, a built-in CRM, and integrated payment processing for contracts. The company also offers to digitize paper cemetery records through on-site scanning and off-site transcription performed in the United States.",
+   "webCemeteries also provides public-facing website tools so cemeteries can let families search burial records, get walk-to-grave directions, and view available property. A memorial product called Remember My Journey lets families build timelines of photos, videos, and memories for a loved one. A lead-generation tool called Forever Plot lets cemeteries display property availability on interactive maps and connect inquiries directly into the sales process."
+  ],
+  "quote": {
+   "text": "A website is your \u201cdigital front gate.\u201d Showcase your cemetery\u2019s beauty and value and tell your story with our industry-renowned websites.",
+   "url": "https://webcemeteries.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://webcemeteries.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://webcemeteries.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://webcemeteries.com/solutions/cemetery-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://webcemeteries.com/solutions/public-tools/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://webcemeteries.com/solutions/",
+    "https://webcemeteries.com/solutions/cemetery-management/"
+   ],
+   [
+    "https://webcemeteries.com/solutions/public-tools/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PCI Completes SOC 1, SOC 2, and FISMA Audits, Strengthening Security for 2027 & Beyond",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/12/04/pci-completes-soc-1-soc-2-and-fisma-audits-strengthening-security-for-2027-beyond/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Fewer Than Six Months to Go-Live: What Xcel Energy & PCI Learned Joining SPP\u2019s RTO Expansion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/11/24/fewer-than-six-months-to-go-live-what-xcel-energy-and-pci-learned-joining-spps-rto-expansion/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Back in Texas: 3 Takeaways from an AI-Enabled ETWA 2026 (Besides How Much I Missed Texan Food)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/11/10/back-in-texas-3-takeaways-from-an-ai-enabled-etwa-2026-besides-how-much-i-missed-texan-food/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Power Mission Tomorrow: Navigating the New Energy Frontier at ETWA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/11/02/power-mission-tomorrow-navigating-the-new-energy-frontier-at-etwa-2026/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Why MISO Is Handing Large Load Forecasting to the Utilities That Serve Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/10/27/why-miso-is-handing-large-load-forecasting-to-the-utilities-that-serve-them/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Secure CI/CD Supports SOX Compliance in Regulated Industries",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/10/23/how-secure-ci-cd-supports-sox-compliance-in-regulated-industries/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a CLR & How Does It Differ From an NCLR?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/10/15/what-is-a-clr-how-does-it-differ-from-an-nclr/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "NPRR 1188 Brings Day-Ahead Energy Bidding to ERCOT\u2019s Controllable Loads: What to Know Before January 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/10/13/nprr-1188-brings-day-ahead-energy-bidding-to-ercots-controllable-loads-what-to-know-before-january-2027/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "PCI Energy Solutions Supports Portland General Electric\u2019s Go-Live in the CAISO Extended Day-Ahead Market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/news/pci-energy-solutions-supports-portland-general-electrics-go-live-in-the-caiso-extended-day-ahead-market/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Proven to Optimized, Part 4: The Last Responsible Moment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/10/01/proven-to-optimized-part-4-the-last-responsible-moment/"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How Cleco Turns Real-Time MISO Data into Real-Time Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/09/22/how-cleco-turns-real-time-miso-data-into-real-time-decisions/"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What Changes in Energy Accounting When a Utility Joins SPP Markets+",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pcienergysolutions.com/2026/09/18/what-changes-in-energy-accounting-when-a-utility-joins-spp-markets/"
+  }
+ ]
+}

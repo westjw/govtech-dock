@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "GDPR Compliance Requirements for Device Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/gdpr-compliance-requirements-for-device-management"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "When an old driver stops Windows 11 from starting, Absolute Rehydrate helps you recover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/when-an-old-driver-stops-windows-11-from-starting-absolute-rehydrate-helps-you-recover"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Secure Access Solutions for Work from Anywhere",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/secure-access-solutions-for-work-from-anywhere"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Anthropic\u2019s Quantum Breakthrough Provides a Look into the Future: Take Steps Now to Get Ahead of the Threat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/anthropics-quantum-breakthrough-provides-a-look-into-the-future-take-steps-now-to-get-ahead-of-the-threat"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "How Long Should Ransomware Recovery Take?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/how-long-should-ransomware-recovery-take"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Truly Autonomous Vulnerability & Patch Management, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/truly-autonomous-vulnerability-patch-management-explained"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Compliance Automation for Enterprise IT Teams, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/compliance-automation-for-enterprise-it-teams-explained"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "What Are the Best Autonomous Endpoint Management Solutions?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/what-are-the-best-autonomous-endpoint-management-solutions"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -8,6 +80,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/best-zero-trust-networking-platforms-in-2026"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "What Does FedRAMP Certification Mean?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/what-does-fedramp-certification-mean"
   },
   {
    "date": "2026-11-12",
@@ -26,87 +107,42 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/ransomware-response-a-step-by-step-playbook-for-it-ops-teams"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "November 2026 Patch Tuesday: The Exploited Bug Is Rated Moderate",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/november-2026-patch-tuesday-the-exploited-bug-is-rated-moderate"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Automated vs. Autonomous vs. Agentic: Why the Words Matter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/automated-vs-autonomous-vs-agentic-why-the-words-matter"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "AI for Resilience. Resilience for AI.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/ai-for-resilience-resilience-for-ai"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Absolute Secure Endpoint Agent for Linux Now Generally Available, Plus AI Performance Insights and More",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/absolute-secure-endpoint-agent-for-linux-now-generally-available-plus-ai-performance-insights-and-more"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Best Endpoint Management Software for Enterprises in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/best-endpoint-management-software-for-enterprises-in-2026"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Laptop Tracking Software: How to Track and Recover a Lost Laptop",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/laptop-tracking-software-how-to-track-and-recover-a-lost-laptop"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-31",
-   "headline": "October 2026 Patch Tuesday: 1,404 Fixes and an Exploited MOTW Bypass",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/october-2026-patch-tuesday-1404-fixes-and-an-exploited-motw-bypass"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "What Is Cyber Security Awareness Month? 2026 Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/what-is-cyber-security-awareness-month-2026-guide"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Embedded AI Control Drives Greater Resilience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/embedded-ai-control-drives-greater-resilience"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Absolute sells an autonomous cyber resilience platform built around firmware-embedded Persistence technology that survives OS failure, reimaging, or tampering. Its Secure Endpoint line gives IT and security teams visibility into devices and the ability to respond to risks with geofencing, freezing, wiping, or messaging end users.",
+   "Absolute Visibility tracks hardware inventory, installed software, device location, and sensitive data across a device fleet, on or off the corporate network. The company positions its platform for enterprises and organizations needing endpoint self-healing and patch and vulnerability management consolidated into one console."
+  ],
+  "quote": {
+   "text": "Absolute is embedded in the BIOS of 600M devices.",
+   "url": "https://www.absolute.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.absolute.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.absolute.com/platform/secure-endpoint",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.absolute.com/platform/absolute-visibility",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.absolute.com/",
+    "https://www.absolute.com/platform/secure-endpoint"
+   ],
+   [
+    "https://www.absolute.com/platform/absolute-visibility",
+    "https://www.absolute.com/platform/secure-endpoint"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

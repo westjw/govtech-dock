@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Two New Modules for Codio's Python Course: Exception Handling and Packaging",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.codio.com/blog/two-new-modules-for-codios-python-course-exception-handling-and-packaging"
+  },
+  {
    "date": "2026-11-02",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.codio.com/blog/maximizing-cybersecurity-employability"
-  },
-  {
-   "date": "2025-04-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Codio Now Supports Splice: Expanding Your Assessment Possibilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.codio.com/blog/codio-now-supports-splice"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How AI is transforming data-informed leadership and decision-making",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schoolai.com/blog/ai-transforming-data-informed-leadership"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://schoolai.com/blog/back-to-school-checklist-school-leaders"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "What school leaders should measure during the first month of AI adoption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://schoolai.com/blog/what-school-leaders-should-measure-during-first-month-ai-adoption"
   }
  ],
  "profile": {

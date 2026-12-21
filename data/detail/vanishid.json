@@ -1,7 +1,61 @@
 {
  "news": [
   {
-   "date": "2026-11-13",
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AI Data Security Concerns: The Hidden Risks Organizations Can No Longer Ignore",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/ai-data-security-concerns-the-hidden-risks-organizations-can-no-longer-ignore/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Cybersecurity For Manufacturing: Why Human Exposure Is A Growing Operational Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/cybersecurity-for-manufacturing/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Inside the External Identity Attack Surface Series: Former Xcel Energy Deputy CSO Jim Somborovich on the Evolution of Identity Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/inside-the-external-identity-attack-surface-series-jim-somborovich/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Cybersecurity For Healthcare Protects More Than Patient Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/cybersecurity-for-healthcare-protects-more-than-patient-records/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "Family Targets, Deepfakes, and Reused Passwords: What 75 AI Leaders\u2019 Exposure Reveals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/family-targets-deepfakes-and-reused-passwords-what-75-ai-leaders-exposure-reveals/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Cybersecurity For Wealth Management Firms: Essential Steps To Reduce Risk And Protect Client Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/cybersecurity-for-wealth-management-firms-essential-steps-to-reduce-risk-and-protect-client-data/"
+  },
+  {
+   "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-14",
    "headline": "Zero-Click Exploit: A Modern Cybersecurity Threat for Executives",
@@ -53,60 +107,37 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/your-digital-footprint-isnt-just-yours/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Help Desk Impersonation: Why This Call Works and How to Break It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/help-desk-impersonation-why-this-call-works/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "VanishID Delivers the Missing Control for AI-Fueled Help Desk Impersonation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/press-releases/vanishid-delivers-the-missing-control-for-ai-fueled-help-desk-impersonation/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "What Is Digital Risk Protection? Definition, How It Works, and Why It\u2019s Expanding to Protect People",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/what-is-digital-risk-protection/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Family Office Security and External Identity Security: Protecting High-Net-Worth Households",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/family-office-security-and-external-identity-protection-protecting-high-net-worth-households/"
-  },
-  {
-   "date": "2026-08-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "External Identity Security: Reconnaissance on Your People Goes Undefended. That\u2019s Changing.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/external-identity-security-reconnaissance-on-your-people-goes-undefended/"
-  },
-  {
-   "date": "2026-05-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Data Brokers and Your Executives: What\u2019s Publicly Available",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/data-brokers-and-your-executives-what-s-publicly-available/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VanishID sells external identity security that finds and removes exposed personal data belonging to employees, executives and their families. Its agentic AI continuously hunts exposure across data brokers, breach dumps, the dark web and public records, then removes or mitigates what it finds. The platform files takedowns, verifies each removal, and refiles if the data resurfaces, pairing automated agents with human follow-up.",
+   "VanishID offers packages built for different groups: leadership teams, entire workforces, family offices, and public officials. One package addresses exposure protection for judges, officials, and state employees. Another protects family offices from impersonation and doxxing, while others protect executives, boards, and their families from fraud and targeted attacks."
+  ],
+  "quote": {
+   "text": "Only agents keep pace with agents.",
+   "url": "https://vanishid.com"
+  },
+  "sources": [
+   {
+    "url": "https://vanishid.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vanishid.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vanishid.com",
+    "https://vanishid.com/company/"
+   ],
+   [
+    "https://vanishid.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,112 +1,143 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "How to Become a Trauma-Informed Organization",
+   "first_seen": "2026-12-19",
+   "headline": "Healthcare Workforce Development and the Cost of Inaction",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/organization-trauma-informed-approach"
+   "url": "https://www.relias.com/blog/healthcare-workforce-development-and-the-cost-of-inaction"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-15",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "How to Use Elicit-Provide-Elicit in Motivational Interviewing",
+   "first_seen": "2026-12-16",
+   "headline": "Top 5 2027 Healthcare Industry Trends: What\u2019s Ahead & Why It Matters",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/elicit-provide-elicit-motivational-interviewing"
+   "url": "https://www.relias.com/blog/healthcare-industry-trends"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Quick Guide to Person-Centered Planning",
+   "first_seen": "2026-12-10",
+   "headline": "7 Direct Support Professional Skills You Need to Succeed as a DSP",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/person-centered-planning"
+   "url": "https://www.relias.com/blog/supporting-quality-of-life-do-your-dsps-have-the-skills-and-motivation-they-need"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "The CRAFFT Screening Tool: What It Is and How to Use It",
+   "first_seen": "2026-12-10",
+   "headline": "Supporting the Healthcare Workforce During the Busiest Season",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/crafft-screening-tool"
+   "url": "https://www.relias.com/blog/supporting-the-healthcare-workforce-during-the-busiest-season"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "How to Use OARS Skills in Motivational Interviewing",
+   "first_seen": "2026-12-08",
+   "headline": "How to Become a Trauma-Informed Workplace",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/oars-motivational-interviewing"
+   "url": "https://www.relias.com/blog/trauma-informed-workplace"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-08",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "How to Improve Patient Experience (and Healthcare System Performance)",
+   "first_seen": "2026-12-09",
+   "headline": "Disability and Suicide: Why They\u2019re Linked and How to Help",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/how-to-improve-patient-experience-and-healthcare-system-performance"
+   "url": "https://www.relias.com/blog/disability-and-suicide"
   },
   {
-   "date": "2026-11-09",
+   "date": "2026-12-07",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Ambulatory Surgery Center Marketing: Strategies to Grow Your ASC",
+   "first_seen": "2026-12-07",
+   "headline": "How to Implement Behavioral Health Compliance Best Practices",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/ambulatory-surgery-center-marketing"
+   "url": "https://www.relias.com/blog/behavioral-health-compliance"
   },
   {
-   "date": "2026-11-02",
+   "date": "2026-12-07",
    "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "Integrating the 4 Rs of Trauma-Informed Care Into Your Practice",
+   "first_seen": "2026-12-07",
+   "headline": "Crisis Response Planning: A Guide for Behavioral Health Providers",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/4-rs-trauma-informed-care"
+   "url": "https://www.relias.com/blog/crisis-response-planning"
   },
   {
-   "date": "2026-10-30",
+   "date": "2026-12-04",
    "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "7 Dimensions of Applied Behavior Analysis (ABA)",
+   "first_seen": "2026-12-04",
+   "headline": "How to Conduct Preference Assessments in ABA Settings",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/dimensions-of-aba"
+   "url": "https://www.relias.com/blog/preference-assessment-aba"
   },
   {
-   "date": "2026-10-21",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How to Attract and Retain Direct Support Professionals",
+   "first_seen": "2026-12-02",
+   "headline": "Autism Social Skills Training: Evidence-Based Strategies and Examples",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/attract-direct-support-professionals"
+   "url": "https://www.relias.com/blog/autism-social-skills-training"
   },
   {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "The Business Case for Physician Engagement",
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Help Your Clients Get the Most Out of ABA Parent Training",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/the-business-case-for-physician-engagement"
+   "url": "https://www.relias.com/blog/aba-parent-training"
   },
   {
-   "date": "2026-09-25",
+   "date": "2026-12-01",
    "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Can AI Replace Human Expertise in Healthcare Training?",
+   "first_seen": "2026-12-01",
+   "headline": "The Impact of Collective Trauma and How Behavioral Health Organizations Can Help",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.relias.com/blog/can-ai-replace-human-expertise-in-healthcare-training"
+   "url": "https://www.relias.com/blog/collective-trauma"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Relias offers healthcare learning and development solutions, including accredited courses, compliance training, and competency and performance tools for healthcare staff. The company also provides compliance training and management tools designed to reduce regulatory risk and simplify audits. Relias' healthcare learning solutions include thousands of accredited courses covering regulatory, clinical, and professional development needs across care settings.",
+   "Course content is built to meet licensure and regulatory requirements across many states. The platform also connects learning to performance, quality, and compliance systems used by healthcare organizations."
+  ],
+  "quote": {
+   "text": "4,500+ accredited courses across care settings",
+   "url": "http://www.relias.com/solutions/healthcare-learning"
+  },
+  "sources": [
+   {
+    "url": "http://www.relias.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.relias.com/solutions/healthcare-learning",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.relias.com",
+    "http://www.relias.com/solutions/healthcare-learning"
+   ],
+   [
+    "http://www.relias.com/solutions/healthcare-learning"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

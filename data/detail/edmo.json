@@ -1,26 +1,98 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "College Admissions Trends 2027 and What Enrollment Leaders Should Prepare For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/college-admissions-trends/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Best Strategies to Improve Graduate Student Recruitment in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/graduate-student-recruitment/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Adult Learner Recruitment: How Colleges Can Attract and Enroll Adult Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/adult-learner-recruitment/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What Is Enrollment Yield Rate? Formula and Strategies to Improve It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-yield-rate/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The State of Admissions Automation in Higher Education: Key Findings and Trends for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/state-of-admissions-automation-in-higher-ed/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Enrollment Conversion Rate: How to Improve Inquiry-to-Enrollment Conversion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-conversion-rate/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What Is a Nontraditional Student? How Colleges Can Recruit and Support Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/nontraditional-students/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What Is Reverse Transfer? How It Works for Colleges and Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/reverse-transfer/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Enrollment Forecasting: How Colleges Predict Enrollment and Plan Ahead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-forecasting-2/"
+  },
+  {
+   "date": "2026-12-04",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What Is Unified Enrollment? A Guide to Building a Connected Enrollment System in Higher Education",
+   "first_seen": "2026-12-04",
+   "headline": "Student Enrollment Process: Key Stages & Strategies for Enrollment Lifecycle",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://goedmo.com/blog/unified-enrollment-higher-education/"
+   "url": "https://goedmo.com/blog/student-enrollment-process/"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Admissions Metrics and KPIs: What Every Enrollment Team Should Track",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/admissions-metrics-kpis/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
+   "date": "2026-12-04",
+   "date_source": "index-text",
    "first_seen": "2026-11-06",
    "headline": "Digital Transformation in Higher Education: Strategy, Examples, and Roadmap",
    "kind": "press",
@@ -28,85 +100,13 @@
    "url": "https://goedmo.com/blog/digital-transformation-in-higher-education/"
   },
   {
-   "date": "2026-11-05",
+   "date": "2026-12-01",
    "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "College Enrollment Statistics: Trends, Demographics, and Predictions",
+   "first_seen": "2026-12-19",
+   "headline": "Top 10 Admissions & Enrollment Software For Higher Education Institutes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://goedmo.com/blog/college-enrollment-statistics/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-01",
-   "headline": "Enrollment Workflows in Higher Education: A Guide to Optimization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-enrollment-workflow-optimization/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-01",
-   "headline": "How AI Improves Multilingual Student Support in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-ai-multilingual-student-support/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Enrollment Workflows in Higher Education: A Guide to Optimization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/enrollment-workflow-optimization/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "How AI Improves Multilingual Student Support in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/ai-multilingual-student-support/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "What Is Unified Enrollment? A Guide to Building a Connected Enrollment System in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-unified-enrollment-higher-education/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "How to Detect Fake Academic Credentials During the Admissions Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-how-to-detect-fake-academic-credentials/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "College Application Fraud: Types, Red Flags, and How Universities Can Prevent It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-college-application-fraud/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "What Is Direct Admissions? A Guide for Colleges and Universities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-what-is-direct-admissions/"
+   "url": "https://goedmo.com/blog/admissions-enrollment-software-tools/"
   }
  ],
  "profile": {

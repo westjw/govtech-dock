@@ -86,10 +86,20 @@ it until step 1.
 `data/brand.json` and `FROM` in `functions/_brand.js` were changed together
 and pushed. Nothing here still sends from solesourcejobs.com.
 
+**Since 2026-12-14 the old name serves nothing** (owner: "Redirect it to
+sledjobs.com and lock its mail records now"): the code sends every request
+on it to the same address on sledjobs.com, and its mail records are yours
+to lock (§2b). **`www.sledjobs.com` is redirected the same way** (301 for a
+read, 308 for anything else, same path and query, to `https://sledjobs.com`;
+`movedHost()` in `functions/_middleware.js`): leave it attached as a custom
+domain, so the redirect has somewhere to run. Check:
+`curl -sI https://www.sledjobs.com/c/axon | grep -i '^location'` shows
+`https://sledjobs.com/c/axon`.
+
 **Later, when the federal board takes solesourcejobs.com**, remove it from
-this Pages project's custom domains first. Every alert link already mailed
-breaks at that moment; one confirmation email has ever been sent, so that is
-one address.
+this Pages project's custom domains first, and take the §2b mail lock off.
+Every alert link already mailed breaks at that moment; one confirmation
+email has ever been sent, so that is one address.
 
 ## 1c. The pages.dev alias was never behind Access — and now it does not matter
 
@@ -157,10 +167,18 @@ keeps `/admin` for you and the admins you list: a handful of seats.
     sealed with `SESSION_SECRET`. Nothing is stored: no accounts, no
     passwords, no table. Changing `SESSION_SECRET` signs everybody out.
   - Email sign-ins share the free Resend allowance (100 a day) with the alert
-    digests, so they are capped: 8 a day per network (an IPv6 /48), 4 per
+    digests, so they are capped: 20 a day per network (an IPv6 /48), 4 per
     inbox (`+tags` and Gmail dots count as one), 60 in all
-    (`SIGNIN_MAILS_PER_DAY` overrides the 60). A refused request writes
-    nothing to KV. Google costs no email. Resend's click and open tracking
+    (`SIGNIN_MAILS_PER_DAY` overrides the 60; step 8). A refused request writes
+    nothing to KV.
+  - **A bot check on the email, built and OFF** (2026-12-14, your 12-11
+    answer: "add Cloudflare Turnstile (free) to sign-in"):
+    `functions/_turnstile.js`. It switches on only when BOTH
+    `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` are set (step 7); with
+    either missing the sign-in is exactly what it was. On, the email form
+    shows Cloudflare's widget, and no email is sent until Cloudflare confirms
+    a person pressed the button: no check, a failed one, or Cloudflare not
+    answering, and the page says so and sends nothing. Google costs no email. Resend's click and open tracking
     are OFF on sledjobs.com (checked 2026-11-13); keep them off, or every
     sign-in link would pass through Resend's redirector.
 - **`/admin` reads Access alone.** The site's own sign-in never opens it, not
@@ -209,15 +227,57 @@ keeps `/admin` for you and the admins you list: a handful of seats.
    way in no allowance limits. A firm count would need a Durable Object, a
    small separate Worker; not worth it until abuse is seen.
 
-**Check it afterwards** (Claude can run the curls):
+7. **The bot check (Turnstile, free, ~10 minutes).**
+   - Cloudflare dashboard → your account → **Turnstile** (left sidebar; type
+     "Turnstile" in the dashboard search if it has moved) → **Add widget**.
+     Name `SLED JOBS sign-in`. Hostnames: `sledjobs.com` only (not
+     `localhost`, not the pages.dev alias). Widget mode **Managed**.
+     Pre-clearance **No**. Create.
+   - Copy the **Site Key** into Workers & Pages → `solesource` → Settings →
+     Variables and secrets → **Add** → Type **Text**, name
+     `TURNSTILE_SITE_KEY`, for **Production**. (It is printed into the page,
+     so it is not a secret.)
+   - Copy the **Secret Key** into another **Add** → Type **Secret**, name
+     `TURNSTILE_SECRET`, for **Production**. Paste it nowhere else.
+   - Leave both off **Preview**: a preview's address is not on the widget's
+     hostname list, so every sign-in there would be refused.
+   - A new deployment (step 4), then **you, in a private window**: open
+     `https://sledjobs.com/signin`, wait for the widget to say it is done,
+     ask for the email, and sign in. If the widget shows an error or the
+     email never comes, delete `TURNSTILE_SECRET` and redeploy: the sign-in
+     goes back to exactly what it was while you look.
+   - The check needs JavaScript; a visitor with it switched off cannot sign
+     in by email once this is on, and the page tells them why.
+
+8. **More sign-in emails a day (once the account is on Workers Paid).**
+   - Resend → Settings → Billing → upgrade to **Pro** (about $20 a month,
+     50,000 emails a month, no daily limit). Every app on that Resend
+     account shares the 50,000.
+   - Then Workers & Pages → `solesource` → Settings → Variables and secrets →
+     **Add** → Type **Text**, name `SIGNIN_MAILS_PER_DAY`, value **500**, for
+     **Production**, and a new deployment. 500 a day at most is 15,000 a
+     month, under a third of Pro's, so the alert digests keep the rest.
+   - Only after the Workers Paid switch: every sign-in email spends three KV
+     writes, and the free plan has 1,000 a day for sign-ins, alerts, claims
+     and ratings together, so 500 would empty them on a busy day. Until
+     then leave it unset (60).
+
+**Check it afterwards** (Claude can run the curls). The two `403`s are
+true until §5 (launch); after the flip both are `200`, and a door that
+keeps its sign-in, such as `"https://sledjobs.com/claim?co=axon"`, answers
+`403` with the sign-in card instead:
 - `curl -sI https://sledjobs.com/` → `200`, no `location:` to cloudflareaccess.com
 - `curl -sI "https://sledjobs.com/?tab=jobs"` → `403` (the sign-in card)
-- `curl -sI https://sledjobs.com/data/board.json` → `403`
+  until §5 (launch); `200` after
+- `curl -sI https://sledjobs.com/data/board.json` → `403` until §5
+  (launch); `200` after
 - `curl -s -o /dev/null -w '%{http_code}\n' https://sledjobs.com/signin` →
   `200` (`503` means `SESSION_SECRET` is not seen yet: step 2 or 4)
 - **You, in a private window:** open `https://sledjobs.com/?tab=jobs`, sign
-  in by email, and the jobs board must load. Then the same with Google once
-  step 3 is done, after which `GOOGLE` in `functions/_gate.js` goes to true.
+  in by email, and the jobs board must load (after §5 the board loads
+  signed out: start at `https://sledjobs.com/signin` instead). Then the
+  same with Google once step 3 is done, after which `GOOGLE` in
+  `functions/_gate.js` goes to true.
 - `https://sledjobs.com/admin/` from that private window → Access's own
   sign-in, never the queues.
 
@@ -249,6 +309,518 @@ your sign-in". Save a role, then open the board signed in on another browser
 (a private window will do): the role is there. On a shared browser,
 whoever signs in after you never sees your list: it is set aside for you
 until you sign in there again. The list itself stays with the sign-in.
+
+## 3h. The private backup on your Mac (2026-12-14, ~10 minutes)
+
+Your answer: "Your Mac (nightly export, never in the public repo)".
+`scripts/backup_private.py` copies the alert subscriptions and claims (the
+ALERTS KV namespace) and the saved roles (the `sledjobs` D1 database) onto
+this Mac every night. KV has no undo. D1's Time Travel goes back 30 days on
+Workers Paid (7 on Free) and rolls back the whole database. This copy
+outlives both.
+
+**Where it goes:** `~/Library/Application Support/sledjobs-private-backup/`,
+one folder a night, named by date. Folders are 700, files 600, and it keeps
+the last 14 nights. It does not use `~/Documents`, because iCloud's "Desktop &
+Documents" syncs that folder on this Mac, so a copy there would leave the Mac
+(Job Hunter's backups moved out of it for the same reason). Time Machine, if
+it is on, copies Application Support to a disk you hold. The script refuses
+any folder inside a git repository or a synced folder, and `.gitignore`
+ignores its files as a second lock.
+
+**What it never does:** print a record (its log has counts only), write
+anything when a read fails (it exits non-zero, keeps the last good nights and
+says why), or hold a token that can write.
+
+**If the records fall.** A read that works can still find an emptied
+namespace. Each night is checked by WHICH records it holds, not how many:
+subscriptions, their address index, claims, the claims each company holds,
+saved roles and the people who saved them, each on its own. Only lasting
+records count: an unconfirmed sign-up lapses after a week and an unconfirmed
+claim after 30 days, by design, so neither is ever a loss (once confirmed,
+they count). Tonight has fallen when it is missing at least 3 of one kind and
+at least a quarter of what the night it is compared with held of that kind
+(saved roles: at least 10 and half, since people unsave all the time). Its
+log then says WARNING with the counts, the run exits 4, and that night is
+kept past the 14. New sign-ups never make up for missing ones.
+
+**What is compared.** With nothing kept, tonight against the newest night
+before it. While a night is kept for a fall, tonight against:
+- **each kept night**: the first one by all of its records, so a further
+  loss on a later night is still measured from the night before the first,
+  and a wipe in two steps keeps the night before the first step; a later one
+  by the records the earlier ones do not hold;
+- **the newest night before tonight**, counting only the records no kept
+  night holds: people who signed up or saved roles after the fall. If
+  tonight is missing at least 10 and half of one kind of those (so a few
+  unsubscribes among a handful of new sign-ups are not a second fall), that
+  night is kept as well, and the WARNING names each kept night and what it
+  holds that tonight lacks.
+
+A kept night is let go when a night holds three quarters of those records
+again, in every kind. An earlier one stays as long as a later one does, since
+the later one is counted against it. Until then the log says so every night.
+If something was lost, restore from each night a WARNING names (RESTORE,
+below). If the fall is real (you cleared out test sign-ups, say), say so
+once, by hand:
+```
+python3 ~/govtech-dock-backup/scripts/backup_private.py --accept-fall
+```
+That run's night becomes the one the next are measured against, and every
+night it was keeping is pruned like any other. A second run on the same day
+(by hand after the nightly one, say) is checked the same way against the copy
+it would replace: if it is missing that copy's records, the copy stays whole,
+nothing is written or pruned, and it exits 4 with a WARNING; `--accept-fall`
+replaces it. What this does not catch: a
+loss spread over many nights, each one below those thresholds, so after a few
+weeks of that no night in the 14 may hold the records, and only Time
+Machine, if it is on, reaches further back. Nor does it catch a second wipe,
+while a night is kept for a fall, of fewer than 10 records made since that
+fall.
+
+**Your steps:**
+1. **Its own copy of the code**, which nothing else edits:
+   ```
+   git -C ~/govtech-dock fetch origin
+   git -C ~/govtech-dock worktree add --detach ~/govtech-dock-backup origin/main
+   ```
+2. **A read-only API token.** Cloudflare → your profile icon → **My Profile →
+   API Tokens → Create Token → Create Custom Token**. Name it
+   `sledjobs-private-backup`. Give it exactly two permission rows and nothing
+   else:
+   - **Account · Workers KV Storage · Read**
+   - **Account · D1 · Read**
+
+   Account Resources: **Include · your account** (this one only). Leave Client
+   IP Address Filtering empty. TTL: no end date, or one a year out with a
+   reminder in your calendar (an expired token stops the backup, and only its
+   log says so). **Continue to summary → Create Token**, then **Copy** (it is
+   shown once).
+3. **Save it from the clipboard**, so it is never typed or shown:
+   ```
+   python3 ~/govtech-dock-backup/scripts/backup_private.py --save-token
+   ```
+   It writes `~/.config/sledjobs/cf_backup_token`, readable by you alone.
+   Then copy something else, so the clipboard no longer holds the token.
+4. **The three ids** (none of them secret) in `~/.config/sledjobs/cf_backup.json`:
+   - the account id: **Workers & Pages** → the Account ID in the right-hand column;
+   - the KV namespace id: **Storage & databases → Workers KV** → the namespace
+     the `solesource` project binds as `ALERTS` (Workers & Pages → `solesource`
+     → Settings → Bindings names it) → its ID;
+   - the D1 database id: **Storage & databases → D1 SQL database → `sledjobs`**
+     → its Database ID.
+   ```
+   cat > ~/.config/sledjobs/cf_backup.json <<'EOF'
+   {"account_id": "PASTE", "kv_namespace_id": "PASTE", "d1_database_id": "PASTE"}
+   EOF
+   ```
+5. **Check it** (reads one page of keys and the table list; writes nothing):
+   ```
+   python3 ~/govtech-dock-backup/scripts/backup_private.py --check
+   ```
+   Two lines, "KV: the token can read..." and "D1: the token can read...". If
+   the D1 line is a refusal (HTTP 403) while KV reads, see "If the D1 read is
+   refused" below.
+6. **The nightly job** (03:30 on this Mac's clock; a Mac asleep then runs it
+   when it wakes):
+   ```
+   sed -e "s#__HOME__#$HOME#g" -e "s#__PYTHON__#$(command -v python3)#g" \
+     ~/govtech-dock-backup/deploy/launchd/com.sledjobs.backup.plist \
+     > ~/Library/LaunchAgents/com.sledjobs.backup.plist
+   launchctl load ~/Library/LaunchAgents/com.sledjobs.backup.plist
+   launchctl start com.sledjobs.backup
+   tail ~/Library/Logs/sledjobs-backup.log
+   ```
+   The log's last lines name tonight's folder and count the records. `python3`
+   must be the one that has `requests` (the Workday job uses the same one).
+
+Update it later: `git -C ~/govtech-dock-backup fetch origin && git -C
+~/govtech-dock-backup checkout --detach origin/main`. Stop it: `launchctl
+unload ~/Library/LaunchAgents/com.sledjobs.backup.plist`.
+
+**If the D1 read is refused.** The only way to read D1 rows over the API is
+its query endpoint. Whether a token with D1 **Read** alone may call it was not
+tested: this Mac had no Cloudflare token when the script was written. If
+`--check` reads KV and is refused on D1 with HTTP 403, change the token's D1
+row to **Edit**. That token could then also write the database, so it is
+your call. The KV row stays Read either way.
+
+### RESTORE
+
+The backup's token cannot write, by design. Restoring is done with wrangler,
+signed in as you (`npx wrangler login` opens the browser). Pick the newest
+night from BEFORE the loss:
+`ls ~/Library/Application\ Support/sledjobs-private-backup/`.
+
+**Build the kit first** (it reads the night and writes two files beside it,
+600, in the night's `restore/` folder; it calls nothing):
+```
+python3 ~/govtech-dock-backup/scripts/backup_private.py \
+  --restore-kit ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20
+```
+It prints how many records and rows it will put back, and the two commands
+below with your namespace id filled in. `restore-kv.private.json` is the
+night's records minus any whose expiry has passed (Cloudflare refuses a past
+expiry, and one refusal fails the whole write). `--prefix sub --prefix em`
+puts back subscriptions only. Always restore those two together: `em:` is how
+a sign-up finds its subscription.
+
+**When the WARNING names two nights** (records lost, then the ones that came
+after them lost too: the earlier night holds the first, the later night the
+second), build a kit from each and put both back. The KV files go in oldest
+night first, since a write replaces a record of the same name and the newer
+copy should land last. The D1 files go in newest night first, since they
+never overwrite a row and the newer row should go in first.
+
+**Subscriptions and claims (KV):**
+```
+npx wrangler kv bulk put --remote --namespace-id <kv_namespace_id> \
+  ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20/restore/restore-kv.private.json
+```
+Read this before you run it:
+- **A KV write replaces a record of the same name.** Restore after a loss, not
+  to undo one person's change: a subscription written back over a live one
+  sets its `last_sent` back, and that person's next digest repeats a window.
+- **Anyone who stopped their alerts after that night comes back.** Stop deletes
+  the record and nothing keeps a list of who left (on purpose: see CLAUDE.md,
+  "Unsubscribe deletes"). If you know of a stop since that night, delete that
+  record again after the restore: the kit file names it by address, and
+  `npx wrangler kv key delete --remote --namespace-id <id> "sub:<its token>"`
+  removes it. Delete its `em:` record the same way.
+- Confirmed claims come back confirmed. The nightly `sync_claims.py` reads them
+  again; there is nothing else to do.
+
+**Saved roles (D1):**
+- **Within Time Travel's window** (30 days on Workers Paid, 7 on Free), the
+  whole database as it was at a minute you name:
+  ```
+  npx wrangler d1 time-travel info sledjobs --timestamp 2026-12-20T03:00:00Z
+  npx wrangler d1 time-travel restore sledjobs --timestamp 2026-12-20T03:00:00Z
+  ```
+  This replaces EVERYTHING in the database with that minute's copy, sign-in
+  tables included, and anything saved since is gone. The restore prints a
+  bookmark for the state it replaced. Keep it: `npx wrangler d1 time-travel
+  restore sledjobs --bookmark <it>` undoes the restore.
+- **Older than that, or to put back missing rows without rolling anything back:**
+  ```
+  npx wrangler d1 execute sledjobs --remote \
+    --file ~/Library/Application\ Support/sledjobs-private-backup/2026-12-20/restore/restore-d1.private.sql
+  ```
+  It makes the tables if they are missing and puts back rows that are not
+  there. It leaves every existing row alone, since a row there now is newer
+  than the backup. It also moves each person's version on, so a board that is
+  open reads again before it writes.
+
+## 3f. Job Hunter signs in with SLED JOBS (design C, 2026-11-23, ~25 minutes)
+
+Your pick of three: "C: B plus popout". Access stays in front of Job Hunter
+and its only button becomes **Sign in with SLED JOBS**; signed in on the board
+already, you go straight through. The board's own server asks Job Hunter for
+a role's panel with a service token, so the panel never asks you to sign in.
+Job Hunter stays a closed beta: the Users board's `hunter` role (or `owner`)
+gets a sign-in, everybody else is told it is a closed beta, and the "Beta
+users" policy stays as the second lock on the sign-in. (Not on the panel:
+the board's server reaches Job Hunter on the service token, so there the
+second lock is Job Hunter's own link of the address to an account.) How it
+works is in CLAUDE.md ("Job Hunter signs in with SLED JOBS"). Two rules hold
+throughout: **never a new Access application** (the existing "Job Hunter
+beta" is the one you change) and **no `*.sledjobs.com` wildcard**.
+
+**Before you start:** the board's D1 database is bound as `DB` (§3e; the
+one-time codes live there) and `SESSION_SECRET` is set (§3a).
+
+**First, BEFORE step 2 adds the `SLED JOBS` identity provider** (review,
+2026-11-24): identity providers belong to the whole Zero Trust account, not
+to one application, so these two come before it exists.
+- **Every application's login methods.** Zero Trust → Access →
+  Applications, and open every application listed, one at a time: at least
+  "SLED JOBS admin", the `*.solesource-c6g.pages.dev` preview application
+  and "Job Hunter beta". In each: Edit → **Login methods** (the
+  Authentication tab on older screens) → turn **Accept all available
+  identity providers** OFF, leave ticked the methods that application uses
+  today (One-time PIN on "SLED JOBS admin"), and Save. Why: an application
+  with that switch on offers every identity provider in the account, one
+  added later included, without anything being ticked.
+- **"SLED JOBS admin" requires the one-time PIN.** In that application, open
+  every **Allow** policy → Edit → add a rule **Require** → **Login
+  Methods** → `One-time PIN`, and Save. Why: Cloudflare's Login Methods
+  selector checks which identity provider a person signed in with, so a
+  sign-in through `SLED JOBS` is refused at /admin even if that application
+  were ever to offer it.
+
+**Your steps, in this order:**
+1. **The key and the client secret.** Yourself, in the macOS **Terminal**
+   app (not the Claude app's own terminal panel, which a Claude session can
+   read), in the repository folder: `node scripts/jh_signin_secrets.mjs`.
+   Claude never runs it and never needs to see what it prints; never paste
+   its values into a chat. It prints three values ONCE, on that terminal
+   only (into a file or a pipe it prints nothing), and saves nothing.
+   Workers & Pages → `solesource` → Settings → Variables and
+   secrets → **Add**, Type **Secret**, Production, one each:
+   `OIDC_SIGNING_JWK`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`. Keep the
+   client id and secret on screen for step 2, then close the Terminal tab.
+   A new deployment (Deployments → latest → Retry deployment). Check:
+   `curl -s https://sledjobs.com/oidc/jwks` shows one key with no `"d"` in
+   it, and `curl -s https://sledjobs.com/.well-known/openid-configuration`
+   names the issuer `https://sledjobs.com`.
+2. **The identity provider.** Zero Trust → Integrations → Identity providers
+   → **Add new** → **OpenID Connect**. Name `SLED JOBS`. App ID: the
+   `OIDC_CLIENT_ID`. Client secret: the `OIDC_CLIENT_SECRET`. Auth URL
+   `https://sledjobs.com/oidc/authorize`, Token URL
+   `https://sledjobs.com/oidc/token`, Certificate URL
+   `https://sledjobs.com/oidc/jwks`. **PKCE on.** Scopes `openid email`;
+   email claim `email`. Save, then **Test**: you meet the board's sign-in (or
+   go straight through if signed in there), and Access shows your address.
+   An address without the `hunter` or `owner` role sees "Job Hunter is in a
+   closed beta" instead, which is right.
+3. **Job Hunter's application.** Access → Applications → the EXISTING "Job
+   Hunter beta" → Edit → **Login methods**: Accept all available identity
+   providers still OFF, tick **only** `SLED JOBS`, and turn **Instant
+   Auth** on. Keep the "Beta users" policy as it is. Then open every other
+   application once more and make sure `SLED JOBS` is ticked on none of
+   them, "SLED JOBS admin" above all. Why: `SLED JOBS` is Job Hunter's
+   sign-in alone, and on any other application the board's own 30-day
+   sign-in, which cannot be taken back one person at a time, would open it.
+4. **The popout's service token.** Access → Service credentials → Service
+   Tokens → **Create**, name `board popout`. Copy its Client ID and Client
+   Secret (the secret is shown once). On "Job Hunter beta", add a policy:
+   Action **Service Auth**, Include → Service Token → `board popout`. Then
+   two more Pages secrets: `JH_SERVICE_TOKEN_ID` (the Client ID) and
+   `JH_SERVICE_TOKEN_SECRET` (the Client Secret), and a new deployment. In
+   Job Hunter's serve plist put the Client ID (only the ID) as
+   `JH_BOARD_SERVICE_TOKEN` and restart Job Hunter's server (Job Hunter's
+   deploy/README.md says how). The token passes Access on every path of
+   hunter.sledjobs.com, so Job Hunter believes it only together with the
+   board's signed assertion, and only for the panel's one route.
+5. **Who is in the beta**: grant `hunter` on the Users board, as today, and
+   keep each person on "Beta users".
+
+**Check it afterwards** (Claude can run the first two):
+- `curl -s -o /dev/null -w '%{http_code}\n' -X POST https://sledjobs.com/oidc/token`
+  → `400` (a JSON error, not the board's sign-in card: the door is open to
+  Access). `503` means a secret from step 1 is missing or the deploy has not
+  happened. The door counts only requests that are not its one client:
+  twenty of those an hour from one network are answered `invalid_client`,
+  and past them `429`. Access, which holds the client secret, is never
+  counted and never refused, whatever address it calls from (Cloudflare's
+  own Workers share one).
+- `curl -s https://sledjobs.com/oidc/jwks` → `{"keys":[{"kty":"EC",...}]}`.
+- **You, in a private window:** `https://hunter.sledjobs.com/` → the board's
+  sign-in, by email → Job Hunter. Then, signed in on the board, open Job
+  Hunter again: no sign-in at all.
+- **And in a private window:** `https://sledjobs.com/admin/` → Access's own
+  page asking for your email for a one-time PIN, with no `SLED JOBS` button
+  on it.
+- **The panel:** on any role on the board, **Job Hunter ▸** fills in with no
+  sign-in. If it says something else instead, each answer says where to
+  look:
+  - "The board's way in to Job Hunter is not set up yet": the board's side,
+    step 4's Pages secrets (or the D1 binding of §3e), or step 1's
+    `OIDC_SIGNING_JWK`, missing or badly pasted (then
+    `curl -s https://sledjobs.com/oidc/jwks` answers `503` too).
+  - "Job Hunter did not let the board in": Job Hunter's side. Its
+    `JH_BOARD_SERVICE_TOKEN` is missing from the serve plist (or the server
+    was not restarted after it was set), or it is not the `board popout`
+    token's Client ID, or Job Hunter could not check the board's signature.
+    Its serve log says which, in a line starting `board-role:` (a missing
+    variable logs nothing).
+  - "did not answer": Job Hunter is asleep or offline, or Access did not let
+    the token through (step 4's Service Auth policy on "Job Hunter beta", or
+    a `JH_SERVICE_TOKEN_ID` / `JH_SERVICE_TOKEN_SECRET` that is not the
+    token's).
+  - "no Job Hunter account is linked to that address": everything works, and
+    the address you signed in with opens no account in Job Hunter.
+  - "Wait a minute": that sign-in asked about more than twenty roles in a
+    minute. The board holds each person to that, so one script cannot swamp
+    Job Hunter.
+
+**A new signing key, once a year (a routine rotation).** Pages never shows a
+secret again, so the key in use cannot be copied, and is not needed: its
+public half is what `/oidc/jwks` prints.
+1. `curl -s https://sledjobs.com/oidc/jwks` and copy what it prints, whole.
+   It should hold ONE key; two means the last rotation's
+   `OIDC_SIGNING_JWK_OLD` is still set: delete it, redeploy, start again.
+2. Add a Pages secret `OIDC_SIGNING_JWK_OLD` and paste that in.
+3. In the macOS Terminal app, `node scripts/jh_signin_secrets.mjs --key`, and
+   replace `OIDC_SIGNING_JWK` with the key it prints. A new deployment.
+4. Check: `curl -s https://sledjobs.com/oidc/jwks` shows two keys, the new
+   one first. Both are published, so nothing signed a minute ago fails.
+5. A day later, delete `OIDC_SIGNING_JWK_OLD` and redeploy.
+
+**If the signing key may have leaked** (pasted somewhere, shown to someone,
+or the Pages secrets exposed), it must stop being trusted at once, so this
+is NOT the routine rotation: the old key is never published again.
+1. Set no `OIDC_SIGNING_JWK_OLD`; delete it if it is there.
+2. In the macOS Terminal app, `node scripts/jh_signin_secrets.mjs --key`;
+   replace `OIDC_SIGNING_JWK` with what it prints, and a new deployment, at
+   once. A sign-in under way in those minutes may fail once; trying again
+   works.
+3. The popout's service token sits in the same Pages secrets, and whoever
+   holds it and the leaked key can ask Job Hunter's panel as anybody: give
+   it a new secret in the same sitting, and end the old one AT ONCE.
+   Access → Service credentials → Service Tokens → `board popout` →
+   **Rotate secret**, and where it asks "Keep the current secret valid
+   for", ALWAYS choose **Revoke immediately**. Never a grace period after a
+   leak: for as long as one runs, the old secret still passes Access on
+   every path of hunter.sledjobs.com. Disabling the token first (**Disable
+   token**) is an extra step, not a replacement: the rotation still
+   chooses Revoke immediately, since a token turned back on while a grace
+   period runs could let the old secret in again. (While the token is
+   disabled, the panel is off.) Put the new secret in the Pages secret
+   `JH_SERVICE_TOKEN_SECRET`, and a new deployment; until it is live the
+   panel says Job Hunter did not answer. If you disabled the token, turn it
+   back on (**Enable token**) only once the rotation with Revoke immediately
+   is done and the new secret is in `JH_SERVICE_TOKEN_SECRET` and deployed;
+   then the panel check under **Check it afterwards** must pass (it cannot
+   while the token is off). (A new token instead works too:
+   delete the old one and create one as in step 4 above; a new token has a
+   new Client ID, so `JH_SERVICE_TOKEN_ID`, the Service Auth policy and Job
+   Hunter's `JH_BOARD_SERVICE_TOKEN` all take the new one.)
+4. Check: `curl -s https://sledjobs.com/oidc/jwks` shows ONE key, and its
+   `kid` is not the old one. Only then go on: before the new deployment is
+   live, Job Hunter would read the old key again.
+5. Restart Job Hunter's server (its deploy/README.md says how). It holds
+   the board's keys from its last read and may go on believing the old one
+   for a while after the new key is published; the restart makes it forget
+   the old one at once.
+
+If the Pages secrets as a whole were exposed, so was every one of them: a new
+client secret (below) in the same sitting, and a new `SESSION_SECRET` (§3a
+step 2; it signs everybody out).
+
+**A new client secret**: in the macOS Terminal app,
+`node scripts/jh_signin_secrets.mjs --secret` (not a plain run, which makes a
+new key and a new client id too), and paste it into the Pages secret
+`OIDC_CLIENT_SECRET` and the `SLED JOBS` identity provider's Client secret,
+one straight after the other, then a new deployment. `OIDC_CLIENT_ID` and
+`OIDC_SIGNING_JWK` stay as they are.
+
+**A new secret for the service token, routinely** (nothing leaked): Access →
+Service credentials → Service Tokens → `board popout` → **Rotate secret**
+may keep the current secret valid for a short grace period (an hour is
+plenty), so the panel keeps working while the new secret goes into
+`JH_SERVICE_TOKEN_SECRET` and a new deployment. After a leak, never: Revoke
+immediately, as above.
+
+**Taking someone out of the beta**, in this order. The panel reaches Job
+Hunter on the service token, never on the person's own Access sign-in, so
+"Beta users" does not stop it, and an Access session already granted lasts
+until it expires.
+1. **In Job Hunter, unlink every address and revoke every token of
+   theirs.** On the Mac, in Job Hunter's folder,
+   `python3 scripts/accounts_cli.py --list` shows each token and each
+   linked address beside their account's owner id (the `--owner` they
+   were onboarded as). Unlink every address and revoke every token it
+   shows for that owner id, each by the hash its line shows; for an
+   address,
+   `python3 scripts/accounts_cli.py --unlink-email <hash> --why "out of the beta"`
+   (the address itself works too, but reaches only that one), and for a
+   token,
+   `python3 scripts/accounts_cli.py --revoke <hash> --why "out of the beta"`.
+   Then `--list` once more: nothing may be left beside their owner id, for
+   one address or token left behind still opens their account. This stops
+   Job Hunter and the panel at once: Job Hunter maps the address, Access's
+   or the one the board signs for the panel, to an account on every
+   request, and an unlinked address opens none.
+2. **At Access**: take their address off the "Beta users" policy, so they
+   cannot sign in again, and end the session they already have: Zero Trust
+   → Users → the person → **Revoke session**.
+3. **On the Users board**: take `hunter` off them. That stops the board
+   giving them a sign-in code for Job Hunter, or a panel, after the board's
+   next nightly and deploy; until then their board sign-in (30 days, and
+   not ended one person at a time) still asks, and step 1 is what makes Job
+   Hunter say no.
+
+Switching the panel off for everybody is deleting the `board popout` service
+token (Zero Trust → Service Tokens): the panel then says Job Hunter did not
+answer, and nothing else changes.
+
+## 3g. Morning digests (2026-12-14, ~15 minutes, in this order)
+
+The alerts promise "every weekday morning"; they arrived in the afternoon or
+evening because GitHub starts the nightly hours late (your answer, 12-11:
+"Send them in the morning"). `.github/workflows/digest.yml` sends them from
+the board last night committed, woken at 06:30 New York time by a Cloudflare
+Worker (`deploy/digest-cron/`). Until step 4, nothing changes: the nightly
+sends as it always has and the morning job does a dry run.
+
+**Your steps:**
+0. **Before this goes on main: tag rulesets.** From its first night on main
+   the nightly creates a tag, `digests/<date>`, before each weekday's
+   digests. GitHub → the repository → Settings → Rules → Rulesets: if a
+   ruleset there covers tags, let GitHub Actions create tags matching
+   `digests/*` (or take `digests/*` out of what it covers). With no tag
+   ruleset there is nothing to do. Skipped, nobody loses a digest before
+   step 4 (the nightly sends anyway and opens an issue, "The alert digests
+   need a look", every weekday until it is fixed); after step 4 no digest
+   goes out at all, because nobody can claim the day.
+1. Once this is on main, nothing changes for subscribers: the nightly sends
+   as it always has. What is new is the tag: each weekday the nightly first
+   creates `digests/<date>` (GitHub → Code → Tags lists them), which is how a
+   day's digests are sent once and only once. Leave them; they commit nothing
+   and build nothing.
+2. Make the GitHub token and deploy the Worker: `deploy/digest-cron/README.md`,
+   steps 1 and 2.
+3. On the next weekday, check GitHub → Actions → **morning-digests**: a run
+   at about 06:31 New York time, started by workflow_dispatch, listing who
+   would be mailed (a dry run). If none came, the Worker's Logs say why.
+4. **Hand sending to the morning.** GitHub → the repository → Settings →
+   Secrets and variables → Actions → **Variables** tab → New repository
+   variable: name `MORNING_DIGESTS`, value `1`. **Any time except 06:30 to
+   09:00 New York time on a weekday** (an evening is simplest). Whichever job
+   sends on a day claims it first (the tag `digests/<date>`), so nobody is
+   mailed twice, and from 09:00, once the morning window has passed, the
+   nightly stands in for a weekday the morning has not sent. Flipped between
+   06:30 and 09:00, the morning may already have done its dry runs and the
+   nightly, if GitHub reaches its send step before 09:00, does one too:
+   nobody is mailed that day. Expect one weekday with no digest for daily
+   subscribers: the evening digest carried that night's roles, and the next
+   one is the following morning's. Flipped after 09:00 but before that day's
+   nightly sends, the nightly sends that day's digests itself (the roles
+   through the night before), and its run (Actions → **daily-refresh**) says
+   so in one notice, on its "Send alert digests" step, with the same line in
+   the run's summary: this morning's digest.yml run was a dry run because
+   `MORNING_DIGESTS` was not yet 1 when it ran, and "the switch was turned on
+   after this morning's run; nothing is wrong". No warning, and no issue. If
+   the run shows two warnings instead, one on "Send alert digests" ("No
+   morning run claimed ...") and one on the step after it ("no morning run
+   sent the day's alert digests, so the nightly did ..."), and opens the
+   issue "The alert digests need a look", open that morning's run under
+   Actions → **morning-digests**. If it failed or never ran, the issue is
+   real: from tomorrow that job sends, so find out why (its log, or the
+   Worker: `deploy/digest-cron/README.md`). If it succeeded, GitHub
+   could not list it to the nightly (the first warning then ends "GitHub
+   could not say whether this morning's runs were dry runs"); that day it
+   means nothing, so close the issue.
+
+**To hand it back to the nightly:** delete the variable, or set it to
+anything but `1`. Do it in the evening, after that day's nightly has run, or
+at the weekend: on a weekday the morning has already sent, a nightly that
+cannot settle the day's claim with GitHub after three tries sends anyway once
+the switch is off, so on a rare day a second digest can go out. **If
+morning-digests goes red:** "sent by the fallback schedule" means the mail
+went out late and the Worker did not ask GitHub that morning (its token
+expires: README step 1 again); "COULD NOT CLAIM" means nothing was sent, and
+those roles go out in the next digest; "could not be read" or "could not be
+recorded" is Cloudflare KV, read below. **The
+nightly never goes red over the digests' claim, or over Cloudflare KV** (the
+role review runs only after a nightly that succeeded): it says so in a
+warning and in one issue assigned to you, "The alert digests need a look".
+"The nightly did" there means the morning sent nothing that day and the
+nightly sent last night's roles instead (the Worker again); "sent them
+anyway" means the day could not be claimed before the morning was live (a
+tag ruleset: step 0); "sent nothing" means it could not tell whether a
+morning run had. **Cloudflare KV, in either job:** "subscription(s) could
+not be read" means those people (or, when it is "the list of alert
+subscriptions", everybody) got no digest that day and get their roles in
+their next one: nothing to do unless it happens again, and then check the
+`CF_API_TOKEN` secret or Cloudflare's status. "WERE SENT MAIL that could not
+be recorded" means those people have the digest but its `last_sent` was not
+written, so their next digest may repeat it: re-running does NOT fix it (it
+would send again); advance `last_sent` in KV by hand (the issue names each
+by the first characters of its KV key), or accept the repeat. Close the
+issue when you have looked. Never re-run refresh.yml to send a digest: it
+re-runs the whole night.
 
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**
@@ -348,10 +920,10 @@ live site. Alert digests also keep going: one subscriber, and its links work
 once signed in.
 **What stops:** search indexing, because every page answers with a sign-in,
 and the public forms (alerts, add a company, claim).
-**At launch:** run `python3 scripts/selftest.py` and see "all checks
-passed" (Pages deploys a push without running it; `selftest.yml` reports on
-the push afterwards), set `GATED = false` in `functions/_gate.js`, push, wait
-for the deploy, then put path `admin` back on the three hostnames.
+**At launch: see §5.** Since 2026-12-11 launch is `BOARDS_OPEN = true`, not
+`GATED = false` (owner: "Open the job and company pages, keep the landing
+page as the front door"). Access stays on `/admin` throughout; its Path is
+already `admin` and must never be cleared.
 **Before that, enforce the content security policy** (added 2026-10-09). It
 ships REPORTING: browsers run everything and print what they would block in
 the console. While still signed in, open the board, a company page, a
@@ -378,18 +950,52 @@ on the host list. It runs because the edge copies the response's nonce
 onto it: a script carrying that nonce raised nothing, and a wrong one was
 caught.
 
-**Going private again, if launch shows a problem (about two minutes):**
-1. Set `GATED = true` in `functions/_gate.js` and push. Every page, data file
-   and endpoint shows the holding page again one deploy later. Or, faster
-   and with no push: Pages → Deployments → the last gated deployment →
-   **Rollback to this deployment**.
-2. Leave Access alone: it stays on `/admin`. Since 2026-11-13 members sign
-   in with the site's own sign-in, so the gate alone makes the boards
-   private again. Clearing the Path would lock every member out (§3).
-3. Check: `curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/?tab=jobs"`
-   answers 403 (the sign-in card); `/` answers 200, the public landing page.
+**Going private again** is §5's rollback: `BOARDS_OPEN = false`, push.
 
-## 2b. www.solesourcejobs.com loops on sign-in — OPEN, verified 2026-09-03
+## 2b. solesourcejobs.com: redirected in code (2026-12-14); its mail is yours to lock
+
+**The redirect (code, live on the next deploy).** Every request on
+`solesourcejobs.com` or `www.solesourcejobs.com` that reaches the Pages
+project gets a 301 (a 308 for a POST, so a mail client's one-click
+unsubscribe stays a POST) to the same path and query on
+`https://sledjobs.com`, before the gate runs, marked `no-store` so no
+browser keeps it after the federal board takes the name. `movedHost()` in
+`functions/_middleware.js`; held by
+`check_the_site_is_signed_in_only_until_launch`. Two things answer before
+the code and are left as they are:
+- the zone's own redirect rule sends `www.solesourcejobs.com` to the apex
+  first, so a www link takes two hops (www → apex → sledjobs.com), never a
+  loop. For one hop, point that rule at `https://sledjobs.com` with the
+  path and query kept, or delete it: Rules → Redirect Rules on the
+  `solesourcejobs.com` zone.
+- Access still answers `solesourcejobs.com/admin` itself (the existing
+  application has that row). Sign in at `sledjobs.com/admin`. Do not edit
+  the application for this, and never make a second one.
+The `*.pages.dev` addresses are not redirected: they get `X-Robots-Tag:
+noindex` instead, because the same suffix carries the per-deployment and
+preview addresses, and a redirect would send every preview to production.
+
+**Lock its mail (owner, about 3 minutes; DNS, so not something the code
+can do).** Nothing sends from solesourcejobs.com since 2026-09-03 (§1b), so
+say so to every receiving server, and nobody can send mail as it:
+dash.cloudflare.com → the `solesourcejobs.com` zone → **DNS** → **Records**:
+1. Look first. A name may carry only one SPF record, so an existing `TXT`
+   starting `v=spf1` is edited to the value in step 2, not added beside.
+   An `MX` record means mail to the old name still arrives somewhere:
+   delete it unless that mailbox is still read. The old sending records
+   (`resend._domainkey` and anything named `send`) go too, and the domain
+   comes off Resend → **Domains**: a DKIM key left published would still
+   pass DMARC for whoever holds it. Leave the Pages and Access records alone.
+2. **Add record** → Type `TXT`, Name `@`, Content `v=spf1 -all`.
+3. **Add record** → Type `TXT`, Name `_dmarc`, Content
+   `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`.
+4. Optional, the "no mail here" record: Type `MX`, Name `@`, Mail server
+   `.`, Priority `0`.
+Verify: `dig +short TXT solesourcejobs.com` shows `"v=spf1 -all"` and
+`dig +short TXT _dmarc.solesourcejobs.com` shows the `p=reject` line.
+Take these off when the federal board takes the name: it will want its own.
+
+**History: the www sign-in loop (OPEN 2026-09-03, moot since the redirect).**
 Signing in at `www.solesourcejobs.com/admin` ends in ERR_TOO_MANY_REDIRECTS.
 A redirect rule on that zone sends every www path to the apex, **including
 Access's own callback**:
@@ -429,6 +1035,20 @@ redeploy: a Function reads a new variable only after the next deployment
 answers with an issue URL instead of `not_configured`. Until then the form's
 fallback link opens the same issue template by hand, which works.
 
+**The review that reads the company's own site (2026-12-14).** It runs in
+`add-company.yml` only while the `ANTHROPIC_API_KEY` repository secret is
+set (the nightly role review reads the same one), only on issues the form or
+a maintainer opened (the form's issues are this token's, so they count as
+yours), and at most 10 a day: about 2 cents each, 25 cents a day at most.
+To turn this review alone off: `gh variable set ADD_COMPANY_REVIEW --body off`
+(Settings > Secrets and variables > Actions > Variables). To turn it back
+on: `gh variable delete ADD_COMPANY_REVIEW`. Never delete the secret for
+this: the nightly would stop too. If this token is ever replaced by a
+GitHub App's, every suggestion waits for a person until the workflow's gate
+is taught the app's name. What a visitor writes in the note is never on
+GitHub; read it with `python3 scripts/private_notes.py` (CLAUDE.md, "Add a
+company").
+
 ## 3c. Log in, and who may reach what (nothing to set up)
 Since 2026-11-13: members sign in at `/signin` (the site's own sign-in, §3a);
 the account menu offers **Sign in** and, once in, **Sign out**. Access covers
@@ -457,41 +1077,127 @@ The CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are now unused by
 any workflow. Nothing breaks if you leave them, but deleting them removes two
 credentials that no longer do anything.
 
-## 5. Going public (~5 min)
+## 5. Going public: launch option C (~10 minutes, after the legal pages)
 
-Do these in order. The first one matters most.
+The owner's pick, 2026-12-11: "Open the job and company pages, keep the
+landing page as the front door". It is ONE line: `BOARDS_OPEN` in
+`functions/_gate.js`, committed `false`. `GATED` stays `true`: `false`
+would be option B, every page and endpoint public, which was not picked.
 
-1. **Delete the stale deployments.** Pages → the project → Deployments:
-   remove `eaffc723` and `5394c974`. Those were built by a workaround that
-   published the whole repo rather than the allowlisted `public/`, and each
-   Cloudflare deployment keeps its own permanent hash URL. Behind Access that
-   was contained. Without Access it is a live copy of everything.
-2. **Repo → Settings → General → bottom → Change visibility → Public.**
-   Audited 2026-08-23: no tokens or keys in the tree or in the whole git
-   history, no `.env` ever committed, no per-company prospecting notes, no
-   personal email in the data. What becomes readable is company facts, public
-   job postings, and the conference catalog.
+**What opens when `BOARDS_OPEN = true`** (GET and HEAD, to anyone, no sign-in):
+- the board at every address except the bare `/`: `/?tab=jobs`,
+  `/?tab=companies`, `/?tab=conferences`, `/?role=<id>`. Jobs, companies and
+  conferences are one app, so the conference board opens with the other two.
+- the company pages `/c/<id>`, state pages `/s/<state>`, conference pages
+  `/e/<conference>` and their `.ics`, `/cal/<sector>.ics`,
+  `/conferences.ics` and `/feed.xml`;
+- what the board draws from: `/data/board.json`, `/data/detail/<id>.json`,
+  `/data/company-names.json`, the logos and the share cards;
+- at build time, from the same line: the front page's tickers and its three
+  board buttons open the board directly and its copy stops saying a board
+  needs a sign-in; `robots.txt` and `sitemap.xml` offer the board, and keep
+  crawlers off the doors below.
 
-   **Re-check three files that did not exist when that audit ran.** All three
-   are committed, so making the repo public publishes them and their history:
-   `data/admin_journal.jsonl` (a before-image plus a free-text `why` for every
-   admin write), `data/identity_labels.jsonl` (what you said when the website
-   check was wrong), and the `notes` field on companies in
-   `data/companies.json` (free text you type while ruling). They are clean as
-   of 2026-08-24 — no notes recorded at all, and the journal `why` lines are
-   plain facts — but they are the three places a private thought would land
-   from now on. Skim them before you flip, and again before any later flip.
-   None of the three reach the website: `build_site.py` ships `board.json`,
-   `sectors.json` and `brand.json` and nothing else.
-3. **Take the sign-in off the site (§3, "At launch").** Set `GATED = false`
-   in `functions/_gate.js` and push. Once it has deployed, put path `admin`
-   back on the Access application's three hostnames. Do NOT delete the
-   application: it still guards `/admin`. Do this last, after 1 and 2.
+**What does not change:** a signed-out visitor at `/` (with or without
+tracking parameters) still gets the arrivals-board landing page. A sign-in
+is still required for job alerts (`/alerts` without a subscriber's own
+link), `/claim`, saved roles (`/api/saved`), `/api/me`, ratings, Job Hunter
+(`/beta/` and `/api/jh/*`) and every other `/api/` endpoint. `/admin` stays
+behind Access and the admin door. A subscriber's `/alerts?t=` link and a
+mail client's one-click unsubscribe work as they do today.
+`check_launch_opens_the_boards_and_nothing_else` drives the gate with the
+switch each way, and `check_the_build_follows_the_launch_switch` builds the
+front page and crawl files each way, so the flip needs no test edit.
 
-Making the repo public is also what switches ON public submissions: the
-`add-company` issue template and its workflow (issue → a bot researches the
-company and opens a pull request → you merge) cannot be used by anyone who
-cannot see the repo.
+**In this order:**
+1. **The legal pages are live** (privacy, terms, contact). Not before.
+2. **Workers Paid, and keep Fail closed** (§3 step 1). Every request
+   already runs the Function; opening the boards invites every visitor and
+   every crawler to thousands of pages. On the free plan's 100,000 requests
+   a day, a busy day or one crawl ends with everyone meeting a Cloudflare
+   error page until midnight UTC. dash.cloudflare.com →
+   **Workers & Pages** → **Plans** → **Workers Paid**. Leave **Settings →
+   Runtime → Fail closed** as it is.
+3. **More sign-in emails, now that Workers Paid is on: §3a step 8** (Resend
+   Pro, then `SIGNIN_MAILS_PER_DAY` = `500` and a new deployment). Opening
+   the boards brings the strangers who sign in; at the free 60 a day the
+   email sign-in runs out first. Not before step 2: each sign-in email
+   spends three KV writes, and only Workers Paid lifts the free 1,000 a day.
+4. **The bot check, if it is not on yet: §3a step 7** (Turnstile, free),
+   with its private-window sign-in. More emails a day is more for a script
+   to spend; the check keeps them for people.
+5. **Delete the stale deployments**, if they are still listed: Pages →
+   `solesource` → **Deployments** → remove `eaffc723` and `5394c974`. They
+   were built by a workaround that published the whole repo rather than the
+   allowlisted `public/`, and each deployment keeps its own permanent hash URL.
+6. ~~Make the repo public~~: done. The repo is public; nothing to do here.
+   (That is also what switched on public submissions: the `add-company`
+   issue template and its workflow need a repo the visitor can see.)
+7. **selftest green on main**: the latest `selftest.yml` run on GitHub →
+   Actions passed, or `python3 scripts/selftest.py` prints "all checks
+   passed" (Pages deploys a push without running it).
+8. **Flip the line**: in `functions/_gate.js` set
+   `export const BOARDS_OPEN = true;`, commit, push to main, and wait for
+   the Pages deploy (a minute or two).
+9. **Verify, from any machine, signed out:**
+   ```
+   curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/?tab=jobs"     # 200 (403 before)
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/c/axon           # 200
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/data/board.json  # 200
+   curl -s https://sledjobs.com/ | grep -c "Open to all"                         # 1: the landing page, open copy
+   curl -s -o /dev/null -w "%{http_code}\n" "https://sledjobs.com/claim?co=axon"  # 403: the sign-in card
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/api/me           # 403
+   curl -s -o /dev/null -w "%{http_code}\n" https://sledjobs.com/admin/           # 302 to Access
+   curl -s https://sledjobs.com/robots.txt | grep -c "^Disallow"                 # 7
+   ```
+
+**Any time, before or after the flip** (neither waits on the other):
+- **§5b, visitor counts** (Cloudflare Web Analytics, about 5 minutes).
+- **§2b, the old name's mail lock** (`solesourcejobs.com`'s SPF and DMARC
+  records, and the optional "no mail here" MX). Its pages already go to
+  sledjobs.com in code; the mail records are yours.
+
+**Rollback (about two minutes):** set `BOARDS_OPEN = false`, commit, push.
+One deploy later the boards, the company pages and their data ask for a
+sign-in again, and `robots.txt` and the sitemap go back to the front page
+alone. A dashboard rollback (Pages → Deployments → an earlier deployment →
+**Rollback to this deployment**) is faster, but the next push to main (the
+daily refresh workflow pushes every morning) deploys whatever main says, so
+commit the switch back as well.
+
+**Never, at launch or in a rollback:** clear the Path on the Access
+application (it must stay `admin`: cleared, Access would answer every page
+with a policy that admits only you, and lock every member, the landing page,
+`/signin` and every alert's "Stop these emails" link out), or create a
+second Access application (the code accepts exactly one audience tag,
+`functions/_access.js`). Access stays on `/admin` throughout.
+
+## 5b. Visitor counts: Cloudflare Web Analytics (~5 minutes, any time)
+
+The owner's pick, 2026-12-11: "Cloudflare Web Analytics (free, no
+cookies)". The code is in and OFF: with no token set, no page changes.
+Once set, the beacon goes on the pages a visitor reads (the board, the
+company, state and conference pages, the front page, the 404) and never on
+the alerts, claim, sign-in, admin or beta pages, or Job Hunter's sign-in
+hand-off (`/oidc/authorize`). Each counted page's policy
+names the beacon's two hosts (`scripts/csp.py` `COUNTED`). Why a snippet
+rather than automatic setup: `counted()` in `functions/_middleware.js`.
+1. dash.cloudflare.com → **Analytics & Logs** → **Web Analytics** →
+   **Add a site** → `sledjobs.com`. Choose the **JS snippet** setup, not
+   automatic, and copy the token from the snippet it shows (the 32 letters
+   and digits after `"token":`). If `sledjobs.com` is already listed with
+   automatic setup on, open it → **Manage site** and turn automatic setup
+   off. Also check Workers & Pages → `solesource` → **Metrics** → Web
+   Analytics is not enabled there. Either one left on counts a page twice
+   and puts a beacon on the alerts page.
+2. Workers & Pages → `solesource` → **Settings** → **Variables and Secrets**
+   → **Production** → **Add** → Type **Text**, Name `CF_BEACON_TOKEN`,
+   Value the token → **Save**. Then push or retry the latest deployment: a
+   Function reads a new variable only after the next deployment (§3b).
+3. Verify: `curl -s https://sledjobs.com/ | grep -c beacon.min.js` answers
+   `1`; `curl -s https://sledjobs.com/signin | grep -c beacon.min.js` answers
+   `0`. Counts appear under Web Analytics within minutes.
+To stop: delete the variable and redeploy.
 
 ## 6. The in-page submission form (~3 min, optional)
 
@@ -503,7 +1209,11 @@ account.
 
 - GitHub → Settings → Developer settings → **Fine-grained tokens** → new token,
   scoped to **this repository only**, permission **Issues: Read and write**,
-  nothing else. Set an expiry you will actually renew.
+  nothing else. Set an expiry you will actually renew. Make it on the
+  repository owner's own account (or a collaborator's): the workflow reviews
+  automatically only issues opened by the owner, a member or a collaborator,
+  so the form's issues count as yours, and an issue a stranger opens with the
+  template waits for a person (§3b).
 - Cloudflare Pages → the project → Settings → **Variables and Secrets** → add
   `GITHUB_SUBMIT_TOKEN` as an **encrypted** variable (Production, and Preview
   if you want it there too), then redeploy so it takes effect.

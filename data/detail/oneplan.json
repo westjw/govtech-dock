@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.oneplan.io/blog/oneplan-esri-partnership/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "OnePlan sells a cloud-based platform for planning event sites and venues. The software lets users place infrastructure items on a to-scale map of their event location. It also supports planning of road closures, signage and parking, with the ability to share those plans with local authorities. Users can also position staff, security and volunteers at specific points on the event site.",
+   "The platform describes itself as a visual way to plan event sites and venues, supporting collaboration with suppliers, vendors, local authorities and security services. It has been used for events including the Paris 2024 Olympic and Paralympic Games and the Milan Cortina 2026 Winter Olympic Games. Case studies on the site cover a range of customers, including a parks and recreation team planning community events."
+  ],
+  "quote": {
+   "text": "OnePlan is the visual way to plan event sites and venues.",
+   "url": "https://www.oneplan.io/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.oneplan.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oneplan.io/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oneplan.io/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oneplan.io/"
+   ],
+   [
+    "https://www.oneplan.io/about/",
+    "https://www.oneplan.io/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

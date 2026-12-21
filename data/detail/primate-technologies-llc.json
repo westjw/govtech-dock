@@ -1,0 +1,152 @@
+{
+ "news": [
+  {
+   "date": "2026-06-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "6 Gas Pipeline Monitoring Warning Signals to Keep an Eye Out For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/6-gas-pipeline-monitoring-warning-signals"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "What Actually Happens in a Security Control Room During a Disruption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/control-room-disruption-what-happens"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Why Incident Response Is Too Slow Inside Rail Operations Centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/slow-incident-response-rail-operations-centers"
+  },
+  {
+   "date": "2026-05-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "What Are the Three Levels of Situational Awareness? A Control Room Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/three-levels-situational-awareness"
+  },
+  {
+   "date": "2026-05-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "How to Fix the Dangerous Visibility Gap in Your Utility Control Room",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/visibility-gap-utility-control-room-fix"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Full Operational Intelligence vs Dashboards: Why Context Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/full-operational-intelligence-vs-dashboards"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "What Are the 3 Main Components of SCADA?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/3-main-components-scada-energy-infrastructure"
+  },
+  {
+   "date": "2026-04-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Future-Proof Control Room Solutions: What Lasts 10+ Years",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/future-proof-control-room-solutions"
+  },
+  {
+   "date": "2026-04-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "The Real Reason Video Wall Solutions Fail During Grid Emergencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/video-wall-solutions-grid-emergencies"
+  },
+  {
+   "date": "2025-09-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Baldwin EMC: From Static Mapboard to Dynamic Control Room",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/baldwin-emc"
+  },
+  {
+   "date": "2025-06-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Wall vs Desktop Displays for Modern Control Rooms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/video-wall-vs-desktop-displays-for-modern-control-rooms"
+  },
+  {
+   "date": "2025-05-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Powering Reliability: Custom Dashboards for Electric Utility Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/powering-reliability-custom-dashboards-for-electric-utility-operations"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Primate delivers control room software that turns complex grid data into interactive, wall-scale visualizations for operators managing critical infrastructure. The platform aggregates data from SCADA, EMS, OMS, GIS, historian, security, weather and other external sources into a single operational picture shown across video walls, desktops and remote workstations.",
+   "Its data integration software, GridGuardian, connects systems such as SCADA, EMS, GMS, OMS and ADMS into one platform with real-time processing and custom calculations. The company serves transmission, distribution and generation grid operations centers as well as gas and pipeline operations managing flow, safety and regulatory compliance. It is software-only and hardware agnostic, built to run on existing video walls and workstations rather than selling its own hardware."
+  ],
+  "quote": {
+   "text": "Primate doesn\u2019t sell hardware or resell dashboards.",
+   "url": "https://www.primate-tech.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://www.primate-tech.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions/data-integration-software",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions/data-visualization-software",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.primate-tech.com/",
+    "https://www.primate-tech.com/solutions"
+   ],
+   [
+    "https://www.primate-tech.com/solutions/data-integration-software",
+    "https://www.primate-tech.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Sagitec Named \u201cLegacy Modernization Solution Provider of the Year\u201d in 2026 GovTech Breakthrough Awards Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sagitec.com/pension-software-company/press-releases/sagitec-named-legacy-modernization-solution-provider-of-the-year-in-2026-govtech-breakthrough-awards-program"
+  },
+  {
    "date": "2026-09-24",
    "date_source": "index-text",
    "first_seen": "2026-10-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sagitec.com/blog/beyond-vendor-lock-in-how-pension-agencies-can-safely-modernize-through-long-term-partnerships-without-losing-control"
-  },
-  {
-   "date": "2026-03-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "International Women's Day and the Power of Give to Gain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sagitec.com/blog/international-womens-day-2026"
   }
  ],
  "profile": {

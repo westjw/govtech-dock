@@ -1,0 +1,147 @@
+{
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Four Institutions Integrate Student Voice Into the Systems Their Teams Already Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/how-four-institutions-integrate-student-voice-into-the-systems-their-teams-already-use"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Three Institutions Use Engagement Signals to Support Students Sooner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/how-three-institutions-use-engagement-signals-to-support-students-sooner"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Western Technical College Turns Student Feedback Into Support From Admission to Graduation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/1-how-western-technical-college-turns-student-feedback-into-support-from-admission-to-graduation"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Student Success at Scale: How Dallas College Re-Enrolled 366 Students Who Weren't Sure They'd Return",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/student-success-at-scale-how-dallas-college-re-enrolled-366-students-who-werent-sure-theyd-return"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "PERSIST 2026 Keynotes: Why Students Drift Away and How to Reach Them Sooner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/persist-2026-keynotes-why-students-drift-away-and-how-to-reach-them-sooner"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Celebrating the PERSIST 2026 Award Winners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/celebrating-the-persist-2026-award-winners"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "EdSights acquires Edvise to strengthen its AI innovation capabilities",
+   "kind": "funding",
+   "kind_rule": "acquires",
+   "url": "https://www.edsights.com/blog/edsights-acquires-edvise-to-strengthen-its-ai-innovation-capabilities"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Recap | Reaching Every Student: How Arizona Is Building a More Connected Student Support Ecosystem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/webinar-recap-reaching-every-student-how-arizona-is-building-a-more-connected-student-support-ecosystem"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "New in EdSights Retain: An interactive home for institutional insights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/new-in-edsights-retain-an-interactive-home-for-institutional-insights"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Recap | Removing Barriers, Building Connections, and Driving Yield",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/webinar-recap"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What's Actually Driving Student Satisfaction at 4-Year Public Institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/whats-actually-driving-student-satisfaction-at-4-year-public-institutions"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Value Gap: What Students at 4-Year Private Institutions Are Telling Us",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edsights.com/blog/the-value-gap-what-students-at-4-year-private-institutions-are-telling-us"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "EdSights offers an AI-powered chatbot and SMS communication platform that engages students directly to surface concerns and support retention. The platform generates real-time insights and flags interventions based on student responses, acting as a bridge between students and staff. It also includes a benchmark called the Student Voice Score for comparing student satisfaction across institutions.",
+   "The product is sold to colleges and universities seeking to improve enrollment and retention outcomes. Case studies describe institutions such as Gannon University and Northern Illinois University using the platform to identify at-risk students and raise retention rates. Other case studies show the chatbot integrated with systems like Salesforce and Starfish to support admissions and retention workflows."
+  ],
+  "quote": {
+   "text": "Where the student voice drives success",
+   "url": "https://www.edsights.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.edsights.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edsights.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edsights.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.edsights.com"
+   ],
+   [
+    "https://www.edsights.com",
+    "https://www.edsights.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

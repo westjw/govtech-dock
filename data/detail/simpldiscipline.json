@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "simpldiscipline is a behavior referral and discipline management system built to make discipline reporting, management, and oversight easier for schools. simpldismissal streamlines afternoon dismissal, letting students be dismissed from an interactive dismissal board directly from their classroom. School staff describe simpldiscipline as reducing data validation errors and easing administrative work for teachers and administrators.",
+   "simpledu builds dismissal and discipline systems designed for automatic rostering, Single Sign-On access, and interoperability that reduces workloads for schools, districts, and states. The company supports schools across fourteen states, and its flagship product simpldiscipline serves over half of school districts in South Carolina."
+  ],
+  "quote": {
+   "text": "Making school dismissal simple .",
+   "url": "https://www.simpledu.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.simpledu.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.simpledu.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.simpledu.com"
+   ],
+   [
+    "https://www.simpledu.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

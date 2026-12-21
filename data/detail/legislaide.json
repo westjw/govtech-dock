@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AB 1622: Electrified security fences \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-1622-electrified-security-fences"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AB 2383: Electricity: data centers \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-2383-electricity-data-centers"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SB 457: Housing element compliance: committed assistance: in-kind services: realistic capacity formula \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-457-housing-element-compliance-committed-assistance-in-kind-services-realistic-capacity-formula"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SB 799: Joint powers authorities: South Bay Regional Housing Trust \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-799-joint-powers-authorities-south-bay-regional-housing-trust"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AB 1621: Planning and Zoning Law: postentitlement phase permits: Housing Accountability Act \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-1621-planning-and-zoning-law-postentitlement-phase-permits-housing-accountability-act"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AB 1751: Missing Middle Townhome Ownership Act \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-1751-missing-middle-townhome-ownership-act"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "AB 2433: Housing development: density bonus \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/ab-2433-housing-development-density-bonus"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SB 122: Taxation \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-122-taxation"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SB 222: Residential heat pump water heater or heat pump HVAC systems \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-222-residential-heat-pump-water-heater-or-heat-pump-hvac-systems"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SB 577: Public entities \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-577-public-entities"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SB 1116: Planning and zoning: housing development projects: subdivisions \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-1116-planning-and-zoning-housing-development-projects-subdivisions"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "SB 1164: Elections \u2014 California Local Government Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.legislaide.com/blog/sb-1164-elections"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Legislaide provides attorney-advised legislative review, drafting, and tracking for cities and counties. Its Statutory Review checks every law enacted in a state's latest legislative session against every section of a municipal code and flags provisions that conflict or need updating. A Knowledge Assistant lets staff ask questions of a city's code, plans, agendas and minutes in plain English, then draft ordinances, resolutions and staff reports from the cited answers.",
+   "Legislative Tracking follows state bills as they move and provides an AI analysis of what each one means for local government. The National Ordinance Library allows searching more than 100,000 ordinances from municipalities nationwide by topic, size, and state. The company describes its mission as helping an agency stay aligned with state law after sessions that can affect dozens or hundreds of local ordinance provisions."
+  ],
+  "quote": {
+   "text": "Legislaide provides attorney-advised legislative review, drafting, and tracking for cities and counties.",
+   "url": "https://www.legislaide.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.legislaide.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/customers/greene-county-va",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/customers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.legislaide.com"
+   ],
+   [
+    "https://www.legislaide.com",
+    "https://www.legislaide.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

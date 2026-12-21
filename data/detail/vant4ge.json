@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vant4ge builds a configurable platform called Vant4gePoint that unifies data, risk and needs tools, assessments, and case workflows across corrections. The company also offers AIDA, an agentic AI interviewer that conducts structured conversations and records data into a system of record, and Evolve, a client-facing app that follows individuals from incarceration through reentry. Vant4ge additionally provides the STRONG-R, a peer-reviewed risk and needs assessment built to reduce racial and gender bias in correctional risk scoring.",
+   "These tools serve state departments of corrections, county and municipal jail systems, probation and parole agencies, juvenile justice programs, and private correctional operators. The platform and AI tools are expanding into broader human services areas such as workforce development, health intake and screening, and pre-employment interviewing."
+  ],
+  "quote": {
+   "text": "Wherever structured interviews, case data, and consistent decision-making intersect across government and human services, Vant4ge\u2019s tools apply.",
+   "url": "https://vant4ge.com/"
+  },
+  "sources": [
+   {
+    "url": "https://vant4ge.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vant4ge.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vant4ge.com/solutions/vant4gepoint/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vant4ge.com/solutions/aida/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vant4ge.com/"
+   ],
+   [
+    "https://vant4ge.com/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

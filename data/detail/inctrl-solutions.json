@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "inCTRL combines software with process expertise to help facilities boost efficiency, ensure compliance, and achieve sustainable performance in water, wastewater and biogas operations. Its core product, opsCTRL, centralizes plant data into one platform with real-time monitoring, predictive analytics, and decision support tools for operators, managers, and executives. A suite of digital modules extends this platform, covering sensor performance checks, control loop autotuning, membrane tracking, digester monitoring, advanced aeration control, and the SIMBA# modeling and simulation platform used to build digital twins.",
+   "The company pairs this software with consulting expertise, working with operators and suppliers to turn plant data into actionable insights while tailoring solutions off-the-shelf or custom. The team has worked with utilities and suppliers across North America, Europe, and Asia to optimize operations and compliance."
+  ],
+  "quote": {
+   "text": "opsCTRL centralizes all your plant data into one powerful platform",
+   "url": "https://inctrl.com/"
+  },
+  "sources": [
+   {
+    "url": "https://inctrl.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inctrl.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://inctrl.com/"
+   ],
+   [
+    "https://inctrl.com/about/",
+    "https://inctrl.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

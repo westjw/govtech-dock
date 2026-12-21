@@ -9,5 +9,43 @@
    "kind_rule": null,
    "url": "https://www.padmission.com/resources/fy2027-fmr-changes"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Padmission builds software that unifies landlord engagement, housing navigation, and program administration for housing assistance programs. One product, Padmission Journey, is configurable for program and subsidy models including Permanent Supportive Housing, Rapid Rehousing, SSVF, and HCV, with built-in HQS and NSPIRE inspections, financial tracking, and compliance documentation. The other product, Padmission Connect, is a landlord engagement CRM and housing-search platform that centralizes property-owner relationships, private listings, and program-aligned inventory across providers.",
+   "Padmission builds the software Continuums of Care, housing authorities, and nonprofits use to engage landlords, place clients, and run housing assistance programs."
+  ],
+  "quote": {
+   "text": "Padmission unifies landlord engagement, housing navigation, and program administration in a single platform built for housing assistance programs.",
+   "url": "https://www.padmission.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.padmission.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.padmission.com/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.padmission.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.padmission.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.padmission.com"
+   ],
+   [
+    "https://www.padmission.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

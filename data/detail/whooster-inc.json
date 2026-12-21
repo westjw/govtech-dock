@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Whooster provides investigative data solution tools to law enforcement, government agency and business sector clients who need to find out identities, locations and connections. The platform supports locating people and witnesses, address search and verification, asset recovery and skip tracing, and disaster relief missions. It combines public and open-source intelligence data with private data sources, including dark web data, social media data, real estate records, and motor vehicle data.",
+   "Whooster Data Solutions is described as a leader in investigative data analysis, built from a database spanning personal identities to detailed criminal records. The company serves law enforcement and government agencies as well as private sector clients including insurance companies, financial institutions, law firms, healthcare providers, and collections and recovery agencies."
+  ],
+  "quote": {
+   "text": "Whooster is the best phone analysis tool I have ever seen.",
+   "url": "https://whooster.com"
+  },
+  "sources": [
+   {
+    "url": "https://whooster.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://whooster.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://whooster.com"
+   ],
+   [
+    "https://whooster.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

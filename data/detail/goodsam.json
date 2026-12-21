@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GoodSAM makes emergency response software used by police, ambulance, and fire and rescue services in the United Kingdom, the United States, Canada, Australia, and New Zealand. The company started with crowdsourced resuscitation, alerting nearby trained responders to a cardiac arrest and locating the closest defibrillator.",
+   "Dispatch is geo-located and can be pointed at staff, at volunteers, or at both. A national registry of defibrillators and emergency equipment helps a control room find the nearest kit. Live video triage runs from a caller's own phone with no app required. Multi-way video came later, linking the caller, the control room, and officers on the ground. Those sessions carry location, chat, and recording.",
+   "GoodSAM was founded in 2013 to change how cardiac arrests are answered. In March 2020, NHS England asked it to serve as the registration and deployment platform for 750,000 NHS Volunteers. The company says hundreds of organisations now use the platform. It puts app users at more than a million. It describes some of the largest ambulance, fire, and police services in the world as running on the platform."
+  ],
+  "quote": {
+   "text": "On average, GoodSAM now deploys a trained responder to a cardiac arrest every 3 minutes.",
+   "url": "https://www.goodsamapp.org/about"
+  },
+  "sources": [],
+  "paragraph_sources": [
+   [
+    "https://www.goodsamapp.org"
+   ],
+   [
+    "https://www.goodsamapp.org",
+    "https://www.goodsamapp.org/about"
+   ],
+   [
+    "https://www.goodsamapp.org/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

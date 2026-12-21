@@ -206,6 +206,10 @@ textarea.txt { resize: vertical; line-height: 1.5; }
   .cd.dragging{opacity:.4}
   .cd .m{color:var(--faint);font-size:11px;margin-top:2px}
   .cd .sug{color:var(--warn);font-size:11px;margin-top:2px}
+  .cd .why{color:var(--dim)}
+  .extras .roles .why{color:var(--dim);font-size:11.5px;margin:2px 0 0 12px}
+  .buyerreads{flex-basis:100%;font-size:12px;color:var(--dim)}
+  .buyerreads .dis{font-size:11.5px;color:var(--faint);margin-top:2px}
   .more{font-size:11.5px;color:var(--faint);text-align:center;padding:5px;cursor:pointer}
   .more:hover{color:var(--accent)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:0;overflow:hidden}
@@ -758,6 +762,21 @@ const INTRO = {
     + 'anything except that the fetcher was refused - these re-probe themselves after '
     + 'seven days. Retry now is for when the block looked transient or you just fixed '
     + 'the website field.',
+  sources: 'Websites we would like to cite that turn our readers away: the review and '
+    + 'comparison sites a buyer actually uses. This is not the Blocked boards pile, which '
+    + 'is companies; nothing here is retried for you. Each row says what the site answered, '
+    + 'when, and what it costs: a competitor edge that could cite it cites an auto-generated '
+    + 'comparison page instead, or is not sourced at all. Open one in your own browser to see '
+    + 'what a reader would see. Dismiss a row when the block does not matter or has lifted.',
+  problems: 'What a working session found that no other tab can say for itself: a conference '
+    + 'date that belongs to a sibling edition, booth prices nobody could read, a company on the '
+    + 'board twice, a careers page read once by hand that never reached the board. The other '
+    + 'tabs are computed from the data; these rows were written down by whoever found them, '
+    + 'and each says what is wrong, what to do next and where the evidence is. A row marked '
+    + 'a pile is one problem with a count, worked in the tab it names. Conferences come first, '
+    + 'then companies, each by topic. Settling a row here changes nothing on the board: do '
+    + 'the work, then dismiss the row. A row marked "subject gone" is about something that '
+    + 'has since been merged away or retired.',
   boards: 'Probed, and nothing found. Most of these genuinely have no public job board - '
     + 'they hire on LinkedIn or by email - so this is the capture extension\'s worklist: '
     + 'open the company, find where they actually post, paste the address. The green '
@@ -800,7 +819,7 @@ const INTRO = {
     + 'which is why Workday sat in Transit & Parking. These sort by open roles because the '
     + 'ones hiring hardest are the top rows on the public Companies tab. Each carries a '
     + 'proposed placement and the words it was inferred from; where the guesser has nothing '
-    + 'to go on it says so instead of guessing. A vendor that genuinely sells into several departments can take more than one: File it here replaces the primary, Also file here keeps it and adds another.',
+    + 'to go on it says so instead of guessing. A vendor that genuinely sells into several departments can sit on its main group and two more (the big suites named in data/placement_suites.json, up to five): File it here replaces the main group; Also file here keeps it and adds another, with their own words that name that buyer and the link. Each extra can be removed, or made the main group.',
   vendors: 'Real product companies that took a booth on a government floor but sell '
     + 'to every industry: general data platforms, general CRM, general security. Alteryx '
     + 'is the shape of it. They are not consultancies and they are not govtech the way '
@@ -1175,6 +1194,7 @@ async function showStart() {
     box.appendChild(hd);
     const NOTE = {
       'structured': 'a real API. Titles, locations, links. The number to move.',
+      'page read': 'a careers page the page reader read: it lists roles, or lists none',
       'page only': 'a careers page a person can read and a fetcher mostly cannot',
       'blocked': 'a bot wall or a transport error. We learned nothing - NOT a zero',
       'absent': 'checked, and there is no public board. A finished state',
@@ -2098,12 +2118,18 @@ function attachSuggest(key, item, row) {
       const yes = el('button', 'btn primary',
         r.proposal.action === 'suggest' ? 'Record it' : 'Do it');
       const msg = el('div', 'kv'); msg.style.cssText = 'flex-basis:100%;margin-top:4px';
+      /* AN EXTRA GROUP NEEDS THEIR OWN WORDS AND THE LINK (2026-12-15), which
+         the reader cannot invent: a person pastes them here, and /api/also
+         refuses an add without them */
+      const ev = r.proposal.action === 'also' ? evidenceFields() : null;
       yes.onclick = async () => {
+        const said = ev ? ev.read() : {};
+        if (!said) return;
         yes.disabled = true;
         /* THE ORDINARY ACTION, not a new door. Everything the proposal can
            name already validates, verifies and journals for itself; this
            only fills the form in. */
-        const body = Object.assign({}, r.proposal.body);
+        const body = Object.assign({}, r.proposal.body, said);
         if (r.proposal.action === 'suggest') {
           body.queue = key;
           body.saw = (row.innerText || '').replace(/\s+/g, ' ').slice(0, 600);
@@ -2119,6 +2145,7 @@ function attachSuggest(key, item, row) {
         a.textContent = 'done ✓';
         a.onclick = e2 => e2.preventDefault();
       };
+      if (ev) out.appendChild(ev.wrap);
       act.append(yes, msg);
       out.appendChild(act);
     };
@@ -3697,10 +3724,19 @@ const RENDER = {};
 
 RENDER.duplicates = g => {
   const n = el('div', 'item');
-  n.appendChild(el('h3', null, g.members.map(m => m.name).join('  ·  ')));
+  const head = el('h3', null, g.members.map(m => m.name).join('  ·  '));
+  n.appendChild(head);
   const cols = el('div', 'cols'); cols.style.marginTop = '10px';
+  /* A MEMBER THAT MERGES LEAVES THE GROUP (review, 2026-12-15, round 5). In
+     a group of three, one drop merged and the next refused until its roles
+     were ruled; the next press posted the merged one again, act_merge said
+     "company not found" for an id no longer on file, and the refused one was
+     never retried. Each merged member goes from g.members and its column
+     goes, so the next press posts only the members still to merge. */
+  const colOf = {};
   g.members.forEach(m => {
     const c = el('div', 'mem');
+    colOf[m.id] = c;
     c.appendChild(el('div', null, m.name));
     const meta = el('div', 'kv', `${m.sector} → ${m.category}`);
     c.appendChild(meta);
@@ -3712,7 +3748,13 @@ RENDER.duplicates = g => {
       const drops = g.members.filter(x => x.id !== m.id);
       for (const d of drops) {
         const r = await api('/api/merge', {keep: m.id, drop: d.id});
-        if (r.error) return toast(r.error, true);
+        if (r.error) {
+          if (r.rule_first && r.rule_first.length) drawRuleFirst(n, r.rule_first);
+          return toast(r.error, true);
+        }
+        g.members = g.members.filter(x => x.id !== d.id);
+        if (colOf[d.id]) colOf[d.id].remove();
+        head.textContent = g.members.map(x => x.name).join('  ·  ');
         toast(r.message);
         sayUnlocked(r, (typeof c !== 'undefined' && c && c.name) || (typeof p !== 'undefined' && p && p.name) || (typeof item !== 'undefined' && item && item.name) || '');
       }
@@ -3726,6 +3768,48 @@ RENDER.duplicates = g => {
   n.appendChild(row);
   return n;
 };
+
+/* A MERGE REFUSED UNTIL SOME ROLES ARE RULED (review, 2026-12-15, round 4).
+   The refusal said "the Scope tab", which lists only postings a filter held,
+   none of these: the merge could be finished only by a hand-made /api/scope
+   call with an id this page never showed. Its rule_first rows are drawn here,
+   under the pair. In scope / Not this board posts /api/scope on each id a row
+   names - two when the twins' rulings disagree, or when the twin holds a
+   ruling on a title the survivor must rule (round 5), both ruled alike - and
+   then Keep this one merges. */
+function drawRuleFirst(item, rows) {
+  const old = item.querySelector('.rulefirst');
+  if (old) old.remove();
+  const box = el('div', 'rulefirst');
+  box.style.marginTop = '10px';
+  const head = el('div', 'kv', 'Rule these first, then press Keep this one again:');
+  box.appendChild(head);
+  rows.forEach(x => {
+    const r = el('div', 'row');
+    r.appendChild(el('strong', null, x.title));
+    if (x.says) r.appendChild(el('span', 'kv', ' ' + x.says));
+    const rule = (keep, label, cls) => {
+      const b = el('button', 'act ' + cls, label);
+      b.onclick = async () => {
+        r.querySelectorAll('button').forEach(y => { y.disabled = true; });
+        for (const id of x.ids) {
+          const a = await api('/api/scope', {id, in_scope: keep, title: x.title});
+          if (a.error) {
+            r.querySelectorAll('button').forEach(y => { y.disabled = false; });
+            return toast(a.error, true);
+          }
+        }
+        toast(`${x.title}: ${keep ? 'in scope' : 'not this board'}`);
+        r.remove();
+        if (!box.querySelector('button')) head.textContent = 'All ruled: press Keep this one again to merge.';
+      };
+      return b;
+    };
+    r.append(rule(true, 'In scope', 'go'), rule(false, 'Not this board', 'mute'));
+    box.appendChild(r);
+  });
+  item.appendChild(box);
+}
 
 RENDER.websites = c => {
   const n = el('div', 'item');
@@ -4497,6 +4581,12 @@ const PROPOSAL_KINDS = {
     needsForce: p => false,
   },
   claim: {
+    /* NOTHING A CLAIMANT TYPED IS IN THE REPO UNTIL A PERSON ACCEPTS IT
+       (owner, 2026-11-25: "Private until reviewed"). The queue row is a
+       stub (sync_claims.public_edit): its words stay in KV, and admin.py
+       reads them back for this tab (_claim_words), so they are drawn here
+       and written nowhere. A row whose words this desk could not read says
+       where they are and why, instead of showing a blank. */
     accept: 'Accept their correction',
     evidence(p, line){
       /* THE COMPANY IS THE SOURCE HERE, so what a reader needs is the words
@@ -4504,25 +4594,37 @@ const PROPOSAL_KINDS = {
          what every other kind's evidence block is. */
       const e = el('div', 'evi');
       const ed = p.edit || {};
+      /* inside the literal, so check_the_claim_queue_draws_what_was_sent and
+         check_what_people_type_stays_out_of_the_public_repo run it as is */
+      const keptPrivate = (f) => (ed.private || []).includes(f) && ed[f] == null
+        ? 'Their words are kept private, off the public repo'
+          + (ed.held_unread ? ', and this desk could not read them: ' + ed.held_unread + '.' : '.')
+          + ' Read them with: python3 scripts/private_notes.py'
+        : '';
       e.appendChild(line('Sent by somebody at:', ed.by_domain || 'unknown domain'));
       if (ed.kind === 'description') {
         e.appendChild(line('They would like it to read:', ''));
-        e.appendChild(el('div', 'kv', ed.description || ''));
+        e.appendChild(el('div', 'kv', ed.description || keptPrivate('description')));
       } else if (ed.kind === 'profile') {
         (ed.paragraphs || []).forEach(t => e.appendChild(el('div', 'kv', t)));
+        if (!ed.paragraphs && keptPrivate('paragraphs')) e.appendChild(el('div', 'kv', keptPrivate('paragraphs')));
         e.appendChild(el('div', 'kv', 'Lands as their own words — the page will say so, and carry no citation.'));
       } else if (ed.kind === 'logo') {
-        e.appendChild(line('New logo:', ed.url || ''));
+        e.appendChild(line('New logo:', ed.url || keptPrivate('url')));
         e.appendChild(el('div', 'kv', 'Fetched from their own domain at landing, sniffed for what the bytes actually are, and it replaces any other file on this id. SVG is refused at the endpoint.'));
       } else if (ed.kind === 'job') {
-        e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '')));
+        const hid = keptPrivate('title') || keptPrivate('url');
+        e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '') || hid));
         e.appendChild(el('div', 'kv', ed.url || ''));
       } else if (ed.kind === 'category') {
-        e.appendChild(line('They ask to be filed under:', ed.wants || '?'));
-        e.appendChild(el('div', 'kv', ed.why || ''));
+        const hid = keptPrivate('wants') || keptPrivate('why');
+        e.appendChild(line('They ask to be filed under:', ed.wants || (hid ? 'kept private' : '?')));
+        e.appendChild(el('div', 'kv', ed.why || hid));
         e.appendChild(el('div', 'kv', 'A request, not an edit. Accepting is refused here — move them on the wrong-bucket queue if it is right.'));
       } else if (ed.kind === 'contact') {
-        e.appendChild(el('div', 'kv', ed.note || ''));
+        e.appendChild(el('div', 'kv', ed.note || keptPrivate('note')));
+        if (ed.note && (ed.private || []).includes('note'))
+          e.appendChild(el('div', 'kv', 'A message to you, not an edit: act on it by hand, then close this row with Reject, saying what you did. It is never copied into the public repo.'));
       } else {
         e.appendChild(line('Kind:', String(ed.kind)));
       }
@@ -5144,6 +5246,61 @@ function boardUrlFor(f, c){
   if (f.type === 'successfactors')
     return (typeof r === 'string' && /^https:\/\/[a-z0-9.-]+\/?$/i.test(r.trim()))
       ? r.trim().replace(/\/+$/, '') + '/search/' : '#';
+  // a Jobvite account's feed is read by its company id; a person opens
+  // Jobvite's own careers page for the account (as build_board.board_url
+  // links it), never the feed, which names a person on every row
+  if (f.type === 'jobvitefeed')
+    return (typeof r === 'string' && /^q[A-Za-z0-9]{4}fw[A-Za-z0-9]$/.test(r.trim()))
+      ? 'https://app.jobvite.com/CompanyJobs/Careers.aspx?c=' + r.trim() : '#';
+  // a TriNet Hire board is '<number>-<slug>' (or the number alone); a person
+  // opens its list, the embed (as build_board.board_url links it), never
+  // /jobs, the career page that says it has no openings while the list has them
+  if (f.type === 'trinethire')
+    return (typeof r === 'string' && /^[0-9]{1,12}(?:-[A-Za-z0-9-]{1,200})?$/.test(r.trim()))
+      ? 'https://app.trinethire.com/companies/' + r.trim() + '/jobs/embed' : '#';
+  // a JobScore board is its account's slug, as spelled (JobScore minds its
+  // case); a person opens its hosted list (as build_board.board_url links
+  // it), never the feed, which is for programs and names a hiring team
+  if (f.type === 'jobscore')
+    return (typeof r === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(r.trim()))
+      ? 'https://careers.jobscore.com/careers/' + r.trim() : '#';
+  // a Trakstar Hire board is its tenant's slug (lower case); a person opens the
+  // tenant's careers page (as build_board.board_url links it), never the feed,
+  // which is for programs
+  if (f.type === 'trakstar')
+    return (typeof r === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(r.trim())
+            && !/^(?:www|app|api)$/i.test(r.trim()))
+      ? 'https://' + r.trim().toLowerCase() + '.hire.trakstar.com/' : '#';
+  // a ClearCompany board is its hosted site's slug; a person opens the hosted
+  // site (as build_board.board_url links it), never the tenant host, which
+  // robots.txt closes; 'internal' is no board
+  if (f.type === 'clearcompany')
+    return (typeof r === 'string' && /^[A-Za-z0-9][A-Za-z0-9-]{0,80}$/.test(r.trim())
+            && r.trim().toLowerCase() !== 'internal')
+      ? 'https://apply.clearcompany.com/' + r.trim() : '#';
+  // a Phenom board is its site's baseUrl; a person opens its search page (as
+  // build_board.board_url links it), never a row's apply address
+  if (f.type === 'phenom')
+    return (typeof r === 'string' && /^https:\/\/[a-z0-9.-]+(?:\/[a-z0-9-]{1,80}){0,4}\/[a-z]{2}\/[a-z]{2}\/$/.test(r))
+      ? r + 'search-results' : '#';
+  // an amazon.jobs board is the business it is filtered to (as ats.AMAZONJOBS_BUSINESSES
+  // lists them); a person opens the site's own search for its sales roles (as
+  // build_board.board_url links it), never a row's apply address
+  if (f.type === 'amazonjobs')
+    return (r === 'aws')
+      ? 'https://www.amazon.jobs/en/search?base_query=&loc_query=&country=USA&business_category%5B%5D=aws&category%5B%5D=sales-advertising-account-management' : '#';
+  // an Eightfold board is its careers page with its group, an address a
+  // person opens as it is (build_board.board_url): https only, the path
+  // /careers and the one query domain=<group>
+  if (f.type === 'eightfold')
+    return (typeof r === 'string'
+            && /^https:\/\/[a-z0-9.-]+\/careers\?domain=[a-z0-9][a-z0-9.-]{0,252}$/i.test(r.trim()))
+      ? r.trim() : '#';
+  // IBM's careers search is one page, an address a person opens as it is
+  // (build_board.board_url): that address exactly, and any other string opens
+  // nothing, as the reader (ats.ibmcareers_ref) reads no other board
+  if (f.type === 'ibmcareers')
+    return r === 'https://www.ibm.com/careers/search' ? r : '#';
   if (typeof r === 'string' && /^https?:\/\//i.test(r)) return r;   // paylocity; a jibe, icims or oracle address
   if (f.type === 'workday') {
     // the list [tenant, pod, site], or [pod, tenant, site] on Workday's other
@@ -5164,6 +5321,13 @@ function boardUrlFor(f, c){
     const site = c && typeof c.website === 'string' ? c.website.trim() : '';
     return boardFoundPage(c) || (/^https?:\/\//i.test(site) ? site : '#');
   }
+  if (f.type === 'oracle') {
+    // the candidate site's own page: its host and its site number, "host|CX_45001"
+    // (a bare host is the old form, the site CX_1)
+    const [host, num] = r.split('|');
+    return 'https://' + host.trim() + '/hcmUI/CandidateExperience/en/sites/'
+      + encodeURIComponent((num || 'CX_1').trim());
+  }
   if (f.type === 'adp') {
     // the portal's cid, with its ccId after a bar when it needs one
     const [cid, cc] = r.split('|');
@@ -5182,7 +5346,6 @@ function boardUrlFor(f, c){
            icims:'https://'+r+'.icims.com',
            smartrecruiters:'https://careers.smartrecruiters.com/'+r,
            jibe:'https://'+r,
-           oracle:'https://'+r+'/hcmUI/CandidateExperience/en/sites/CX_1',
            gusto:'https://jobs.gusto.com/boards/'+r,
            gem:'https://jobs.gem.com/'+r,
            hirebridge:'https://recruit.hirebridge.com/v3/jobs/list.aspx?cid='+encodeURIComponent(r),
@@ -5192,6 +5355,85 @@ function boardUrlFor(f, c){
            zohorecruit:r,
            comeet:(/^https:/.test(r) ? r : '#'),
            jobvite:'https://jobs.jobvite.com/'+encodeURIComponent(r)+'/jobs'})[f.type] || '#';
+}
+
+/* EXTRA GROUPS: ADD, REMOVE, MAKE MAIN (owner, 2026-12-15). A company sits on
+   its main group and up to two more (four more for the suites named in
+   data/placement_suites.json). The Also button was an add/remove TOGGLE, so
+   pressing it on a group the company already held took that group away. Now
+   each is its own action, journalled and capped by admin.py: Also file here
+   ADDS only and needs their own words naming that buyer, with the link
+   (/api/also); Remove takes one extra off (/api/also-remove); Make main swaps
+   an extra with the main group (/api/also-promote). */
+function evidenceFields() {
+  const wrap = el('div', 'row');
+  const quote = el('input');
+  quote.placeholder = 'their words that name this buyer (needed to add)';
+  quote.style.flex = '2';
+  const url = el('input');
+  url.placeholder = 'https:// link to those words';
+  url.style.flex = '1';
+  wrap.append(quote, url);
+  // what /api/also is sent, or null with the reason toasted: the server
+  // refuses the same, this only saves the round trip
+  const read = () => {
+    const q = quote.value.trim(), u = url.value.trim();
+    if (!q || !u) { toast('To add a group, paste their own words that name that buyer, and the link', true); return null; }
+    if (!/^https?:\/\/[^\s\/]+\.[^\s]+/.test(u)) { toast('The link must start with http:// or https://', true); return null; }
+    return {quote: q, url: u};
+  };
+  return {wrap, read};
+}
+
+function extrasPanel(c, main, done) {
+  const box = el('div', 'kv extras');
+  const extra = (c.also || []);
+  if (!extra.length) return box;
+  box.appendChild(el('b', null, 'Also filed under:'));
+  extra.forEach(a => {
+    const holder = el('div'), r = el('div', 'row');
+    r.appendChild(el('span', 'chip', `${a.sector} / ${a.category}`));
+    if (a.quote) r.appendChild(el('span', 'dim', `\u201c${a.quote}\u201d`));
+    const rm = el('button', 'act', 'Remove');
+    rm.title = 'take this extra group off; the main group stays';
+    rm.onclick = async () => {
+      if (rm.disabled) return;
+      rm.disabled = true;
+      const res = await api('/api/also-remove', {id: c.id, sector: a.sector, category: a.category});
+      rm.disabled = false;
+      if (res.error) return toast(res.error, true);
+      toast(res.message);
+      c.also = (c.also || []).filter(x => x !== a);
+      holder.remove();
+      if (!c.also.length) box.remove();
+      refreshCounts();
+    };
+    const mk = el('button', 'act', 'Make main');
+    mk.title = `make ${a.sector} / ${a.category} the main group; ${main.sector} / ${main.category} becomes an extra`;
+    mk.onclick = async () => {
+      if (mk.disabled) return;
+      mk.disabled = true;
+      const res = await api('/api/also-promote', {id: c.id, sector: a.sector, category: a.category});
+      mk.disabled = false;
+      if (res.error) return toast(res.error, true);
+      toast(res.message);
+      if (done) done(res);
+    };
+    r.append(rm, mk);
+    holder.appendChild(r);
+    /* THE ROLES THIS EXTRA GROUP HOLDS (blind review, 2026-12-15), sent on an extra in
+       another group than the main one (admin.py placement_roles): each role the rule
+       files there, with the model's quote and its day or the matcher's word and why,
+       the Sort board card's own lines (roleWhy) */
+    if (Array.isArray(a.roles)) {
+      const list = el('div', 'roles');
+      if (!a.roles.length) list.appendChild(el('div', 'why', 'no role of theirs is filed here (the board as last drawn)'));
+      a.roles.forEach(x => list.appendChild(el('div', 'why', roleWhy(x))));
+      holder.appendChild(list);
+    }
+    box.appendChild(holder);
+  });
+  return box;
 }
 
 RENDER.placement = c => {
@@ -5241,17 +5483,25 @@ RENDER.placement = c => {
      the shelf a reader was browsing, or marks it "filed correctly" and the
      second shelf never happens. `also` has existed the whole time; the queue
      that most needs it was the one queue not offering it. */
+  const ev = evidenceFields();
   const both = el('button', 'act', 'Also file it there');
-  both.title = 'keep the current shelf and add this one beside it';
+  both.title = 'keep the current shelf and add this one beside it: needs their own words naming that buyer, and the link';
   both.onclick = async () => {
+    if (both.disabled) return;
+    const said = ev.read();
+    if (!said) return;
+    both.disabled = true;
     const r = await api('/api/also', {id: c.id,
-      sector: secSel.value, category: catSel.value});
+      sector: secSel.value, category: catSel.value, ...said});
+    both.disabled = false;
     if (r.error) return toast(r.error, true);
     toast(r.message); n.remove(); refreshCounts();
   };
+  n.appendChild(extrasPanel(c, c.current || {}, () => { n.remove(); refreshCounts(); }));
   row.append(secSel, catSel, save, both,
              dismissBtn('placement', c.id, 'Filed correctly'));
   n.appendChild(row);
+  n.appendChild(ev.wrap);
   return n;
 };
 
@@ -5335,6 +5585,64 @@ RENDER.sweeps = s => {
   n.appendChild(e);
   const row = el('div', 'row');
   row.appendChild(dismissBtn('sweeps', s.id, 'No floor to read here'));
+  n.appendChild(row);
+  return n;
+};
+
+RENDER.sources = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.name || s.id));
+  const meta = el('div', 'kv');
+  meta.append(el('span', s.status === 'open' ? 'chip ok' : 'chip warn',
+                 s.status === 'open' ? 'answers again' : 'blocked'),
+              document.createTextNode(s.kind || 'site'));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  const said = el('div', 'kv', `${s.answer || 'no answer recorded'} — first seen ${s.first_seen || '?'}, last asked ${s.last_checked || '?'}`);
+  e.appendChild(said);
+  if (s.effect) e.appendChild(el('div', 'kv', s.effect));
+  if (s.seen_in) e.appendChild(el('div', 'kv', s.seen_in));
+  if ((s.instead || []).length)
+    e.appendChild(el('div', 'kv', 'what worked instead: ' + s.instead.join(', ')));
+  (s.pages_tried || []).slice(0, 3).forEach(u => {
+    const a = el('a', 'kv');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'open in your own browser: ' + u.replace(/^https?:\/\//, '');
+    e.appendChild(a);
+  });
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('sources', s.id, 'Does not matter / lifted'));
+  n.appendChild(row);
+  return n;
+};
+
+RENDER.problems = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.subject || s.id));
+  const meta = el('div', 'kv');
+  meta.append(el('span', 'chip', s.area || '?'), el('span', 'chip', s.topic || '?'));
+  if (s.kind === 'pile') meta.append(el('span', 'chip warn', 'a pile of ' + (s.count != null ? s.count : '?')));
+  if ((s.gone || []).length) meta.append(el('span', 'chip warn', 'subject gone: ' + s.gone.join(', ')));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  e.appendChild(el('div', 'kv', s.says));
+  e.appendChild(el('div', 'kv', 'next: ' + s.next));
+  if (s.work_in && META && META.labels && META.labels[s.work_in]) {
+    const q = el('a', 'kv', 'worked in the ' + META.labels[s.work_in] + ' tab →');
+    q.href = '#'; q.onclick = ev => { ev.preventDefault(); show(s.work_in); };
+    e.appendChild(q);
+  }
+  (s.evidence || []).slice(0, 4).forEach(u => {
+    const a = el('a', 'kv');
+    if (/^https?:\/\//.test(u)) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u.replace(/^https?:\/\//, ''); }
+    else a.textContent = u;
+    e.appendChild(a);
+  });
+  e.appendChild(el('div', 'kv', `filed ${s.filed_on || '?'} by ${s.filed_by || '?'}`));
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('problems', s.id, 'Settled / not a problem'));
   n.appendChild(row);
   return n;
 };
@@ -5556,34 +5864,23 @@ RENDER.miscategorized = c => {
   n.appendChild(why);
 
   const row = el('div', 'row');
-  /* WHERE IT IS ALREADY FILED, and what that does to this button. act_also
-     is an add/remove TOGGLE, so pressing it on a department the company is
-     already in REMOVES that department. The row never carried `also`, so
-     neither the reader nor the button could tell. */
-  const extra = (c.also || []);
-  if (extra.length) {
-    const e = el('div', 'kv');
-    e.textContent = 'Already also filed under: ' +
-      extra.map(a => a.sector + ' / ' + a.category).join(' · ');
-    n.appendChild(e);
-  }
-  const dupe = extra.some(a => a.sector === c.proposed_sector &&
-                               a.category === c.proposed_category);
-  const also = el('button', 'act',
-                  dupe ? 'Remove that extra filing' : 'Also file here');
-  also.title = dupe
-    ? 'it is ALREADY filed there; this button would take it away'
-    : 'keep its current home and add this one too';
+  /* WHERE IT IS ALREADY FILED, each extra with its own Remove and Make main
+     (extrasPanel). Also file here only ADDS now: the add/remove toggle took
+     a group away when pressed on one the company already held, and a
+     double-click added then removed. A repeat add is refused by name. */
+  n.appendChild(extrasPanel(c, {sector: c.sector, category: c.category},
+                            () => { n.remove(); refreshCounts(); }));
+  const ev = evidenceFields();
+  const also = el('button', 'act', 'Also file here');
+  also.title = 'keep its current home and add this one too: needs their own words naming that buyer, and the link';
   also.onclick = async () => {
-    /* Disabled while in flight. act_also is an add/remove TOGGLE, so a
-       double-click was two sequential requests: the first added the
-       placement, the second found it present and removed it - the user
-       clicked an add button twice and ended with nothing, and the row looks
-       the same either way so nothing showed it. */
+    // disabled while in flight, so a double-click is one request
     if (also.disabled) return;
+    const said = ev.read();
+    if (!said) return;
     also.disabled = true;
     const r = await api('/api/also',
-      {id: c.id, sector: secSel.value, category: catSel.value});
+      {id: c.id, sector: secSel.value, category: catSel.value, ...said});
     also.disabled = false;
     if (r.error) return toast(r.error, true);
     // the primary is still the supplier bucket, so the row still needs its
@@ -5618,6 +5915,7 @@ RENDER.miscategorized = c => {
   };
   row.append(move, also, keep);
   n.appendChild(row);
+  n.appendChild(ev.wrap);
   return n;
 };
 
@@ -6152,6 +6450,14 @@ function fill(col, key, items, make) {
   }
 }
 
+/* Why the role rule files one role on an extra group (admin.py _filed_why): the
+   model's quote and the day of its read, or the matcher's word and why no read
+   applies (no read yet, ad changed since its read, group added since its read, no
+   ad the review can read). */
+const roleWhy = r => r.title
+  + (r.quote ? ` — “${r.quote}”` : r.title_names ? ' — its title names the buyer' : '')
+  + (r.by === 'read' ? ` · read ${r.on || ''}` : ` · matcher (${r.why || 'no read yet'})`);
+
 async function drawCompanies(host, bar) {
   const d = await api('/api/sort/companies'
     + (SORT_SECTOR ? '?sector=' + encodeURIComponent(SORT_SECTOR) : ''));
@@ -6161,7 +6467,26 @@ async function drawCompanies(host, bar) {
   sel.value = d.sector;
   sel.onchange = () => { SORT_SECTOR = sel.value; showSort(); };
   bar.appendChild(sel);
-  bar.appendChild(el('span', 'count', `${d.companies.length} companies`));
+  // a company on two boards of this sector (its main group and an extra) is
+  // one company: counted by id, not by card
+  bar.appendChild(el('span', 'count', `${new Set(d.companies.map(c => c.id)).size} companies`));
+  /* THE MODEL'S BUYER READS AGAINST THE MATCHER (owner, 2026-12-15): of this board's
+     roles at companies filed here besides their main group, how many a read files, how
+     many the matcher still files and why, and every role the two would file here
+     differently, for a spot check. Sent only once the nightly read is on or reads
+     exist. Everything here is the desk's: nothing of it reaches the public page */
+  if (d.buyer_reads) {
+    const b = d.buyer_reads, dis = b.disagree || [];
+    const why = Object.entries(b.why || {}).map(([k, n]) => `${n} ${k}`).join(', ');
+    const box = el('div', 'buyerreads', `Buyer reads: ${b.read} read · ${b.fallback} on the matcher`
+      + (why ? ` (${why})` : '') + ` · ${dis.length} where the model and the matcher disagree`);
+    dis.forEach(x => box.appendChild(el('div', 'dis', `${x.company}: ${x.title}`
+      + (x.postings > 1 ? ` (${x.postings} postings)` : '') + ' — model: '
+      + `${(x.model || []).join(', ') || 'none'}; matcher: ${(x.matcher || []).join(', ') || 'none'}`
+      + Object.entries(x.quotes || {}).map(([g, q]) => ` · ${g}: “${q}”`).join('')
+      + (x.on ? ` · read ${x.on}` : ''))));
+    bar.appendChild(box);
+  }
 
   const byCat = {};
   d.categories.forEach(c => byCat[c] = []);
@@ -6187,7 +6512,14 @@ async function drawCompanies(host, bar) {
         + (c.ats || 'no board'))];
     if (c.suggested && c.suggested.sector !== d.sector)
       rows.push(el('div', 'sug', 'looks like ' + c.suggested.sector));
+    /* ALSO FILED HERE: an extra group, badged with its main one. Not dragged -
+       a drop moves the MAIN group, which is not what this card is */
+    if (c.also) rows.push(el('div', 'chip', 'also filed here · main: ' + (c.main || '')));
+    /* THE ROLES THE RULE FILES ON AN EXTRA IN ANOTHER GROUP, each with the model's
+       quote and the day of its read, or the matcher's word where no read applies */
+    (c.roles || []).forEach(r => rows.push(el('div', 'm why', roleWhy(r))));
     const cd = card(rows, {id: c.id, name: c.name});
+    if (c.also) { cd.draggable = false; cd.classList.add('alsocard'); }
     /* Click for the blurb: sorting a company you cannot remember is a
        guess, and a guess filed with confidence is worse than a queue.
        Everything shown is on file already - nothing is fetched. */

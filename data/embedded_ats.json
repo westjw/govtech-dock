@@ -4807,5 +4807,2526 @@
    "read_at": "2026-11-23T03:55:03-05:00",
    "page": "https://careers.vaisala.com/search/"
   }
+ },
+ {
+  "id": "bs-a-software",
+  "name": "BS&A Software",
+  "was": "html",
+  "found": {
+   "type": "paylocity",
+   "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/96c79f09-e201-48b6-927d-6e8d5c69b443/BSA-Software-LLC"
+  },
+  "saw": "https://recruiting.paylocity.com/recruiting/jobs/Details/4320292/BSA-Software-LLC/Associate-Support-Specialist",
+  "times": 1,
+  "verified": "13 posting(s) readable",
+  "board_calls_itself": "BS&A Software LLC",
+  "identity": "unknown",
+  "identity_why": "the board names \"BS&A Software LLC\", which is this company, but their own site also loads paylocity in a form that names no board (paylocity-other): a widget or a link of another account names none either, so which board they hire through today is not settled; https://www.bsasoftware.com/careers/ links a posting on the board (https://recruiting.paylocity.com/recruiting/jobs/Details/4320292/BSA-Software-LLC/Associate-Support-Specialist), and the posting's page names that one board",
+  "postings": 13,
+  "titles": [
+   "Support Team Lead",
+   "Product Manager, Utility Billing & Resident Portal",
+   "Director of Customer Support",
+   "Product Manager, Community Development",
+   "Senior Product Marketing Manager",
+   "Manager, Demand Generation",
+   "Implementation and Training Specialist",
+   "Cloud Upgrade Implementation Specialist \u2013 Tax"
+  ],
+  "filed": {
+   "by": "agent:coverage-r12-2026-11-23",
+   "on": "2026-11-23",
+   "at": "2026-11-23T23:35:17-05:00",
+   "read_at": "2026-11-23T23:33:36-05:00",
+   "page": "https://www.bsasoftware.com/careers/"
+  }
+ },
+ {
+  "id": "implan",
+  "name": "IMPLAN",
+  "was": "html",
+  "found": {
+   "type": "paylocity",
+   "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/65558f1a-1e09-498a-a824-375fa57dd268/IMPLAN-Group-LLC"
+  },
+  "saw": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/2232550",
+  "times": 1,
+  "verified": "5 posting(s) readable",
+  "board_calls_itself": "IMPLAN Group LLC",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"IMPLAN Group LLC\", which is not \"IMPLAN\": one name only contains the other, and a name inside another name is never taken for the same company; https://implan.com/careers/ links a posting on the board (https://recruiting.paylocity.com/Recruiting/Jobs/Details/2232550), and the posting's page names that one board",
+  "postings": 5,
+  "titles": [
+   "Sales Development Representative",
+   "Enterprise Customer Success Manager",
+   "Contract Administrator",
+   "Inside Sales Executive",
+   "Regional Sales Manager Q22024"
+  ],
+  "filed": {
+   "by": "agent:coverage-r12-2026-11-23",
+   "on": "2026-11-23",
+   "at": "2026-11-23T23:35:17-05:00",
+   "read_at": "2026-11-23T23:33:38-05:00",
+   "page": "https://implan.com/careers/"
+  }
+ },
+ {
+  "id": "leotech",
+  "name": "LeoTech",
+  "was": "html",
+  "found": {
+   "type": "paylocity",
+   "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/5ce08591-7d2d-42a3-bff8-3ee7d5d0e018/LeoTech-Engineering-Career-Page"
+  },
+  "saw": "https://recruiting.paylocity.com/recruiting/jobs/Details/4344887/LeoTech/AI-Engineer",
+  "times": 1,
+  "verified": "5 posting(s) readable",
+  "board_calls_itself": "LeoTech Engineering Career Page",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"LeoTech Engineering Career Page\", which is not \"LeoTech\" or any other name on file for them: one name only contains the other, and a name inside another name is never taken for the same company; their site links a posting on Paylocity (https://recruiting.paylocity.com/recruiting/jobs/Details/4344887/LeoTech/AI-Engineer), and the posting's page names more than one board: paylocity/https://recruiting.paylocity.com/recruiting/jobs/All/8edbd8e2-c9d9-4b5c-a3f8-051a2155457f/LeoTech and paylocity/https://recruiting.paylocity.com/recruiting/jobs/All/5ce08591-7d2d-42a3-bff8-3ee7d5d0e018/LeoTech-Engineering-Career-Page, so which one it is on is not settled; https://leotechnologies.com/careers/ links a posting on the board (https://recruiting.paylocity.com/recruiting/jobs/Details/4344887/LeoTech/AI-Engineer), and the posting's page names 2 boards",
+  "postings": 5,
+  "titles": [
+   "SDET",
+   "Agentic Development Platform Engineer",
+   "Senior DevOps Engineer",
+   "DevOps Manager",
+   "AI Engineer"
+  ],
+  "filed": {
+   "by": "agent:coverage-r12-2026-11-23",
+   "on": "2026-11-23",
+   "at": "2026-11-23T23:35:17-05:00",
+   "read_at": "2026-11-23T23:33:39-05:00",
+   "page": "https://leotechnologies.com/careers/"
+  }
+ },
+ {
+  "id": "playmetrics",
+  "name": "PlayMetrics",
+  "was": "html",
+  "found": {
+   "type": "paylocity",
+   "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/32242378-d809-4dc8-a287-c9a383d397dc/PlayMetrics"
+  },
+  "saw": "https://recruiting.paylocity.com/recruiting/jobs/Details/4508337/EMINOR-INC/Senior-Accounts-Payable-Specialist",
+  "times": 1,
+  "verified": "6 posting(s) readable",
+  "board_calls_itself": "PlayMetrics",
+  "identity": "unknown",
+  "identity_why": "the board names \"PlayMetrics\", which is this company, but a reader checking this plan doubted it: every posting address on their careers page is filed under the Paylocity company \"EMINOR-INC\", while their own site signs \"PlayMetrics, LLC\" and the board holds only PlayMetrics' six jobs; nothing read on 2026-11-23 says what Eminor Inc is to PlayMetrics (a parent, a payroll entity or a sister company); https://home.playmetrics.com/careers links a posting on the board (https://recruiting.paylocity.com/recruiting/jobs/Details/4508337/EMINOR-INC/Senior-Accounts-Payable-Specialist), and the posting's page names that one board",
+  "postings": 6,
+  "titles": [
+   "Customer Success Manager",
+   "Customer Operations Manager",
+   "Director, Growth Strategy",
+   "Contract Administrator",
+   "Business Development Representative",
+   "Senior Accounts Payable Specialist"
+  ],
+  "filed": {
+   "by": "agent:coverage-r12-2026-11-23",
+   "on": "2026-11-23",
+   "at": "2026-11-23T23:35:17-05:00",
+   "read_at": "2026-11-23T23:33:43-05:00",
+   "page": "https://home.playmetrics.com/careers"
+  }
+ },
+ {
+  "id": "green-river",
+  "name": "Green River",
+  "was": "html",
+  "found": {
+   "type": "trinethire",
+   "ref": "33617-green-river-analytics"
+  },
+  "saw": "https://app.trinethire.com/companies/33617-green-river-analytics/jobs",
+  "times": 1,
+  "verified": "1 posting(s) readable",
+  "board_calls_itself": "Green River Data Group Inc.",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Green River Data Group Inc.\", which is not \"Green River\": one name only contains the other, and a name inside another name is never taken for the same company; https://greenriver.com links to the board",
+  "postings": 1,
+  "titles": [
+   "Data Analyst & Insights Consultant"
+  ],
+  "filed": {
+   "by": "agent:coverage-trinet-2026-11-24",
+   "on": "2026-11-24",
+   "at": "2026-11-24T10:34:11-05:00",
+   "read_at": "2026-11-24T10:27:27-05:00",
+   "page": "https://greenriver.com"
+  }
+ },
+ {
+  "id": "soundthinking",
+  "name": "SoundThinking (ShotSpotter)",
+  "was": "html",
+  "found": {
+   "type": "trinethire",
+   "ref": "32876-soundthinking-inc"
+  },
+  "saw": "https://app.trinethire.com/companies/32876-soundthinking-inc/jobs/embed",
+  "times": 1,
+  "verified": "7 posting(s) readable",
+  "board_calls_itself": "SoundThinking, Inc.",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"SoundThinking, Inc.\", which is not \"SoundThinking (ShotSpotter)\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names other:zippia.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.soundthinking.com/careers/ embeds the board",
+  "postings": 7,
+  "titles": [
+   "Regional Sales Director - Southeast Region (Atlanta)",
+   "Regional Sales Director - Southeast Region (Charlotte)",
+   "Regional Sales Director - Southeast Region (Nashville)",
+   "Regional Sales Director - Southeast Region (Tampa)",
+   "Senior Software Engineer",
+   "Data Collection Specialist (Contractor)",
+   "Customer Success Director, NYPD \u2013 SafetySmart Platform Solutions"
+  ],
+  "filed": {
+   "by": "agent:coverage-trinet-2026-11-24",
+   "on": "2026-11-24",
+   "at": "2026-11-24T10:34:11-05:00",
+   "read_at": "2026-11-24T10:27:29-05:00",
+   "page": "https://www.soundthinking.com/careers/"
+  }
+ },
+ {
+  "id": "clearfield",
+  "name": "Clearfield",
+  "was": "html",
+  "found": {
+   "type": "clearcompany",
+   "ref": "clearfield"
+  },
+  "saw": "//clearfield.hrmdirect.com/employment/job-openings.php?search=true&nohd=&dept=-1&city=-1&state=-1 -> https://apply.clearcompany.com/clearfield/redirect?search=t",
+  "times": 1,
+  "verified": "5 posting(s) readable",
+  "board_calls_itself": "Clearfield, Inc",
+  "identity": "unknown",
+  "identity_why": "the board names \"Clearfield, Inc\", which is this company, but their own site also names a legacy HRM Direct board (ClearCompany's), //reports.hrmdirect.com/employment/default/sm/settings/dynamic-embed/dynamic-iframe-embed-js.php, which was not followed to the hosted site it names (not asked: named in a script - only a link, a frame or a redirect of theirs is followed), and 3 more, so whether it is this board is not settled; https://www.seeclearfield.com:443/about/careers.html embeds the board",
+  "postings": 5,
+  "titles": [
+   "Manufacturing Engineer",
+   "Extrusion Operator",
+   "Product Marketing Manager",
+   "Production Assembler-Panel",
+   "Product Manager"
+  ],
+  "filed": {
+   "by": "agent:coverage-readers-2026-11-25",
+   "on": "2026-11-25",
+   "at": "2026-11-25T10:43:26-05:00",
+   "read_at": "2026-11-25T10:28:08-05:00",
+   "page": "https://www.seeclearfield.com:443/about/careers.html"
+  }
+ },
+ {
+  "id": "cellebrite",
+  "name": "Cellebrite",
+  "was": "html",
+  "found": {
+   "type": "comeet",
+   "ref": "C3.00F|3CF130BF3C0B6D16DA1AA9B6D130B16DA"
+  },
+  "saw": "https://www.comeet.co/jobs/C3.00F/social?token=3CF130BF3C0B6D16DA1AA9B6D130B16DA&company-uid=C3.00F&candidate-source-storage=false&color=278fe6&background-color",
+  "times": 1,
+  "verified": "31 posting(s) readable",
+  "board_calls_itself": "Cellebrite",
+  "identity": "unknown",
+  "identity_why": "the board names \"Cellebrite\", which is this company, but their own site also loads comeet in a form that names no board (comeet-other): a widget or a link of another account names none either, so which board they hire through today is not settled; https://cellebrite.com/en/about/careers/positions/ embeds the board",
+  "postings": 31,
+  "titles": [
+   "Account Executive, SLG",
+   "Accountant-Singapore",
+   "AI Engineer",
+   "Android Security Researcher",
+   "Android Vulnerability Researcher",
+   "Assistant Corporate Controller",
+   "Associate Account Executive",
+   "Channel Manager"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:17:22-05:00",
+   "page": "https://cellebrite.com/en/about/careers/positions/"
+  }
+ },
+ {
+  "id": "cloudlabs-by-spektra-systems",
+  "name": "CloudLabs by Spektra Systems",
+  "was": "unknown",
+  "found": {
+   "type": "zohorecruit",
+   "ref": "https://spektrasystems.zohorecruit.com/jobs/Careers"
+  },
+  "saw": "https://spektrasystems.zohorecruit.com/jobs/Careers/rss",
+  "times": 1,
+  "verified": "13 posting(s) readable",
+  "board_calls_itself": "Spektra Systems LLC",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Spektra Systems LLC\", which is not \"CloudLabs by Spektra Systems\": one name only contains the other, and a name inside another name is never taken for the same company; the board gives its website as spektrasystems.com, which is the one on file; their site names this board only in plain text - no link, embed, script or redirect - and a slug left in a sentence can be an old board; https://careers.spektrasystems.com/jobs/Careers names the board",
+  "postings": 13,
+  "titles": [
+   "Customer Success Specialist Trainee \u2013 L1 Support (AI-Enabled)",
+   "Technical Program Manager \u2013 Cloud Platform",
+   "AI-Native Software Engineer \u2013 Trainee",
+   "Software Development Engineer I (Full stack - .NET, Angular, AI-Assisted Development)",
+   "Sales Trainee \u2013 CloudLabs",
+   "Inside Sales Specialist Trainee",
+   "AI-Native Full-Stack Developer",
+   "Marketing Associate - Ops, Content & Outbound"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:17:28-05:00",
+   "page": "https://careers.spektrasystems.com/jobs/Careers"
+  }
+ },
+ {
+  "id": "copenhagen-optimization",
+  "name": "Copenhagen Optimization",
+  "was": "html",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://copenhagenoptimization.teamtailor.com"
+  },
+  "saw": "https://copenhagenoptimization.teamtailor.com/",
+  "times": 1,
+  "verified": "2 posting(s) readable; 1 opening among them (the rest are not openings: a logo's file name, a talent pool, a template)",
+  "board_calls_itself": "Copenhagen Optimization",
+  "identity": "unknown",
+  "identity_why": "the board names \"Copenhagen Optimization\", which is this company, but their own site also names other:copopt.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://copenhagenoptimization.com/company/careers links to the board",
+  "postings": 1,
+  "titles": [
+   "Consultant at Copenhagen Optimization (Cambridge, MA)"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:17:31-05:00",
+   "page": "https://copenhagenoptimization.com/company/careers"
+  }
+ },
+ {
+  "id": "democracy-works",
+  "name": "Democracy Works",
+  "was": "html",
+  "found": {
+   "type": "pinpoint",
+   "ref": "democracy-works"
+  },
+  "saw": "https://democracy-works.pinpointhq.com/postings.json",
+  "times": 1,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Democracy Works",
+  "identity": "unknown",
+  "identity_why": "the board names \"Democracy Works\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://www.democracy.works/careers loads its jobs from the board",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:17:42-05:00",
+   "page": "https://www.democracy.works/careers"
+  }
+ },
+ {
+  "id": "greehill",
+  "name": "greehill",
+  "was": "html",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://career.greehill.com"
+  },
+  "saw": "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Jobs\" href=\"https://career.greehill.com/jobs.rss\">",
+  "times": 1,
+  "verified": "8 posting(s) readable",
+  "board_calls_itself": "greehill",
+  "identity": "unknown",
+  "identity_why": "the board names \"greehill\", which is this company, but their own site also loads teamtailor in a form that names no board (teamtailor-other): a widget or a link of another account names none either, so which board they hire through today is not settled; the public board already shows 13 postings for this company (crawl of 2026-11-27) and this board read 8 postings; wiring it would take roles off the board; https://career.greehill.com/jobs/3614329-head-of-people?utm_campaign=jobs-widget&utm_source=career.greehill.com&utm_content=jobs&utm_medium=web links to the board",
+  "postings": 8,
+  "titles": [
+   "Navigator & Fleet Manager \u2013 Budapest",
+   "QC Team Lead \u2013 Budapest",
+   "Senior Machine Learning Engineer",
+   "Senior Fullstack Engineer",
+   "Mobile Mapping Specialist (Driver) \u2013 San Francisco",
+   "Data Engineer \u2014 Data Platform",
+   "Head of People",
+   "Urban Tree Scan Driver for North America region"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:18:11-05:00",
+   "page": "https://career.greehill.com/jobs/3614329-head-of-people?utm_campaign=jobs-widget&utm_source=career.greehill.com&utm_content=jobs&utm_medium=web"
+  }
+ },
+ {
+  "id": "heliocampus",
+  "name": "HelioCampus",
+  "was": "html",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://heliocampus.teamtailor.com"
+  },
+  "saw": "https://heliocampus.teamtailor.com/jobs",
+  "times": 1,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "HelioCampus",
+  "identity": "unknown",
+  "identity_why": "the board names \"HelioCampus\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://www.heliocampus.com/company/careers links to the board",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:18:16-05:00",
+   "page": "https://www.heliocampus.com/company/careers"
+  }
+ },
+ {
+  "id": "mprest",
+  "name": "Mprest",
+  "was": "html",
+  "found": {
+   "type": "comeet",
+   "ref": "38.005|835313E290939730106A313E0189F2909"
+  },
+  "saw": "https://www.comeet.co/jobs/38.005/social?token=835313E290939730106A313E0189F2909&company-uid=38.005&candidate-source-storage=true&color=278fe6&background-color=",
+  "times": 1,
+  "verified": "11 posting(s) readable",
+  "board_calls_itself": "mPrest",
+  "identity": "unknown",
+  "identity_why": "the board names \"mPrest\", which is this company, but it is in the Acquisitions queue: their own website ends up on https://mprest-landing.pages.dev/; https://mprest.com/mprest_careers/ embeds the board",
+  "postings": 11,
+  "titles": [
+   "C# Developer",
+   "Configuration Management Specialist",
+   "Full Stack Team Leader",
+   "Information Security and Cyber Specialist",
+   "International Sales Manager",
+   "Product Maker",
+   "Project Manager",
+   "QC Engineer"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:19:10-05:00",
+   "page": "https://mprest.com/mprest_careers/"
+  }
+ },
+ {
+  "id": "nira-dynamics",
+  "name": "NIRA Dynamics",
+  "was": "html",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://niradynamics.teamtailor.com"
+  },
+  "saw": "https://niradynamics.teamtailor.com/jobs/8711629-spend-your-summer-engineering-the-future-of-mobility-with-nira-dynamics?utm_campaign=jobs-widget&utm_source=nir",
+  "times": 4,
+  "verified": "2 posting(s) readable",
+  "board_calls_itself": "NIRA Dynamics",
+  "identity": "unknown",
+  "identity_why": "the board names \"NIRA Dynamics\", which is this company, but their own site also names other:niradynamics.jp, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.niradynamics.com/careers links to the board (seen 4 times)",
+  "postings": 2,
+  "titles": [
+   "Spend Your Summer Engineering the Future of Mobility with NIRA Dynamics!",
+   "People & Business-oriented Team manager"
+  ],
+  "filed": {
+   "by": "agent:coverage-b27-2026-11-27",
+   "on": "2026-11-27",
+   "at": "2026-11-27T19:31:22-05:00",
+   "read_at": "2026-11-27T19:19:17-05:00",
+   "page": "https://www.niradynamics.com/careers"
+  }
+ },
+ {
+  "id": "aventiv-technologies",
+  "name": "Aventiv Technologies",
+  "was": "html",
+  "found": {
+   "type": "eightfold",
+   "ref": "https://careers.aventiv.com/careers?domain=aventiv.com"
+  },
+  "saw": "window._EF_GROUP_ID = \"aventiv.com\";",
+  "times": 1,
+  "verified": "22 posting(s) readable",
+  "board_calls_itself": "Aventiv",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Aventiv\", which is not \"Aventiv Technologies\": one name only contains the other, and a name inside another name is never taken for the same company; Securus Technologies is on file with this company's board today (html/https://www.aventiv.com/careers), which the board build gives to one of the records sharing it, the others contributing nothing; wired to eightfold/https://careers.aventiv.com/careers?domain=aventiv.com, this company would leave Securus Technologies holding html/https://www.aventiv.com/careers without it, that board's postings published under Securus Technologies beside this company's own: a parent's board on another record, or one board's postings under two names; https://careers.aventiv.com/careers?start=0&pid=1133901649610&sort_by=hot loads the board",
+  "postings": 22,
+  "titles": [
+   "Account Executive Sr",
+   "Project Architect",
+   "Lead Field Service Specialist",
+   "Forensic Lab Analyst/Admin",
+   "Field Service Technician II NY",
+   "Field Service Technician II",
+   "Field Service Technician II",
+   "Field Service Technician I"
+  ],
+  "filed": {
+   "by": "agent:coverage-readers-2026-11-28",
+   "on": "2026-11-28",
+   "at": "2026-11-28T02:26:56-05:00",
+   "read_at": "2026-11-28T02:23:52-05:00",
+   "page": "https://careers.aventiv.com/careers?start=0&pid=1133901649610&sort_by=hot"
+  }
+ },
+ {
+  "id": "curriculum-associates-llc",
+  "name": "Curriculum Associates, LLC",
+  "was": "html",
+  "found": {
+   "type": "eightfold",
+   "ref": "https://careers.curriculumassociates.com/careers?domain=curriculumassociates.com"
+  },
+  "saw": "window._EF_GROUP_ID = \"curriculumassociates.com\";",
+  "times": 1,
+  "verified": "61 posting(s) readable",
+  "board_calls_itself": "Curriculum Associates",
+  "identity": "unknown",
+  "identity_why": "the board names \"Curriculum Associates\", which is this company, but a reader checking this plan doubted it: the board carries a second brand: its 3 Australian postings (Melbourne) are jobs at Stile, an Australian science-curriculum company that is part of Curriculum Associates, with its own office and team of about 75; the other 58 are Curriculum Associates' own roles in the US and India; https://careers.curriculumassociates.com/careers loads the board",
+  "postings": 61,
+  "titles": [
+   "Sr. Business Analyst",
+   "Cash Applications Specialist (IN)",
+   "Educational Consultant - Per Diem - (Math K-6) - NYC, NY",
+   "Professional Learning Specialist (K-8 Math) New York, NY",
+   "Educational Consultant-Per Diem- ( Literacy ) - New York City, NY",
+   "Temp-Project Manager, Product Operations",
+   "Educational Consultant -Per Diem- (K-8 Math) - Queens, NY",
+   "Educational Consultant - Per Diem- ( K-8 Math ) - Manhattan, NY"
+  ],
+  "filed": {
+   "by": "agent:coverage-readers-2026-11-28",
+   "on": "2026-11-28",
+   "at": "2026-11-28T02:26:56-05:00",
+   "read_at": "2026-11-28T02:24:10-05:00",
+   "page": "https://careers.curriculumassociates.com/careers"
+  }
+ },
+ {
+  "id": "eightfold-ai",
+  "name": "Eightfold AI",
+  "was": "html",
+  "found": {
+   "type": "eightfold",
+   "ref": "https://app.eightfold.ai/careers?domain=volkscience.com"
+  },
+  "saw": "window._EF_GROUP_ID = \"volkscience.com\";",
+  "times": 1,
+  "verified": "41 posting(s) readable",
+  "board_calls_itself": "Eightfold",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Eightfold\", which is not \"Eightfold AI\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also loads eightfold in a form that names no board (eightfold-other): a widget or a link of another account names none either, so which board they hire through today is not settled; https://app.eightfold.ai/careers/search loads the board",
+  "postings": 41,
+  "titles": [
+   "Senior Secuirty Engineer",
+   "People Business Partner Director",
+   "Staff, Engineering Operations",
+   "Senior Engineer",
+   "Sr. UX Designer",
+   "VP, Product, AI & Platform",
+   "Lead Data Engineer",
+   "Principal Customer Value Partner (Principal Customer Success Manager)"
+  ],
+  "filed": {
+   "by": "agent:coverage-readers-2026-11-28",
+   "on": "2026-11-28",
+   "at": "2026-11-28T02:26:56-05:00",
+   "read_at": "2026-11-28T02:24:13-05:00",
+   "page": "https://app.eightfold.ai/careers/search"
+  }
+ },
+ {
+  "id": "adobe",
+  "name": "Adobe",
+  "was": "html",
+  "found": {
+   "type": "phenom",
+   "ref": "https://careers.adobe.com/us/en/"
+  },
+  "saw": "var phApp = phApp || {baseUrl: https://careers.adobe.com/us/en/}",
+  "times": 1,
+  "verified": "210 posting(s) readable - the Phenom reader reads only two sales searches, and the whole board holds 263",
+  "board_calls_itself": "Adobe",
+  "identity": "unknown",
+  "identity_why": "the board names \"Adobe\", which is this company, but their own site also names other:semrush.com, a job platform the crawl cannot read, so which board they hire through today is not settled; a note about its board is already on file, and wiring would replace it: \"confirmed by hand in admin 2026-08-24\"; https://careers.adobe.com/us/en/search-results/careers loads the board",
+  "postings": 210,
+  "titles": [
+   "2027 MBA University Graduate - ACS Account Executive",
+   "Executive Assistant, Adobe Creative",
+   "Customer Success Account Manager",
+   "Sr. Technical Account Manager",
+   "Professional Services Account Executive-Spanish",
+   "Customer Success Account Manager",
+   "Enterprise Sales Account Director - DHS/DOJ",
+   "Enterprise Sales Account Manager - Creativity & Productivity (C&P)"
+  ],
+  "filed": {
+   "by": "agent:coverage-phenom-api-2026-11-28",
+   "on": "2026-11-28",
+   "at": "2026-11-28T12:21:43-05:00",
+   "read_at": "2026-11-28T12:08:40-05:00",
+   "page": "https://careers.adobe.com/us/en/search-results/careers"
+  }
+ },
+ {
+  "id": "3rd-eye",
+  "name": "3rd Eye",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "terex",
+    "wd1",
+    "terexcareers"
+   ]
+  },
+  "saw": "https://terex.wd1.myworkdayjobs.com/en-US/terexcareers/jobs?locations=e462133123901001563f5a380a6b0000&locations=51b9a9bcfbc21000cf155a96faa30000",
+  "times": 3,
+  "verified": "58 posting(s) readable; 57 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 458",
+  "board_calls_itself": "AEV / HEV / MP Durand (Simplicity) / Specialty Vehicles Orlando",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 53 its \"sales\" search lists - naming \"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\": the board states 4 employer names (\"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\") and \"AEV\" is one of them, which is not \"3rd Eye\": a different name, which is what a parent's, an operating entity's or another company's board looks like; the same board was found for Heil Environmental and Ferrara Fire Apparatus and E-ONE and Soft-Pak in this run; https://www.3rdeyecam.com/company/careers/ links to the board (seen 3 times)",
+  "postings": 57,
+  "titles": [
+   "Key Account Manager, MacQuarie",
+   "Corporate Accounts Manager",
+   "Key Account Manager, Northeast",
+   "Representative Sales",
+   "CPQ Program & Platform Manager, Watertown SD",
+   "General Manager",
+   "Director Operations",
+   "Director, Product Management- Fire Group"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:07:58-05:00",
+   "page": "https://www.3rdeyecam.com/company/careers/"
+  }
+ },
+ {
+  "id": "battle-motors",
+  "name": "Battle Motors",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "battlemotors",
+    "wd12",
+    "BattleMotors"
+   ]
+  },
+  "saw": "https://battlemotors.wd12.myworkdayjobs.com/BattleMotors",
+  "times": 2,
+  "verified": "1 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 5",
+  "board_calls_itself": "Battle Motors Inc.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"Battle Motors Inc.\": one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); https://battlemotors.com/careers links to the board (seen 2 times)",
+  "postings": 1,
+  "titles": [
+   "Regional Sales Director - Fortris (AI Fleet Intelligence)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:06-05:00",
+   "page": "https://battlemotors.com/careers"
+  }
+ },
+ {
+  "id": "bibliocommons",
+  "name": "BiblioCommons",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "volarisgroup",
+    "wd3",
+    "BiblioCommons"
+   ]
+  },
+  "saw": "https://volarisgroup.wd3.myworkdayjobs.com/BiblioCommons",
+  "times": 2,
+  "verified": "3 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 5",
+  "board_calls_itself": "Bibliocommons Corp",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"Bibliocommons Corp\": one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); discovery already doubted a board for this company (workday:volarisgroup reads (3 posting(s)), but does not match 'BiblioCommons'; likely a parent or another company); it is in the Acquisitions queue; https://www.bibliocommons.com/careers links to the board (seen 2 times)",
+  "postings": 3,
+  "titles": [
+   "VP, Product & Technology",
+   "Senior Backend Engineer",
+   "AI Transformation Lead"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:12-05:00",
+   "page": "https://www.bibliocommons.com/careers"
+  }
+ },
+ {
+  "id": "blackbaud",
+  "name": "Blackbaud",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "blackbaud",
+    "wd1",
+    "ExternalCareers"
+   ]
+  },
+  "saw": "https://blackbaud.wd1.myworkdayjobs.com/ExternalCareers/job/Remote---Anywhere---USA/Business-Development-Representative_R0014303/apply",
+  "times": 10,
+  "verified": "61 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 91",
+  "board_calls_itself": "Blackbaud Canada / Blackbaud Pacific Pty Ltd / Blackbaud, Inc.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 49 its \"sales\" search lists - naming \"LE-1000 Blackbaud, Inc.\", \"LE-2000 Blackbaud Canada\", \"LE-6065 Blackbaud Pacific Pty Ltd\": the board states 3 employer names (\"Blackbaud Canada\", \"Blackbaud Pacific Pty Ltd\", \"Blackbaud, Inc.\") and \"Blackbaud Pacific Pty Ltd\" is one of them, which is not \"Blackbaud\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names phenom, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.blackbaud.com/us/en/search-results loads the board (seen 10 times)",
+  "postings": 61,
+  "titles": [
+   "Sales Account Executive",
+   "Sales Commercial Account Executive, Social Impact",
+   "Sales Enterprise Account Executive, Social Impact",
+   "Sales Enterprise Account Executive, Social Impact - Canada",
+   "Sales K-12 New Business Account Executive, West Coast",
+   "Senior Accountant",
+   "Technical Account Manager, Corporate Impact",
+   "Business Development Representative"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:20-05:00",
+   "page": "https://careers.blackbaud.com/us/en/search-results"
+  }
+ },
+ {
+  "id": "blackberry",
+  "name": "BlackBerry",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "bb",
+    "wd3",
+    "BlackBerry"
+   ]
+  },
+  "saw": "https://bb.wd3.myworkdayjobs.com/BlackBerry/jobs",
+  "times": 13,
+  "verified": "6 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 24",
+  "board_calls_itself": "1000 BlackBerry Corporation / 2000 BlackBerry Limited",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 6 its \"sales\" search lists - naming \"2000 BlackBerry Limited\", \"1000 BlackBerry Corporation\": the board states 2 employer names (\"1000 BlackBerry Corporation\", \"2000 BlackBerry Limited\") and \"1000 BlackBerry Corporation\" is one of them, which is not \"BlackBerry\" or any other name on file for them: one name only contains the other, and a name inside another name is never taken for the same company; their site points to more than one board: workday/bb/wd3/BlackBerry (seen 20 times) and workday/bb/wd3/Student (seen 7 times) and workday/bb/wd3/QNX (seen 3 times); discovery already doubted a board for this company (workday:bb reads (11 posting(s)), but does not match 'BlackBerry'; likely a parent or another company); it is in the Acquisitions queue; https://www.blackberry.com/en/careers loads the board (seen 13 times)",
+  "postings": 6,
+  "titles": [
+   "BlackBerry Radar- Account Manager",
+   "BlackBerry Radar, Business Development Representative",
+   "QNX- Senior Product & Industry Marketing Manager (Robotics & Embedded Systems)",
+   "QNX- Director, Strategic Alliances",
+   "Senior Industry Analyst & Public Relations Specialist",
+   "QNX Ecosystem Program Manager"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:28-05:00",
+   "page": "https://www.blackberry.com/en/careers"
+  }
+ },
+ {
+  "id": "boldyn-networks",
+  "name": "Boldyn Networks",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "baicommunications",
+    "wd3",
+    "External"
+   ]
+  },
+  "saw": "https://baicommunications.wd3.myworkdayjobs.com/External",
+  "times": 3,
+  "verified": "10 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 26",
+  "board_calls_itself": "Boldyn Networks UK Limited / Boldyn Networks US Operations LLC",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 6 its \"sales\" search lists - naming \"Boldyn Networks US Operations LLC\", \"Boldyn Networks UK Limited\": the board states 2 employer names (\"Boldyn Networks UK Limited\", \"Boldyn Networks US Operations LLC\") and \"Boldyn Networks US Operations LLC\" is one of them, which is not \"Boldyn Networks\": one name only contains the other, and a name inside another name is never taken for the same company; discovery already doubted a board for this company (workday:baicommunications reads (6 posting(s)), but does not match 'Boldyn Networks'; likely a parent or another company); it is in the Acquisitions queue; https://www.boldyn.com/careers links to the board (seen 3 times)",
+  "postings": 10,
+  "titles": [
+   "Programme Manager",
+   "Director, HR Business Partner",
+   "ERP Manager",
+   "Senior Delivery Manager",
+   "Network Change & Release Manager",
+   "Senior Accounts Receivable Specialist",
+   "Director, Tax",
+   "Convention Service Sales Representative"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:35-05:00",
+   "page": "https://www.boldyn.com/careers"
+  }
+ },
+ {
+  "id": "bonterra",
+  "name": "Bonterra",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "bonterra",
+    "wd1",
+    "bonterratech"
+   ]
+  },
+  "saw": "https://bonterra.wd1.myworkdayjobs.com/bonterratech",
+  "times": 2,
+  "verified": "12 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 18",
+  "board_calls_itself": "Bonterra Tech LLC / EveryAction, Inc. USA",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 10 its \"sales\" search lists - naming \"EveryAction, Inc. USA\", \"Bonterra Tech LLC\": the board states 2 employer names (\"Bonterra Tech LLC\", \"EveryAction, Inc. USA\") and \"Bonterra Tech LLC\" is one of them, which is not \"Bonterra\": one name only contains the other, and a name inside another name is never taken for the same company; https://www.bonterratech.com/careers links to the board (seen 2 times)",
+  "postings": 12,
+  "titles": [
+   "EA-Account Executive, National Campaigns",
+   "EA - Account Executive, State and Local Campaigns",
+   "Procurement Specialist",
+   "Collections Specialist",
+   "EA - Enterprise Business Development Representative",
+   "Principal Product Manager",
+   "Cybersecurity Engineer",
+   "Enterprise Development Representative (OneCause)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:42-05:00",
+   "page": "https://www.bonterratech.com/careers"
+  }
+ },
+ {
+  "id": "calix",
+  "name": "Calix",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "calix",
+    "wd1",
+    "ExternalInternational"
+   ]
+  },
+  "saw": "https://calix.wd1.myworkdayjobs.com/ExternalInternational?locations=644a8c9f0fdf0101d34dcc55a30c0000&locations=99ae55110d7d018e761591a4a594a854&locations=6e830d",
+  "times": 7,
+  "verified": "3 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 11",
+  "board_calls_itself": "75 India",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 3 of the 3 posting(s) asked - the first 3 of the 3 its \"sales\" search lists - naming \"75 India\": the board calls itself \"75 India\", which is not \"Calix\": a different name, which is what a parent's, an operating entity's or another company's board looks like; their site points to more than one board: workday/calix/wd1/ExternalInternational (seen 7 times) and workday/calix/wd1/External (seen 6 times); https://www.calix.com/careers/china.html links to the board (seen 7 times)",
+  "postings": 3,
+  "titles": [
+   "Senior Test Automation Engineer (Salesforce Using Cypress)",
+   "Revenue Analyst",
+   "Senior Data Platform Engineer"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:47-05:00",
+   "page": "https://www.calix.com/careers/china.html"
+  }
+ },
+ {
+  "id": "cayenta",
+  "name": "Cayenta",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "Cayenta"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/Cayenta/",
+  "times": 3,
+  "verified": "1 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 2",
+  "board_calls_itself": "N. Harris Computer Corporation - USA",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"N. Harris Computer Corporation - USA\": the board calls itself \"N. Harris Computer Corporation - USA\", which is not \"Cayenta\": a different name, which is what a parent's, an operating entity's or another company's board looks like; one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); discovery already doubted a board for this company (workday:harriscomputer reads (2 posting(s)), but does not match 'Cayenta'; likely a parent or another company); it is in the Acquisitions queue; https://www.cayenta.com/about/careers links to the board (seen 3 times)",
+  "postings": 1,
+  "titles": [
+   "(Remote) Consulting Manager"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:08:54-05:00",
+   "page": "https://www.cayenta.com/about/careers"
+  }
+ },
+ {
+  "id": "cityview",
+  "name": "CityView",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "CityView"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/CityView",
+  "times": 2,
+  "verified": "0 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 0",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 0 posting(s) asked - the first 0 of the 0 its \"sales\" search lists - naming nobody: no sampled posting names an employer, so nothing on the board says it is \"CityView\"; the board read no postings, so nothing shows it is the board they hire through today; https://www.municipalsoftware.com/careers/ links to the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:00-05:00",
+   "page": "https://www.municipalsoftware.com/careers/"
+  }
+ },
+ {
+  "id": "cogsdale-corporation",
+  "name": "Cogsdale Corporation",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "Cogsdale"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/Cogsdale?utm_content=206728233&utm_medium=social&utm_source=linkedin&hss_channel=lcp-113234",
+  "times": 1,
+  "verified": "0 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 0",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 0 posting(s) asked - the first 0 of the 0 its \"sales\" search lists - naming nobody: no sampled posting names an employer, so nothing on the board says it is \"Cogsdale Corporation\"; discovery already doubted a board for this company (workday:harriscomputer reads (0 posting(s)), but does not match 'Cogsdale Corporation'; likely a parent or another company); it is in the Acquisitions queue; the board read no postings, so nothing shows it is the board they hire through today; https://cogsdale.com/careers links to the board",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:02-05:00",
+   "page": "https://cogsdale.com/careers"
+  }
+ },
+ {
+  "id": "diligent",
+  "name": "Diligent (BoardDocs)",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "diligent",
+    "wd115",
+    "Diligent_Careers"
+   ]
+  },
+  "saw": "https://diligent.wd115.myworkdayjobs.com/Diligent_Careers",
+  "times": 1,
+  "verified": "51 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 66",
+  "board_calls_itself": "Diligent Board Services Australia Pty Ltd / Diligent Boardbooks Ltd / Diligent Corporation (US)",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 48 its \"sales\" search lists - naming \"Diligent Boardbooks Ltd\", \"Diligent Corporation (US)\", \"Diligent Board Services Australia Pty Ltd\": the board states 3 employer names (\"Diligent Board Services Australia Pty Ltd\", \"Diligent Boardbooks Ltd\", \"Diligent Corporation (US)\") and \"Diligent Board Services Australia Pty Ltd\" is one of them, which is not \"Diligent (BoardDocs)\" or any other name on file for them: a different name, which is what a parent's, an operating entity's or another company's board looks like; https://www.diligent.com/company/jobs redirects to the board",
+  "postings": 51,
+  "titles": [
+   "Senior Field Marketing Manager",
+   "Director, Sales - Enterprise",
+   "Director, Sales - New Business UK/I",
+   "Director, Engineering Operations",
+   "Forward Deployed Product Manager",
+   "Senior Forward Deployed Engineer",
+   "Solutions Sales Director",
+   "Solutions Sales Executive II"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:06-05:00",
+   "page": "https://www.diligent.com/company/jobs"
+  }
+ },
+ {
+  "id": "e-one",
+  "name": "E-ONE",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "terex",
+    "wd1",
+    "terexcareers"
+   ]
+  },
+  "saw": "https://terex.wd1.myworkdayjobs.com/terexcareers",
+  "times": 2,
+  "verified": "58 posting(s) readable; 57 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 458",
+  "board_calls_itself": "AEV / HEV / MP Durand (Simplicity) / Specialty Vehicles Orlando",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 53 its \"sales\" search lists - naming \"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\": the board states 4 employer names (\"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\") and \"AEV\" is one of them, which is not \"E-ONE\": a different name, which is what a parent's, an operating entity's or another company's board looks like; the same board was found for 3rd Eye and Heil Environmental and Ferrara Fire Apparatus and Soft-Pak in this run; https://e-one.com/careers/ links to the board (seen 2 times)",
+  "postings": 57,
+  "titles": [
+   "Key Account Manager, MacQuarie",
+   "Corporate Accounts Manager",
+   "Key Account Manager, Northeast",
+   "Representative Sales",
+   "CPQ Program & Platform Manager, Watertown SD",
+   "General Manager",
+   "Director Operations",
+   "Director, Product Management- Fire Group"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:07:58-05:00",
+   "page": "https://e-one.com/careers/"
+  }
+ },
+ {
+  "id": "envisionware",
+  "name": "EnvisionWare",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "volarisgroup",
+    "wd3",
+    "EnvisionWare"
+   ]
+  },
+  "saw": "https://volarisgroup.wd3.myworkdayjobs.com/en-US/EnvisionWare",
+  "times": 1,
+  "verified": "3 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 5",
+  "board_calls_itself": "EnvisionWare Inc",
+  "identity": "unknown",
+  "identity_why": "the board names \"EnvisionWare Inc\" on 3 of the 3 Workday posting(s) asked (the first 3 of the 3 its \"sales\" search lists), which is this company, but discovery already doubted a board for this company (workday:volarisgroup reads (1 posting(s)), but does not match 'EnvisionWare'; likely a parent or another company); it is in the Acquisitions queue; https://www.envisionware.com/jobs/ links to the board",
+  "postings": 3,
+  "titles": [
+   "Sales Consultant",
+   "AI Directed Product Engineer",
+   "Customer Care Manager"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:15-05:00",
+   "page": "https://www.envisionware.com/jobs/"
+  }
+ },
+ {
+  "id": "eset-llc",
+  "name": "ESET LLC",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "eset",
+    "wd3",
+    "ESET_External"
+   ]
+  },
+  "saw": "https://eset.wd3.myworkdayjobs.com/ESET_External/introduceYourself",
+  "times": 1,
+  "verified": "28 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 69",
+  "board_calls_itself": "ESET DO BRASIL MARKETING LTDA / ESET LLC / ESET Software India Private Limited / ESET software spol. s r.o.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 28 its \"sales\" search lists - naming \"ESET DO BRASIL MARKETING LTDA\", \"ESET LLC\", \"ESET software spol. s r.o.\", \"ESET Software India Private Limited\": the board states 4 employer names (\"ESET DO BRASIL MARKETING LTDA\", \"ESET LLC\", \"ESET Software India Private Limited\", \"ESET software spol. s r.o.\") and \"ESET DO BRASIL MARKETING LTDA\" is one of them, which is not \"ESET LLC\": one name only contains the other, and a name inside another name is never taken for the same company; https://jobs.eset.com/en-US/ESET_External links to the board",
+  "postings": 28,
+  "titles": [
+   "Key Account Executive",
+   "Business Development Manager II",
+   "Senior Key Account Manager for Corporate Solutions (m/f/n)",
+   "Pre-Sales Engineer",
+   "Digital Marketing Specialist pro ESET",
+   "Inside Channel Account Manager (MSP Focus)",
+   "Senior Customer Journey & Marketing Automation Specialist (m/f/n)",
+   "Inside Channel Account Manager -MSP Focus"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:22-05:00",
+   "page": "https://jobs.eset.com/en-US/ESET_External"
+  }
+ },
+ {
+  "id": "etap-operation-technology",
+  "name": "ETAP",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "aveva",
+    "wd3",
+    "ETAP_Careers"
+   ]
+  },
+  "saw": "https://aveva.wd3.myworkdayjobs.com/ETAP_Careers",
+  "times": 5,
+  "verified": "24 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 66",
+  "board_calls_itself": "ETAP Automation Beijing / ETAP IGE Informatique Graphisme Energetique - \"I.G.E.\" / ETAP IGE Nanjing IGE XAO Electric Design Software Co. Ltd. / ETAP IGE+XAO Polska and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 19 its \"sales\" search lists - naming \"ETAP Operation Technology, Inc.\", \"ETAP IGE Informatique Graphisme Energetique - \"I.G.E.\"\", \"ETAP Automation Beijing\", \"ETAP IGE+XAO Polska\" and 1 more: the board states 5 employer names (\"ETAP Automation Beijing\", \"ETAP IGE Informatique Graphisme Energetique - \"I.G.E.\"\", \"ETAP IGE Nanjing IGE XAO Electric Design Software Co. Ltd.\", \"ETAP IGE+XAO Polska\" and 1 more) and \"ETAP Automation Beijing\" is one of them, which is not \"ETAP\" or any other name on file for them: one name only contains the other, and a name inside another name is never taken for the same company; discovery already doubted a board for this company (workday:aveva reads (23 posting(s)), but does not match 'ETAP'; likely a parent or another company); it is in the Acquisitions queue; https://etap.com/company/careers links to the board (seen 5 times)",
+  "postings": 24,
+  "titles": [
+   "Account Manager - ETAP",
+   "Business Director Nordic",
+   "Team Lead - R&D",
+   "Sales Engineer",
+   "Partner Solutions Manager",
+   "Sales Engineer Belgium",
+   "Automation Project Manager",
+   "Project Manager - Microgrid & Power Control Systems"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:31-05:00",
+   "page": "https://etap.com/company/careers"
+  }
+ },
+ {
+  "id": "ezfacility",
+  "name": "EZFacility",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "talentmanagementsolution",
+    "wd3",
+    "EZFacilityUSA-Careers"
+   ]
+  },
+  "saw": "https://talentmanagementsolution.wd3.myworkdayjobs.com/EZFacilityUSA-Careers/",
+  "times": 1,
+  "verified": "1 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 1",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming nobody; the detail of 'Customer Onboarding and Learning Systems Specialist' names no employer a person could read: no sampled posting names an employer, so nothing on the board says it is \"EZFacility\"; EZFacility is on file as acquired by \"Jonas Software\" in 2009; it is in the Acquisitions queue: Jonas Software (via its PYXiS Software Group division); Jonas Software is an operating group of Constellation Software Inc. (TSX: CSU) | deal: Both directions, stated on ezfacility.com. Acquired: Jonas Software acquired ; https://www.ezfacility.com/contact#careers links to the board",
+  "postings": 1,
+  "titles": [
+   "Customer Onboarding and Learning Systems Specialist"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:38-05:00",
+   "page": "https://www.ezfacility.com/contact#careers"
+  }
+ },
+ {
+  "id": "ferrara-fire-apparatus",
+  "name": "Ferrara Fire Apparatus",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "terex",
+    "wd1",
+    "terexcareers"
+   ]
+  },
+  "saw": "https://terex.wd1.myworkdayjobs.com/terexcareers",
+  "times": 2,
+  "verified": "58 posting(s) readable; 57 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 458",
+  "board_calls_itself": "AEV / HEV / MP Durand (Simplicity) / Specialty Vehicles Orlando",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 53 its \"sales\" search lists - naming \"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\": the board states 4 employer names (\"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\") and \"AEV\" is one of them, which is not \"Ferrara Fire Apparatus\": a different name, which is what a parent's, an operating entity's or another company's board looks like; the same board was found for 3rd Eye and Heil Environmental and E-ONE and Soft-Pak in this run; https://ferrarafire.com/careers/ links to the board (seen 2 times)",
+  "postings": 57,
+  "titles": [
+   "Key Account Manager, MacQuarie",
+   "Corporate Accounts Manager",
+   "Key Account Manager, Northeast",
+   "Representative Sales",
+   "CPQ Program & Platform Manager, Watertown SD",
+   "General Manager",
+   "Director Operations",
+   "Director, Product Management- Fire Group"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:07:58-05:00",
+   "page": "https://ferrarafire.com/careers/"
+  }
+ },
+ {
+  "id": "fiix",
+  "name": "Fiix (Rockwell Automation)",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "rockwellautomation",
+    "wd1",
+    "External_Rockwell_Automation"
+   ]
+  },
+  "saw": "https://rockwellautomation.wd1.myworkdayjobs.com/en-US/External_Rockwell_Automation?q=Fiix",
+  "times": 1,
+  "verified": "185 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 498",
+  "board_calls_itself": "PT Rockwell Automation Indonesia (IDN) / RA de Mexico S.A. de C.V. (MEX) / Rockwell Automation (USA) / Rockwell Automtn Slovakia (HUN)",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 157 its \"sales\" search lists - naming \"RA de Mexico S.A. de C.V. (MEX)\", \"Rockwell Automtn Slovakia (HUN)\", \"Rockwell Automation (USA)\", \"PT Rockwell Automation Indonesia (IDN)\": the board states 4 employer names (\"PT Rockwell Automation Indonesia (IDN)\", \"RA de Mexico S.A. de C.V. (MEX)\", \"Rockwell Automation (USA)\", \"Rockwell Automtn Slovakia (HUN)\") and \"PT Rockwell Automation Indonesia (IDN)\" is one of them, which is not \"Fiix (Rockwell Automation)\": a different name, which is what a parent's, an operating entity's or another company's board looks like; https://fiixsoftware.com/careers/ links to the board",
+  "postings": 185,
+  "titles": [
+   "Enterprise Software Sales Executive",
+   "Sales Executive, Secure Digital Operations - OEM",
+   "Sales Executive - Secure Digital Operations, Automotive & Tire",
+   "Lead Enterprise Software Solution Consultant",
+   "Industry Account Manager",
+   "Strategic Account Manager",
+   "Global Account Manager",
+   "Account Manager OEM"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:51-05:00",
+   "page": "https://fiixsoftware.com/careers/"
+  }
+ },
+ {
+  "id": "firstech",
+  "name": "FirsTech",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "busey",
+    "wd503",
+    "firstech"
+   ]
+  },
+  "saw": "https://busey.wd503.myworkdayjobs.com/firstech",
+  "times": 1,
+  "verified": "2 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 4",
+  "board_calls_itself": "FirsTech",
+  "identity": "unknown",
+  "identity_why": "the board names \"FirsTech\" on 2 of the 2 Workday posting(s) asked (the first 2 of the 2 its \"sales\" search lists), which is this company, but their own site also names other:busey.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://firstechpayments.com/careers links to the board",
+  "postings": 2,
+  "titles": [
+   "Senior Receivables Solutions Advisor",
+   "Senior Receivables Solutions Advisor"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:09:58-05:00",
+   "page": "https://firstechpayments.com/careers"
+  }
+ },
+ {
+  "id": "genesys",
+  "name": "GENESYS",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "genesys",
+    "wd1",
+    "Genesys"
+   ]
+  },
+  "saw": "https://genesys.wd1.myworkdayjobs.com/Genesys?source=genesyscareers",
+  "times": 5,
+  "verified": "134 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 192",
+  "board_calls_itself": "8300 United Kingdom - Genesys Telecommunications Laboratories - Europe Limited / 8315 Italy - Genesys Cloud Services S.r.l. / 8325 Netherlands - Genesys Cloud Services B.V. / 8340 Sweden - Genesys Cloud Services Sweden AB and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 119 its \"sales\" search lists - naming \"8428 India Cloud - Genesys Cloud Services India Private Limited\", \"8300 United Kingdom - Genesys Telecommunications Laboratories - Europe Limited\", \"8325 Netherlands - Genesys Cloud Services B.V.\", \"8340 Sweden - Genesys Cloud Services Sweden AB\" and 1 more: the board states 5 employer names (\"8300 United Kingdom - Genesys Telecommunications Laboratories - Europe Limited\", \"8315 Italy - Genesys Cloud Services S.r.l.\", \"8325 Netherlands - Genesys Cloud Services B.V.\", \"8340 Sweden - Genesys Cloud Services Sweden AB\" and 1 more) and \"8300 United Kingdom - Genesys Telecommunications Laboratories - Europe Limited\" is one of them, which is not \"GENESYS\": one name only contains the other, and a name inside another name is never taken for the same company; https://www.genesys.com/company/careers links to the board (seen 5 times)",
+  "postings": 134,
+  "titles": [
+   "Senior Account Executive",
+   "Territory Account Executive",
+   "Account Executive Commercial",
+   "Senior Account Executive, Enterprise",
+   "Senior Account Executive, Growth",
+   "Senior Account Executive, Enterprise",
+   "Senior Account Executive, Enterprise",
+   "Sr. Account Executive, Enterprise"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:10-05:00",
+   "page": "https://www.genesys.com/company/careers"
+  }
+ },
+ {
+  "id": "gtechna",
+  "name": "gtechna",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "gtechna"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/gtechna",
+  "times": 1,
+  "verified": "1 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 2",
+  "board_calls_itself": "ACCEO Solutions Inc.",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"ACCEO Solutions Inc.\": the board calls itself \"ACCEO Solutions Inc.\", which is not \"gtechna\": a different name, which is what a parent's, an operating entity's or another company's board looks like; one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); https://www.gtechna.com/about/careers links to the board",
+  "postings": 1,
+  "titles": [
+   "Marketing & Proposal Coordinator / Coordinateur(rice) marketing et propositions"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:16-05:00",
+   "page": "https://www.gtechna.com/about/careers"
+  }
+ },
+ {
+  "id": "heil-environmental",
+  "name": "Heil Environmental",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "terex",
+    "wd1",
+    "terexcareers"
+   ]
+  },
+  "saw": "https://terex.wd1.myworkdayjobs.com/en-US/terexcareers/jobs?locations=edd8802825d3100155dadba79ede0000&locations=f78d607328a01000cec8b724c7c40000",
+  "times": 3,
+  "verified": "58 posting(s) readable; 57 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 458",
+  "board_calls_itself": "AEV / HEV / MP Durand (Simplicity) / Specialty Vehicles Orlando",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 53 its \"sales\" search lists - naming \"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\": the board states 4 employer names (\"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\") and \"AEV\" is one of them, which is not \"Heil Environmental\": a different name, which is what a parent's, an operating entity's or another company's board looks like; the same board was found for 3rd Eye and Ferrara Fire Apparatus and E-ONE and Soft-Pak in this run; https://www.heil.com/careers/ links to the board (seen 3 times)",
+  "postings": 57,
+  "titles": [
+   "Key Account Manager, MacQuarie",
+   "Corporate Accounts Manager",
+   "Key Account Manager, Northeast",
+   "Representative Sales",
+   "CPQ Program & Platform Manager, Watertown SD",
+   "General Manager",
+   "Director Operations",
+   "Director, Product Management- Fire Group"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:07:58-05:00",
+   "page": "https://www.heil.com/careers/"
+  }
+ },
+ {
+  "id": "inhance-utilities-solutions",
+  "name": "inHANCE Utilities Solutions",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "1"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/1",
+  "times": 1,
+  "verified": "102 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 212",
+  "board_calls_itself": "ACCEO Solutions Inc. / Commerce Decisions Canada Inc. / Harris Corrections Solutions Inc. / Ingenious Med, Inc. and 1 more",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 93 its \"sales\" search lists - naming \"Harris Corrections Solutions Inc.\", \"VLN Partners, LLC\", \"Commerce Decisions Canada Inc.\", \"ACCEO Solutions Inc.\" and 1 more: the board states 5 employer names (\"ACCEO Solutions Inc.\", \"Commerce Decisions Canada Inc.\", \"Harris Corrections Solutions Inc.\", \"Ingenious Med, Inc.\" and 1 more) and \"ACCEO Solutions Inc.\" is one of them, which is not \"inHANCE Utilities Solutions\": a different name, which is what a parent's, an operating entity's or another company's board looks like; discovery already doubted a board for this company (workday:harriscomputer reads (112 posting(s)), but does not match 'inHANCE Utilities Solutions'; likely a parent or another company); it is in the Acquisitions queue; workday/harriscomputer/wd3/1 is already on file as the board of Harris; the same board was found for SmartCOP, Inc. and The Sidwell Company and NorthStar Utilities Solutions in this run; workday/harriscomputer/wd3/1 is in the owner's queue (Boards we found) for The Sidwell Company, filed 2026-11-19 by agent:board-wiring with its doubt: \"the board states no employer name (no identity probe written for workday), so nothing on it says it is \"The Sidwell Company\"; workday/harriscomputer/wd3/1 is already on file as the board of Harris; https://www.sidwellco.com/company/about-us\"; a board filed there is his to settle; https://www.inhanceutilities.com/careers links to the board",
+  "postings": 102,
+  "titles": [
+   "Account Executive",
+   "Enterprise Account Executive",
+   "(Remote) Sr Account Executive",
+   "Director, Health Plans (Account Executive)",
+   "Executive Vice President, New World",
+   "Vice-pr\u00e9sident(e) ex\u00e9cutif(ve) (VPE)",
+   "Sales Executive",
+   "Software Sales Executive (Gulf Region)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:29-05:00",
+   "page": "https://www.inhanceutilities.com/careers"
+  }
+ },
+ {
+  "id": "lexisnexis",
+  "name": "LexisNexis",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "relx",
+    "wd3",
+    "LexisNexisLegal"
+   ]
+  },
+  "saw": "https://relx.wd3.myworkdayjobs.com/en-US/LexisNexisLegal/introduceYourself?clientRequestID=1c27181131e64261b844ecb708046ec2",
+  "times": 3,
+  "verified": "149 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 230",
+  "board_calls_itself": "RELX (Greater China) Limited Company / RELX (Singapore) Pte Ltd Company / RELX Inc. Company / RELX Trading Australia Pty Limited Company",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 139 its \"sales\" search lists - naming \"RELX (Greater China) Limited Company\", \"RELX (Singapore) Pte Ltd Company\", \"RELX Trading Australia Pty Limited Company\", \"RELX Inc. Company\": the board states 4 employer names (\"RELX (Greater China) Limited Company\", \"RELX (Singapore) Pte Ltd Company\", \"RELX Inc. Company\", \"RELX Trading Australia Pty Limited Company\") and \"RELX (Greater China) Limited Company\" is one of them, which is not \"LexisNexis\" or any other name on file for them: a different name, which is what a parent's, an operating entity's or another company's board looks like; their own site also names other:relx.com and other:shorthandstories.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.lexisnexis.com/global/careers.page links to the board (seen 3 times)",
+  "postings": 149,
+  "titles": [
+   "Account Executive",
+   "Account Executive",
+   "Account Executive",
+   "Account Executive (F/H)",
+   "New Business Account Executive",
+   "Account Executive - Legal & Professional",
+   "Field Account Executive \u2013 Federal Government, New Business",
+   "Account Executive- Mid Market (Global Nexis Solutions)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:46-05:00",
+   "page": "https://www.lexisnexis.com/global/careers.page"
+  }
+ },
+ {
+  "id": "modivcare",
+  "name": "ModivCare",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "modivcare",
+    "wd1",
+    "careers"
+   ]
+  },
+  "saw": "https://modivcare.wd1.myworkdayjobs.com/careers",
+  "times": 3,
+  "verified": "6 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 30",
+  "board_calls_itself": "ModivCare Solutions, LLC",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 2 posting(s) asked - the first 4 of the 4 its \"sales\" search lists - naming \"ModivCare Solutions, LLC\"; the detail of 'Regional Government Affairs Director - Northeast' names no employer a person could read: the board calls itself \"ModivCare Solutions, LLC\", which is not \"ModivCare\": one name only contains the other, and a name inside another name is never taken for the same company; one job is too little to call a board's employer (1 of the 2 posting(s) asked named one); not every posting sampled was read, and a posting nobody could read may name anybody; their site points to more than one board: workday/modivcare/wd1/careers (seen 4 times) and workday/modivcare/wd1/VRIModivcareCareers (seen 1 time); their own site also names other:all-metro.com and other:carefinders.org and other:caregiversamerica.com and other:freedomhomecarema.com and other:independencehealthcare.org and other:multiculturalhomecare.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.modivcare.com/company/careers/ links to the board (seen 3 times)",
+  "postings": 6,
+  "titles": [
+   "Senior Vice President, Growth - NEMT",
+   "Regional Government Affairs Director - Northeast",
+   "Counsel",
+   "Principal, Data Analytics and Decision Science",
+   "Senior Director, Transportation Operations",
+   "Senior Director - Transportation Operations"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:57-05:00",
+   "page": "https://www.modivcare.com/company/careers/"
+  }
+ },
+ {
+  "id": "mtm",
+  "name": "MTM",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "mtminc",
+    "wd1",
+    "MTM_External"
+   ]
+  },
+  "saw": "https://mtminc.wd1.myworkdayjobs.com/MTM_External",
+  "times": 1,
+  "verified": "3 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 23",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 1 posting(s) asked - the first 2 of the 2 its \"sales\" search lists - naming nobody; the detail of 'Business Development Specialist' names no employer a person could read: no sampled posting names an employer, so nothing on the board says it is \"MTM\"; their own site also names other:largely.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.mtm-inc.net/careers/ links to the board",
+  "postings": 3,
+  "titles": [
+   "Chief Commercial Officer (CCO)",
+   "Manager, Contact Center",
+   "Business Development Specialist"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:02-05:00",
+   "page": "https://www.mtm-inc.net/careers/"
+  }
+ },
+ {
+  "id": "northstar-utilities-solutions",
+  "name": "NorthStar Utilities Solutions",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "1"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/1",
+  "times": 2,
+  "verified": "102 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 212",
+  "board_calls_itself": "ACCEO Solutions Inc. / Commerce Decisions Canada Inc. / Harris Corrections Solutions Inc. / Ingenious Med, Inc. and 1 more",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 93 its \"sales\" search lists - naming \"Harris Corrections Solutions Inc.\", \"VLN Partners, LLC\", \"Commerce Decisions Canada Inc.\", \"ACCEO Solutions Inc.\" and 1 more: the board states 5 employer names (\"ACCEO Solutions Inc.\", \"Commerce Decisions Canada Inc.\", \"Harris Corrections Solutions Inc.\", \"Ingenious Med, Inc.\" and 1 more) and \"ACCEO Solutions Inc.\" is one of them, which is not \"NorthStar Utilities Solutions\": a different name, which is what a parent's, an operating entity's or another company's board looks like; workday/harriscomputer/wd3/1 is already on file as the board of Harris; the same board was found for SmartCOP, Inc. and inHANCE Utilities Solutions and The Sidwell Company in this run; workday/harriscomputer/wd3/1 is in the owner's queue (Boards we found) for The Sidwell Company, filed 2026-11-19 by agent:board-wiring with its doubt: \"the board states no employer name (no identity probe written for workday), so nothing on it says it is \"The Sidwell Company\"; workday/harriscomputer/wd3/1 is already on file as the board of Harris; https://www.sidwellco.com/company/about-us\"; a board filed there is his to settle; https://www.northstarutilities.com/careers links to the board (seen 2 times)",
+  "postings": 102,
+  "titles": [
+   "Account Executive",
+   "Enterprise Account Executive",
+   "(Remote) Sr Account Executive",
+   "Director, Health Plans (Account Executive)",
+   "Executive Vice President, New World",
+   "Vice-pr\u00e9sident(e) ex\u00e9cutif(ve) (VPE)",
+   "Sales Executive",
+   "Software Sales Executive (Gulf Region)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:29-05:00",
+   "page": "https://www.northstarutilities.com/careers"
+  }
+ },
+ {
+  "id": "oscilloquartz",
+  "name": "Oscilloquartz",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "adtran",
+    "wd3",
+    "OSA"
+   ]
+  },
+  "saw": "https://adtran.wd3.myworkdayjobs.com/OSA",
+  "times": 3,
+  "verified": "0 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 0",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 0 posting(s) asked - the first 0 of the 0 its \"sales\" search lists - naming nobody: no sampled posting names an employer, so nothing on the board says it is \"Oscilloquartz\"; the board read no postings, so nothing shows it is the board they hire through today; https://www.oscilloquartz.com/en/about-us/careers links to the board (seen 3 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:12-05:00",
+   "page": "https://www.oscilloquartz.com/en/about-us/careers"
+  }
+ },
+ {
+  "id": "point-pay",
+  "name": "Point & Pay",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "nabancard",
+    "wd1",
+    "nab"
+   ]
+  },
+  "saw": "https://nabancard.wd1.myworkdayjobs.com/nab",
+  "times": 1,
+  "verified": "33 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 33",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 1 posting(s) asked - the first 5 of the 31 its \"sales\" search lists - naming nobody; the detail of 'Sales Representative' names no employer a person could read: no sampled posting names an employer, so nothing on the board says it is \"Point & Pay\"; it is in the Acquisitions queue: their careers page is on POINT\u2019s domain, and POINT is on this board too; https://www.pointandpay.com/careers links to the board",
+  "postings": 33,
+  "titles": [
+   "Account Executive",
+   "Hospitality POS Territory Account Executive",
+   "Account Manager -Retention",
+   "Business Development Executive",
+   "Outside Sales Executive",
+   "ISV Business Development Executive, Senior",
+   "Sales Development Representatve",
+   "Demand Generation Specialist"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:18-05:00",
+   "page": "https://www.pointandpay.com/careers"
+  }
+ },
+ {
+  "id": "proofpoint-inc",
+  "name": "Proofpoint Inc",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "proofpoint",
+    "wd5",
+    "proofpointcareers"
+   ]
+  },
+  "saw": "https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers",
+  "times": 2,
+  "verified": "127 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 127",
+  "board_calls_itself": "101 Proofpoint, Inc. / 206 Proofpoint International - Mexico / 314 Proofpoint Netherlands B.V. / 401 Proofpoint Japan KK and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 94 its \"sales\" search lists - naming \"206 Proofpoint International - Mexico\", \"409 Proofpoint Cloud Security Services Private Limited\", \"101 Proofpoint, Inc.\", \"401 Proofpoint Japan KK\" and 1 more: the board states 5 employer names (\"101 Proofpoint, Inc.\", \"206 Proofpoint International - Mexico\", \"314 Proofpoint Netherlands B.V.\", \"401 Proofpoint Japan KK\" and 1 more) and \"101 Proofpoint, Inc.\" is one of them, which is not \"Proofpoint Inc\": one name only contains the other, and a name inside another name is never taken for the same company; https://www.proofpoint.com/us/company/careers links to the board (seen 2 times)",
+  "postings": 127,
+  "titles": [
+   "Corporate Sales Account Executive",
+   "Corporate Sales Account Executive",
+   "Middle Enterprise Account Executive",
+   "Corporate Sales Account Executive",
+   "Middle Enterprise Account Executive - LATAM",
+   "Executive Briefing & Office Manager",
+   "Account Manager",
+   "Vice President, Customer Support, TPG"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:29-05:00",
+   "page": "https://www.proofpoint.com/us/company/careers"
+  }
+ },
+ {
+  "id": "qualifacts",
+  "name": "Qualifacts",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "qualifacts",
+    "wd5",
+    "Qualifacts_External_Careers"
+   ]
+  },
+  "saw": "https://qualifacts.wd5.myworkdayjobs.com/Qualifacts_External_Careers",
+  "times": 1,
+  "verified": "4 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 23",
+  "board_calls_itself": "IHCS Technologies India Private Limited / Qualifacts Systems, LLC.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 3 of the 3 posting(s) asked - the first 3 of the 3 its \"sales\" search lists - naming \"IHCS Technologies India Private Limited\", \"Qualifacts Systems, LLC.\": the board states 2 employer names (\"IHCS Technologies India Private Limited\", \"Qualifacts Systems, LLC.\") and \"IHCS Technologies India Private Limited\" is one of them, which is not \"Qualifacts\": a different name, which is what a parent's, an operating entity's or another company's board looks like; https://www.qualifacts.com/about/careers/ links to the board",
+  "postings": 4,
+  "titles": [
+   "Strategic Data Partnership Manager",
+   "Senior Manager, RCMS India Operations",
+   "Staff Accountant II, Revenue",
+   "Accounts Receivable Data Processor"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:35-05:00",
+   "page": "https://www.qualifacts.com/about/careers/"
+  }
+ },
+ {
+  "id": "repay",
+  "name": "REPAY",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "repay",
+    "wd115",
+    "REPAYCareers"
+   ]
+  },
+  "saw": "https://repay.wd115.myworkdayjobs.com/REPAYCareers",
+  "times": 4,
+  "verified": "14 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 31",
+  "board_calls_itself": "REPAY Management Services",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 13 its \"sales\" search lists - naming \"REPAY Management Services\": the board calls itself \"REPAY Management Services\", which is not \"REPAY\": one name only contains the other, and a name inside another name is never taken for the same company; https://repay.com/company/careers links to the board (seen 4 times)",
+  "postings": 14,
+  "titles": [
+   "Corporate Development Associate",
+   "Senior Account Manager",
+   "Sales Engineer",
+   "Sales Engineer",
+   "Senior Relationship Manager",
+   "Enterprise Sales Executive",
+   "Partner Relationship Manager",
+   "Payments Specialist"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:39-05:00",
+   "page": "https://repay.com/company/careers"
+  }
+ },
+ {
+  "id": "sansio",
+  "name": "Sansio",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "volarisgroup",
+    "wd3",
+    "Sansio"
+   ]
+  },
+  "saw": "https://volarisgroup.wd3.myworkdayjobs.com/en-US/Sansio",
+  "times": 2,
+  "verified": "2 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 2",
+  "board_calls_itself": "Sansio Inc.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"Sansio Inc.\": one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); discovery already doubted a board for this company (workday:volarisgroup reads (2 posting(s)), but does not match 'Sansio'; likely a parent or another company); it is in the Acquisitions queue; https://sansio.com/ links to the board (seen 2 times)",
+  "postings": 2,
+  "titles": [
+   "Systems Engineer",
+   "Project Manager"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:48-05:00",
+   "page": "https://sansio.com/"
+  }
+ },
+ {
+  "id": "silverblaze",
+  "name": "Silverblaze",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "Silverblaze"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/Silverblaze",
+  "times": 2,
+  "verified": "0 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 0",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 0 of the 0 posting(s) asked - the first 0 of the 0 its \"sales\" search lists - naming nobody: no sampled posting names an employer, so nothing on the board says it is \"Silverblaze\"; discovery already doubted a board for this company (workday:harriscomputer reads (0 posting(s)), but does not match 'Silverblaze'; likely a parent or another company); it is in the Acquisitions queue; the board read no postings, so nothing shows it is the board they hire through today; https://www.silverblaze.com/careers-at-silverblaze-software-company-utility-solutions/ links to the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:51-05:00",
+   "page": "https://www.silverblaze.com/careers-at-silverblaze-software-company-utility-solutions/"
+  }
+ },
+ {
+  "id": "smartcop-inc",
+  "name": "SmartCOP, Inc.",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "1"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/jobs?q=smartcop",
+  "times": 1,
+  "verified": "102 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 212",
+  "board_calls_itself": "ACCEO Solutions Inc. / Commerce Decisions Canada Inc. / Harris Corrections Solutions Inc. / Ingenious Med, Inc. and 1 more",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 93 its \"sales\" search lists - naming \"Harris Corrections Solutions Inc.\", \"VLN Partners, LLC\", \"Commerce Decisions Canada Inc.\", \"ACCEO Solutions Inc.\" and 1 more: the board states 5 employer names (\"ACCEO Solutions Inc.\", \"Commerce Decisions Canada Inc.\", \"Harris Corrections Solutions Inc.\", \"Ingenious Med, Inc.\" and 1 more) and \"ACCEO Solutions Inc.\" is one of them, which is not \"SmartCOP, Inc.\": a different name, which is what a parent's, an operating entity's or another company's board looks like; workday/harriscomputer/wd3/1 is already on file as the board of Harris; the same board was found for inHANCE Utilities Solutions and The Sidwell Company and NorthStar Utilities Solutions in this run; workday/harriscomputer/wd3/1 is in the owner's queue (Boards we found) for The Sidwell Company, filed 2026-11-19 by agent:board-wiring with its doubt: \"the board states no employer name (no identity probe written for workday), so nothing on it says it is \"The Sidwell Company\"; workday/harriscomputer/wd3/1 is already on file as the board of Harris; https://www.sidwellco.com/company/about-us\"; a board filed there is his to settle; https://www.smartcop.com/ loads the board",
+  "postings": 102,
+  "titles": [
+   "Account Executive",
+   "Enterprise Account Executive",
+   "(Remote) Sr Account Executive",
+   "Director, Health Plans (Account Executive)",
+   "Executive Vice President, New World",
+   "Vice-pr\u00e9sident(e) ex\u00e9cutif(ve) (VPE)",
+   "Sales Executive",
+   "Software Sales Executive (Gulf Region)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:10:29-05:00",
+   "page": "https://www.smartcop.com/"
+  }
+ },
+ {
+  "id": "soft-pak",
+  "name": "Soft-Pak",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "terex",
+    "wd1",
+    "terexcareers"
+   ]
+  },
+  "saw": "https://terex.wd1.myworkdayjobs.com/en-US/terexcareers/jobs?locations=51b9a9bcfbc21000cf033961c65e0000&locations=e462133123901001561d0dd895120000&locations=e2f2",
+  "times": 2,
+  "verified": "58 posting(s) readable; 57 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 458",
+  "board_calls_itself": "AEV / HEV / MP Durand (Simplicity) / Specialty Vehicles Orlando",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 53 its \"sales\" search lists - naming \"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\": the board states 4 employer names (\"AEV\", \"HEV\", \"MP Durand (Simplicity)\", \"Specialty Vehicles Orlando\") and \"AEV\" is one of them, which is not \"Soft-Pak\": a different name, which is what a parent's, an operating entity's or another company's board looks like; discovery already doubted a board for this company (workday:terex reads (32 posting(s)), but does not match 'Soft-Pak'; likely a parent or another company); it is in the Acquisitions queue; the same board was found for 3rd Eye and Heil Environmental and Ferrara Fire Apparatus and E-ONE in this run; https://soft-pak.com/waste-software-career-opportunites/ links to the board (seen 2 times)",
+  "postings": 57,
+  "titles": [
+   "Key Account Manager, MacQuarie",
+   "Corporate Accounts Manager",
+   "Key Account Manager, Northeast",
+   "Representative Sales",
+   "CPQ Program & Platform Manager, Watertown SD",
+   "General Manager",
+   "Director Operations",
+   "Director, Product Management- Fire Group"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:07:58-05:00",
+   "page": "https://soft-pak.com/waste-software-career-opportunites/"
+  }
+ },
+ {
+  "id": "systems-software",
+  "name": "Systems & Software",
+  "was": "unknown",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "harriscomputer",
+    "wd3",
+    "S_and_S"
+   ]
+  },
+  "saw": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/S_and_S",
+  "times": 4,
+  "verified": "1 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 1",
+  "board_calls_itself": "N. Harris Computer Corporation - CAD",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 1 of the 1 posting(s) asked - the first 1 of the 1 its \"sales\" search lists - naming \"N. Harris Computer Corporation - CAD\": the board calls itself \"N. Harris Computer Corporation - CAD\", which is not \"Systems & Software\": a different name, which is what a parent's, an operating entity's or another company's board looks like; one job is too little to call a board's employer (its \"sales\" search lists 1 posting(s)); discovery already doubted a board for this company (workday:harriscomputer reads (2 posting(s)), but does not match 'Systems & Software'; likely a parent or another company); it is in the Acquisitions queue; https://ssivt.com/ loads the board (seen 4 times)",
+  "postings": 1,
+  "titles": [
+   "(Remote) Sr Account Executive"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:11:59-05:00",
+   "page": "https://ssivt.com/"
+  }
+ },
+ {
+  "id": "thomas-built-buses",
+  "name": "Thomas Built Buses",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "dtna",
+    "wd5",
+    "DTNA_external"
+   ]
+  },
+  "saw": "https://dtna.wd5.myworkdayjobs.com/DTNA_external?locationHierarchy1=acfaf54da98a0128a27b09a73d0cb06a",
+  "times": 1,
+  "verified": "12 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 45",
+  "board_calls_itself": "Daimler Truck Financial Services USA LLC / Daimler Truck North America LLC",
+  "identity": "MISMATCH",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 5 its \"sales\" search lists - naming \"Daimler Truck North America LLC\", \"Daimler Truck Financial Services USA LLC\": the board states 2 employer names (\"Daimler Truck Financial Services USA LLC\", \"Daimler Truck North America LLC\") and \"Daimler Truck Financial Services USA LLC\" is one of them, which is not \"Thomas Built Buses\": a different name, which is what a parent's, an operating entity's or another company's board looks like; https://thomasbuiltbuses.com/about-us/careers links to the board",
+  "postings": 12,
+  "titles": [
+   "Titles and Accounts Reconciliation Analyst",
+   "Lease Maturity Analyst",
+   "Treasury Analyst II",
+   "Treasury Financial Specialist",
+   "SUV Operations Supervisor",
+   "Project Engineer III",
+   "Mechanical Product Validation Engineer I \u2013 Vehicle Thermodynamics & Integration (VTI)",
+   "Technical Project Management Analyst II"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:12:03-05:00",
+   "page": "https://thomasbuiltbuses.com/about-us/careers"
+  }
+ },
+ {
+  "id": "trimble",
+  "name": "Trimble",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "trimble",
+    "wd1",
+    "TrimbleCareers"
+   ]
+  },
+  "saw": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/Poland---Remote/Strategic-Business-Development-Representative_R57713",
+  "times": 10,
+  "verified": "85 posting(s) readable; 83 openings among them (the rest are not openings: a logo's file name, a talent pool, a template) - the Workday reader asks only two sales searches, and the whole board holds 179",
+  "board_calls_itself": "472 Transporeon Gmbh / 507 Trimble Solutions Korea Co., Ltd.",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 2 of the 3 posting(s) asked - the first 5 of the 73 its \"sales\" search lists - naming \"472 Transporeon Gmbh\", \"507 Trimble Solutions Korea Co., Ltd.\"; the detail of 'Sales Engineer' names no employer a person could read: the board states 2 employer names (\"472 Transporeon Gmbh\", \"507 Trimble Solutions Korea Co., Ltd.\") and \"472 Transporeon Gmbh\" is one of them, which is not \"Trimble\": a different name, which is what a parent's, an operating entity's or another company's board looks like; not every posting sampled was read, and a posting nobody could read may name anybody; https://trimblecareers.trimble.com/jobs loads the board (seen 10 times)",
+  "postings": 83,
+  "titles": [
+   "Account Executive",
+   "Account Executive, New Logo Canada",
+   "Enterprise:Account Executive, New Logo - ENT",
+   "Strategic Sales Executive - Dutch Speaker - Logistics/SaaS",
+   "Sales Executive - Dutch Speaker - Logistics/SaaS",
+   "Strategic Sales Executive - English Speaker - Logistics/SaaS",
+   "Business Development Manager - Enterprise",
+   "Director, Strategic Accounts Americas"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:12:16-05:00",
+   "page": "https://trimblecareers.trimble.com/jobs"
+  }
+ },
+ {
+  "id": "vanderlande",
+  "name": "Vanderlande",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "vanderlande",
+    "wd3",
+    "careers"
+   ]
+  },
+  "saw": "https://vanderlande.wd3.myworkdayjobs.com/careers/login",
+  "times": 2,
+  "verified": "54 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 189",
+  "board_calls_itself": "Vanderlande Industries B.V. / Vanderlande Industries Inc / Vanderlande Industries Private Limited / Vanderlande Industries Singapore Pte Ltd and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 41 its \"sales\" search lists - naming \"Vanderlande Industries B.V.\", \"Vanderlande Industries Singapore Pte Ltd\", \"Vanderlande Industries United Kingdom Ltd\", \"Vanderlande Industries Private Limited\" and 1 more: the board states 5 employer names (\"Vanderlande Industries B.V.\", \"Vanderlande Industries Inc\", \"Vanderlande Industries Private Limited\", \"Vanderlande Industries Singapore Pte Ltd\" and 1 more) and \"Vanderlande Industries B.V.\" is one of them, which is not \"Vanderlande\": one name only contains the other, and a name inside another name is never taken for the same company; their site points to more than one board: workday/vanderlande/wd3/careers (seen 4 times) and adp/14282e0c-7ff7-4688-ae19-33efd4c4b8eb|9205739403394_2 (seen 2 times); their own site also names other:whatsapp.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.vanderlande.com/all-jobs/ links to the board (seen 2 times)",
+  "postings": 54,
+  "titles": [
+   "Senior Service Account Manager",
+   "Senior Service Account Manager \u2013 Distribution (UK)",
+   "Treasury Back office Officer",
+   "Head of Parcel APAC",
+   "Tax & Compliance Specialist",
+   "Site Engineer - Mechanical",
+   "Payroll Implementation Specialist",
+   "Contract Manager"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-workday",
+   "on": "2026-11-28",
+   "at": "2026-11-28T21:16:21-05:00",
+   "read_at": "2026-11-28T21:12:33-05:00",
+   "page": "https://careers.vanderlande.com/all-jobs/"
+  }
+ },
+ {
+  "id": "gitlab",
+  "name": "GitLab",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "gitlab"
+  },
+  "saw": "https://boards-api.greenhouse.io/v1/boards/gitlab/departments",
+  "times": 1,
+  "verified": "244 posting(s) readable",
+  "board_calls_itself": "GitLab",
+  "identity": "unknown",
+  "identity_why": "the board names \"GitLab\", which is this company, but their site points to more than one board: greenhouse/gitlab (seen 249 times) and greenhouse/gitlabcrm (seen 19 times); their own site also names other:gitlab.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://about.gitlab.com/jobs/all-jobs/ loads its jobs from the board",
+  "postings": 244,
+  "titles": [
+   "Applied AI Engineer, Enterprise AI",
+   "Backend Engineer, GitLab Orbit",
+   "Backend Engineer (Python),AI Engineering: Agent Foundations",
+   "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+   "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+   "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+   "Backend Engineer, Trusted Agentic Development",
+   "Business Development Representative"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:02:42-05:00",
+   "page": "https://about.gitlab.com/jobs/all-jobs/"
+  }
+ },
+ {
+  "id": "gps-insight",
+  "name": "GPS Insight",
+  "was": "html",
+  "found": {
+   "type": "applicantpro",
+   "ref": "gpsinsight.isolvedhire.com"
+  },
+  "saw": "https://gpsinsight.isolvedhire.com/jobs/",
+  "times": 1,
+  "verified": "6 posting(s) readable",
+  "board_calls_itself": "GPS Insight / InSight Mobile Data (dba GPS Insight)",
+  "identity": "MISMATCH",
+  "identity_why": "the board states 2 employer names (\"GPS Insight\", \"InSight Mobile Data (dba GPS Insight)\") and \"InSight Mobile Data (dba GPS Insight)\" is one of them, which is not \"GPS Insight\": one name only contains the other, and a name inside another name is never taken for the same company; https://www.gpsinsight.com/resources/careers/ links to the board",
+  "postings": 6,
+  "titles": [
+   "Accounts Receivable Supervisor/Manager",
+   "Customer Experience Associate",
+   "Customer Experience Support Manager",
+   "Field Service Sales Account Executive",
+   "Salesforce Administrator",
+   "Visual & Multimedia Designer"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:02:46-05:00",
+   "page": "https://www.gpsinsight.com/resources/careers/"
+  }
+ },
+ {
+  "id": "palo-alto-networks",
+  "name": "Palo Alto Networks",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "paloaltonetworks",
+    "wd5",
+    "panwexternalcareers"
+   ]
+  },
+  "saw": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/introduceYourself?clientRequestID=06f06ca6dae2441d99391ed600fc2265",
+  "times": 1,
+  "verified": "1106 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 1318; Palo Alto Networks is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 209 openings of the 1106 read are a seller's",
+  "board_calls_itself": "Palo Alto Networks (Australia) Pty Ltd / Palo Alto Networks (Germany) GmbH / Palo Alto Networks (Netherlands) B.V., France Branch / Palo Alto Networks Belgium BVBA and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 1079 its \"sales\" search lists - naming \"Palo Alto Networks (Germany) GmbH\", \"Palo Alto Networks Belgium BVBA\", \"Palo Alto Networks (Netherlands) B.V., France Branch\", \"Palo Alto Networks FZ-LLC\" and 1 more: the board states 5 employer names (\"Palo Alto Networks (Australia) Pty Ltd\", \"Palo Alto Networks (Germany) GmbH\", \"Palo Alto Networks (Netherlands) B.V., France Branch\", \"Palo Alto Networks Belgium BVBA\" and 1 more) and \"Palo Alto Networks (Australia) Pty Ltd\" is one of them, which is not \"Palo Alto Networks\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names other:cyberark.com and other:survale.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://jobs.paloaltonetworks.com/en links to the board",
+  "postings": 209,
+  "titles": [
+   "Regional Sales Manager",
+   "Regional Sales Manager - SADC",
+   "Major Account Manager",
+   "Identity Account Manager - India",
+   "Major Account Manager",
+   "Enterprise Identity Account Executive- Kansas City",
+   "Regional Sales Manager - SADC",
+   "Strategic Account Manager - NATO"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:05:16-05:00",
+   "page": "https://jobs.paloaltonetworks.com/en"
+  }
+ },
+ {
+  "id": "thomson-reuters",
+  "name": "Thomson Reuters",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "thomsonreuters",
+    "wd5",
+    "External_Career_Site"
+   ]
+  },
+  "saw": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
+  "times": 8,
+  "verified": "249 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 508; Thomson Reuters is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 31 openings of the 249 read are a seller's",
+  "board_calls_itself": "MEX004 Dofiscal Editores SA de CV / MYS005 Thomson Reuters Asia Sdn. Bhd / POL008 Thomson Reuters Polska Sp. z o.o. / SGP005 Thomson Reuters Corporation Pte Ltd",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 217 its \"sales\" search lists - naming \"SGP005 Thomson Reuters Corporation Pte Ltd\", \"MEX004 Dofiscal Editores SA de CV\", \"POL008 Thomson Reuters Polska Sp. z o.o.\", \"MYS005 Thomson Reuters Asia Sdn. Bhd\": the board states 4 employer names (\"MEX004 Dofiscal Editores SA de CV\", \"MYS005 Thomson Reuters Asia Sdn. Bhd\", \"POL008 Thomson Reuters Polska Sp. z o.o.\", \"SGP005 Thomson Reuters Corporation Pte Ltd\") and \"MEX004 Dofiscal Editores SA de CV\" is one of them, which is not \"Thomson Reuters\": a different name, which is what a parent's, an operating entity's or another company's board looks like; their own site also names other:flipsnack.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.thomsonreuters.com/en/careers links to the board (seen 8 times)",
+  "postings": 31,
+  "titles": [
+   "Sales Manager, Media & Sponsorships",
+   "Delegate Sales Executive",
+   "Key Account Manager",
+   "Senior Enterprise Account Executive Tax and Trade",
+   "Key Account Manager - Sector Gubernamental",
+   "Senior Sales Executive, Audit Large",
+   "Sr. Account Executive",
+   "Associate Sales Executive II, Print"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:07:05-05:00",
+   "page": "https://www.thomsonreuters.com/en/careers"
+  }
+ },
+ {
+  "id": "zagaran-software",
+  "name": "Zagaran Software",
+  "was": "html",
+  "found": {
+   "type": "ashby",
+   "ref": "zagaran"
+  },
+  "saw": "https://jobs.ashbyhq.com/zagaran",
+  "times": 2,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Zagaran",
+  "identity": "unknown",
+  "identity_why": "the board names \"Zagaran\", which is this company in another form, but a reader checking this plan doubted it: both readers confirm the Ashby board 'zagaran' is Zagaran's own and that the company's own page loads it, but the board's public list holds no posting while zagaran.com/join-us lists three openings (a founding business development representative, a software engineer, an intern) whose application forms use that board by job id: wiring the empty board would replace a careers page that shows roles with a board that shows none, so the owner decides; https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/?ashby_jid=6731bae0-ff2f-4f11-828e-65aed23561fc loads the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:07:42-05:00",
+   "page": "https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/?ashby_jid=6731bae0-ff2f-4f11-828e-65aed23561fc"
+  }
+ },
+ {
+  "id": "esri",
+  "name": "Esri",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "esri"
+  },
+  "saw": "a posting page on esri.com whose source loads Greenhouse's job-board embed for the account 'esri' (Apply Now opens that embed)",
+  "times": 1,
+  "verified": "474 posting(s) readable",
+  "board_calls_itself": "Esri",
+  "identity": "unknown",
+  "identity_why": "the board names Esri (greenhouse company_name, stated by the employer) and every posting has an address on Esri's own site, but the finder found no pointer to it: Esri's job-search page is a JavaScript app that names no board, and the page that loads the board's embed is a posting page, which the finder never reads. Two blind readers read it (2026-11-29): the posting pages' source loads Greenhouse's job-board embed for the account 'esri' and Esri's own careers sitemap lists the same 474 postings; the account hands over to esri.com and Esri is privately held. One narrow doubt is kept on record: Esri's job-search page also links a RippleMatch page for internships and student assistantships (student roles only, not these).",
+  "postings": 474,
+  "titles": [
+   "Accountant I - Revenue",
+   "Accountant I - Revenue",
+   "Accounting Representative - AP",
+   "Account Manager - AEC",
+   "Account Manager \u2013 AEC",
+   "Account Manager - Education",
+   "Account Manager - Education",
+   "Account Manager \u2013 Local Government (Northern Midwest)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-29",
+   "at": "2026-11-29T23:20:52-05:00",
+   "read_at": "2026-11-29T23:20:52-05:00",
+   "page": "https://www.esri.com/careers/5259316007?gh_jid=5259316007"
+  }
+ },
+ {
+  "id": "amazon-web-services",
+  "name": "Amazon Web Services (AWS)",
+  "was": "html",
+  "found": {
+   "type": "amazonjobs",
+   "ref": "aws"
+  },
+  "saw": "aws.amazon.com/careers links to https://www.amazon.jobs/en/business_categories/amazon-web-services (the AWS page on amazon.jobs); its header and footer Careers ",
+  "times": 1,
+  "verified": "230 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the finder has no amazon.jobs pattern, and the feed states FIVE Amazon legal entities with no single owner (verify_boards.proven refuses); the reader keeps only the rows amazon.jobs itself tags business_category 'aws'. Two blind readers (2026-11-29): the pointer is on AWS's own pages; the identity reader's one doubt (three of the five entity names do not say AWS) was settled from 14 AWS-tagged rows under those names, each carrying Amazon's own aws.team label and naming AWS in its own text",
+  "postings": 230,
+  "titles": [
+   "Senior Professional Services Sales Executive, AWS Professional Services Healthcare and Life Sciences",
+   "Global Account Manager, Healthcare and Life Sciences",
+   "Agentic WorkSpaces Sales Specialist, Applied AI Solutions",
+   "Senior Agentic WorkSpaces Specialist, Applied AI Solutions",
+   "Sr. Worldwide Specialist Seller - Amazon Connect, Amazon Connect Sales Team - WWPS",
+   "Director \u2013 Automotive & Manufacturing Industry Specialists & Solutions , AWS Industries",
+   "Global Account Manager, AWS Telco",
+   "Principal Worldwide Specialist Sales, Amazon Connect (CXE), AWS"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:31:57-05:00",
+   "page": "https://aws.amazon.com/careers/"
+  }
+ },
+ {
+  "id": "ibm",
+  "name": "IBM",
+  "was": "html",
+  "found": {
+   "type": "ibmcareers",
+   "ref": "https://www.ibm.com/careers/search"
+  },
+  "saw": "ibm.com/careers links 'Search Jobs' to https://www.ibm.com/careers/search, IBM's own careers search page",
+  "times": 1,
+  "verified": "30 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the feed names no employer, so there is no identity probe: check 1 is the host rule (the website on file must be ibm.com's own address). Two blind readers (2026-11-29) confirm the pointer and that the board is IBM's own, including the roles of companies IBM bought (Confluent's own careers address redirects to this board)",
+  "postings": 30,
+  "titles": [
+   "IBM Quantum Sales Intern 2027",
+   "Regional Sales Director - Confluent",
+   "Enterprise Account Executive - Confluent",
+   "Senior Solutions Engineer - Confluent",
+   "Technology Seller \u2013 Entry Level Sales Program 2027",
+   "Enterprise Account Executive - Confluent",
+   "Technology Seller Intern - Entry Level Sales Program 2027",
+   "Oracle Cloud Business Development Executive (Public Sector)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:31:59-05:00",
+   "page": "https://www.ibm.com/careers"
+  }
+ },
+ {
+  "id": "oracle",
+  "name": "Oracle",
+  "was": "html",
+  "found": {
+   "type": "oracle",
+   "ref": "eeho.fa.us2.oraclecloud.com|CX_45001"
+  },
+  "saw": "oracle.com's careers pages link 'Search jobs at Oracle' to https://careers.oracle.com/en/sites/jobsearch, the Oracle Recruiting Cloud site eeho.fa.us2.oracleclo",
+  "times": 1,
+  "verified": "212 posting(s) readable",
+  "board_calls_itself": "Oracle",
+  "identity": "unknown",
+  "identity_why": "the website on file for oracle is a path (https://www.oracle.com/government/state-local/), which the door's own-site rule holds; the board's own page names 'Oracle'. Two blind readers (2026-11-29) confirm the pointer chain end to end and that the site is Oracle's own",
+  "postings": 212,
+  "titles": [
+   "Oracle Applications Industry Account Executive - Saudi Arabia",
+   "Services Sales Representative V",
+   "Senior Client Success Specialist - Oracle Health",
+   "Lead Inside Sales Executive - Oracle Health Mid-Market",
+   "Sales Representative, CSS NA, SaaS Co-Prime - Northeast",
+   "NetSuite Senior Sales Manager - Construction & Energy",
+   "NetSuite - Regional Sales Director H&H West",
+   "Account Executive (Consulting)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:32:12-05:00",
+   "page": "https://www.oracle.com/careers/"
+  }
+ },
+ {
+  "id": "axon",
+  "name": "Axon",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "axon"
+  },
+  "saw": "https://job-boards.greenhouse.io/axon/jobs/8203642003",
+  "times": 1,
+  "verified": "459 posting(s) readable; Axon is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 42 openings of the 459 read are a seller's",
+  "board_calls_itself": "Axon",
+  "identity": "unknown",
+  "identity_why": "the board names \"Axon\", which is this company, but greenhouse/axon was refused for Prepared in Agent proposals (agent:proposals-review on 2026-11-10: the board is Axon's, not this company's (two readers, 2026-11-10)) - refused for another company, still on file (Prepared); whether it is Axon's own board is the owner's to rule on; https://www.axon.com/careers/job/8203642003 links to the board",
+  "postings": 42,
+  "titles": [
+   "Account Executive, CEW",
+   "Account Executive, CEW",
+   "Account Executive, CEW",
+   "Account Executive, Corrections",
+   "Account Executive, Corrections",
+   "Account Executive (Inside Sales)",
+   "Account Executive (Inside Sales)",
+   "Account Executive, Lightpost/Outpost"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-11-30",
+   "on": "2026-12-01",
+   "at": "2026-12-01T00:03:58-05:00",
+   "read_at": "2026-11-30T23:01:29-05:00",
+   "page": "https://www.axon.com/careers/job/8203642003"
+  }
+ },
+ {
+  "id": "identiv",
+  "name": "Hirsch",
+  "was": "unknown",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://hirschgroup.teamtailor.com"
+  },
+  "saw": "https://hirschgroup.teamtailor.com/en-GB",
+  "times": 2,
+  "verified": "9 posting(s) readable",
+  "board_calls_itself": "Hirsch Group",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Hirsch Group\", which is not \"Hirsch\" or any other name on file for them: one name only contains the other, and a name inside another name is never taken for the same company; their site points to more than one board: teamtailor/https://hirschgroup.teamtailor.com (seen 4 times) and teamtailor/https://hirschgroup-hirsch-usa.teamtailor.com (seen 2 times) and workable/hirsch (seen 2 times); a note about its board is already on file, and wiring would replace it: \"unwired 2026-12-01: that board belongs to the other company (Identiv), not this record\"; https://www.hirschsecure.com/us/en-us/careers loads the board (seen 2 times)",
+  "postings": 9,
+  "titles": [
+   "Ing\u00e9nieur D\u00e9veloppement Logiciel C#/.NET H/F",
+   "Ing\u00e9nieur D\u00e9veloppement Linux Embarqu\u00e9 H/F",
+   "Responsable Support IT & MCO H/F",
+   "Charg\u00e9(e) de Recouvrement (H/F)",
+   "Technicien de Production H/F",
+   "Testeur logiciel H/F",
+   "Delivery Engineer H/F",
+   "Ing\u00e9nieur Validation Logiciel Embarqu\u00e9 - Syst\u00e8mes de s\u00fbret\u00e9 connect\u00e9s H/F"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:58:33-05:00",
+   "page": "https://www.hirschsecure.com/us/en-us/careers"
+  }
+ },
+ {
+  "id": "imagine-learning",
+  "name": "Imagine Learning",
+  "was": "unknown",
+  "found": {
+   "type": "jobvitefeed",
+   "ref": "qHQaVfwm"
+  },
+  "saw": "https://app.jobvite.com/CompanyJobs/Careers.aspx?k=Apply&j=oDpezfwz&c=qHQaVfwm",
+  "times": 129,
+  "verified": "28 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the board states no employer name (jobvitefeed: the feed names no employer (no row fills <company> or a company-name field)), so nothing on it says it is \"Imagine Learning\"; their own site also loads jobvite in a form that names no board (jobvite-other): a widget or a link of another account names none either, so which board they hire through today is not settled; https://www.imaginelearning.com/about/careers/ loads the board (seen 129 times)",
+  "postings": 28,
+  "titles": [
+   "Professional Learning Specialist",
+   "Account Executive",
+   "Inside Sales Account Executive",
+   "Inside Sales Associate",
+   "National Curriculum Consultant (STEM)",
+   "Sales Development Representative",
+   "Customer Success Manager",
+   "Academy Support Advisor"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:59:09-05:00",
+   "page": "https://www.imaginelearning.com/about/careers/"
+  }
+ },
+ {
+  "id": "renaissance",
+  "name": "Renaissance (Renaissance Learning, Inc.)",
+  "was": "unknown",
+  "found": {
+   "type": "greenhouse",
+   "ref": "renaissancelearning-emea"
+  },
+  "saw": "https://job-boards.greenhouse.io/renaissancelearning-emea",
+  "times": 2,
+  "verified": "6 posting(s) readable",
+  "board_calls_itself": "Renaissance Learning EMEA APAC",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Renaissance Learning EMEA APAC\", which is not \"Renaissance (Renaissance Learning, Inc.)\": a different name, which is what a parent's, an operating entity's or another company's board looks like; their site points to more than one board: greenhouse/renaissancelearning-emea (seen 2 times) and greenhouse/renaissancelearning-nam (seen 2 times); https://www.renaissance.com/about-us/careers/ links to the board (seen 2 times)",
+  "postings": 6,
+  "titles": [
+   "Account Manager",
+   "Customer Success Manager (LATAM)",
+   "Director of Engineering",
+   "International Sales Consultant",
+   "Manager Bids and Tenders",
+   "Onboarding and Continuous Learning Partner (GTM)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:59:21-05:00",
+   "page": "https://www.renaissance.com/about-us/careers/"
+  }
+ },
+ {
+  "id": "focus-school-software",
+  "name": "Focus School Software",
+  "was": "html",
+  "found": {
+   "type": "trakstar",
+   "ref": "focusschoolsoftware"
+  },
+  "saw": "https://focusschoolsoftware.hire.trakstar.com/jobs/fk0z6q2?source=",
+  "times": 2,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Focus School Software",
+  "identity": "unknown",
+  "identity_why": "the board names \"Focus School Software\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://focusschoolsoftware.com/company/careers/ links to the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:trakstar-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T21:08:23-05:00",
+   "read_at": "2026-12-01T21:07:46-05:00",
+   "page": "https://focusschoolsoftware.com/company/careers/"
+  }
+ },
+ {
+  "id": "selerix",
+  "name": "Selerix",
+  "was": "html",
+  "found": {
+   "type": "trakstar",
+   "ref": "selerix"
+  },
+  "saw": "https://selerix.hire.trakstar.com/",
+  "times": 3,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Selerix",
+  "identity": "unknown",
+  "identity_why": "the board names \"Selerix\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://selerix.com/careers-slx/ links to the board (seen 3 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:trakstar-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T21:08:23-05:00",
+   "read_at": "2026-12-01T21:07:48-05:00",
+   "page": "https://selerix.com/careers-slx/"
+  }
+ },
+ {
+  "id": "houghton-mifflin-harcourt",
+  "name": "Houghton Mifflin Harcourt (HMH)",
+  "was": "unknown",
+  "found": {
+   "type": "successfactors",
+   "ref": "https://careers.hmhco.com"
+  },
+  "saw": "https://performancemanager4.successfactors.com/verp/vmod_v1/ui/extlib/jquery_3.5.1/jquery.js",
+  "times": 1,
+  "verified": "31 posting(s) readable",
+  "board_calls_itself": "HMH",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"HMH\", which is not \"Houghton Mifflin Harcourt (HMH)\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names successfactors-legacy, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.hmhco.com/search loads the board",
+  "postings": 31,
+  "titles": [
+   "Delivery Lead I (LOB)",
+   "Strategic Accounts Dir (West Coast)",
+   "Sr Implementation Manager",
+   "Account Executive - IL",
+   "Sr Software Engineer",
+   "Sr Product Marketing Mgr",
+   "Sr Assessment Designer (Science)",
+   "Pilot Manager"
+  ],
+  "filed": {
+   "by": "agent:board-finder-unchecked-2026-12-03",
+   "on": "2026-12-03",
+   "at": "2026-12-03T22:06:01-05:00",
+   "read_at": "2026-12-03T22:03:50-05:00",
+   "page": "https://careers.hmhco.com/search"
+  }
+ },
+ {
+  "id": "mcgraw-hill",
+  "name": "McGraw Hill",
+  "was": "unknown",
+  "found": {
+   "type": "jibe",
+   "ref": "careers.mheducation.com"
+  },
+  "saw": "https://cms.jibecdn.com/prod/mheducation/assets/LP-SKU-D4-IMG-en-us-1727259701838.jpeg",
+  "times": 143,
+  "verified": "84 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "\"McGraw Hill LLC.\" does not count as the board naming its employer (jibe hiring_organization on the first 50 of 84 postings; the rest were not read, so these may not be every name the board states): only a name the board states for itself, over the whole of it, says anything about \"McGraw Hill\" - never one read off a slug, an address, a host or the first page of a longer board; their site points to more than one board: jibe/careers.mheducation.com (seen 454 times) and icims/careers-mheducation (seen 14 times) and icims/mheducation (seen 9 times) and icims/click (seen 4 times); their own site also names other:glassdoor.com and other:indeed.com and other:themuse.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.mheducation.com/jobs loads the board (seen 143 times)",
+  "postings": 84,
+  "titles": [
+   "Senior Manager, Strategic Sourcing",
+   "Enterprise Account Manager",
+   "Customer Success Manager",
+   "Senior Business Development Executive \u2013 Education",
+   "Junior Implementation Executive",
+   "Lead Software Engineer (Full Stack)",
+   "Medical Content & Publishing Specialist",
+   "Sr Software Engineer, Full Stack"
+  ],
+  "filed": {
+   "by": "agent:board-finder-unchecked-2026-12-03",
+   "on": "2026-12-03",
+   "at": "2026-12-03T22:06:01-05:00",
+   "read_at": "2026-12-03T22:05:00-05:00",
+   "page": "https://careers.mheducation.com/jobs"
+  }
  }
 ]

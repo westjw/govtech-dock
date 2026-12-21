@@ -36,5 +36,40 @@
    "kind_rule": null,
    "url": "https://www.vector-us.com/post/sbd-international-airport-reports-success-with-vector-s-planepass"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vector Airport Systems provides a billing and collection service for airport aircraft fees. It also offers a country airspace fee billing and collection service and a noise and operations management system for airports. A client from Aspen-Pitkin County Airport said the PlanePass service pays for itself through increased revenue and cost savings at the airport.",
+   "A client from Truckee Tahoe Airport District described the VNOMS product as a tool combining many disparate data sources into one interface. Vector has installed systems at more than 100 airports worldwide, ranging from commercial hubs to general aviation airports."
+  ],
+  "quote": {
+   "text": "Vector\u2019s PlanePass service more than pays for itself in increased revenue and cost savings at the airport.",
+   "url": "https://www.vector-us.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vector-us.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vector-us.com/clients",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vector-us.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vector-us.com"
+   ],
+   [
+    "https://www.vector-us.com",
+    "https://www.vector-us.com/clients"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

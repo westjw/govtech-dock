@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Affordability Series, Part 3: New Data on Food, Vehicle, Health Insurance and Tax Costs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/new-data-on-food-vehicle-health-insurance-and-tax-costs"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Same Data, Smarter Questions: How AI Is Changing Library Strategic Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/how-ai-is-changing-library-strategic-planning"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Wherever You Work, You\u2019ll Find PolicyMap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/wherever-you-work-youll-find-policymap"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Smarter Outreach, Targeting, and Planning with Population Health Data in Salesforce",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/smarter-outreach-targeting-and-planning-with-population-health-data-in-salesforce"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -71,42 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/where-is-it-happening-here"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "California State Libraries PolicyMap Webinar",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/california-state-libraries-policymap-webinar"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "A Deeper Look at Gerrymandering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/a-deeper-look-at-gerrymandering"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Redistricting Tracker: What Changed in 2025 and 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/redistricting-tracker"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Data-Driven Grantmaking in Practice: A Conversation Among Peers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/newsletter-september-2026"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "PolicyMap is a SaaS mapping and analytics application that turns complex data into place-based insight, letting users explore thousands of curated datasets and analyze patterns across geographic levels. The company also licenses standardized U.S. socio-economic data for analytics and AI models, offers a Salesforce integration for market intelligence, and provides custom professional services. PolicyMap for Salesforce delivers neighborhood-level market intelligence directly in the Salesforce workflow for teams making lending, investment, development, or funding decisions.",
+   "The platform is used by companies and organizations across academic, banking and lending, government, health, nonprofit, library, real estate, and retail industries."
+  ],
+  "quote": {
+   "text": "Our mission is to bridge the gap between data and action.",
+   "url": "http://www.policymap.com/about"
+  },
+  "sources": [
+   {
+    "url": "http://www.policymap.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/about/our-team",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.policymap.com/products"
+   ],
+   [
+    "http://www.policymap.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

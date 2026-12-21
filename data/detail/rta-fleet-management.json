@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI Fleet Management Software: Reports, Actions & Agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtafleet.com/blog/ai-fleet-management-software"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "\"A Place of Disruptive Innovation\": RTA\u2019s Ron360 AI Goes to Work in the Shop",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtafleet.com/press/a-place-of-disruptive-innovation-rtas-ron360-ai-goes-to-work-in-the-shop"
+  },
+  {
    "date": "2026-11-15",
    "date_source": "json-ld",
    "first_seen": "2026-11-15",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://rtafleet.com/blog/what-is-epact-fleet-compliance-requirements-credits-and-options-for-state-fleets"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Fleet Maintenance KPIs: Which Metrics Actually Matter?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rtafleet.com/blog/fleet-maintenance-kpis-which-metrics-actually-matter"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-14",
-   "headline": "Town of Queen Creek Named Most Successful Fleet Award Winner of Inaugural RTA Fleet Success Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rtafleet.com/press/winners-of-inaugural-rta-fleet-success-awards"
   }
  ],
  "profile": {

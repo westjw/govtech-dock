@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "NaviLens makes a code-based signage system that is read by a phone camera from a distance and in motion, unlike a standard QR code. The codes can be detected at distances beyond 30 meters and read aloud in one of 42 supported languages through the device. The company offers two free apps that read the same codes: NaviLens, built for people with visual impairments using audio and haptic guidance, and NaviLens GO, which overlays augmented-reality information for the general public.",
+   "Deployments cited on the page include the Jay Street subway station in New York, where codes guide visually impaired riders with augmented-reality arrows and real-time information. The Barcelona metro operator has installed the codes along its L9 line and H12 stops to deliver arrival and incident information instantly. Codes also guide travelers between platforms, entrances and services at the Atocha train station in Spain."
+  ],
+  "quote": {
+   "text": "Decode the World.",
+   "url": "https://www.navilens.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.navilens.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.navilens.com/"
+   ],
+   [
+    "https://www.navilens.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

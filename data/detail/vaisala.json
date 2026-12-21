@@ -1,0 +1,48 @@
+{
+ "news": [
+  {
+   "date": "2026-08-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vaisala's sustainability work earns top recognitions again",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vaisala.com/en/news/2026-08/vaisalas-sustainability-work-earns-top-recognitions-again"
+  },
+  {
+   "date": "2026-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vaisala confirms EUR 25 million airport weather modernization project in Indonesia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vaisala.com/en/press-releases/2026-08/vaisala-confirms-eur-25-million-airport-weather-modernization-project-indonesia"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vaisala positions itself as a company in measurement instruments and intelligence for climate action. Its measurements turn into data intended to support decisions by authorities, industries, and innovators operating in demanding environments. The company has recently expanded into AI-driven meteorology through an acquisition aimed at covering the full span from sensor to insight.",
+   "Vaisala's work extends into road weather monitoring, with hybrid observation networks described as supporting winter road maintenance planning. The company also confirmed an airport weather modernization project in Indonesia, indicating activity in airport-related weather infrastructure. Temperature and humidity sensors from Vaisala are also used by automotive painting workshops to help maintain manufacturing quality."
+  ],
+  "quote": {
+   "text": "Global leader in measurement instruments and intelligence for climate action.",
+   "url": "https://www.vaisala.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vaisala.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vaisala.com"
+   ],
+   [
+    "https://www.vaisala.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

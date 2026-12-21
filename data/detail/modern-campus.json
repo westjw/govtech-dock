@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "UPCEA Welcomes New Board and Committee Members for 2027 Terms",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://moderncampus.com/newsroom/upcea-welcomes-new-board-and-committee-members-for-2027-terms"
+  },
+  {
    "date": "2026-11-02",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://moderncampus.com/blog/what-makes-a-modern-continuing-education-course-catalog"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Student Communication Campaigns Drive Engagement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://moderncampus.com/blog/how-student-communication-campaigns-drive-engagement"
   }
  ],
  "profile": {

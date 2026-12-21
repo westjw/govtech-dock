@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Quester Tangent celebrates the long service of staff and the longevity of the company",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.questertangent.com/quester-tangent-celebrates-the-long-service-of-staff-and-the-longevity-of-the-company/"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Visit us at InnoTrans Berlin and APTA TRANSform & Expo Chicago",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.questertangent.com/visit-us-at-innotrans-berlin-and-apta-expo-chicago/"
+  },
+  {
+   "date": "2026-07-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "World-Class Manufacturing Continues To Strengthen",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.questertangent.com/world-class-manufacturing-continues-to-strengthen/"
+  },
+  {
+   "date": "2026-03-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fleetwise EFM, Fleet Manager Software V1.2 coming soon!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.questertangent.com/fleetwise-efm-fleet-manager-software-v1-2-coming-soon/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New COO and VP of Innovation and Transformation",
+   "kind": "leadership",
+   "kind_rule": "New COO",
+   "url": "https://www.questertangent.com/new-coo-and-vp-of-innovation-and-transformation/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Quester Tangent manufactures, supplies, and integrates passenger train technologies for new train build projects and for midlife renewal of existing fleets. The product line pairs Trainwise, an onboard train control and monitoring system (TCMS) and passenger information system (PIS), with Fleetwise, a wayside enterprise fleet management system (EFMS).",

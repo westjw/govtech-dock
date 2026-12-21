@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "El Ni\u00f1o\u2019s Record High Tides Highlight Coastal California\u2019s Vulnerability to Tidal Flooding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jupiterintel.com/blog/el-ninos-record-high-tides-highlight-coastal-californias-vulnerability-to-tidal-flooding"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-15",
+   "headline": "Follow along as we track CMIP7 contributions, and reveal how CMIP7 may change your view of risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jupiterintel.com/blog/follow-along-as-we-track-cmip7"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "near-h1",
    "first_seen": "2026-11-13",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jupiterintel.com/blog/the-secret-tinderbox-wildfire-risk-in-the-upper-midwest"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Physical Climate Risk Is Already a 2% Tax on Corporate Earnings. The Bad Year Is 4x Worse.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jupiterintel.com/blog/physical-climate-risk-is-already-a-2-tax-on-corporate-earnings-the-bad-year-is-4x-worse"
-  },
-  {
-   "date": "2026-07-10",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Did Your Model See This Coming?: Jupiter\u2019s Answer for Wildfire",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jupiterintel.com/blog/did-your-model-see-this-coming-jupiters-answer-for-wildfire"
   }
  ],
  "profile": {

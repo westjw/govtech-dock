@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Opening Private Land to Public Hunting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/resources/opening-private-land-to-public-hunting/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/news/brandt-brings-online-land-reservations-to-mdoutdoors/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -49,7 +67,7 @@
    "date": "2026-08-27",
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
-   "headline": "To Summit All Up: Big Ideas, Stronger Connections, and What Comes Next",
+   "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/colorado-parks-and-wildlife-selects-brandt-to-help-modernize-integrated-parks-and-wildlife-system/"
@@ -89,24 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/idaho-state-parks-expands-opportunities-for-group-gatherings-with-innovative-reservation-model/"
-  },
-  {
-   "date": "2026-04-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Tennessee State Parks Unveils Redesigned Website",
-   "kind": "product",
-   "kind_rule": "Unveils",
-   "url": "https://www.brandtinfo.com/resources/tennessee-state-parks-unveils-redesigned-website/"
-  },
-  {
-   "date": "2026-03-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Licensing Auto Renew: Increase Continuous Licensure and Reduce Gaps Between License Purchases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brandtinfo.com/resources/licensing-auto-renew-increase-continuous-licensure-and-reduce-gaps-between-license-purchases/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Brandt sells licensing software for hunting permits, fishing licenses, game tags, quota draws, and harvest reporting, built on pre-built business rules that administrators can edit in real time. The company also offers durable hard card licenses as a waterproof alternative to paper licenses, customizable with agency branding. A separate product handles vehicle and vessel registration and titling, including electronic title management and waterproof hard cards for vessel registration.",
+   "Brandt also provides reservation management software for campgrounds, cabins, marinas, lodges, rentals, tours, and event spaces, including dynamic pricing and point of sale tools."
+  ],
+  "quote": {
+   "text": "Simplified access to outdoor spaces for everyone who wants to enjoy them.",
+   "url": "https://www.brandtinfo.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.brandtinfo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/licensing/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/registrations/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/reservations/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.brandtinfo.com/solutions/licensing/",
+    "https://www.brandtinfo.com/solutions/registrations/"
+   ],
+   [
+    "https://www.brandtinfo.com/solutions/reservations/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

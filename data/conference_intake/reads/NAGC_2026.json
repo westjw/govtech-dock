@@ -1,0 +1,65 @@
+[
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "9 Rooftops",
+  "verdict": "supplier",
+  "why": "Site: creative/advertising agency for brand strategy, campaigns and content. Services, not a product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "American University School of Communication",
+  "verdict": "supplier",
+  "why": "University school / degree programme sponsoring a communications event.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "Cision",
+  "verdict": "vendor",
+  "why": "Sells PR software (media monitoring, distribution, media database SaaS) used by government communications offices. Sponsoring NAGC.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "GHD Digital",
+  "verdict": "vendor",
+  "why": "Linked site govstack.com. GHD Digital makes GovStack, a CMS, forms and citizen-portal platform for local government websites.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "GraphTech",
+  "verdict": "supplier",
+  "why": "Site (graphtechmarketing.com): Harrisburg PA marketing execution, print and promo firm. Services.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "Triscari",
+  "verdict": "supplier",
+  "why": "Site: Central PA video production, web design and marketing agency. Services.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_NAGC_2026.json",
+  "event": "NAGC 2026",
+  "name": "University of Delaware M.A. in Strategic Communication",
+  "verdict": "supplier",
+  "why": "University degree programme. A public body that sells education, not a buyer.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

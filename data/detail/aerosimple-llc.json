@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "Cooperative Purchasing for US Airports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aerosimple.com/blog/cooperative-purchasing-for-us-airports"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "Why Airport Maps Matter More Than You Think",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aerosimple.com/blog/why-airport-maps-matter-more-than-you-think"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
    "first_seen": "2026-11-23",
    "headline": "Maximizing Hangar Revenue with Smarter Lease Tracking",
    "kind": "press",
@@ -10,8 +28,8 @@
    "url": "https://www.aerosimple.com/blog/maximizing-hangar-revenue-with-smarter-lease-tracking"
   },
   {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
+   "date": "2026-11-11",
+   "date_source": "time",
    "first_seen": "2026-10-19",
    "headline": "A Day Without Spreadsheets: Imagining the Fully Digital Airport",
    "kind": "press",
@@ -19,8 +37,8 @@
    "url": "https://www.aerosimple.com/blog/a-day-without-spreadsheets-imagining-the-fully-digital-airport"
   },
   {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
+   "date": "2026-10-19",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "The Human Side of Airport Digitization",
    "kind": "press",
@@ -73,8 +91,8 @@
    "url": "https://www.aerosimple.com/blog/what-airport-data-should-actually-be-measured"
   },
   {
-   "date": "2026-03-04",
-   "date_source": "json-ld",
+   "date": "2026-04-06",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Building Operational Resilience Beyond Spreadsheets",
    "kind": "press",
@@ -82,31 +100,50 @@
    "url": "https://www.aerosimple.com/blog/building-operational-resilience-beyond-spreadsheets"
   },
   {
-   "date": "2026-02-18",
-   "date_source": "json-ld",
+   "date": "2026-03-04",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "What Airport Boards Should Ask Before Approving New Tech",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/what-airport-boards-should-ask-before-approving-new-tech"
-  },
-  {
-   "date": "2026-01-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Multi-Level Approvals Without Bottlenecks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aerosimple.com/blog/multi-level-approvals-without-bottlenecks"
-  },
-  {
-   "date": "2025-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A Day in the Life of Airport Operations \u2014 The AERO-Simple Way",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aerosimple.com/blog/a-day-in-the-life-of-an-airport-operations-team-making-complexity-aero-simple"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Aerosimple sells a cloud platform that pulls an airport's operations, compliance, maintenance, safety and revenue work into a single system. The pitch is modernising airport operations by retiring paper processes in favour of digital workflows and inspections. Rather than one product it is a catalogue of modules arranged into suites over a shared data spine.",
+   "Every suite reads and writes the same assets, people, locations and documents. The digital transformation suite covers inspections and checklist design, form building, workflow automation and document management. Maintenance modules handle airfield and non-airfield work orders, preventive maintenance and labor hour tracking. Safety modules cover hazard management, risk assessment, corrective actions and audits. Part 139 compliance management and wildlife and birdstrike management appear as modules of their own.",
+   "For regulators, the platform offers a self-inspection program with discrepancy tracking and records meant to survive an inspection visit. It also claims the full safety management pillars of policy, risk management, assurance and promotion. The company says it was built by aviation experts with more than a hundred years of industry experience. It states that more than 170 airports across 15 countries use the platform. Deployment is offered in United States, European and Middle East regions. European customers are offered occurrence reporting and data residency options."
+  ],
+  "quote": null,
+  "sources": [
+   {
+    "url": "https://www.aerosimple.com/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.aerosimple.com/about",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.aerosimple.com/solutions",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aerosimple.com/about",
+    "https://www.aerosimple.com/solutions"
+   ],
+   [
+    "https://www.aerosimple.com/solutions"
+   ],
+   [
+    "https://www.aerosimple.com/",
+    "https://www.aerosimple.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

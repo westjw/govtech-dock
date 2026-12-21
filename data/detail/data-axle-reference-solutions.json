@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Year-end data hygiene checklist for 2027 readiness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/the-ins-and-outs-of-data-hygiene/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "ARC explained: The email passport stamp you didn\u2019t know you needed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/authenticated-received-chain-arc-email/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "My Fair Email: Giving an ugly send an AI makeover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/ai-email-audit-makeover/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Health plan growth strategy: When membership growth isn\u2019t sustainable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-membership-sustainability/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Find your growth markets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-county-data/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Holiday email deliverability in the age of AI spam filters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/holiday-email-deliverability-ai-spam-filters/"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Health plan growth strategy: The blind spots hiding in your data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-data-blind-spots/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "CDP vs composable marketing tech stack: how to choose the right architecture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/cdp-vs-composable-marketing-tech-stack/"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "6 steps to creating an audience-first marketing engine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/audience-focused-marketing-strategy-guide/"
+  },
+  {
    "date": "2020-07-22",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
@@ -27,5 +108,43 @@
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/case-studies/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Reference Solutions is accessed through a library's website, where users can log in with a personalized account to save searches and customize records. The platform includes My Jobs Library, a tool for job search, resume building, and career planning, which users are told to ask their library to add. Free webinars teach core database tools, advanced data filters, business research strategies, and platform expertise for staff training.",
+   "The underlying data is compiled and verified by Data Axle, which has built business and consumer data since 1972. That data is described as fueling growth for the companies that use it to target smarter and move faster."
+  ],
+  "quote": {
+   "text": "Every time you access Reference Solutions through your library, you start fresh.",
+   "url": "https://www.data-axle.com/platforms-products/reference-solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/resources/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/about-us/news-media-coverage/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.data-axle.com/platforms-products/reference-solutions/"
+   ],
+   [
+    "https://www.data-axle.com/platforms-products/reference-solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

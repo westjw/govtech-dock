@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "ESO Names New Operations and Revenue Leaders, Deepening Its EMS and Healthcare Expertise",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://www.eso.com/news/press-releases/eso-names-new-operations-and-revenue-leaders-deepening-its-ems-and-healthcare-expertise/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "2027 ITDX Data Dictionary",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eso.com/resources/2027-itdx-data-dictionary/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "VHC Health: Improving Patient Care, EMS Collaboration, and Operational Efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eso.com/resources/vhc-health-improving-patient-care-ems-collaboration-operational-efficiency/"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
@@ -80,33 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.eso.com/news/press-releases/eso-launches-prehospital-intelligence-to-reduce-length-of-stay-and-strengthen-ems-hospital-collaboration/"
-  },
-  {
-   "date": "2026-06-03",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "ESO Closes NFIRS Era with 2026 Fire Service Index, Sets the Stage for Richer Data Under NERIS Reporting Standard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eso.com/news/press-releases/eso-closes-nfirs-era-with-2026-fire-service-index-sets-the-stage-for-richer-data-under-neris-reporting-standard/"
-  },
-  {
-   "date": "2026-05-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "2026 ESO Trauma Index connects hospital and prehospital blood product data, revealing new patterns across the emergency care continuum",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eso.com/news/press-releases/2026-eso-trauma-index-connects-hospital-and-prehospital-blood-product-data-revealing-new-patterns-across-the-emergency-care-continuum/"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "ESO Innovation Awards Recognize Customers Improving Outcomes Through Data Across the Emergency Response Lifecycle",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eso.com/news/press-releases/eso-innovation-awards-recognize-customers-improving-outcomes-through-data-across-the-emergency-response-lifecycle/"
   }
  ],
  "profile": {

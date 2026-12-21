@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "What the 2026 State of Towing Report Means for Your Tow Business in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.autura.com/insights/what-the-2026-state-of-towing-report-means-for-your-tow-business-in-2027"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "What Unclaimed Vehicles Say About a Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.autura.com/insights/what-unclaimed-vehicles-say-about-a-community"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Towing Business Owners: What Did Paperwork Cost You Last Month?",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry"
-  },
-  {
-   "date": "2026-08-14",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "2026 State of Towing Report Is Coming Soon: Share Your Data and Help Shape the Industry",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.autura.com/insights/2026-state-of-towing-report-is-coming-soon-share-your-data-and-help-shape-the-industry"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "From Tow to Title: How Connected Municipal Impound Lots Are More Efficient and Profitable",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.autura.com/insights/from-tow-to-title-how-connected-municipal-impound-lots-are-more-efficient-and-profitable"
   }
  ],
  "profile": {

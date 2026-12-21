@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "In a More Fragile Digital World, Security Is Everyone\u2019s Responsibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/cybersecurity-behavioral-healthcare-shared-responsibility/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What the Holidays Bring With Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/what-the-holidays-bring-with-them/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Compliance by Design: Reducing Administrative Burden While Strengthening Trust in Behavioral Healthcare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/compliance-by-design-reducing-administrative-burden-while-strengthening-trust-in-behavioral-healthcare/"
+  },
+  {
+   "date": "2026-09-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "After The Call: Building the Systems That Answer Back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/after-the-call-building-the-systems-that-answer-back/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Friction Paradox in Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/the-friction-paradox-in-behavioral-health/"
+  },
+  {
+   "date": "2026-07-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Built by Experience: Why the Future of CCBHCs Depends on More Than Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/built-by-experience-why-the-future-of-ccbhcs-depends-on-more-than-technology/"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Window Between Hope and Despair",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/the-window-between-hope-and-despair/"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Mental Health Awareness Month Is Not Enough. Avoidance Is The Real Problem.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/mental-health-month-isnt-enough/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Raising the Standard for Medication-Assisted Treatment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/raising-standard-medication-assisted-treatment/"
+  },
+  {
+   "date": "2026-03-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Paper to SMART",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://streamlinehealthcare.com/from-paper-to-smart/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Streamline Healthcare Solutions sells SmartCare, an electronic health record platform for the Behavioral Health and Human Services market. SmartCare is hosted on the Azure cloud and is sold as a cloud-based EHR system. Each organization has its own instance of the application, and the application runs on any device with Google Chrome or Microsoft Edge.",

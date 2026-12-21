@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-23",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Five Assumptions Worth Challenging in Higher Education",
+   "first_seen": "2026-12-19",
+   "headline": "Why trust is a shared value",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/five-assumptions-worth-challenging-in-higher-education/"
+   "url": "https://www.d2l.com/blog/why-trust-is-a-shared-value/"
   },
   {
-   "date": "2026-11-23",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "BCNET expands access to AI-powered learning with D2L Brightspace",
+   "first_seen": "2026-12-16",
+   "headline": "Designing for what makes learning human",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/newsroom/bcnet-expands-access-to-ai-powered-learning-with-d2l-brightspace/"
+   "url": "https://www.d2l.com/blog/designing-for-what-makes-learning-human/"
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "The CEO perspective: What association leaders believe about the future of learning",
+   "first_seen": "2026-12-16",
+   "headline": "Your LMS is more than a filing cabinet: design for application",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/what-association-leaders-believe-about-the-future-of-learning/"
+   "url": "https://www.d2l.com/blog/course-design-for-practice-feedback-and-personalization/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Pros and cons of AI in education",
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/pros-and-cons-ai-education/"
+   "url": "https://www.d2l.com/newsroom/d2l-named-a-leader-in-40-g2-winter-2027-reports/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "GDPR LMS compliance: key requirements for protecting employee data",
+   "first_seen": "2026-12-09",
+   "headline": "D2L Research Minute: Rethinking Assessment With Specifications Grading",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/gdpr-lms/"
+   "url": "https://www.d2l.com/blog/d2l-research-minute-rethinking-assessment-with-specifications-grading/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "The Power of Partnership: How D2L Brightspace and Eduframe Propel Employability",
+   "first_seen": "2026-12-09",
+   "headline": "Why now is the time to uncomplicate learning content creation",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/the-power-of-partnership-how-d2l-brightspace-and-eduframe-propel-employability/"
+   "url": "https://www.d2l.com/blog/native-lms-authoring/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What H5P makes possible: Interactive learning in action",
+   "first_seen": "2026-12-05",
+   "headline": "LMS security vulnerabilities: how to identify and mitigate them",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/what-h5p-makes-possible-interactive-learning-in-action/"
+   "url": "https://www.d2l.com/blog/lms-security-vulnerabilities/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "How to choose an LMS for HIPAA compliance training",
+   "first_seen": "2026-12-05",
+   "headline": "Generative AI for content creation in learning",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/how-to-choose-an-lms-for-hipaa-compliance-training/"
+   "url": "https://www.d2l.com/blog/generative-ai-content-creation/"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Who decides? Why AI choices belong to schools",
+   "first_seen": "2026-12-05",
+   "headline": "Validated LMS for pharma and life sciences: A guide to 21 CFR Part 11",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/who-decides-why-ai-choices-belong-to-schools/"
+   "url": "https://www.d2l.com/blog/validated-lms/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Research Minute: How Automated Messages Help Students Feel Connected",
+   "first_seen": "2026-12-05",
+   "headline": "Seven Bridge LMS Alternatives in 2027",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/research-minute-how-automated-messages-help-students-feel-connected/"
+   "url": "https://www.d2l.com/blog/bridge-lms-alternatives/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-11-15",
-   "headline": "AI literacies in practice: what we use and what we gain",
+   "first_seen": "2026-12-03",
+   "headline": "Defining the future of member learning: The final word from the industry\u2019s leading advisors",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.d2l.com/blog/ai-literacies-what-we-use-and-gain/"
+   "url": "https://www.d2l.com/blog/defining-the-future-of-member-learning-the-final-word-from-the-industrys-leading-advisors/"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Beyond features: A modern framework for LMS selection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/beyond-features-a-modern-framework-for-lms-selection/"
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.d2l.com/newsroom/talisis-selects-d2l-brightspace-to-transform-learning-across-its-higher-education-institutions/"
   }
  ],
  "profile": {

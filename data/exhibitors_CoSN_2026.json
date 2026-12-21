@@ -3,13 +3,65 @@
  "conference": "CoSN Annual",
  "found": true,
  "source_url": "https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors",
- "source_note": "Read from https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors by scripts/sweep_exhibitors.py. 27 name(s), 1 with a website the page itself linked. Quality: mixed (7% carry a corporate marker, 0% name a site section - worth a look before running intake). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://cosn2026.eventscribe.net/sponsors.asp?pfp=Sponsors by scripts/sweep_exhibitors.py. 27 name(s), 1 with a website the page itself linked. Quality: mixed (7% carry a corporate marker, 0% name a site section - worth a look before running intake). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 76 name(s) read by Claude in the built-in browser from https://cosn2026.eventscribe.net/SearchByExpoCompany.asp?pfp=BrowsebyCompany on 2026-12-16 on 2026-12-16.",
  "exhibitors": [
+  {
+   "name": "Acer America Corporation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: PC and Chromebook hardware maker selling devices to schools; equipment maker, the OS is Google's/Microsoft's",
+   "read": {
+    "verdict": "supplier",
+    "why": "PC and Chromebook hardware maker selling devices to schools; equipment maker, the OS is Google's/Microsoft's",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Adobe",
+   "website": null
+  },
+  {
+   "name": "Apptegy",
+   "website": null
+  },
+  {
+   "name": "Arista",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Arista Networks: campus/data-center networking with its own EOS and CloudVision software, AGNI NAC SaaS; sells to K-12, higher ed and state IT",
+   "read": {
+    "verdict": "vendor",
+    "why": "Arista Networks: campus/data-center networking with its own EOS and CloudVision software, AGNI NAC SaaS; sells to K-12, higher ed and state IT",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
   {
    "name": "AristotleK12",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Ativion - ContentKeeper",
+   "website": null
+  },
+  {
+   "name": "B&H B2B",
+   "website": null
+  },
+  {
+   "name": "Blocksi",
+   "website": null
+  },
+  {
+   "name": "BrainFreeze by Airia",
+   "website": null
+  },
+  {
+   "name": "Brisk Teaching",
+   "website": null
   },
   {
    "name": "Cadmium",
@@ -24,7 +76,47 @@
    }
   },
   {
+   "name": "Camcor",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Education AV and classroom technology distributor (document cameras, headphones, displays); a reseller",
+   "read": {
+    "verdict": "supplier",
+    "why": "Education AV and classroom technology distributor (document cameras, headphones, displays); a reseller",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "CDW Education",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: CDW's K-12 arm, an IT hardware/software reseller; resellers are not vendors",
+   "read": {
+    "verdict": "supplier",
+    "why": "CDW's K-12 arm, an IT hardware/software reseller; resellers are not vendors",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Cisco",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Networking, security (Duo, Meraki cloud management), Webex and Splunk software sold to K-12 and state/local government with dedicated SLED sales",
+   "read": {
+    "verdict": "vendor",
+    "why": "Networking, security (Duo, Meraki cloud management), Webex and Splunk software sold to K-12 and state/local government with dedicated SLED sales",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
    "name": "ClassDojo",
+   "website": null
+  },
+  {
+   "name": "ClassLink",
    "website": null
   },
   {
@@ -38,6 +130,54 @@
     "by": "agent:reader+skeptic",
     "on": "2026-10-10"
    }
+  },
+  {
+   "name": "Clever Inc.",
+   "website": null
+  },
+  {
+   "name": "Connection Public Sector Solutions",
+   "website": null
+  },
+  {
+   "name": "CrowdStrike",
+   "website": null
+  },
+  {
+   "name": "CTL Corporation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Chromebook/PC hardware maker for education (ctl.net); devices run Google's ChromeOS; equipment maker",
+   "read": {
+    "verdict": "supplier",
+    "why": "Chromebook/PC hardware maker for education (ctl.net); devices run Google's ChromeOS; equipment maker",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Cybernut K12 Phishing Training",
+   "website": null
+  },
+  {
+   "name": "Deledao",
+   "website": null
+  },
+  {
+   "name": "Dell Technologies",
+   "website": null
+  },
+  {
+   "name": "Doorman",
+   "website": null
+  },
+  {
+   "name": "Droplet",
+   "website": null
+  },
+  {
+   "name": "Edupoint Educational Systems",
+   "website": null
   },
   {
    "name": "Eratesync",
@@ -56,7 +196,118 @@
    }
   },
   {
+   "name": "Five Star Technology Solutions",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: K-12 IT solutions provider: hardware reselling, integration and managed services (fivestartech.com)",
+   "read": {
+    "verdict": "supplier",
+    "why": "K-12 IT solutions provider: hardware reselling, integration and managed services (fivestartech.com)",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Follett Software",
+   "website": null
+  },
+  {
+   "name": "Fortinet",
+   "website": null
+  },
+  {
+   "name": "Funds for Learning",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site calls itself an E-rate compliance consulting firm; its E-rate Manager tool supports that service; consulting",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site calls itself an E-rate compliance consulting firm; its E-rate Manager tool supports that service; consulting",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
    "name": "Gaggle",
+   "website": null
+  },
+  {
+   "name": "Get Set Tech",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Site: Google Workspace tools for K-12 with its own paid software (Automator, Audit Watch, Chrome Clock, Chrome Coyote) plus licensing and support; serves public districts and county offices of education",
+   "read": {
+    "verdict": "vendor",
+    "why": "Site: Google Workspace tools for K-12 with its own paid software (Automator, Audit Watch, Chrome Clock, Chrome Coyote) plus licensing and support; serves public districts and county offices of education",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "GoGuardian and Pear Deck Learning",
+   "website": null
+  },
+  {
+   "name": "Google",
+   "website": null
+  },
+  {
+   "name": "Hapara",
+   "website": null
+  },
+  {
+   "name": "Hovercam / eGlass / Pathway Innovations, Inc.",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "readers split (supplier / vendor); skeptic: supplier: Site read: document cameras, casting devices, teaching stations and lightboards sold through a dealer portal; its software page lists free companion viewer downloads for its cameras. A hardware maker like Acer and Logitech here, and it is already filed as a supplier",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "HPE",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Hewlett Packard Enterprise: Aruba/Juniper networking with cloud management software, GreenLake cloud services, servers; sells to K-12 and state/local IT",
+   "read": {
+    "verdict": "vendor",
+    "why": "Hewlett Packard Enterprise: Aruba/Juniper networking with cloud management software, GreenLake cloud services, servers; sells to K-12 and state/local IT",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Huntress",
+   "website": null
+  },
+  {
+   "name": "Identity Automation, a Jamf Company",
+   "website": null
+  },
+  {
+   "name": "Incident IQ",
+   "website": null
+  },
+  {
+   "name": "InfoCase",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Maker of protective cases for student Chromebooks and laptops (infocase.com); hardware accessory",
+   "read": {
+    "verdict": "supplier",
+    "why": "Maker of protective cases for student Chromebooks and laptops (infocase.com); hardware accessory",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Instinctive",
+   "website": null
+  },
+  {
+   "name": "Instructure",
    "website": null
   },
   {
@@ -76,10 +327,26 @@
    }
   },
   {
+   "name": "itopia",
+   "website": null
+  },
+  {
    "name": "Jamf",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "JAR Systems",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Device charging carts and lockers maker for schools (jar-systems.com); equipment",
+   "read": {
+    "verdict": "supplier",
+    "why": "Device charging carts and lockers maker for schools (jar-systems.com); equipment",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
   },
   {
    "name": "Jotit",
@@ -92,10 +359,73 @@
    "is_govtech_why": "nothing in the name either way"
   },
   {
+   "name": "K12 Tech",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Student device repair service for schools (k12techrepairs.com); services",
+   "read": {
+    "verdict": "supplier",
+    "why": "Student device repair service for schools (k12techrepairs.com); services",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Learn21",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "readers: supplier; skeptic: vendor: Site read: although it is a nonprofit, it sells its own K-12 software (TDT-Asset device management, TDT-Helpdesk ticketing, TDT-Identity, edWise CTE analytics) with demos. It names 7,000+ schools, many of them public districts",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "Lightspeed Systems",
+   "website": null
+  },
+  {
+   "name": "Linewize",
+   "website": null
+  },
+  {
+   "name": "Logikcull",
+   "website": null
+  },
+  {
+   "name": "Logitech",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Peripherals maker (education keyboards, styluses, headsets, video bars); hardware",
+   "read": {
+    "verdict": "supplier",
+    "why": "Peripherals maker (education keyboards, styluses, headsets, video bars); hardware",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
    "name": "Lumu Technologies",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Mac of all Trades",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Refurbished Apple device reseller to schools; hardware reseller",
+   "read": {
+    "verdict": "supplier",
+    "why": "Refurbished Apple device reseller to schools; hardware reseller",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "MagicSchool",
+   "website": null
   },
   {
    "name": "ManagedMethods",
@@ -106,6 +436,34 @@
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
+  },
+  {
+   "name": "Minga",
+   "website": null
+  },
+  {
+   "name": "Mission Telecom",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Nonprofit providing low-cost mobile hotspots and internet service to schools and nonprofits (missiontelecom.org)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Nonprofit providing low-cost mobile hotspots and internet service to schools and nonprofits (missiontelecom.org)",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Nextivity",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Cel-Fi cellular signal booster hardware maker; equipment for in-building coverage",
+   "read": {
+    "verdict": "supplier",
+    "why": "Cel-Fi cellular signal booster hardware maker; equipment for in-building coverage",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
   },
   {
    "name": "NTP Cybersecurity",
@@ -120,6 +478,78 @@
    }
   },
   {
+   "name": "Palo Alto Networks",
+   "website": null
+  },
+  {
+   "name": "Panorama Education",
+   "website": null
+  },
+  {
+   "name": "ParentSquare",
+   "website": null
+  },
+  {
+   "name": "PDQ",
+   "website": null
+  },
+  {
+   "name": "PowerGistics",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Device charging towers and lockers maker for schools; equipment",
+   "read": {
+    "verdict": "supplier",
+    "why": "Device charging towers and lockers maker for schools; equipment",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "PowerSchool",
+   "website": null
+  },
+  {
+   "name": "Prime Systems",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: Houston K-12 and government computer reseller and system integrator since 1985; hardware reseller",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: Houston K-12 and government computer reseller and system integrator since 1985; hardware reseller",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Rubrik",
+   "website": null
+  },
+  {
+   "name": "SchoolDay",
+   "website": null
+  },
+  {
+   "name": "Scrible",
+   "website": null
+  },
+  {
+   "name": "Second Life Mac",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Refurbished Mac reseller; hardware reseller",
+   "read": {
+    "verdict": "supplier",
+    "why": "Refurbished Mac reseller; hardware reseller",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Secure Schools",
+   "website": null
+  },
+  {
    "name": "Secured Tech",
    "website": null,
    "is_govtech": true,
@@ -132,13 +562,41 @@
    }
   },
   {
+   "name": "Securly",
+   "website": null
+  },
+  {
+   "name": "Senturo",
+   "website": null
+  },
+  {
    "name": "simpldiscipline",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "nothing in the name either way"
   },
   {
+   "name": "Skyward, Inc.",
+   "website": null
+  },
+  {
    "name": "Softdocs",
+   "website": null
+  },
+  {
+   "name": "SolarWinds",
+   "website": null
+  },
+  {
+   "name": "Sourcewell",
+   "website": null
+  },
+  {
+   "name": "Spectrum Business",
+   "website": null
+  },
+  {
+   "name": "SysCloud",
    "website": null
   },
   {
@@ -174,10 +632,46 @@
    "website": null
   },
   {
+   "name": "United Data Technologies",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Florida IT solutions integrator and reseller with managed services (udtonline.com)",
+   "read": {
+    "verdict": "supplier",
+    "why": "Florida IT solutions integrator and reseller with managed services (udtonline.com)",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
    "name": "Veracity Verification Solutions",
    "website": null,
    "is_govtech": true,
    "is_govtech_why": "names software, a platform or a govtech function"
+  },
+  {
+   "name": "Vivacity Tech",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: K-12 device lifecycle partner - authorized reseller, repair and warranty, deployment services; its Dream platform is a $0-fee add-on, so primarily hardware/services",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: K-12 device lifecycle partner - authorized reseller, repair and warranty, deployment services; its Dream platform is a $0-fee add-on, so primarily hardware/services",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Vivi",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: Classroom wireless screen-sharing and student engagement platform sold to schools by subscription with a Vivi box (vivi.io)",
+   "read": {
+    "verdict": "vendor",
+    "why": "Classroom wireless screen-sharing and student engagement platform sold to schools by subscription with a Vivi box (vivi.io)",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
   },
   {
    "name": "Xpel by Forward Edge",
@@ -190,6 +684,22 @@
     "by": "agent:reader+skeptic",
     "on": "2026-10-10"
    }
+  },
+  {
+   "name": "Zayo",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Fiber network and connectivity carrier (zayo.com); telecom infrastructure service, not a software product",
+   "read": {
+    "verdict": "supplier",
+    "why": "Fiber network and connectivity carrier (zayo.com); telecom infrastructure service, not a software product",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Zoom Communications",
+   "website": null
   }
  ],
  "why": null,

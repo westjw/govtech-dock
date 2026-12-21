@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Cychlorphine? Understanding the Opioid Alert",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/what-is-cychlorphine"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "NARCAN\u00ae, neffy\u00ae and VALTOCO\u00ae: What to Check Before Choosing a Carry Case",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/nasal-spray-carry-case-narcan-neffy-valtoco"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Naloxone at Hospital Discharge: Make the Handoff Work Beyond the Hospital",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/naloxone-hospital-discharge-program"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Naloxone Leave-Behind Programs: A Practical Guide for EMS Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/naloxone-leave-behind-program-ems"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "What Is Naloxone? Why Everyday Carrying Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/what-is-naloxone-how-to-carry-it"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "Can Naloxone Nasal Spray Freeze? What to Know This Winter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ncasetechnologies.com/blogs/news/does-narcan-freeze"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "time",
    "first_seen": "2026-11-11",
@@ -22,7 +76,7 @@
    "date": "2026-10-28",
    "date_source": "time",
    "first_seen": "2026-10-28",
-   "headline": "What Is the Difference Between a Naloxone Carry Case and a Naloxone Kit?",
+   "headline": "Naloxone Kit vs. Carry Case: What's the Difference?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ncasetechnologies.com/blogs/news/naloxone-carry-case-vs-naloxone-kit"
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ncasetechnologies.com/blogs/news/the-4-stages-of-anaphylaxis-what-happens-and-what-to-do"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Precipitated Withdrawal \u2013 What It Is, Why It Happens, and What to Do",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/precipitated-withdrawal-what-it-is-why-it-happens-and-what-to-do"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Fentanyl Test Strips \u2013 What They Are, How They Work, and Why They Matter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/fentanyl-test-strips-what-they-are-how-they-work-and-why-they-matter"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Opioid Withdrawal Symptoms \u2013 Timeline, Signs and What to Do",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/opioid-withdrawal-symptoms-timeline-signs-and-what-to-do"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Harm Reduction Explained - What It Is and Why It Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/harm-reduction-explained-what-it-is-and-why-it-matters"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Signs of Opioid Addiction - A Guide for Families and Friends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/signs-of-opioid-addiction-a-guide-for-families-and-friends"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Fentanyl Overdose Response: Common Mistakes and What to Do Instead",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ncasetechnologies.com/blogs/news/fentanyl-overdose-response"
   }
  ],
  "profile": {

@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-08-04",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Amplify your academic integrity standards with Turnitin Originality",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/how-turnitin-is-simplifying-ai-detection-for-educators-and-publishers"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "6 ways to guide responsible AI prompts for learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/6-ways-to-guide-responsible-ai-prompts-for-learning"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "encourage AI as a flexible springboard for ideas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/ai-your-way-new-settings-for-more-flexible-learning-in-turnitin-clarity"
+  },
+  {
+   "date": "2026-05-06",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Turnitin Services Privacy Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://guides.turnitin.com/hc/en-us/articles/27377195682317"
+  },
+  {
+   "date": "2026-03-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI designed for learning with Turnitin Clarity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/how-the-show-your-work-approach-is-redefining-student-writing"
+  },
+  {
+   "date": "2025-09-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Transform grading into learning with Gradescope",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/whats-new-in-gradescope-making-grading-easier-accessible-and-more-secure"
+  },
+  {
+   "date": "2025-07-15",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI designed for learning with Turnitin Clarity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/rethinking-writing-support-with-turnitin-ai-assistant"
+  },
+  {
+   "date": "2024-11-20",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI or human? 2025 predictions say AI could boost the value of human writing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/ai-or-human-2025-predictions-say-ai-could-boost-the-value-of-human-writing"
+  },
+  {
+   "date": "2024-10-31",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Does Turnitin detect AI writing? Debunking common myths and misconceptions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/does-turnitin-detect-ai-writing-debunking-common-myths-and-misconceptions"
+  },
+  {
+   "date": "2024-08-26",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "How grading at scale makes large classrooms feel small",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/how-grading-at-scale-makes-large-classrooms-feel-small"
+  },
+  {
+   "date": "2024-08-15",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Turn over a new leaf: Grading paper-based assignments in Feedback Studio",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/turn-over-a-new-leaf-grading-paper-based-assignments-in-feedback-studio"
+  },
+  {
+   "date": "2024-06-13",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The implications of using AI to generate exam answers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/the-implications-of-using-ai-to-generate-exam-answers"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Turnitin sells software for academic integrity, covering plagiarism and similarity checking, AI-writing detection, and secure assessment delivery. The AI writing detector identifies how much of a student submission is human-written versus likely AI-generated or AI-paraphrased text. Alongside integrity checking, Turnitin offers grading and assessment tools such as Gradescope and ExamSoft to support feedback and secure exams.",
+   "These solutions are purpose-built for higher and secondary education, as well as certification and licensure programs and researchers and publishers. Turnitin also addresses corporate and government needs around originality and review processes in professional output."
+  ],
+  "quote": {
+   "text": "Turnitin Similarity protects against plagiarism and student collusion to safeguard your institution\u2019s reputation and teach the value of original writing.",
+   "url": "https://www.turnitin.com/solutions/academic-integrity"
+  },
+  "sources": [
+   {
+    "url": "https://www.turnitin.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/academic-integrity",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/course-assessment",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.turnitin.com/solutions/academic-integrity",
+    "https://www.turnitin.com/solutions/course-assessment"
+   ],
+   [
+    "https://www.turnitin.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

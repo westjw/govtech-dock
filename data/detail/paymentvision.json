@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "PaymentVision is a financial services and payment processing company servicing thousands of financial institutions and corporate billers across the nation. The company offers a PCI-certified payment gateway connecting to the ACH and credit card network, letting clients accept electronic payments via phone, web or their own contact center using a suite of payment channels or a payment API.",
+   "Clients span several industries including collections, finance, municipalities, utilities, and healthcare companies, with solutions described as tailorable and flexible. Listed market segments include accounts receivable management, first and third party collections, banks and credit unions, auto dealers, auto and consumer finance, providers and billers, and government and non-government agencies."
+  ],
+  "quote": {
+   "text": "Simplify how you collect payments",
+   "url": "https://www.paymentvision.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.paymentvision.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paymentvision.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paymentvision.com/about-us/leadership-team",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.paymentvision.com/about-us/security",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.paymentvision.com"
+   ],
+   [
+    "https://www.paymentvision.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

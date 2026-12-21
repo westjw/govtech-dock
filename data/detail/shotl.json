@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Fewer vehicles, firm pickup times: how Group commuting plans a shift",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://shotl.com/blog/fewer-vehicles-firm-pickup-times-how-group-commuting-plans-a-shift"
+  },
+  {
    "date": "2026-10-16",
    "date_source": "index-text",
    "first_seen": "2026-10-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://shotl.com/ca/blog/tren-sender-i-mybuxi-el-projecte-kimm-que-redefineix-la-mobilitat-alpina"
-  },
-  {
-   "date": "2026-06-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Treno, sentiero, mybuxi: il progetto KIMM che ridefinisce la mobilit\u00e0 alpina",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://shotl.com/it/blog/treno-sentiero-mybuxi-il-progetto-kimm-che-ridefinisce-la-mobilita-alpina"
   }
  ],
  "profile": {

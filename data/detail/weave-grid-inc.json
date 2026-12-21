@@ -1,0 +1,142 @@
+{
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid and Enphase Energy Collaborate to Expand Utility Orchestration Across Residential Battery Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-and-enphase-energy-collaborate-to-expand-utility-orchestration-across-residential-battery-systems"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid Brings GM Electric Vehicles into BGE Smart Charge Management Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-brings-gm-electric-vehicles-into-bge-smart-charge-management-program"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid Partners with Potomac Edison to Launch New EV Programs in Maryland",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.weavegrid.com/news/weavegrid-partners-with-potomac-edison-to-launch-new-ev-programs-in-maryland"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid to Power V1G, V2X Developments with Hyundai and Kia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-to-power-v1g-v2x-developments-with-hyundai-and-kia"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Improving Grid Utilization: How Distribution-Level Orchestration Benefits All Ratepayers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/resources/improving-grid-utilization-with-distribution-level-orchestration"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "North Carolina's Electric Cooperatives Launches EVConnectNC, Powered by WeaveGrid, to Maximize Charging During Lower Demand and Power Cost Periods",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.weavegrid.com/news/north-carolinas-electric-cooperatives-launches-evconnectnc-powered-by-weavegrid-to-maximize-charging-during-lower-demand-and-power-cost-periods"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "New PG&E and GM Energy Bundle Makes Home EV Charging Easier and More Affordable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/new-pg-e-and-gm-energy-bundle-makes-home-ev-charging-easier-and-more-affordable"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid Achieves 2030.5 CSIP Certification, Strengthening Our DISCO Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-achieves-2030-5-csip-certification-strengthening-our-disco-platform"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid and ecobee Partner to Bring Smart Thermostats Into Utility Grid Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-and-ecobee-partner-to-bring-smart-thermostats-into-utility-grid-programs"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid Joins Efficiency Maine's Small Battery Program to Bring Grid Orchestration to Batteries in Maine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/efficiency-maine-small-battery-program-launch"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid and Trane Partner to Bring Connected HVAC Into Utility Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-and-trane-partner-to-bring-connected-hvac-into-utility-programs"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "WeaveGrid Renews SOC 2 Compliance Across All Five Trust Service Criteria",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.weavegrid.com/news/weavegrid-renews-soc-2-compliance-across-all-five-trust-service-criteria"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "WeaveGrid provides a DERMS platform called DISCO that gives utilities visibility and pinpoint control of local grid capacity wherever constraints hit. The software sends individualized signals to EVs, home batteries, and other flexible loads to align electric loads with network capacity. WeaveGrid operates distribution optimization programs that are meant to be cost-effective and support load growth on existing infrastructure.",
+   "WeaveGrid describes itself as an ecosystem enabler that helps utilities manage rapid load growth without overbuilding the grid. The company takes a grid-first approach to help utilities manage growth, improve the customer experience, and avoid unnecessary infrastructure upgrades."
+  ],
+  "quote": {
+   "text": "DISCO aligns electric loads with network capacity from the bottom up.",
+   "url": "https://www.weavegrid.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.weavegrid.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.weavegrid.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.weavegrid.com/"
+   ],
+   [
+    "https://www.weavegrid.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "news": [
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Digital Global Systems and Revells Announce Strategic Partnership to Bring DGS CLEARSITE\u2122 and Revells Private 5G to Industry 4.0 Customers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/digital-global-systems-and-revells-announce-strategic-partnership-to-bring-dgs-clearsite-and-revells-private-5g-to-industry-4-0-customers/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DGS and Infosim\u00ae Announce First Production-Validated Integration of RF Awareness and Enterprise Network Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/dgs-and-infosim-announce-first-production-validated-integration-of-rf-awareness-and-enterprise-network-management/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DGS Hosts African Leaders Forum to Advance Digital Economies and Internal Capacity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/dgs-hosts-african-leaders-forum-to-advance-digital-economies-and-internal-capacity/"
+  },
+  {
+   "date": "2026-04-06",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DGS Joins Global CSP and Technology Leaders in TM Forum Catalyst \u201cLiving Networks \u2013 Phase III\u201d at DTW Ignite 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/dgs-joins-global-csp-and-technology-leaders-in-tm-forum-catalyst-living-networks-phase-iii-at-dtw-ignite-2026/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Digital Global Systems Open Letter: Why Edge RF Awareness Is Essential for the M2M Era",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/digital-global-systems-open-letter-why-edge-rf-awareness-is-essential-for-the-m2m-era/"
+  },
+  {
+   "date": "2026-03-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Digital Global Systems Calls for Persistent RF Awareness as Spectrum Becomes Decisive in Modern Conflict",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/digital-global-systems-calls-for-persistent-rf-awareness-as-spectrum-becomes-decisive-in-modern-conflict/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "CTIA Recon Analytics Report Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/ctia-recon-analytics-report-response/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Shaping the Future of Wireless Networks With Technology Designed for Radio Frequency Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/shaping-the-future-of-wireless-networks-with-technology-designed-for-radio-frequency-infrastructure/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "DGS Supports Spectrum Sharing in the Biden-Harris National Spectrum Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/dgs-supports-spectrum-sharing-national-spectrum-strategy/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "MWC 2024: Wireless Spectrum Should Be For Everyone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/mwc-2024-wireless-spectrum-should-be-for-everyone/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Digital Global Systems (DGS) Calls Big Wireless\u2019 Attempt To Monopolize Spectrum In Future Auctions Self-Serving",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/digital-global-systems-calls-big-wireless-attempt-to-monopolize-spectrum-in-future-auctions-self-serving/"
+  },
+  {
+   "date": "2026-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Don\u2019t Be Confused About \u201cDynamic Spectrum Sharing\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.digitalglobalsystems.com/dont-be-confused-about-dynamic-spectrum-sharing/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Digital Global Systems develops AI-driven RF awareness and spectrum optimization technology, sold under the CLEARSITE name, that gives continuous visibility into radio frequency activity across a facility or network. CLEARSITE detects, classifies and geolocates interference, correlates RF conditions with network performance, and flags rogue transmitters or jamming attempts. It is built for telecom carriers, enterprises running private wireless networks, government and defense organizations, public safety agencies, transportation hubs and smart city programs.",
+   "The company's second product, CLEARSKY, is an RF sensing and alerting platform aimed at detecting drones, jammers and covert communications around facilities. It identifies drone control and video links, locates jamming or spoofing sources, and detects unauthorized cellular devices in restricted areas. CLEARSKY is deployed at commercial airports, seaports, border and coastal sites, correctional facilities, and government and defense installations."
+  ],
+  "quote": {
+   "text": "CLEARSITE\u2122 operates where interference actually originates \u2014 the physical layer.",
+   "url": "https://www.digitalglobalsystems.com/solutions/clearsite/"
+  },
+  "sources": [
+   {
+    "url": "https://www.digitalglobalsystems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/clearsite/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/clearsky/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.digitalglobalsystems.com/solutions/clearsite/"
+   ],
+   [
+    "https://www.digitalglobalsystems.com/solutions/clearsky/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

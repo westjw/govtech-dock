@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Lightspeed Customers are Handling Google\u2019s AI in Search",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/how-lightspeed-customers-are-handling-googles-ai-in-search/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Martyn\u2019s Law: What Schools Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/martyns-law-what-schools-need-to-know/"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "AI Reality Check: Five Lessons from Dublin Unified\u2019s CTO on K-12 AI Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/ai-reality-check-five-lessons-from-dublin-unifieds-cto-on-k-12-ai-policy/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How Schools Can Encourage Students to Use Anonymous Reporting Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/how-schools-can-encourage-students-to-use-anonymous-reporting-tools/"
+  },
+  {
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lightspeedsystems.com/blog/youtube-policy-for-schools/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How to Block Google\u2019s AI Overview and AI Mode for Students",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/block-google-ai-overview-ai-mode-students/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-01",
-   "headline": "Empower Parents with Visibility and Home Controls: How Districts Build Trust and Transparency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/empower-parents-with-visibility-and-home-controls-how-districts-build-trust-and-transparency/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Multi-OS MDM for K-12: One Console for Every School Device",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/multi-os-mdm-for-k-12-one-console-for-every-school-device/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "How Schools Can Monitor and Limit Student Screen Time",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/how-schools-can-monitor-and-limit-student-screen-time/"
   }
  ],
  "profile": {

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VUEWorks is a web-enabled, GIS-integrated asset management solution built to track asset conditions, reduce failures, and manage infrastructure budgets. The platform supports the full asset lifecycle, including capital budget forecasting, work order management, condition tracking, and resource management for labor, equipment and inventory. It unifies horizontal, vertical and fleet assets into one registry with native Esri GIS integration.",
+   "The tool is designed to support DOT workflows and regulatory requirements across inventory tracking and long-term capital planning. AtkinsRealis also provides implementation services including data migration, training, and ongoing support as part of adopting the VUEWorks platform."
+  ],
+  "quote": {
+   "text": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control.",
+   "url": "https://vueworks.com/solutions/vueworks-overview"
+  },
+  "sources": [
+   {
+    "url": "https://vueworks.com/home",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vueworks.com/solutions/vueworks-overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vueworks.com/solutions/implementation-services",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vueworks.com/solutions/vueworks-transportation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vueworks.com/solutions/vueworks-overview"
+   ],
+   [
+    "https://vueworks.com/solutions/vueworks-transportation",
+    "https://vueworks.com/solutions/implementation-services"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

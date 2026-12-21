@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "911 Systems sells a unified public-safety software platform that brings together dispatch, response, records, administration, communications, and analytics. The platform is configured differently for different missions, including law enforcement, fire and rescue, EMS, emergency communications, and jails and corrections. It also supports multi-agency and regional operations, connecting agencies and jurisdictions while preserving each organization's own workflows and permissions.",
+   "For law enforcement, the platform covers dispatch, field response, records, investigations, arrest-to-booking handoff, administration, and analytics in one configurable system. For fire and rescue, it coordinates dispatch, field response, command, reporting, personnel, equipment, certifications, and analytics from the same configurable platform. The company also offers an optional AI capability to assist with call understanding, transcription, report drafting, summaries, and review while keeping personnel in control."
+  ],
+  "quote": {
+   "text": "AI where it helps. Human control where it matters.",
+   "url": "https://www.911systems.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.911systems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.911systems.com/company",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.911systems.com/solutions/law-enforcement",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.911systems.com/solutions/fire-rescue",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.911systems.com/"
+   ],
+   [
+    "https://www.911systems.com/solutions/law-enforcement",
+    "https://www.911systems.com/solutions/fire-rescue",
+    "https://www.911systems.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

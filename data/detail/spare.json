@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Milwaukee County Transit System Introduces New Digital Booking and Real-Time Ride Tracking for Transit Plus riders",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://spare.com/press-releases/milwaukee-county-transit-system-introduces-new-digital-booking-and-real-time-ride-tracking-for-transit-plus-riders"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-02",
+   "headline": "BC Transit handyDART Riders Across the Regional District of Nanaimo Get New Digital Booking with Spare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://spare.com/press-releases/bc-transit-handydart-riders-across-the-regional-district-of-nanaimo-get-new-digital-booking-with-spare"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "card-date",
+   "first_seen": "2026-11-26",
+   "headline": "Spare Technology Launches in Prince George, Bringing New Digital Booking Options to BC Transit handyDART Riders",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://spare.com/press-releases/spare-technology-launches-in-prince-george-bringing-new-digital-booking-options-to-bc-transit-handydart-riders"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "card-date",
    "first_seen": "2026-11-05",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://spare.com/press-releases/spare-partners-with-citemobil-to-modernize-paratransit-operations-in-western-ile-de-france"
-  },
-  {
-   "date": "2026-01-07",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "BC Transit Partners with Vancouver-Based Spare to Modernize handyDART Transportation Across 29 B.C. Communities",
-   "kind": "contract",
-   "kind_rule": "Transit Partners with",
-   "url": "https://spare.com/press-releases/bc-transit-partners-with-vancouver-based-spare-to-modernize-handydart-transportation-across-29-b-c-communities"
-  },
-  {
-   "date": "2026-01-02",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "TransLink Selects Vancouver-Based Spare to Modernize HandyDART Across Metro Vancouver",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://spare.com/press-releases/translink-selects-vancouver-based-spare-to-modernize-handydart-across-metro-vancouver"
-  },
-  {
-   "date": "2025-12-16",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Spare and VoTran Modernize Paratransit Across Volusia County to Give Riders Reliable Transportation and Independence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://spare.com/press-releases/spare-and-votran-modernize-paratransit-across-volusia-county-to-give-riders-reliable-transportation-and-independence"
   }
  ],
  "profile": {

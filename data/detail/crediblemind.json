@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Health Plans are Proving the Value of Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/how-health-plans-are-proving-the-value-of-behavioral-health/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Closing the Gap: A Practical Framework for Precision Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/closing-the-gap-a-practical-framework-for-precision-behavioral-health/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Behavioral Health as a Total Cost of Care Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/behavioral-health-as-a-total-cost-of-care-strategy-2/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Prevention is the Plan: How Communities are Rethinking Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/prevention-is-the-plan-how-communities-are-rethinking-behavioral-health/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "One System for Community Mental Health: Lessons from a NACCHO Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/one-system-for-community-mental-health-lessons-from-a-naccho-webinar/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Precision Behavioral Health: A Webinar on AI-Powered Orchestration for Whole-Person Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crediblemind.com/precision-behavioral-health-ai-powered-orchestration-for-whole-person-health-webinar/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CredibleMind partners with health plans, health systems, employers, and communities to break down the barriers of stigma, navigation, and cost that keep people from mental health care. Its platform blends evidence-based self-care, early intervention, and screening-based navigation into one integrated experience.",

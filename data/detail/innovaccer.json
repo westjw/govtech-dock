@@ -1,34 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "MDX Hawai\u2019i Selects Innovaccer to Unify Population Health Across Hawai\u2019i's Provider Network",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://innovaccer.com/news/mdx-hawai-i-selects-innovaccer-to-unify-population-health-across-hawai-i-s-provider-network"
+   "first_seen": "2026-12-10",
+   "headline": "Innovaccer Launches Rasd to Cut GCC Hospital Reporting From Weeks to Hours and End Manual Paperwork",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://innovaccer.com/news/innovaccer-launches-rasd-to-cut-gcc-hospital-reporting-from-weeks-to-hours-and-end-manual-paperwork"
   },
   {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "NAACOS and Innovaccer Research Finds Health Care Leaders Are Shifting Tech Strategy to Adjust to CMS\u2019 ACCESS Model",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://innovaccer.com/news/naacos-and-innovaccer-research-finds-health-care-leaders-are-shifting-tech-strategy-to-adjust-to-cms-access-model"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Former Allscripts CEO Paul M. Black Joins Innovaccer Board of Directors",
-   "kind": "leadership",
-   "kind_rule": "Board of Directors",
-   "url": "https://innovaccer.com/news/former-allscripts-ceo-paul-m-black-joins-innovaccer-board-of-directors"
-  },
-  {
-   "date": "2026-10-14",
+   "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
    "headline": "By 2030, Health Systems That Moved First on AI Will Do Three Times the Work With the Same People, New Innovaccer-CHIME Survey Finds",
@@ -37,22 +19,40 @@
    "url": "https://innovaccer.com/news/by-2030-health-systems-that-moved-first-on-ai-will-do-three-times-the-work-with-the-same-people-new-innovaccer-chime-survey-finds"
   },
   {
-   "date": "2026-10-05",
+   "date": "2026-11-11",
    "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Innovaccer Co-Founders Abhinav Shashank and Sandeep Gupta Named to Becker's \"Rising Stars: Healthcare Leaders Under 40\" for 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://innovaccer.com/news/innovaccer-co-founders-abhinav-shashank-and-sandeep-gupta-named-to-becker-s-rising-stars-healthcare-leaders-under-40-for-2026-copy"
+   "first_seen": "2026-10-27",
+   "headline": "MDX Hawai\u2019i Selects Innovaccer to Unify Population Health Across Hawai\u2019i's Provider Network",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://innovaccer.com/news/mdx-hawai-i-selects-innovaccer-to-unify-population-health-across-hawai-i-s-provider-network"
   },
   {
-   "date": "2026-10-01",
-   "date_source": "index-text",
+   "date": "2026-10-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-21",
+   "headline": "NAACOS and Innovaccer Research Finds Health Care Leaders Are Shifting Tech Strategy to Adjust to CMS\u2019 ACCESS Model",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://innovaccer.com/news/naacos-and-innovaccer-research-finds-health-care-leaders-are-shifting-tech-strategy-to-adjust-to-cms-access-model"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Innovaccer CEO Abhinav Shashank Named Entrepreneur of the Year (Innovation in Technology) at Entrepreneur India 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://innovaccer.com/news/innovaccer-ceo-abhinav-shashank-named-entrepreneur-of-the-year-innovation-in-technology-at-entrepreneur-india-2026"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-21",
+   "headline": "Former Allscripts CEO Paul M. Black Joins Innovaccer Board of Directors",
+   "kind": "leadership",
+   "kind_rule": "Board of Directors",
+   "url": "https://innovaccer.com/news/former-allscripts-ceo-paul-m-black-joins-innovaccer-board-of-directors"
   },
   {
    "date": "2026-10-01",
@@ -62,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://innovaccer.com/news/innovaccer-s-flow-earns-96-2-klas-score-nearly-14-points-above-the-market-average-in-ambulatory-rcm-services"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-21",
+   "headline": "Innovaccer Co-Founders Abhinav Shashank and Sandeep Gupta Named to Becker's \"Rising Stars: Healthcare Leaders Under 40\" for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://innovaccer.com/news/innovaccer-co-founders-abhinav-shashank-and-sandeep-gupta-named-to-becker-s-rising-stars-healthcare-leaders-under-40-for-2026-copy"
   },
   {
    "date": "2026-09-22",
@@ -99,5 +108,40 @@
    "kind_rule": null,
    "url": "https://innovaccer.com/gravity/resources/stories/ai-co-pilot-vs-autonomous-agent-why-the-framing-determines-the-roi"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Innovaccer sells an integrated healthcare platform that combines data, insights, and AI agents across clinical and administrative workflows. The platform includes agents for prior authorization, coding and documentation, care management, scheduling, and gap closure for quality and risk programs. The company positions its work around value-based care contracts, from full risk to fee-for-service arrangements.",
+   "Innovaccer works with healthcare organizations to supercharge their existing software with data intelligence and connected digital experiences. Its case studies describe engagements with accountable care organizations seeking to embed quality reminders and close documentation gaps across many electronic medical record systems. The case-study page also lists Public Sector among the industries Innovaccer serves alongside Provider, Payer, and Life Sciences."
+  ],
+  "quote": {
+   "text": "One integrated platform that puts data, insights, and AI agents to work across every clinical and administrative workflow.",
+   "url": "https://innovaccer.com/"
+  },
+  "sources": [
+   {
+    "url": "https://innovaccer.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://innovaccer.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://innovaccer.com/"
+   ],
+   [
+    "https://innovaccer.com/about",
+    "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

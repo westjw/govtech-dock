@@ -1,0 +1,74 @@
+[
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "Advanced Roadway Mfg, Inc.",
+  "verdict": "supplier",
+  "why": "A roadway equipment manufacturer ('Mfg') at the public works expo. Equipment maker, not software.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "American Public Works Association",
+  "verdict": "not_a_company",
+  "why": "APWA is the organizing association of PWX. This is its own booth.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "D&H Equipment, Ltd.",
+  "verdict": "supplier",
+  "why": "Equipment dealer at the public works expo. Sells hardware/equipment, not software.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "EYERIDE.IO",
+  "verdict": "vendor",
+  "why": "Fleet video telematics and driver-monitoring platform (eyeride.io). Already on the board as EYERIDE.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "Kruvex",
+  "verdict": "vendor",
+  "why": "Site kruvex.com: crew routing and job-management software and app for utility contractors and municipal water/gas departments.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "Pro-Pipe",
+  "verdict": "supplier",
+  "why": "Pipeline cleaning, inspection and rehab contractor. Field services, not a tech product.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "SCHAEFER PLASTICS NORTH AMERICA",
+  "verdict": "supplier",
+  "why": "Makes waste carts and containers. An earlier SWANA read also said supplier.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_PWX_2026.json",
+  "event": "PWX 2026",
+  "name": "Sweats Mechtech Solutions",
+  "verdict": "unsure",
+  "why": "No website on the floor list, and the guessed sweatsmechtech.com returned an empty page. The name suggests mechanical/equipment services, but what it sells is unconfirmed.",
+  "by": "agent:conf-scrub-2026-12-16-blocked16",
+  "on": "2026-12-16"
+ }
+]

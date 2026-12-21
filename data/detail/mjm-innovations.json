@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-09-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Fairfax County TOPS Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/fairfax-county-tops-program/"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Harris County RIDES: Building Independence Through Coordinated Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/harris-county-rides-building-independence-through-coordinated-mobility/"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Keeping Airport Ground Transportation Moving Through a High-Stakes Relocation Just-in-time support that preserved revenue tracking when a relocation timeline changed At a glance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/keeping-airport-ground-transportation-moving-through-a-high-stakes/"
+  },
+  {
+   "date": "2020-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Robert Turner Takes the Helm at MJM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/welcome-to-the-team/"
+  },
+  {
+   "date": "2019-01-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TAM Recognizes MJM Innovations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/tam-recognizes-mjm-innovations/"
+  },
+  {
+   "date": "2018-12-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CASE STUDY: East Baton Rouge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/case-study-east-baton-rouge/"
+  },
+  {
+   "date": "2018-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CASE STUDY: San Antonio Department of Humans Resources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/case-study-san-antonio-department-humans-resources/"
+  },
+  {
+   "date": "2018-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Are Paratransit Services Going to Help Rescue the Taxi?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/paratransit-services-going-help-rescue-taxi/"
+  },
+  {
+   "date": "2018-08-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Convenience Over Care in the Senior Transportation Market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/senior-care-transportation/"
+  },
+  {
+   "date": "2018-08-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ride On Demand Services are Getting a Lyft",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://mjminnovations.com/ride-demand-services-getting-lyft/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MJM Innovations sells software products and outsourced management services for transportation and aging services programs, described on its home page as Electronic Transaction Management. The home page states that these products and services improve efficiencies for government and corporate programs, transportation providers, aging services and senior centers.",

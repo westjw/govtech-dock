@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "6 Common School Visitor Challenges and How to Handle Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/blog/handling-6-common-school-visitor-issues-and-conflicts/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Raptor Report: Student Behavior Is the Top Reason School Staff Use Team Assist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/news/student-behavior-is-the-top-reason-school-staff-use-team-assist/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "School Safety in Action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/school-safety-alert-data/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Key Strategies for K-12 Parent-Student Reunification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/blog/key-strategies-for-k-12-parent-student-reunification/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Raptor Alert Integrates with Brivo to Help Secure Schools by Linking Emergency Response and Door Control",
+   "kind": "product",
+   "kind_rule": "Integrates with",
+   "url": "https://raptortech.com/resources/news/raptor-alert-integrates-with-brivo-to-help-secure-schools/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Raptor Launches Three Platform Tiers to Help Schools Keep Their Safety Goals on Track as Budgets Tighten",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://raptortech.com/resources/news/raptor-launches-three-platform-tiers-to-help-schools-keep-their-safety-goals-on-track-as-budgets-tighten/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Rethinking How Schools Manage Student Movement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/blog/chaos-to-clarity-rethinking-how-schools-manage-student-movement/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://raptortech.com/resources/blog/online-grooming-and-radicalization/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-10-27",
-   "headline": "Digital Hall Passes: A Better Approach to Hall and Bathroom Pass Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/why-schools-need-a-smarter-approach-to-hall-and-bathroom-pass-management/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Private School Unifies Visitor, Volunteer, and Emergency Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/st-agnes-academy-raptor-case-study/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-15",
-   "headline": "Bullying Prevention in Schools: Challenges and Opportunities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/bullying-prevention-in-schools-challenges-and-opportunities/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-14",
-   "headline": "18 Proven Strategies for Combatting School Vandalism on Halloween (and Year-Round)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/proven-strategies-for-combatting-school-vandalism-on-halloween-and-year-round/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "Are Your Substitute Teachers Prepared for Campus Emergencies?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/empower-substitute-teachers-to-keep-students-safe/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Why Traditional Hall Passes Aren\u2019t Suited for Students With IEPs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/hall-passes-for-ieps/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Great Bend Public Schools USD 428 Improves Campus Security with Raptor VisitorSafe\u2122",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/news/usd-428-implements-raptor-visitorsafe/"
   }
  ],
  "profile": {

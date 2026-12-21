@@ -1,0 +1,152 @@
+{
+ "news": [
+  {
+   "date": "2026-10-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Volunteer Fire Departments Can Do More With a Tight Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/how-volunteer-fire-departments-can-do-more-with-a-tight-budget"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "All-in-One Fire Department Software: What It Is and How to Choose the Right Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/all-in-one-fire-department-software-what-it-is-and-how-to-choose-the-right-platform"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is Pre-Arrival Information?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/what-is-pre-arrival-information"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Fire Department Situational Awareness: Building a Clear Operational Picture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/fire-department-situational-awareness-building-a-clear-operational-picture"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Is a Fire Truck Check? A Simple Explainer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/what-is-a-fire-truck-check-a-simple-explainer"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NFPA 1911 Inspection Checklist: What the Standard Requires (Now NFPA 1910)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/nfpa-1911-inspection-checklist-what-the-standard-requires-now-nfpa-1910"
+  },
+  {
+   "date": "2026-06-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Free Fire Department Software for Small Departments: What to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/free-fire-department-software-for-small-departments-what-to-know"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Paper vs Digital Truck Checks: An Honest Comparison",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/paper-vs-digital-truck-checks-an-honest-comparison"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Statistics That Actually Help You Run the Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/statistics-that-actually-help-you-run-the-department"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Release Notes: Statistics, NERIS, and Reliability Updates",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://astral8.io/resources/release-notes-statistics-neris-and-reliability-updates"
+  },
+  {
+   "date": "2026-05-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Crew Messages: Fast Fire Department Communication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/crew-messages-fast-fire-department-communication"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Built With Departments, One Idea at a Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/built-with-departments-one-idea-at-a-time"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Astral8 is an operational platform for fire departments that connects incidents, personnel, equipment, and response activity into one system. The platform includes digital checklists for apparatus checks and daily station routines, replacing paper-based tracking. It also covers equipment and inventory management, tracking gear such as SCBA and medical kits across stations and apparatus.",
+   "The system is built specifically for fire service workflows rather than adapted from general office software. It is designed to serve both volunteer and career fire departments without requiring extensive training."
+  ],
+  "quote": {
+   "text": "Operational Intelligence for Emergency Response",
+   "url": "https://astral8.io"
+  },
+  "sources": [
+   {
+    "url": "https://astral8.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/checklists",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/equipment-inventory",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/tasks-issues",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://astral8.io",
+    "https://astral8.io/product/checklists",
+    "https://astral8.io/product/equipment-inventory"
+   ],
+   [
+    "https://astral8.io/product/checklists"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

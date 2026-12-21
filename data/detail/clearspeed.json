@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Top Public Sector Leaders to Watch in 2027: Clearspeed's Matt Jones",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clearspeed.com/news/insurancetodayageas"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-01",
+   "headline": "Ageas UK Introduces Clearspeed Technology Across Motor and Household Claims",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.clearspeed.com/news/ageasUK"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "card-date",
+   "first_seen": "2026-11-30",
+   "headline": "Clearspeed Executives Reveal 2027 Fintech Predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clearspeed.com/news/ffnewsnov"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "card-date",
    "first_seen": "2026-11-16",
@@ -80,33 +107,36 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearspeed.com/news/insurance-nerds-"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "card-date",
-   "first_seen": "2026-10-22",
-   "headline": "Clearspeed's Alex Martin on Insurance Nerds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearspeed.com/news/insurance-nerds-profiles-in-risk"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "card-date",
-   "first_seen": "2026-10-22",
-   "headline": "What I Wish I Knew While Leading Insurance Carriers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearspeed.com/news/carrier-management"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "card-date",
-   "first_seen": "2026-10-22",
-   "headline": "Could voice-based risk assessments be the answer?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearspeed.com/news/claims-media"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Clearspeed sells a voice-analysis screening tool that asks a short set of yes-or-no questions and returns a risk indicator used to flag potential fraud or risk in a decision process. The output is a minimal or elevated risk signal delivered into the Clearspeed app or into existing systems so that teams can focus attention on the few cases that warrant it.",
+   "Clearspeed also screens for fraud across the insurance policy lifecycle, from application to claim. It extends the same screening to financial fraud at the point of contact rather than relying only on past-pattern detection. The company also applies the screening to sports integrity, checking athletes, officials, and staff for substance use, illegal betting, and match-fixing risk."
+  ],
+  "quote": {
+   "text": "Clearspeed is how organizations extend trust at scale, from the balance sheet to the battlefield",
+   "url": "https://www.clearspeed.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.clearspeed.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.clearspeed.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.clearspeed.com/"
+   ],
+   [
+    "https://www.clearspeed.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

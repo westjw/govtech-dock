@@ -5,20 +5,26 @@
  * under the "signin" policy (scripts/csp.py), which allows no script and
  * lets a form post only to this site. Every page here is noindex, no-store
  * and no-referrer, and names nothing about the board.
+ *
+ * THE BOT CHECK (functions/_turnstile.js) is the one exception to "no
+ * script": once both of its values are set, the email form carries its
+ * widget and Cloudflare's script, and the page sends that module's REFERRER.
+ * Off, every page here is exactly what it was.
  */
 import { NAME } from "./_brand.js";
-import { G_MARK, GOOGLE } from "./_gate.js";
+import { G_MARK, GOOGLE, BOARDS_OPEN } from "./_gate.js";
 import { CARD_CSS, FORM_CSS, THEME_HTML, switchSlot, emailForm, esc, themeOf, themeSwitch } from "./_card.js";
 import { LINK_MINUTES, SESSION_DAYS, unseal, ours, PENDING } from "./_session.js";
+import { widget, DARK, LIGHT, REFERRER as CHECKED_REFERRER } from "./_turnstile.js";
 
 export { esc };
 
-function doc(title, inner, google, here = "") {
+function doc(title, inner, google, here = "", referrer = REFERRER) {
   return `<!doctype html>
 ${THEME_HTML}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="same-origin">
+<meta name="referrer" content="${referrer}">
 <title>${esc(title)} &middot; ${esc(NAME)}</title>
 <link rel="icon" href="/assets/mascot/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&amp;display=swap">
@@ -42,7 +48,8 @@ export function themed(html, request) {
   const theme = themeOf(request);
   const url = new URL(request.url);
   let out = String(html);
-  if (theme === "light") out = out.replace(THEME_HTML, '<html lang="en" data-theme="light">');
+  // the bot check's widget, when the form carries one, in the same theme
+  if (theme === "light") out = out.replace(THEME_HTML, '<html lang="en" data-theme="light">').replace(DARK, LIGHT);
   return out.replace(/<!--sj-theme-switch(?::([A-Za-z0-9%._~!*'()-]*))?-->/, (_m, named) => {
     let here = request.method === "GET" || request.method === "HEAD" ? url.pathname + url.search : "/signin";
     if (named) { try { here = decodeURIComponent(named); } catch { /* keep the default */ } }
@@ -58,9 +65,9 @@ export function themed(html, request) {
 export const REFERRER = "same-origin";
 
 /* headers: [[name, value], ...], so a page can set more than one cookie */
-export function respond(status, html, headers = []) {
+export function respond(status, html, headers = [], referrer = REFERRER) {
   const h = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": "no-store",
-    "x-robots-tag": "noindex", "referrer-policy": REFERRER });
+    "x-robots-tag": "noindex", "referrer-policy": referrer });
   for (const [k, v] of headers) h.append(k, v);
   return new Response(html, { status, headers: h });
 }
@@ -82,19 +89,24 @@ export async function backToSignin({ request, env }) {
 const note = (s) => (s ? `<p class="note" role="alert">${esc(s)}</p>` : "");
 const again = (to) => `/signin?to=${encodeURIComponent(to || "/")}`;
 
-/* The sign-in page: Google (when it is on), then an address. */
-export function signinForm(to, { email = "", message = "", status = 200, google = GOOGLE, headers = [] } = {}) {
+/* The sign-in page: Google (when it is on), then an address. `turnstile` is
+ * the bot check's site key (functions/_turnstile.js siteKey(env)): "" while
+ * it is off, and then the page is exactly what it was. */
+export function signinForm(to, { email = "", message = "", status = 200, google = GOOGLE, headers = [],
+                                 turnstile = "" } = {}) {
+  const referrer = turnstile ? CHECKED_REFERRER : REFERRER;
   const inner = `<h1>Sign in</h1>
 <p>Free, and no password.</p>
 ${note(message)}
 <div class="acts">
 ${google ? `<a class="btn btn-g" href="/signin/google?to=${esc(encodeURIComponent(to))}">${G_MARK}Continue with Google</a>
 <p class="or">or with your email</p>` : ""}
-${emailForm(to, email)}
+${emailForm(to, email, widget(turnstile))}
 </div>
 <p class="next">We email you a link and a code. There is no account to make and nothing to remember: the sign-in is kept on this device for ${SESSION_DAYS} days.</p>
 <a class="about" href="/">What is ${esc(NAME)}?</a>`;
-  return respond(status, doc("Sign in", inner, google, `/signin?to=${encodeURIComponent(to)}`), headers);
+  return respond(status, doc("Sign in", inner, google, `/signin?to=${encodeURIComponent(to)}`, referrer),
+    headers, referrer);
 }
 
 /* After the email has gone: where it went, and the code box. */
@@ -145,9 +157,16 @@ export function signedOutPage(headers = []) {
   return respond(200, doc("Signed out", inner, false), headers);
 }
 
+/* What signing out costs follows the launch switch (_gate.js BOARDS_OPEN,
+ * 2026-12-14): while the boards are for members it is the boards; once they
+ * are open to read it is what a sign-in still adds. */
+export const SIGNOUT_LINE = BOARDS_OPEN
+  ? "The boards stay open to read. This device will need a new sign-in for your saved roles and job alerts."
+  : "This device will need a new sign-in to see the boards.";
+
 export function signoutPage() {
   const inner = `<h1>Sign out?</h1>
-<p>This device will need a new sign-in to see the boards.</p>
+<p>${esc(SIGNOUT_LINE)}</p>
 <div class="acts"><form method="post" action="/signin/out"><button class="btn" type="submit">Sign out</button></form>
 <a class="about" href="/">Stay signed in</a></div>`;
   return respond(200, doc("Sign out", inner, false));

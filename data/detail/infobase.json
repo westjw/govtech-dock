@@ -108,5 +108,46 @@
    "kind_rule": null,
    "url": "https://infobase.com/news/careereco-announces-two-new-features-for-virtual-recruiting/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Infobase provides information literacy solutions with content and tools for learners, educators, and organizations. The company's offerings are organized around featured solutions presented on its site, including Vault, which employers partner with. Vault Law also produces rankings of law firms, covering best midsize firms by region and best law firms to work for.",
+   "Prospective customers filling out the demo request form are asked to identify as Higher Education, K-12 School, Public Library, Employers, or Other. The company also reaches public library patrons through streaming content, as referenced in a post about public library streaming activity. Infobase also launched an initiative aimed at supporting student learning amid funding cuts in Texas."
+  ],
+  "quote": {
+   "text": "is a leading information literacy solutions provider that empowers learners, educators, and organizations with trusted content and tools",
+   "url": "https://www.infobase.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.infobase.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.infobase.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://infobase.com/about/team/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.infobase.com/about/news/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.infobase.com/about/",
+    "https://www.infobase.com",
+    "https://www.infobase.com/about/news/"
+   ],
+   [
+    "https://www.infobase.com",
+    "https://www.infobase.com/about/news/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

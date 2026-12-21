@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VitalSense Technologies offers two monitoring solutions on one platform for tracking vital signs. The wristbands provide real-time heart rate monitoring without recharging, using radio frequency rather than WiFi or bluetooth, and are designed to be tamper resistant. The VitalWatch NonContact system uses radar and a vital sign detection algorithm to detect heart rate, breathing, and behavior without requiring a wearable, and is built for single-person cells.",
+   "Both products integrate into the G UARD 1 platform where staff can monitor for alerts. The company states the products are built for corrections and healthcare environments, with availability coming in 2026. The site also lists tracking use across multiple industries including behavioral health units."
+  ],
+  "quote": {
+   "text": "The Vital Signs Experts.",
+   "url": "https://vitalsensetechnologies.com"
+  },
+  "sources": [
+   {
+    "url": "https://vitalsensetechnologies.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vitalsensetechnologies.com"
+   ],
+   [
+    "https://vitalsensetechnologies.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

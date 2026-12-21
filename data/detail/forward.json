@@ -9,5 +9,45 @@
    "kind_rule": null,
    "url": "https://www.forwardplatform.com/post/hr1-in-plain-language-what-state-county-and-city-leaders-need-to-know-now"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "FORWARD sells a platform for administering government and nonprofit assistance programs, covering resident access, intake, eligibility, payments, case management, and outcome reporting. The platform includes FORWARD Ally, an AI navigation tool that helps residents find and understand programs in plain language without collecting personal data.",
+   "Customers include state and local governments as well as nonprofits and philanthropic funders running relief, housing, workforce, and economic development programs. The homepage lists specific government entities that use the platform, including states, cities, and counties across the country. Security and compliance features such as HIPAA, SOC 2 Type 2, and CCPA compliance are built for organizations handling sensitive resident and client information."
+  ],
+  "quote": {
+   "text": "FORWARD is purpose-built for governments and nonprofits that administer economic mobility programs",
+   "url": "https://www.forwardplatform.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.forwardplatform.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.forwardplatform.com/product/ally",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.forwardplatform.com/product/ally-1",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.forwardplatform.com/product/forward-direct",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.forwardplatform.com",
+    "https://www.forwardplatform.com/product/ally"
+   ],
+   [
+    "https://www.forwardplatform.com/product/forward-direct",
+    "https://www.forwardplatform.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

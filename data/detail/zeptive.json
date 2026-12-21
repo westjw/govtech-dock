@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Vape Detection: Where IT and Physical Security Meet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/vape-detection-where-it-and-physical-security-meet"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Why School Safety Requires More Than Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/school-safety-technology"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Beyond the Myths: Where Vape Detectors Fit in a School\u2019s Prevention Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/beyond-the-myths-where-vape-detectors-fit-in-a-school-s-prevention-strategy"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -80,33 +107,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/illegal-sources-of-vape-products"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Are the Signs of Vaping? How to Spot the Hidden Clues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/signs-of-vaping"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Common Vape Detector Workarounds, and Why They Don\u2019t Work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/common-vape-detector-workarounds-and-why-they-don-t-work"
-  },
-  {
-   "date": "2026-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Do Vape Detectors Work?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/how-do-vape-detectors-work"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zeptive develops smart safety sensors, including wired and wireless vape detection and air-quality monitoring systems. The vape detectors are designed to detect vaping by identifying the unique chemicals associated with these activities. The company also offers solutions for real-time detection and monitoring of a range of environmental threats, along with typical air-monitoring capabilities.",
+   "Zeptive sensors are deployed in schools, workplaces, hotels and resorts, libraries, and other public spaces. Systems provide real-time monitoring, immediate notifications, and protection features in workplaces, hospitality, government and transportation settings. Case studies describe the detectors in use at school districts, middle schools, a charter school, a tribal school, and rural school districts."
+  ],
+  "quote": {
+   "text": "Vape detection brings visibility and accountability to a rural tribal boarding school",
+   "url": "https://www.zeptive.com/case-studies"
+  },
+  "sources": [
+   {
+    "url": "https://zeptive.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zeptive.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zeptive.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.zeptive.com/about"
+   ],
+   [
+    "https://zeptive.com",
+    "https://www.zeptive.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

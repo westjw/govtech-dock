@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://www.osetfoundation.org/blog/on-our-nations-247th"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The organization works on publicly accessible, open source election technology intended to rebuild trust in election processes. Its stated goals include results that are auditable, ballots counted as cast, tamper detection, and technology that is open and reviewable. Work is organized into four areas: technology research and development, cybersecurity advisory, technology policy, and the TrustTheVote Project.",
+   "The technology policy focus addresses the need for new legislative initiatives at state and federal levels covering funding and security of voting systems. A technical staff of computer scientists and engineers works on curated code bases and core projects such as ElectOS under the TrustTheVote Project."
+  ],
+  "quote": {
+   "text": "Publicly Accessible. Open Source. Election Technology.",
+   "url": "https://www.osetfoundation.org"
+  },
+  "sources": [
+   {
+    "url": "https://www.osetfoundation.org",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.osetfoundation.org/who-we-are",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.osetfoundation.org"
+   ],
+   [
+    "https://www.osetfoundation.org",
+    "https://www.osetfoundation.org/who-we-are"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

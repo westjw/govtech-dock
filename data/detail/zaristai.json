@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://www.aristai.io/newsroom/news/3c6fb815-c46a-4a26-aacf-04c92c0d8b49"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ZaristAI offers an AI education suite for institutions, educators and students, including an AI teaching assistant that integrates with a school's learning management system. The suite also includes tools to ensure digital accessibility compliance and to evaluate curriculum coverage for academic programs. A separate tool evaluates how course topics align with program goals and surfaces insights for improving curriculum design.",
+   "The flagship AI Tutor product provides students with round-the-clock support on course material and helps faculty by handling repetitive questions. It can be customized to reflect an individual instructor's teaching style and integrates into existing educational platforms without major changes. It also gives educators data on student performance and common areas of difficulty drawn from student queries."
+  ],
+  "quote": {
+   "text": "A scalable, cost-effective solution ensuring WCAG 2.2 compliance across digital content with real-time automated detection and remediation.",
+   "url": "https://www.aristai.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.aristai.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aristai.io/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aristai.io/product/tutor",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aristai.io"
+   ],
+   [
+    "https://www.aristai.io/product/tutor"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

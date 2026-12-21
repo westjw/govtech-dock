@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2024-10-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Explore ePermitHub Solutions at the SFBOA Technology Demo Day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/epermithub-sfboa-technology-demo-day-2024/"
+  },
+  {
+   "date": "2024-10-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ePermitHub Exhibits at the 2024 International Code Council Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/epermithub-2024-icc-conference/"
+  },
+  {
+   "date": "2024-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Georgia Accela & ePermitHub User Group Meetings Highlights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/georgia-accela-epermithub-user-group-meetings-highlights/"
+  },
+  {
+   "date": "2024-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Advancing Permit Management: Insights from the North Carolina Accela & ePermitHub Meeting in Charlotte",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/insights-from-the-north-carolina-accela-epermithub-in-charlotte/"
+  },
+  {
+   "date": "2024-02-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The ePermitHub version 2.3 for Accela customers will be released in February 2024",
+   "kind": "product",
+   "kind_rule": "version 2",
+   "url": "https://www.epermithub.com/the-epermithub-version-2-3-for-accela-customers-will-be-released-in-february-2024/"
+  },
+  {
+   "date": "2023-06-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ePermitHub at 2023 BOAF Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/epermithub-at-2023-boaf-conference/"
+  },
+  {
+   "date": "2023-05-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Shaping the Future: Highlights from the Georgia/Alabama Regional Digital Plan Room User Group Meeting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.epermithub.com/shaping-the-future-highlights-from-the-georgia-alabama-regional-digital-plan-room-user-group-meeting/"
+  },
+  {
+   "date": "2022-11-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The ePermitHub Digital Plan Room release 2.1 was released",
+   "kind": "product",
+   "kind_rule": "released",
+   "url": "https://www.epermithub.com/the-epermithub-digital-plan-room-release-2-1-was-released/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "ePermitHub sells software for construction permitting and plan review, aimed at cutting the time government agencies and the construction industry spend on permitting. The main product is a web-based digital plan review service for government permitting agencies of all sizes, covering document management from intake to approval and beyond. The Digital Plan Room creates collaborative plan review workflows and is described as reducing turn-around times while checking code compliance.",

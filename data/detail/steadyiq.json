@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Verified and Worth Your Time: SteadyIQ\u2019s Must-Reads for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://steadyiq.com/resources/verified-and-worth-your-time-steadyiqs-must-reads-for-2026"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Steady Amidst the Shifts: New Leaders, New Rules, and the Core Purpose of Human Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://steadyiq.com/resources/steady-amidst-the-shifts"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "near-h1",
    "first_seen": "2026-11-13",

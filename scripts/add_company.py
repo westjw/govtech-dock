@@ -24,6 +24,18 @@ worse than not being added.
 --write appends to data/companies.json after the checks pass. Without it, the
 proposal is printed for review, which is what the public flow uses: an Action
 runs this on an issue submission and opens a pull request.
+
+--review asks first whether the company belongs on SLED JOBS at all: whether
+its own site says it sells to US state and local government or to schools
+(scripts/sled_review.py, one model call, a verdict only on a quote checked
+against the page). A submission is a suggestion, not a claim to own the
+company, so what it is and whether it belongs are read off the company's own
+words, never off the submitter's (owner, 2026-11-24). With no model key the
+review is switched off and every suggestion waits for a person (owner,
+2026-11-25); the ANTHROPIC_API_KEY repository secret turns it on. --gate is
+what the workflow decided before it handed this step the key: only "run"
+lets the review ask (launch, 2026-12-14: the form's and the maintainers'
+issues, under the day's cap).
 """
 from __future__ import annotations
 
@@ -39,8 +51,24 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ats            # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it.
+# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it,
+# and with --review: 4 its own site names only private buyers (the issue is
+# closed), 5 the review could not tell (a person decides, no pull request),
+# and three answers that hold the issue for a person in a sentence of their
+# own: 6 the review is switched off (no model key; owner, 2026-11-25), 7 the
+# site reads as federal-only and 8 as selling only outside the US (owner,
+# 2026-11-25, "No, SLED only": held, never closed on that alone); and two
+# the workflow's gate decides before any key reaches the review (launch,
+# 2026-12-14): 9 the issue did not come from the site's form or a maintainer,
+# 10 today's reviews are used up.
 ALREADY_TRACKED = 3
+NOT_SLED = 4
+NEEDS_PERSON = 5
+REVIEW_OFF = 6
+FEDERAL_ONLY = 7
+ABROAD_ONLY = 8
+NOT_FROM_THE_FORM = 9
+DAY_IS_FULL = 10
 
 DATA = ROOT / "data"
 
@@ -131,16 +159,26 @@ def _why_unreachable(exc: Exception) -> str:
     return f"unreachable: {name}"
 
 
-def fetch(url: str) -> tuple[str, str]:
+def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
     """Return (html, note). Discovery is not monitoring: a WAF that answers 403
     while still sending the whole page is readable for identification purposes,
     and discarding it on status alone loses real companies. zencity.io does
-    exactly this. A short body is a block page and stays discarded."""
+    exactly this. A short body is a block page and stays discarded.
+
+    `hops`, when given, gets every address this fetch asked appended, in
+    order: the last is where it LANDED. A caller that reads the page for what
+    it names has to know whose page that was - a careers address that
+    redirects to one Paylocity posting is no careers page
+    (find_embedded_ats; review of the posting change, 2026-11-23)."""
     import requests
+
+    def one(u):
+        if hops is not None:
+            hops.append(u)
+        return requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
     try:
         # every hop asks robots.txt first (owner's ruling, 2026-10-09)
-        r = ats.follow(url, lambda u: requests.get(
-            u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False))
+        r = ats.follow(url, one)
         # THE SAME PAGE, READ CORRECTLY. ats._get repairs a body served as
         # UTF-8 with no charset header, which requests otherwise reads as
         # Latin-1; this function calls requests directly and so went around
@@ -320,6 +358,53 @@ def board_total(ats_block: dict) -> tuple[int | None, str]:
     zero, and never leave to treat the board as small.
     """
     kind, ref = ats_block.get("type"), ats_block.get("ref")
+    if kind == "phenom":
+        # (the reader reads two keyword searches; the unfiltered search page
+        # states the whole locale board's count of postings: 2026-11-27). Its
+        # words whole, as Eightfold's: they are the door's, and a cut at 70
+        # left the page's address and no reason (blind review of 2026-11-28)
+        try:
+            return ats.phenom_total(ref), "the Phenom site's own totalHits for its unfiltered search"
+        except Exception as exc:
+            return None, str(exc)[:300]
+    if kind == "amazonjobs":
+        # (the reader reads three sales searches of one business; the feed's
+        # own count of the business's roles in the USA is one request for one
+        # row, ats.amazonjobs_total: 2026-11-29). Its words whole, as the
+        # others': they are the door's
+        try:
+            return ats.amazonjobs_total(ref), "amazon.jobs' own count of the business's roles in the USA"
+        except Exception as exc:
+            return None, str(exc)[:300]
+    if kind == "ibmcareers":
+        # (the reader asks one search, IBM's Sales area in the United States;
+        # the unfiltered ask states the whole board's count: 2026-11-29). Its
+        # words whole: they are the door's
+        try:
+            return ats.ibmcareers_total(ref), "IBM's careers search's own total for an unfiltered ask"
+        except Exception as exc:
+            return None, str(exc)[:300]
+    if kind == "eightfold":
+        # AN EIGHTFOLD BOARD STATES ITS COUNT ON ITS LIST'S FIRST PAGE, after its
+        # careers page answered as the ref's own group (ats.eightfold_total):
+        # asked before the read, so a board past the giants line is never
+        # walked page by page and is said as a giant, never as a board that did
+        # not read (blind reviews of 2026-11-27: one counting 900 cost 91
+        # requests before the door skipped it; one counting 1,200 was filed as
+        # unreadable). Inside the door's plan the read takes the same two
+        # answers (ats.eightfold_kept). Its words whole: they are the door's.
+        try:
+            return ats.eightfold_total(ref), "the Eightfold feed's own count (data.count)"
+        except Exception as exc:
+            return None, str(exc)[:300]
+    if kind == "oracle":
+        # (the reader asks the site's sales categories; the unfiltered
+        # answer states the whole site's count of jobs: 2026-11-29). Its words
+        # whole, as Phenom's and Eightfold's: they are the door's
+        try:
+            return ats.oracle_total(ref), "the Oracle Recruiting Cloud site's own count (TotalJobsCount) for an unfiltered search"
+        except Exception as exc:
+            return None, str(exc)[:300]
     if kind != "workday":
         return None, f"nothing here asks a {kind} board how many postings it holds"
     try:
@@ -365,6 +450,18 @@ def main() -> int:
     ap.add_argument("--by", default=None,
                     help='who is adding it: "owner", or "bot:<label>"')
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--review", action="store_true",
+                    help="first ask whether the company's own site says it sells "
+                         "to US state and local government or schools "
+                         "(scripts/sled_review.py); the public form's workflow "
+                         "passes it, the --write pass does not")
+    ap.add_argument("--reviews-today", dest="reviews_today", type=int, default=None,
+                    help="submissions reviewed today, counted by the workflow; "
+                         "over sled_review.MAX_PER_DAY no model is asked")
+    ap.add_argument("--gate", default=None,
+                    help='what add-company.yml decided before this step got the '
+                         'model key: "run", "off", "stranger" or "cap"; anything '
+                         'but "run" reads nothing and asks nothing')
     a = ap.parse_args()
 
     url = a.url if a.url.startswith("http") else "https://" + a.url
@@ -387,6 +484,24 @@ def main() -> int:
         # being broken when the board is simply already right.
         print(f"already tracked: {dupe['name']} ({dupe['id']})")
         return ALREADY_TRACKED
+
+    if a.review:
+        # BEFORE ANYTHING IS PROPOSED, and after the duplicate check, so a
+        # company already on file costs no model call. Only "belongs" goes on
+        # to a proposal; the other two are answered here and nothing is
+        # written, whatever the rest of this function would have found.
+        import sled_review
+        got = sled_review.review(url, reviews_today=a.reviews_today, gate=a.gate)
+        print(sled_review.report(got))
+        print()
+        if got["verdict"] == sled_review.NOT_SLED:
+            return NOT_SLED
+        if got["verdict"] != sled_review.BELONGS:
+            return {sled_review.OFF: REVIEW_OFF,
+                    sled_review.FEDERAL_ONLY: FEDERAL_ONLY,
+                    sled_review.ABROAD_ONLY: ABROAD_ONLY,
+                    sled_review.STRANGER: NOT_FROM_THE_FORM,
+                    sled_review.CAP: DAY_IS_FULL}.get(got.get("held"), NEEDS_PERSON)
 
     home, fetch_note = fetch(url)
     if not home:

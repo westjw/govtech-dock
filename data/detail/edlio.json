@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-08-06",
-   "date_source": "near-h1",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Beyond Cellphone Bans: Keeping Families Connected During the School Day",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-07-27",
-   "date_source": "near-h1",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "NSPRA 2026 Recap: Good News, Great Conversations",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-07-17",
-   "date_source": "near-h1",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Edlio at NSPRA 2026",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-07-07",
-   "date_source": "near-h1",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "From Backlash to Building Trust: Discussing Technology With Your School Community",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-06-18",
-   "date_source": "near-h1",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Edlio Announces Agentic Workflows for K-12 School Website CMS",
    "kind": "press",

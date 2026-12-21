@@ -1,9 +1,204 @@
 {
  "event_tag": "APHSA 2026",
  "conference": "APHSA National HHS Summit",
- "found": false,
- "source_url": "https://aphsa.org/national-summit/",
- "source_note": "409KB read, 52 candidate name(s) after filtering. Not staged as exhibitors: this url is the association's own site rather than a list of who exhibits at it (13% carry a corporate marker, 13% name a site section - this reads as the association's own pages)",
- "exhibitors": [],
- "why": "this url is the association's own site rather than a list of who exhibits at it (13% carry a corporate marker, 13% name a site section - this reads as the association's own pages)"
+ "found": true,
+ "source_url": "https://aphsa.org/national-summit/sponsors/",
+ "source_note": "Read on 2026-12-16 by Claude in the desktop app's built-in browser (the crawler gets 403) from the National Human Services Summit 2026 (June 14-17, Arlington VA) page 'Thank you! All-Conference 2026 Sponsors' (Champion to Connect tiers). The logos carry no names: each name is read from its logo's file name and checked against the site it links. 30 name(s), 30 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Action for Child Protection",
+   "website": "https://action4cp.org/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Nonprofit giving child-protection training and consulting to child welfare agencies. Not a tech product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Nonprofit giving child-protection training and consulting to child welfare agencies. Not a tech product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Adobe",
+   "website": "https://business.adobe.com/industries/government/health-and-human-services.html"
+  },
+  {
+   "name": "Argyle",
+   "website": "https://argyle.com/"
+  },
+  {
+   "name": "Augintel",
+   "website": "http://www.augintel.us/"
+  },
+  {
+   "name": "Binti",
+   "website": "http://www.binti.com/"
+  },
+  {
+   "name": "Center on Budget and Policy Priorities",
+   "website": "https://www.cbpp.org/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Nonprofit policy think tank (cbpp.org). Not a tech vendor.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Nonprofit policy think tank (cbpp.org). Not a tech vendor.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Checkr",
+   "website": "https://checkr.com/"
+  },
+  {
+   "name": "CITI",
+   "website": "https://www.citi-us.com/about-us",
+   "is_govtech": true,
+   "is_govtech_why": "reader: citi-us.com / CITI-HHS: HHS IT firm selling its own products to state agencies (Arise Child Care, Arise S-EBT, DataInsights for HHS). Not Citibank.",
+   "read": {
+    "verdict": "vendor",
+    "why": "citi-us.com / CITI-HHS: HHS IT firm selling its own products to state agencies (Arise Child Care, Arise S-EBT, DataInsights for HHS). Not Citibank.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Citiz3n Government Solutions",
+   "website": "https://citiz3n.com/"
+  },
+  {
+   "name": "Civic Roundtable",
+   "website": "https://www.civicroundtable.com/"
+  },
+  {
+   "name": "CivicReach",
+   "website": "https://www.civicreach.ai/"
+  },
+  {
+   "name": "Clarity Solutions Group",
+   "website": "https://claritysolutionsgroup.net/"
+  },
+  {
+   "name": "Clearspeed",
+   "website": "https://www.clearspeed.com/"
+  },
+  {
+   "name": "CSG Government Solutions",
+   "website": "http://www.csgdelivers.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: consulting firm for project management, IV&V, QA and change management on state program modernization. Consultancy, no product.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: consulting firm for project management, IV&V, QA and change management on state program modernization. Consultancy, no product.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Deloitte",
+   "website": "https://www.deloitte.com/us/en.html"
+  },
+  {
+   "name": "Equifax",
+   "website": "https://www.carahsoft.com/equifax"
+  },
+  {
+   "name": "Granicus",
+   "website": "https://granicus.com/"
+  },
+  {
+   "name": "Human Services Group",
+   "website": "https://www.humanservicesgroup.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Site: consulting for HHS executives on Medicaid, SNAP, TANF and child welfare. A consultancy.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Site: consulting for HHS executives on Medicaid, SNAP, TANF and child welfare. A consultancy.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "ICF",
+   "website": "https://www.icf.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Large consulting and services firm (icf.com) doing government advisory and implementation. A consultancy, not a product vendor.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Large consulting and services firm (icf.com) doing government advisory and implementation. A consultancy, not a product vendor.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Milliman",
+   "website": "https://us.milliman.com/en",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Actuarial and consulting firm. An earlier NatCon read also said supplier.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Actuarial and consulting firm. An earlier NatCon read also said supplier.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Mirza",
+   "website": "https://heymirza.com/"
+  },
+  {
+   "name": "Optum",
+   "website": "http://optum.com/stategov",
+   "is_govtech": true,
+   "is_govtech_why": "reader: Optum State Government (optum.com/stategov) sells Medicaid systems, health IT and analytics to states. Earlier reads also said vendor.",
+   "read": {
+    "verdict": "vendor",
+    "why": "Optum State Government (optum.com/stategov) sells Medicaid systems, health IT and analytics to states. Earlier reads also said vendor.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Polimorphic",
+   "website": "http://polimorphic.com/"
+  },
+  {
+   "name": "Propel",
+   "website": "https://www.propel.app/states/"
+  },
+  {
+   "name": "Salesforce",
+   "website": "http://salesforce.com/"
+  },
+  {
+   "name": "ScreenSteps",
+   "website": "https://www.screensteps.com/"
+  },
+  {
+   "name": "Sellers Dorsey",
+   "website": "https://www.sellersdorsey.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Healthcare and Medicaid policy consulting firm. A consultancy.",
+   "read": {
+    "verdict": "supplier",
+    "why": "Healthcare and Medicaid policy consulting firm. A consultancy.",
+    "by": "agent:conf-scrub-2026-12-16-blocked16",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "SteadyIQ",
+   "website": "https://steadyiq.com/"
+  },
+  {
+   "name": "Truv",
+   "website": "http://www.truv.com/"
+  },
+  {
+   "name": "Vimo",
+   "website": "https://www.vimo.com/"
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "mixed"
 }

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Weathermatic makes irrigation controllers and SmartLink software intended to optimize water usage in landscaping. The company offers specific controller lines such as ProLine and SmartLine, with features like multiple programs, rain and freeze sensors, and remote access. These controllers use inputs such as ZIP code, sprinkler type, plant type, and soil type to adjust watering automatically.",
+   "Weathermatic positions itself as a provider for landscape professionals, property managers, and irrigation professionals who maintain properties. The company frames its offer around helping these professionals address labor shortages and maximize profit through its platform of hardware and software."
+  ],
+  "quote": {
+   "text": "Our focus extends to landscape professionals, property managers, irrigation professionals, and the properties they serve.",
+   "url": "https://www.weathermatic.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.weathermatic.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.weathermatic.com/products/controllers/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.weathermatic.com/products/controllers/proline-controllers/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.weathermatic.com/products/controllers/smartline-controllers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.weathermatic.com/products/controllers/",
+    "https://www.weathermatic.com/products/controllers/smartline-controllers/"
+   ],
+   [
+    "https://www.weathermatic.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

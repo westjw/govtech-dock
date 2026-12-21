@@ -1,112 +1,151 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-16",
    "date_source": "time",
-   "first_seen": "2026-11-18",
-   "headline": "Incode Extends Fraud Protection to AI Agents With Biometric Liveness",
+   "first_seen": "2026-12-19",
+   "headline": "Who Is Liable When an AI Agent Goes Rogue?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://incode.com/press/biometric-update-incode-know-your-agent-liveness/"
+   "url": "https://incode.com/press/who-is-liable-when-an-ai-agent-goes-rogue/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Introducing Incode Know Your Agent, the end-to-end trust layer for AI agents, built on human identity",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Incode Agent Detection. Detect AI agents in real time and interact with them confidently",
    "kind": "product",
    "kind_rule": "Introducing",
-   "url": "https://incode.com/blog/introducing-incode-know-your-agent/"
+   "url": "https://incode.com/newsroom/introducing-incode-agent-detection/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Incode launches Incode Know Your Agent to anchor AI agent trust in verified human identity",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://incode.com/newsroom/incode-launches-incode-know-your-agent-to-anchor-ai-agent-trust-in-verified-human-identity/"
+   "first_seen": "2026-12-16",
+   "headline": "Incode welcomes Jonathan Calkins as Vice President of Product Marketing",
+   "kind": "leadership",
+   "kind_rule": "as Vice President",
+   "url": "https://incode.com/newsroom/incode-welcomes-jonathan-calkins-as-vice-president-of-product-marketing/"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/afp-incode-know-your-agent-agentic-fraud/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/centurylink-incode-know-your-agent-customer-control/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches 'Know Your Agent' to Secure the $1 Trillion Agentic Commerce Market",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/merchants-eye-incode-know-your-agent-launch/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/morningstar-incode-know-your-agent-trusted-record/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/tmcnet-incode-know-your-agent-customer-access/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode\u2019s Know Your Agent Controls Access for Customer AI Agents",
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Incode named a Resilient Trust\u2122 Leader in The Prism Project's 2026 Flagship Prism Report",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://incode.com/press/unite-ai-incode-know-your-agent-access-control/"
+   "url": "https://incode.com/newsroom/incode-named-a-resilient-trust-leader-in-the-prism-projects-2026-flagship-prism-report/"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/yahoo-finance-incode-know-your-agent-human-identity/"
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Your vendor's VPAT is a pinky promise. The DoJ rule expects more",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/your-vendors-vpat-is-a-pinky-promise-the-doj-rule-expects-more/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-10",
    "date_source": "time",
-   "first_seen": "2026-11-21",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/benzinga-incode-know-your-agent-agent-visibility/"
+   "first_seen": "2026-12-15",
+   "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/biometric-update-incode-gasa-mexico-brazil/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Incode joins the Global Anti-Scam Alliance in Mexico and Brazil",
+   "kind": "leadership",
+   "kind_rule": "joins the",
+   "url": "https://incode.com/newsroom/incode-global-anti-scam-alliance/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "What to ask an age assurance vendor before you sign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/what-to-ask-an-age-assurance-vendor-before-you-sign/"
+  },
+  {
+   "date": "2026-12-08",
    "date_source": "time",
-   "first_seen": "2026-11-21",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/financialcontent-incode-know-your-agent-authorization/"
+   "first_seen": "2026-12-15",
+   "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/incode-and-vyanams-strategies-publish-age-assurance-procurement-guide/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "EUDI Wallet and AMLR requirements for customer verification in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/eudi-wallet-and-amlr-requirements-for-customer-verification-in-2027/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/incode-and-purdue-lab-to-build-deepfake-detection-benchmark/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Incode Know Your Agent ties every AI agent to a verified person",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/how-incode-know-your-agent-ties-every-ai-agent-to-a-verified-person/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Incode offers identity verification software that confirms a person is real, who they claim to be, and safe to transact with, combining document verification, biometric liveness, and matching against government systems of record. The platform reads thousands of ID document types across many countries and matches a live selfie against state DMV and other government systems of record. It also runs Know Your Customer and anti-money-laundering screening and verifies businesses and their ultimate beneficial owners in the same flow.",
+   "A dedicated product, GovFaceMatch, matches a live selfie against the issuing state's DMV record in real time without requiring document capture. This product is aimed at banking, lending, iGaming and telecom platforms that need government-grade identity assurance without the drop-off caused by document capture. Incode also offers TrustGraph, a privacy-preserving network that lets institutions detect repeat fraud across the network without pooling customer data."
+  ],
+  "quote": {
+   "text": "GovFaceMatch verifies a live selfie against the issuing state\u2019s DMV record in real time, with no document capture.",
+   "url": "https://incode.com/products/govfacematch/"
+  },
+  "sources": [
+   {
+    "url": "https://incode.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/platform/trustgraph/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/products/govfacematch/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://incode.com/"
+   ],
+   [
+    "https://incode.com/products/govfacematch/",
+    "https://incode.com/platform/trustgraph/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

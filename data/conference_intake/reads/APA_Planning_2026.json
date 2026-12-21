@@ -1,0 +1,434 @@
+[
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "- Exhibit Map",
+  "verdict": "not_a_company",
+  "why": "Site navigation link on the APA NPC26 exhibitor page, not an exhibitor.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "- Exhibit Sales",
+  "verdict": "not_a_company",
+  "why": "Site navigation link on the APA NPC26 exhibitor page, not an exhibitor.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "- Exhibitor & Sponsor Directory",
+  "verdict": "not_a_company",
+  "why": "Site navigation link (points to the goeshow map list), not an exhibitor.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "- Sponsorship Fulfillment Checklist",
+  "verdict": "not_a_company",
+  "why": "Site navigation link on the APA NPC26 exhibitor page, not an exhibitor.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Airspace Link",
+  "verdict": "vendor",
+  "why": "Sells the AirHub Portal drone-operations/UTM platform; its site lists State & Local Government as a market (airspacelink.com); booth 130K.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "APT Solar Solutions",
+  "verdict": "unsure",
+  "why": "Booth 800; no own site answered (aptsolarsolutions.com and variants did not resolve); name suggests solar equipment/installation but could not confirm.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Arizona State University",
+  "verdict": "supplier",
+  "why": "A university exhibiting its planning programme (booth 530), not a product vendor or buyer.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "BCT Design Group",
+  "verdict": "supplier",
+  "why": "Architecture, master planning, interiors and signage design firm (bctdesigngroup.com); booth 404.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Canopy Mapping Co.",
+  "verdict": "vendor",
+  "why": "Sells PlotPilot and UOMS GIS software to municipal planning departments and utilities (canopymapping.co); booth 531A.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "ChargedUp!",
+  "verdict": "unsure",
+  "why": "Booth 909J; chargedup.com failed (SSL); chargedup.app (iPhone EV-charger app) and ChargedUp UK (power-bank rental) found but neither tied to this exhibitor.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Clariti & CivCheck",
+  "verdict": "vendor",
+  "why": "Clariti sells permitting software to governments (claritisoftware.com) and CivCheck sells AI plan review to cut permit times (civcheck.ai); booth 719.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "EcoInteractive by SOVRA",
+  "verdict": "vendor",
+  "why": "Plan-to-Program TIP/CIP transportation and capital planning software, now part of SOVRA (ecointeractive.com redirects to sovra.com); booth 809.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "ETC Institute",
+  "verdict": "supplier",
+  "why": "Survey research firm (resident satisfaction, transportation surveys) for local governments - a service, not a product (etcinstitute.com); booth 531I.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "EuclidHL",
+  "verdict": "vendor",
+  "why": "Sells an AI zoning/permit Q&A assistant to local governments, live in Temple City CA (euclidhl.com); booth 130O.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Exhibit Service Center",
+  "verdict": "not_a_company",
+  "why": "Site navigation heading on the APA NPC26 exhibitor page.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Exhibitor and",
+  "verdict": "not_a_company",
+  "why": "Fragment of the page's 'Exhibitor and Sponsor' navigation heading.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Fahey Schultz Burzych Rhodes",
+  "verdict": "supplier",
+  "why": "Michigan municipal law firm; law firms are suppliers (booth 904).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "GEO Jobe",
+  "verdict": "vendor",
+  "why": "Sells ArcGIS add-on software (Admin Tools for ArcGIS, Backup My Org, Clean My Org) with GSA/sole-source buyer pages for public agencies (geo-jobe.com); booth 130S.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Giffels Webster",
+  "verdict": "supplier",
+  "why": "Michigan civil engineering, surveying and planning consultancy (booth 905).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "HNTB Corporation",
+  "verdict": "supplier",
+  "why": "Infrastructure engineering and architecture firm (booth 424).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Houseal Lavigne Associates",
+  "verdict": "supplier",
+  "why": "Planning and urban design consultancy (booth 111); its site did not answer (SSL error).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Houston",
+  "verdict": "unsure",
+  "why": "split: reader not_a_company (A lone city name: the floor entry is 'Visit Houston' (booth 200), the host city's tourism bureau, not a company name and not a vendor.); skeptic unsure (The floor line is 'Visit Houston' (booth 200, with its own exhibitor profile link), the host city's tourism bureau. It is a real exhibitor cut short by the swee)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Impactplan",
+  "verdict": "unsure",
+  "why": "Booth 531D; no matching site found - impactplan.com is a marketing consultancy and impactplan.io a staff performance-review app, neither fits a planning show.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Innes Land Strategies Group",
+  "verdict": "supplier",
+  "why": "Land use consultancy giving municipalities zoning, area plans and spatial analysis services (inneslsg.com); booth 130P.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Inspire Placemaking Collective, Inc.",
+  "verdict": "supplier",
+  "why": "Placemaking and safe-streets planning consultancy partnering with local governments (inspireplacemaking.com); booth 518.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "International Sign Association",
+  "verdict": "supplier",
+  "why": "Sign industry trade association (booth 623).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Johns Hopkins University - Bloomberg American Health Initiative",
+  "verdict": "supplier",
+  "why": "A university public-health programme (booth 431).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Kim Lundgren Associates, Inc.",
+  "verdict": "unsure",
+  "why": "split: reader supplier (Climate action and sustainability planning consultancy for towns and counties (kimlundgrenassociates.com); booth 400.); skeptic vendor (Its own sustainability-dashboard page sells the 'KLA Community Dashboard', described as a platform 'developed specifically for local government sustainability p)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Lincoln Institute of Land Policy",
+  "verdict": "supplier",
+  "why": "Land policy research foundation/think tank (booth 100).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "McKenna",
+  "verdict": "supplier",
+  "why": "Michigan community planning and design consultancy (booth 419).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Michigan Economic Development Corporation",
+  "verdict": "agency",
+  "why": "Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "MKSK",
+  "verdict": "supplier",
+  "why": "Landscape architecture, urban design and planning firm (booth 415).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "National Trust for Historic Preservation",
+  "verdict": "supplier",
+  "why": "Historic preservation nonprofit (booth 202).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "NAVFAC",
+  "verdict": "agency",
+  "why": "Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "OHM Advisors",
+  "verdict": "supplier",
+  "why": "Architecture, engineering and planning firm (booth 902).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "ParGo AI",
+  "verdict": "unsure",
+  "why": "split: reader supplier (AI parcel/property-intelligence platform built for commercial real estate professionals (pargoai.com names CRE buyers only, no government); ); skeptic unsure (pargoai.com sells an AI parcel/property-intelligence data platform, so it IS a product vendor, and 'supplier' (not a product vendor) does not fit. But its homep)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "PermitSight",
+  "verdict": "vendor",
+  "why": "Site title: 'AI Permit Review Software for Municipal Permitting Teams' (permitsight.com; body is script-only); booth 610.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Princeton University Press",
+  "verdict": "supplier",
+  "why": "Academic publisher (booth 308).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Print",
+  "verdict": "not_a_company",
+  "why": "The page's Print button.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Reconnecting Communities Institute (RCI)",
+  "verdict": "supplier",
+  "why": "Nonprofit institute giving technical help on reconnecting divided neighbourhoods (booth 305); not a product vendor or buyer; its site did not answer.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Routledge",
+  "verdict": "supplier",
+  "why": "Academic publisher (booth 805).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Spicer Group, Inc.",
+  "verdict": "supplier",
+  "why": "Michigan engineering, surveying and planning firm (booth 906).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Toyota Mobility Foundation",
+  "verdict": "supplier",
+  "why": "Corporate philanthropic foundation (booth 818).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "University of Florida, Department of Urban and Regional Planning",
+  "verdict": "supplier",
+  "why": "A university degree programme (booth 433).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "ViewPro",
+  "verdict": "unsure",
+  "why": "Booth 319; viewpro.com renders nothing to our crawler and the Viewpro found (drone gimbal camera maker, viewprotech.com) does not obviously fit a planning show.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "Waypoint Transit",
+  "verdict": "unsure",
+  "why": "split: reader vendor (Sells an AI planning assistant (corridor studies, development review) to municipalities and planning firms (waypointtransit.com) - but its s); skeptic unsure (waypointtransit.com sells an AI city-planning assistant to municipalities, but the banner on its own homepage says 'Waypoint is shutting down on December 23, 20)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "YUASA INTERNATIONAL",
+  "verdict": "supplier",
+  "why": "Distributor of machine tools, packaging machines and energy-saving transformer hardware (yuasa-intl.com) - hardware, no government software (booth 909I).",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "event": "APA Planning 2026",
+  "name": "ZoneCo, LLC",
+  "verdict": "supplier",
+  "why": "Cincinnati zoning code consultancy, 'Law + Planning + Design = Zoning' (thezoneco.com); booth 618.",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ }
+]

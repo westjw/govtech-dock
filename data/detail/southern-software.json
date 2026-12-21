@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Southern Software offers a suite of modules including CAD, Mobile, RMS, JMS, Maps, Quartermaster, Data Analytics, Citizen Connect and Nucleus. The company also provides ten configurable modules covering finance functions such as budgeting, payroll, purchasing, accounts payable and utility billing. Southern Software has built software and application solutions since 1988, developed with an understanding of its clients' needs.",
+   "Southern Software has grown from a single employee-owner to over 70 employee-owners serving local governments throughout the southeastern United States. Testimonials come from police departments, sheriff's offices and a state natural resources department across multiple states."
+  ],
+  "quote": {
+   "text": "Since 1988, Southern Software has been dedicated to building the best software and application solutions using proven, cutting-edge technology",
+   "url": "https://www.southernsoftware.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.southernsoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.southernsoftware.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.southernsoftware.com/",
+    "https://www.southernsoftware.com/about"
+   ],
+   [
+    "https://www.southernsoftware.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

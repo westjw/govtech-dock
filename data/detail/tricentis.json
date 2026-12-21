@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What\u2019s new in Tricentis Agentic Test Creation: Keeping your team in control before, during, and after every test run",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/qtest-agentic-test-creation-control"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What governance looks like when AI writes your tests",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/ai-governance-software-testing"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Tricentis Highlights 2026 EMEA Customer Innovation Awards Winners at Transform London",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/news/emea-winners-2026-customer-innovation-awards"
-  },
-  {
-   "date": "2026-11-17",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "QE leadership in the agentic era",
+   "first_seen": "2026-12-19",
+   "headline": "Achieve faster, smarter test requirements coverage with ensured human governance with Tricentis Agentic Test Creation",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.tricentis.com/resources/qe-leadership-in-the-agentic-era-transform2026"
+   "url": "https://www.tricentis.com/resources/achieve-smarter-test-coverage-agentic-test-creation"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Unlocking value in HEINEKEN\u2019s largest business transformation with AI-driven testing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/resources/heineken-agentic-qe-practice-transform2026"
-  },
-  {
-   "date": "2026-11-16",
+   "date": "2026-12-15",
    "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Before the next surge: Shifting observability left for reliable public sector services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/shift-left-testing-public-sector"
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Tosca Cloud Bridge: Skip the big bang and move to the cloud at your own pace",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.tricentis.com/blog/tosca-cloud-bridge"
   },
   {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Your APIs aren\u2019t fully tested if they\u2019re only functionally tested",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/api-load-testing-gap"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Agents are in production. Who\u2019s signing off on quality?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/ai-agent-quality-tricentis-labs"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "SAP\u2019s Autonomous Enterprise runs on context. So should quality engineering.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tricentis.com/blog/sap-autonomous-enterprise-context-layer"
-  },
-  {
-   "date": "2026-11-10",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Performance testing is now built into SAP\u2019s agent-led toolchain",
+   "first_seen": "2026-12-19",
+   "headline": "How to break up the performance bottleneck with automation at the commit level",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.tricentis.com/resources/neoload-joins-sap-agent-led-toolchain"
+   "url": "https://www.tricentis.com/resources/performance-at-commit-breaks-up-bottleneck"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Operationalizing AI-powered testing for the public sector: A 6-step framework",
+   "first_seen": "2026-12-19",
+   "headline": "AI for Tosca on-prem: Top MCP prompts and use cases in Tosca Commander",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.tricentis.com/resources/operationalizing-ai-for-the-public-sector"
+   "url": "https://www.tricentis.com/resources/top-mcp-use-cases-tosca-commander"
   },
   {
-   "date": "2026-11-09",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "The limitations of open-source test automation, and what enterprise-scale testing needs",
+   "first_seen": "2026-12-19",
+   "headline": "AI testing in state and local government: Where to start, what to measure, how to win support",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.tricentis.com/resources/the-limits-of-open-source-testing"
+   "url": "https://www.tricentis.com/resources/where-to-start-ai-state-local-government"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "November\u2019s outages highlight the cost of untested patches",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/blog/november-outages-highlight-cost-of-untested-patches"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Stuck in AI pilot mode? A practical path to enterprise-ready QE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/blog/scaling-ai-quality-engineering-lifecycle"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Best Practices for Using AI Coding Agents for Software Testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/resources/ai-coding-agent-best-practices-software-testing"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "What\u2019s next for QE in government in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/blog/whats-next-for-qe-in-government-2027"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Where Tricentis is taking QE in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/resources/tricentis-product-vision-2027-webinar"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Industry roundtable: What\u2019s next for QE in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/resources/roundtable-2027-state-of-ai-in-qa"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Oracle AI World 2026 recap: The key to confidence is tested business processes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tricentis.com/blog/oracle-ai-world-2026-recap"
   }
  ]
 }

@@ -1,7 +1,10 @@
 /* DRIVE THE SITE-WIDE GATE AS THE EDGE WOULD, with keys we hold.
  *
  * Imports the real root middleware - the gate has to be proven WIRED, not
- * just written - plus functions/_gate.js for its GATED switch. Generates an
+ * just written - plus functions/_gate.js for its GATED and BOARDS_OPEN
+ * switches. selftest runs it on a copy of functions/ with BOARDS_OPEN set
+ * each way (selftest._harness_with), its CSP half too, so both positions are
+ * driven whichever one is committed. Generates an
  * RSA pair, publishes its public half as the team JWKS through a fake
  * fetch, mints Access-shaped tokens with the private half, and asks. The
  * next() handed to the middleware answers text/plain, so the HTML rewrite
@@ -10,8 +13,9 @@
 import { generateKeyPairSync, createSign } from "node:crypto";
 
 const { onRequest } = await import(new URL("../functions/_middleware.js", import.meta.url));
-const { GATED } = await import(new URL("../functions/_gate.js", import.meta.url));
+const { GATED, BOARDS_OPEN } = await import(new URL("../functions/_gate.js", import.meta.url));
 const login = await import(new URL("../functions/admin/api/login.js", import.meta.url));
+const { OLD_DOMAIN, DOMAIN } = await import(new URL("../functions/_brand.js", import.meta.url));
 
 const TEAM = "solesource-c6g-pages.cloudflareaccess.com";
 const AUD = "80b769d2980cc241d0df575dd9fc1f67d68c6e23eb2e3065396e6ecac95cead9";
@@ -65,6 +69,7 @@ async function ask(path, { host = "sledjobs.com", method = "GET", header, cookie
            fa: res.headers.get("content-security-policy") || "",
            type: res.headers.get("content-type") || "",
            robots: res.headers.get("x-robots-tag") || "",
+           location: res.headers.get("location") || "",
            cache: res.headers.get("cache-control") || "",
            vary: res.headers.get("vary") || "",
            json: text.startsWith("{") ? JSON.parse(text) : null,
@@ -72,7 +77,7 @@ async function ask(path, { host = "sledjobs.com", method = "GET", header, cookie
 }
 
 const ALIAS = "solesource-c6g.pages.dev";
-const out = { gated: GATED };
+const out = { gated: GATED, boards_open: BOARDS_OPEN };
 // THE FRONT DOOR, open to anyone (owner, 2026-10-22): the landing page at /,
 // with or without a shared link's tracking, on every hostname, and the
 // files that page loads
@@ -90,6 +95,39 @@ out.public_sitemap   = await ask("/sitemap.xml");
 landingUp = false;
 out.front_no_landing = await ask("/");
 landingUp = true;
+// THE OLD NAME (owner, 2026-12-14): every request on it, or its www, goes
+// to the same path and query on the site, before anything else runs; and
+// the pages.dev alias and its previews answer as the site, never indexed.
+// Nested, so no state of the gate counts them among the cases it lets in.
+const T43_ = "t".repeat(43);
+out.moved = {
+  home:   await ask("/", { host: OLD_DOMAIN }),
+  head:   await ask("/c/verkada", { host: OLD_DOMAIN, method: "HEAD" }),
+  www:    await ask("/c/verkada?x=1&y=%20z", { host: `www.${OLD_DOMAIN}` }),
+  alerts: await ask(`/alerts?t=${T43_}&stop=1`, { host: OLD_DOMAIN }),
+  post:   await ask(`/api/alerts?t=${T43_}`, { host: OLD_DOMAIN, method: "POST",
+                    ctype: "application/x-www-form-urlencoded", body: "List-Unsubscribe=One-Click" }),
+  admin:  await ask("/admin/", { host: OLD_DOMAIN }),
+  trick:  await ask("//x.example/y", { host: OLD_DOMAIN }),
+  back:   await ask("/%5Cx.example", { host: OLD_DOMAIN }),
+  near:   await ask("/", { host: `x${OLD_DOMAIN}` }),
+  // www.sledjobs.com the same way, to the apex (2026-12-14)
+  site_www:      await ask("/c/verkada?x=1&y=%20z", { host: `www.${DOMAIN}` }),
+  site_www_home: await ask("/", { host: `www.${DOMAIN}` }),
+  site_www_head: await ask("/?tab=jobs", { host: `www.${DOMAIN}`, method: "HEAD" }),
+  site_www_post: await ask(`/api/alerts?t=${T43_}`, { host: `www.${DOMAIN}`, method: "POST",
+                           ctype: "application/x-www-form-urlencoded", body: "List-Unsubscribe=One-Click" }),
+  site_www_put:  await ask("/api/saved", { host: `www.${DOMAIN}`, method: "PUT", ctype: "application/json", body: "{}" }),
+  site_www_trick: await ask("//x.example/y", { host: `www.${DOMAIN}` }),
+  site_apex:     await ask("/c/verkada?x=1", { host: DOMAIN, cookie: mint({}) }),
+  site_sub:      await ask("/", { host: `hunter.${DOMAIN}` }),
+};
+out.unlisted = {
+  alias:   await ask("/", { host: ALIAS }),
+  preview: await ask("/c/verkada", { host: `0a1b2c3d.${ALIAS}`, cookie: mint({}) }),
+  refused: await ask("/?tab=jobs", { host: ALIAS }),
+  site:    await ask("/c/verkada", { cookie: mint({}) }),
+};
 // ways in that must be shut while the boards are signed-in
 out.anon_home        = await ask("/?tab=jobs");
 out.anon_role        = await ask("/?role=acme::ae&utm_source=x");
@@ -151,6 +189,40 @@ out.trick_case       = await ask("/admin/api/LOGIN");
 out.trick_encoded    = await ask("/%61dmin/api/login");
 out.trick_double     = await ask("//admin/api/login");
 out.trick_dotdot     = await ask("/admin/api/whoami/../../data/board.json");
+// LAUNCH, OPTION C (functions/_gate.js BOARDS_OPEN): what a visitor with no
+// sign-in may read once the boards open, and the doors that keep their
+// sign-in either way. Shut while the boards are signed-in, like every case
+// above; selftest holds each to the switch it was asked under.
+out.board_company     = await ask("/c/verkada");
+out.board_state       = await ask("/s/tx");
+out.board_state_html  = await ask("/s/tx.html");
+out.board_conf_ics    = await ask("/e/gfoa-2026.ics");
+out.board_calendar    = await ask("/cal/public-safety.ics");
+out.board_all_ics     = await ask("/conferences.ics");
+out.board_feed        = await ask("/feed.xml");
+out.board_detail      = await ask("/data/detail/axon.json");
+out.board_logo_svg    = await ask("/assets/logos/axon.svg");
+out.board_utm_role    = await ask("/?role=acme::ae&utm_source=x", { host: ALIAS });
+out.still_claim       = await ask("/claim?co=acme");
+out.still_claim_alias = await ask("/claim", { host: ALIAS });
+out.still_alerts_co   = await ask("/alerts?company=acme");
+out.still_beta        = await ask("/beta/");
+out.still_admin       = await ask("/admin/");
+out.still_me          = await ask("/api/me");
+out.still_saved       = await ask("/api/saved");
+out.still_rate        = await ask("/api/rate?tags=x");
+out.still_jh          = await ask("/api/jh/board-role?id=acme::ae");
+out.still_logo_review = await ask("/assets/logos/review/axon.png");
+out.still_diff        = await ask("/data/latest_diff.json");
+out.still_brand_data  = await ask("/data/brand.json");
+out.still_users       = await ask("/admin/users.json");
+out.still_dotfile     = await ask("/c/.env");
+out.still_enc_company = await ask("/c/verk%61da");
+out.still_nested      = await ask("/data/detail/x/axon.json");
+out.still_board_post  = await ask("/data/board.json", { method: "POST" });
+out.still_company_post = await ask("/c/verkada", { method: "POST" });
+out.still_og_json     = await ask("/assets/og/cards.json");
+out.still_meta_csp    = await ask("/meta-csp.json");
 out.expired          = await ask("/?tab=jobs", { header: mint({ exp: Math.floor(Date.now() / 1000) - 5 }) });
 out.wrong_aud        = await ask("/?tab=jobs", { header: mint({ aud: ["someone-elses-app"] }) });
 out.wrong_iss        = await ask("/?tab=jobs", { header: mint({ iss: "https://evil.example" }) });
@@ -296,7 +368,8 @@ if (process.env.CSP_MANIFEST) {
   const C = { mode: csp.CSP_MODE, pages: {} };
   for (const p of JSON.parse(process.env.CSP_PATHS || "[]")) C.pages[p] = await askHtml(p);
   C.home_twice = [await askHtml("/"), await askHtml("/")].map((r) => r.report || r.enforce);
-  C.www = await askHtml("/", { host: "www.sledjobs.com" });
+  // another host the site answers on (www now redirects): the challenge path follows it
+  C.other_host = await askHtml("/", { host: "solesource-c6g.pages.dev" });
   C.alias = await askHtml("/c/verkada", { host: "solesource-c6g.pages.dev" });
   C.holding = await askHtml("/?tab=jobs", { signed: false });
   C.landing = await askHtml("/", { signed: false });
@@ -352,6 +425,49 @@ if (process.env.CSP_MANIFEST) {
   }
   csp._reset();
   serve = () => new Response(real, { status: 200 });
+  /* VISITOR COUNTS (counted()): with a beacon token, which pages get the
+   * beacon. A rewriter that does what the real one does for a body append. */
+  globalThis.HTMLRewriter = class {
+    constructor() { this.h = []; }
+    on(sel, h) { if (sel === "body") this.h.push(h); return this; }
+    transform(r) {
+      const hs = this.h;
+      return new Response(new ReadableStream({ async start(c) {
+        let t = await r.text(), add = "";
+        for (const h of hs) h.element({ append: (x) => { add += x; } });
+        c.enqueue(new TextEncoder().encode(t.includes("</body>") ? t.replace("</body>", add + "</body>") : t + add));
+        c.close();
+      } }), r);
+    }
+  };
+  const TOKEN = "0123456789abcdef0123456789abcdef";
+  const counted = async (path, { signed = true, token = TOKEN, method = "GET", status = 200 } = {}) => {
+    const headers = new Headers();
+    if (signed) headers.set("Cookie", `CF_Authorization=${mint({})}`);
+    const req = new Request(`https://sledjobs.com${path}`, { headers, method });
+    const res = await onRequest({ request: req, env: { ...env, CF_BEACON_TOKEN: token },
+      next: async () => new Response("<!doctype html><body><p>page</p></body>", { status,
+        headers: { "content-type": "text/html; charset=utf-8" } }) });
+    const body = method === "HEAD" ? "" : await res.text();
+    return { status: res.status, beacons: body.split("static.cloudflareinsights.com/beacon.min.js").length - 1,
+             token: body.includes(`"token": "${token}"`), at_end: /<\/script><\/body>/.test(body) };
+  };
+  C.counted = {
+    board: await counted("/"), role: await counted("/?role=acme::ae"), company: await counted("/c/verkada"),
+    state: await counted("/s/tx"), conference: await counted("/e/gfoa-2026"), front: await counted("/", { signed: false }),
+    alerts: await counted("/alerts"), alerts_token: await counted("/alerts?t=" + "t".repeat(43), { signed: false }),
+    claim: await counted("/claim?co=acme"), signin: await counted("/signin", { signed: false }),
+    admin: await counted("/admin/"), beta: await counted("/beta/"),
+    // Job Hunter's sign-in hand-off: a 200 page carrying a one-time code
+    oidc: await counted("/oidc/authorize?r=" + "r".repeat(22)), oidc_anon: await counted("/oidc/authorize", { signed: false }),
+    card: await counted("/claim?co=acme", { signed: false }), missing: await counted("/nope", { status: 404 }),
+    // a visitor with no sign-in on the boards: the sign-in card (no beacon)
+    // until BOARDS_OPEN, the board itself (counted) once it is true
+    board_anon: await counted("/?tab=jobs", { signed: false }), company_anon: await counted("/c/verkada", { signed: false }),
+    head: await counted("/", { method: "HEAD" }),
+    unset: await counted("/", { token: "" }), short: await counted("/", { token: TOKEN.slice(1) }),
+    quoted: await counted("/", { token: `${TOKEN.slice(2)}'"` }), spaced: await counted("/", { token: ` ${TOKEN} ` }),
+  };
   out.csp = C;
   delete globalThis.HTMLRewriter;
 }

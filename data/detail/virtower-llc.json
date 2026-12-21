@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Virtower provides a real-time aircraft operations tracking platform deployed at airports, offering based aircraft tracking, FAA 5010 reporting, runway and taxiway utilization monitoring, and drone Remote ID detection. The platform combines field-deployed infrastructure, a 24/7 operations center, and trained field teams to deliver continuous operational data rather than estimates. It also detects Remote ID drones alongside manned aircraft to give airport managers a unified operational picture of airspace activity.",
+   "Virtower is a U.S.-based aviation technology company providing airports, airport systems, state aviation agencies, and government organizations with a secure, web-based platform for air domain awareness and operational intelligence. Use cases span planning and capital justification, FAA 5010 submissions, noise abatement response, accident investigation, and national security and law enforcement missions."
+  ],
+  "quote": {
+   "text": "Virtower is the largest airport operations tracking system in the world built specifically for Airports.",
+   "url": "https://virtower.com"
+  },
+  "sources": [
+   {
+    "url": "https://virtower.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://virtower.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://virtower.com"
+   ],
+   [
+    "https://virtower.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

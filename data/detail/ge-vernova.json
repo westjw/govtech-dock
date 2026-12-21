@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-16",
+   "headline": "GE Vernova doubles dividend and appoints CEO Scott Strazik chair of the board",
+   "kind": "leadership",
+   "kind_rule": "appoints",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-doubles-dividend-appoints-ceo-scott-strazik-chair-board"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-modernize-shin-oita-power-station-advanced-gas-turbine-technology-japan"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "GE Vernova sets GUINNESS WORLD RECORDS\u2122 title for \u201cLongest Toy Circuit\u201d to Inspire the Next Generation of Innovators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-sets-guinness-world-recordstm-title-longest-toy-circuit-inspire-next"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-07",
+   "headline": "GE Vernova secures contract to support reliable electricity supply for Newfoundland and Labrador",
+   "kind": "contract",
+   "kind_rule": "secures contract",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-contract-support-reliable-electricity-supply-newfoundland"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-02",
+   "headline": "GE Vernova to Host Innovators Play Land at Boston\u2019s Museum of Science on December 8",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-host-innovators-play-land-bostons-museum-science-december-8"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "card-date",
    "first_seen": "2026-11-17",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova Advances Hydrogen Capabilities for Aeroderivative Gas Turbines with New Milestones",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-advances-hydrogen-capabilities-aeroderivative-gas-turbines-new-milestones"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova to spotlight electrification, energy security and local collaboration as Climate Supporter of COP31 in T\u00fcrkiye",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-spotlight-electrification-energy-security-local-collaboration-climate"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova continues wind energy expansion in Germany with new order from Stadtwerke Heidenheim AG",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-continues-wind-energy-expansion-germany-new-order-stadtwerke-heidenheim"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-06",
-   "headline": "GE Vernova to support India\u2019s energy transition with 6 GW HVDC transmission project",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-support-india-energy-transition-6-gw-hvdc-transmission-project"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "GE Vernova Foundation Celebrates Official Launch of \u2018Engineers of Change\u2019 Program in Greenville",
-   "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-foundation-celebrates-official-launch-engineers-change-program-greenville"
   }
  ]
 }

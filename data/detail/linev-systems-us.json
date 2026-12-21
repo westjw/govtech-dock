@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Not Everyone Can Stand for a Security Screening",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://linevsystems.us/news/not-everyone-can-stand-for-a-security-screening/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://linevsystems.us/news/reducing-inspection-delays-at-u-s-ports-of-entry-with-advanced-x-ray-transportation-security/"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "AI-Driven Contraband Detection for Correctional and Secure Facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://linevsystems.us/news/ai-driven-contraband-detection-for-correctional-and-secure-facilities/"
   }
  ],
  "profile": {

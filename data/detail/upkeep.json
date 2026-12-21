@@ -108,5 +108,46 @@
    "kind_rule": null,
    "url": "https://www.upkeep.com/blog/what-is-eam-software/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "UpKeep sells a mobile-first CMMS platform that unifies work orders, preventive maintenance, asset management and parts inventory with built-in AI. The platform also includes an AI assistant called Nova that builds custom apps, generates work orders, and answers field questions by voice. A companion product, Edge, adds wireless IIoT sensors that monitor temperature, vibration, pressure and other conditions and automatically open work orders when readings drift.",
+   "UpKeep positions itself for teams that own and operate their own assets and run an in-house maintenance team, across industries like manufacturing, facilities, food and beverage, transportation and healthcare. Other named users include an airport food and retail operator and a device manufacturer, alongside university campus facilities crews."
+  ],
+  "quote": {
+   "text": "UpKeep is the CMMS platform trusted by 4,000+ companies to bring work orders, compliance and preventive maintenance together.",
+   "url": "https://www.upkeep.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.upkeep.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.upkeep.com/product/CMMS-software",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.upkeep.com/product/edge",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.upkeep.com/solutions/maintenance-teams",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.upkeep.com/product/CMMS-software",
+    "https://www.upkeep.com",
+    "https://www.upkeep.com/product/edge"
+   ],
+   [
+    "https://www.upkeep.com",
+    "https://www.upkeep.com/product/CMMS-software"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

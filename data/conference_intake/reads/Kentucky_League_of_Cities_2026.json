@@ -289,11 +289,12 @@
  },
  {
   "file": "exhibitors_Kentucky_League_of_Cities_2026.json",
+  "event": "Kentucky League of Cities 2026",
   "name": "Reach Alert",
-  "verdict": "vendor",
-  "why": "REACH Alert: mass-notification software, KLC member partner",
+  "verdict": "not_a_company",
+  "why": "KLC's own member-services menu on its 2026 event page (lines 'RX Card & REACH Alert', 'Temporary Staffing Solutions', 'Municipal Software'), not an exhibitor list; the 2026 event page names no exhibitors",
   "by": "agent:reader+skeptic",
-  "on": "2026-10-10"
+  "on": "2026-12-16"
  },
  {
   "file": "exhibitors_Kentucky_League_of_Cities_2026.json",
@@ -329,11 +330,12 @@
  },
  {
   "file": "exhibitors_Kentucky_League_of_Cities_2026.json",
+  "event": "Kentucky League of Cities 2026",
   "name": "Temporary Staffing Solutions",
-  "verdict": "unsure",
-  "why": "KLC member-service label; possibly a staffing partner's name",
+  "verdict": "not_a_company",
+  "why": "KLC's own member-services menu on its 2026 event page (lines 'RX Card & REACH Alert', 'Temporary Staffing Solutions', 'Municipal Software'), not an exhibitor list; the 2026 event page names no exhibitors",
   "by": "agent:reader+skeptic",
-  "on": "2026-10-10"
+  "on": "2026-12-16"
  },
  {
   "file": "exhibitors_Kentucky_League_of_Cities_2026.json",
@@ -361,10 +363,11 @@
  },
  {
   "file": "exhibitors_Kentucky_League_of_Cities_2026.json",
+  "event": "Kentucky League of Cities 2026",
   "name": "Municipal Software",
-  "verdict": "unsure",
-  "why": "generic phrase; category heading or vendor name",
-  "by": "agent:reader",
-  "on": "2026-10-10"
+  "verdict": "not_a_company",
+  "why": "KLC's own member-services menu on its 2026 event page (lines 'RX Card & REACH Alert', 'Temporary Staffing Solutions', 'Municipal Software'), not an exhibitor list; the 2026 event page names no exhibitors",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
  }
 ]

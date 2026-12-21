@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2026-07-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tapboards Summer Beta Testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gimlet.us/blog/2026/07/08/tapboards-summer-beta"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "See Gimlet at ALA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gimlet.us/blog/2026/06/23/see-gimlet-at-ala-2026"
+  },
+  {
+   "date": "2026-03-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "See the Gimlet Team at PLA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gimlet.us/blog/2026/03/30/come-see-the-gimlet-team-at-pla-2026"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Gimlet is hosted software for keeping track of what happens at a service desk. It is sold to libraries and other organizations that want to see the trends and patterns behind the questions their desks field.",

@@ -1,0 +1,152 @@
+{
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Poland\u2019s Energy Incidents Show How Far a Cyberattack Can Spread",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/polands-energy-incidents-show-how-far-a-cyberattack-can-spread/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Federal Supply Chain Compliance: Turning Policy Requirements into Continuous Evidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/federal-supply-chain-compliance-turning-policy-requirements-into-continuous-evidence/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "TeamPCP Part 2: The Threat Outlived Its Makers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/teampcp-part-2-the-threat-outlived-its-makers/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SecurityScorecard CEO Dr. Aleksandr Yampolskiy Launches Free Q-Day Readiness Checks Across the Supply Chain",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://securityscorecard.com/company/press/securityscorecard-ceo-dr-aleksandr-yampolskiy-launches-free-q-day-readiness-checks-across-the-supply-chain/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Inside CanOworms: The 633-Server Proxy Network Hiding Criminal and State-Linked Activity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/inside-canoworms-the-633-server-proxy-network-hiding-criminal-and-state-linked-activity/"
+  },
+  {
+   "date": "2026-03-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "SecurityScorecard Unveils TITAN AI: A New Era of Threat-Informed Third-Party Risk Management",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://securityscorecard.com/resources/press/securityscorecard-unveils-titan-ai-a-new-era-of-threat-informed-third-party-risk-management/"
+  },
+  {
+   "date": "2026-02-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Exposed OpenClaw Deployments Turn Agentic AI Into an Attack Surface",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/how-exposed-openclaw-deployments-turn-agentic-ai-into-an-attack-surface/"
+  },
+  {
+   "date": "2026-02-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Hype: Moltbot\u2019s Real Risk Is Exposed Infrastructure, Not AI Superintelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/beyond-the-hype-moltbots-real-risk-is-exposed-infrastructure-not-ai-superintelligence"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Are Moltbot and Moltbook and What Happens When Agentic AI Assistants Scale Without Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/what-are-moltbot-and-moltbook-and-what-happens-when-agentic-ai-assistants-scale-without-security/"
+  },
+  {
+   "date": "2025-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Operation WrtHug Exposed: The Router Hack You Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/operation-wrthug-exposed-the-router-hack-you-need-to-know/"
+  },
+  {
+   "date": "2025-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "CISA\u2019s New AI Guidance: The Leadership Imperative for OT Supply Chain Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/cisas-new-ai-guidance-the-leadership-imperative-for-ot-supply-chain-security/"
+  },
+  {
+   "date": "2025-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Operation WrtHug, The Global Espionage Campaign Hiding in Your Home Router",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://securityscorecard.com/blog/operation-wrthug-the-global-espionage-campaign-hiding-in-your-home-router/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "SecurityScorecard offers an AI-driven platform for managing third-party cyber risk across an organization's vendor ecosystem. The platform, called TITAN AI, unifies continuous vendor monitoring, automated risk assessments, and threat intelligence into one workflow. It is built to run an end-to-end third-party risk management program rather than simply produce reports.",
+   "One product, TITAN Watch, gives organizations a security rating and continuously monitors the security posture of vendors and other third parties. The platform also includes AI agents that automate tasks such as portfolio analysis, outreach, remediation planning, and reporting for security teams."
+  ],
+  "quote": {
+   "text": "The AI operating system for end-to-end third-party cyber risk management. Continuous, predictive, and built to run the program, not just report on it.",
+   "url": "https://securityscorecard.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://securityscorecard.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/product/titan-watch/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/product/titan-assess/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://securityscorecard.com/",
+    "https://securityscorecard.com/platform/"
+   ],
+   [
+    "https://securityscorecard.com/product/titan-watch/",
+    "https://securityscorecard.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

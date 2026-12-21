@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The TransL\u014dc Journey: 22 Years of \u201cWhere\u2019s My Bus?\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://transloc.com/blog/transloc-journey-22-years-wheres-my-bus/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "time",
+   "first_seen": "2026-11-26",
+   "headline": "TransL\u014dc Delivers Phase 3 Reporting Updates: All Standard Fixed Route Reports Move to the New Platform",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://transloc.com/press/transloc-delivers-phase-3-reporting-updates-all-fixed-route-reports-move-to-the-new-platform/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "time",
    "first_seen": "2026-11-21",
@@ -89,24 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://transloc.com/press/nacas-c3x-2026/"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "time",
-   "first_seen": "2026-09-09",
-   "headline": "TransL\u014dc Delivers Phase 2 Enhancements to Reporting Platform: Faster, More Responsive Fixed Route Reports",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://transloc.com/press/reporting-phase-2-enhancements-fixed-route/"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What a Student Newspaper\u2019s Transit Guide Reveals About Layered Campus Mobility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://transloc.com/blog/what-a-student-newspapers-transit-guide-reveals-about-layered-campus-mobility/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TransLoc provides a transit technology platform combining Fixed Route and OnDemand service with dispatch, rider apps, and data tools built to connect to existing systems. The company has long supplied bus transit software to transit agencies, schools, airports, and hospitals, with fixed route and on demand access solutions plus reporting, GTFS feeds, and rider- and driver-facing apps. Its solutions are organized into layers covering Fixed Route and OnDemand transportation, rider and driver applications, GTFS data and reporting, and infrastructure such as CAD/AVL, APC, AVA, and digital signage.",
+   "TransLoc states its solutions support transportation across transit agencies and municipalities, universities and campus systems, airports and transportation hubs, hospitality and hotel environments, and contract operators. The OnDemand Microtransit page describes fitting the software to low-density areas, first-mile/last-mile connections, and off-peak or late-night service including university Safe Ride programs."
+  ],
+  "quote": {
+   "text": "The software that runs the whole network",
+   "url": "https://transloc.com"
+  },
+  "sources": [
+   {
+    "url": "https://transloc.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/on-demand-microtransit/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/fixed-route/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://transloc.com",
+    "https://transloc.com/solutions/"
+   ],
+   [
+    "https://transloc.com/solutions/",
+    "https://transloc.com/solutions/on-demand-microtransit/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

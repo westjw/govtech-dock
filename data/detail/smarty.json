@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "15% or more bad addresses: The reality for most databases",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smarty.com/blog/bad-addresses-for-most-databases"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "California wildfire insurance is changing: Why precise property data matters for risk modeling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smarty.com/blog/california-wildfire-insurance-precise-property-data-for-risk-modeling"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -89,24 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.smarty.com/blog/know-about-cities"
-  },
-  {
-   "date": "2026-06-08",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Privacy and security at Smarty",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.smarty.com/blog/privacy-and-security-at-smarty"
-  },
-  {
-   "date": "2026-06-02",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smarty launches US Business Data, pairing address intelligence with business context for verified US locations",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://www.smarty.com/blog/smarty-launches-us-business-data"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Smarty provides address verification, autocomplete, geocoding, and property data products. The verification product validates and standardizes US and international addresses, including non-USPS addresses. Autocomplete tools suggest valid addresses as users type to reduce form entry errors across many countries. Geocoding converts addresses to coordinates and back, and property data adds structural, locational, and financial attributes.",
+   "Census block and tract data is positioned as useful for compliance with government regulations. The single address tool markets to a wide range of organizations, from startups to large corporations. The US Address Verification product highlights benefits like reducing shipping costs, improving data governance, and mitigating fraud risk for businesses using it."
+  ],
+  "quote": {
+   "text": "Accurate addresses. Smarter decisions.",
+   "url": "https://www.smarty.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.smarty.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products/single-address",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products/us-address-verification",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smarty.com/products"
+   ],
+   [
+    "https://www.smarty.com/products",
+    "https://www.smarty.com/products/single-address",
+    "https://www.smarty.com/products/us-address-verification"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

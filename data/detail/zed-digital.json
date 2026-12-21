@@ -1,0 +1,143 @@
+{
+ "news": [
+  {
+   "date": "2026-05-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What the MAX Connect Launch Says About the Future of Transit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2026/05/14/what-the-max-connect-launch-says-about-the-future-of-transit/"
+  },
+  {
+   "date": "2025-03-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Toll with Phone in Pocket with ZIG AI Superwallet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2025/03/18/toll-with-phone-in-pocket-with-zig-ai-superwallet/"
+  },
+  {
+   "date": "2024-02-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TTG 2024 Award Finalist-Preventing Fare Evasion, Revolutionizing Mobility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2024/02/02/ttg-2024-award-finalist-preventing-fare-evasion-revolutionizing-mobility/"
+  },
+  {
+   "date": "2023-03-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Contactless Payment Validation and Check-In for Public Transit and Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2023/03/14/contactless-payment-validation-and-check-in-for-public-transit-and-events/"
+  },
+  {
+   "date": "2023-03-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Touchless Fare Collection with All-Door Boarding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2023/03/10/touchless-fare-collection-with-all-door-boarding/"
+  },
+  {
+   "date": "2023-03-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Mobility as a service with multimodal trip planner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2023/03/02/mobility-as-a-service-with-multimodal-trip-planner/"
+  },
+  {
+   "date": "2023-02-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Contactless ticketing for sports and attractions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2023/02/24/contactless-ticketing-for-sports-and-attractions/"
+  },
+  {
+   "date": "2021-07-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Ticketless Ticketing for Public Transit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2021/07/07/ticketless-ticketing-for-public-transit/"
+  },
+  {
+   "date": "2021-01-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Cybersecurity for mobile ticketing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2021/01/26/cybersecurity-for-mobile-ticketing/"
+  },
+  {
+   "date": "2020-11-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Covid-19 safety technologies for 2021",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2020/11/03/covid-19-safety-technologies-for-2021/"
+  },
+  {
+   "date": "2020-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Most commonly asked questions about touchless fare validators for all-door boarding!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2020/10/08/most-commonly-asked-questions-about-touchless-fare-validators-for-all-door-boarding/"
+  },
+  {
+   "date": "2020-05-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Covid-19: Re-thinking Fare Collection Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zed.digital/2020/05/06/covid-19-re-thinking-fare-collection-solutions/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "ZED Digital offers the ZIG Platform, an AI-powered hands-free ticketing and validation system for mobility networks and venues. The platform covers digital ticketing and fares, fare verification, passenger counting and vehicle location tracking, and parking and toll validation. It also offers multi-purpose validators supporting ticket validation, fare payment, and access control from a single device.",
+   "ZED Digital builds its offering for transit platforms, stadium gates, cities and municipalities, and retail and access control settings. The company positions ZIG for mobility operators managing public transit, for venues launching digital ticketing and cashless access, and for adding sponsor-funded fast lanes to existing ticketing systems. ZED Digital describes itself as an Ohio-based corporation providing smart environment solutions using Internet of Things technology for public venues."
+  ],
+  "quote": {
+   "text": "ZIG Platform is an AI-powered hands-free ticketing and validation system for mobility networks and venues.",
+   "url": "https://zed.digital/"
+  },
+  "sources": [
+   {
+    "url": "https://zed.digital/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zed.digital/who-we-are/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zed.digital/"
+   ],
+   [
+    "https://zed.digital/",
+    "https://zed.digital/who-we-are/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://spektrasystems.com/blog/best-lms-for-technical-training"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Spektra Systems builds three cloud platforms: SaaSify for cloud marketplace go-to-market, CloudLabs for hands-on lab and workshop environments, and CSP Control Center for Microsoft CSP billing and subscription automation. CloudLabs provisions browser-based, hands-on cloud environments for training, workshops and pre-sales demos, with labs that can run on Azure, AWS or Google Cloud. SaaSify lets software vendors list, transact and co-sell on AWS, Azure and Google Cloud marketplaces while handling invoicing and billing automation.",
+   "The company states it typically works with independent software vendors listing on cloud marketplaces, enterprises and systems integrators running hands-on enablement, Microsoft CSP partners, and universities, colleges and training providers. The about page confirms the company serves tech companies scaling through hyperscalers and educational institutions pursuing upskilling."
+  ],
+  "quote": {
+   "text": "We are a partner-focused cloud solutions company, and we build three platforms: SaaSify for cloud marketplace go-to-market, CloudLabs for hands-on lab and workshop environments, and CSP Control Center for Microsoft CSP billing and subscription automation.",
+   "url": "https://spektrasystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://spektrasystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://spektrasystems.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://spektrasystems.com"
+   ],
+   [
+    "https://spektrasystems.com",
+    "https://spektrasystems.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

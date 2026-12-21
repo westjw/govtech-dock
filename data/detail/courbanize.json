@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "coUrbanize provides community engagement software that turns resident feedback into reports for planning and development projects. The company was founded by an urban planner with the mission of improving the real estate development process through inclusive engagement, and has worked with hundreds of teams since. Its software has helped teams scale public outreach and build support for projects.",
+   "A development finance agency used the platform to gather budget ideas from residents, including those who spoke Arabic and Spanish, for a city block grant allocation. A property developer used the platform to share thousands of comments with city councilmembers in support of a large mixed-use development proposal."
+  ],
+  "quote": {
+   "text": "coUrbanize transforms community feedback into actionable insights with AI-powered reports.",
+   "url": "https://www.courbanize.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.courbanize.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.courbanize.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.courbanize.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.courbanize.com/case-studies/how-an-immigrant-rich-city-collected-hundreds-of-budget-ideas",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.courbanize.com",
+    "https://www.courbanize.com/about"
+   ],
+   [
+    "https://www.courbanize.com/case-studies/how-an-immigrant-rich-city-collected-hundreds-of-budget-ideas",
+    "https://www.courbanize.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

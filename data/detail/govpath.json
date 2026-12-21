@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "GovPath 2026 Year in Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/yearinreview-2026"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "On-Demand Webinar: Inside Denver's Permitting Modernization: What They've Learned, What's Next, and Where AI Fits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/denver-webinar"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "On-Demand Webinar: Upgrade Your Citizen Experience on Accela with GWiz & DigEplan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/digeplan-webinar"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Lead The Way Award Winners - Colorado and Florida",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/lead-the-way-2026b"
+  },
+  {
+   "date": "2026-06-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "On-Demand Roundtable: Top Permitting & Licensing Challenges IT & Business Leaders Are Solving",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/roundtable-webinar"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Modernizing Permit Intake for the Accela Citizen Portal with GovPath\u2019s GWiz and Avolve\u2019s DigEplan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/modernizing"
+  },
+  {
+   "date": "2026-03-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "On-Demand Webinar: How Jess Brought San Mateo County IT, Staff, and Vendors Together With One Flexible Support Model",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/sidekick-webinar"
+  },
+  {
+   "date": "2026-03-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Lead The Way Award Winners - California",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/lead-the-way-2026a"
+  },
+  {
+   "date": "2026-03-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "GovPath\u2019s TrueBill Solutions Acquired by Govineer Solutions",
+   "kind": "funding",
+   "kind_rule": "Acquired by",
+   "url": "https://www.govpath.tech/news/truebill-acquired"
+  },
+  {
+   "date": "2026-02-19",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "On-Demand Webinar: The Avondale Effect: How Business Process Review Drives Real Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govpath.tech/news/bpr-webinar"
+  },
+  {
+   "date": "2026-01-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "GovPath Announces Appointment of David Hernandez as CFO",
+   "kind": "leadership",
+   "kind_rule": "as CFO",
+   "url": "https://www.govpath.tech/news/new-cfo"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "GovPath offers subscription-based products for permitting and licensing that integrate with existing government technology. The permitting and licensing offerings include AI-driven guidance to route applicants to the correct permit, tools for digital signatures, SMS notifications, and automated inspection scheduling. Additional add-ons cover payment processor integration, electronic plan review through ePermitHub and DigEplan, document consolidation, and a connector linking Laserfiche with Accela.",
+   "The company positions these tools as support for back office operations, billing, permitting, and inspections at agencies. GovPath's history ties to Accela-focused product development and implementation work for government clients."
+  ],
+  "quote": {
+   "text": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch.",
+   "url": "https://www.govpath.tech/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.govpath.tech/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govpath.tech/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govpath.tech/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govpath.tech/products"
+   ],
+   [
+    "https://www.govpath.tech/",
+    "https://www.govpath.tech/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

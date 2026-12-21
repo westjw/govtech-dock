@@ -1,112 +1,146 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Elastic and HoneyHive join forces to advance AI observability and evaluation",
+   "first_seen": "2026-12-19",
+   "headline": "Post-quantum security: How Elastic is prepared, and what to do next",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/elastic-and-honeyhive"
+   "url": "https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Celebrating Microsoft Ignite with Azure region expansion in Toronto",
+   "first_seen": "2026-12-19",
+   "headline": "Elastic and AWS accelerate the agentic AI era",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/elastic-cloud-serverless-now-available-azure-toronto"
+   "url": "https://www.elastic.co/blog/elastic-aws-reinvent-2026"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Java4Shell Remote Code Execution (RCE) Vulnerability - CVE-2026-114938",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "How security leaders see AI being used in the SOC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/how-security-leaders-see-ai-being-used-in-the-soc"
-  },
-  {
-   "date": "2026-11-10",
+   "date": "2026-12-15",
    "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Elastic Stack 8.19.25 released",
+   "first_seen": "2026-12-16",
+   "headline": "Elastic Stack 9.5.8 released",
    "kind": "product",
    "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-8-19-25-released"
+   "url": "https://www.elastic.co/blog/elastic-stack-9-5-8-released"
   },
   {
-   "date": "2026-11-06",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Scaling cyber protection for US critical infrastructure: How Elastic supports the Community Cyber Resilience Foundation",
+   "first_seen": "2026-12-15",
+   "headline": "A quiet SIEM isn't a healthy SIEM: See what\u2019s missing with Elastic",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/how-elastic-supports-the-community-cyber-resilience-foundation"
+   "url": "https://www.elastic.co/blog/observability-for-SIEM"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "AI in the SOC: Where security teams stand",
+   "first_seen": "2026-12-10",
+   "headline": "Google Cloud Private Service Connect for Elastic Cloud Serverless is now generally available",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/ai-adoption-in-soc"
+   "url": "https://www.elastic.co/blog/google-cloud-private-service-connect-elastic-cloud-serverless"
   },
   {
-   "date": "2026-11-02",
+   "date": "2026-12-10",
    "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Elastic Stack 8.19.24 released",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-8-19-24-released"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Elastic Stack 9.4.9 released",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-9-4-9-released"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Elastic Stack 9.5.6 released",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-9-5-6-released"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Elastic is a Strong Performer in The Forrester Wave\u2122 for AIOps Platforms, Q4 2026",
+   "first_seen": "2026-12-10",
+   "headline": "DevRel newsletter \u2014 December 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/forrester-wave-aiops-platforms-2026"
+   "url": "https://www.elastic.co/blog/devrel-newsletter-december-2026"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "How Elastic helps Audi Revolut F1\u00ae Team find what matters across engineering software",
+   "first_seen": "2026-12-07",
+   "headline": "How public sector leaders can control AI token costs and prevent budget overruns",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.elastic.co/blog/elastic-audi-revolut-f1-team-partnership"
+   "url": "https://www.elastic.co/blog/public-sector-ai-token-cost-control"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "NVIDIA Nemotron is now available in Elastic Inference Service (EIS)",
+   "kind": "product",
+   "kind_rule": "now available",
+   "url": "https://www.elastic.co/blog/nvidia-nemotron-elastic-inference-service"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Elastic Security\u2019s agentic AI for air-gapped SOCs with NVIDIA Nemotron",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/elastic-security-alertzero-nvidia-nemotron-3-ultra"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Elastic achieves the new AWS Data Competency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/elastic-aws-data-competency"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Powering partner growth with Elastic Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/security-partner-activation-for-revenue-kickstart"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Elastic 9.6: AlertZero, ES|QL S3 Data Federation, Universal Alerting, and more!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/whats-new-elastic-9-6-0"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Elastic builds a data platform that unifies search, observability, and security, helping organizations ingest, normalize, and operationalize data at scale. Its security product supports security operations centers with SIEM, endpoint detection, and cloud defense capabilities powered by machine learning.",
+   "Defense agencies use the platform for cyber defense operations, situational awareness, and intelligence workflows. Government agencies use it to enable Zero Trust architectures, meet compliance standards, and build generative AI citizen services, while state and local government leaders use it for SIEM deployment and real-time data access. Colleges, universities, and K-12 districts also use Elastic to unify data for security, student outcomes, and campus operations."
+  ],
+  "quote": {
+   "text": "Elastic transforms fragmented public sector data into a single, AI-ready foundation",
+   "url": "https://www.elastic.co/industries/public-sector/"
+  },
+  "sources": [
+   {
+    "url": "https://www.elastic.co/industries/public-sector/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.elastic.co/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.elastic.co/platform/autoops",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.elastic.co/industries/public-sector/"
+   ],
+   [
+    "https://www.elastic.co/industries/public-sector/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

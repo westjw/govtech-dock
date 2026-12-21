@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2017-11-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VeriPic Announces its VeriPic 1 Body Worn Cameras",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.veripic.com/wp-content/uploads/Orion-Press-Release-1.pdf"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "VeriPic sells a suite of digital evidence management products to law enforcement and public safety agencies. The suite runs from collecting evidence in the field through citizen-submitted uploads, organized storage, redaction and courtroom preparation. The company says agencies can use it to reduce case processing time, respond faster to FOIA and discovery requests, and organize files by case, officer or keyword.",

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "What airport security teams need from Spatial Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsight.ai/insights/what-airport-security-teams-need-from-spatial-intelligence/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-02",
+   "headline": "Schneider Electric and Outsight collaborate to advance passenger-centric airport operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsight.ai/insights/schneider-electric-and-outsight-collaborate-to-advance-passenger-centric-airport-operations/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "card-date",
    "first_seen": "2026-11-19",
@@ -13,7 +31,7 @@
    "date": "2026-11-16",
    "date_source": "card-date",
    "first_seen": "2026-11-16",
-   "headline": "Outsight, Intel and Microsoft bring Dynamic World Models to the Enterprise Edge",
+   "headline": "World Models at the Edge with Intel and Microsoft",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsight.ai/insights/outsight-intel-and-microsoft-bring-dynamic-world-models-to-the-edge/"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Outsight named in the Gartner Hype Cycle for Physical AI, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsight.ai/insights/outsight-named-in-the-gartner-hype-cycle-for-physical-ai-2026/"
-  },
-  {
-   "date": "2026-04-23",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Aeroporti di Roma to deploy Outsight's Physical AI solution at scale across Rome Fiumicino Airport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsight.ai/insights/aeroporti-di-roma-to-deploy-outsight/"
   }
  ],
  "profile": {

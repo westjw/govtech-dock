@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Stop searching for bids. Let them find you.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bidsandtenders.com/news/ai-bid-matching/"
+  },
+  {
    "date": "2026-07-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",

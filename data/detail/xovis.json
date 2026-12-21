@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Xovis builds 3D sensor technology and cloud-based software for measuring how people move through spaces such as airport terminals, train platforms, shopping malls, museums, and buildings. In airports, the company's AERO Passenger Flow Management System and PF-Series sensors track passengers from curb to gate to measure queue waiting times and support terminal operations. In retail, the sensors count customers, measure dwell time, and analyze visitor journeys so stores can adjust staffing and layout.",
+   "The company also offers automatic passenger counting for transportation operators to track ridership and improve operations."
+  ],
+  "quote": {
+   "text": "The Platform for Rethinking People Flow",
+   "url": "https://www.xovis.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.xovis.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xovis.com/solutions/airport",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xovis.com/solutions/retail",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.xovis.com",
+    "https://www.xovis.com/solutions/airport",
+    "https://www.xovis.com/solutions/retail"
+   ],
+   [
+    "https://www.xovis.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

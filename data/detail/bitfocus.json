@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Medicaid Is Changing: What HMIS Teams Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bitfocus.com/blog/medicaid-is-changing-what-hmis-teams-need-to-know"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "What to Know About California\u2019s ASCMI Consent Form \u2014 and How to Build It in Clarity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bitfocus.com/blog/what-to-know-about-californias-ascmi-consent-form-and-how-to-build-it-in-clarity"
+  },
+  {
    "date": "2026-06-19",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bitfocus.com/blog/clarity-cast-how-communities-can-survive-federal-funding-changes"
-  },
-  {
-   "date": "2025-08-21",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "More Speed, More Connections: Your August 2025 Clarity Update",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.bitfocus.com/blog/august-product-release"
-  },
-  {
-   "date": "2025-06-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Smarter, Smoother, and More Supportive: Your June 2025 Clarity Update",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.bitfocus.com/blog/smarter-smoother-and-more-supportive"
   }
  ],
  "profile": {

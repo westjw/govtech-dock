@@ -1081,10 +1081,6 @@
   "ok": true,
   "note": "https://cdn.prod.website-files.com/6929c987d0764313881be2cb/693890095011d3668a3e03a8_aidkit-favicon-medium.png"
  },
- "identiv": {
-  "ok": true,
-  "note": "https://identiv.com/wp-content/uploads/2026/01/cropped-favicon-min-192x192.png"
- },
  "ameelio": {
   "ok": true,
   "note": "https://cdn.prod.website-files.com/62b46effbcd71847b5acd1bc/62c731a483c19f51514a6fe3_ogimage.jpg"
@@ -2859,10 +2855,6 @@
   "ok": true,
   "note": "https://lyt.ai/hubfs/LYTfavicon.png"
  },
- "sahay-ai": {
-  "ok": true,
-  "note": "https://www.sahay.io/icon.png?ffeefd3a3d55f341"
- },
  "transify": {
   "ok": true,
   "note": "https://cdn.prod.website-files.com/6627dd62d6df44cb0dbd4233/6628299fb992cc5d48997f95_icon-256_x_256.png",
@@ -3239,10 +3231,6 @@
   "ok": false,
   "note": "no readable icon on the site"
  },
- "kpa": {
-  "ok": true,
-  "note": "https://hs.kpa.io/hubfs/EVGN-2026_Auto_IMG_KPA-Logomark-Full-Color-Transparent-Background.png"
- },
  "kinotek-inc": {
   "ok": true,
   "note": "https://images.squarespace-cdn.com/content/v1/5fca42d81c277604413e21cd/a6af1c70-9543-4274-a051-c064227a4856/favicon.ico?"
@@ -3274,10 +3262,6 @@
  "mcci": {
   "ok": true,
   "note": "https://mcci.com/wp-content/uploads/2018/11/icon2-300x300.png"
- },
- "moev-inc": {
-  "ok": true,
-  "note": "https://moev.co/icon-512.png"
  },
  "mitel": {
   "ok": true,
@@ -9543,5 +9527,506 @@
   "url": "https://carto.com/images/og-default.webp",
   "sha256": "3467c8134e58e1cb1c614e63bed32b135a71d10c901f78d220c174314fb59ecf",
   "review": true
+ },
+ "dun-bradstreet-inc": {
+  "ok": true,
+  "note": "https://www.dnb.com/etc.clientlibs/dnb-marketing-website/clientlibs/clientlib-react/resources/logo192.png",
+  "site": "https://www.dnb.com/",
+  "on": "2026-11-26",
+  "via": "apple-touch-icon",
+  "url": "https://www.dnb.com/etc.clientlibs/dnb-marketing-website/clientlibs/clientlib-react/resources/logo192.png",
+  "sha256": "84711bfed5e5640e82a1f1f38f51eb2b7f92be38339ea611c990ed63b0f18dc0"
+ },
+ "docusign-inc": {
+  "ok": true,
+  "note": "https://www.docusign.com/assets/images/android-chrome-192x192.png",
+  "site": "https://www.docusign.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://www.docusign.com/assets/images/android-chrome-192x192.png",
+  "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
+ },
+ "checkr": {
+  "ok": true,
+  "note": "https://checkr.com/apple-icon.png",
+  "site": "https://checkr.com/",
+  "on": "2026-11-29",
+  "via": "apple-touch-icon",
+  "url": "https://checkr.com/apple-icon.png",
+  "sha256": "8bc5799144c041ccaf62b5c26a8eb23996019a6b4a4f51dc6fd453c936c54ee7"
+ },
+ "boomi": {
+  "ok": true,
+  "note": "https://boomi.com/wp-content/uploads/2024/08/cropped-Boomi_Logo_Icon_Navy.png",
+  "site": "https://boomi.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://boomi.com/wp-content/uploads/2024/08/cropped-Boomi_Logo_Icon_Navy.png",
+  "sha256": "f932773be7901cfb2745baa2c27ffdf37e41dc0f6ffe67b50124a3d35b72e311"
+ },
+ "precisely": {
+  "ok": true,
+  "note": "https://www.precisely.com/wp-content/uploads/2021/07/favicon.webp",
+  "site": "https://www.precisely.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://www.precisely.com/wp-content/uploads/2021/07/favicon.webp",
+  "sha256": "cc89538ade01731a1513966ecdc17e457c984b9a6ee7a76344fea305da90d881"
+ },
+ "kahoot": {
+  "ok": true,
+  "note": "https://kahoot.com/wp-content/themes/kahoot2017/assets/img/go-bar/kahoot-go-stacked-logo.svg",
+  "site": "https://kahoot.com/",
+  "on": "2026-11-29",
+  "via": "markup-logo",
+  "url": "https://kahoot.com/wp-content/themes/kahoot2017/assets/img/go-bar/kahoot-go-stacked-logo.svg",
+  "sha256": "371f7042055ad1e9b07c68a5dc916c9394086ba3be3d3631c0ba75660630e907",
+  "review": true
+ },
+ "pantheon": {
+  "ok": true,
+  "note": "https://pantheon.io/themes/custom/pagoda/pantheon-logo.svg",
+  "site": "https://pantheon.io/",
+  "on": "2026-11-29",
+  "via": "markup-logo",
+  "url": "https://pantheon.io/themes/custom/pagoda/pantheon-logo.svg",
+  "sha256": "a1e89c4b2b462c3f4e6202ca8b23f73134ded76e4d3a490218297c682c801d50",
+  "review": true
+ },
+ "agate-software": {
+  "ok": true,
+  "note": "https://agatesoftware.com/wp-content/uploads/2022/06/cropped-logo-192x192.png",
+  "site": "https://agatesoftware.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://agatesoftware.com/wp-content/uploads/2022/06/cropped-logo-192x192.png",
+  "sha256": "905f3f948b4a88011afe21994215c5023d96cac9f99005be96fe294caf83f536"
+ },
+ "4m-analytics": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/67d5dab5ed5716afa710d2ba/6aff33e65d91d525739f3cd3_IMG_5300.png",
+  "site": "https://www.4manalytics.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://cdn.prod.website-files.com/67d5dab5ed5716afa710d2ba/6aff33e65d91d525739f3cd3_IMG_5300.png",
+  "sha256": "e556c54cb2a31ce650043bf6467ecfa9f8d4db2e3c1a4a45eea3520e9139c885"
+ },
+ "green-river": {
+  "ok": true,
+  "note": "https://greenriver.com/wp-content/uploads/2023/03/cropped-gr-logo-square-small-300x300.webp",
+  "site": "https://greenriver.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://greenriver.com/wp-content/uploads/2023/03/cropped-gr-logo-square-small-300x300.webp",
+  "sha256": "619be4c0804b1efd68ff39efc7e8898877feca871b7bb2212b70155298c43830"
+ },
+ "snowflake": {
+  "ok": false,
+  "note": "blocked to non-browser clients (403)",
+  "site": "https://www.snowflake.com/",
+  "on": "2026-11-30"
+ },
+ "fiserv": {
+  "ok": true,
+  "note": "https://www.fiserv.com/content/dam/fiserv-ent/final-files/digital-graphics/fiserv-com-graphics/fiserv-logo-orange-ff6600",
+  "site": "https://www.fiserv.com/",
+  "on": "2026-11-30",
+  "via": "markup-logo",
+  "url": "https://www.fiserv.com/content/dam/fiserv-ent/final-files/digital-graphics/fiserv-com-graphics/fiserv-logo-orange-ff6600.svg",
+  "sha256": "75605328f0ba99021a81cc1771a878f37853337091094b7004a89f376b1ca2b8",
+  "review": true
+ },
+ "sysaid": {
+  "ok": true,
+  "note": "https://cdn.sysaid.com/wp-content/uploads/sysaid-logo-blogs.png",
+  "site": "https://www.sysaid.com/",
+  "on": "2026-11-30",
+  "via": "markup-logo",
+  "url": "https://cdn.sysaid.com/wp-content/uploads/sysaid-logo-blogs.png",
+  "sha256": "8b4702c7eb97e0a2a94152dc85a5e7cac9fb1a50c9b2604605eac5a2c51adfb7",
+  "review": true
+ },
+ "tellabs": {
+  "ok": true,
+  "note": "https://b3219540.assetcdn.net/2.0/3219540/wp-content/uploads/2024/08/cropped-tellabs-favicon-192x192.png",
+  "site": "https://tellabs.com/",
+  "on": "2026-11-30",
+  "via": "declared-icon",
+  "url": "https://b3219540.assetcdn.net/2.0/3219540/wp-content/uploads/2024/08/cropped-tellabs-favicon-192x192.png",
+  "sha256": "8406c169d24feaf3b1dc42d3c6367bbc430f71e167c060996fb0f03ff6c43a73"
+ },
+ "learning-ally": {
+  "ok": true,
+  "note": "https://i0.wp.com/learningally.org/wp-content/uploads/2026/08/cropped-LA-Soundwaves-Icon-.png",
+  "site": "https://learningally.org/",
+  "on": "2026-11-30",
+  "via": "declared-icon",
+  "url": "https://i0.wp.com/learningally.org/wp-content/uploads/2026/08/cropped-LA-Soundwaves-Icon-.png",
+  "sha256": "146027ba562e7a6511ada8ca0f57fb8773cd7d457749b58cff752a434d6d84ae"
+ },
+ "genesys": {
+  "ok": true,
+  "note": "https://www.genesys.com/media/cropped-favicon32-192x192.png",
+  "site": "https://www.genesys.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://www.genesys.com/media/cropped-favicon32-192x192.png",
+  "sha256": "dce6f81363fcdc8eddac8b732cef4185189e9f41c1ac6f97ea016098a7c04ccb"
+ },
+ "blackbaud": {
+  "ok": true,
+  "note": "https://www.blackbaud.com/wp-content/uploads/2026/07/cropped-FAVICON-SecondardyBrandmark-32x32-2-192x192.png",
+  "site": "https://www.blackbaud.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://www.blackbaud.com/wp-content/uploads/2026/07/cropped-FAVICON-SecondardyBrandmark-32x32-2-192x192.png",
+  "sha256": "d5416906cc317d1ab1610a662a87a3b1ce26f3c1de015eb9117dbcc270ae6ff6"
+ },
+ "diligent": {
+  "ok": true,
+  "note": "https://www.diligent.com/assets/diligent-logo.svg",
+  "site": "https://www.diligent.com/",
+  "on": "2026-12-01",
+  "via": "markup-logo",
+  "url": "https://www.diligent.com/assets/diligent-logo.svg",
+  "sha256": "00ba1952b71c1b943f4c148bd7ca988c900696f5eb91e39c621fc31b46f9db9a",
+  "review": true
+ },
+ "qlik": {
+  "ok": true,
+  "note": "https://www.qlik.com/icons/icon-512x512.png",
+  "site": "https://www.qlik.com",
+  "on": "2026-12-01",
+  "via": "apple-touch-icon",
+  "url": "https://www.qlik.com/icons/icon-512x512.png",
+  "sha256": "a4a16415b1a216412d1aa4246abf81078d0d579e492f49ed79b03b7101bd0f05"
+ },
+ "kpa": {
+  "ok": true,
+  "note": "https://novara.com/wp-content/uploads/2026/06/novara-favicon-416x416.webp",
+  "site": "https://novara.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://novara.com/wp-content/uploads/2026/06/novara-favicon-416x416.webp",
+  "sha256": "a06fe4701a53011301e1911bf7cad10253e6556502fccc10d742c824931429a1"
+ },
+ "oracle-netsuite-for-government": {
+  "ok": true,
+  "note": "https://www.oracle.com/a/ocom/img/social-og-netsuite-1200x630.jpg",
+  "site": "https://www.oracle.com/government/state-local/netsuite-for-government/",
+  "on": "2026-12-01",
+  "via": "og-image",
+  "url": "https://www.oracle.com/a/ocom/img/social-og-netsuite-1200x630.jpg",
+  "sha256": "8ca6b7c50b5f4964e220a4e8328c893b2fcd720a3c0a9b29084cb6f6d0d7bdd4",
+  "review": true
+ },
+ "gitlab": {
+  "ok": true,
+  "note": "https://about.gitlab.com/images/ico/favicon-192x192.png",
+  "site": "https://about.gitlab.com",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://about.gitlab.com/images/ico/favicon-192x192.png",
+  "sha256": "8274a7c15c1c7c5a07fdb684f8a7e5b417fe74ea2321fdd1c830fc9b18b50cb0"
+ },
+ "turnitin": {
+  "ok": true,
+  "note": "https://www.turnitin.com/system/shared-assets/product-logos/turnitin-logo.svg",
+  "site": "https://www.turnitin.com",
+  "on": "2026-12-04",
+  "via": "markup-logo",
+  "url": "https://www.turnitin.com/system/shared-assets/product-logos/turnitin-logo.svg",
+  "sha256": "5fa043f01acfd88f4d80d48467748683a6096f25e64f1468164e1644a205afda",
+  "review": true
+ },
+ "amplify": {
+  "ok": true,
+  "note": "https://ej2uh7skei8.exactdn.com/wp-content/uploads/2025/03/cropped-android-chrome-512x512-1.png",
+  "site": "https://amplify.com",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://ej2uh7skei8.exactdn.com/wp-content/uploads/2025/03/cropped-android-chrome-512x512-1.png",
+  "sha256": "94b41366f0d8412837da95d2e027747beca7b469cb7e4438a853699ae317203a"
+ },
+ "cloudlabs-by-spektra-systems": {
+  "ok": true,
+  "note": "https://spektrasystems.com/favicon.png",
+  "site": "https://spektrasystems.com",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://spektrasystems.com/favicon.png",
+  "sha256": "595b0de071a944d8b2bf391c7c7f89d1316f12d82a597111ab4475138686cc94"
+ },
+ "xello": {
+  "ok": true,
+  "note": "https://xello.world/wp-content/themes/xello/public/build/assets/apple-touch-icon-CW9Khgo2.png",
+  "site": "https://xello.world",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://xello.world/wp-content/themes/xello/public/build/assets/apple-touch-icon-CW9Khgo2.png",
+  "sha256": "9efb7967f493cf5e8866c67f8cf8732986828a74b6dae6d21a4eaab169bf5381"
+ },
+ "weave-grid-inc": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/62c71c576987c5a343e57279/630310aefcb6c432075f9dc6_wg-webclip.png",
+  "site": "https://www.weavegrid.com/",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/62c71c576987c5a343e57279/630310aefcb6c432075f9dc6_wg-webclip.png",
+  "sha256": "0676c5883c33da4dceb34c481020a9dc9d9d13a8f75d23b9c506d9694e813940"
+ },
+ "blr": {
+  "ok": true,
+  "note": "https://blr.com/app/uploads/2022/08/cropped-blr-logo-192x192.png",
+  "site": "https://blr.com/",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://blr.com/app/uploads/2022/08/cropped-blr-logo-192x192.png",
+  "sha256": "7c9a60e5493655096a91a996d829330742a231ef34b87ba3fa3ce292397c1e87"
+ },
+ "edmentum": {
+  "ok": true,
+  "note": "https://cdn.edmentum.com/edmentum/logos/Edmentum-E-180x180.png",
+  "site": "https://www.edmentum.com",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.edmentum.com/edmentum/logos/Edmentum-E-180x180.png",
+  "sha256": "30d28f38be4655bace48780a97cf3931bbc675bbda6333802140ef19ca563c33"
+ },
+ "eset-llc": {
+  "ok": true,
+  "note": "https://web-assets.eset.com/typo3conf/ext/eset_base/Resources/Public/img/device/apple-touch-icon.png",
+  "site": "https://www.eset.com/us/",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://web-assets.eset.com/typo3conf/ext/eset_base/Resources/Public/img/device/apple-touch-icon.png",
+  "sha256": "36bbb70889bee1718c62eac6eefb4315aef7c499a66de64c74bb0f52a3497f2d"
+ },
+ "etap-operation-technology": {
+  "ok": true,
+  "note": "https://etap.com/favicon/apple-touch-icon.png",
+  "site": "https://etap.com",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://etap.com/favicon/apple-touch-icon.png",
+  "sha256": "8eb67639cf82a58c393627b0369d216a8c74a81e0f2c2c5cb489b5c0c833ebdb"
+ },
+ "prepass": {
+  "ok": true,
+  "note": "https://prepass.com/wp-content/uploads/2024/10/cropped-Prepass-favicon-192x192.png",
+  "site": "https://prepass.com/",
+  "on": "2026-12-05",
+  "via": "declared-icon",
+  "url": "https://prepass.com/wp-content/uploads/2024/10/cropped-Prepass-favicon-192x192.png",
+  "sha256": "0f0517b76aec0263c0619e0942fd031e259f81e04c546789bd9b25dec4bd061b"
+ },
+ "great-minds-pbc": {
+  "ok": true,
+  "note": "https://greatminds.org/hubfs/GM%20Logos%20-%202025/Great%20Minds%20Logo%20%C2%AE%20black_4%20inch.svg",
+  "site": "https://greatminds.org",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://greatminds.org/hubfs/GM%20Logos%20-%202025/Great%20Minds%20Logo%20%C2%AE%20black_4%20inch.svg",
+  "sha256": "2cae9c107ccae57c6a31df65572c884acf97b393380e8ab19db51679eb365db3",
+  "review": true
+ },
+ "exodigo": {
+  "ok": false,
+  "note": "blocked to non-browser clients (429)",
+  "site": "https://www.exodigo.com",
+  "on": "2026-12-05"
+ },
+ "blackberry": {
+  "ok": true,
+  "note": "https://assets.blackberry.com/f/286245462458556/400x400/8d9dc4fd15/blackberry-logo.webp",
+  "site": "https://www.blackberry.com/",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://assets.blackberry.com/f/286245462458556/400x400/8d9dc4fd15/blackberry-logo.webp",
+  "sha256": "d202a0d50ad0a33228802db8d8b0e826452403286714cb5eac834901d0f071f3",
+  "review": true
+ },
+ "repay": {
+  "ok": true,
+  "note": "https://repay.com/hubfs/repay-migration/page-005/p005-2323e9713324dfb6.png",
+  "site": "https://repay.com/",
+  "on": "2026-12-05",
+  "via": "declared-icon",
+  "url": "https://repay.com/hubfs/repay-migration/page-005/p005-2323e9713324dfb6.png",
+  "sha256": "4258bbc3632c64e547b3fb0265f3f96d9e2246f1203c96badd5db4e9cb98843c"
+ },
+ "korterra": {
+  "ok": true,
+  "note": "https://korterra.com/hs-fs/hubfs/Korterra_Jan2026/Images/korterra-logo.png",
+  "site": "https://korterra.com",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://korterra.com/hs-fs/hubfs/Korterra_Jan2026/Images/korterra-logo.png",
+  "sha256": "080f1fb703df4f7f392c850d68b241f8d208d214bcca1b665f83ef45496a8f8b",
+  "review": true
+ },
+ "project-lead-the-way": {
+  "ok": true,
+  "note": "https://www.pltw.org/hubfs/mjtw-assets/logos/br26_PLTW%20Logo%20Primary%20Accent.svg",
+  "site": "https://www.pltw.org",
+  "on": "2026-12-07",
+  "via": "markup-logo",
+  "url": "https://www.pltw.org/hubfs/mjtw-assets/logos/br26_PLTW%20Logo%20Primary%20Accent.svg",
+  "sha256": "6406c151356c5ecb51913fab692d2b97ed1eeb9d3bef10f486aab9e1e90e8552",
+  "review": true
+ },
+ "abre": {
+  "ok": true,
+  "note": "https://abre.com/wp-content/uploads/2026/08/cropped-abre-icon-halo-512-192x192.png",
+  "site": "https://abre.com",
+  "on": "2026-12-10",
+  "via": "declared-icon",
+  "url": "https://abre.com/wp-content/uploads/2026/08/cropped-abre-icon-halo-512-192x192.png",
+  "sha256": "99a126b16324df63b4bcc99e56065e60ffc52746241f543e3bc5ced9335501b6"
+ },
+ "deccan-international": {
+  "ok": true,
+  "note": "https://deccanintl.com/wp-content/themes/deccan/library/images/deccan-logo-1.png",
+  "site": "https://deccanintl.com",
+  "on": "2026-12-11",
+  "via": "markup-logo",
+  "url": "https://deccanintl.com/wp-content/themes/deccan/library/images/deccan-logo-1.png",
+  "sha256": "65696fb1107582259601c8a433f81f4d59947b6f06e19a47a3f062144ead550d",
+  "review": true
+ },
+ "divot-assets": {
+  "ok": true,
+  "note": "https://divotassets.com/wp-content/uploads/2024/11/cropped-DA-Logo-Mark-in-BoxPNG-192x192.png",
+  "site": "https://divotassets.com/",
+  "on": "2026-12-11",
+  "via": "declared-icon",
+  "url": "https://divotassets.com/wp-content/uploads/2024/11/cropped-DA-Logo-Mark-in-BoxPNG-192x192.png",
+  "sha256": "e92bf45088d8dd3d4ea6f34c208536af0b8ade14c3c64703369034f69cc75dc0"
+ },
+ "govhost": {
+  "ok": true,
+  "note": "https://static.wixstatic.com/media/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_",
+  "site": "https://www.govhost.com/",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://static.wixstatic.com/media/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8ff3a2_ec1fa480cb0d47709d036004087f2bfc%7Emv2.png",
+  "sha256": "2e9ef786e7bd9d1b881a964e669b85ea60bfaaf6665af30827640d9b6de003e2"
+ },
+ "darwin-ai": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/674988313ec1e57f3bac35bc/67d17fe948b3b5bfceb9df75_Horizontal%20logo.png",
+  "site": "https://www.darwingov.com",
+  "on": "2026-12-12",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/674988313ec1e57f3bac35bc/67d17fe948b3b5bfceb9df75_Horizontal%20logo.png",
+  "sha256": "eb5df1ed1c76866c6e7e32de6f2ca64f239df3b0fac3dd8859d47796c4808e53"
+ },
+ "altumint-inc": {
+  "ok": true,
+  "note": "https://altumint.com/wp-content/uploads/2026/10/cropped-favicon-192x192.png",
+  "site": "https://altumint.com/",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://altumint.com/wp-content/uploads/2026/10/cropped-favicon-192x192.png",
+  "sha256": "d234650aeb4e2d3429e22dd3266e1a9b0767bdb41edfa0803a16ba54faae079b"
+ },
+ "gomeddo": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/6388a6ecc1788c1206821c5f/63d7a6bd5d360c0a7e2cbac3_favicon-gomeddo-256x256.png",
+  "site": "https://www.gomeddo.com/",
+  "on": "2026-12-12",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/6388a6ecc1788c1206821c5f/63d7a6bd5d360c0a7e2cbac3_favicon-gomeddo-256x256.png",
+  "sha256": "0697ccffcf05e4ddad98e050fca274ab51be7621927e3cf37268d5d91cae1bfd"
+ },
+ "adsystech": {
+  "ok": true,
+  "note": "https://www.adsystech.com/wp-content/uploads/2018/04/cropped-adsystechfavicon-1-192x192.jpg",
+  "site": "https://www.adsystech.com",
+  "on": "2026-12-12",
+  "via": "declared-icon",
+  "url": "https://www.adsystech.com/wp-content/uploads/2018/04/cropped-adsystechfavicon-1-192x192.jpg",
+  "sha256": "6fd414f983754ae2951a6c771d240302976410a3b89beaf9b69422dd30fdd713"
+ },
+ "firescape-inc": {
+  "ok": true,
+  "note": "https://www.firescape.ai/icons/firescape-logo.png",
+  "site": "https://www.firescape.ai",
+  "on": "2026-12-12",
+  "via": "markup-logo",
+  "url": "https://www.firescape.ai/icons/firescape-logo.png",
+  "sha256": "a01da4c872cfaddffe58edfd0c43a92abdecda927d9fac1acd1a920720aab235",
+  "review": true
+ },
+ "locususa": {
+  "ok": true,
+  "note": "https://locususa.com/wp-content/uploads/2022/11/cropped-Favicon-192x192.jpg",
+  "site": "https://locususa.com",
+  "on": "2026-12-15",
+  "via": "declared-icon",
+  "url": "https://locususa.com/wp-content/uploads/2022/11/cropped-Favicon-192x192.jpg",
+  "sha256": "4cf04b0c2ee818b38af35ed9d5f697923baf690e66adf83aed4ebed0ac757045"
+ },
+ "hqe-systems": {
+  "ok": true,
+  "note": "https://hqesystems.com/icons/icon-192x192.png",
+  "site": "https://hqesystems.com/",
+  "on": "2026-12-15",
+  "via": "manifest",
+  "url": "https://hqesystems.com/icons/icon-192x192.png",
+  "sha256": "cf0e6aa7b3299f75caf63f9953cdfb109555d763687d7726ef28101c7e2b758b"
+ },
+ "mprest": {
+  "ok": false,
+  "note": "redirects to mprest-landing.pages.dev - a different brand, not taken",
+  "site": "https://www.mprest.com/",
+  "on": "2026-12-16"
+ },
+ "navilens": {
+  "ok": true,
+  "note": "https://www.navilens.com/logo-navilens.png",
+  "site": "https://www.navilens.com/",
+  "on": "2026-12-16",
+  "via": "apple-touch-icon",
+  "url": "https://www.navilens.com/logo-navilens.png",
+  "sha256": "1583df617090da5a11221e18198b7dd82c51002d095af1430d34e5faac7ddeec"
+ },
+ "overgrad": {
+  "ok": true,
+  "note": "https://overgrad.com/images/og-default.png",
+  "site": "https://www.overgrad.com",
+  "on": "2026-12-16",
+  "via": "og-image",
+  "url": "https://overgrad.com/images/og-default.png",
+  "sha256": "d1e87a36b85fd12ad1f862f09309aafc6fffd4e9eec1df2a804b34d5433c691e",
+  "review": true
+ },
+ "vulcan-technologies": {
+  "ok": true,
+  "note": "https://vulcan.ai/favicon.png",
+  "site": "https://vulcan.ai",
+  "on": "2026-12-17",
+  "via": "declared-icon",
+  "url": "https://vulcan.ai/favicon.png",
+  "sha256": "07253291ca3173ef916615fa3fe121a0b85c56cedd833e63d4717a5b496fc97a",
+  "review": true
+ },
+ "trueroll": {
+  "ok": true,
+  "note": "https://static.wixstatic.com/media/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_",
+  "site": "https://www.trueroll.io",
+  "on": "2026-12-17",
+  "via": "declared-icon",
+  "url": "https://static.wixstatic.com/media/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/3c8862_bd69b2cd2c7a4ed195c930879866a121%7Emv2.png",
+  "sha256": "87deed01a56c78827b592accec865d72f3afa7cbcdcb7036ea1dfae675204f90"
+ },
+ "closure": {
+  "ok": true,
+  "note": "https://www.closure-intel.com/icon3.png",
+  "site": "https://www.closure-intel.com/",
+  "on": "2026-12-21",
+  "via": "declared-icon",
+  "url": "https://www.closure-intel.com/icon3.png",
+  "sha256": "e2a15fb6d83db81f93241ffdb0c84487a4aeb44106976a29a8af7f54c704c80d"
  }
 }

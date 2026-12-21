@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DataTech911 provides software products that support communications and data sharing between 9-1-1 call centers and their response agencies. The company's offerings raise coordination and interoperability between multiple computer-aided dispatch systems, public safety answering points, and responding agencies across municipalities. Its products address situational awareness and collaboration needs for 9-1-1 centers, EMS, and hospital emergency departments, and two named products are FirstResponse911 and StatusNet911.",
+   "Before 2012 the company built real-time software solutions for Department of Defense customers and later applied that work to the 9-1-1 community. The company guides customers from manual communications toward automatic data sharing and works with existing technology partners to build an integrated solution. DataTech911 targets small to medium-sized communities, stating its solutions fit within their budgets and personnel resources while also scaling to larger operations."
+  ],
+  "quote": {
+   "text": "Bridging the Data Gap Between Public Safety Agencies.",
+   "url": "https://datatech911.com"
+  },
+  "sources": [
+   {
+    "url": "https://datatech911.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://datatech911.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://datatech911.com"
+   ],
+   [
+    "https://datatech911.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

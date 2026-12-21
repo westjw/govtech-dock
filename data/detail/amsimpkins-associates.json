@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Operation Ghostbusters Is a Win. It Is Not the End of Ghost Students.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/operation-ghostbusters-ghost-students/"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
@@ -10,8 +19,35 @@
    "url": "https://amsa-highered.com/blog/the-hidden-cost-of-ghost-students-when-fraudulent-enrollment-takes-opportunities-away-from-real-students/"
   },
   {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Protecting Financial Aid: Using AI to Stop Synthetic Student Fraud at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/protecting-financial-aid-using-ai-to-stop-synthetic-student-fraud-at-scale/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "The Hidden Threat to Higher Ed: Understanding Ghost Students and Pell Runners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/the-hidden-threat-to-higher-ed-understanding-ghost-students-and-pell-runners/"
+  },
+  {
+   "date": "2026-08-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "5 Essential Steps to Automate Student Identity Verification in Enrollment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/5-essential-steps-to-automate-student-identity-verification-in-enrollment/"
+  },
+  {
    "date": "2026-06-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How AI and Automation Are Powering College Application Fraud Detection",
    "kind": "press",
@@ -19,8 +55,26 @@
    "url": "https://amsa-highered.com/blog/how-ai-and-automation-are-powering-college-application-fraud-detection/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "The Rise of Ghost Students: Why Higher Education Needs Application Fraud Detection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/the-rise-of-ghost-students-why-higher-education-needs-application-fraud-detection/"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "5 Best Practices for Implementing College Application Fraud Detection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://amsa-highered.com/blog/5-best-practices-for-implementing-college-application-fraud-detection/"
+  },
+  {
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The Hidden Epidemic: How to Detect \u201cGhost Students\u201d Skewing Your Enrollment Data",
    "kind": "press",
@@ -28,8 +82,8 @@
    "url": "https://amsa-highered.com/blog/the-hidden-epidemic-how-to-detect-ghost-students-skewing-your-enrollment-data-3/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Breaking Down Data Silos: The ROI of Real-Time Integration for University Operations",
    "kind": "press",
@@ -37,8 +91,8 @@
    "url": "https://amsa-highered.com/blog/breaking-down-data-silos-the-roi-of-real-time-integration-for-university-operations-2/"
   },
   {
-   "date": "2026-05-11",
-   "date_source": "index-text",
+   "date": "2026-05-12",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The True Cost of Fraudulent Applications (Beyond Lost Tuition Revenue)",
    "kind": "press",
@@ -54,5 +108,35 @@
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/the-hidden-epidemic-how-to-detect-ghost-students-skewing-your-enrollment-data-2/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "AMSimpkins & Associates offers AMSA Connect, a data integration management platform for colleges and universities. The company also provides S.A.F.E., a platform built to detect and prevent fraudulent student applications and protect the integrity of admissions processes. Its integration team works with systems including Ellucian Colleague, Ellucian Banner, Oracle's PeopleSoft, Workday, and Salesforce.",
+   "The homepage positions the company around tackling fraudulent applications and integrating data platforms for higher education institutions. It offers full cycle protection across admissions, enrollment, and financial aid processes from applicant fraud, along with real-time applicant data verification. The company also aims to eliminate data silos between campus departments by giving access to data in real time."
+  ],
+  "quote": {
+   "text": "AMSA\u2019s team specializes in real time system agnostic data integration, and applicant fraud detection for colleges and universities.",
+   "url": "https://amsa-highered.com/"
+  },
+  "sources": [
+   {
+    "url": "https://amsa-highered.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://amsa-highered.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://amsa-highered.com/about-us/"
+   ],
+   [
+    "https://amsa-highered.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

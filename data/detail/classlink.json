@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "2026: A Year of Expanding Possibilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.classlink.com/blog/partnering-with-classlink-dec-2026"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Two Free CLON Tickets and Some Advice From Your Fellow Admins",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.classlink.com/blog/keeping-up-with-clon-dec-2026"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/analytics-plus-brings-safari-activity-into-view"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "and October 13, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.classlink.com/blog/classlink-products-oct-2026"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "and September 10, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.classlink.com/blog/keeping-up-with-clon-sep-2026"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "index-text",
-   "first_seen": "2026-09-11",
-   "headline": "and September 10, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.classlink.com/blog/partnering-with-classlink-sep-2026"
   }
  ],
  "profile": {

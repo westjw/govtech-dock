@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Maximizing the Off-Season: A Strategic Approach to College Athletics Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/the-off-season-isnt-downtime-preparing-college-athletics-facilities-for-whats-next"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-15",
+   "headline": "Building a More Connected Venue Operations Strategy for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/building-a-more-connected-venue-operations-strategy-for-2027"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Beyond the Glass: Why Aquarium Safety Requires More Than Routine Inspections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/beyond-the-glass-why-aquarium-safety-requires-more-than-routine-inspections"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "24/7 Software Launches Fully Local, In-Kingdom Cloud Hosting in Saudi Arabia",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.247software.com/press-releases/24-7-software-launches-in-kingdom-cloud-hosting-in-saudi-arabia"
+  },
+  {
    "date": "2026-09-03",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -55,6 +91,15 @@
    "url": "https://www.247software.com/blog/5-signs-your-organization-has-outgrown-its-processes"
   },
   {
+   "date": "2026-07-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Task Management Software: #1 Tool to Boost Property Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.247software.com/blog/task-management-software-1-tool-to-boost-property-operations"
+  },
+  {
    "date": "2026-05-19",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.247software.com/blog/why-data-driven-kpis-are-transforming-venue-operations"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "UC 2026: Elevating Operational Excellence Through Peer Learning and Innovation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/uc-2026-elevating-operational-excellence-through-peer-learning-and-innovation"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Enterprise-Scale Venue Operations Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/enterprise-scale-venue-operations-management"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Venue Management Software: Top 8 Features to Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/venue-management-software-top-8-features-to-look-for"
-  },
-  {
-   "date": "2026-02-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Streamlining Large Venue Safety: Incident Management Best Practices Through Operations Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/streamlining-large-venue-safety-incident-management-best-practices-through-operations-software"
-  },
-  {
-   "date": "2026-01-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "5 Key Trends in Enhancing Fan Experiences at Major Venues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.247software.com/blog/5-key-trends-in-enhancing-fan-experiences-at-major-venues"
   }
  ],
  "profile": {

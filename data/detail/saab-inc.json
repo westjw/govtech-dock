@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Saab signs contract amendment for Gripen for Brazil",
+   "kind": "contract",
+   "kind_rule": "signs contract",
+   "url": "https://www.saab.com/newsroom/press-releases/2026/saab-signs-contract-amendment-for-gripen-for-brazil"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Saab to provide short-range air defence capability to Moldova",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.saab.com/newsroom/press-releases/2026/saab-to-provide-short-range-air-defence-capability-to-moldova"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Saab and the Polish Armament Agency sign contract for Deployable Digital Tower Solution",
+   "kind": "contract",
+   "kind_rule": "sign contract",
+   "url": "https://www.saab.com/newsroom/press-releases/2026/saab-and-the-polish-armament-agency-sign-contract-for-deployable-digital-tower-solution"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Saab delivers first Combat Boat 90 CX to Sweden",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.saab.com/newsroom/press-releases/2026/saab-delivers-first-combat-boat-90-cx-to-sweden"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Gripen F completes its first flight",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.saab.com/newsroom/press-releases/2026/gripen-f-completes-its-first-flight"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Saab, Inc. sells products, services and solutions to the U.S. government, industry, and commercial customers, covering military and civil security. The company states that its solutions and technologies are central to U.S. defense and homeland security. The U.S. portfolio is based on technology developed both in the United States and in Sweden.",

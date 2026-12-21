@@ -1,7 +1,70 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Grand Champion \u2013 Amilia Awards Winner: Gateway Region YMCA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/grand-champion-ymca-2026-amilia-awards-winners"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Grand Champion \u2013 Amilia Award Winner: Park District of Forest Park",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/grand-champion-amilia-award-winner-park-district-of-forest-park"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "How a lean Parks & Rec team runs the Holiday season without burning out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/podcast-blog-recap-2026-holiday-planning-parks-and-recreation"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Amilia becomes a Hubspot Technology partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/newsroom/amilia-becomes-a-hubspot-technology-partner"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Be Authentic \u2013 Amilia Award Winner: Katherine Paradis from Centre d\u2019art de Pr\u00e9ville",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/amilia-awards-winner-be-authentic-katherine-paradis-2026"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Amilia Names John Astorino President And Chief Executive Officer To Lead Its Next Chapter Of Growth",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://www.amilia.com/newsroom/amilia-names-john-astorino-president-ceo"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "5 Ways Amilia\u2019s HubSpot Integration Helps Community Organizations Grow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/amilia-hubspot-partner-announcement-how-to-help-organizations-grow"
+  },
+  {
+   "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Amilia and OneEach Partner to Modernize the Digital Experience for Community Organizations",
@@ -19,94 +82,31 @@
    "url": "https://www.amilia.com/blog/amilia-awards-2026-own-it-winner-danielle-june"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-11-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Employee spotlight: Diana\u2019s path from Digital Marketing Specialist to Senior Growth Marketing Manager",
+   "first_seen": "2026-11-24",
+   "headline": "Own it \u2013 Amilia Award Winner: Danielle June, Rancho Simi",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.amilia.com/blog/employee-spotlight-diana-lucia-viola-marketing"
+   "url": "https://www.amilia.com/blog/amilia-awards-2026-own-it-winner-danielle-june-2"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-11-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "Better Together \u2013 Amilia Award Winner: The YMCA of Muncie",
+   "first_seen": "2026-11-24",
+   "headline": "Level Up \u2013 Amilia Award Winner: Leo Creighton from Groundworks Art Lab",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.amilia.com/blog/better-together-amilia-award-winners-muncie-ymca"
+   "url": "https://www.amilia.com/blog/amilia-awards-2026-level-up-winner-leo-creighton"
   },
   {
-   "date": "2026-11-04",
+   "date": "2026-11-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "How Escondido's P&R team automates admin work with Amilia",
+   "first_seen": "2026-11-30",
+   "headline": "Care \u2013 Amilia Award Winners: Norman and Aaron, Sephardic Community Center",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.amilia.com/blog/amilia-the-parks-and-tech-podcast-episode-escondido"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "index-text",
-   "first_seen": "2026-10-06",
-   "headline": "How Park District of Forest Park Reached Peace of Mind with Better Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/how-forest-park-parks-rec-turned-two-clicks-into-peace-of-mind"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "AI Governance in Practice: How to Evaluate a Tool, and Which Type of Account to Run It On",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/ai-governance-in-practice-how-to-evaluate-a-tool-and-which-type-of-account-to-run-it-on"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Amilia listed in The Globe and Mail's Top Growing Companies List for Second Consecutive Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/newsroom/amilia-top-ranked-company-globe-and-mail-technology-category"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "AI Is Already on Your Team, Whether You Budgeted for It or Not",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/ai-is-already-on-your-team-whether-you-budgeted-for-it-or-not"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Giving back is part of who we are: Amilia named one of Canada\u2019s Best Workplaces\u2122 for Giving Back 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/newsroom/best-workplaces-for-giving-back-in-2026"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "index-text",
-   "first_seen": "2026-09-11",
-   "headline": "AI for mission-driven organizations: Chatbots vs. AI that gets work done",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/gen-vs-agentic-ai-blog-1"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "How Buffalo Grove Park District Frees Up Staff Time with Amilia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/buffalo-grove-park-district-frees-up-staff-time-with-a-smarter-registration-system"
+   "url": "https://www.amilia.com/blog/amilia-awards-2026-care-sephardic-center"
   }
  ],
  "profile": {

@@ -1,112 +1,152 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "IN-DEPTH: Palliser Capital on the rise of UK activism",
+   "first_seen": "2026-12-19",
+   "headline": "2026 wrapped: A year of Diligent innovations for compliance leaders",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/in-depth-palliser-capital-on-the-rise-of-uk-activism"
+   "url": "https://www.diligent.com/resources/blog/ai-innovations-2026-compliance-highlights"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Cybersecurity Tops the Asia-Pacific Board Agenda for 2027, While Only 15% of Leaders are Very Confident in Risk Oversight",
+   "first_seen": "2026-12-19",
+   "headline": "IN-DEPTH: Parting ways with 'say on pay'",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/company/newsroom/cyber-tops-asia-pacific-board-agenda-for-2027"
+   "url": "https://www.diligent.com/resources/blog/in-depth-parting-ways-with-say-on-pay"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "London Stewardship Series reflects on Europe\u2019s evolving activism landscape",
+   "first_seen": "2026-12-16",
+   "headline": "Who owns the decision to accept third-party risk ?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/london-stewardship-series-reflects-on-europes-evolving-activism-landscape"
+   "url": "https://www.diligent.com/resources/blog/third-party-risk-acceptance"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "How Tripadvisor built a trusted speak-up culture with Diligent Speak Up Manager",
+   "first_seen": "2026-12-15",
+   "headline": "The ultimate guide to Diligent Elevate 2027: Everything you need to know",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/tripadvisor-case-study"
+   "url": "https://www.diligent.com/resources/blog/diligent-elevate-faq"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Why the Elizabeth Holmes documentary wants your board to reconsider the word 'can'",
+   "first_seen": "2026-12-11",
+   "headline": "Directors to Nvidia's board: No CEO should be above the rules",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/elizabeth-holmes-theranos-ai-governance"
+   "url": "https://www.diligent.com/resources/blog/dci-nvidia"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "FedRAMP VDR & VER: A practical compliance guide for authorized cloud providers",
+   "first_seen": "2026-12-10",
+   "headline": "IN-DEPTH: Activists revisit take-privates",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/fedramp-vdr-ver-compliance"
+   "url": "https://www.diligent.com/resources/blog/in-depth-activists-revisit-take-privates"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Nearly 60% of Legal Leaders Say AI Adoption is Outpacing Governance, Diligent Institute Report Finds",
+   "first_seen": "2026-12-10",
+   "headline": "10 reasons why you won\u2019t want to miss Diligent Elevate 2027",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/company/newsroom/gc-risk-index-reveals-ai-governance-gaps"
+   "url": "https://www.diligent.com/resources/blog/reasons-not-to-miss-elevate"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "IN-DEPTH: Why are activists circling industrials?",
+   "first_seen": "2026-12-08",
+   "headline": "Investors Back U.S. Directors at a Record 94.5% as Proposed Regulatory Changes Raise the Stakes for Board Accountability",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/in-depth-why-are-activists-circling-industrials"
+   "url": "https://www.diligent.com/company/newsroom/record-level-support-for-director-reelections"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "FedRAMP 20x explained: KSIs, vulnerability management and continuous compliance",
+   "first_seen": "2026-12-08",
+   "headline": "The best events for publicly elected boards to attend this year",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/fedramp-20x-key-changes"
+   "url": "https://www.diligent.com/resources/blog/public-sector-events"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "GC Risk Index 2026: Risk remains elevated as regulatory pressure rises",
+   "first_seen": "2026-12-08",
+   "headline": "Don\u2019t miss celebrating these seasonal events for public boards",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/general-counsel-risk-index-report"
+   "url": "https://www.diligent.com/resources/blog/seasonal-events-public-sector"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "U.K. Cements Position as Europe\u2019s Shareholder Activism Stronghold, According to Diligent",
+   "first_seen": "2026-12-07",
+   "headline": "2027 in focus: Top trends for school boards",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/company/newsroom/corporate-governance-europe-2026-press-release"
+   "url": "https://www.diligent.com/resources/blog/top-trends-for-school-boards"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Board intelligence on demand: What's new across Diligent Boards and Entities",
+   "first_seen": "2026-12-04",
+   "headline": "Your meeting documents are accessible. Is your meeting video?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/ai-innovations-ask-governai-boards-entities"
+   "url": "https://www.diligent.com/resources/blog/ai-innovations-accessible-video"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Diligent sells a platform for governance, risk and compliance that centralizes board and executive decision-making materials. The company offers AI tools that automate board meeting preparation, including building agendas, compiling board books and generating minutes. Diligent AI also provides risk management and compliance capabilities meant to give organizations real-time insight into their risk posture.",
+   "Diligent's customer base includes a large share of major corporations, as the company states that most Fortune 500 companies use its products. The platform is used broadly by directors, executives and governance professionals across organizations of varying sizes."
+  ],
+  "quote": {
+   "text": "Centralize governance, risk and compliance in one AI platform.",
+   "url": "https://www.diligent.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.diligent.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/platform/diligent-ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/company/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/company/newsroom",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.diligent.com/",
+    "https://www.diligent.com/platform/diligent-ai"
+   ],
+   [
+    "https://www.diligent.com/",
+    "https://www.diligent.com/platform/diligent-ai"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

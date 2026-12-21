@@ -1,8 +1,22 @@
 name: add-company
 
-# Public submission flow for a static site: an issue comes in, a bot proposes an
-# entry, and a pull request goes out. No backend, publicly auditable, and
-# moderated by default because merging is a human action.
+# Public submission flow for a static site: an issue comes in, a bot reads the
+# company's own site to check it sells to US state and local government or
+# schools, and when it does, proposes an entry in a pull request. No backend,
+# publicly auditable, and moderated by default because merging is a human
+# action. The review (scripts/sled_review.py) has three answers: belongs (the
+# pull request, its quote in the body), not SLED (the issue is closed, the
+# quote in the reason) and unclear (labelled needs-a-person, left open, no
+# pull request). Five unclear answers say why in a sentence of their own:
+# the review is switched off (6: no ANTHROPIC_API_KEY repository secret, the
+# owner's ruling of 2026-11-25, or the ADD_COMPANY_REVIEW variable set to
+# anything but "on" - CLAUDE.md says how to turn it on and off), the site
+# reads as federal-only (7) or as selling only outside the US (8), which are
+# held for a person and never closed on that alone, the issue was not opened
+# by the site's form or a maintainer (9) and today's reviews are used up
+# (10). The last two are the gate's, decided BEFORE the model key reaches
+# any step. Nothing the visitor typed into the form is here: the issue
+# carries the website only (functions/api/submit.js).
 on:
   issues:
     # OPENED ONLY. functions/api/submit.js creates the issue with the
@@ -33,29 +47,127 @@ jobs:
         env:
           BODY: ${{ github.event.issue.body }}
         run: |
-          # Take the first http(s) URL in the issue body. Nothing else from the
-          # submission is trusted or used: the bot derives every field itself.
-          URL=$(printf '%s' "$BODY" | grep -oE 'https?://[^ )>"]+' | head -1)
+          # Take the first http(s) URL in the issue body, up to any "?" or "#":
+          # a query or a fragment is the person who pasted the link (an email
+          # address, a tracking token, words typed after "#"), never the
+          # company, and what this step passes on reaches the public log, the
+          # bot's comment, the pull request and companies.json (blind review,
+          # 2026-11-24; the form already sends no more: submit.js publicSite).
+          # Nothing else from the submission is trusted or used: the bot
+          # derives every field itself.
+          URL=$(printf '%s' "$BODY" | grep -oE 'https?://[^ )>"?#]+' | head -1)
           if [ -z "$URL" ]; then
             echo "::error::no http(s) URL in the issue body, so there is nothing to research" >&2
             exit 1
           fi
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
-      - name: Propose the entry
+      - name: Who opened it, and today's count
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR_TYPE: ${{ github.event.issue.user.type }}
+          AUTHOR_ASSOC: ${{ github.event.issue.author_association }}
+          ISSUE: ${{ github.event.issue.number }}
+          SWITCH: ${{ vars.ADD_COMPANY_REVIEW }}
+          # MODEL CALLS A DAY: sled_review.MAX_PER_DAY, the same number
+          # (selftest holds the two equal). About 2 cents a review, 2.5 at
+          # most, so about 25 cents a day at most.
+          REVIEWS_PER_DAY: "10"
+        run: |
+          # THE GATE, BEFORE ANY STEP THAT CAN SPEND (launch, 2026-12-14). Its
+          # answer decides whether the next step gets the model key at all:
+          #   run       the review may ask
+          #   off       ADD_COMPANY_REVIEW is set to anything but "on"
+          #   stranger  WHO OPENED IT. The issue template is public and puts
+          #             the add-company label on by itself, so any GitHub
+          #             account could start a paid review, as often as it
+          #             liked. The review runs only on an issue a person with
+          #             a hand on this repository opened: the site's form
+          #             (functions/api/submit.js opens it with the owner's
+          #             token, which caps itself, 5 a caller and 40 a day) or
+          #             a maintainer. A bot account never counts, whatever
+          #             its standing. Everyone else's issue waits for a person.
+          #   cap       TODAY'S COUNT is over REVIEWS_PER_DAY: the day's
+          #             add-company issues the review may run on (the form's
+          #             and the maintainers', this one included), from
+          #             GitHub's own search, every page of it, one count a
+          #             page summed here. A stranger's issue is not counted,
+          #             and is never searched for, so a flood of them can
+          #             neither use up the form's day nor spend the search's
+          #             rate limit. This issue is counted as one whether or
+          #             not the search has indexed it yet. If the count
+          #             cannot be read, or the day is past the 1,000 results
+          #             search will list, it is 9999: no model is asked and
+          #             the issue waits for a person.
+          case "$AUTHOR_ASSOC" in OWNER|MEMBER|COLLABORATOR) TRUSTED=1 ;; *) TRUSTED=0 ;; esac
+          [ "$AUTHOR_TYPE" = "User" ] || TRUSTED=0
+          N=0
+          if [ -n "$SWITCH" ] && [ "$SWITCH" != "on" ]; then
+            REVIEW=off
+          elif [ "$TRUSTED" != 1 ]; then
+            REVIEW=stranger
+          else
+            COUNTS=$(gh api --paginate -X GET search/issues \
+                  -f q="repo:$GITHUB_REPOSITORY is:issue label:add-company created:>=$(date -u +%Y-%m-%d)" \
+                  -f per_page=100 \
+                  --jq "if .total_count > 1000 then 9999 else
+                          [.items[] | select(.number != $ISSUE and .user.type == \"User\"
+                            and (.author_association == \"OWNER\" or .author_association == \"MEMBER\"
+                                 or .author_association == \"COLLABORATOR\"))] | length end" \
+                  2>/dev/null) || COUNTS=""
+            if [ -n "$COUNTS" ] && ! printf '%s\n' "$COUNTS" | grep -qv '^[0-9][0-9]*$'; then
+              N=$(printf '%s\n' "$COUNTS" | awk '{ n += $1 } END { print n + 1 }')
+            else
+              N=9999
+            fi
+            if [ "$N" -gt "$REVIEWS_PER_DAY" ]; then REVIEW=cap; else REVIEW=run; fi
+          fi
+          # today=0 when nothing was counted (off, or a stranger's issue):
+          # the review step holds those before it looks at the count
+          echo "today=$N" >> "$GITHUB_OUTPUT"
+          echo "review=$REVIEW" >> "$GITHUB_OUTPUT"
+          echo "gate: $REVIEW (opened by a ${AUTHOR_TYPE:-?} account, ${AUTHOR_ASSOC:-?}; $N of $REVIEWS_PER_DAY today)"
+
+      - name: Review the company, then propose the entry
         id: propose
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
+          REVIEWS_TODAY: ${{ steps.gate.outputs.today }}
+          GATE: ${{ steps.gate.outputs.review }}
+          # THE KEY REACHES THIS STEP ONLY WHEN THE GATE SAID "run", and no
+          # other step gets it. The same repository secret the nightly role
+          # review and write-profiles.yml read. Not set, this is empty: the
+          # review is off, nothing is read or asked, and every suggestion is
+          # labelled for a person with a sentence saying so (status 6). Set,
+          # the review runs from the next suggestion on, with no code change;
+          # ADD_COMPANY_REVIEW turns this review alone off.
+          ANTHROPIC_API_KEY: ${{ steps.gate.outputs.review == 'run' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
           set +e
-          python scripts/add_company.py "$SUBMITTED_URL" > proposal.txt 2>&1
+          # --review first: 4 = its own site names only private buyers,
+          # 5 = the review could not tell, 6 = the review is off, 7 = it
+          # reads as federal-only, 8 = as selling only outside the US, 9 =
+          # not opened by the form or a maintainer, 10 = today's reviews are
+          # used up. Only 0 goes on to a pull request. A company already on
+          # file (3) is answered first, whoever opened the issue: that reads
+          # no page and asks nothing.
+          python scripts/add_company.py "$SUBMITTED_URL" --review --gate "$GATE" \
+            --reviews-today "$REVIEWS_TODAY" > proposal.txt 2>&1
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat proposal.txt
 
       - name: Write it in, if nothing is blocking
         id: write
+        # ONLY A REVIEW THAT SAID "BELONGS" GETS HERE: status 0. Not SLED (4),
+        # unclear (5), review off (6), federal-only (7), outside the US only
+        # (8), not from the form (9) and the day's reviews used up (10)
+        # never write, so they never open a pull request.
+        # No --review on this pass: one model call a submission.
         if: steps.propose.outputs.status == '0'
         env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
         run: |
           set +e
@@ -93,8 +205,8 @@ jobs:
 
       # THE LAST STEP MUST NOT BE THE ONE THAT FAILS. Reporting back is how a
       # submitter learns what happened; a red X here tells them nothing and
-      # hides the finding. It runs whatever came before it, says which of the
-      # three outcomes this was, and never exits nonzero.
+      # hides the finding. It runs whatever came before it, says which
+      # outcome this was, and never exits nonzero.
       - name: Report back on the issue
         if: always()
         env:
@@ -103,18 +215,50 @@ jobs:
           WROTE: ${{ steps.write.outputs.wrote }}
         run: |
           set +e
+          PERSON=0
           if [ "$WROTE" = "0" ]; then
-            MSG="A pull request is open with the proposed entry. Monitoring starts on the next daily build once it is merged."
+            MSG="A pull request is open with the proposed entry. A person merges it, and monitoring starts on the next daily build once they do."
           elif [ "$PROPOSE_STATUS" = "3" ]; then
             MSG="This company is already on the board. Nothing to add, and nothing went wrong."
+          elif [ "$PROPOSE_STATUS" = "4" ]; then
+            MSG="Not added: the company's own site names only private buyers, and this board lists companies that sell to state and local government or schools."
+          elif [ "$PROPOSE_STATUS" = "5" ]; then
+            MSG="The bot could not tell from the company's own site whether it sells to state or local government or schools, so a person will look. Nothing has been added."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "6" ]; then
+            MSG="The automatic review is switched off for now, so a person will look at this suggestion. Nothing has been added."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "7" ]; then
+            MSG="Held for a person: the company's own site reads as federal-only, and this board lists companies that sell to US state and local government or schools. Nothing has been added, and the issue stays open."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "8" ]; then
+            MSG="Held for a person: the company's own site reads as selling only to governments outside the US, and this board lists companies that sell to US state and local government or schools. Nothing has been added, and the issue stays open."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "9" ]; then
+            MSG="The automatic review runs only on suggestions sent through the form on the SLED JOBS site, so a person will look at this one. Nothing has been added."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "10" ]; then
+            MSG="Today's automatic reviews are used up, so a person will look at this suggestion. Nothing has been added."
+            PERSON=1
           else
             MSG="The bot could not add this automatically. Its findings are below; a person needs to fill the gaps."
+            PERSON=1
           fi
           [ -s proposal.txt ] || echo "(the bot produced no output; see the workflow run)" > proposal.txt
           gh issue comment ${{ github.event.issue.number }} \
             --body "$(printf '%s\n\n```\n%s\n```' "$MSG" "$(cat proposal.txt)")" || true
-          # ALREADY TRACKED CLOSES THE ISSUE. It is answered, not abandoned.
-          if [ "$PROPOSE_STATUS" = "3" ]; then
+          # ALREADY TRACKED AND NOT SLED CLOSE THE ISSUE. Each is answered, not
+          # abandoned, and "not SLED" rests on the site's own words, quoted and
+          # checked against the page (never on a page that said nothing).
+          # Federal-only and outside-the-US-only (7, 8) are readings, not
+          # rulings, so they never close: a person does.
+          if [ "$PROPOSE_STATUS" = "3" ] || [ "$PROPOSE_STATUS" = "4" ]; then
             gh issue close ${{ github.event.issue.number }} --reason "not planned" || true
+          fi
+          # A PERSON DECIDES: labelled for them, left open, no pull request.
+          if [ "$PERSON" = "1" ]; then
+            gh label create needs-a-person --color D93F0B \
+              --description "A person looks at this add-company suggestion" 2>/dev/null || true
+            gh issue edit ${{ github.event.issue.number }} --add-label needs-a-person || true
           fi
           exit 0

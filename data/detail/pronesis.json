@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Pronesis is an AI-powered movement analysis platform built around markerless motion capture. The platform uses 55 data points to generate screenings and create custom exercise plans. Its core components include advanced AI screening with 3D markerless motion capture, functional planar mapping, personalized exercise programs, and gait screening for fall prevention. Real-time biofeedback analyzes more than 250 movement compensations as part of the screening process.",
+   "The product is marketed to athletes and trainers seeking sport movement analysis, to employers aiming to reduce workplace injuries, to the military for readiness, and to aging adults for fall prevention. For employers, the system is positioned to identify at-risk employees and deliver corrective programs that reduce workers' comp costs. For older adults, it functions as a fall risk assessment tool with guided screenings and custom senior fitness plans."
+  ],
+  "quote": {
+   "text": "Pronesis Uses 55 Data Points To Generate Screenings And Create Custom Exercise Plans",
+   "url": "https://mypronesis.com/"
+  },
+  "sources": [
+   {
+    "url": "https://mypronesis.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mypronesis.com/about/our-solution",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mypronesis.com/about/our-promise",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mypronesis.com/",
+    "https://mypronesis.com/about/our-solution"
+   ],
+   [
+    "https://mypronesis.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

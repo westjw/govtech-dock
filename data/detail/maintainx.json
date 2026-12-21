@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "How To Stop Alarm Fatigue from Killing Predictive Maintenance",
+   "first_seen": "2026-12-19",
+   "headline": "Commercial Vehicle Maintenance Log Template: FMCSA-Ready Records for Your Fleet",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/stop-alarm-fatigue-from-killing-your-predictive-maintenance-program"
+   "url": "https://www.getmaintainx.com/blog/commercial-vehicle-maintenance-log-template"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "10 Ways to Get Operators Involved in Maintenance: A guide to operator-led and operator-assisted maintenance",
+   "first_seen": "2026-12-19",
+   "headline": "Maintenance Request Form Template: Get Requests Your Team Can Act On",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/how-to-involve-operators-involved-in-maintenance"
+   "url": "https://www.getmaintainx.com/blog/maintenance-request-form-template"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How to Adopt Autonomous Maintenance: A Playbook for Aligning Operations and Maintenance",
+   "first_seen": "2026-12-16",
+   "headline": "TPM Metrics: How To Measure Total Productive Maintenance",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/how-to-adopt-autonomous-maintenance-aligning-operations-and-maintenance"
+   "url": "https://www.getmaintainx.com/blog/tpm-metrics"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-10",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "6S Audit Checklist: Get Your Free Template Now",
+   "first_seen": "2026-12-11",
+   "headline": "Get Maintenance Answers Fast With the MaintainX MCP Server",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/6s-audit-checklist"
+   "url": "https://www.getmaintainx.com/blog/maintainx-mcp-server"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "DVIR Checklist: Get Your Free Template Now",
+   "first_seen": "2026-12-07",
+   "headline": "Answering The Most Common Questions About Predictive Maintenance",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/dvir-checklist"
+   "url": "https://www.getmaintainx.com/blog/most-common-questions-about-predictive-maintenance"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Clean in Place (CIP) Inspection Checklist: Get Your Free Template Now",
+   "first_seen": "2026-12-07",
+   "headline": "HVAC Risk Assessment Template: Score and Control Hazards Before Every Job",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/clean-in-place-checklist"
+   "url": "https://www.getmaintainx.com/blog/hvac-risk-assessment-template"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Pre-Shift Equipment Inspection Checklist: Get Your Free Template Now",
+   "first_seen": "2026-12-07",
+   "headline": "Digital Work Orders: What They Are and How to Implement Them",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/pre-shift-equipment-inspection-checklist"
+   "url": "https://www.getmaintainx.com/blog/digital-work-orders"
   },
   {
-   "date": "2026-11-02",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "What's New at MaintainX: November 2026",
+   "first_seen": "2026-12-03",
+   "headline": "Jaw Crusher Maintenance Checklist: Get Your Free Template Now",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/whats-new-at-maintainx-november-2026"
+   "url": "https://www.getmaintainx.com/blog/jaw-crusher-maintenance-checklist"
   },
   {
-   "date": "2026-10-22",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-23",
-   "headline": "Waites and MaintainX Partner to Connect Predictive Insights to Maintenance Execution",
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "PPE Inspection Checklist for Maintenance Teams: Get Your Template",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/newsroom/waites-and-maintainx-partnership"
+   "url": "https://www.getmaintainx.com/blog/ppe-inspection-checklist"
   },
   {
-   "date": "2026-10-13",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "OEE Explained: A Complete Guide to Measuring and Improving Overall Equipment Effectiveness for Maintenance Teams",
+   "first_seen": "2026-12-03",
+   "headline": "Confined Space Permit Checklist: Get Your Free Template Now",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/complete-guide-to-overall-equipment-effectiveness-oee"
+   "url": "https://www.getmaintainx.com/blog/confined-space-permit-checklist"
   },
   {
-   "date": "2026-10-02",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What's New at MaintainX: October 2026",
+   "first_seen": "2026-12-03",
+   "headline": "Substation Maintenance Checklist: Get Your Free Template Now",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/whats-new-at-maintainx-october-2026"
+   "url": "https://www.getmaintainx.com/blog/substation-maintenance-checklist"
   },
   {
-   "date": "2026-09-30",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The 6 Best Hotel Maintenance Software Platforms: Comparing CMMS Options",
+   "first_seen": "2026-12-03",
+   "headline": "Solar Farm Maintenance Checklist: Get Your Free Template Now",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/best-maintenance-software-for-hotels"
+   "url": "https://www.getmaintainx.com/blog/solar-farm-maintenance-checklist"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "How to Choose Reading Challenge Software for Your Public Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.beanstack.com/blog/best-reading-challenge-software-for-public-libraries-beanstack"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-01",
+   "headline": "How Schools Can Reduce Screen Time and Keep Students Reading",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.beanstack.com/blog/reduce-screen-time-and-keep-students-reading"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "card-date",
    "first_seen": "2026-11-12",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Build Year-Round Community Engagement With Reading Challenges",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beanstack.com/blog/build-year-round-community-engagement-with-reading-challenges"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "card-date",
-   "first_seen": "2026-10-05",
-   "headline": "Beyond Internet Access: How Public Libraries Strengthen Communities in a Digital World",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.beanstack.com/blog/how-public-libraries-strengthen-communities-in-a-digital-world"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "card-date",
-   "first_seen": "2026-10-05",
-   "headline": "Beanstack Announces SOC 2 Compliance and Releases Public SOC 3 Security Report",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.beanstack.com/blog/beanstack-announces-soc-2-compliance-and-releases-public-soc-3-security-report"
   }
  ],
  "profile": {

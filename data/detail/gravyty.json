@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "And the Award Goes To\u2026 Celebrating the 2026 Gratavid Award Ceremony Winners!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/gratavid-awards-2026-winners/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Who Supports the People Who Support Your Students?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/hr-virtual-assistant-higher-ed/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Meet Anticipate: A Clear Next Step for Every Student",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/resources/news/anticipate-agentic-ai-for-admissions/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Small Teams, Big Gratitude: Fundraising and Stewardship Takeaways From Engagement Labs 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/donor-stewardship-ideas-small-teams/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Connection Comes First: Alumni and Community Engagement Takeaways From Engagement Labs 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/alumni-engagement-lessons/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Always On, Always Human: Student Support Takeaways From Engagement Labs 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/blog/student-support-chatbots-higher-ed/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/alumni-directory-to-alumni-community/"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Why Prioritize DAFs? How to Make the Case to Your Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/why-prioritize-dafs/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Spotting Student Disengagement Before It Becomes a Stop-Out",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/student-disengagement-warning-signs/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How to Get More from Your Existing Donors: A Playbook by Donor Type",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/donor-retention-strategies-playbook-by-donor-type/"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Your Campaigns Are Working\u2026 But Here\u2019s Why Your Donors Still Disappear After Giving",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/donor-retention-gap/"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "College Colors Day: Turning School Spirit Into Alumni Engagement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/college-colors-day-alumni-engagement/"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Graduway Turns Alumni Events Into Year-Round Engagement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/alumni-relations-teams-events/"
   }
  ],
  "profile": {

@@ -1,49 +1,11 @@
 {
  "event_tag": "Kentucky League of Cities 2026",
  "conference": "KLC Conference &amp; Expo",
- "found": true,
+ "found": false,
  "source_url": "http://www.klc.org/EventView/13331/klc-conference-expo",
  "source_note": "Read from http://www.klc.org/EventView/13331/klc-conference-expo by scripts/sweep_exhibitors.py. 47 name(s), 2 with a website the page itself linked. Quality: good (17% carry a corporate marker, 6% name a site section). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
- "exhibitors": [
-  {
-   "name": "Municipal Software",
-   "website": null,
-   "is_govtech": null,
-   "is_govtech_why": "names software, a platform or a govtech function",
-   "read": {
-    "verdict": "unsure",
-    "why": "generic phrase; category heading or vendor name",
-    "by": "agent:reader",
-    "on": "2026-10-10"
-   }
-  },
-  {
-   "name": "Reach Alert",
-   "website": null,
-   "is_govtech": true,
-   "is_govtech_why": "reader: REACH Alert: mass-notification software, KLC member partner",
-   "read": {
-    "verdict": "vendor",
-    "why": "REACH Alert: mass-notification software, KLC member partner",
-    "by": "agent:reader+skeptic",
-    "on": "2026-10-10"
-   }
-  },
-  {
-   "name": "Temporary Staffing Solutions",
-   "website": null,
-   "is_govtech": null,
-   "is_govtech_why": "names a trade that is not a product vendor",
-   "read": {
-    "verdict": "unsure",
-    "why": "KLC member-service label; possibly a staffing partner's name",
-    "by": "agent:reader+skeptic",
-    "on": "2026-10-10"
-   }
-  }
- ],
- "why": "17% carry a corporate marker, 6% name a site section, 17% use the words a site names itself with - this reads as the association's own navigation rather than a floor",
- "quality": "read",
- "read_dropped": 44,
+ "exhibitors": [],
+ "why": "reader: every one of the 47 names was the site's own text, not an exhibitor; this page is not a floor",
+ "read_dropped": 47,
  "quality_was": "menu"
 }

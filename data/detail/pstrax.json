@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "AI 101 for First Responders: What It Is, Where It Helps, and What to Watch Out For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pstrax.com/news/ai-for-first-responders"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "PSTrax and Handtevy Connect Clinical and Controlled Substance Records for Fire and EMS Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pstrax.com/news/pstrax-partners-with-handtevy-controlled-substance-tracking"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -67,16 +85,16 @@
    "date": "2026-06-27",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
-   "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 2.",
+   "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 2",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pstrax.com/news/ppe-accountability-is-a-safety-issue-its-time-to-manage-it-like-one-part-2"
   },
   {
    "date": "2026-06-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
-   "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 1.",
+   "headline": "PSTrax and LION: Where PPE Expertise Meets Operational Accountability",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pstrax.com/news/ppe-accountability-is-a-safety-issue-its-time-to-manage-it-like-one-part-1"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pstrax.com/news/on-demand-how-ems-agencies-are-simplifying-supply-management-with-pstrax-and-life-assist"
-  },
-  {
-   "date": "2026-06-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Bloomington Police Department Saves Time and Resources with Fleet and Inventory Tracking Software from PSTrax.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pstrax.com/news/bloomington-police-improves-fleet-and-inventory-management"
-  },
-  {
-   "date": "2026-05-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "A Mental Readiness Program Your Agency Can Actually Run: Where to Start.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pstrax.com/news/building-a-mental-readiness-program"
   }
  ],
  "profile": {

@@ -1,0 +1,142 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Bank of Ceylon goes Live with open finance API gateway to power secure, governed banking connectivity",
+   "kind": "contract",
+   "kind_rule": "goes Live with",
+   "url": "https://www.aurionpro.com/news/bank-of-ceylon-goes-live-with-open-finance-api-gateway-to-power-secure-governed-banking-connectivity/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-partners-with-digital-trade-expert-merisa-lee-gimpel-to-accelerate-global-trade-finance-innovation/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Transit\u2019s ECR-One card reader achieves ITSO 2.1.5 sub-assembly certification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/blogs/aurionpro-transits-ecr-one-card-reader-achieves-itso-2-1-5-sub-assembly-certification/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Secures US$7 Million Order from a Leading Southeast Asian Bank to Transform its Corporate Banking Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-secures-us7-million-order-from-a-leading-southeast-asian-bank-to-transform-its-corporate-banking-platform/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Bags Landmark \u20b9150 Crore Nagpur Metro Order, Further Cementing its Leadership in India\u2019s Metro AFC Solutions Market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-bags-landmark-rs-150-crore-nagpur-metro-order-further-cementing-its-leadership-in-indias-metro-afc-solutions-market/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Exporting High-Volume Transit IP: Scaling India-Tested Mobility Payments Across European and Global Networks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/blogs/exporting-high-volume-transit-ip-scaling-india-tested-mobility-payments-across-european-and-global-networks/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Global Trade Finance & Fintech Innovation Forum 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/events/global-trade-finance-fintech-innovation-forum-2026/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-named-best-transaction-banking-platform-at-the-digital-bankers-global-transaction-banking-innovation-awards-2026/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-named-among-forbes-asias-best-under-a-billion-companies-for-2026/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Matkahuolto selects Aurionpro to advance seamless, sustainable public transport payments across Finland",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.aurionpro.com/news/matkahuolto-selects-aurionpro-to-advance-seamless-sustainable-public-transport-payments-across-finland/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Aurionpro Strengthens Data Centre Growth Momentum with \u20b9150 Crore Follow-on Order from Global Hyperscaler",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aurionpro.com/news/aurionpro-strengthens-data-centre-growth-momentum-with-inr-150-crore-follow-on-order-from-global-hyperscaler/"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Fenixys \u2013 an Aurionpro company signs agreement with Ajman Bank to advance Islamic treasury systems validation",
+   "kind": "contract",
+   "kind_rule": "signs agreement",
+   "url": "https://www.aurionpro.com/news/aurionpro-partners-with-ajman-bank-to-advance-islamic-treasury-systems-validation/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Aurionpro provides fare collection and ticketing systems for urban transit, including Automated Fare Collection technology and hardware such as validators, ticket readers, and automatic gates. Its fare collection solutions run on open-loop and closed-loop EMV ticketing architecture aligned with global payment standards and, in India, with NCMC norms. The company also offers a unified digital platform covering ticketing, payments, reservations, and operations for transit authorities.",
+   "Beyond fare systems, Aurionpro builds fleet tracking and route planning tools, EV charging infrastructure, and airport passenger processing systems. Its EV charging offering is designed for residential, commercial, and public settings. The company describes itself as building partnerships with transit agencies and operators, banks, system integrators, and payment companies."
+  ],
+  "quote": {
+   "text": "From Cashless Ticketing to Platform Screen Gates \u2014 Designed in India, Built for the World",
+   "url": "https://www.aurionpro.com/transit-smart-mobility/"
+  },
+  "sources": [
+   {
+    "url": "https://www.aurionpro.com/transit-smart-mobility/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aurionpro.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aurionpro.com/transit-smart-mobility/"
+   ],
+   [
+    "https://www.aurionpro.com/transit-smart-mobility/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

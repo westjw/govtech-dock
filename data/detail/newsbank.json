@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "NewsBank describes itself as a provider of research resources used across libraries worldwide. The company highlights colleges and universities as a named audience for its offerings on its homepage. NewsBank states that it works with publishers around the world to supply content to libraries.",
+   "The site presents a historical mapping feature covering local history in the United States over a long span of time. NewsBank also promotes support resources such as tutorials and social media help for users of its library-facing products."
+  ],
+  "quote": {
+   "text": "NewsBank's acclaimed resources are used in libraries across the globe",
+   "url": "https://www.newsbank.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.newsbank.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.newsbank.com"
+   ],
+   [
+    "https://www.newsbank.com"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

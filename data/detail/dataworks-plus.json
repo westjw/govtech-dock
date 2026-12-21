@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-01-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Need a New Fingerprint Machine? When and Why Agencies Should Upgrade Their Fingerprint Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/need-a-new-fingerprint-machine-when-and-why-agencies-should-upgrade-their-fingerprint-systems/"
+  },
+  {
+   "date": "2026-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Use Integrated Booking Photos with LiveScan Plus?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/why-use-integrated-booking-photos-with-livescan-plus/"
+  },
+  {
+   "date": "2025-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Mobile Biometric Scanners Strengthen Officer Safety Initiatives in the Field",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/how-mobile-biometric-scanners-strengthen-officer-safety-initiatives-in-the-field/"
+  },
+  {
+   "date": "2025-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Should Agencies Consider When Selecting a Portable Fingerprint Scanner?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/portable-fingerprint-scanner-key-considerations-for-selecting-field-ready-biometric-devices/"
+  },
+  {
+   "date": "2025-11-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Can Biometric Entry/Exit Systems Improve Identity Verification in Prisons?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/modernizing-prison-entry-with-biometric-identity-verification/"
+  },
+  {
+   "date": "2025-11-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What are the signs it\u2019s time to replace your agency\u2019s fingerprint system?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/when-to-upgrade-your-agencys-fingerprint-system/"
+  },
+  {
+   "date": "2025-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How do booking photograph systems improve mugshot capture and case documentation?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/streamlining-mugshot-capture-with-integrated-booking-photo-systems/"
+  },
+  {
+   "date": "2025-09-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Do LiveScan Fingerprint Scanners Improve Booking and Intake Procedures?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/how-do-livescan-fingerprint-scanners-improve-booking-and-intake-procedures/"
+  },
+  {
+   "date": "2025-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Do Biometric Scanners Improve Patrol Officer Efficiency and Accuracy?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/how-do-biometric-scanners-improve-patrol-officer-efficiency-and-accuracy/"
+  },
+  {
+   "date": "2025-08-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Future of In-Vehicle Biometric Verification for Patrol Officers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://dataworksplus.com/the-future-of-in-vehicle-biometric-verification-for-patrol-officers/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "DataWorks Plus sells biometric identity systems to law enforcement and corrections agencies. It has done so since 2000, and it sells turnkey packages that bundle hardware, software, implementation services and support. The company calls its product line the Plus Platform, a set of biometric identification management systems built for law enforcement.",

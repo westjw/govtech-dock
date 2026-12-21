@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "UFA Awarded Multi-Million-Euro Contract to Evolve DSNA\u2019s STARSim Tower and Approach Simulators",
+   "kind": "contract",
+   "kind_rule": "Awarded Multi-Million-Euro Contract",
+   "url": "https://www.ufainc.com/post/ufa-awarded-multi-million-euro-contract-to-evolve-dsna-s-starsim-tower-and-approach-simulators"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
@@ -98,15 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ufainc.com/post/new-simulators-preparing-students-for-high-demand-air-traffic-careers"
-  },
-  {
-   "date": "2025-05-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "New Tech Dramatically Reduces Air Traffic Controller Workload, Increases Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ufainc.com/post/new-tech-dramatically-reduces-air-traffic-controller-workload-increases-safety"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "UFA develops simulation and speech recognition solutions for air traffic control and airport operations and training. The company offers a fully integrated simulation system for Tower, Approach, and En Route training, along with a radar simulator and airside driver training simulators. Other offerings include machine learning-based incident review tools, phraseology training, extended-reality simulation, and training for air defense and airspace security strategies.",
+   "UFA provides these tools for training and research to air navigation service providers, military organizations, universities, and airports. The company states that its technology supports air navigation service providers, military organizations and universities around the world."
+  ],
+  "quote": {
+   "text": "UFA is the world\u2019s premier developer of simulation and speech recognition solutions for Air Traffic Control and airport operations and training.",
+   "url": "https://www.ufainc.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ufainc.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ufainc.com"
+   ],
+   [
+    "https://www.ufainc.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

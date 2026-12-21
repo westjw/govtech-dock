@@ -1,4 +1,51 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "See Your Schedule and Manage Overtime with More Clarity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schedule-express.com/2026/12/09/schedule-express-2-0-10/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Faster Overtime Decisions and Clearer Save Feedback",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schedule-express.com/2026/12/01/schedule-express-classic-december-1-2026/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "A More Reliable Start to Schedule Express on Mobile",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schedule-express.com/2026/11/25/schedule-express-mobile-app-1-15-2/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Hidden Costs of Timekeeping Gaps in Public Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schedule-express.com/2026/10/23/the-hidden-costs-of-timekeeping-gaps-in-public-safety/"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Why Mobile Scheduling is a Game-Changer in Public Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://schedule-express.com/2026/09/11/why-mobile-scheduling-is-a-game-changer-in-public-safety/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Schedule Express sells public safety scheduling software that handles staffing, overtime, absences, trades, and workforce visibility in one platform. The pitch is against spreadsheets, disconnected tools, and constant follow-up, with a scheduling process meant to support both leadership and staff. Capabilities listed on the solutions page cover schedule management that enforces policies, CBAs, and MOUs, automated overtime intelligence, coverage plans, shift and vacation bidding, and payroll and time bank tracking.",

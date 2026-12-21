@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Scheduled Email Outage: December 18\u201321 Read More \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://infosense.com/news/scheduledemailoutage1218-1221/"
+  },
+  {
    "date": "2026-06-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",

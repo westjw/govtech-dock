@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI Adoption Framework: How All 21 of Us Ship Code",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/ai-adoption-framework?hsLang=en"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Citizen Developer: How an EA Learned to Ship Code",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/what-happens-when-everyone-builds?hsLang=en"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Space Utilization Metrics: People Minutes per Sq Ft",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/people-minutes-per-sq-ft-kpi-deep-dive?hsLang=en"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Space Utilization Metrics: What Fill Rate Reveals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/fill-rate-kpi-deep-dive?hsLang=en"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What We Actually Spend: AI ROI at $29 per Merged PR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/what-we-actually-spend?hsLang=en"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How We Made It AI-Native: Agentic Software Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/how-we-made-it-ai-native?hsLang=en"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Booked, Not Used: What Occupied Rate Reveals About Your Campus Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/occupied-rate-kpi-deep-dive?hsLang=en"
+  },
+  {
+   "date": "2026-10-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Manager Who Ships 100 PRs a Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/the-manager-who-ships-100-prs?hsLang=en"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Much of This Is AI? Human-in-the-Loop AI Analysis",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/how-much-of-this-is-ai?hsLang=en"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Flat Five Months: What AI Adoption Looks Like Before Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/the-flat-five-months?hsLang=en"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Old Dog and the New Tricks: AI for Non-Technical Employees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/old-dog-new-tricks?hsLang=en"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Valley: Why AI Adoption Stalls After the First Win",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusiq.com/blogs/the-valley-ai-adoption?hsLang=en"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "CampusIQ sells colleges and universities real-time space analytics meant to improve utilization, right-size facilities, and optimize occupancy. Its customers are institutions using the product for space utilization and campus planning.",

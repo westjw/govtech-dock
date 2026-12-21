@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Ivalua Partners with Dauch Corporation to Support Launch of Unified Global Procurement Operating Model",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.ivalua.com/press-releases/ivalua-partners-with-dauch-corporation-to-support-launch-of-unified-global-procurement-operating-model/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "8 Best Supplier Information Management Software Platforms for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/supplier-information-management-software/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "Ultimate Guide to Supplier Relationship Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/supplier-relationship-management/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Role of AI in Sourcing and Procurement [2026]",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/the-role-of-ai-in-sourcing-and-procurement-2026/"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-06",
+   "headline": "Implementing AI Procurement Software: Automation, Governance and Risk Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/ai-in-procurement/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Digital Procurement for Enterprises: Key Challenges and Critical Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/digital-procurement/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Procurement Management: Frameworks, Tools, and Strategies for Modern Procurement Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/procurement-management/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "card-date",
+   "first_seen": "2026-11-26",
+   "headline": "Ivalua and Altares Dun & Bradstreet Bring Trusted Supplier Intelligence into AI-Powered Procurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/press-releases/ivalua-and-altares-dun-bradstreet-bring-trusted-supplier-intelligence-into-ai-powered-procurement/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "card-date",
    "first_seen": "2026-11-21",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ivalua.com/blog/procurement-system/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How to Choose the Right Procurement Software \u2013 Do\u2019s & Don\u2019ts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/how-to-choose-the-right-procurement-software/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Procurement Automation: The What, Why and How",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/procurement-automation-the-what-why-and-how/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Purchasing Software: Key Features, Benefits, and Enterprise Use Cases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/purchasing-software/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Optimizing Your Procurement Process: Best Practices, Technologies & Strategies to Succeed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/optimizing-your-procurement-process-best-practices-technologies-strategies-to-succeed/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "card-date",
-   "first_seen": "2026-10-28",
-   "headline": "Ivalua Named a Leader in Supplier Value Management Platforms, Q4 2026 Evaluation by Independent Research Firm",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/press-releases/ivalua-named-a-leader-in-supplier-value-management-platforms-q4-2026-evaluation-by-independent-research-firm/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "card-date",
-   "first_seen": "2026-10-16",
-   "headline": "Businesses waste $1.5 million a year on manual work AI could do",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/press-releases/businesses-waste-1-5-million-a-year-on-manual-work-ai-could-do/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Supplier Risk Management (SRM): Strategies to Mitigate Supplier Risks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/supplier-risk-management-srm/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Purchase Requisition vs Purchase Order: What\u2019s The Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/purchase-requisition-vs-purchase-order/"
   }
  ],
  "profile": {

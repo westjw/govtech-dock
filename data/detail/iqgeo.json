@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "2027 Telecom Industry Predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iqgeo.com/blog/2027-telecom-industry-predictions"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "The AI Boom Needs More Fiber - AI Agents Will Help Telecom Operators Build It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iqgeo.com/blog/agentic-ai-for-data-center-fiber-networks"
+  },
+  {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "The AI Tools Utility Operators Need To Get the Grid Ready for AI Data Centers",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iqgeo.com/blog/what-are-visual-ai-agents-for-telecom-and-utility-network-operations"
-  },
-  {
-   "date": "2026-07-27",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Hidden Problem with Field Data Quality in Telecom and Utility Networks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.iqgeo.com/blog/field-data-quality-in-telecom-and-utility-networks"
-  },
-  {
-   "date": "2026-07-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Why Autonomous Networks in Telecom Depend on Trusted Digital Twins of Physical Infrastructure",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.iqgeo.com/blog/autonomous-networks-in-telecom-depend-on-trusted-digital-twins"
   }
  ],
  "profile": {

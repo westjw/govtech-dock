@@ -1,0 +1,106 @@
+{
+ "news": [
+  {
+   "date": "2026-07-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Sansio\u2122 HealthEMS\u00ae Now Integrates with OneDose\u00ae, Eliminating Duplicate Charting for EMS Crews",
+   "kind": "product",
+   "kind_rule": "Integrates with",
+   "url": "https://sansio.com/sansio-onedose/?utm_source=rss&utm_medium=rss&utm_campaign=sansio-onedose"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Burnout is EMS\u2019s Top Concern in 2025 \u2013 Here\u2019s How We Can Tackle It Together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sansio.com/ems-burnout-2025/?utm_source=rss&utm_medium=rss&utm_campaign=ems-burnout-2025"
+  },
+  {
+   "date": "2025-05-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Maximizing EMS Revenue Through Proper ALS Assessment with HealthEMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sansio.com/alsassessments/?utm_source=rss&utm_medium=rss&utm_campaign=alsassessments"
+  },
+  {
+   "date": "2025-04-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Reducing Risk: How Cross-Checking Prevents Paramedic Medication Errors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sansio.com/cross-checking-medication/?utm_source=rss&utm_medium=rss&utm_campaign=cross-checking-medication"
+  },
+  {
+   "date": "2025-03-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Sansio Unveils New Integration with Handtevy to Enhance User Experience and Streamline Workflow",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://sansio.com/handtevy-sansio/?utm_source=rss&utm_medium=rss&utm_campaign=handtevy-sansio"
+  },
+  {
+   "date": "2025-01-16",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "LIFENET Cloud API Integration with Sansio HealthEMS",
+   "kind": "product",
+   "kind_rule": "Integration with",
+   "url": "https://sansio.com/lifenet-cloud-api-integration/?utm_source=rss&utm_medium=rss&utm_campaign=lifenet-cloud-api-integration"
+  },
+  {
+   "date": "2024-09-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Echo Data Analytics and Sansio Announce Strategic Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sansio.com/echodata-sansio-partnership/?utm_source=rss&utm_medium=rss&utm_campaign=echodata-sansio-partnership"
+  },
+  {
+   "date": "2024-05-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "MobileTouch iPadOS App Release",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sansio.com/mobiletouch-ipad-release/?utm_source=rss&utm_medium=rss&utm_campaign=mobiletouch-ipad-release"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sansio provides MobileTouch EMS and MobileTouch Fire, software built for documentation, data management, and reporting for emergency response agencies. MobileTouch EMS offers ePCR and charting designed for paramedics, while MobileTouch Fire provides charting for fire crews on the same underlying platform. Agencies configure users, protocols, and workflows through HealthEMS Manager before crews document calls in the field using MobileTouch.",
+   "The software is built for EMS agencies, fire departments, and combination agencies that run both services under one roof. The platform is described as NEMSIS compliant and NERIS compatible, with integrations such as OneDose and Handtevy."
+  ],
+  "quote": {
+   "text": "ePCR and charting built for paramedics \u2014 documentation that keeps pace with the call, not the other way around.",
+   "url": "https://sansio.com/"
+  },
+  "sources": [
+   {
+    "url": "https://sansio.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://sansio.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://sansio.com/"
+   ],
+   [
+    "https://sansio.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

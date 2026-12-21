@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-11-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Hosted Monitoring to Local Control",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/from-hosted-monitoring-to-local-control/"
+  },
+  {
+   "date": "2026-11-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VTScada Version 12.3 is now General Release",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/vtscada-version-12-3-is-now-general-release/"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Summerside, PEI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/city-of-summerside-pei/"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Finalist: Talent Champion Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/finalist-talent-champion-award/"
+  },
+  {
+   "date": "2026-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "City of Durham, NC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/city-of-durham-nc/"
+  },
+  {
+   "date": "2026-07-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Neundorfer Inc. and VTScada",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/neundorfer-inc-and-vtscada/"
+  },
+  {
+   "date": "2026-07-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Metropolitan Industries and Trihedral",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/metropolitan-industries-and-trihedral/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Trihedral\u2019s Exciting Leadership Transition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/trihedrals-exciting-leadership-transition/"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Control Engineering Product of the Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/control-engineering-product-of-the-year-2/"
+  },
+  {
+   "date": "2026-05-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The VTScada Genesis Story",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/the-vtscada-genesis-story/"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Steve Gillan Makes ScadaFest History",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/steve-gillan-makes-scadafest-history/"
+  },
+  {
+   "date": "2026-03-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ScadaFest Inspires Automation Professionals to Up Their Game",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vtscada.com/scadafest-inspires-automation-professionals-to-up-their-game/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "VTScada is a complete SCADA software suite that bundles maps, trends, reports, operator notes, and alarm management tools into one install and license agreement. The software includes alarm notification by email, SMS, or text-to-speech, along with redundant server support and redundant device communication for continuous operation. It connects to equipment through more than 100 device drivers and supports thin clients for monitoring from smartphones, tablets, PCs, and Macs.",
+   "The company presents the software as applicable across several industries, including water and wastewater, oil and gas, power generation and distribution, and food and beverage. Within those sectors it lists applications such as tank farms and transactions, tower and signal monitoring, and automation of the food and beverage industry."
+  ],
+  "quote": {
+   "text": "The Industry's Most Powerful SCADA Software",
+   "url": "https://www.vtscada.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vtscada.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vtscada.com"
+   ],
+   [
+    "https://www.vtscada.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

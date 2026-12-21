@@ -1,0 +1,22 @@
+{
+ "news": [
+  {
+   "date": "2022-03-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Second Hailstorm of the 2022 Season impacts Dallas Area",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anythingweather.com/2022/03/15/second-hailstorm-of-the-2022-season-impacts-dallas-area/"
+  },
+  {
+   "date": "2019-10-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Late Season Tornado Rips Through Dallas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anythingweather.com/2019/10/21/late-season-tornado-rips-through-dallas/"
+  }
+ ]
+}

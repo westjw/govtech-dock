@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Your Club Needs a Consistent Tryout Process Across Every Age Group",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/consistent-tryout-process/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Ringette? Rules, Positions, and the Top Criteria for Ringette Tryouts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/what-is-ringette/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Lacrosse Olympics 2028: Dates, Format, and What It Means for Youth Lacrosse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/lacrosse-olympics-2028/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "End of Season Player Evaluations: What Coaches Should Record Before Everyone Goes Home",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/end-of-season-player-evaluations-what-coaches-should-record-before-everyone-goes-home/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How Many Players Per Tryout Group? Why About 10 Is the Sweet Spot",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/how-many-players-per-tryout-group/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Best Player Evaluation Software for 2027: A Buyer\u2019s Guide for Youth Sports Clubs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/best-player-evaluation-software/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How to Train Tryout Evaluators So Every Score Means the Same Thing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/how-to-train-tryout-evaluators/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tryout Registration Form Best Practices: Build It Once, Thank Yourself All Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/tryout-registration-form/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Gifts for Youth Athletes and Coaches: The 2026 Holiday Gift Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/gifts-for-youth-athletes/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "15 Team Bonding Activities for Youth Sports Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamgenius.com/team-bonding-activities/"
+  },
+  {
+   "date": "2023-01-31",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "TeamGenius Acquired by Human Powered Health",
+   "kind": "funding",
+   "kind_rule": "Acquired by",
+   "url": "https://teamgenius.com/teamgenius-acquisition-press-release/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "TeamGenius sells player evaluation software that youth sports organizations use for tryouts, camps and player feedback. The product is presented as a replacement for paper forms, hours of data entry and spreadsheets at tryouts. Beyond tryouts, the platform covers mid or end of season player evaluations, branded feedback reports, and evaluation of coaches or referees.",

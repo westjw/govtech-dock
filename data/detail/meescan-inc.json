@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How self-checkout helps kids fall in love with the library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/how-self-checkout-helps-kids-fall-in-love-with-the-library/"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Meescan celebrates Platinum Distinction in the 2026 Modern Library Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/meescan-celebrates-platinum-distinction-in-the-2026-modern-library-awards/"
+  },
+  {
+   "date": "2025-08-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Expanding access: Meescan on the move and in non-traditional libraries | Part 2",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/expanding-access-meescan-on-the-move-and-in-non-traditional-libraries-part-2/"
+  },
+  {
+   "date": "2025-07-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Expanding access: how libraries are reaching further with Meescan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/expanding-access-how-libraries-are-reaching-further-with-meescan/"
+  },
+  {
+   "date": "2025-06-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Now playing: the evolving library landscape through the lens of Meescan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/now-playing-the-evolving-library-landscape-through-the-lens-of-meescan/"
+  },
+  {
+   "date": "2025-05-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond bookshelves: discovering the world\u2019s most unconventional libraries | Part 2",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meescan.com/beyond-bookshelves-discovering-the-worlds-most-unconventional-libraries-part-1/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Meescan sells a self-checkout system for libraries, aimed at librarians who spend too much time behind the checkout desk. The pages name the users as public, academic, school, museum, corporate and mobile libraries, of all kinds and sizes.",

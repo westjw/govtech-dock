@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "UrbanLogiq provides a community intelligence platform that gives government leaders connected data and insights to support decisions. The platform connects data across departments such as public safety and economic development, and across domains like climate, infrastructure, demographics, and emergency services to surface risks before they become crises. It allows users to simulate how decisions such as zoning changes or infrastructure investments ripple across safety, mobility, and equity before they are made.",
+   "The platform is built with government accountability standards in mind, including traceable and auditable outputs and bias detection. It is designed around privacy and governance controls such as role-based access and compliance with data protection regulations."
+  ],
+  "quote": {
+   "text": "UrbanLogiq gives government leaders the connected data and insights they need to make better decisions, faster.",
+   "url": "https://urbanlogiq.com/"
+  },
+  "sources": [
+   {
+    "url": "https://urbanlogiq.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://urbanlogiq.com/"
+   ],
+   [
+    "https://urbanlogiq.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

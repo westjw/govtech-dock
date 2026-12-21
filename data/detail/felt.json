@@ -1,0 +1,147 @@
+{
+ "news": [
+  {
+   "date": "2026-11-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Print in Felt: from live map to finished report in minutes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/print-layouts-and-image-export"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Felt\u2019s new pricing: start with what you need, grow at your own pace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/felts-new-pricing"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Build maps into your product, at a price that scales with you",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/build-maps-into-your-product"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI raster analysis is here: zonal stats, elevation profiles and more",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/raster-analysis"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Offline Mode is here: uninterrupted access to any Felt map",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/offline-mode-is-here-uninterrupted-access-to-any-felt-map"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Query your warehouse directly: live maps without ETL or Python",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/query-your-warehouse-directly-live-maps-without-etl-or-python"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "A brand new era of GIS, powered by Felt AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/a-brand-new-era-of-gis"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Every AI agent now has a full GIS: Introducing Felt\u2019s MCP server",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://felt.com/blog/introducing-felt-mcp-server"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Field App: One connected system for data collection, operations, and decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://felt.com/blog/connected-system-from-field-to-office"
+  },
+  {
+   "date": "2026-03-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Lightning: Real-time editing for tiled data",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://felt.com/blog/lightning-tiles"
+  },
+  {
+   "date": "2025-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Felt\u2019s powerful GIS platform goes mobile: Introducing Field App for iOS and Android",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://felt.com/blog/field-app-for-ios-and-android"
+  },
+  {
+   "date": "2025-11-11",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI-native GIS meets government security: Felt is now available on AWS GovCloud",
+   "kind": "product",
+   "kind_rule": "now available",
+   "url": "https://felt.com/blog/govcloud"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Felt provides browser-based GIS mapping that brings asset records, live databases, and field reports onto one shared map. The platform includes an AI assistant that runs spatial analysis from plain-language questions and answers them as a map. A companion field app lets crews collect inspections, photos and notes offline and sync them back to the shared map.",
+   "Felt supports site selection work, screening and scoring candidate sites for criteria like flood zones, wetlands and transmission access. It is used for retail site selection, solar and renewable siting, and data center site selection, each with its own relevant data layers. For field operations, Felt keeps asset maps and work orders on crews' phones for energy and utility inspection work, and supports emergency and public operations mapping."
+  ],
+  "quote": {
+   "text": "The spatial infrastructure your business runs on",
+   "url": "https://felt.com"
+  },
+  "sources": [
+   {
+    "url": "https://felt.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://felt.com/platform/site-selection",
+    "fetched_on": null
+   },
+   {
+    "url": "https://felt.com/platform/field-operations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://felt.com"
+   ],
+   [
+    "https://felt.com/platform/site-selection",
+    "https://felt.com/platform/field-operations"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

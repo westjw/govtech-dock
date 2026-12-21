@@ -31,11 +31,30 @@ separate checks agree:
   CHECK 2  the board itself names that company as the employer
            (verify_boards.board_says, then verify_boards.proven). A slug, a
            tenant id or a host that looks like the name is not the board
-           naming anybody.
+           naming anybody. ON WORKDAY, which states its employer per posting
+           and not per board, by the owner's ruling of 2026-11-27, check 2 is
+           a sample of the board's postings naming the company, judged by a
+           rule of its own (verify_boards._workday_proven); a board naming a
+           parent or several entities stays held. ON ADP ALONE, by the
+           owner's ruling of 2026-11-27 ("Yes, the website counts"): an ADP
+           board names nobody to the public, and the website its career
+           centre links as its own, where it is the website on file, is
+           check 2 - and a board that is clearly a parent's stays held
+           (site_proof, verify_boards._adp_site_proven).
 
 A parent's board, a name mismatch and anything doubtful go to his "Boards we
 found" queue instead. Each verified batch is written without waiting for him
 and he is told after. Giants (about 500+ open roles) are skipped this round.
+
+THREE RULINGS OF 2026-11-29, each one rule a person can delete (see "the
+owner's rulings of 2026-11-29" below, and CLAUDE.md). On a listed family
+(verify_boards.WEBSITE_COUNTS; never Workday, never ADP) a board that names
+NOBODY passes check 2 on the company's own website pointing at it
+(website_counts), and a confirmed empty list is a read (empty_list). A board
+whose stated name is the company's ONLY IN ANOTHER FORM is wired and the
+name recorded in also_known_as (form_proof). And the giants that sell to
+state and local government (roles.SLED_GIANTS) are not skipped as giants:
+their boards are kept sales-family roles only.
 
 THREE OUTCOMES, AND NONE OF THEM IS SILENCE.
   WIRE  both checks pass, the board was read live a moment ago and has
@@ -127,16 +146,40 @@ import verify_boards                                   # noqa: E402
 GIANT = 500
 GIANT_WHY = "giant - skipped this round on the owner's ruling of 2026-11-18"
 # A READER THAT DOES NOT READ THE WHOLE BOARD CANNOT SHOW A BOARD IS SMALL.
-# The Workday reader asks two sales searches and the Oracle reader takes one
-# reply, so 180 rows from either is as likely a company with 4,000 openings
-# as one with 200 - and the first draft of this door wired exactly that, on
+# The Workday reader asks two sales searches and the Oracle reader asks the
+# site's sales categories, so 180 rows from either is as likely a company with
+# 4,000 openings as one with 200 - and the first draft of this door wired exactly that, on
 # the strength of a count that was never the board's. For these the board's
 # OWN total is asked first (add_company.board_total, one request, and a giant
 # is then never read at all). Where no total can be had the size is unknown,
 # and unknown is skipped with the giants: "probably small" is not this door's
 # to decide, and a giant in the owner's queue is what his ruling ruled out.
 PARTIAL = {"workday": "the Workday reader asks only two sales searches",
-           "oracle": "the Oracle reader takes one reply and never pages"}
+           # (the site's own sales categories, each read whole in one answer
+           # since 2026-11-29; the size is the unfiltered answer's count of
+           # jobs, ats.oracle_total)
+           "oracle": "the Oracle reader reads only the site's sales categories",
+           # (its two keyword searches, each read whole through the site's
+           # own API since 2026-11-28; the size is the unfiltered search
+           # page's totalHits, its postings, ats.phenom_total: 2026-11-27)
+           "phenom": "the Phenom reader reads only two sales searches",
+           # (amazon.jobs carries every Amazon business: three sales searches
+           # of ONE business, and its size is the feed's count of that
+           # business's roles in the USA, ats.amazonjobs_total: 2026-11-29)
+           "amazonjobs": "the amazon.jobs reader reads only three sales searches of one business",
+           # (one search of IBM's own careers site, its Sales area in the
+           # United States, read whole; the size is the unfiltered ask's own
+           # count, ats.ibmcareers_total: 2026-11-29)
+           "ibmcareers": "the IBM careers reader reads only the Sales area of the United States"}
+# A READER THAT READS THE WHOLE BOARD BUT IS TOLD ITS SIZE FIRST is asked that
+# total before the read too, so a giant is skipped as a giant without being
+# walked: an Eightfold board's list states its count on its first page, ten
+# postings a page after it (blind reviews of 2026-11-27: one counting 900
+# cost 91 requests before it was skipped, and one counting 1,200 raised in
+# the read and was filed as "unreadable", the words cut before "a giant").
+# Unlike PARTIAL, a total that could not be had is no reason to skip: the read
+# that follows reads the whole board, and says why when it cannot.
+COUNTED_FIRST = {"eightfold"}
 SAMPLE = 8                  # titles kept per board: what ownership is judged on
 ACTION = "wire-found"
 MADE = "wire_found.py plan"
@@ -151,9 +194,24 @@ MADE = "wire_found.py plan"
 # exact spelling (`page_addresses`), and a WIRE row names the addresses of
 # boards on file it was compared by (`leans_on`): apply leans on an address
 # only where both say it, and the look prints each (eighth blind review,
-# 2026-11-22: `record_addresses` was taken on the worklist's word). An older
+# 2026-11-22: `record_addresses` was taken on the worklist's word). 6: what each
+# Paylocity posting's page the plan asked named is recorded once, by the
+# posting's address (`posting_boards`), and a WIRE row found by way of a posting
+# is wired only where it agrees (owner, 2026-11-23). 7: the plan asks each
+# posting their site links, up to POSTING_TRIES, after one has named a board,
+# and a WIRE row found by way of a posting names every posting of theirs it
+# asked (`check_1.postings_asked`), each held to what the plan recorded of its
+# page: a version-6 plan stopped at the first posting naming a board, so a
+# second account's posting beside it was never asked (blind review of the
+# Apply change, 2026-11-24). 8: a posting whose page could not be read, not on
+# the day (a 400, a redirect off Paylocity's host), is no closed posting: a
+# doubt beside a board, where version 7 wired past it; and the plan records a
+# closed posting's page (a 404 or a 410 too) as naming no board, so apply
+# holds every other posting a row says was asked to a record of its page, one
+# with none (it refused, could not be read, or failed on the day) leaving the
+# row alone (blind review of the asking-on change, 2026-11-24). An older
 # worklist is judged by rules that are no longer the door's.
-VERSION = 5
+VERSION = 8
 WAITING = board_proposals.WAITING
 # A READER'S DOUBT STANDS FROM THE MOMENT IT IS GIVEN. One record per doubt,
 # {"<company id>@<when>": {id, name, board, type, ref, why, by, on, at}} (the
@@ -178,6 +236,13 @@ POINTS = {"href": "links to the board", "iframe": "embeds the board",
           "frame": "embeds the board", "script": "loads the board",
           "request": "loads its jobs from the board",
           "redirect": "redirects to the board", "text": "names the board"}
+# ...and a posting on the board, where that is what their page points at
+# (resolved_by_posting): "links a posting on the board (<address>), and the
+# posting's page names that one board"
+POSTING_POINTS = {"href": "links a posting on", "iframe": "embeds a posting on",
+                  "frame": "embeds a posting on", "script": "loads a posting on",
+                  "request": "loads a posting on", "redirect": "redirects to a posting on",
+                  "text": "names a posting on"}
 # Which evidence is quoted when a board was seen more than once. An embed, a
 # request the page itself made or a redirect is the site USING the board; a
 # link is the site sending people to it; bare text is the weakest - one
@@ -242,7 +307,38 @@ VENDOR_AS = frozenset({"href"})
 # names no board either.
 OWN_FORMS = {"applicantpro": {"applicantpro-other"}, "teamtailor": {"teamtailor-other"},
              "pinpoint": {"pinpoint-other"}, "zohorecruit": {"zohorecruit-other"},
-             "comeet": {"comeet-other"}, "jobvite": {"jobvite-other"}}
+             "comeet": {"comeet-other"}, "jobvite": {"jobvite-other"},
+             # (every address naming a tenant on hire.trakstar.com or its old
+             # name's recruiterbox.com is a board, so trakstar-other - Trakstar's
+             # own site, a help page, a host with no tenant - names none: 2026-12-02)
+             "trakstar": {"trakstar-other"},
+             # (a Jobvite account's feed is Jobvite's board too: 2026-11-23.
+             # An address naming an account, in any path, the finder files as
+             # jobvite-tenant, never jobvite-other, so no link to another
+             # account is this note: review 12's verifier, 2026-11-23)
+             "jobvitefeed": {"jobvite-other"},
+             # (every address naming a company number on app.trinethire.com is
+             # a board, so trinethire-other names none: 2026-11-24)
+             "trinethire": {"trinethire-other"},
+             # (every jobscore.com address naming a slug in a board's form is a
+             # board, and one naming an account or a job in any other shape is
+             # jobscore-tenant - a doubt, never this note - so jobscore-other,
+             # the 'Powered by' link or an asset host, names none: 2026-11-24)
+             "jobscore": {"jobscore-other"},
+             # (an address on apply.clearcompany.com naming a slug is a board,
+             # so clearcompany-other names none: its scripts, its pictures, a
+             # tenant host robots.txt closes; 2026-11-24)
+             "clearcompany": {"clearcompany-other"},
+             # (a Phenom site is named by its page's phApp object or a link to
+             # its search or postings, so phenom-other - a phenompeople.com
+             # address, its scripts and pictures - names none: 2026-11-27)
+             "phenom": {"phenom-other"},
+             # (every app.eightfold.ai/careers address asking ?domain= is a
+             # board, and a career site on an employer's own host is read off
+             # the page itself, so eightfold-other - Eightfold's own site, a
+             # privacy page, its assets on static.vscdn.net - names none;
+             # 2026-11-27)
+             "eightfold": {"eightfold-other"}}
 SKIP_WORDS = (("giant", "giants"), ("unreadable", "unreadable"),
               ("size-unknown", "size unknown"),
               ("no-candidate", "no board seen on their site"),
@@ -250,7 +346,8 @@ SKIP_WORDS = (("giant", "giants"), ("unreadable", "unreadable"),
               ("refused", "refused earlier"),
               ("not-waiting", "already on a board"),
               ("out-of-scope", "ruled out of scope"),
-              ("gone", "no longer on file"))
+              ("gone", "no longer on file"),
+              ("no-board", "linked only postings whose pages give no board"))
 
 # A Workable posting's short address, and the address it opens at. The second
 # carries the board's slug, which the first does not.
@@ -301,7 +398,412 @@ def ref_problem(kind, ref) -> str | None:
         return None
     if not isinstance(ref, str) or not ref.strip():
         return "the board has no ref"
+    if kind == "adp":
+        # AN ADP BOARD IS WRITTEN AS THE FINDER WRITES IT (ats.adp_canonical;
+        # identity review, 2026-11-28): '<cid> | <ccId>', hand-edited into a
+        # worklist, was read by the reader as the same career centre and keyed
+        # by the door as another board, so it walked past the holder check,
+        # the owner's holds and the waiting rows, and was written so
+        try:
+            canon = ats.adp_canonical(*ats.adp_ref(ref))
+        except ats.AtsError as exc:
+            return str(exc)
+        if canon != ref:
+            return (f"an ADP board is written as its career centre's own link names it, "
+                    f"{canon!r}, not {ref[:120]!r}")
+    if kind == "oracle":
+        # AN ORACLE BOARD IS WRITTEN AS ITS HOST AND ITS SITE NUMBER,
+        # '<host>|<site number>' (ats.oracle_ref; 2026-11-29). The one-string
+        # form is a bare host, read as the site CX_1 the first reader assumed:
+        # the door never writes a guess. And a spelling with spaces or capitals
+        # reads as the same board and keys as another (board_key lower-cases
+        # and does not strip a part), so it would walk past the holder check
+        why = ats.oracle_written(ref)
+        if why:
+            return why
+    if kind in ("amazonjobs", "ibmcareers"):
+        # THESE TWO TYPES HAVE ONE FORM, THEIR READER'S OWN (2026-11-29): amazon.jobs a business as
+        # ats.AMAZONJOBS_BUSINESSES spells it, 'aws' ('AWS', ' aws', 'aws\n', 'Amazon Web Services' and
+        # 'aws|x' are refused), IBM's careers search the one page address exactly. The reader refuses
+        # every other string before it asks anything; without this the door met such a ref only as a
+        # failed size question ('size unknown ... skipped with the giants') or an unreadable board,
+        # never as an unusable one, and apply's own ref check passed it (review of 2026-11-29)
+        try:
+            (ats.amazonjobs_ref if kind == "amazonjobs" else ats.ibmcareers_ref)(ref)
+        except ats.AtsError as exc:
+            return str(exc)
+    if board_proposals.paylocity_posting(kind, ref):
+        # one job's address written as a board (an older finder's file, or one
+        # made by hand): its reader would read the posting's page as a board
+        # and find nothing on it. The finder writes a posting as a posting,
+        # whose page this door asks which board it names
+        return ("a Paylocity posting's address is one job, not a board: it is asked for its "
+                "board only as a posting (paylocity-posting)")
     return None
+
+
+def site_proof(kind, c: dict, said: dict, verdict: dict) -> str | None:
+    """THE OWNER'S RULING FOR ADP, HELD TO ITS OWN CONTRACT (2026-11-27). His
+    words: "Yes, the website counts (Recommended)", to "May a matching
+    website count as the second check for ADP boards only?", whose option
+    read "For ADP only: their own site links the board, and the board links
+    their website on file. A board that is clearly a parent's (Comtech's
+    corporate board for Solacom) stays held."
+
+    The site check 2 turned on - or None, and check 2 then stands on a name
+    as it always has. Only where ALL of these hold: the board is adp
+    (verify_boards.STATES_ITS_WEBSITE); proven() passed it on a website
+    (`site` in its answer); the board stated that website itself
+    (`site_stated`, which only the adp probe sets) and stated no name; and
+    that site is the one on file for the record, compared here again. A
+    judge that passes an adp board on anything less is not believed, as a
+    pass on a name the board never stated is not (BOTH LOCKS, in plan)."""
+    if kind not in verify_boards.STATES_ITS_WEBSITE or not isinstance(verdict, dict) \
+            or verdict.get("ok") is not True or not isinstance(said, dict) \
+            or said.get("site_stated") is not True or said.get("names") or said.get("stated"):
+        return None
+    theirs = verify_boards._adp_website(said.get("site"))
+    ours = verify_boards._site((c or {}).get("website"))
+    return theirs if theirs and theirs == ours and verdict.get("site") == theirs else None
+
+
+def by_website(row: dict) -> bool:
+    """Does this row's check 2 stand on the website the board stated (an adp
+    board, by the owner's ruling of 2026-11-27) rather than on a name?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return row.get("type") in verify_boards.STATES_ITS_WEBSITE and c2.get("by") == "website"
+
+
+# ------------------------------------------- the owner's rulings of 2026-11-29
+#
+# THREE RULINGS, EACH SWITCHED OFF BY DELETING ITS RULE, and none of them
+# loosens a hold the door already had: every doubt gathered in consider()
+# still holds a row these pass.
+#
+#   A  "the website counts", extended (verify_boards.WEBSITE_COUNTS): a board
+#      on a listed family that NAMES NOBODY is passed on the company's own
+#      website pointing at it - website_counts(), every condition below.
+#      And its reading condition, "at least one posting, or a confirmed empty
+#      list from a reader that answered" (EMPTY_LIST_COUNTS, empty_list()).
+#   B  name-form boards (verify_boards.NAME_FORMS): a board whose stated name
+#      differs from the company's only in form is wired and the board's name
+#      recorded in also_known_as - form_proof().
+#   C  the giants that sell to state and local government (roles.SLED_GIANTS):
+#      not skipped as giants, kept sales-family roles only - giant_lifted().
+#
+# WHY EACH CONDITION OF A. The board names nobody, so the website is the only
+# identity it has, and each condition is one way a website points at somebody
+# else's board: a sighting that is a sentence or sits on another site (an old
+# slug, a directory, a news page, a partner's page); a board that gives ANOTHER
+# website than the one on file (a parent's); a "website on file" that is a
+# directory's or a social network's address and no domain of theirs; a domain
+# two records on file share (a parent's or an umbrella's site, whose careers
+# link is the group's board: Springbrook and Xpress Bill Pay); a website on
+# file that is not the record's OWN site by the ADP rule's own test
+# (verify_boards._site_not_theirs: a page on a site, a name that sets a brand
+# or a unit beside another, a site whose name does not name the record, a
+# country's arm, a unit named after its parent - Comtech and Solacom, which
+# the owner held on 2026-11-27, whose parent need not be on file for the
+# site to be the parent's); a board that lists nothing (an account id nobody
+# holds answers the same way). The board being shared with another record,
+# found for two companies, held by the owner, or argued with by discovery or
+# a reader are the door's own doubts and hold the row as they always did.
+WEBSITE_RULING = verify_boards.WEBSITE_RULING
+# hosts that are never a company's own registered domain: a record whose
+# website on file sits on one has no site of its own to point at a board
+NOT_A_COMPANY_SITE = frozenset({
+    "linkedin.com", "facebook.com", "twitter.com", "x.com", "instagram.com", "youtube.com",
+    "indeed.com", "glassdoor.com", "wellfound.com", "ycombinator.com", "crunchbase.com",
+    "zoominfo.com", "bloomberg.com", "g2.com", "capterra.com", "github.com", "medium.com",
+    "wikipedia.org", "prnewswire.com", "businesswire.com", "globenewswire.com",
+    "google.com", "apple.com", "wordpress.com", "wixsite.com", "squarespace.com",
+    "notion.site", "linktr.ee"})
+# AN EMPTY LIST COUNTS AS A READ ONLY WHERE IT IS CONFIRMED (the ruling's own
+# condition). Since 2026-11-18 a board that read nothing was always held:
+# "an account left behind answers empty and still states the right name".
+# Confirmed here means all of: a listed family; the reader answered; the
+# board STATED the company's name over the whole of itself (so the account
+# exists and is theirs - a board that names nobody and lists nothing is no
+# account at all); and the public board shows nothing for the company now,
+# so wiring takes no role off it. False switches it off, and every empty
+# board is held again.
+EMPTY_LIST_COUNTS = True
+
+
+def same_domain(cid: str, c: dict, by_id: dict) -> list:
+    """The other records on file whose website is on this company's
+    registered domain: [{id, name}]. A site two records share is not one
+    record's own."""
+    mine = verify_boards.registered_domain((c or {}).get("website"))
+    if not mine:
+        return []
+    return [{"id": i, "name": o.get("name") or i} for i, o in sorted((by_id or {}).items())
+            if i != cid and isinstance(o, dict)
+            and verify_boards.registered_domain(o.get("website")) == mine]
+
+
+def website_counts(kind, cid: str, c: dict, check_1: dict, said: dict, openings,
+                   by_id: dict) -> dict | None:
+    """THE OWNER'S RULING OF 2026-11-29, "THE WEBSITE COUNTS" EXTENDED: may the
+    company's own website stand as check 2 for this board?
+
+    None where the ruling does not reach the board at all - a family that is
+    not listed (verify_boards.WEBSITE_COUNTS: never Workday, never ADP), or a
+    board that gave any name (a name is judged as a name, always). Else
+    {"ok", "failed": the one condition that failed or None, "why": words for
+    the look, the note and the owner's queue, "evidence": what was checked}.
+
+    ok only when ALL of these hold, asked in this order so a HOLD says ONE
+    reason: the board was asked whose it is and answered (`probe`); the
+    board gives no other website than the one on file (`stated-site`); the
+    sighting is a link, embed, script, request or redirect on a page of their
+    own site (`sighting`); the website on file is a registered domain of
+    their own - not a directory's, a network's or a news site's - and the
+    page is on it (`domain`); no other record on file is on that domain
+    (`shared-site`); the website on file is this record's own site by the
+    ADP rule's test, not a page on a site, a brand's or a unit's or a
+    country's arm's on its maker's or its group's (`own-site`); and the live
+    read has an opening on it (`reads`)."""
+    said = said if isinstance(said, dict) else {}
+    if kind not in verify_boards.WEBSITE_COUNTS or said.get("names") or said.get("name") \
+            or said.get("stated") is True:
+        return None
+    c1 = check_1 if isinstance(check_1, dict) else {}
+    site = verify_boards.registered_domain((c or {}).get("website"))
+    page = verify_boards.registered_domain(c1.get("page"))
+    others = same_domain(cid, c, by_id)
+    evidence = {"site": site or None, "page": c1.get("page"), "element": c1.get("element"),
+                "saw": c1.get("saw"), "times": c1.get("times"),
+                "records_compared": max(0, len(by_id or {}) - 1),
+                "same_domain": [o["id"] for o in others]}
+
+    def no(code: str, why: str) -> dict:
+        return {"ok": False, "failed": code, "evidence": evidence,
+                "why": (f"their own website does not count as the second check here "
+                        f"(owner's ruling of {WEBSITE_RULING}: every condition must hold): {why}")}
+
+    if said.get("failed"):
+        return no("probe", f"asking the board whose it is did not answer "
+                           f"({str(said.get('how') or said.get('failed'))[:160]}), and a board "
+                           f"nobody could ask is not shown to name nobody")
+    where, theirs, ours_site = verify_boards._website(c, said)
+    if where == "other":
+        # (the one statement a board that names nobody can still make: whose website it is)
+        return no("stated-site", f"the board gives its website as {theirs}, where the one on file "
+                                 f"is {ours_site}: a board that states another website is that "
+                                 f"website's own - a parent's - and their own site linking it "
+                                 f"does not make it theirs")
+    if c1.get("on_their_site") is not True or not c1.get("page") \
+            or STRENGTH.get(c1.get("element"), 2) >= 2:
+        return no("sighting", "the sighting is not a link, embed, script, request or redirect "
+                              "on a page of their own site")
+    if not site or site in NOT_A_COMPANY_SITE or page != site:
+        return no("domain", f"the sighting ({short(c1.get('page'))}) is not on a registered "
+                            f"domain of their own (the website on file is "
+                            f"{short((c or {}).get('website')) or 'none'}"
+                            + (", a directory's, a network's or a news site's address"
+                               if site in NOT_A_COMPANY_SITE else "") + ")")
+    if others:
+        return no("shared-site", f"{site} is also the website of "
+                                 + " and ".join(o["name"] for o in others[:4])
+                                 + (f" and {len(others) - 4} more" if len(others) > 4 else "")
+                                 + " on file: a site two records share is what a parent's or an "
+                                   "umbrella's looks like, and its careers link is the group's "
+                                   "board")
+    # THE WEBSITE ON FILE MUST BE THIS RECORD'S OWN SITE, by the test the ADP rule
+    # holds its own website to (one test, verify_boards._site_not_theirs): a record
+    # whose website is a page on a site, a brand or a unit, a country's arm or a
+    # unit named after its parent has a site that is its maker's or its group's,
+    # whether or not the parent is on file
+    why = verify_boards._site_not_theirs(
+        c, f"the board names no employer and is linked from "
+           f"{verify_boards._site((c or {}).get('website'))}")
+    if why:
+        return no("own-site", why)
+    if not isinstance(openings, int) or isinstance(openings, bool) or openings < 1:
+        return no("reads", "the board lists no opening, and a board that names nobody and "
+                           "lists nothing shows no account at all (an account id nobody holds "
+                           "answers the same way)")
+    seen = (f"{c1.get('page')} {POINTS.get(c1.get('element'), 'points at the board')}"
+            + (f" (seen {many(c1['times'], 'time')})"
+               if isinstance(c1.get("times"), int) and c1["times"] > 1 else ""))
+    return {"ok": True, "failed": None, "evidence": evidence,
+            "why": (f"their own site points at the board ({seen}), on their own domain "
+                    f"{site}, which no other of the {evidence['records_compared']} records on "
+                    f"file is on; the board names no employer, and "
+                    f"{many(openings, 'opening')} read")}
+
+
+def by_own_website(row: dict) -> bool:
+    """Does this row's check 2 stand on the company's own website (the
+    owner's ruling of 2026-11-29), the board naming nobody?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return (row.get("type") in verify_boards.WEBSITE_COUNTS and c2.get("by") == "own-website"
+            and not c2.get("names") and c2.get("stated") is False
+            and isinstance(c2.get("website"), dict))
+
+
+def by_name_form(row: dict) -> bool:
+    """Does this row's check 2 stand on a name that is the company's in
+    another form (the owner's ruling of 2026-11-29)?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return (bool(verify_boards.NAME_FORMS) and c2.get("by") == "name-form"
+            and isinstance(c2.get("forms"), dict) and bool(c2.get("forms"))
+            and isinstance(c2.get("alias"), list) and bool(c2.get("alias")))
+
+
+def names_on_file(names: list, cid: str, by_id: dict) -> list:
+    """The OTHER records on file that go by one of these names (their name or
+    an also_known_as, by the strict test): [(the name, the record's name)]. A
+    board calling itself by another record's name is that record's board."""
+    keys = {verify_boards.strict(n)[0]: n for n in names if verify_boards.strict(n)[0]}
+    hits = []
+    for i, o in sorted((by_id or {}).items()):
+        if i == cid or not isinstance(o, dict):
+            continue
+        for k in [o.get("name")] + _akas(o):
+            if verify_boards.strict(k)[0] in keys:
+                hits.append((keys[verify_boards.strict(k)[0]], o.get("name") or i))
+                break
+    return hits
+
+
+def form_proof(kind, cid: str, c: dict, said: dict, by_id: dict) -> dict | None:
+    """THE OWNER'S NAME-FORM RULING (2026-11-29), HELD TO THE DOOR'S OWN
+    CONDITIONS: may check 2 stand on a name that is the company's in another
+    form? None where the ruling does not reach the board: switched off, a
+    Workday or an adp board (each has a rule of its own), or a board that did
+    not state its names over the whole of itself. Else verify_boards.
+    name_form()'s answer, refused too where the board gives another website
+    than the one on file (two companies are called Concourse: the name cannot
+    tell them apart and the website can), or where a name it states is
+    another record's on file (a sibling's or a parent's board)."""
+    said = said if isinstance(said, dict) else {}
+    if not verify_boards.NAME_FORMS or kind == "workday" \
+            or kind in verify_boards.STATES_ITS_WEBSITE \
+            or said.get("stated") is not True or not said.get("names"):
+        return None
+    names = [str(n).strip() for n in said["names"] if str(n).strip()]
+    got = verify_boards.name_form(c, names)
+    if not got["ok"]:
+        ours = str((c or {}).get("name") or "")
+        maybe = [n for n in names if verify_boards.made_of(ours, n)]
+        return dict(got, alias_hint=(
+            f'"{ours}" could be made of the words of "{maybe[0]}", which would make it '
+            f"{verify_boards.ALIAS_WHY} (name-form ruling of {verify_boards.NAME_FORM_RULING})"
+            if maybe else None))
+    where, theirs, ours_site = verify_boards._website(c, said)
+    if where == "other":
+        return dict(got, ok=False, why=(f"{got['why']} - but the board gives its website as "
+                                        f"{theirs}, where the one on file is {ours_site}, so the "
+                                        f"name's form does not settle whose it is"))
+    # (a careers page's name WITHOUT its own words is compared too: "Acme
+    # Engineering Careers" is that record's board where "Acme Engineering" is
+    # on file as another record)
+    taken = names_on_file(got["alias"] + [verify_boards.careers_head(n) for n in got["alias"]],
+                          cid, by_id)
+    if taken:
+        return dict(got, ok=False, why=(f'{got["why"]} - but "{taken[0][0]}" is on file as '
+                                        f'another record\'s name ({taken[0][1]}), so the board '
+                                        f"may be that record's"))
+    return got
+
+
+def empty_list(kind, check_2: dict, shown, read=0) -> dict | None:
+    """The evidence for a CONFIRMED EMPTY LIST (EMPTY_LIST_COUNTS, the reading
+    condition of the ruling of 2026-11-29) - or None, and a board that read
+    nothing is held as it always was. Asked only after the reader answered.
+
+    `read`: the postings the reader returned BEFORE a listed giant's cut
+    (roles.giant_keeps) took its rows. A board that lists 600 roles and has
+    no seller's among them is not an empty list - the reader did not answer
+    "nothing" - and is held, not recorded as "an empty list, confirmed"."""
+    c2 = check_2 if isinstance(check_2, dict) else {}
+    if EMPTY_LIST_COUNTS is not True or kind not in verify_boards.WEBSITE_COUNTS \
+            or c2.get("ok") is not True or c2.get("stated") is not True \
+            or not c2.get("names") or shown or read:
+        return None
+    return {"ruling": WEBSITE_RULING, "confirmed": "the reader answered an empty list, and the "
+            "board itself states the company's name, so the account exists and is theirs",
+            "shown_before": 0}
+
+
+def giant_lifted(cid: str) -> bool:
+    """Is the giants skip lifted for this company (roles.SLED_GIANTS, the
+    owner's ruling of 2026-11-29)? Its board is then kept sales-family roles
+    only, here as in the crawl (roles.giant_drops)."""
+    return roles.sled_giant(cid)
+
+
+def check_2_way(row: dict) -> str:
+    """How a WIRE row's check 2 stood, in the journal's words: which of the
+    owner's rulings let the board through."""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    if by_name_form(row):
+        return (f"a name that is the company's in another form, recorded in also_known_as "
+                f"(owner's name-form ruling of {verify_boards.NAME_FORM_RULING})")
+    if by_own_website(row):
+        return (f"the company's own website pointing at it, the board naming nobody "
+                f"(owner's ruling of {WEBSITE_RULING}: the website counts)")
+    if by_website(row):
+        return (f"the website the board links, which is the one on file (ADP states no "
+                f"employer name; owner's ruling of {verify_boards.ADP_RULING})")
+    if isinstance(c2.get("sample"), dict):
+        return ("a sample of its postings, every one of which names the company "
+                "(owner's ruling of 2026-11-27)")
+    return ("the name the board itself states for its employer, which is the company's "
+            "(owner's ruling of 2026-11-18)")
+
+
+def wire_why(rows: list, short_sha: str, planned: str) -> str:
+    """The journal's words for why a batch of boards was wired, built FROM THE
+    ROWS: which of the owner's rulings let each through. It said, for every
+    batch, that "the board itself names the company as the employer" and cited
+    the ruling of 2026-11-18 alone - false for a board wired on the website
+    with no name, on a name in another form or on a confirmed empty list, the
+    very rows the rulings of 2026-11-29 made possible (blind review)."""
+    ways: dict = {}
+    for row in rows:
+        way = check_2_way(row)
+        ways[way] = ways.get(way, 0) + 1
+    extras = []
+    n_empty = sum(1 for r in rows if isinstance(r.get("empty_list"), dict))
+    n_giant = sum(1 for r in rows if isinstance(r.get("giant"), dict))
+    if n_empty:
+        extras.append(f"{many(n_empty, 'board')} read as a confirmed empty list (owner's ruling "
+                      f"of {WEBSITE_RULING}: at least one posting, or a confirmed empty list)")
+    if n_giant:
+        extras.append(f"{many(n_giant, 'giant')} kept to sellers' titles (owner's ruling of "
+                      f"{roles.SLED_GIANTS_RULING})")
+    stood = "; ".join(f"{many(n, 'board')} on {way}" for way, n in ways.items())
+    return (f"{many(len(rows), 'board')} wired on two checks each: the company's own website "
+            f"points to the board, and check 2 stood as follows: {stood}"
+            + "".join(f"; {x}" for x in extras)
+            + f"; each read live first (worklist {short_sha}, planned {planned}). Owner's "
+              f"ruling of 2026-11-18: verified batches are written and he is told after")
+
+
+def check_2_words(row: dict, the: str = "the ") -> str:
+    """Check 2 in the words the look ('board names ...') and the record's
+    note ('the board names ...') say it: the name the board states, or - on
+    an adp board passed on its website - the site it links; a name in
+    another form, or the company's own website where the board names nobody
+    (the owner's rulings of 2026-11-29)."""
+    c2 = row["check_2"]
+    if by_website(row):
+        return (f"{the}board links {verify_boards._adp_website(c2.get('site')) or '-'}, the website "
+                f"on file (ADP states no employer name)")
+    if by_own_website(row):
+        return (f"{the}board names no employer, and their own domain "
+                f"{c2['website'].get('site') or '-'} points at it (the website counts: owner, "
+                f"{WEBSITE_RULING})")
+    if by_name_form(row):
+        shapes = ", ".join(dict.fromkeys(str(v[0]) for v in c2["forms"].values()
+                                         if isinstance(v, list) and v))
+        return (f"{the}board names \"{c2['name']}\", the company's name in another form "
+                f"({shapes}; recorded as another of its names: owner, "
+                f"{verify_boards.NAME_FORM_RULING})")
+    return f"{the}board names \"{c2['name']}\""
 
 
 def short(url: str) -> str:
@@ -317,12 +819,44 @@ def many(n: int, word: str = "posting") -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
+def sampled_words(check_2: dict, kind) -> str:
+    """' on 3 of the 3 Workday postings asked (the first 3 of the 12 its
+    "sales" search lists)' - what a Workday board's check 2 read, for the
+    look, a HOLD's lead and the record's note - or "" for any other row.
+
+    ONLY COUNTS AND THE PROBE'S OWN TERM, ON A WORKDAY ROW ALONE (review of
+    2026-11-28). The row's own `term`, printed as written, put "asks for it
+    as Workable account N" into a wired record's note from an edited
+    worklist, on any type with a sample, past note_apart - and every later
+    door reads those words back as a pair on file."""
+    s = check_2.get("sample") if isinstance(check_2, dict) else None
+    counts = [s.get(k) for k in ("named", "asked", "listed", "of")] if isinstance(s, dict) else []
+    if kind != "workday" or not counts or not all(type(n) is int for n in counts):
+        return ""
+    named, asked, listed, of = counts
+    return (f' on {named} of the {asked} Workday posting(s) asked (the first {listed} of the '
+            f'{of} its "{ats.WD_NAME_TERM}" search lists)')
+
+
 def pointer(seen: dict, full: bool = True) -> str:
-    """'https://acme.com/careers embeds the board (seen 3 times)'."""
+    """'https://acme.com/careers embeds the board (seen 3 times)'.
+
+    A board found by way of a Paylocity posting (resolved_by_posting) is check
+    1 in the owner's words of 2026-11-23: 'https://acme.com/careers links a
+    posting on the board (<the posting's address>), and the posting's page
+    names that one board' - or names how many it names, where it names more."""
     page = seen.get("page") or "their site"
     how = POINTS.get(seen.get("element"), "names the board")
     times = seen.get("times") or 1
     tail = f" (seen {times} times)" if times > 1 else ""
+    posting = seen.get("posting")
+    if posting:
+        boards = seen.get("posting_boards") or []
+        how = (f"{POSTING_POINTS.get(seen.get('element'), 'names a posting on')} the board "
+               f"({posting if full else short(posting)}"
+               f"{f', seen {times} times' if times > 1 else ''}), and the posting's page names "
+               + ("that one board" if len(boards) <= 1 else many(len(boards), "board")))
+        return f"{page if full else short(page)} {how}"
     return f"{page if full else short(page)} {how}{tail}"
 
 
@@ -399,6 +933,15 @@ def load_results(paths: list) -> tuple[dict, list]:
     return merged, files
 
 
+# The types whose board_key IS the board, however its ref is spelled: a
+# TriNet Hire company number selects its list whatever slug follows it (a
+# stale slug, a made-up one and the bare number served one list, measured
+# 2026-11-23 and 11-24), so a site that writes 41234-old-name in a frame and
+# 41234-acme in a link names one board, and "where case matters those are
+# different boards" is false of it (blind review 13, 2026-11-24).
+ANY_SPELLING_ONE_BOARD = frozenset({"trinethire"})
+
+
 def boards_named(entry: dict) -> tuple[list, list]:
     """(the distinct boards a company's own site named, references unusable).
 
@@ -416,6 +959,11 @@ def boards_named(entry: dict) -> tuple[list, list]:
     unusable = []
     for cand in entry.get("candidates") or []:
         kind, ref = cand.get("type"), cand.get("ref")
+        if kind == POSTING:
+            # A POSTING IS NOT A BOARD: the board its page names is added as a
+            # candidate of its own (resolved_by_posting), and what each posting
+            # said is the company's (postings_of, consider)
+            continue
         problem = ref_problem(kind, ref)
         if problem:
             unusable.append(f"{show(kind, ref)}: {problem}")
@@ -444,11 +992,14 @@ def boards_named(entry: dict) -> tuple[list, list]:
             "unread": cand.get("unread"), "declined": cand.get("declined"),
             # set by addressed_by_page: the /All/ address a Paylocity board's
             # own page states, or what its page said when it stated none
-            "page_ref": cand.get("page_ref"), "page_said": cand.get("page_said")})
+            "page_ref": cand.get("page_ref"), "page_said": cand.get("page_said"),
+            # set by resolved_by_posting: the Paylocity posting their site
+            # links whose page named this board, and every board it named
+            "posting": cand.get("posting"), "posting_boards": cand.get("posting_boards")})
     for b in boards.values():
         b["times"] = sum(s["times"] for s in b["seen"])
         spelled = {spelling(b["type"], s["ref"]): show(b["type"], s["ref"]) for s in b["seen"]}
-        if len(spelled) > 1:
+        if len(spelled) > 1 and b["type"] not in ANY_SPELLING_ONE_BOARD:
             b["spellings"] = sorted(spelled.values())
     return sorted(boards.values(), key=lambda b: (-b["times"], b["key"])), unusable
 
@@ -570,6 +1121,33 @@ def also_seen(entry: dict, key, website: str, kind=None) -> dict:
     if away - own:
         out["elsewhere_off_site"] = sorted(away - own)[:6]
     return out
+
+
+def legacy_left(entry: dict, website: str, vendor: str = "clearcompany-legacy") -> list[dict]:
+    """The legacy HRM Direct boards (ClearCompany owns HRM Direct) named on
+    their OWN site that the finder did not make a board, as also_seen counts
+    a page theirs: each row with its `note` - what came back when it was
+    asked where ClearCompany sends it, or why it was not asked - and
+    `on_the_day` where that was a failure of the day
+    (find_site_boards.clearcompany_legacy). Said for what each is, never as
+    another account (blind review of the finder, 2026-11-24). With `vendor`,
+    that form's rows on their own site instead (clearcompany-brand)."""
+    return [e for e in entry.get("elsewhere") or [] if isinstance(e, dict)
+            and e.get("vendor") == vendor
+            and (not str(e.get("page") or "").strip()
+                 or page_belt._same_site(str(e.get("page")), website or ""))]
+
+
+def legacy_words(rows: list[dict]) -> str:
+    """'frames a legacy HRM Direct board (ClearCompany's), <address>, which
+    <what came back>' for the first of `rows` (and how many more)."""
+    e = rows[0]
+    how = {"iframe": "frames", "frame": "frames", "href": "links",
+           "redirect": "redirects to"}.get(str(e.get("element") or ""), "names")
+    note = str(e.get("note") or "").strip() or "not asked"
+    more = f", and {len(rows) - 1} more" if len(rows) > 1 else ""
+    return (f"{how} a legacy HRM Direct board (ClearCompany's), {short(e.get('saw'))}, which "
+            f"was not followed to the hosted site it names ({note}){more}")
 
 
 # ------------------------------------------------- what is on file, no network
@@ -838,6 +1416,38 @@ def waiting_keys(w: dict, pairs: dict | None = None) -> set:
     nothing (review 9, 2026-11-23)."""
     return {k for x in board_proposals.board_refs(w.get("type"), w.get("ref"), w.get("page_ref"))
             for k in board_proposals.found_keys(w.get("type"), x, pairs)} | {w.get("key")}
+
+
+def row_numbers(rows) -> dict:
+    """{Workable account number: [slugs]} that a worklist's own rows open a
+    number under: each Workable row's `account` (a number in digits, as
+    account_words writes one) beside its own ref. A worklist's word, so it
+    HOLDS (worklist_slugs) and never clears."""
+    out: dict = {}
+    for r in rows or []:
+        if isinstance(r, dict) and account_words(r) and isinstance(r.get("ref"), str) \
+                and r["ref"].strip() and not numbered("workable", r["ref"]):
+            slug = r["ref"].strip()
+            if slug not in out.setdefault(r["account"], []):
+                out[r["account"]].append(slug)
+    return out
+
+
+def worklist_slugs(held_for: dict) -> dict:
+    """{number: [every slug it is known to open under]} for apply's hold of a
+    row waiting under a Workable number (number_split): the pair on file
+    first, then the worklist's workable_numbers, then the slug any of the
+    worklist's rows opens it under by its own account (row_numbers). The
+    worklist's words are ADDED and only ever hold: an edit dropping a number
+    from workable_numbers while another row still says it (X Co's row: account
+    730730 under zzz) waived the company's own unruled row under the number on
+    the pair on file alone (review 11's low, 2026-11-23)."""
+    known = board_proposals.number_slugs(held_for.get("pairs_on_file"), held_for.get("numbers"))
+    for n, slugs in (held_for.get("row_numbers") or {}).items():
+        for s in slugs:
+            if s not in known.setdefault(n, []):
+                known[n].append(s)
+    return known
 
 
 def number_split(w: dict, keys, slugs: dict | None) -> list | None:
@@ -1217,9 +1827,63 @@ def standing(companies: list, board: dict, stores: dict | None = None) -> dict:
             # every record on a Paylocity board, with every address its board
             # is known by (board_proposals.paylocity_records)
             "paylocity_records": board_proposals.paylocity_records(companies, s["found"]),
+            # which records share a board as the board build groups them
+            # (left_alone)
+            "shares": share_groups(companies),
             "shown": shown_now(board),
             "crawled": str((board or {}).get("generated") or "")[:10],
             "total": {}, "read": {}, "said": {}}
+
+
+def share_groups(companies: list) -> dict:
+    """{"sites": the Eightfold career sites on file, "groups": {key: [ids]}}:
+    the records on file that share one board, as build_board.board_owners
+    groups them (board_proposals.share_key)."""
+    sites = board_proposals.eightfold_sites(companies)
+    groups = collections.defaultdict(list)
+    for c in companies:
+        a = c.get("ats") or {}
+        if a.get("type") in (None, "unknown") or a.get("ref") is None:
+            continue
+        groups[board_proposals.share_key(a["type"], a["ref"], sites)].append(c["id"])
+    return {"sites": sites, "groups": groups}
+
+
+def left_alone(c: dict, kind: str, ref, ctx: dict) -> list:
+    """The records on file that share this company's board today and would
+    not share the one it is wired to - [] for none.
+
+    A REWIRE NEVER SPLITS A SHARED BOARD UNASKED (blind review of the
+    identity, 2026-11-27). The board build gives a board two records share to
+    one of them, and the other contributes nothing (build_board.board_owners):
+    UKG Telestaff is on file with UKG's careers page and publishes nothing.
+    Wired away from that page, a company leaves the other record holding it
+    alone, its postings then published under that name as well - a parent's
+    board on a product line's record, which no check of the found board
+    reaches. Whichever record holds it today: a follower wired away to a board
+    that is the same postings as the page its holder publishes puts them on
+    the board twice, under two names (Aventiv Technologies follows Securus
+    Technologies on www.aventiv.com/careers, 2026-11-27). A careers page that
+    IS the Eightfold career site the company is wired to stays one board with
+    it (board_proposals.share_key), so UKG's own switch splits nothing; any
+    other split is held for a person, saying who."""
+    was = c.get("ats") or {}
+    if was.get("type") in (None, "unknown") or was.get("ref") is None:
+        return []
+    shares = ctx.get("shares") or share_groups(ctx["companies"])
+    now = board_proposals.share_key(was["type"], was["ref"], shares["sites"])
+    by_id = ctx["by_id"]
+    others = [i for i in dict.fromkeys(shares["groups"].get(now) or [])
+              if i != c["id"] and i in by_id]
+    if not others:
+        return []
+    after = [dict(o, ats={"type": kind, "ref": ref}) if o.get("id") == c["id"] else o
+             for o in ctx["companies"]]
+    sites = board_proposals.eightfold_sites(after)
+    mine = board_proposals.share_key(kind, ref, sites)
+    return [by_id[i] for i in others
+            if board_proposals.share_key((by_id[i].get("ats") or {}).get("type"),
+                                         (by_id[i].get("ats") or {}).get("ref"), sites) != mine]
 
 
 def reach_of(cid: str, ctx: dict) -> tuple[str, str]:
@@ -1507,6 +2171,459 @@ def named_by_number(results: dict, ctx: dict) -> None:
                 cand["unread"] = how
             else:
                 cand["no_address"] = how
+
+
+# ------------------------------------- a Paylocity posting, asked for its board
+#
+# OWNER, 2026-11-23. Asked "Ten companies link single Paylocity job postings on
+# their sites instead of their board. Should 'their site links a posting, and
+# that posting's page names exactly one board' count as check 1 (their own site
+# points to the board)?", he answered "Yes, count it". find_site_boards writes
+# such a link as a candidate of its own type (POSTING), its ref the posting's
+# own address; the plan asks the posting's page which board it names, and the
+# board it names is then the find, held to everything a Paylocity find is held
+# to - check 2 first of all. Check 2 is unchanged.
+
+POSTING = board_proposals.POSTING_TYPE
+POSTING_HOST = "recruiting.paylocity.com"
+# Posting pages asked for one company. A closed posting (Job Not Found, a 404
+# or a 410, a page naming no board) says nothing about the board, so the next
+# posting their site links is asked - this many at most, and then the find is
+# not a board.
+POSTING_TRIES = 3
+_POSTING_ADDRESS = re.compile(r"https://recruiting\.paylocity\.com/recruiting/jobs/details/"
+                              r"[0-9]{1,12}(?:/[A-Za-z0-9_.~%-]{1,200}){0,2}", re.I)
+# a board's address on the posting's own page written without its host - the
+# page's "View All Jobs" link is /Recruiting/Jobs/All/<uuid> - is an address on
+# that same host
+_POSTING_RELATIVE = re.compile(r"(?<![A-Za-z0-9.:/_~%-])(/recruiting/jobs/(?:all|list)/"
+                               r"[^\s\"'<>?#]{1,300})", re.I)
+_JOB_NOT_FOUND = re.compile(r"\bjob\s+not\s+found\b", re.I)
+# what check 1 quotes when it is a posting (apply asks a row that quotes one
+# for what the plan recorded of its page), and the posting's id in it
+_QUOTES_A_POSTING = re.compile(r"recruiting\.paylocity\.com/recruiting/jobs/details/", re.I)
+_POSTING_ID = re.compile(r"recruiting\.paylocity\.com/recruiting/jobs/details/([0-9]{1,12})", re.I)
+
+
+def posting_address(ref) -> str | None:
+    """`ref` when it is a Paylocity posting's own address as the finder writes
+    one - https, recruiting.paylocity.com, /recruiting/jobs/Details/<id> and at
+    most its tenant's and its title's segments, no query - else None. Nothing
+    else is ever asked as a posting."""
+    v = ref.strip() if isinstance(ref, str) else ""
+    return v if v and _POSTING_ADDRESS.fullmatch(v) else None
+
+
+def posting_id(ref) -> str | None:
+    """The id of the Paylocity posting at `ref` (a posting_address), as its
+    address writes it, or None. PAYLOCITY SERVES A POSTING BY ITS ID ALONE, so
+    .../Details/8201/<Tenant>/<Title> and .../Details/8201 are one posting:
+    asked once, and counted once (review of the posting change, 2026-11-23:
+    the two spellings were asked twice, spent two of a company's three tries,
+    and were said as two postings)."""
+    address = posting_address(ref)
+    m = _POSTING_ID.search(address) if address else None
+    return m.group(1) if m else None
+
+
+def posting_boards_in(page: str) -> tuple[list, list]:
+    """(the boards a Paylocity posting's page names - ONE address each, in the
+    order the page first names them - every board address it names).
+
+    The addresses are found by the finder's own Paylocity pattern and written
+    in its spelling (find_site_boards.find_refs: one form for a board, however
+    a page wrote it), outside the page's comments, an address without its host
+    read as one on Paylocity's. One board is every address paylocity_relation
+    calls the same - the page's breadcrumb /All/<uuid>/<Tenant> and its "View
+    All Jobs" /All/<uuid> are one, as the finder folds a /List/ frame into the
+    /All/ address it lands on - and it is named by the fullest of them: an
+    /All/ id with the tenant's name, then an /All/ id, then a /List/ one. Two
+    ids of one kind that differ are two boards, whatever names follow them
+    (LeoTech's postings name "LeoTech" and "LeoTech Engineering Career Page")."""
+    import find_site_boards as fsb
+    body, scripts = fsb._apart(page or "")
+    text = fsb.soften(body + "\n" + "\n".join(scripts))
+    text = _POSTING_RELATIVE.sub(lambda m: f"https://{POSTING_HOST}{m.group(1)}", text)
+    named = list(dict.fromkeys(ref for _s, _e, kind, ref, _k in fsb.find_refs(text)[0]
+                               if kind == "paylocity" and isinstance(ref, str)))
+    groups: list[list] = []
+    for ref in named:
+        into = next((g for g in groups
+                     if board_proposals.paylocity_relation([ref], g) == "same"), None)
+        if into is None:
+            groups.append([ref])
+        else:
+            into.append(ref)
+
+    def fullest(ref):
+        all_id, _list_id, tenant = board_proposals.paylocity_ids(ref)
+        return (0 if all_id else 1, 0 if tenant else 1)
+    return [min(g, key=lambda r: (fullest(r), g.index(r))) for g in groups], named
+
+
+def posting_says(url) -> dict:
+    """What one Paylocity posting's own page says of its board:
+    {boards, named, closed, failed, transient, how}.
+
+      boards     the boards its page names, one address each (posting_boards_in)
+      named      every board address its page names
+      closed     why the page is no answer about a board, or None: Paylocity
+                 answers "Job Not Found" (it sends a closed posting there), a
+                 404 or a 410, or the page names no board
+      failed     None when the page was read; else verify_boards' word for why
+                 not (refused | gone | unreadable) - an "unreadable" that is
+                 not of the day (a 400, a redirect off the host, an answer in
+                 a shape nobody knows) is neither closed nor transient
+      transient  True only for a failure of the day (verify_boards.transient)
+      how        what the page said, in words
+
+    ASKED AS EVERY BOARD'S PAGE IS (verify_boards._board_page: robots.txt at
+    every hop, never a hop off the host asked - refused before that host is
+    asked anything - and paced at the host gate), and only at a posting's own
+    address on recruiting.paylocity.com (posting_address): anything else is
+    refused here, unasked. NEVER RAISES."""
+    out = {"boards": [], "named": [], "closed": None, "failed": None, "transient": False,
+           "how": ""}
+    address = posting_address(url)
+    if not address:
+        out.update(failed="refused",
+                   how=f"{str(url)[:160]} is not a posting's own address on {POSTING_HOST}, "
+                       f"so it was not asked")
+        return out
+    import find_site_boards as fsb
+    try:
+        page = verify_boards._board_page(address)
+    except Exception as exc:                    # noqa: BLE001 - a refusal is an answer
+        kind, words = verify_boards._failure(exc)
+        out.update(failed=kind, how=privacy.redact(words), transient=verify_boards.transient(exc))
+        if kind == "gone":
+            out["closed"] = f"the posting is gone ({out['how']})"
+        return out
+    out["boards"], out["named"] = posting_boards_in(page)
+    if _JOB_NOT_FOUND.search(fsb._inside(page, "title") or ""):
+        # where Paylocity sends a posting that has closed: whatever it links
+        # is no answer about this posting's board
+        out.update(boards=[], named=[], closed='Paylocity answers "Job Not Found": the '
+                                                'posting has closed')
+    elif not out["boards"]:
+        out["closed"] = "the posting's page names no board"
+    out["how"] = out["closed"] or (
+        f"the posting's page names {many(len(out['boards']), 'board')}: "
+        + " and ".join(show("paylocity", b) for b in out["boards"][:4]))
+    return out
+
+
+def _one_board(a, b) -> bool:
+    """Are the Paylocity board addresses `a` and `b` one board: an id of one
+    kind that agrees and none that disagrees (paylocity_relation "same",
+    paylocity_ids_agree)? A tenant's name alone is never one board."""
+    return isinstance(a, str) and isinstance(b, str) \
+        and board_proposals.paylocity_relation([a], [b]) == "same" \
+        and board_proposals.paylocity_ids_agree([a], [b])
+
+
+def _site_names_it(entry: dict, board: str) -> bool:
+    """Does the company's own site name this Paylocity board itself - a
+    candidate of the finder's, not one a posting's page gave, whose ids agree
+    with it? Then that sighting is check 1, and the posting adds no second."""
+    return any(isinstance(c, dict) and c.get("type") == "paylocity" and not c.get("posting")
+               and _one_board(board, c.get("ref"))
+               for c in entry.get("candidates") or [])
+
+
+def resolved_by_posting(results: dict, ctx: dict) -> None:
+    """Give every company whose own site links Paylocity postings the board
+    the posting's page names, BEFORE anything is keyed - as named_by_number
+    gives a Workable number its slug - so that from here on the board is a
+    Paylocity find like any other: its holders, twins, refusals, the owner's
+    holds under any id, its waiting rows, the pages the plan asks, check 2.
+
+    Each posting row the finder wrote (type POSTING) is asked in the finder's
+    order, once per posting ID in the run however its address is spelled
+    (posting_id; ctx["posting_ids"], whichever company linked it - and
+    ctx["postings"] keeps the answer under every spelling it was linked by),
+    at most POSTING_TRIES postings per company, and marked with what its
+    page said: `posting_named` (it named a board: the NEXT IS ASKED TOO),
+    `posting_none` (closed: "Job Not Found", a 404 or a 410, or naming no
+    board - the next is asked), `posting_unread` (it could not be read, and
+    not on the day: a 400, a redirect off Paylocity's host, an answer in a
+    shape nobody knows - the next is asked), `posting_failed` (a failure of
+    the day: consider skips the company, and the next plan asks again),
+    `posting_refused` (robots.txt, a 401 or 403: the asking stops - a
+    refusal is not asked twice), `posting_unasked`, or
+    `posting_off` (not a posting's own address on recruiting.paylocity.com:
+    refused unasked). For a page naming boards, one
+    Paylocity candidate per board is ADDED, in the posting's own sighting
+    (its page, element, saw, times, hop) and marked with the posting
+    (`posting`) and every board its page named (`posting_boards`): one board
+    is the find, two or more are held (consider). A board their site names
+    itself by an id that agrees gets none: that sighting is check 1 already;
+    nor does a board an earlier posting of theirs named by an id that agrees:
+    that posting's sighting is.
+
+    THE ASKING GOES ON AFTER A POSTING HAS NAMED A BOARD (blind review of the
+    Apply change, 2026-11-24). It used to stop there, so a careers page
+    linking its own posting and another account's was wired on the first
+    one's board, the second never asked - and once a posting's own Apply link
+    was no longer a doubt, that reached pages linking each posting's Apply
+    form too. Two postings whose pages name different boards are two boards
+    on one site: held (consider), both named with the postings that named
+    them. A closed posting counts against no other, as before; where every
+    posting asked that names a board names the same one, it is wired as
+    before. No request beyond POSTING_TRIES a company, none twice to one
+    posting, and robots.txt at every hop, as before.
+
+    A PAGE THAT COULD NOT BE READ IS NO CLOSED POSTING (blind review of the
+    asking-on change, 2026-11-24). It was marked `posting_none`, which counts
+    against nothing where a posting named a board, so a careers page linking
+    its own posting and a second one whose page led off Paylocity's host, or
+    answered 400, was wired on the first one's board - while a refusal in the
+    same place was held. Which board that posting is on is no more known than
+    a refused one's: `posting_unread`, a doubt beside any board (consider),
+    and SKIP unreadable where nothing names one (posting_skip). The asking
+    goes on after it, as before.
+
+    A company a person already answered about is not asked, as for a number:
+    out of scope or on a board (consider says so), or with ANY refusal on file
+    in either store - its postings are marked `declined`: whether a posting's
+    board is the one refused is not looked at. Where nothing else on their site
+    names a board, consider skips it as refused (posting_skip); beside a board
+    of their own, that board is read and held as any board beside a refusal
+    is, and the postings are said as not asked."""
+    said_of = ctx.setdefault("postings", {})        # by the address as linked
+    asked_of = ctx.setdefault("posting_ids", {})    # by the posting's id: asked once
+    for cid in sorted(results):
+        entry = results[cid]
+        rows = [r for r in entry.get("candidates") or []
+                if isinstance(r, dict) and r.get("type") == POSTING]
+        if not rows:
+            continue
+        c = ctx["by_id"].get(cid)
+        if c is None or c.get("out_of_scope") \
+                or (c.get("ats") or {}).get("type") not in WAITING:
+            continue
+        if ctx["refusals"].get(cid):
+            for r in rows:
+                r["declined"] = "refused"
+            continue
+        tried, stop, added = [], None, []
+        for r in rows:
+            address = posting_address(r.get("ref"))
+            if not address:
+                r["posting_off"] = (f"not a posting's own address on {POSTING_HOST}, so it was "
+                                    f"not asked")
+                continue
+            pid = posting_id(address)
+            if stop or (pid not in tried and len(tried) >= POSTING_TRIES):
+                r["posting_unasked"] = stop or (f"not asked: {many(POSTING_TRIES, 'posting')} "
+                                                f"of theirs were asked first")
+                continue
+            if pid not in tried:
+                tried.append(pid)
+            if pid not in asked_of:
+                asked_of[pid] = posting_says(address)
+            s = said_of[address] = asked_of[pid]
+            if s["boards"]:
+                r["posting_named"] = list(s["boards"])
+                for board in s["boards"]:
+                    if _site_names_it(entry, board) or any(_one_board(board, a) for a in added):
+                        continue
+                    added.append(board)
+                    entry["candidates"].append({
+                        "type": "paylocity", "ref": board, "element": r.get("element"),
+                        "saw": r.get("saw"), "times": r.get("times"), "page": r.get("page"),
+                        "hop": r.get("hop"), "mode": r.get("mode"),
+                        "posting": address, "posting_boards": list(s["boards"])})
+                # NO STOP: the next posting their site links is asked too, so a
+                # second account's posting beside their own is seen (above)
+            elif s["transient"]:
+                r["posting_failed"] = s["how"]
+                stop = "not asked: an earlier posting's page failed on the day"
+            elif s["failed"] == "refused":
+                r["posting_refused"] = s["how"]
+                stop = ("not asked: an earlier posting's page refused, and a refusal is not "
+                        "asked twice")
+            elif s["closed"]:
+                r["posting_none"] = s["closed"]
+            else:
+                # could not be read, and not on the day: NOT CLOSED (above) -
+                # which board it is on is not known; the next is asked
+                r["posting_unread"] = s["how"] or "its page could not be read"
+
+
+def postings_of(entry: dict) -> list:
+    """The posting rows the finder wrote for a company (type POSTING), with
+    what resolved_by_posting marked on them."""
+    return [r for r in entry.get("candidates") or []
+            if isinstance(r, dict) and r.get("type") == POSTING]
+
+
+def _posting_key(r: dict) -> tuple:
+    """One posting, however often and however spelled their site links it: its
+    id (posting_id), or the row's ref where it is no posting's own address."""
+    pid = posting_id(r.get("ref"))
+    return ("id", pid) if pid else ("ref", str(r.get("ref")))
+
+
+def _postings_linked(rows: list) -> int:
+    """How many postings these rows are: one posting seen twice (a page the
+    finder read twice, one link in two elements, or its id under two spellings
+    of its address) is one."""
+    return len({_posting_key(r) for r in rows})
+
+
+# what marks a posting row as one whose page this plan asked (resolved_by_posting)
+_ASKED_MARKS = ("posting_named", "posting_none", "posting_unread", "posting_failed",
+                "posting_refused")
+
+
+def postings_asked(rows: list) -> list:
+    """Every posting whose page was asked for this company, once each (its
+    id), as their site first linked it - a posting's own address."""
+    first: dict = {}
+    for r in rows:
+        if any(r.get(m) for m in _ASKED_MARKS) and posting_address(r.get("ref")):
+            first.setdefault(_posting_key(r), posting_address(r.get("ref")))
+    return list(first.values())
+
+
+def posting_answers(rows: list) -> list:
+    """[(posting, [the boards its page named])] for every posting of theirs
+    whose page named a board, once each, as their site first linked it."""
+    first: dict = {}
+    for r in rows:
+        if r.get("posting_named") and posting_address(r.get("ref")):
+            first.setdefault(_posting_key(r), (posting_address(r.get("ref")),
+                                               list(r["posting_named"])))
+    return list(first.values())
+
+
+def boards_apart(named: list) -> list:
+    """The distinct boards among these Paylocity addresses, in order: one
+    board is every address `_one_board` calls one."""
+    out: list = []
+    for b in named:
+        if not any(_one_board(b, o) for o in out):
+            out.append(b)
+    return out
+
+
+def posting_asks(rows: list) -> str:
+    """How many of the Paylocity postings their site links were asked, in
+    words, and - where the tries left some unasked - that they were not, as
+    the SKIP says it; "" where none was asked."""
+    asked = {_posting_key(r) for r in rows if any(r.get(m) for m in _ASKED_MARKS)}
+    if not asked:
+        return ""
+    unasked = len({_posting_key(r) for r in rows if r.get("posting_unasked")} - asked)
+    return (f"{many(len(asked), 'Paylocity posting')} their site links "
+            f"{'was' if len(asked) == 1 else 'were'} asked which board its page names"
+            + (f", and {unasked} more of theirs were not asked (at most {POSTING_TRIES} are)"
+               if unasked else ""))
+
+
+def _posting_list(rows: list, field: str, n: int = 3) -> str:
+    """'<posting> (<what its page said>); ...' for the rows marked `field`,
+    each posting once (the first spelling of it their site linked)."""
+    first: dict = {}
+    for r in rows:
+        if r.get(field):
+            first.setdefault(_posting_key(r), r)
+    picked = list(first.values())
+    out = "; ".join(f"{str(r.get('ref'))[:160]} ({str(r[field])[:160]})" for r in picked[:n])
+    return out + (f"; and {len(picked) - n} more" if len(picked) > n else "")
+
+
+def posting_skip(base: dict, c: dict, rows: list, ctx: dict, unusable=()) -> dict:
+    """The SKIP for a company whose own site names no board this door can
+    use, only Paylocity postings that named none: said for what each posting's
+    page said, and never a zero - a closed posting is no answer about a board.
+
+    A BOARD THEIR SITE NAMES IN A SHAPE NO READER TAKES (`unusable`,
+    boards_named) is no "no board" (review of the posting change, 2026-11-23:
+    beside a closed posting it was SKIP no-board, and the reference was
+    listed nowhere): every SKIP here names it, and where the postings gave
+    no board the SKIP is `unusable`, listed so somebody looks at the
+    reference, as it is with no posting beside it (consider)."""
+    also = ("; their site also names a board this door cannot use ("
+            + "; ".join(unusable[:3]) + ")") if unusable else ""
+
+    def skip(kind, why, **more):
+        return _skip(base, kind, why + also, **more)
+    scope = c.get("out_of_scope")
+    if scope:
+        on = scope.get("on") if isinstance(scope, dict) else None
+        return skip("out-of-scope",
+                    f"a person ruled {base['name']} out of the board"
+                    + (f" on {on}" if on else "") + "; it is not probed or proposed, and its "
+                    f"site's Paylocity postings were not asked")
+    was = c.get("ats") or {}
+    if was.get("type") not in WAITING:
+        return skip("not-waiting",
+                    f"already reads from {show(was.get('type'), was.get('ref'))}; this door "
+                    f"never overrules a board somebody already set, and its site's Paylocity "
+                    f"postings were not asked")
+    if any(r.get("declined") for r in rows):
+        return skip("refused", _declined_words(base["id"], rows, ctx))
+    if any(r.get("posting_failed") for r in rows):
+        how = next(r["posting_failed"] for r in rows if r.get("posting_failed"))
+        return skip("unreadable",
+                    f"their site links a Paylocity posting, and asking the posting's page which "
+                    f"board it names failed on the day ({_posting_list(rows, 'posting_failed')}); "
+                    f"it is asked again on the next plan, and a failure on the day is not a "
+                    f"doubt to file", error=how)
+    if any(r.get("posting_refused") for r in rows):
+        how = next(r["posting_refused"] for r in rows if r.get("posting_refused"))
+        return skip("unreadable",
+                    f"their site links a Paylocity posting, and its page refused "
+                    f"({_posting_list(rows, 'posting_refused')}); a refusal is not asked "
+                    f"again in this run, and which board the posting is on is not known",
+                    error=how)
+    if any(r.get("posting_unread") for r in rows):
+        # A PAGE THAT COULD NOT BE READ IS NO CLOSED POSTING (resolved_by_posting):
+        # which board the posting is on is not known, so the find is never
+        # said to be "not a board" on it
+        how = next(r["posting_unread"] for r in rows if r.get("posting_unread"))
+        unasked = _postings_linked([r for r in rows if r.get("posting_unasked")])
+        return skip("unreadable",
+                    f"their site links a Paylocity posting, and its page could not be read "
+                    f"({_posting_list(rows, 'posting_unread')}); which board the posting is "
+                    f"on is not known, and a page that does not read is no closed posting"
+                    + (f"; no other posting's page that was asked gives a board "
+                       f"({_posting_list(rows, 'posting_none')})"
+                       if any(r.get("posting_none") for r in rows) else "")
+                    + (f"; {unasked} more of theirs were not asked (at most {POSTING_TRIES} "
+                       f"are)" if unasked else ""), error=how)
+    if any(r.get("posting_none") for r in rows):
+        unasked = _postings_linked([r for r in rows if r.get("posting_unasked")])
+        asked = (f"no posting's page that was asked gives {'a board' if unusable else 'one'} "
+                 f"({_posting_list(rows, 'posting_none')})"
+                 + (f", and {unasked} more of theirs were not asked (at most "
+                    f"{POSTING_TRIES} are)" if unasked else ""))
+        if unusable:
+            return _skip(base, "unusable",
+                         "their site named a board, and the finder's reference cannot be used: "
+                         + "; ".join(unusable[:3]) + f"; it also links "
+                         f"{many(_postings_linked(rows), 'Paylocity posting')}, and {asked}")
+        return _skip(base, "no-board",
+                     f"their site links {many(_postings_linked(rows), 'Paylocity posting')} "
+                     f"and no board, and {asked}: the find is not a board - which says nothing "
+                     f"about whether they have one")
+    return skip("unusable",
+                f"their site links {many(_postings_linked(rows), 'Paylocity posting')}, and "
+                f"none was asked: "
+                + (_posting_list(rows, "posting_off") or "the plan did not reach them"))
+
+
+def _declined_words(cid: str, rows: list, ctx: dict) -> str:
+    """Why a refused company's postings were not asked, in refused_first's words."""
+    r = (ctx["refusals"].get(cid) or [{}])[0]
+    return (f"refused earlier in {r.get('store') or '?'}: {r.get('by') or '?'} on "
+            f"{r.get('on') or '?'}" + (f" - {r['why']}" if r.get("why") else "")
+            + f". Their site links {many(_postings_linked(rows), 'Paylocity posting')}, and no "
+            f"posting's page was asked which board it names - a company somebody said no to is "
+            f"not asked of anybody; the board refused then was {r.get('board') or 'not recorded'} "
+            f"- tell the owner")
 
 
 # --------------------------------------- a Paylocity board known by two ids
@@ -2178,14 +3295,39 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     base = {"id": cid, "name": (c or {}).get("name") or entry.get("name") or cid}
     if c is None:
         return _skip(base, "gone", "no company with this id is on file")
+    # the Paylocity postings their site links, and what each one's page said
+    # (resolved_by_posting); a board one of them named is among `boards`
+    postings = postings_of(entry)
+    if not boards and postings:
+        return posting_skip(base, c, postings, ctx, unusable)
     if not boards:
-        if unusable:
+        # A LEGACY HRM DIRECT BOARD THEIR SITE NAMES, NOT FOLLOWED to the board
+        # it names, is said for what it is - never "none named a board" - and
+        # where asking failed on the day it is asked again by the next plan
+        # (blind review of the finder, 2026-11-24)
+        legacy = legacy_left(entry, c.get("website") or "")
+        day = [e for e in legacy if e.get("on_the_day")]
+        if day:
+            return _skip(base, "unreadable",
+                         f"their site {legacy_words(day)}, a failure on the day; it is asked "
+                         f"again on the next plan, and a failure on the day is not a doubt to file",
+                         error=str(day[0].get("note") or "a failure on the day"))
+        # ...and so is ONE BRAND'S VIEW of a ClearCompany site alone, which is
+        # never read whole as theirs (find_site_boards.clearcompany_one_brand)
+        brand = legacy_left(entry, c.get("website") or "", "clearcompany-brand")
+        if unusable or legacy or brand:
             # THEIR SITE DID NAME A BOARD, and the finder wrote it down in a
             # shape no reader takes. That is not "no board seen": it is
             # listed under its own name so somebody looks at the reference
             return _skip(base, "unusable",
-                         "their site named a board, and the finder's reference cannot be "
-                         "used: " + "; ".join(unusable[:3]))
+                         "; ".join(([f"their site {legacy_words(legacy)}"] if legacy else [])
+                                   + ([f"their site links one brand's view of a ClearCompany site "
+                                       f"({short(brand[0].get('saw'))}), which is never read whole "
+                                       f"as theirs: such a site can carry several companies' "
+                                       f"postings, and no row names its brand"] if brand else [])
+                                   + (["their site named a board, and the finder's reference "
+                                       "cannot be used: " + "; ".join(unusable[:3])]
+                                      if unusable else [])))
         return _skip(base, "no-candidate", "the finder saw no board on their own site: "
                      + _pages_note(entry))
 
@@ -2204,7 +3346,20 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                "times": seen["times"], "hop": seen["hop"], "on_their_site": own}
     if seen.get("landed"):
         check_1["landed"] = seen["landed"]
+    if seen.get("posting"):
+        # CHECK 1 BY WAY OF A POSTING (owner, 2026-11-23): their page links a
+        # posting, and the posting's page names this board - and these are all
+        # the boards it names (apply holds the row to the plan's record of it)
+        check_1["posting"] = seen["posting"]
+        check_1["posting_boards"] = list(seen.get("posting_boards") or [])
+        # ...and every posting of theirs the plan asked, each once: apply
+        # holds each to what the plan recorded of its page (posting_boards),
+        # where two naming different boards are held
+        check_1["postings_asked"] = postings_asked(postings)
     base["check_1"] = check_1
+    asks = posting_asks(postings)
+    if asks:
+        base["posting_asks"] = asks         # the plan's words: how many were asked
     account = seen.get("account") or next(
         (s["account"] for s in first["seen"] if s.get("account")), None)
     if account:
@@ -2260,10 +3415,48 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         doubts.append(f"the finder recorded a kind of reference this door does not know "
                       f"({seen['element'] or 'none'!r}), so how their site points at the "
                       f"board is not known")
-    if len(boards) > 1:
+    off = ats.phenom_off_site(ref, website) if kind == "phenom" else None
+    if off:
+        # CHECK 1 FOR A PHENOM SITE IS ALSO ITS HOST (2026-11-27): the site sits
+        # on the employer's own careers host, so one on another domain than the
+        # website on file - a parent's, a group's - is not this company's board,
+        # whichever of their pages linked it. The words say which half failed:
+        # another domain, or a website on file that names no domain to hold
+        # the host to (blind review of 2026-11-27); apply asks it again
+        # (wire_problem)
+        doubts.append(f"the Phenom site {short(ref)} is not shown to be on their own domain: {off}")
+    off = ats.ibmcareers_off_site(ref, website) if kind == "ibmcareers" else None
+    if off:
+        # CHECK 1 FOR IBM'S CAREERS SEARCH IS ALSO ITS HOST (2026-11-29): the
+        # feed states no employer, so the one board, IBM's own, is theirs only
+        # where the website on file is ibm.com's (apply asks it again)
+        doubts.append(f"the IBM careers search is not shown to be their board: {off}")
+    # the boards the Paylocity postings' pages named (resolved_by_posting),
+    # every posting asked: one board is the find; a posting naming more than
+    # one, or two postings naming different boards, is a doubt of its own,
+    # said as the postings'
+    if len(boards) > 1 and not all(all(s.get("posting") for s in b["seen"]) for b in boards):
         doubts.append("their site points to more than one board: " + " and ".join(
             f"{show(b['type'], ref if b is first else b['seen'][0]['ref'])} "
             f"(seen {many(b['times'], 'time')})" for b in boards[:4]))
+    named_by = posting_answers(postings)
+    for posting, named in [x for x in named_by if len(x[1]) > 1][:3]:
+        doubts.append(f"their site links a posting on Paylocity ({posting}), "
+                      f"and the posting's page names more than one board: "
+                      + " and ".join(show("paylocity", b) for b in named[:4])
+                      + (f" and {len(named) - 4} more" if len(named) > 4 else "")
+                      + ", so which one it is on is not settled")
+    apart = boards_apart([b for _p, named in named_by for b in named])
+    if len(named_by) > 1 and len(apart) > 1:
+        # TWO POSTINGS, TWO BOARDS (blind review of the Apply change,
+        # 2026-11-24): a careers page linking its own posting and another
+        # account's is two boards on one site, whichever was asked first
+        doubts.append("their site links Paylocity postings whose pages name different boards ("
+                      + "; ".join(f"{p}'s page names "
+                                  + " and ".join(show("paylocity", b) for b in named[:4])
+                                  for p, named in named_by[:4])
+                      + (f"; and {len(named_by) - 4} more" if len(named_by) > 4 else "")
+                      + "), so which board they hire through today is not settled")
     if numbered(kind, ref) and seen.get("no_address"):
         # ONLY WHEN A FOLLOW WAS MADE AND ANSWERED. A follow that failed on
         # the day is skipped below and asked again; a number nobody followed
@@ -2284,13 +3477,62 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                       f"({ref}), and its slug was not looked for{not_why}: "
                       f"apply.workable.com/{_number(ref)} is Workable's error page, so the "
                       f"board is wired by its slug or not at all")
-    if first.get("spellings"):
+    if first.get("spellings") and kind == "adp":
+        # ONE CAREER CENTRE IN TWO LANGUAGES IS NOT A CASE DIFFERENCE
+        # (identity review, 2026-11-28): ADP lists a career centre's postings
+        # per language - Userful's answered nothing in en_US and 2 in en_CA -
+        # so which language they hire in is the question, and only the one
+        # read is known
+        doubts.append(f"their site links this ADP career centre in more than one language "
+                      f"({' and '.join(first['spellings'][:4])}); ADP lists a career centre's "
+                      f"postings in each language apart (one measured board listed none in "
+                      f"en_US and 2 in en_CA), and only {show(kind, ref)} was read")
+    elif first.get("spellings"):
         doubts.append(f"their site spells this board more than one way "
                       f"({' and '.join(first['spellings'][:4])}); where case matters those "
                       f"are different boards, and only {show(kind, ref)} was read")
     if unusable:
         doubts.append("their site also names a board this door cannot use ("
                       + "; ".join(unusable[:3]) + ")")
+    if postings and not any(p.get("posting_named") for p in postings):
+        # PAYLOCITY POSTINGS BESIDE ANOTHER BOARD, NONE OF WHOSE PAGES NAMED ONE:
+        # a platform their site points at, on a board nobody could name - a
+        # second place they may hire through, as a no-board form is (a failure
+        # of the day is skipped below, and asked again). A refused company's
+        # postings were not asked at all (resolved_by_posting): its own board
+        # is read and held as any board beside a refusal is, and the postings
+        # are said as not asked (where nothing else names a board, posting_skip
+        # skips it as refused)
+        if any(p.get("declined") for p in postings):
+            doubts.append(f"their site also links "
+                          f"{many(_postings_linked(postings), 'Paylocity posting')}, and no "
+                          f"posting's page was asked which board it names - a company somebody "
+                          f"said no to is "
+                          f"not asked of anybody")
+        if any(p.get("posting_none") for p in postings):
+            doubts.append(f"their site also links Paylocity postings, and no posting's page "
+                          f"that was asked gives a board "
+                          f"({_posting_list(postings, 'posting_none')}), so which board they "
+                          f"hire through today is not settled")
+        if any(p.get("posting_off") for p in postings):
+            doubts.append(f"their site also links a posting this door does not ask "
+                          f"({_posting_list(postings, 'posting_off')})")
+    if any(p.get("posting_refused") for p in postings):
+        # A POSTING WHOSE PAGE REFUSED is a board nobody could name, beside a
+        # board of their own or one another posting named: the asking goes on
+        # after a posting names a board (resolved_by_posting), so a refusal can
+        # follow one, and which board that posting is on is not known
+        doubts.append(f"their site also links a Paylocity posting whose page refused "
+                      f"({_posting_list(postings, 'posting_refused')}), so which board it "
+                      f"is on is not known")
+    if any(p.get("posting_unread") for p in postings):
+        # ...AND SO IS A POSTING WHOSE PAGE COULD NOT BE READ, not on the day
+        # (a 400, a redirect off Paylocity's host): no closed posting, which
+        # counts against nothing (blind review of the asking-on change,
+        # 2026-11-24: beside a posting naming a board it was wired past)
+        doubts.append(f"their site also links a Paylocity posting whose page could not be read "
+                      f"({_posting_list(postings, 'posting_unread')}), so which board it is on "
+                      f"is not known")
     extra = also_seen(entry, keys, website, kind)
     if extra.get("elsewhere"):
         # A PLATFORM WE READ, in a form that names no board (a widget, a
@@ -2301,6 +3543,22 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         forms = [v for v in extra["elsewhere"] if v in _fsb._NO_BOARD_IN_IT]
         tenants = [v for v in extra["elsewhere"] if v in _fsb.TENANT_FORMS]
         unread = [v for v in extra["elsewhere"] if v not in forms and v not in tenants]
+        # TWO CLEARCOMPANY FORMS ARE SAID FOR WHAT THEY ARE (blind review,
+        # 2026-11-24): a legacy HRM Direct board not followed - what came back,
+        # never "another account" (one that failed on the day is skipped
+        # below and asked again) - and one brand's view of a site
+        if "clearcompany-legacy" in tenants:
+            tenants.remove("clearcompany-legacy")
+            legacy = [e for e in legacy_left(entry, website) if not e.get("on_the_day")]
+            if legacy:
+                doubts.append(f"their own site also {legacy_words(legacy)}, so whether it is this "
+                              f"board is not settled")
+        if "clearcompany-brand" in tenants:
+            tenants.remove("clearcompany-brand")
+            doubts.append("their own site also links one brand's view of a ClearCompany site (an "
+                          "address on apply.clearcompany.com asking ?brand=): such a site can carry "
+                          "several companies' postings, and no row names its brand, so it is never "
+                          "read whole as theirs and which board they hire through is not settled")
         if tenants:
             # (true of each tenant form: another account's address, or one
             # job's, whose account the address does not show - never "another
@@ -2362,6 +3620,19 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                          if account else "")
                       + (f" (its own page states its address is {page_ref})"
                          if page_ref else ""))
+    alone = left_alone(c, kind, ref, ctx)
+    if alone:
+        # (left_alone: a rewire never splits a shared board unasked)
+        names = " and ".join(o.get("name") or o["id"] for o in alone[:4]) \
+            + (f" and {len(alone) - 4} more" if len(alone) > 4 else "")
+        today = show(was.get("type"), was.get("ref"))
+        doubts.append(f"{names} {'is' if len(alone) == 1 else 'are'} on file with this "
+                      f"company's board today ({today}), which the board build gives to one of "
+                      f"the records sharing it, the others contributing nothing; wired to "
+                      f"{show(kind, ref)}, this company would leave {names} holding {today} "
+                      f"without it, that board's postings published under {names} beside this "
+                      f"company's own: a parent's board on another record, or one board's "
+                      f"postings under two names")
     if pl:
         # A RECORD WHOSE BOARD MAY BE THIS ONE holds it for a person: one of the
         # same tenant's name under another id, one nothing on the two
@@ -2468,6 +3739,15 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             # 11, 2026-11-23: on the file's slug alone the company's own
             # unruled row was waived)
             split = number_split(r, keys, owner_holds.get("slugs"))
+            if split and not ({board_key("workable", s) for s in split}
+                              | waiting_keys(r, owner_holds.get("pairs"))) & set(keys):
+                # ...said so only of a row that could be this board under one
+                # of them: under every slug it is known by it is another board,
+                # and "which board the row is cannot be told" is not true of it
+                # (review 11's low, 2026-11-23: said of a greenhouse find, and
+                # on his card when the row was a pending proposal). Words only:
+                # it is held as "a different board" either way
+                split = None
             same_board = not split and bool(waiting_keys(r, owner_holds.get("pairs"))
                                             & set(keys))
         q = r.get("proposed") if isinstance(r.get("proposed"), dict) else None
@@ -2502,11 +3782,24 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             # WIRE. A row an older finder left, with no doubt recorded by a
             # door, may still be answered by the checks.
             f = r["filed"]
+            # FILED BEFORE THE OWNER'S RULING FOR ADP (reader review,
+            # 2026-11-28): the 29 ADP rows of 2026-11-19 were filed on "no
+            # identity probe written for adp", which is no longer so. The row
+            # stays his - a doubt filed there is his to settle - and the hold
+            # says what is true now and how the ruling reaches the row
+            before = (kind in verify_boards.STATES_ITS_WEBSITE
+                      and f"no identity probe written for {kind}" in str(r.get("why") or "")
+                      and str(f.get("on") or "") < verify_boards.ADP_RULING)
             doubts.append(f"this board{other_spelling} is already in the owner's queue "
                           f"({r['store']}), filed "
                           f"{f.get('on') or '?'} by {f.get('by')} with its doubt: "
                           f"\"{(r.get('why') or 'none recorded')[:240]}\"; a doubt filed "
-                          f"there is his to settle")
+                          f"there is his to settle"
+                          + (f" - it was filed before his ruling of {verify_boards.ADP_RULING} "
+                             f"that on an ADP board the website it links counts as the second "
+                             f"check, and that board's identity is read since (this plan's "
+                             f"check 2 is given here too); the ruling reaches the row when he "
+                             f"rules it in {r['store']}" if before else ""))
         elif q:
             # A BOARD QUESTION PENDING IN AGENT PROPOSALS IS HIS TOO, whatever
             # board it is about (blind review, 2026-11-21). The same board,
@@ -2547,6 +3840,19 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
 
     # --- the network: three questions, each asked once per spelling --------
     # From here on every SKIP carries the doubts gathered above (_carry).
+    if any(p.get("posting_failed") for p in postings):
+        # A POSTING'S PAGE THAT FAILED ON THE DAY IS NO ANSWER: which board it is
+        # on could be this one or another, and filed on that the row would hold
+        # every later plan. Listed, and asked again by the next plan - beside a
+        # board another posting of theirs named too, since the asking goes on
+        # after one names a board (resolved_by_posting)
+        return _skip(base, "unreadable",
+                     f"their site also links a Paylocity posting, and asking the posting's page "
+                     f"which board it names failed on the day "
+                     f"({_posting_list(postings, 'posting_failed')}); it is asked again on the "
+                     f"next plan, and a failure on the day is not a doubt to file",
+                     error=next(p["posting_failed"] for p in postings if p.get("posting_failed")),
+                     **_carry(doubts))
     if seen.get("follow_failed"):
         # THE SLUG'S QUESTION DID NOT GET THROUGH, WHICH IS NOT AN ANSWER.
         # Held, the number went to the owner's queue - where a door-filed row
@@ -2557,6 +3863,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                      f"({ref}), and {seen['follow_failed']}; it is asked again on the next "
                      f"plan, and a failure on the day is not a doubt to file",
                      error=seen["follow_failed"], **_carry(doubts))
+    day = [e for e in legacy_left(entry, website) if e.get("on_the_day")]
+    if day:
+        # A LEGACY HRM DIRECT BOARD WHOSE FOLLOW FAILED ON THE DAY IS NO ANSWER:
+        # it may be this board or another, and filed as a doubt the row would
+        # hold every later plan; the same site wired on a day the follow lands
+        # (blind review of the finder, 2026-11-24). Listed, and asked again.
+        return _skip(base, "unreadable",
+                     f"their site also {legacy_words(day)}, a failure on the day, so whether it "
+                     f"is this board is not known; it is asked again on the next plan, and a "
+                     f"failure on the day is not a doubt to file",
+                     error=str(day[0].get("note") or "a failure on the day"), **_carry(doubts))
     if pl:
         # A RECORD'S OWN PAGE THAT FAILED ON THE DAY IS NO DOUBT TO FILE (eighth
         # blind review, 2026-11-22). records_by_page asked it because nothing
@@ -2589,23 +3906,57 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                          f"on the day is not a doubt to file", error=how, **_carry(doubts))
     block = {"type": kind, "ref": ref}
     exact = spelling(kind, ref)
+    # THE GIANTS THAT SELL TO STATE AND LOCAL GOVERNMENT ARE NOT SKIPPED AS
+    # GIANTS (the owner's ruling of 2026-11-29, roles.SLED_GIANTS): a listed
+    # company's board is read whatever its size, and kept sales-family roles
+    # only below. Every other giant is skipped exactly as before.
+    lifted = giant_lifted(cid)
+    # NO WORKDAY HOST AROUND THE MAC'S OWN WORKDAY RUNS (the owner's ruling of
+    # 2026-11-27: "away from its 11:40 pm and 7:10 am Workday runs"). Workday's
+    # limit is on the caller, and the Mac is one caller: the size question
+    # and the read below would ask it as the probe would. Listed, and asked
+    # again by the next plan - a failure of the day, never a doubt to file.
+    #
+    # ASKED AGAIN WHENEVER A WORKDAY QUESTION COMES BACK UNANSWERED (repair R3,
+    # 2026-11-28). The Workday gate asks workday_quiet again right before each
+    # request it sends, so a window that opens after this question, the Mac's
+    # job taking its lock, a wait that runs into a window or a 429 keeps the
+    # size question, the read or a posting's detail unsent - and the seams
+    # (add_company.board_total and read_board keep 70 characters of the reason,
+    # _failure 200) answered as a failure: 'size unknown ... skipped with the
+    # giants', 'the board did not read', 'failed on the day', each cutting the
+    # reason mid-word. Nothing failed and nothing is a giant. Where the door
+    # may not ask Workday now, the row says that, in these words and whole.
+    def held_off():
+        quiet = verify_boards.workday_quiet() if kind == "workday" else None
+        if not quiet:
+            return None
+        return _skip(base, "unreadable",
+                     f"no Workday host is asked now ({quiet}); it is asked again on the next "
+                     f"plan, and a failure on the day is not a doubt to file", error=quiet,
+                     **_carry(doubts))
+    held = held_off()
+    if held:
+        return held
     # HOW BIG, BEFORE ANYTHING ELSE, where the read cannot say. One request
     # instead of the hundred and twenty a full Workday read of a giant took
     # before it was skipped anyway.
-    if kind in PARTIAL:
+    if kind in PARTIAL or kind in COUNTED_FIRST:
         if exact not in ctx["total"]:
             ctx["total"][exact] = add_company.board_total(block)
         total, how = ctx["total"][exact]
         total = _count(total)
-        if total is None:
-            return _skip(base, "size-unknown",
-                         f"size unknown - {PARTIAL[kind]}, and the board's own total could "
-                         f"not be had ({how}). A board nobody can show to hold fewer than "
-                         f"{GIANT} postings is skipped with the giants", **_carry(doubts))
-        base["board_total"] = total
-        if total >= GIANT:
-            return _skip(base, "giant", f"{GIANT_WHY} (the board holds {total} postings)",
-                         **_carry(doubts))
+        if total is None and kind in PARTIAL:
+            return held_off() or _skip(
+                base, "size-unknown",
+                f"size unknown - {PARTIAL[kind]}, and the board's own total could "
+                f"not be had ({how}). A board nobody can show to hold fewer than "
+                f"{GIANT} postings is skipped with the giants", **_carry(doubts))
+        if total is not None:
+            base["board_total"] = total
+            if total >= GIANT and not lifted:
+                return _skip(base, "giant", f"{GIANT_WHY} (the board holds {total} postings)",
+                             **_carry(doubts))
 
     # The live read. Two companies whose sites name one board are both held,
     # and neither needs the board asked twice to say so.
@@ -2615,9 +3966,9 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     if not ok:
         # kept with its error and never retried: a refusal is an answer for
         # today, and a board that will not read is not a board that is wrong
-        return _skip(base, "unreadable", f"the board did not read: {detail}", error=detail,
-                     **_carry(doubts))
-    if seen.get("too_big"):
+        return held_off() or _skip(base, "unreadable", f"the board did not read: {detail}",
+                                   error=detail, **_carry(doubts))
+    if seen.get("too_big") and not lifted:
         # read once, under the number, and found to be a giant before any
         # posting was followed: it is not asked whose it is either
         return _skip(base, "giant", f"{GIANT_WHY} ({seen['too_big']})", **_carry(doubts))
@@ -2640,10 +3991,24 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # filters is not the size of the board, and whoever rules on the row
         # should not have to know which readers those are
         detail = f"{detail} - {PARTIAL[kind]}, and the whole board holds {total}"
+    if lifted:
+        # A LISTED GIANT'S BOARD IS KEPT SALES-FAMILY ROLES ONLY, here as in
+        # the crawl (roles.giant_drops): the row's postings are the openings
+        # the board will carry, and everything it is judged by below - the
+        # public board's count, an empty read - is judged on those
+        every = len(titles)
+        titles = [t for t in titles if not roles.giant_drops(cid, t)]
+        base["giant"] = {"listed": roles.SLED_GIANTS.get(cid), "ruling": roles.SLED_GIANTS_RULING,
+                         "read": every, "kept": len(titles),
+                         "families": list(roles.SALES_FAMILIES)}
+        detail = (f"{detail}; {roles.SLED_GIANTS.get(cid)} is a giant that sells to state and "
+                  f"local government, not skipped as a giant and kept sales-family roles only "
+                  f"(owner, {roles.SLED_GIANTS_RULING}): {many(len(titles), 'opening')} of the "
+                  f"{every} read are a seller's")
     shown = ctx["shown"].get(cid, 0)
     base.update({"postings": len(titles), "verified": detail, "titles": titles[:SAMPLE],
                  "shown_before": shown})
-    if len(titles) >= GIANT:
+    if len(titles) >= GIANT and not lifted:
         return _skip(base, "giant", f"{GIANT_WHY} ({len(titles)} postings read)",
                      **_carry(doubts))
 
@@ -2651,7 +4016,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         ctx["said"][exact] = verify_boards.board_says(kind, ref)
     said = ctx["said"][exact]
     stated_n = _count(said.get("n"))
-    if stated_n is not None and stated_n >= GIANT:
+    if stated_n is not None and stated_n >= GIANT and not lifted:
         # whatever a probe counts, it does not count more than is there: a
         # board that states 500 holds 500. (It may hold more than it states,
         # which is why a SMALL count from a probe is never read as small.)
@@ -2671,36 +4036,111 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # every day - skipped on that label, they never reached a person.
         # They, a page that refused and a page that is gone are held below
         # like any other board that names nobody, with the reason.
-        return _skip(base, "unreadable",
-                     f"the board read, and asking it whose it is failed on the day "
-                     f"({how}); it is asked again on the next plan, and a failure on the "
-                     f"day is not a doubt to file", error=how, **_carry(doubts))
+        return held_off() or _skip(
+            base, "unreadable",
+            f"the board read, and asking it whose it is failed on the day "
+            f"({how}); it is asked again on the next plan, and a failure on the "
+            f"day is not a doubt to file", error=how, **_carry(doubts))
     verdict = verify_boards.proven(c, said)
     names = [str(n).strip() for n in (said.get("names") or []) if str(n).strip()]
     stated = said.get("stated") is True
+    # A WORKDAY BOARD'S SAMPLE OF POSTINGS (the owner's ruling of 2026-11-27):
+    # the only answer that is not `stated` and may still pass on a NAME (an adp
+    # board's website, below, passes on no name at all) - and only by
+    # proven()'s Workday rule, which says so (`sampled`)
+    sample = said.get("sample") if kind == "workday" and isinstance(said.get("sample"), dict) \
+        else None
     # BOTH LOCKS, NOT ONE. proven() is asked, and its answer is held to its
     # own contract here: a pass on a board that stated no name itself is a
-    # name-shaped guess wearing a verdict, which is how Concourse got in.
-    passed = bool(verdict.get("ok")) and stated and bool(names)
+    # name-shaped guess wearing a verdict, which is how Concourse got in. A
+    # Workday board passes on the Workday rule's verdict over its sample and
+    # on nothing else - never on a `stated` it cannot have.
+    # ON ADP ALONE the contract is the website (the owner's ruling of
+    # 2026-11-27, site_proof): a pass there must turn on a website the board
+    # stated itself, and it must be the one on file.
+    site = site_proof(kind, c, said, verdict)
+    if kind == "workday":
+        passed = (bool(verdict.get("ok")) and verdict.get("sampled") is True
+                  and sample is not None and bool(names))
+    else:
+        passed = bool(verdict.get("ok")) and ((stated and bool(names)) or site is not None)
     why_2 = str(verdict.get("why") or "").strip()
     if verdict.get("ok") and not passed:
-        why_2 = ("the identity check passed a board that states no employer name "
-                 "of its own, and a name read off a slug or an address is not proof")
+        why_2 = (("the identity check passed a board that states no employer name "
+                  "of its own, and a name read off a slug or an address is not proof"
+                  + (", nor is a website the board did not state as its own, or one that is "
+                     "not the website on file" if kind in verify_boards.STATES_ITS_WEBSITE
+                     else ""))
+                 if kind != "workday" else
+                 "the identity check passed a Workday board on something other than the "
+                 "Workday rule over a sample of its postings, which is the only way one passes")
     if not why_2:
-        why_2 = ("the board states no employer name" if not (stated and names)
+        why_2 = ("the board states no employer name" if not ((stated or sample) and names)
                  else "the board's stated name was not shown to be this company's")
-    calls = (None if not (stated and names) else names[0] if len(names) == 1
+    # THE OWNER'S RULINGS OF 2026-11-29, asked only of a board check 2 did NOT
+    # pass, and each by its own contract. (B) a board that stated its names
+    # and whose names are the company's in another form (form_proof); (A) a
+    # board on a listed family that names nobody, on the company's own website
+    # (website_counts). A refusal of either says the one condition that
+    # failed, in the hold's own words.
+    form = counted = None
+    if not passed:
+        form = form_proof(kind, cid, c, said, ctx["by_id"])
+        if form and form["ok"]:
+            passed, why_2 = True, form["why"]
+        elif form and form.get("alias_hint"):
+            why_2 = f"{why_2}; {form['alias_hint']}"
+        elif form and form.get("forms"):
+            why_2 = f"{why_2}; {form['why']}"       # a form, refused on its website or a namesake
+    if not passed:
+        counted = website_counts(kind, cid, c, check_1, said, len(titles), ctx["by_id"])
+        if counted and counted["ok"]:
+            passed, why_2 = True, counted["why"]
+        elif counted:
+            why_2 = f"{why_2}; {counted['why']}"
+    calls = (None if not ((stated or sample) and names) else names[0] if len(names) == 1
              else " / ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else ""))
     # THE NAME KEPT IS ONE THE BOARD STATED, in the board's own spelling: it
     # goes on the record as what the board calls itself, and "Acme, Inc." is
     # only worth recording because it is not how we wrote it.
+    # (an adp board passed on its website states no name, and none is kept)
     judged = str(verdict.get("name") or "").strip()
-    if passed and judged not in names:
+    if passed and names and judged not in names:
         judged = names[0]
+    elif passed and not names:
+        judged = ""
     base["check_2"] = {"ok": passed,
                        "name": judged or (names[0] if names else None),
                        "names": names, "stated": stated,
                        "how": said.get("how"), "why": why_2}
+    if sample is not None:
+        # what the Workday probe read - the search, its total, the postings
+        # asked and named, every label as written - which the look, the note
+        # and the write's second asking of check 2 all go by
+        base["check_2"]["sample"] = json.loads(json.dumps(sample))
+    if kind not in verify_boards.STATES_ITS_WEBSITE and verify_boards._site(said.get("site")):
+        # THE WEBSITE A BOARD STATES BESIDE ITS NAMES, win or hold (ashby, jazzhr and
+        # others state one): apply asks the name form and the own-website rule again
+        # with it, and both refuse a board that gives another website than the one on
+        # file. An adp board's is kept below, as it always was.
+        base["check_2"]["site"] = said.get("site")
+    if kind in verify_boards.STATES_ITS_WEBSITE:
+        # (what the board stated, as it wrote it, and whether that was the
+        # pass: apply asks proven() again with it, of the record as it reads
+        # then, and the record's note quotes the site)
+        base["check_2"].update(site=said.get("site") if said.get("site_stated") is True else None,
+                               by="website" if (passed and site is not None) else None)
+    if form and form["ok"]:
+        # (the shapes, and the names apply records in also_known_as; apply
+        # asks name_form() again of the record as it reads then)
+        base["check_2"].update(by="name-form", forms=form["forms"], alias=form["alias"])
+    elif counted and counted["ok"]:
+        # (BOTH CHECKS QUOTED: the site, the sighting, how many times, and
+        # what the board was compared with - filled in below, once the
+        # door's own comparisons are known)
+        base["check_2"].update(by="own-website", website=dict(counted["evidence"]))
+    elif counted:
+        base["check_2"]["website_failed"] = counted["failed"]
     if extra:
         base["also_seen"] = extra
     # A WORKABLE ACCOUNT HELD UNDER A NUMBER THIS RUN DID NOT FOLLOW - a
@@ -2723,9 +4163,28 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # company that may have eleven on a page nothing reads. A board that
     # reads fewer than the public board already shows for them takes roles
     # off it. Neither is this door's to decide.
-    if not titles:
+    cut = (base.get("giant") or {}).get("read") or 0
+    confirmed = empty_list(kind, base["check_2"], shown, cut) if not titles else None
+    if confirmed:
+        # A CONFIRMED EMPTY LIST IS A READ (the ruling of 2026-11-29's own
+        # reading condition, empty_list): kept on the row, quoted in the look
+        # and the note, and asked again by apply
+        base["empty_list"] = dict(confirmed, read=detail)
+    elif not titles and cut:
+        # A LISTED GIANT READ DOWN TO NOTHING BY THE CUT is no empty list (the
+        # reader returned `cut` postings): held, in words that say what was read
+        doubts.append(f"the board lists {many(cut)} and none is a seller's title, which a "
+                      f"listed giant is kept to (owner, {roles.SLED_GIANTS_RULING}), so "
+                      f"nothing shows it is where they hire sellers today; a board cut to "
+                      f"nothing is not an empty list")
+    elif not titles:
         doubts.append("the board read no postings, so nothing shows it is the board they "
-                      "hire through today")
+                      "hire through today"
+                      + (" (an empty list counts as a read only where the board itself "
+                         "states the company's name and the public board shows nothing for "
+                         f"them: ruling of {WEBSITE_RULING})"
+                         if EMPTY_LIST_COUNTS is True and kind in verify_boards.WEBSITE_COUNTS
+                         else ""))
     elif len(titles) < shown:
         doubts.append(f"the public board already shows {many(shown)} for this company "
                       f"(crawl of {ctx['crawled'] or 'an unknown date'}) and this board read "
@@ -2735,6 +4194,30 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         doubts.append(f"asking the board whose it is failed in a way that does not pass "
                       f"by itself ({how}), so a person has to look")
 
+    if base["check_2"].get("by") == "own-website":
+        # what the board was compared with, for the readers and the look: the
+        # records holding it, the companies it was found for in this run, the
+        # owner's holds, and every other board their site named
+        base["check_2"]["website"].update(
+            holders=list(holding), found_for=list(twin_ids),
+            owner_holds=len(hits) + len(loose),
+            other_boards=[show(b["type"], b["seen"][0]["ref"]) for b in boards[1:5]])
+    ruled_now = ([f"name-form boards ({verify_boards.NAME_FORM_RULING})"]
+                 if base["check_2"].get("by") == "name-form" else []) \
+        + ([f"the website counts ({WEBSITE_RULING})"]
+           if base["check_2"].get("by") == "own-website" else []) \
+        + ([f"a confirmed empty list ({WEBSITE_RULING})"] if confirmed else []) \
+        + ([f"the giants that sell to state and local government ({roles.SLED_GIANTS_RULING})"]
+           if lifted else [])
+    if passed and ruled_now:
+        # A ROW ALREADY IN HIS QUEUE STAYS HIS (below: "a doubt filed there is
+        # his to settle"), and the hold says what his rulings of 2026-11-29
+        # make of it now, so the row he rules reads as this plan read it
+        tail = (f" - by his ruling on {' and '.join(ruled_now)} this plan's checks now pass "
+                f"the board; the ruling reaches the row when he rules it in "
+                f"{board_proposals.FOUND.name}")
+        doubts = [d + tail if "a doubt filed there is his to settle" in d else d
+                  for d in doubts]
     if passed and not doubts:
         # what was already waiting on a person for this company when it was
         # planned (only the same board, from a row no door filed, lets a
@@ -2747,10 +4230,29 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             base["leans_on"] = leans    # the boards on file it was compared by
         return {"action": "WIRE", **base}
 
-    mismatch = not passed and stated and bool(names)
+    # A WORKDAY SAMPLE THAT NAMES NOBODY OF OURS IS MISMATCH TOO (repair R4,
+    # 2026-11-28): `stated` is never true of a Workday board, so the old line
+    # filed a brand's site naming its parent on every posting (the shape the
+    # ruling named) as `unknown`, and the desk's red parent warning never
+    # showed. proven() says it (`elsewhere`: a posting named an employer and
+    # not one name read is this company's, or even holds its name as whole
+    # words); two entities under their own name, a country's arm of it - alone
+    # ("Acme Pacific Pty Ltd" on every posting: an arm is not a parent) or
+    # beside it - its name beside a parent's and too few postings are the
+    # board naming something of ours, and stay `unknown`.
+    elsewhere = (kind == "workday" and verdict.get("sampled") is True
+                 and verdict.get("elsewhere") is True and bool(names))
+    mismatch = not passed and ((stated and bool(names)) or elsewhere)
     if not passed:
         doubts.insert(0, why_2)
-    lead = f'the board names "{calls}", which is this company, but ' if passed else ""
+    lead = ("" if not passed else
+            f'the board names "{calls}"{sampled_words(base["check_2"], kind)}, which is this '
+            f'company' + (" in another form" if base["check_2"].get("by") == "name-form" else "")
+            + ', but ' if calls else
+            f"their own domain {counted['evidence']['site']} points at the board, which names "
+            f"no employer (the website counts: owner, {WEBSITE_RULING}), but "
+            if base["check_2"].get("by") == "own-website" else
+            f"the board links {site}, the website on file (ADP states no name), but ")
     asks = account_words(base)
     identity_why = (f"{lead}{'; '.join(doubts)}; {pointer(seen)}"
                     + (f"; their site {asks}" if asks else ""))
@@ -2768,9 +4270,27 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                           "page": seen["page"]}}
 
 
+# (a Jobvite account's feed is read and asked whose it is in ONE request a
+# plan: the probe takes the answer the read had - ats.jobvitefeed_kept, blind
+# review 12, 2026-11-23; and so is a TriNet Hire list - ats.trinethire_kept,
+# blind review 13, 2026-11-24 - and a JobScore board's feed, ats.jobscore_kept, and a
+# ClearCompany site's three answers - ats.clearcompany_kept, 2026-11-24 - a
+# Phenom site's unfiltered page, asked for its size and its name - ats.phenom_kept -
+# and an Eightfold career site's page and list - ats.eightfold_kept, 2026-11-27)
+# (and a Workday board's postings are asked whose they are, on a sample, here
+# and nowhere else: verify_boards.workday_sampled, the owner's ruling of
+# 2026-11-27 - "only when the door runs")
+@ats.jobvitefeed_kept()
+@ats.trinethire_kept()
+@ats.jobscore_kept()
+@ats.clearcompany_kept()
+@ats.phenom_kept()
+@ats.eightfold_kept()
+@verify_boards.workday_sampled()
 def plan(results: dict, companies: list, board: dict, say=print, reviewed=None,
          stores: dict | None = None, numbers: dict | None = None, fresh=(),
-         pages: dict | None = None) -> list:
+         pages: dict | None = None, postings: dict | None = None,
+         after_postings=None) -> list:
     """Every company in the finder's results, decided. Network happens here.
 
     Each row is made safe to keep - an address redacted, half a character
@@ -2781,7 +4301,14 @@ def plan(results: dict, companies: list, board: dict, say=print, reviewed=None,
     followed: {number: its slug, or None}. `fresh` are the companies whose
     readers' doubts keep_doubts kept in this very run. `pages`, when given,
     is filled with what each Paylocity board's own page this run asked
-    stated (page_addresses_of).
+    stated (page_addresses_of); `postings`, with the boards each Paylocity
+    posting's page this run asked named (posting_boards_of).
+    `after_postings(results, answers)`, when given, is called once the
+    postings are asked (`answers`: what each posting's page said, by its id)
+    and before any board is read: cmd_plan keeps the readers' doubts against
+    the board a posting named there (keep_posted_doubts), and gets back the
+    doubts on file as that left them and the companies it kept them for (or
+    None when it wrote nothing), or raises Stopped.
     """
     ctx = standing(companies, board, stores)
     ctx["reviewed"] = {cid: reader_words(words) for cid, words in (reviewed or {}).items()}
@@ -2805,6 +4332,32 @@ def plan(results: dict, companies: list, board: dict, say=print, reviewed=None,
         if numbered(a.get("type"), a.get("ref")):
             for slug in slugs.get(_number(a.get("ref"))) or []:
                 ctx["holders"][board_key("workable", slug)].append(c["id"])
+    # a Paylocity posting their site links is the board its page names (the
+    # owner, 2026-11-23), before anything is keyed: from here on that board is
+    # a Paylocity find like any other
+    resolved_by_posting(results, ctx)
+    if postings is not None:
+        postings.update(posting_boards_of(ctx))
+    asked = ctx.get("posting_ids") or {}             # one per posting id asked
+    if asked:
+        n_named = sum(1 for s in asked.values() if s["boards"])
+        say(f"NOTE: asked {many(len(asked), 'Paylocity posting')} their sites link "
+            f"which board its own page names; {n_named} named one or more")
+    if after_postings is not None:
+        # A READER'S DOUBT ABOUT A COMPANY WHOSE SITE ONLY LINKS A POSTING is
+        # kept against the board the posting's page named, now that it was
+        # asked (keep_posted_doubts), and from here on the plan holds that
+        # board under the company's id for every other company, as every
+        # door after does (review of the posting change, 2026-11-23)
+        got = after_postings(results, ctx.get("posting_ids") or {})
+        if got:
+            on_file, kept = got
+            ctx["stores"] = dict(ctx["stores"], doubts=on_file)
+            ctx["on_file"] = on_file
+            ctx["doubts"] = standing_doubts(on_file, ctx["stores"])
+            ctx["fresh"] |= set(kept)
+            ctx["held_boards"] = held_boards(ctx["doubts"], ctx["stores"], ctx["by_id"],
+                                             ctx["slugs"], companies, ctx["refusals"])
     # a Paylocity board named by its /List/ address is known by the /All/
     # address its own page states, before anything is keyed (fifth blind
     # review, 2026-11-22)
@@ -2861,6 +4414,22 @@ def page_addresses_of(ctx: dict) -> dict:
     return {k: a for k, said in sorted((ctx.get("said") or {}).items())
             if k.startswith("paylocity:")
             and (a := board_proposals.paylocity_address((said or {}).get("address")))}
+
+
+def posting_boards_of(ctx: dict) -> dict:
+    """{posting address: [the boards its page named]} for every Paylocity
+    posting's page this run asked and read, or found CLOSED (resolved_by_posting)
+    - [] for one that named none, said "Job Not Found" or answered 404 or 410 -
+    under each spelling of its address their sites linked, the one answer its
+    id was asked for. The worklist carries it to apply (`posting_boards`): the
+    plan's own record of what each posting's page said, which a WIRE row found
+    by way of a posting must agree with to be wired at all - and every other
+    posting of theirs the row says was asked must have a record here, since a
+    page that refused, could not be read or failed on the day leaves which
+    board it is on unknown (until version 8 a 404 was not recorded, and a page
+    that could not be read was wired past)."""
+    return {a: list(s["boards"]) for a, s in sorted((ctx.get("postings") or {}).items())
+            if not s.get("failed") or s.get("closed")}
 
 
 def leans_of(refs: list, cid: str, ctx: dict) -> dict:
@@ -2966,12 +4535,36 @@ def _line(row: dict, name: str | None = None) -> str:
                          f"names no board ({', '.join(forms)})")
         if extra.get("advertised_on"):
             note += f"; NOTE their site also links {', '.join(extra['advertised_on'])}"
-        return (f"{head} {many(row['postings'])}; board names "
-                f"\"{row['check_2']['name']}\"; {pointer(row['check_1'], full=False)}{note}")
+        # how many of the postings their site links were asked (posting_asks)
+        asks = (f"; {row['posting_asks']}, and each one whose page named a board named this one"
+                if row.get("posting_asks") else "")
+        if by_own_website(row):
+            # BOTH CHECKS QUOTED (the owner's ruling of 2026-11-29): what the
+            # board and the site were compared with, for whoever reads the look
+            w = row["check_2"]["website"]
+            note += (f"; THE WEBSITE COUNTS: {w.get('records_compared')} other records compared, "
+                     f"{len(w.get('same_domain') or [])} on {w.get('site')}; the board is held "
+                     f"by {len(w.get('holders') or [])} other record(s), was found for "
+                     f"{len(w.get('found_for') or [])} other company(ies) in this run and meets "
+                     f"{w.get('owner_holds') or 0} of the owner's holds; other boards on their "
+                     f"site: {', '.join(w.get('other_boards') or []) or 'none'}")
+        if isinstance(row.get("giant"), dict):
+            g = row["giant"]
+            note += (f"; A GIANT KEPT SALES-FAMILY ROLES ONLY (owner, {g.get('ruling')}): "
+                     f"{g.get('kept')} of the {g.get('read')} read")
+        if isinstance(row.get("empty_list"), dict):
+            note += "; AN EMPTY LIST, CONFIRMED: the board states their name and lists nothing"
+        # (check 2 in its words - the name, or an adp board's website - and a
+        # Workday board's sample, which sampled_words says for a Workday row
+        # alone)
+        return (f"{head} {many(row['postings'])}; "
+                f"{check_2_words(row, the='')}{sampled_words(row['check_2'], row.get('type'))}; "
+                f"{pointer(row['check_1'], full=False)}{asks}{note}")
+    asks = f"; {row['posting_asks']}" if row.get("posting_asks") else ""
     if row["action"] == "HOLD":
-        return f"{head} {many(row['postings'])}; {'; '.join(row['doubts'])}"
-    return f"{head} {row['why']}" + (f"; in doubt as well: {'; '.join(row['doubts'])}"
-                                     if row.get("doubts") else "")
+        return f"{head} {many(row['postings'])}; {'; '.join(row['doubts'])}{asks}"
+    return f"{head} {row['why']}{asks}" + (f"; in doubt as well: {'; '.join(row['doubts'])}"
+                                           if row.get("doubts") else "")
 
 
 def counts(rows: list) -> dict:
@@ -3228,6 +4821,127 @@ def keep_doubts(reviewed: dict, results: dict, by: str, worklist: str, say=print
     return None, wrote, fresh
 
 
+def _site_own(entry: dict | None) -> dict:
+    """The finder's entry with only what their own site named: none of the
+    candidates resolved_by_posting added for a posting's page."""
+    return {**(entry or {}), "candidates": [
+        x for x in (entry or {}).get("candidates") or []
+        if not (isinstance(x, dict) and x.get("posting"))]}
+
+
+def _posted_view(entry: dict, answers: dict | None) -> dict | None:
+    """The finder's entry with the boards its postings' pages named, as
+    resolved_by_posting adds them, where this run asked those pages for
+    ANOTHER company (`answers`: {posting id: what its page said}) - or None.
+    A company that is not on file (merged away), or that nothing was asked
+    for, still has its posting's board known when another company linked the
+    same posting. Every posting of theirs whose page this run asked adds its
+    boards, as resolved_by_posting adds them for a company it asks for (a
+    board an earlier one named by an id that agrees adds none), and nothing
+    is asked here: the asking goes on after a posting names a board, so the
+    first posting's board is not the only one there is."""
+    added: list = []
+    for r in postings_of(entry):
+        said = (answers or {}).get(posting_id(r.get("ref")))
+        for b in (said or {}).get("boards") or []:
+            if any(_one_board(b, a["ref"]) for a in added):
+                continue
+            added.append({"type": "paylocity", "ref": b, "element": r.get("element"),
+                          "saw": r.get("saw"), "times": r.get("times"), "page": r.get("page"),
+                          "hop": r.get("hop"), "mode": r.get("mode"),
+                          "posting": posting_address(r.get("ref")),
+                          "posting_boards": list(said["boards"])})
+    return dict(entry, candidates=list(entry.get("candidates") or []) + added) if added else None
+
+
+def keep_posted_doubts(reviewed: dict, results: dict, by: str, worklist: str,
+                       say=print, answers: dict | None = None) -> tuple:
+    """Keep each reader's doubt about a company whose own site names no board
+    and links a Paylocity posting AGAIN, in the same words, against the board
+    the posting's page named - once the plan has asked that page
+    (resolved_by_posting; `results` as it left them, `answers` what each
+    posting's page said by its id, asked for whichever company) and before
+    it reads any board.
+
+    A POSTING IS NOT A BOARD, so keep_doubts, before the first request, kept
+    such a doubt about no board: it held the company by its id and the board
+    the readers doubted under no other - in this door, discovery or
+    wire_embedded - so after a desk merge, or for any other record naming
+    that board, the board was wired (review of the posting change,
+    2026-11-23). One journalled ADDITION, under the same label; never the same
+    words about the same board twice (new_doubts), and never a doubt the
+    owner has settled since: kept now, with a stamp later than his ruling, it
+    would stand again. Under the desk lock. Returns (why it stopped or None,
+    the files written, the companies whose doubts it kept)."""
+    view = {cid: v for cid in reviewed if not board_named(results.get(cid), None)[1]
+            and (v := _posted_view(results.get(cid) or {}, answers))}
+    results = {**results, **view}
+    posted = {cid: words for cid, words in sorted(reviewed.items())
+              if not board_named(_site_own(results.get(cid)), None)[1]
+              and board_named(results.get(cid), None)[1]}
+    wrote, new, settled = [], {}, {}
+    if not posted:
+        return None, wrote, set()
+    with admin.desk_lock():
+        try:
+            raw = board_proposals.strict(DOUBTS, admin.DATA)
+            s = read_stores()
+            companies = read_companies()
+        except board_proposals.Unreadable as exc:
+            return (f"{exc}; no reader's doubt was kept against the board a posting's page "
+                    f"names"), wrote, set()
+        by_id = {c["id"]: c for c in companies}
+        standing_now = standing_doubts(s["doubts"], s)
+        for cid, words in posted.items():
+            mine = [d for d in s["doubts"].get(cid) or []
+                    if str(d.get("why") or "").strip() == words]
+            if mine and not any(d in (standing_now.get(cid) or []) for d in mine):
+                settled[cid] = mine
+        pairs = board_proposals.workable_pairs(companies, s["found"])
+        new = new_doubts({c: w for c, w in posted.items() if c not in settled}, results,
+                         by_id, s["doubts"], raw, by, pairs)
+        if new:
+            if len(new) > journal.BLAST:
+                say(f"{len(new)} reader doubts in one journal entry is over its "
+                    f"{journal.BLAST}-record limit. The count and every company, before the "
+                    f"write: {', '.join(sorted(r['id'] for r in new.values()))}. So the write "
+                    f"is confirmed.")
+            bad = admin.save_decisions(
+                DOUBTS, dict(raw, **new), DOUBT_ACTION, by=by, force=len(new) > journal.BLAST,
+                why=(f"{many(len(new), 'reader doubt')} kept against the board a Paylocity "
+                     f"posting's page names, about companies whose own site names no board and "
+                     f"links the posting: kept about the company before the wiring door's plan "
+                     f"asked anything, and against the board once the plan had asked the "
+                     f"posting's page, before it read any board (worklist {worklist})"))
+            if bad:
+                return (f"the doubts file would refuse the readers' doubts against the board a "
+                        f"posting's page names: {_without_tail(bad)}; they stand about the "
+                        f"company alone"), wrote, set()
+            wrote.append(f"data/{DOUBTS}")
+    fresh = {r["id"] for r in new.values()}
+    say(f"READERS' DOUBTS ABOUT A BOARD A POSTING NAMES {len(posted)} - their site names no "
+        f"board and links a Paylocity posting, so each doubt is kept against the board the "
+        f"posting's page named, before any board is read ({len(fresh)} new, "
+        f"{len(posted) - len(fresh)} already on file or settled):")
+    for cid in sorted(posted):
+        name = (by_id.get(cid) or {}).get("name") or (results.get(cid) or {}).get("name") or cid
+        board, _kind, _ref = board_named(results.get(cid), by_id.get(cid))
+        if cid in settled:
+            words = settled_words(settled[cid], s["ruled"].get(cid))
+        elif cid in fresh:
+            words = "it holds this board for any company whose site names it, while it stands"
+        else:
+            words = "already on file in the same words about this board"
+        say(f"  {'KEPT' if cid in fresh else 'HAD':<5} {str(name)[:28]:<30} "
+            f"{str(board or '-')[:44]:<46} {words}")
+    return None, wrote, fresh
+
+
+class Stopped(Exception):
+    """The plan stopped after its first request, before any board was read:
+    its words say why."""
+
+
 def cmd_plan(a) -> int:
     if not callable(getattr(verify_boards, "proven", None)):
         print("verify_boards.proven is not in this checkout, so CHECK 2 (the board "
@@ -3325,7 +5039,7 @@ def cmd_plan(a) -> int:
             kept_new = f"data/{DOUBTS}" in wrote
             if wrote:
                 print(f"written by {by}: {', '.join(wrote)} and the journal "
-                      f"(data/admin_journal.jsonl, with data/admin_journal.archive.jsonl "
+                      f"(data/admin_journal.jsonl, with data/journal_archive/ "
                       f"when it rolls). Commit them together: the doubts stand from now, "
                       f"whatever becomes of this plan.")
             if stop:
@@ -3339,9 +5053,13 @@ def cmd_plan(a) -> int:
                 print(f"\nSTOPPED before the first request: {exc}. Nothing was read.")
                 return 1
             print()
-        have = sum(1 for e in results.values() if e.get("candidates"))
+        have = sum(1 for e in results.values()
+                   if any(c.get("type") != POSTING for c in e.get("candidates") or []
+                          if isinstance(c, dict)))
+        posted = sum(1 for e in results.values() if postings_of(e))
         print(f"{len(results)} companies in the finder's results, {have} with a board "
-              f"named on their own site")
+              f"named on their own site"
+              + (f", {posted} with a Paylocity posting linked there" if posted else ""))
         for f in files:
             made = _when(f.get("generated"))
             days = (dt.datetime.now().astimezone() - made).days if made else None
@@ -3354,8 +5072,41 @@ def cmd_plan(a) -> int:
         print()
         numbers: dict = {}
         pages: dict = {}
-        rows = plan(results, companies, board, reviewed=reviewed, stores=stores,
-                    numbers=numbers, fresh=fresh, pages=pages)
+        posted_pages: dict = {}
+        kept_posted = []
+
+        def after_postings(resolved, answers):
+            # the readers' doubts against the board a posting's page named,
+            # once the plan has asked it (keep_posted_doubts)
+            said: list = []
+            stop_p, wrote_p, kept_p = keep_posted_doubts(
+                reviewed, resolved, by, out.name, say=lambda s: (said.append(s), print(s)),
+                answers=answers)
+            if wrote_p:
+                kept_posted.extend(sorted(kept_p))
+                print(f"written by {by}: {', '.join(wrote_p)} and the journal "
+                      f"(data/admin_journal.jsonl, with data/journal_archive/ "
+                      f"when it rolls). Commit them together: these doubts hold the board a "
+                      f"posting names from now, whatever becomes of this plan.")
+            if stop_p:
+                raise Stopped(stop_p)
+            if said:
+                print()
+            if not wrote_p:
+                return None
+            try:
+                return read_stores()["doubts"], kept_p
+            except board_proposals.Unreadable as exc:
+                raise Stopped(f"{exc}, after the readers' doubts were kept against the board a "
+                              f"posting's page names") from None
+        try:
+            rows = plan(results, companies, board, reviewed=reviewed, stores=stores,
+                        numbers=numbers, fresh=fresh, pages=pages, postings=posted_pages,
+                        after_postings=after_postings if reviewed else None)
+        except Stopped as exc:
+            print(f"\nSTOPPED once the postings their sites link were asked, before any board "
+                  f"was read: {exc}. No worklist was written.")
+            return 1
         n = counts(rows)
         doc = {"made": MADE, "version": VERSION, "generated": admin.now(),
                "doubted_by_a_reader": sorted(reviewed),
@@ -3372,6 +5123,10 @@ def cmd_plan(a) -> int:
                # addresses a WIRE row leans on (leans_on) are leaned on in apply
                # only where this says them too
                "page_addresses": pages,
+               # what each Paylocity posting's page this plan asked named: a
+               # WIRE row found by way of a posting is wired in apply only where
+               # this says its posting's page named that one board
+               "posting_boards": privacy.redact_deep(_encodable(posted_pages)),
                "ruling": ("owner, 2026-11-18: wire only when the company's own website "
                           "points to the board AND the board itself names the company; "
                           "anything doubtful goes to Boards we found; giants skipped"),
@@ -3400,7 +5155,11 @@ def cmd_plan(a) -> int:
           + ("; the readers' new doubts were kept before the first request, and stand "
              "whatever becomes of it" if kept_new else
              "; no reader's doubt was new - each was already on file in the same words, as "
-             "READERS' DOUBTS says" if reviewed else ""))
+             "READERS' DOUBTS says" if reviewed else "")
+          + (f"; and {many(len(kept_posted), 'doubt')} about a company whose site only links a "
+             f"Paylocity posting {'was' if len(kept_posted) == 1 else 'were'} kept against the "
+             f"board the posting's page names, before any board was read" if kept_posted
+             else ""))
     print(f"next: python3 scripts/wire_found.py apply {out} --by agent:<label>")
     return 0
 
@@ -3442,6 +5201,15 @@ def load_worklist(path: str) -> tuple[dict, str]:
         # apply may lean on
         raise ValueError(f"{path} does not carry what the boards' own pages stated as "
                          f"page_addresses {{board: address}}")
+    posted = doc.get("posting_boards")
+    if not isinstance(posted, dict) or not all(
+            isinstance(k, str) and isinstance(v, list) and all(isinstance(b, str) for b in v)
+            for k, v in posted.items()):
+        # what each posting's page named, which a board found by way of a
+        # posting is wired by: a file that does not say it says nothing apply
+        # may wire such a board on
+        raise ValueError(f"{path} does not carry what the Paylocity postings' own pages named "
+                         f"as posting_boards {{posting: [board]}}")
     for row in doc["rows"]:
         leans = row.get("leans_on", {})
         if not isinstance(leans, dict) or not all(
@@ -3490,10 +5258,31 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     c1, c2 = row.get("check_1") or {}, row.get("check_2") or {}
     judged = row.get("judged") if isinstance(row.get("judged"), dict) else {}
     n = _count(row.get("postings"))
+    # (check 2 of a Workday board is a sample of its postings, never `stated`:
+    # the owner's ruling of 2026-11-27)
+    shown_2 = (isinstance(c2.get("sample"), dict) if kind == "workday"
+               else bool(c2.get("stated")))
+    # check 2 stands on a name the board stated (a Workday board's: on a sample
+    # of its postings) - or, on an adp board alone, on a website it stated and
+    # no name (the owner's ruling of 2026-11-27)
+    on_site = by_website(row) and isinstance(c2.get("site"), str) \
+        and bool(verify_boards._adp_website(c2.get("site"))) \
+        and not c2.get("names") and c2.get("stated") is False
+    # ...or, on a listed family, on the company's own website where the board
+    # names nobody; and a confirmed empty list is a read (the owner's rulings
+    # of 2026-11-29: by_own_website, empty_list - each asked again below)
+    on_own = by_own_website(row)
+    giant = row.get("giant") if isinstance(row.get("giant"), dict) else {}
+    empty_ok = (n == 0 and isinstance(row.get("empty_list"), dict)
+                and row.get("titles") == []
+                and empty_list(kind, c2, shown.get(cid, 0), giant.get("read") or 0) is not None)
     if ref_problem(kind, ref) or not c1.get("page") or c1.get("on_their_site") is not True \
             or STRENGTH.get(c1.get("element"), 2) >= 2 \
-            or c2.get("ok") is not True or not c2.get("names") or not c2.get("stated") \
-            or not n or not row.get("read_at") \
+            or c2.get("ok") is not True \
+            or not ((c2.get("names") and shown_2) or on_site or on_own) \
+            or (c2.get("by") == "own-website" and not on_own) \
+            or (c2.get("by") == "name-form" and not by_name_form(row)) \
+            or not (n or empty_ok) or not row.get("read_at") \
             or not isinstance(row.get("titles"), list) \
             or not isinstance(judged.get("name"), str) \
             or not isinstance(judged.get("also_known_as"), list):
@@ -3502,6 +5291,72 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     if numbered(kind, ref):
         return "evidence", ("the board is written as a Workable account number, which "
                             "reads and does not open; a board is wired by its slug")
+    # A BOARD FOUND BY WAY OF A POSTING IS WIRED ONLY AS THE PLAN RECORDED ITS
+    # PAGE (owner, 2026-11-23). Check 1 is then "their site links a posting,
+    # and that posting's page names exactly one board" - and which board that
+    # page named is the plan's answer from the network, which reaches apply only
+    # through the worklist: the row's check_1 and the plan's own record of every
+    # posting page it asked (posting_boards). Both must say this posting's page
+    # named this one board, and nothing else, and the look prints it; a row
+    # whose check 1 quotes a posting and says nothing of its page, or a posting
+    # that is not a posting's own address on Paylocity, is left alone.
+    posting = c1.get("posting")
+    if posting is not None or c1.get("posting_boards") is not None \
+            or (kind == "paylocity" and _QUOTES_A_POSTING.search(str(c1.get("saw") or ""))):
+        named = (held_for.get("postings") or {}).get(posting) if isinstance(posting, str) else None
+        if kind != "paylocity" or not posting_address(posting) or not isinstance(named, list):
+            return "evidence", (f"check 1 says their site links a posting "
+                                f"({str(posting or c1.get('saw'))[:160]}), and the plan recorded "
+                                f"no answer from that posting's own page on {POSTING_HOST} "
+                                f"(posting_boards): a board found by way of a posting is wired "
+                                f"only on what the plan was told - plan again")
+        if named != [ref] or c1.get("posting_boards") != named:
+            return "evidence", (f"the plan recorded that the posting's page "
+                                f"({posting[:160]}) names "
+                                + (" and ".join(show("paylocity", b)[:120] for b in named[:3])
+                                   or "no board")
+                                + f", and the row is {show(kind, ref)[:120]}: a board found by "
+                                  f"way of a posting is wired only where its page named that "
+                                  f"one board - plan again")
+        # ...and the posting is the one check 1's own sighting on their page
+        # quotes: another posting the plan asked (another company's) names
+        # another board, and its record agrees with itself
+        saw_id = _POSTING_ID.search(str(c1.get("saw") or ""))
+        if not saw_id or saw_id.group(1) != _POSTING_ID.search(posting).group(1):
+            return "evidence", (f"check 1's own sighting on their page "
+                                f"({str(c1.get('saw'))[:160]}) does not quote the posting the row "
+                                f"names ({posting[:160]}) - plan again")
+        # ...and every OTHER posting of theirs the plan asked named this board
+        # or none, as the plan recorded each page (blind review of the Apply
+        # change, 2026-11-24: the door asks on after a posting names a board,
+        # and two postings naming different boards are held)
+        others = c1.get("postings_asked")
+        if not isinstance(others, list) or not all(posting_address(p) for p in others) \
+                or posting_id(posting) not in {posting_id(p) for p in others}:
+            return "evidence", (f"check 1 does not say which postings their site links the plan "
+                                f"asked (postings_asked), the posting it quotes "
+                                f"({posting[:160]}) among them: a board found by way of a "
+                                f"posting is wired only where every posting asked named it or "
+                                f"none - plan again")
+        recorded = held_for.get("postings") or {}
+        for p in others:
+            said_p = recorded.get(p)
+            if not isinstance(said_p, list):
+                # NO RECORD OF ITS PAGE: it refused, could not be read or failed
+                # on the day (a closed one is recorded naming none:
+                # posting_boards_of), and the plan wires past none of those
+                # (blind review of the asking-on change, 2026-11-24)
+                return "evidence", (f"the plan recorded no answer from the page of another "
+                                    f"posting their site links ({p[:160]}): a page that refused "
+                                    f"or could not be read leaves which board it is on unknown, "
+                                    f"and a board found by way of a posting is wired only where "
+                                    f"every posting asked named it or none - plan again")
+            if any(not _one_board(b, ref) for b in said_p):
+                return "evidence", (f"the plan recorded that the page of another posting their "
+                                    f"site links ({p[:160]}) names "
+                                    + " and ".join(show("paylocity", b)[:120] for b in said_p[:3])
+                                    + f", and the row is {show(kind, ref)[:120]}: two postings "
+                                      f"whose pages name different boards are held - plan again")
     # AN ADDRESS ONLY THE ROW SAYS IS NEVER LEANED ON (eighth blind review,
     # 2026-11-22): a row's page_ref clears holds and records in apply, so it is
     # leaned on only where the plan recorded that page stating it - for this
@@ -3529,8 +5384,21 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
                             f"plan asks no such board's page, so an address only the worklist "
                             f"says is never leaned on - plan again")
     total = _count(row.get("board_total"))
-    if n >= GIANT or (total or 0) >= GIANT:
+    # (the giants skip is lifted only for a company on the owner's list of
+    # 2026-11-29, roles.SLED_GIANTS - by the row's own id, asked of the list
+    # as it reads now - and its row must say so and carry sales-family
+    # openings only)
+    lifted = giant_lifted(cid) and isinstance(row.get("giant"), dict)
+    if (n >= GIANT or (total or 0) >= GIANT) and not lifted:
         return "giant", GIANT_WHY
+    if isinstance(row.get("giant"), dict) and not giant_lifted(cid):
+        return "giant", (f"{GIANT_WHY} (the row says the giants skip is lifted for it, and it "
+                         f"is not on the owner's list of {roles.SLED_GIANTS_RULING})")
+    if giant_lifted(cid) and (not lifted or any(
+            roles.giant_drops(cid, t) for t in row.get("titles") or [] if isinstance(t, str))):
+        return "evidence", (f"{roles.SLED_GIANTS.get(cid)} is kept sales-family roles only "
+                            f"(owner, {roles.SLED_GIANTS_RULING}), and the row does not say so "
+                            f"or carries an opening that is no seller's - plan again")
     if kind in PARTIAL and total is None:
         return "size", (f"{PARTIAL[kind]}, and the row carries no total for the board, so "
                         f"it was never shown to be under {GIANT} postings")
@@ -3632,15 +5500,70 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     # board_owner said "X Co" on T Co's record. The strict judge (no request)
     # is asked again with the names the row says the board states, and the
     # name the note and board_owner quote must be one of them.
-    said_names = c2["names"] if isinstance(c2["names"], list) else []
-    if not said_names or c2.get("name") not in said_names:
-        return "evidence", (f'the row says the board names "{str(c2.get("name"))[:80]}", which '
-                            f'is not a name it says the board states: check 2 is not shown '
-                            f'for this row - plan again')
+    # ON AN ADP BOARD PASSED ON ITS WEBSITE (the owner's ruling of 2026-11-27)
+    # it is the website that is asked again: the site the row says the board
+    # stated, held to the website on file NOW, by the same judge and the same
+    # second lock as the plan (site_proof) - a record whose website or name
+    # changed since, or a row moved to another company, is not wired on it.
     judge = getattr(verify_boards, "proven", None)
-    again = judge(c, {"names": [str(x) for x in said_names], "stated": True,
-                      "how": c2.get("how")}) if callable(judge) else None
-    if not (isinstance(again, dict) and again.get("ok") is True):
+    if on_own:
+        # ON THE COMPANY'S OWN WEBSITE (the owner's ruling of 2026-11-29): every
+        # condition is asked again of the record and the file as they read
+        # now - its website, the records sharing its domain - and the site it
+        # turns on must be the one the plan quoted
+        now_2 = website_counts(kind, cid, c, c1, {"names": [], "stated": False,
+                                                  "site": c2.get("site")}, n, by_id)
+        if not (now_2 and now_2["ok"]
+                and now_2["evidence"]["site"] == c2["website"].get("site")):
+            return "evidence", ("check 2 does not stand on their own website as the record "
+                                "and the file read now: "
+                                + (str(now_2["why"])[:240] if now_2 else
+                                   "the ruling does not reach this board") + " - plan again")
+        again = {"ok": True}
+    elif by_name_form(row):
+        # A NAME IN ANOTHER FORM (the owner's ruling of 2026-11-29) is asked
+        # again by name_form() itself, of the names the row says the board
+        # states and the record as it reads now; the names to record must be
+        # the ones it says, and the door's own conditions hold again
+        said_names = c2["names"] if isinstance(c2.get("names"), list) else []
+        if not said_names or c2.get("name") not in said_names:
+            return "evidence", ("the row does not say which names the board states: check 2 "
+                                "is not shown for this row - plan again")
+        now_2 = form_proof(kind, cid, c, {"names": [str(x) for x in said_names],
+                                           "stated": True, "site": c2.get("site")}, by_id)
+        if not (now_2 and now_2["ok"] and sorted(now_2["alias"]) == sorted(
+                str(x) for x in c2["alias"])):
+            return "evidence", ("check 2 does not show the board's name is this company's in "
+                                "another form as the record reads now: "
+                                + (str(now_2["why"])[:240] if now_2 else
+                                   "the name-form ruling does not reach this board")
+                                + " - plan again")
+        again = {"ok": True}
+    elif on_site:
+        said = {"kind": kind, "names": [], "stated": False, "site": c2["site"],
+                "site_stated": True, "how": c2.get("how")}
+        again = judge(c, said) if callable(judge) else None
+        if isinstance(again, dict) and again.get("ok") is True \
+                and site_proof(kind, c, said, again) is None:
+            again = {"ok": False, "why": (f"the judge passed it on a website that is not the one on "
+                                          f"file now ({c.get('website') or 'none'})")}
+    else:
+        said_names = c2["names"] if isinstance(c2["names"], list) else []
+        if not said_names or c2.get("name") not in said_names:
+            return "evidence", (f'the row says the board names "{str(c2.get("name"))[:80]}", which '
+                                f'is not a name it says the board states: check 2 is not shown '
+                                f'for this row - plan again')
+        # A WORKDAY ROW IS ASKED AGAIN BY THE WORKDAY RULE, over the sample the
+        # row says was read - never as `stated`, which would pass its names by
+        # the whole-board rule past the sample's own conditions (one entity, two
+        # postings at least, nothing unread)
+        asked_2 = ({"kind": "workday", "names": [str(x) for x in said_names], "stated": False,
+                    "how": c2.get("how"), "sample": c2.get("sample")} if kind == "workday" else
+                   {"names": [str(x) for x in said_names], "stated": True,
+                    "how": c2.get("how")})
+        again = judge(c, asked_2) if callable(judge) else None
+    if not (isinstance(again, dict) and again.get("ok") is True
+            and (kind != "workday" or again.get("sampled") is True)):
         return "evidence", ("check 2 does not prove the board is this company's as the record "
                             "reads now: "
                             + (str(again.get("why") or "the strict judge said no")[:240]
@@ -3667,6 +5590,18 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     if not page_belt._same_site(c1["page"], c.get("website") or ""):
         return "moved", (f"the page that pointed at the board, {c1['page']}, is not on the "
                          f"website now on file ({c.get('website') or 'none'}) - plan again")
+    # ...AND A PHENOM SITE'S HOST, held to the website as it reads now (blind
+    # review of 2026-11-27): the plan holds a site off their domain, and a
+    # website edited between the plan and the write - given a path, or moved
+    # to a sibling host - passed the page's test above and was wired past it
+    off = ats.phenom_off_site(ref, c.get("website")) if kind == "phenom" else None
+    if off:
+        return "moved", (f"the Phenom site {short(ref)} is not shown to be on their own domain as "
+                         f"the record reads now: {off} - plan again")
+    off = ats.ibmcareers_off_site(ref, c.get("website")) if kind == "ibmcareers" else None
+    if off:
+        return "moved", (f"the IBM careers search is not shown to be their board as the record reads "
+                         f"now: {off} - plan again")
     owned = ownership_on_file(c)
     if owned:
         return "moved", f"since the plan, {owned[0]}"
@@ -3851,13 +5786,15 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
                    f"the two meet under no key apply may know either by (its own, or a "
                    f"Workable number's slug a pair on file says); a board waiting on a person "
                    f"is his to settle - plan again"))
-        elif split := number_split(w, clearing, board_proposals.number_slugs(
-                held_for.get("pairs_on_file"), held_for.get("numbers"))):
+        elif split := number_split(w, clearing, worklist_slugs(held_for)):
             # ...AND NOT WHERE THE WORKLIST'S WORD FOR THE NUMBER IS ANOTHER SLUG
             # (review 11, 2026-11-23): the pair on file ties the number to this
             # board and the plan followed it to another, so the row is neither
             # (number_split, as consider holds it). The worklist's word holds
-            # here; it never clears.
+            # here - its workable_numbers, and any row's own account (review
+            # 11's low: an edit dropping the number from workable_numbers left
+            # another row saying it, unread, and the row was waived); it never
+            # clears.
             return "waiting", (
                 f"{w['board']} is waiting in {w['store']} for it, and it is not shown to be "
                 f"{show(kind, ref)}: the file opens Workable account {_number(w.get('ref'))} "
@@ -3943,6 +5880,13 @@ def held_words(row: dict, numbers: dict | None, pairs: dict | None) -> tuple:
         if left == words:
             return words, removed
         words = left
+
+
+# why a held row of a company the worklist lists more than once is not filed
+# (decide): the plan writes one row a company, so which of them is the plan's
+# cannot be told, and the look and the write would each take a different one
+LISTED_TWICE = ("the worklist lists this company more than once, and which of its rows the "
+                "plan wrote cannot be told - plan again")
 
 
 def queue_row_apart(row: dict) -> str | None:
@@ -4042,13 +5986,21 @@ def note_for(row: dict, today: str, noted: bool = False) -> str:
     very board found for a second company as "apart" and wired it. A record
     at a bare /List/ address is compared by asking its own page, in the plan
     that needs it (records_by_page; seventh blind review, 2026-11-22)."""
-    c1, c2 = row["check_1"], row["check_2"]
+    c1 = row["check_1"]
     read_on = str(row.get("read_at") or "")[:10]
     asks = account_words(row) if noted else ""
+    # (an adp board passed on its website says the site it links, the
+    # owner's ruling of 2026-11-27: check_2_words)
     return (f"wired {today}: {pointer(c1, full=False)}"
             + (f", and {asks}" if asks else "")
-            + f"; the board names \"{c2['name']}\"; {many(row['postings'])} read"
-            + (f" {read_on}" if read_on and read_on != today else ""))
+            + f"; {check_2_words(row)}{sampled_words(row['check_2'], row.get('type'))}; "
+            + f"{many(row['postings'])} read"
+            + (f" {read_on}" if read_on and read_on != today else "")
+            # (the owner's rulings of 2026-11-29, said where they shaped the row)
+            + (f" (an empty list, confirmed: the board states their name; ruling of "
+               f"{WEBSITE_RULING})" if isinstance(row.get("empty_list"), dict) else "")
+            + (f" (a giant kept sales-family roles only: owner, {roles.SLED_GIANTS_RULING})"
+               if isinstance(row.get("giant"), dict) else ""))
 
 
 def note_apart(row: dict, noted: bool) -> bool:
@@ -4057,9 +6009,11 @@ def note_apart(row: dict, noted: bool) -> bool:
     as a pair or an address on file (board_proposals.ACCOUNT_WORDS,
     PAGE_WORDS) beyond what the door's own part of the note says? The note
     as it will be written, against the same note with those two quoted as
-    nothing (review 10, 2026-11-23)."""
+    nothing (review 10, 2026-11-23) - and with no Workday sample, whose
+    words are the row's too (review of 2026-11-28)."""
     bare = dict(row, check_1=dict(row["check_1"], page="their site"),
-                check_2=dict(row["check_2"], name="-"))
+                check_2=dict({k: v for k, v in row["check_2"].items() if k != "sample"},
+                             name="-", site="-"))
     real, own = note_for(row, "0000-00-00", noted), note_for(bare, "0000-00-00", noted)
     return any(rx.findall(real) != rx.findall(own)
                for rx in (board_proposals.ACCOUNT_WORDS, board_proposals.PAGE_WORDS))
@@ -4079,6 +6033,12 @@ def wire_record(c: dict, row: dict, today: str, noted: bool = False) -> None:
     stated = str(row["check_2"].get("name") or "").strip()
     if stated and stated.lower() != str(c.get("name") or "").lower():
         c["board_owner"] = stated
+    if by_name_form(row):
+        # THE BOARD'S NAME IS RECORDED AS ONE OF THE COMPANY'S NAMES
+        # (the owner's name-form ruling, 2026-11-29): the alias every
+        # door already reads, so the name is never doubted again
+        c["also_known_as"] = _akas(c) + [a for a in row["check_2"]["alias"]
+                                         if a not in _akas(c)]
 
 
 def decide(doc: dict, companies: list, by: str, now: dt.datetime,
@@ -4107,7 +6067,13 @@ def decide(doc: dict, companies: list, by: str, now: dt.datetime,
     board = board if board is not None else read_board()
     shown = shown_now(board)
     wires = [r for r in doc["rows"] if r["action"] == "WIRE"]
-    ids = collections.Counter(r["id"] for r in wires)
+    holds = [r for r in doc["rows"] if r["action"] == "HOLD"]
+    # A COMPANY THE WORKLIST LISTS MORE THAN ONCE - two WIRE rows, two HOLD
+    # rows, or one of each - is neither wired nor filed: the plan writes one
+    # row a company (review 11's low, 2026-11-23: with two HOLD rows the look
+    # printed the last row's board and words, and the write filed the first
+    # row's, a board and a doubt nobody was shown, on his card)
+    ids = collections.Counter(r["id"] for r in wires + holds)
     keys = collections.Counter(k for r in wires for k in row_keys(r))
     twice = {k for k, n in list(ids.items()) + list(keys.items()) if n > 1}
     # TWO PAYLOCITY ROWS THAT MAY BE ONE BOARD are listed twice too, whatever
@@ -4141,6 +6107,10 @@ def decide(doc: dict, companies: list, by: str, now: dt.datetime,
                 # page_ref and what it leans on are leaned on only where this
                 # says them too
                 "pages": doc.get("page_addresses") or {},
+                # what the plan recorded each Paylocity posting's page naming: a
+                # board found by way of a posting is wired only where this says
+                # its page named that one board
+                "postings": doc.get("posting_boards") or {},
                 # what may tie a Workable number to a slug: a waiting row is
                 # taken for a board by the pairs said on file alone (review 10,
                 # 2026-11-23), and an account is written into a note by them,
@@ -4148,7 +6118,11 @@ def decide(doc: dict, companies: list, by: str, now: dt.datetime,
                 # row's own account that check 1's own sighting asks by - never
                 # the worklist's record alone (account_noted; review 9,
                 # 2026-11-23, and its repair)
-                "numbers": resolved, "pairs_on_file": pairs}
+                "numbers": resolved, "pairs_on_file": pairs,
+                # ...and the slug each of its rows opens a number under by its
+                # own account: it holds a row waiting under that number beside
+                # another slug (worklist_slugs), and clears nothing
+                "row_numbers": row_numbers(doc["rows"])}
 
     wire, left = [], []
     for row in wires:
@@ -4158,9 +6132,10 @@ def decide(doc: dict, companies: list, by: str, now: dt.datetime,
             left.append({"row": row, "code": problem[0], "why": problem[1]})
         else:
             wire.append(row)
-    holds = [r for r in doc["rows"] if r["action"] == "HOLD"]
-    # a queue row that is not its row's own is not filed (queue_row_apart)
-    apart = {r["id"]: why for r in holds if (why := queue_row_apart(r))}
+    # a queue row that is not its row's own is not filed (queue_row_apart),
+    # nor one of a company the worklist lists more than once (above)
+    apart = {r["id"]: why for r in holds
+             if (why := (LISTED_TWICE if ids[r["id"]] > 1 else queue_row_apart(r)))}
     queued = queue_rows([r for r in holds if r["id"] not in apart], standing, resolved, pairs)
     # asked of the same door the write goes through, so the look and the
     # write cannot disagree about which rows the queue will take
@@ -4188,6 +6163,17 @@ def decide(doc: dict, companies: list, by: str, now: dt.datetime,
             # every address apply leans on for a row it wires, printed in the
             # look and covered by its code
             "leans": {r["id"]: lean_lines(r, held_for["pages"]) for r in wire},
+            # ...and, for a board found by way of a posting, the posting and the
+            # board its page named (wire_problem passed only that one board),
+            # and every other posting of theirs the plan asked, with what the
+            # plan recorded of its page (that board, or none: wire_problem
+            # leaves a row alone where one has no record)
+            "postings": {r["id"]: [r["check_1"]["posting"],
+                                   list(held_for["postings"].get(r["check_1"]["posting"]) or []),
+                                   [[p, held_for["postings"].get(p)]
+                                    for p in r["check_1"].get("postings_asked") or []
+                                    if posting_id(p) != posting_id(r["check_1"]["posting"])]]
+                         for r in wire if (r.get("check_1") or {}).get("posting")},
             # ...and the Workable account number each is asked for by, with
             # what ties it to the slug wired and whether that clears a row and
             # goes into the note (account_said): printed, and covered
@@ -4257,6 +6243,9 @@ def expect_code(sha: str, d: dict, by: str) -> str:
         "left": [[x["row"]["id"], x["code"]] for x in d["left"]],
         # every address apply leans on, as the look printed each
         "leans": sorted([cid, *x] for cid, xs in d["leans"].items() for x in xs),
+        # every posting a board found by way of one is wired on, and what its
+        # page named
+        "postings": sorted([cid, x[0], *x[1], x[2]] for cid, x in d["postings"].items()),
         # every Workable account number it leans on, and what ties each
         "accounts": sorted([cid, *x] for cid, x in d["accounts"].items()),
         # every row waiting on the owner that a wire takes off his queue
@@ -4285,6 +6274,20 @@ def report(doc: dict, d: dict) -> None:
         for whose, address in d["leans"].get(r["id"]) or []:
             print(f"        leans on what the plan was told: {whose} states its address is "
                   f"{address}")
+        if r["id"] in d["postings"]:
+            posting, named, others = d["postings"][r["id"]]
+            print(f"        leans on what the plan was told: the page of the posting their site "
+                  f"links, {posting}, names one board, "
+                  + " and ".join(show("paylocity", b) for b in named))
+            for other, said_o in others:
+                # (wire_problem passes a row only where each has a record: a
+                # page that refused or could not be read leaves it alone)
+                print(f"        leans on what the plan was told: the page of another posting "
+                      f"their site links, {other}, "
+                      + ("names no board (it has closed, or names none)" if said_o == [] else
+                         "names that board too, " + " and ".join(show("paylocity", b)
+                                                                for b in said_o)
+                         if said_o else "the plan recorded no answer from its page"))
         if r["id"] in d["accounts"]:
             print(f"        leans on its account number: {d['accounts'][r['id']][1]}")
         for store, board in d["takes"].get(r["id"]) or []:
@@ -4464,11 +6467,7 @@ def cmd_apply(a) -> int:
                       f"printed above, so the write is confirmed")
             bad = admin.save_companies(
                 companies, ACTION,
-                f"{many(n_wire, 'board')} wired on two checks each: the company's own "
-                f"website points to the board, and the board itself names the company "
-                f"as the employer; each read live first (worklist {short_sha}, planned "
-                f"{str(doc.get('generated'))[:16]}). Owner's ruling of 2026-11-18: "
-                f"verified batches are written and he is told after",
+                wire_why(d["wire"], short_sha, str(doc.get("generated"))[:16]),
                 by=by, force=force)
             if bad:
                 print(f"\nSTOPPED: {bad}. Nothing was wired or filed by this write"
@@ -4498,7 +6497,7 @@ def cmd_apply(a) -> int:
     print(f"\nwired {n_wire}, held {n_hold}, {tail}")
     changed = ["data/companies.json"] * bool(n_wire) + ["data/embedded_ats.json"] * bool(n_hold)
     print(f"written by {by}: {', '.join(changed)} and the journal (data/admin_journal.jsonl, "
-          f"with data/admin_journal.archive.jsonl when it rolls). Commit them together"
+          f"with data/journal_archive/ when it rolls). Commit them together"
           f"{kept_by_plan}.")
     print("Postings appear after the nightly crawl reads the new boards, not before.")
     return 0
@@ -4685,7 +6684,7 @@ def cmd_settle(a) -> int:
     print(f"SETTLED {many(len(standing), 'reader doubt')} about {cid} ({named}), on the owner's "
           f"word: {words}")
     print(f"written by {by}: data/{DOUBTS} and the journal (data/admin_journal.jsonl, with "
-          f"data/admin_journal.archive.jsonl when it rolls). Commit them together; "
+          f"data/journal_archive/ when it rolls). Commit them together; "
           f"admin_undo.py takes it back.")
     return 0
 

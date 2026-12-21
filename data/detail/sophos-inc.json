@@ -1,112 +1,146 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-16",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Patches released for critical \u2018NGINX2Root\u2019 vulnerabilities",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.sophos.com/en-us/blog/patches-released-for-critical-nginx2root-vulnerabilities"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Patches released for critical \u2018NGINX2Root\u2019 vulnerabilities",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.sophos.com/blog/patches-released-for-critical-nginx2root-vulnerabilities"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Hijacked Optimizely snippets served malicious code on major websites",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity\u2019s Pandemic Moment: The Growing Strain on Incident Response Capacity",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/hijacked-optimizely-snippets-served-malicious-code"
+   "url": "https://www.sophos.com/blog/cybersecurity-s-pandemic-moment-the-growing-strain-on-incident-response-capacity"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Hijacked Optimizely snippets served malicious code on major websites",
+   "first_seen": "2026-12-15",
+   "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/blog/hijacked-optimizely-snippets-served-malicious-code"
+   "url": "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-15",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "'Java4Shell' vulnerability (CVE-2026-114938) could allow remote code execution",
+   "first_seen": "2026-12-15",
+   "headline": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/java4shell-could-allow-remote-code-execution"
+   "url": "https://www.sophos.com/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "'Java4Shell' vulnerability (CVE-2026-114938) could allow remote code execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/java4shell-could-allow-remote-code-execution"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "From assistance to authority: A CISO playbook on AI governance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/from-assistance-to-authority-a-ciso-playbook-on-ai-governance"
-  },
-  {
-   "date": "2026-11-16",
+   "date": "2026-12-10",
    "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "The day the FAA halted departures nationwide",
+   "first_seen": "2026-12-10",
+   "headline": "Two days to domain admin: An ARTEX experiment",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/the-day-the-faa-halted-departures-nationwide"
+   "url": "https://www.sophos.com/en-us/blog/two-days-to-domain-admin-an-artex-experiment"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "card-date",
-   "first_seen": "2026-11-11",
-   "headline": "Your training data is boring: Anomaly detection with LLMs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/your-training-data-is-boring-anomaly-detection-with-llms"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "Malicious ScreenConnect deployments observed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/malicious-screenconnect-deployments-observed"
-  },
-  {
-   "date": "2026-11-11",
+   "date": "2026-12-09",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Malicious ScreenConnect deployments observed",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/blog/malicious-screenconnect-deployments-observed"
+   "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "ARTEX: Attackers apply agentic AI",
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "An Inkling that looped transformers change the game for Mini Thinking Machines",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai"
+   "url": "https://www.sophos.com/en-us/blog/an-inkling-that-looped-transformers-change-the-game-for-mini-thinking-machines"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/the-verdict-is-in-sophos-at-black-hat-europe-2026"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/the-verdict-is-in-sophos-at-black-hat-europe-2026"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "As AI Widens Attacks on Network Devices, Sophos Brings Appliance Integrity Monitoring (AIM) to Linux Appliance Manufacturers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/press/press-releases/2026/12/sophos-brings-appliance-integrity-monitoring-aim-to-linux-appliance-manufacturers"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "Agentic AI framework drives web application attack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Agentic AI framework drives web application attack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/agentic-ai-framework-drives-web-application-attack"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sophos sells cybersecurity products and services to K-12 schools and universities, including endpoint protection, extended detection and response, cloud security, and managed detection and response. The company markets Sophos Protected Classroom as a solution for multi-device K-12 environments, combining tech tools with human-led threat hunting. It also offers special discounted pricing for educational institutions and notes its solutions are eligible under the FCC Cybersecurity Pilot Program for E-rate funding.",
+   "Beyond education, Sophos provides Digital Forensics and Incident Response services for active cyberattacks, available to existing and non-Sophos customers alike."
+  ],
+  "quote": {
+   "text": "Sophos Protected Classroom",
+   "url": "https://www.sophos.com/en-us/solutions/industries/education"
+  },
+  "sources": [
+   {
+    "url": "https://www.sophos.com/en-us/solutions/industries/education",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sophos.com/en-us/products/incident-response-services/emergency-response",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sophos.com/en-us/products/sophos-fusion",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sophos.com/en-us/solutions/industries/education"
+   ],
+   [
+    "https://www.sophos.com/en-us/products/incident-response-services/emergency-response"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

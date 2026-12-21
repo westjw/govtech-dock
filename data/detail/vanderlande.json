@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vanderlande provides logistic process automation for the airports and parcel sectors, combining systems, software and life-cycle services. For airports, this covers the full passenger baggage journey from bag drop and security checks through to reclaim. For the parcel sector, Vanderlande offers modular sortation equipment such as DIRECTSORT, built from products including the CROSSORTER, POSISORTER and COMPAXORTER.",
+   "Baggage handling systems are installed at more than 600 airports, including security lanes at checkpoints worldwide. Parcel handling companies rely on these systems to sort large daily volumes of parcels at their depots."
+  ],
+  "quote": {
+   "text": "Vanderlande can meet any airport\u2019s demands in full \u2013 from bag drop and passenger security checks, through to onward conveyance, storage, sortation, flight make-up and baggage reclaim.",
+   "url": "https://www.vanderlande.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vanderlande.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vanderlande.com/parcel/solutions/directsort/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vanderlande.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vanderlande.com",
+    "https://www.vanderlande.com/parcel/solutions/directsort/"
+   ],
+   [
+    "https://www.vanderlande.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

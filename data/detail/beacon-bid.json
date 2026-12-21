@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Beacon provides e-procurement tools for public sector agencies to post solicitations and reach suppliers. The core suite lets agencies publish solicitations, track supplier activity, and manage communication around bids at no cost. A research feature lets agencies search a large archive of previous solicitations and download bid packages for reference. An AI-based tool supports drafting and reviewing scopes of work and specifications before publishing.",
+   "Beyond the free core suite, Beacon sells premium add-on modules for bid management and evaluation. The E-Bid module allows vendors to submit bids electronically with sealed, timestamped, and audited submissions. Agencies can also use tabulation, scoring, and contract management tools to evaluate bids and track awarded contracts."
+  ],
+  "quote": {
+   "text": "E-Procurement Innovations for",
+   "url": "https://www.beaconbid.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.beaconbid.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.beaconbid.com/products/plans",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.beaconbid.com/products/e-procurement",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.beaconbid.com/products/e-bid",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.beaconbid.com/"
+   ],
+   [
+    "https://www.beaconbid.com/products/plans",
+    "https://www.beaconbid.com/products/e-bid"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

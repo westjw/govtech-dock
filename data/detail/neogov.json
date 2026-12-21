@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "NEOGOV Unveils Redesigned Websites Across its Family of Public Sector Brands",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.neogov.com/newsroom/neogov-unveils-new-websites-for-family-of-brands"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "NEOGOV report finds increasingly competitive public sector job market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/public-sector-job-market-is-more-competitive-neogov-report-2026"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "NEOGOV Expands Network with Addition of Testlify",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/neogov-expands-network-with-addition-of-testlify"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Ignite 2026 Day 3: Where Ideas Meet Lasting Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/ignite-2026-day-3-where-ideas-meet-lasting-change"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Ignite 2026 Day 2: AI That Keeps People in Charge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/ignite-2026-day-2-ai-that-keeps-people-in-charge"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Ignite 2026 Day 1: From Product Training to Real-World Applications",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/ignite-2026-day-1-from-product-training-to-real-world-applications"
+  },
+  {
    "date": "2026-11-02",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.neogov.com/newsroom/neogov-capterra-best-for-public-sector-distinction"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Public Sector Digital Transformation: Replacing Legacy Systems in Government",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.neogov.com/blog/public-sector-digital-transformation"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Tackling Government Workforce Challenges: Introducing Public Voices by NEOGOV",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://blog.neogov.com/press/public-voices-podcast-neogov"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "NEOGOV acquires eSOPH through acquisition of Miller Mendel Inc.",
-   "kind": "funding",
-   "kind_rule": "acquires",
-   "url": "https://blog.neogov.com/press/neogov-acquires-esoph-via-miller-mendel-inc"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Tackling Government Workforce Challenges: Introducing Public Voices by NEOGOV",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.neogov.com/newsroom/public-voices-podcast-neogov"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "NEOGOV acquires eSOPH through acquisition of Miller Mendel Inc.",
-   "kind": "funding",
-   "kind_rule": "acquires",
-   "url": "https://www.neogov.com/newsroom/neogov-acquires-esoph-via-miller-mendel-inc"
-  },
-  {
-   "date": "2026-04-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "NEOGOV acquires off-duty law enforcement software platform, PowerDetails",
-   "kind": "funding",
-   "kind_rule": "acquires",
-   "url": "https://blog.neogov.com/press/neogov-acquires-powerdetails"
   }
  ],
  "profile": {

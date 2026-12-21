@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.vialytics.com/blog/keeping-municipal-road-data-secure-in-the-united-states"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "vialytics offers an AI system that automatically photographs and analyzes road conditions as municipal staff drive, logging each image with GPS data and timestamps to detect pavement issues. The system also identifies road assets such as signs, manholes, drains, and markings, producing a complete digital view of the road network. Results are delivered through a map-based web dashboard where public works teams can review pavement damage, assets, and priorities and assign work orders.",
+   "The company was founded in Stuttgart, Germany to bring intelligent road management technology to municipalities facing labor shortages and manual road safety obligations. It describes its customers as cities and municipalities, citing growth to more than 1,000 partner municipalities and expansion into the US market."
+  ],
+  "quote": {
+   "text": "vialytics transforms scattered inspections into continuous insight - helping you plan ahead and build better roads for less.",
+   "url": "https://www.vialytics.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vialytics.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vialytics.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vialytics.com"
+   ],
+   [
+    "https://www.vialytics.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

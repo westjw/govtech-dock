@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2023-09-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Designing Success Inc. is rebranding as SocialBridge Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://socialbridgetec.com/news/designing-success-inc-is-rebranding-as-socialbridge-technologies/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "SocialBridge Technologies sells case management and performance tracking software for public service programs, and is an MPACT Strategic Consulting company. The company's main platform is Tracking At-A-Glance, or TAAG, a web-based, HUD-compliant tool used to manage PHA grants and HUD programs.",

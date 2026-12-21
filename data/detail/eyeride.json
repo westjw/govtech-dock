@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Every Lift. Verified. Why Waste Collection Is Moving From Trust to Proof",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eyeride.io/blog/every-lift-verified-why-waste-collection-is-moving-from-trust-to-proof/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Why Disconnected Systems Are Costing Your City Time and Money",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eyeride.io/blog/why-disconnected-systems-are-costing-your-city-time-and-money/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-11-26",
+   "headline": "Safe at Every Stop: How to Build a Cash-in-Transit Fleet Ready for the Worst Day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eyeride.io/blog/safe-at-every-stop-how-to-build-a-cash-in-transit-fleet-ready-for-the-worst-day/"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eyeride.io/blog/how-modern-fleet-management-tech-upgrades-prisoner-transit-from-high-risk-to-high-security/"
-  },
-  {
-   "date": "2026-07-13",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "When AI Stops Being a Watchdog and Starts Being Backup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eyeride.io/blog/when-ai-stops-being-a-watchdog-and-starts-being-backup/"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Fleet Insurance Is Moving From Assumptions to Evidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eyeride.io/blog/fleet-insurance-is-moving-from-assumptions-to-evidence/"
-  },
-  {
-   "date": "2026-04-23",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "When Fleet Technology Works, You Barely Notice It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eyeride.io/blog/when-fleet-technology-works-you-barely-notice-it/"
   }
  ],
  "profile": {

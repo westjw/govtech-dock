@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-09-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Outgrowing Spreadsheets? 9 Signs Your Maintenance Team Needs to Upgrade",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/outgrowing-spreadsheets-9-signs-your-maintenance-team-needs-upgrade"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Maintaining Retention Ponds in Parks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/maintaining-retention-ponds-parks"
+  },
+  {
+   "date": "2026-07-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Strategies to Reduce Litter in Parks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/strategies-reduce-litter-parks"
+  },
+  {
+   "date": "2026-06-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Managing Park Maintenance Backlogs: A Guide for Park Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/managing-park-maintenance-backlogs-guide-park-districts"
+  },
+  {
+   "date": "2026-04-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tips & Strategies for Prioritizing Park Maintenance Tasks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/tips-strategies-prioritizing-park-maintenance-tasks"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Winter Planning: 5 Preparations for Park Maintenance Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/winter-planning-5-preparations-park-maintenance-success"
+  },
+  {
+   "date": "2025-11-24",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Common Struggles with CMMS Implementation (and Solutions)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/common-struggles-cmms-implementation-and-solutions"
+  },
+  {
+   "date": "2025-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Career Pathways in Park Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/career-pathways-park-maintenance"
+  },
+  {
+   "date": "2025-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ideas to Boost Park Maintenance Operations Efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/5-ideas-boost-park-maintenance-operations-efficiency"
+  },
+  {
+   "date": "2025-07-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Outdoor Fitness Equipment Maintenance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/outdoor-fitness-equipment-maintenance"
+  },
+  {
+   "date": "2025-06-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Midsummer Reset: Evaluating and Optimizing Your Maintenance Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/midsummer-reset-evaluating-and-optimizing-your-maintenance-plan"
+  },
+  {
+   "date": "2025-06-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Teambuilding for Park Maintenance Staff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://productiveparks.com/teambuilding-park-maintenance-staff"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Productive Parks sells web based maintenance management software for parks and recreation. The platform covers asset management, work orders, tasks scheduling, labor tracking, inspections and reporting. Work orders can be received and assigned from internal and external staff.",

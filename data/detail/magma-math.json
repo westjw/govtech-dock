@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Math Education & Psychology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/making-math-count"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Taking the Fear Out of Math",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/taking-the-fear-out-of-math"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma Math Earns 100% Score in Texas IMRA Review, Approved for Grades 2-8 and Algebra I",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-math-earns-highest-score-in-texas-imra-review"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Building Positive Math Identity & Agency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/building-positive-math-identity-agency-in-students"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma in a Thinking Classroom: Grading",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-in-a-thinking-classroom-grading-2"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma in a Thinking Classroom: Toolkit 4",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-math-in-a-thinking-classroom-toolkit-4"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma in a Thinking Classroom: The Power of Centering Thinking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-math-in-a-thinking-classroom-the-power-of-centering-student-thinking"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma in a Thinking Classroom: Check Your Understanding",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-math-in-a-thinking-classroom-check-your-understanding"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Magma in a Thinking Classroom: Introduction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/magma-math-in-a-thinking-classroom-introduction"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "The Power of Routines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/the-power-of-routines"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How Magma Math can facilitate productive mathematical discourse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/how-magma-math-can-facilitate-productive-mathematical-discourse"
+  },
+  {
+   "date": "2026-07-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Utilizing Magma Math to Implement Data Driven Differentiated Instruction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magmamath.com/post/utilizing-magma-math-to-implement-data-driven-differentiated-instruction"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Magma Math is a math platform designed to support teachers with ready-to-use math lessons that surface student thinking and guide instructional decisions. Students write out their solutions on a digital canvas as they would on paper, with every step visible in real time to open up richer classroom conversation. Once students complete work on the canvas, the platform automatically grades typed and handwritten answers and produces a heat map showing attempts, common errors, and patterns in understanding.",
+   "The platform offers a full K-12 curriculum content library pre-uploaded and aligned to district math standards. It also provides translation into many languages and audible instructions to support students with language or learning differences. Progress Insights track student progress through a district's full scope and sequence, giving teachers and district leaders standards-aligned data on where students stand."
+  ],
+  "quote": {
+   "text": "The K-12 math platform to advance student learning",
+   "url": "https://www.magmamath.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.magmamath.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/case-study",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/about/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.magmamath.com",
+    "https://www.magmamath.com/product"
+   ],
+   [
+    "https://www.magmamath.com/product"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

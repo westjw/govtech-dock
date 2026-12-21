@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Peach Safety offers AI-driven software that helps officers streamline report writing by providing real-time feedback on dictation, grammar, spelling, and composition. The platform generates narrative reports from officer input, with features including speech to text, body cam processing, translation, redaction of sensitive information, and warrant creation and tracking. It is built as a CJIS compliant suite with encrypted data, and the company describes itself as designed for law enforcement and corrections.",
+   "Police chiefs and officers describe using the product within their departments for report writing, policy development, grant writing, and RFPs. The pricing page frames the offering as scaling across a department, with tailored implementation based on agency size, workflows, and deployment needs."
+  ],
+  "quote": {
+   "text": "We've realized about an 80% savings on time spent writing reports!",
+   "url": "https://peachsafety.com/"
+  },
+  "sources": [
+   {
+    "url": "https://peachsafety.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://peachsafety.com/"
+   ],
+   [
+    "https://peachsafety.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

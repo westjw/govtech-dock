@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "mPrest builds real-time and mission-critical orchestration and optimization software, with expertise developed through decades of work on command, control and analytics defense applications including Iron Dome software. The company applies this expertise to industrial IoT applications across energy, smart cities, oil and gas, connected vehicles, water and other industry 4.0 markets.",
+   "Its platform is built on a microservices architecture that interfaces with sensors, devices, machines, assets, and IT and OT systems as a single unified system for visualization, analytics and operation. On the defense side, mPrest offers command and control systems for air and missile defense, ground forces, maritime weapon systems, and border and coastal defense."
+  ],
+  "quote": {
+   "text": "mPrest is a global vendor of real-time and mission-critical orchestration and optimization software.",
+   "url": "https://mprest.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.mprest.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mprest.com/mprest-products/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mprest.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mprest.com/about/"
+   ],
+   [
+    "https://mprest.com/mprest-products/platform/",
+    "https://www.mprest.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

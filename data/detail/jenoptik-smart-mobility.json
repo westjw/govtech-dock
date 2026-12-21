@@ -9,5 +9,39 @@
    "kind_rule": null,
    "url": "https://www.jenoptik.com/news/events-and-trade-fairs"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Jenoptik is a global technology group operating in the photonics market, with growth areas including semiconductors, medical technology, metrology, and smart mobility. Within this portfolio the company offers traffic law enforcement solutions aimed at keeping work zones safe. The company frames this work around the problem of driver inattention and speeding, which it describes as major causes of crashes in work zones.",
+   "Jenoptik's wider camera and imaging portfolio includes thermography and camera systems built for observation, detection and targeting in safety, security and mobility applications. These imaging products are developed with design flexibility from component to sub-system level and manufactured at high-end sites with clean room facilities."
+  ],
+  "quote": {
+   "text": "Discover our traffic law enforcement solutions that help keep work zones safe for all road users.",
+   "url": "https://www.jenoptik.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.jenoptik.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.jenoptik.com/products/cameras-and-imaging-modules",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.jenoptik.com/products/lasers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.jenoptik.com"
+   ],
+   [
+    "https://www.jenoptik.com/products/cameras-and-imaging-modules"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

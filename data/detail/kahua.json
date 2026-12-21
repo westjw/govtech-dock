@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "How to Spot the Early Signs of Off-Track Transportation Project Controls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/transportation-project-controls-program-risk/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "What Happens When AI Adoption in Construction Grows Faster Than AI Value?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/ai-adoption-in-construction-outpaces-value/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Construction Data Analytics: A Guide for Owners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/construction-data-analytics/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "7 Best Construction Quality Management Software Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/best-construction-quality-management-software/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://kahua.com/articles/mitigating-construction-risk-with-data-analytics-by-solving-problems-before-they-happen/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Kahua vs. PMWeb: Which is Right for Your Needs?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/articles/kahua-vs-pmweb/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Capital Planning in Construction: A Complete Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/articles/how-to-streamline-capital-planning-with-data-analytics/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Only 8% of Capital Program Leaders Report Significant Value From AI Investments, New Kahua Research Finds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/news/kahua-launches-new-research-2026-capital-program-maturity-report/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Construction Project Planning: Steps and Methods",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/articles/construction-project-planning-software/"
   }
  ],
  "profile": {

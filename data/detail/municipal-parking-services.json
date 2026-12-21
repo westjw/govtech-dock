@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Jersey City joins other municipalities using camera-assisted parking enforcement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://municipalparkingservices.com/press/jersey-city-joins-other-municipalities-using-camera-assisted-parking-enforcement"
+  },
+  {
    "date": "2026-10-13",
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
@@ -58,9 +67,9 @@
    "date": "2026-05-22",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "JERSEY CITY TO LAUNCH CAMERA-ASSISTED PARKING ENFORCEMENT PILOT PROGRAM TO BRING SAFETY BACK TO CITY STREETS",
-   "kind": "product",
-   "kind_rule": "LAUNCH",
+   "headline": "Boonton joins other NJ towns using SafetySticks tech to monitor parking",
+   "kind": "press",
+   "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/city-of-jersey-city-jersey-city-to-launch-camera-assisted-parking-enforcement-pilot-program-to-bring-safety-back-to-city-streets"
   },
   {
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/gii-smart-parking-systems-global-market-report-2026"
-  },
-  {
-   "date": "2026-03-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "MPS: Rutherford, New Jersey Advances Pedestrian Safety with Expanded SafetyStick\u00ae Deployment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municipalparkingservices.com/press/ipmi-rutherford-new-jersey-advances-pedestrian-safety-with-expanded-safetystick-deployment"
   }
  ],
  "profile": {

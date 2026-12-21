@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://tax.thomsonreuters.com/blog/the-real-reason-automated-retail-indirect-tax-compliance-still-feels-reactive/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The company offers research and drafting tools that combine legal content with AI for professionals working in law. It also provides tax, audit, and global trade compliance software covering corporate tax filing, indirect tax, e-invoicing, and export management. A separate product line, CLEAR, is aimed at investigative work, offering public-records technology, adverse media screening, identity verification, and fraud detection.",
+   "The products are organized by professional role, including tax and trade professionals, risk and fraud professionals, and legal departments. Offerings also target chief financial officers, heads of tax, general counsel, chief legal officers, and chief risk officers. Plans are also structured for law firms of varying sizes, from solo practitioners to larger firms."
+  ],
+  "quote": {
+   "text": "Advance your investigations with trusted public-records technology that reveals critical connections in one platform.",
+   "url": "https://www.thomsonreuters.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.thomsonreuters.com/en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.thomsonreuters.com/en"
+   ],
+   [
+    "https://www.thomsonreuters.com/en"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

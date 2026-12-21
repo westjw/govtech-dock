@@ -1,112 +1,146 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "How attackers abuse OAuth permissions to maintain access",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-attackers-abuse-oauth-permissions-to-maintain-access"
+   "url": "https://www.threatlocker.com/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "Proof of Concept for FastUnlock, Windows lock screen bypass from Nightmare Eclipse",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Cisco RCE flaw actively exploited by attackers Cisco disclosed a remote code execution flaw being actively exploited and targeting its VPN web server on Dec. 16. Learn about the fla",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/proof-of-concept-for-fastunlock-windows-lock-screen-bypass-from-nightmare-eclipse"
+   "url": "https://www.threatlocker.com/blog/cisco-rce-flaw-actively-exploited-by-attackers.html"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "More than 10 new ransomware groups emerge in 30 days. What's driving the surge?",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Incident response in the face of AI-powered attacks Incident response practices have to change in the face of AI. Prevention is key to containing threats and avoiding alert fatigue. ThreatLocker te",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/more-than-10-new-ransomware-groups-emerge-in-30-days-whats-driving-the-surge"
+   "url": "https://www.threatlocker.com/blog/incident-response-in-the-face-of-ai-powered-attacks.html"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "card-date",
-   "first_seen": "2026-11-17",
-   "headline": "How to reduce alert fatigue without missing real threats",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Cyber insurance and AI: Why cybersecurity is no longer just an IT concern Cyber insurance requirements are changing because of AI. Learn why proactive security, Zero Trust, and due diligence matter",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-to-reduce-alert-fatigue-without-missing-real-threats"
+   "url": "https://www.threatlocker.com/blog/cyber-insurance-and-ai-why-cybersecurity-is-no-longer-just-an-it-concern.html"
   },
   {
-   "date": "2026-11-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "What is a ConsentFix attack and how does it differ from ClickFix?",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-a-consentfix-attack-and-how-does-it-differ-from-clickfix"
+   "url": "https://www.threatlocker.com/resources/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
   },
   {
-   "date": "2026-11-13",
-   "date_source": "card-date",
-   "first_seen": "2026-11-14",
-   "headline": "What is an MCP server, and what are the security risks?",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Cisco RCE flaw actively exploited by attackers Cisco disclosed a remote code execution flaw being actively exploited and targeting its VPN web server on Dec. 16. Learn about the fla",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-an-mcp-server-and-what-are-the-security-risks"
+   "url": "https://www.threatlocker.com/resources/blog/cisco-rce-flaw-actively-exploited-by-attackers.html"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "What is agentic AI security, and how does it work?",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Incident response in the face of AI-powered attacks Incident response practices have to change in the face of AI. Prevention is key to containing threats and avoiding alert fatigue. ThreatLocker te",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-agentic-ai-security-and-how-does-it-work"
+   "url": "https://www.threatlocker.com/resources/blog/incident-response-in-the-face-of-ai-powered-attacks.html"
   },
   {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Binance breach: Why it highlights the importance of default deny controls",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Cyber insurance and AI: Why cybersecurity is no longer just an IT concern Cyber insurance requirements are changing because of AI. Learn why proactive security, Zero Trust, and due diligence matter",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/binance-breach-why-it-highlights-the-importance-of-default-deny-controls"
+   "url": "https://www.threatlocker.com/resources/blog/cyber-insurance-and-ai-why-cybersecurity-is-no-longer-just-an-it-concern.html"
   },
   {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Why credential theft is only the beginning of an attack",
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Live sessions with the ThreatLocker experts",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/why-credential-theft-is-only-the-beginning-of-an-attack"
+   "url": "https://www.threatlocker.com/resources/webinars.html"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-06",
-   "headline": "Why AI agents need just-in-time access",
+   "date": "2026-12-17",
+   "date_source": "time",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news Patch Tuesday recap, December 8, 2026 Microsoft\u2019s December 2026 Patch Tuesday fixes 1,327 CVEs, 105 rated Critical. The exploited and most critical vulnerabilities to prioritize. Ke",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/why-ai-agents-need-just-in-time-access"
+   "url": "https://www.threatlocker.com/blog/patch-tuesday-recap-december-8-2026.html"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-07",
-   "headline": "Cybersecurity frameworks and regulations",
+   "date": "2026-12-17",
+   "date_source": "time",
+   "first_seen": "2026-12-16",
+   "headline": "Cybersecurity news Patch Tuesday recap, December 8, 2026 Microsoft\u2019s December 2026 Patch Tuesday fixes 1,327 CVEs, 105 rated Critical. The exploited and most critical vulnerabilities to prioritize. Ke",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/govramp-vs-fedramp-whats-the-difference"
+   "url": "https://www.threatlocker.com/resources/blog/patch-tuesday-recap-december-8-2026.html"
   },
   {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Five critical AI controls your security strategy needs",
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Informative How default deny mitigates the core risks surrounding quantum computing Dec 17, 2026 \u00b7 6 min read",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/five-critical-ai-controls-your-security-strategy-needs"
+   "url": "https://www.threatlocker.com/blog/how-default-deny-mitigates-the-core-risks-surrounding-quantum-computing.html"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ThreatLocker sells Zero Trust security software covering AI, endpoints, cloud, and network. The platform lets organizations take control of what runs in their environment and decide exactly what every application is allowed to do. It also removes excessive admin privileges and automatically isolates compromised machines in real time.",
+   "A dedicated ransomware-focused product enforces execution control and cuts off lateral pathways that ransomware depends on. Cloud access protection routes traffic through a managed gateway so connections only originate from an authorized network. The company also supports regulatory and federal standards with FIPS-validated routing options for policy-enforced network access."
+  ],
+  "quote": {
+   "text": "Zero Trust solutions for AI, Endpoints, Cloud, and Network",
+   "url": "https://www.threatlocker.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.threatlocker.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.threatlocker.com/company/contact-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.threatlocker.com/solutions/stop-ransomware",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.threatlocker.com/"
+   ],
+   [
+    "https://www.threatlocker.com/solutions/stop-ransomware"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -9,5 +9,31 @@
    "kind_rule": null,
    "url": "https://www.hitachienergy.com/news-and-events/press-releases/2026/07/hitachi-energy-and-eve-air-mobility-accelerate-electrification-infrastructure-powering-urban-air-mobility-at-scale"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Hitachi Energy offers products and systems for power grids, including automation, protection and control, high-voltage switchgear and breakers, high-voltage direct current systems, and substations and electrification equipment. The portfolio also covers flexible AC transmission systems, generator circuit-breakers, capacitors and filters, insulation and components, and power conversion solutions including static frequency converters. Beyond hardware, the company provides energy industry software covering asset and work management and energy portfolio management, along with lifecycle services such as installation, assessment, training, maintenance, upgrades, and decommissioning.",
+   "The company addresses industrial sectors including cement and glass, chemical and petrochemical, mining and minerals, oil and gas, and pulp and paper, alongside clean energy applications such as solar and onshore and offshore wind."
+  ],
+  "quote": {
+   "text": "Building the energy infrastructure behind tomorrow's world",
+   "url": "https://www.hitachienergy.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.hitachienergy.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hitachienergy.com"
+   ],
+   [
+    "https://www.hitachienergy.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

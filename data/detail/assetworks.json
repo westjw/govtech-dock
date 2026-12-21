@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What to Expect When Transitioning to a Modern Fleet Management System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.assetworks.com/fleet/blog/what-to-expect-when-transitioning-to-a-modern-fleet-management-system/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "When Is It Time to Upgrade Your Fleet Management System?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.assetworks.com/fleet/blog/when-is-it-time-to-upgrade-your-fleet-management-system/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What a Fully Connected Fleet Operation Actually Looks Like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.assetworks.com/fleet/blog/what-a-fully-connected-fleet-operation-actually-looks-like/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "How Better Maintenance Tracking Improves Downtime and Shop Efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.assetworks.com/fleet/blog/how-better-maintenance-tracking-improves-downtime-and-shop-efficiency/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.assetworks.com/eam/blog/how-to-build-an-asset-management-plan/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "The Real Cost of Underutilized Fleet Assets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.assetworks.com/fleet/blog/the-real-cost-of-underutilized-fleet-assets/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "The Next Pickleball Is Already Here (Actually, There Are Three)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.assetworks.com/eam/blog/the-next-pickleball-is-already-here-actually-there-are-three/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Preventive Maintenance Basics Every Fleet Manager Should Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.assetworks.com/fleet/blog/preventive-maintenance-basics-every-fleet-manager-should-know/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "How to Improve Technician Productivity Without Burning Out Your Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.assetworks.com/fleet/blog/how-to-improve-technician-productivity-without-burning-out-your-team/"
   }
  ],
  "profile": {

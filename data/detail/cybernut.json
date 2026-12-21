@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-04",
+   "date_source": "card-date",
+   "first_seen": "2026-11-23",
+   "headline": "Already Have an Email Filter? Where Training and Threat Removal Fit in Your District's Email Security Stack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cybernut.com/blog/email-security-stack-school-districts"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "card-date",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cybernut.com/blog/questions-every-it-director-should-ask-before-signing-a-security-awareness-contract"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "No SOC Team? How CyberNut Fills the Gap for Under-Resourced Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cybernut.com/blog/no-soc-team-how-cybernut-fills-the-gap-for-under-resourced-districts"
   }
  ],
  "profile": {

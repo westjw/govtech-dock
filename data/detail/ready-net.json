@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-10-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What Working Inside America's Infrastructure Investment Taught Us",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/what-working-inside-americas-infrastructure-investment-taught-us"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What Happens When the Cloud Is Unreachable?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/what-happens-when-the-cloud-is-unreachable"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What Broadband Directors Must Know About AI Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/what-broadband-directors-must-know-about-ai-infrastructure"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The ABCDs of AI-ready Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/the-abcds-of-ai-ready-infrastructure"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The Missing Middle of AI Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/the-missing-middle-of-ai-infrastructure"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "7 Steps to Get Ready for the Next BEAD Challenge Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/seven-steps-to-get-ready-for-the-next-bead-challenge-process"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Turning America\u2019s Trusted Institutions Into Points of Care and Opportunity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/turning-americas-trusted-institutions-into-points-of-care-and-opportunity"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Five Principles for Long-Term BEAD Post-Award Execution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/five-principles-for-long-term-bead-post-award-execution"
+  },
+  {
+   "date": "2026-01-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Ice Storms, Floods, and Fiber: How Minnesota Builds Resilient Networks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/how-minnesota-builds-resilient-networks"
+  },
+  {
+   "date": "2026-01-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What Consultants Must Know About Subgrantee Agreements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/what-consultants-must-know-about-subgrantee-agreements"
+  },
+  {
+   "date": "2025-10-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Streamlining BEAD Post-Award Management: Why States Need Standardized Milestones",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/why-states-need-standardized-milestones"
+  },
+  {
+   "date": "2025-10-06",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Practical Framework for LEO Satellite Broadband Oversight",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ready.net/blog/practical-framework-for-leo-satellite-broadband-oversight"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Ready provides software and physical infrastructure for managing broadband and critical infrastructure programs. Its BOSS platform covers program management functions including challenge processes, mapping, compliance and performance tracking. A hardware offering called Hypercube deploys local compute, storage and connectivity near the systems that depend on them.",
+   "A third offering, Ready Portals, places managed access points for telehealth, workforce and other services inside existing institutions. The company states that broadband offices, utilities and state programs use its software to plan, deliver, and protect connectivity services."
+  ],
+  "quote": {
+   "text": "Plan, deploy, and operate critical infrastructure.",
+   "url": "https://ready.net"
+  },
+  "sources": [
+   {
+    "url": "https://ready.net",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://ready.net"
+   ],
+   [
+    "https://ready.net"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

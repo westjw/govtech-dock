@@ -56,7 +56,10 @@ MONTHS = {m: i for i, m in enumerate(
     ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 TEXT_DATE = re.compile(
     r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b"
-    r"|\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{4})\b",
+    # THE DAY FIRST TAKES ITS ORDINAL TOO: "5th October 2026" and "1st of May, 2026"
+    # are printed as plainly as "October 5th, 2026", which always parsed. Found
+    # 12-19 on newsrooms the reader listed and the door refused for "no date".
+    r"|\b(\d{1,2})(?:st|nd|rd|th)?(?:\s+of)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b",
     re.I)
 # NOT \b AFTER THE DAY. A JSON-LD date is "2026-06-24T14:47:57+00:00", and
 # between "4" and "T" there is no word boundary, so every ISO timestamp on
@@ -361,7 +364,7 @@ INNER = re.compile(r"<[^>]+>")
 LEAD_DATE = re.compile(
     r"^(?:\d{1,2}/\d{1,2}/\d{2,4}|20\d\d-\d\d-\d\d|"
     r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d\d|"
-    r"\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+20\d\d)"
+    r"\d{1,2}(?:st|nd|rd|th)?(?:\s+of)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+20\d\d)"
     r"[\s|·\u2013\u2014-]*", re.I)
 # "5 mins read", "7 min read" - a reading-time chip the card prints beside the
 # headline. It is not part of the story, and on sites that put it first it was
@@ -377,8 +380,8 @@ LEAD_LABEL = re.compile(
 
 # WHERE A HEADLINE STOPS. A press release runs its media-contact block into
 # the same text node as the story, so anchor text and og:title came back as
-# "Natasa Kipper Joins CenterEdge as COO Media contact: Sherry Howell |
-# CenterEdge Software | showell@... | 336.598.5940" - a real headline with a
+# "<new hire> Joins <company> as COO Media contact: <person> |
+# <company> | <address> | <phone>" - a real headline with a
 # named person's address and phone number welded to the end, published on a
 # public company page. The headline is the part before the boilerplate.
 TAIL = re.compile(
@@ -444,8 +447,15 @@ def items_from_index(html: str, base: str) -> list[dict]:
         hm = HREF.search(attrs)
         if not hm:
             continue
-        u = up.urljoin(base, htmllib.unescape(hm.group(2).strip()).split("#")[0])
-        parts = up.urlsplit(u)
+        # A link Python cannot parse - a page printed "https://[link removed]",
+        # and urlsplit throws on a bracketed host that is no IP address - is
+        # no article. Before this one page stopped the whole sweep (12-17).
+        try:
+            u = up.urljoin(base, htmllib.unescape(hm.group(2).strip()).split("#")[0])
+            parts = up.urlsplit(u)
+            _host(u)
+        except ValueError:
+            continue
         if parts.scheme not in ("http", "https") or _host(u) != host:
             continue
         if not fp.ARTICLE.search(parts.path or ""):
@@ -683,9 +693,11 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
     floor = str(company.get("year_founded") or 2000)
     if date[:4] < str(floor)[:4] and date[:4] < "2000":
         return f"2. date {date} is before {floor}"
-    site_host = _host(company.get("website") or "")
-    h = _host(url)
-    if not site_host or not (h == site_host or h.endswith("." + site_host)):
+    if not own_domain(url, company.get("website") or ""):
+        try:
+            h = _host(url)
+        except ValueError:
+            h = url[:80]
         return f"3. {h!r} is not the company's own domain"
     if len(head) < MIN_HEAD or len(head) > MAX_HEAD:
         return f"4. headline length {len(head)} is outside {MIN_HEAD}..{MAX_HEAD}"
@@ -718,6 +730,19 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
 def _host(u: str) -> str:
     h = (up.urlsplit(u or "").hostname or "").lower()
     return h[4:] if h.startswith("www.") else h
+
+
+def own_domain(url: str, website: str) -> bool:
+    """Whether `url` is on the company's own domain: the website's host, or a
+    subdomain of it, with or without www. THE DOOR'S RULE 3, in one place, so
+    the newsroom probe (fetch_profiles.probe_news) takes no page the door
+    would refuse every item of. An address that will not parse is on nobody's
+    domain."""
+    try:
+        site_host, h = _host(website or ""), _host(url or "")
+    except ValueError:
+        return False
+    return bool(site_host) and bool(h) and (h == site_host or h.endswith("." + site_host))
 
 
 def _norm_url(u: str) -> str:
@@ -860,30 +885,51 @@ def main() -> int:
                 break
 
     if a.write:
-        store = json.loads(STORE.read_text()) if STORE.exists() else {}
+        store = read_store()
         for cid, r in results.items():
-            cur = store.get(cid) or {"items": []}
-            have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
-            for x in r["items"]:
-                k = _norm_url(x["url"])
-                # FIRST_SEEN IS OURS AND NEVER MOVES. Everything else is what
-                # the company's page says, and if we read it better today then
-                # today's reading is the accurate one.
-                #
-                # This used to skip a URL already stored, which protected the
-                # date correctly and the HEADLINE by accident - so a parser fix
-                # could never reach anything already published. CenterEdge kept
-                # "... Joins CenterEdge as COO Media contact: Sherry Howell |
-                # showell@... | 336.598.5940" on its public page after the trim
-                # that removes exactly that had shipped, because the item was
-                # stored the day before.
-                have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
-            items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
-            store[cid] = {"checked_on": today, "state": r["state"] if items or r["state"] != "items" else "items",
-                          "items": items}
-        STORE.write_text(json.dumps(store, indent=1, sort_keys=True))
+            merge_items(store, cid, r["items"], r["state"], today)
+        write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
     return 0
+
+
+# ------------------------------------------------------------------ store --
+# ONE MERGE, TWO WRITERS. This sweep and the model reader's land step
+# (news_reader.py --land) both put items into data/news.json, and they put
+# them in the same way, through these three functions: what is stored is
+# never removed, a stored url keeps its first_seen, the 25 newest are kept.
+# STORE is read at call time, so a check can point it at a sandbox.
+def read_store() -> dict:
+    return json.loads(STORE.read_text()) if STORE.exists() else {}
+
+
+def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str) -> dict:
+    """Merge one company's newly read items into `store` (in place) and return
+    its new record: {checked_on: today, state, items}."""
+    cur = store.get(cid) or {"items": []}
+    have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
+    for x in found:
+        k = _norm_url(x["url"])
+        # FIRST_SEEN IS OURS AND NEVER MOVES. Everything else is what
+        # the company's page says, and if we read it better today then
+        # today's reading is the accurate one.
+        #
+        # This used to skip a URL already stored, which protected the
+        # date correctly and the HEADLINE by accident - so a parser fix
+        # could never reach anything already published. CenterEdge kept
+        # "... Joins <company> as COO Media contact: <person> |
+        # <address> | <phone>" on its public page after the trim
+        # that removes exactly that had shipped, because the item was
+        # stored the day before.
+        have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
+    items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
+    store[cid] = {"checked_on": today, "state": state if items or state != "items" else "items",
+                  "items": items}
+    return store[cid]
+
+
+def write_store(store: dict) -> None:
+    STORE.write_text(json.dumps(store, indent=1, sort_keys=True))
 
 
 if __name__ == "__main__":

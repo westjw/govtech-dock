@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Texting vs. Calling: Which Channel Should AI Use to Reach Students?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/texting-vs-calling-ai-student-outreach"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Good AI Governance Looks Like in Student Communication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/ai-governance-in-higher-education"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Text, Chat, or AI Agent? How the Pieces of the Mongoose Platform Work Together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/multi-channel-communication-platform-text-chat-ai-agent"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What Your CRM Can\u2019t Do (And Why Slate Schools Still Need Mongoose)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/slate-crm-two-way-conversations"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What \u201cHuman-in-the-Loop\u201d Actually Looks Like in Student Success (and Why It Matters)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/human-in-the-loop-ai-student-success"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Higher Ed Text Messaging Benchmarks: What 53 Million Messages Reveal About 4-Year College Engagement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/higher-ed-text-messaging-benchmarks-2026"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What 646,000 Conversations Reveal About Community College Student Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/community-college-student-success-2026-benchmark"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "\u201cWe Don\u2019t Have the Capacity for AI\u201d: A Reality for Many Community Colleges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/community-college-retention-strategies-ai"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "AI Agents vs. AI Chatbot for Higher Education: FAQ for Admissions, Student Success, and Advancement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/ai-agents-vs-ai-chatbot-higher-education-faq"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Orientation is the First Retention Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/first-year-experience-orientation"
+  },
+  {
+   "date": "2026-04-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Master Mongoose. Earn Recognition. Drive Results.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/resources/mongoose-academy/"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "the engagement signals that matter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hellomongoose.com/blog/engagement-signals-vs-open-rates"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Mongoose provides an engagement platform used by colleges and universities to reach students through text, chat, and AI agents. The platform connects meaningfully through personalized messaging across multiple channels and sits above an institution's existing CRM. AI Agents handle routine follow-up tasks like applications, enrollment, registration, and advising, escalating to staff when a student needs a human.",
+   "The product serves three main functions within higher education institutions: admissions outreach, student success monitoring, and advancement or donor engagement. For admissions, the platform guides prospective students through stages of the process by answering questions and prompting action. For advancement teams, it supports outreach to alumni and donors to help giving campaigns and donor stewardship at scale."
+  ],
+  "quote": {
+   "text": "The Secure AI Engagement Platform for Education",
+   "url": "https://hellomongoose.com"
+  },
+  "sources": [
+   {
+    "url": "https://hellomongoose.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/case-study/notre-dame-online-enrollment-growth//",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://hellomongoose.com",
+    "https://hellomongoose.com/about-us/"
+   ],
+   [
+    "https://hellomongoose.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

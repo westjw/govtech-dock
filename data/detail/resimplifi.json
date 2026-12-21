@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Resimplifi Report | Issue 10, December 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/resimplifi-report-issue-10-december-2026"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Resimplifi 2026 Product Updates: Our Biggest Releases of the Year",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://resimplifi.com/blog/resimplifi-2026-product-updates"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "AI in Site Selection: Trusted Data Is Not Optional",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/ai-site-selection-trusted-data-is-not-optional"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "AEO for Commercial Real Estate: How Associations Can Help Member Listings Get Leads",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/aeo-commercial-real-estate-associations-member-listings-leads"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "How to Make Sure Tenants Find Your Space: A Guide for Commercial Broker Associations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/how-to-make-sure-tenants-find-your-space-a-guide-for-commercial-broker-associations"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Resimplifi Report | Issue 09, November 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/resimplifi-report-issue-09-november-2026"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Entering a New State Without a Local Network: How Expanding Brands Find Their First Sites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/entering-a-new-state-without-a-local-network-how-expanding-brands-find-their-first-sites"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Resimplifi Report | Issue 08, October 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/resimplifi-report-issue-08-october-2026"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "When Property Data Sources Disagree, What Should a Site Selector Trust?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/when-property-data-sources-disagree-what-should-a-site-selector-trust"
+  },
+  {
+   "date": "2026-10-06",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "What Site Selectors Actually See When They Search Your Market: A Data-Quality Scorecard",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/what-site-selectors-see-data-quality-scorecard"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Resimplifi Report | Issue 07, September 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/resimplifi-report-issue-07-september-2026"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Phantom Listing Problem: How Many \"Available\" Properties on Economic Development Sites Are Already Off the Market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resimplifi.com/blog/the-phantom-listing-problem"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Resimplifi describes its offering as AI-native commercial real estate data and listings. The company states that it combines AI-assisted sourcing with direct human verification to keep listing data current, complete, and ready for integration. Every listing runs through a four-step cycle that the site says averages more than 2,000 new listings every day.",

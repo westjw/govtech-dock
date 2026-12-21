@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Airline Data Inc provides subscription access to U.S. commercial airline data through an online tool called The Hub. The Hub includes O&D survey data with itinerary-level detail on fares, revenues, passengers, connecting points, residents and visitors by carrier. It also offers segment data on passenger counts, seats, load factors and equipment types, real-time schedule data, and airline financial statements filed with the DOT.",
+   "Beyond the core dataset, the company offers recurring Airport Information Reporting Service reports, custom ad hoc reports, a reconciled quarterly database, and fare and connect-point reports for codeshare studies. Support tools include mapping and charting, quick report templates, and account setup assistance alongside one-on-one or group training. The company was founded in 1987 to provide airports, airlines, consultants, and travel-related industries with quality U.S. commercial airline data."
+  ],
+  "quote": {
+   "text": "WE ARE THE HOME OF THE HUB",
+   "url": "https://www.airlinedata.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.airlinedata.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.airlinedata.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.airlinedata.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.airlinedata.com/"
+   ],
+   [
+    "https://www.airlinedata.com/products",
+    "https://www.airlinedata.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

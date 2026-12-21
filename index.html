@@ -16,7 +16,7 @@
      switches to light keeps it (restoreTheme). The browser chrome takes the
      header, which is the same in both themes. -->
 <meta name="theme-color" content="#161B29">
-<title>SLED JOBS — govtech sales roles</title>
+<title>SLED JOBS — jobs at govtech companies</title>
 <!-- The font as a <link>, not an @import inside <style>: an @import is
      discovered only after the whole 80 KB style block parses, and it is
      render-blocking. claim.html already does it this way. -->
@@ -1986,17 +1986,39 @@
      noscript rule hides it under the page write_noscript() adds. -->
 <noscript><style>.boot{display:none}</style></noscript>
 
-<!-- Anyone can propose a company. Nothing here writes to the map: it opens a
-     submission, a bot researches it and opens a pull request, a person merges.
-     The link behind it still works with JavaScript off. -->
+<!-- Anyone can suggest a company. Nothing here writes to the map: it opens a
+     public issue carrying the website only; while the review is switched on
+     (the ANTHROPIC_API_KEY repository secret, and the ADD_COMPANY_REVIEW
+     variable not set to anything but "on") a bot reads the company's own
+     site to check it sells to US state and local government or schools
+     (scripts/sled_review.py) and opens a pull request, for up to
+     sled_review.MAX_PER_DAY of the form's suggestions a day (add-company.yml's
+     gate); otherwise a person looks; a person merges. What the visitor types
+     in the note is kept privately and never handed to the bot
+     (functions/api/submit.js). Every sentence below is what the code does in
+     each state, and a selftest holds them:
+     check_what_people_type_stays_out_of_the_public_repo. The link behind it
+     still works with JavaScript off. -->
 <dialog id="add-dlg" aria-labelledby="add-h" style="border:1px solid var(--line);border-radius:14px;padding:0;
     background:var(--panel);color:var(--ink);max-width:min(520px,92vw);width:100%">
   <form method="dialog" id="add-form" style="padding:22px 24px 20px;margin:0">
     <h2 id="add-h" style="margin:0 0 4px;font-size:19px;letter-spacing:-.02em">Add a company</h2>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--dim);line-height:1.5">
+      Suggest a company we are missing. This is a suggestion, not a claim to
+      own or speak for the company.</p>
     <p style="margin:0 0 16px;font-size:13px;color:var(--dim);line-height:1.5">
-      A govtech company we are missing. A bot reads the site, works out the sector
-      and job board, and opens a pull request. A person reviews it before it
-      appears here, so nothing you send goes live on its own.</p>
+      Of what you send, only the website is made public: it opens an issue on
+      this site's public GitHub repository. Anything after a “?” or “#” in
+      the address is left off. If we already list the company, the issue is
+      closed. If not, a person looks at it, unless the automatic check is
+      switched on and today's 10 checks are not used up: then a bot first
+      reads the company's own site to check that it sells to US state or
+      local government or to schools, and posts what it finds on the issue.
+      The bot proposes an entry only when the site shows that, and closes the
+      issue when the site names only private buyers. Anything else waits for
+      a person, including a company whose site reads as selling only to the
+      federal government or only outside the US. A person merges what passes
+      before it appears here.</p>
 
     <label for="add-url" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">
       Company website</label>
@@ -2006,11 +2028,14 @@
              box-sizing:border-box">
 
     <label for="add-ctx" style="display:block;font-size:12.5px;font-weight:600;margin:14px 0 5px">
-      Anything the bot will get wrong <span style="font-weight:400;color:var(--dim)">(optional)</span></label>
+      A note for the person who reviews it <span style="font-weight:400;color:var(--dim)">(optional, kept private)</span></label>
     <textarea id="add-ctx" rows="3" placeholder="What they actually sell, or where their job board really lives."
       style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
              background:var(--bg);color:var(--ink);font:inherit;font-size:14px;
-             box-sizing:border-box;resize:vertical"></textarea>
+             box-sizing:border-box;resize:vertical" aria-describedby="add-ctx-note"></textarea>
+    <p id="add-ctx-note" style="margin:5px 0 0;font-size:12px;color:var(--dim);line-height:1.45">
+      This is never posted, and the bot does not read it. Only the person who
+      runs SLED JOBS reads it, and it is deleted after 90 days.</p>
 
     <!-- not for people -->
     <input id="add-fax" name="company_fax" tabindex="-1" autocomplete="off"
@@ -2039,6 +2064,36 @@ function openAdd(e){
   d.showModal();
   document.getElementById("add-url").focus();
 }
+/* A SIGNED-OUT SUBMIT KEEPS WHAT WAS TYPED (2026-12-14). The sign-in that
+   sendAdd asks for leaves this page and comes back with ?add=1, which
+   reopened an EMPTY form: the website and the note were gone. Just before
+   that link is followed (keepAddDraft, on its click), what is in the form is
+   kept in THIS TAB's sessionStorage - never localStorage, which would outlive
+   the tab, and never sent anywhere - and the ?add=1 that comes back puts it
+   in once and clears it (takeAddDraft, at boot). Storage refused (a private
+   window, a blocked site, a full quota): the form comes back empty, as it
+   did, and nothing else changes. */
+const ADD_DRAFT="sled-add-draft", ADD_FIELDS=["add-url","add-ctx","add-fax"];
+function keepAddDraft(){
+  try{
+    const d={};
+    for(const id of ADD_FIELDS){ const el=document.getElementById(id); if(el)d[id]=String(el.value||""); }
+    sessionStorage.setItem(ADD_DRAFT,JSON.stringify(d));
+  }catch{}
+}
+function takeAddDraft(){
+  let d=null;
+  try{
+    const s=sessionStorage.getItem(ADD_DRAFT);
+    sessionStorage.removeItem(ADD_DRAFT);   // once: a reload does not bring it back
+    d=JSON.parse(s||"null");
+  }catch{ return; }
+  if(!d||typeof d!=="object")return;
+  for(const id of ADD_FIELDS){
+    const el=document.getElementById(id);
+    if(el&&!el.value&&typeof d[id]==="string")el.value=d[id];
+  }
+}
 async function sendAdd(){
 /* THE FALLBACK LINK HAD NO ELEMENT BEHIND IT. Three places read
    document.getElementById("addco").href and nothing in this file has ever had
@@ -2051,8 +2106,8 @@ async function sendAdd(){
    this is the copy for when it cannot be reached, and it must not be an
    element lookup. Kept in step with functions/api/submit.js by hand: it is
    two constants, and the page has no build step to derive one from the other.
-   NOTE: the repo is private today, so this link only works for the owner
-   until it is flipped public. */
+   The repo is public, so the link works for anyone with a GitHub account,
+   and an issue opened there is public in full (its template says so). */
 const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=add-company.yml";
   const url=document.getElementById("add-url"),
         msg=document.getElementById("add-msg"),
@@ -2075,21 +2130,53 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
     +"connection dropped rather than anything being wrong with what you typed.",
     fallback:ADD_FALLBACK}; }
   go.removeAttribute("aria-disabled"); go.textContent="Submit";
+  /* SIGNED OUT IS A DOOR, NOT A FAILURE (final review, 2026-12-14). Once the
+     boards are open anyone can open this form, but /api/submit keeps its
+     sign-in, so the gate answers 403 {"error":"not_signed_in"} with no
+     message: the dialog printed the bare word and offered the PUBLIC GitHub
+     issue, the one route where the private note is not private. Ask for the
+     sign-in instead, back to this page with ?add=1, which opens this form
+     again; GitHub stays the way round only when the form is not wired up or
+     did not reach us. THE WORD, NOT THE STATUS: the gate's refusal of /api/*
+     is always that JSON, while a 403 whose body is not JSON is somebody
+     else's (a Cloudflare firewall or bot rule), and reading it as "sign in"
+     told a member who IS signed in to sign in, with no way forward. It takes
+     the ordinary path below: the message and the GitHub route. */
+  if(j && j.error==="not_signed_in"){
+    const back=new URL(location.href); back.searchParams.set("add","1");
+    const signin=safeUrl("/signin?to="+encodeURIComponent(back.pathname+back.search));
+    msg.style.color="var(--ink)";
+    msg.innerHTML="Suggestions are sent by signed-in members, so your note stays private. "
+      +`<a href="${esc(signin)}">Sign in (free) to send this privately &rarr;</a>`;
+    // what was typed comes back with the form (keepAddDraft, takeAddDraft)
+    const a=msg.querySelector("a");
+    if(a)for(const t of ["click","auxclick"])a.addEventListener(t,keepAddDraft);
+    return;
+  }
   if(j && j.ok){
     msg.style.color="var(--accent)";
+    /* note_kept false: the issue opened but the store would not take the
+       note (functions/api/submit.js), so the visitor is told, not thanked
+       for words nobody will read. */
     msg.innerHTML="Thank you. It is queued as submission "
-      +(j.number?("#"+esc(j.number)):"")+", and a person reviews it before it appears.";
+      +(j.number?("#"+esc(j.number)):"")+". Nothing appears here until a "
+      +"person merges it."
+      +(j.note_kept===false?" Your note could not be saved, so only the website went through.":"");
     url.value=""; document.getElementById("add-ctx").value="";
     return;
   }
   // Anything else: say what happened and hand over the route that always works.
   const link=(j&&j.fallback)||ADD_FALLBACK;
   msg.style.color="var(--warn,#c9822b)";
+  /* THE OTHER DOOR IS PUBLIC IN FULL, and the visitor is told before they
+     use it: on GitHub everything typed into the issue can be read by anyone,
+     and the automatic check does not run on it (add-company.yml's gate). */
   msg.innerHTML=(j&&j.error&&j.error!=="not_configured"
       ? esc(j.message||j.error)+" "
       : "The form is not wired up on this deployment yet. ")
     +`<a href="${esc(safeUrl(link)||ADD_FALLBACK)}" target="_blank"
-        rel="noopener">Submit it on GitHub instead &rarr;</a>`;
+        rel="noopener">Submit it on GitHub instead &rarr;</a>`
+    +" There, everything you type is public, and a person looks at it.";
 }
 </script>
 
@@ -2188,8 +2275,8 @@ document.addEventListener("error",logoEvent,true);
 /* "How listings get here" is in the deck's header for a reason: this board's
    whole claim is that it says where a number came from, and a stranger has
    nowhere to check that unless it is one click from the top of every page. */
-const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferences","Conferences"],["saved","Saved"],
-  ["intel","Market intel"]];
+/* Market intel is gone (owner, 2026-12-15: "kill market intel entirely"). */
+const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferences","Conferences"],["saved","Saved"]];
 /* "How listings get here" is NOT in the nav any more - the owner asked for it
    out, it was the seventh item and the longest label in a row that has to fit
    on a phone.
@@ -2202,9 +2289,14 @@ const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferen
    admits the board is incomplete. It stays one link away, from the sentence
    on the jobs page that raises the question, rather than one tab away from
    everybody. */
-const FAM={gtm:"GTM",cs:"Customer Success",ops:"Ops / RevOps",engineering:"Engineering",
-  product:"Product & Design",data:"Data & Research",policy:"Policy & Gov Affairs",
-  ga:"G&A",exec:"Executive",field:"Field & implementation",other:"Unclassified"};
+/* THE ROLE FILTER'S PLAIN WORDS, in its order: scripts/roles.py ROLE_LABEL,
+   which selftest::check_role_labels holds this to (2026-12-08, when the board
+   opened on every SLED role). The ids are the board's and never change. */
+const FAM={gtm:"Sales & marketing",engineering:"Engineering",product:"Product & design",
+  data:"Data & AI",cs:"Customer success & support",field:"Field & implementation",
+  ops:"Operations",ga:"Finance, HR, legal & admin",exec:"Executives",
+  policy:"Policy & government affairs",other:"Other"};
+const FAM_ORDER=f=>{const i=Object.keys(FAM).indexOf(f);return i<0?99:i};
 /* Search that reads for MEANING, not for characters.
    "AE in dc" matched nothing when the test was "does this string appear",
    because no posting anywhere contains the letters AE - they say Account
@@ -2228,20 +2320,37 @@ const PLACE={nyc:["new york","ny"],"new york city":["new york","ny"],
   nola:["new orleans","la"],"twin cities":["minneapolis","mn"]};
 /* Each entry: the phrases people type, and the FACT they mean. Multi-word
    phrases are matched before single words so "in person" is not read as
-   "person". */
+   "person".
+   A WORD THAT NAMES A JOB, NOT A FAMILY, IS TEXT (2026-12-08, when the board
+   opened on every SLED role). "engineer" filed the query under the
+   engineering family, so a sales engineer, a data engineer and a support
+   engineer were not found by the word in their own titles; it now matches
+   the title wherever the classifier filed it. "account manager" sent the
+   query to customer success, where the classifier files almost none of
+   them; it is the phrase in the title now (`text`, one substring).
+   "business development" is the family and the phrase (2026-12-08 review):
+   it was junior, so the Business Development Managers, Directors and
+   Executives were hidden by their own title; the family alone would be every
+   sales & marketing role. Only the rep (sdr, bdr) is junior. "product
+   manager" is the phrase in the title, for the engineer's reason: 7 of the
+   43 who say it are filed outside product. */
 const CONCEPTS=[
   {say:["account executive","ae","aes","seller","sellers","sales rep",
         "salesperson","quota carrying","quota-carrying","closer"],
    is:{family:"gtm",quota:true}},
-  {say:["sdr","bdr","business development rep","business development"],
+  {say:["sdr","bdr","business development rep"],
    is:{family:"gtm",seniority:"junior"}},
+  {say:["business development representative"],
+   is:{family:"gtm",seniority:"junior",text:"representative"}},
+  {say:["business development"],is:{family:"gtm",text:"business development"}},
   {say:["sales engineer","solutions engineer","sales engineering"],
    is:{family:"gtm"}},
   {say:["sales","selling","gtm","go to market","revenue"],is:{family:"gtm"}},
-  {say:["customer success","csm","account manager","renewals"],is:{family:"cs"}},
-  {say:["engineer","engineering","developer","software engineer","swe"],
-   is:{family:"engineering"}},
-  {say:["product manager","product management","pm","design","designer"],
+  {say:["customer success","csm","renewals"],is:{family:"cs"}},
+  {say:["account manager","account managers"],is:{text:"account manager"}},
+  {say:["software engineer","swe"],is:{text:"software engineer"}},
+  {say:["product manager","product managers"],is:{text:"product manager"}},
+  {say:["product management","pm","design","designer"],
    is:{family:"product"}},
   {say:["marketing","demand gen","growth"],is:{family:"gtm"}},
   {say:["implementation","professional services","field"],is:{family:"field"}},
@@ -2258,6 +2367,7 @@ const CONCEPTS=[
 function parseQuery(q){
   let t=" "+(q||"").toLowerCase().replace(/[.,]/g," ")+" ";
   const want={terms:[],family:null,seniority:null,mode:null,quota:false};
+  const texts=[];
   // longest phrases first, so "business development rep" beats "development"
   const phrases=[];
   CONCEPTS.forEach(c=>c.say.forEach(sy=>phrases.push([sy,c.is])));
@@ -2270,13 +2380,38 @@ function parseQuery(q){
       if(is.seniority&&!want.seniority)want.seniority=is.seniority;
       if(is.mode&&!want.mode)want.mode=is.mode;
       if(is.quota)want.quota=true;
+      if(is.text)texts.push([is.text]);
     }
   });
   Object.keys(PLACE).filter(k=>k.includes(" ")).forEach(k=>{
     if(t.includes(k))t=t.replace(k," "+PLACE[k].join(" ")+" ")});
-  want.terms=t.split(/[\s,]+/).filter(Boolean).filter(w=>!STOP.has(w))
-    .map(w=>PLACE[w]||[w]);
+  want.terms=texts.concat(t.split(/[\s,]+/).filter(Boolean).filter(w=>!STOP.has(w))
+    .map(w=>PLACE[w]||[w]));
   return want;
+}
+/* ONE TERM AGAINST THE SEARCHABLE TEXT. A short word starts a word: "it"
+   was a substring of every "city" and "united", "ai" of every "maintenance"
+   and "retail", "gis" of "logistics", so a search for IT roles matched the
+   board. Three letters match only at the START of a word, one or two only
+   as a whole word (a plural s allowed); longer words are a plain substring,
+   as they always were.
+   THE START, NOT THE WHOLE WORD (2026-12-08 review): a whole word kept "it"
+   out of "city" and also took every short stem people type away - "rep"
+   found 7 openings and lost every Sales Development Representative, "dev",
+   "dir", "eng" and "fin" found none. A word start keeps both: "rep" finds
+   Representative, "gov" Government, and "it" still never finds "city".
+   TWO LETTERS STAY A WHOLE WORD (2026-12-08 review, second round): a state
+   code is two letters, typed ("account executive ma") or put there by PLACE
+   ("bos" is boston or ma), and as a word start "ma" found every manager and
+   marketer: "ae in bos" went from 21 openings, all in Massachusetts, to 255.
+   No two-letter stem is worth that; "it" and "ai" are words of their own. */
+const SHORT_TERM=new Map();
+function termHit(w,hay){
+  if(w.length>3||/\s/.test(w))return hay.includes(w);
+  let re=SHORT_TERM.get(w);
+  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&")
+    +(w.length<3?"s?(?![a-z0-9])":""));SHORT_TERM.set(w,re);}
+  return re.test(hay);
 }
 const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);
 /* every (sector, sub-sector) a company is filed under: its own and each `also` */
@@ -2672,8 +2807,26 @@ const ATSHOW={
     what:"A hosted career site; the posting page carries the whole ad and the form.", do:""},
   comeet:{n:"Comeet",
     what:"Hosted careers pages (Comeet, now Spark Hire Recruit); apply on the posting.", do:""},
+  trakstar:{n:"Trakstar Hire",
+    what:"Trakstar Hire's own job page on hire.trakstar.com; it carries the whole ad, and the application form is on the same page.", do:""},
   jobvite:{n:"Jobvite",
     what:"A hosted career site; the posting page carries the whole ad and the form.", do:""},
+  jobvitefeed:{n:"Jobvite",
+    what:"Jobvite's own job page on app.jobvite.com; it carries the whole ad, and its Apply opens Jobvite's form.", do:""},
+  trinethire:{n:"TriNet Hire",
+    what:"TriNet Hire's own job page on app.trinethire.com; it carries the whole ad, and the application form is on the same page.", do:""},
+  jobscore:{n:"JobScore",
+    what:"JobScore's hosted job page on careers.jobscore.com; it carries the whole ad, and its Apply opens JobScore's form.", do:""},
+  clearcompany:{n:"ClearCompany",
+    what:"The employer's ClearCompany career site on apply.clearcompany.com; the posting page carries the whole ad, and its Apply opens ClearCompany's form.", do:""},
+  phenom:{n:"Phenom",
+    what:"The employer's own careers site, run on Phenom; the posting page carries the whole ad, and its Apply can hand you on to the system behind the site (a Workday, Greenhouse or Ashby form, or another).", do:""},
+  eightfold:{n:"Eightfold",
+    what:"The employer's Eightfold career site; the posting page carries the whole ad, and its Apply opens Eightfold's form.", do:""},
+  amazonjobs:{n:"Amazon Jobs",
+    what:"Amazon's own careers site, amazon.jobs, which lists every Amazon business; the posting page carries the whole ad, and its Apply opens an Amazon account form.", do:""},
+  ibmcareers:{n:"IBM careers",
+    what:"IBM's own careers search, on ibm.com; each posting opens on careers.ibm.com.", do:""},
   successfactors:{n:"SAP SuccessFactors",
     what:"An enterprise system's careers site, on the employer's own domain: an account, then forms of structured fields.",
     do:"Fill every field it offers. Blank fields are how you fail its filters."},
@@ -2816,14 +2969,83 @@ function noBoardText(o){
    empty; this board leaves part of it out and says how much and why. Same
    sentence as build_site.scope_note(). Granicus (2 federal, 52 off-topic) and
    OpenGov (71) printed "it is empty right now" over boards full of jobs. */
+/* What a careers page the page reader read as listing nothing says, or "".
+   The page lists no roles; that is all we know, and it is dated. NEVER "not
+   hiring": a company hires in places its careers page does not show. Same
+   sentence as build_site.none_listed(), and selftest holds the two. */
+function noneListed(o){
+  const r=o.page_read;
+  if(!r||r.kind!=="none_posted")return "";
+  return "No roles listed on their careers page"+(r.on?" (read "+r.on+")":"")+".";
+}
+/* WHY A ROLE THAT WAITS IS NOT LISTED where no nightly read reaches it (build_
+   board.no_read_why, 2026-12-08): the clause after "N roles are not listed:",
+   for one role and for more; build_site.NOT_LISTED is the same words, in the
+   same order. */
+const NOT_LISTED={
+  b2b:Array(2).fill("they also sell to businesses, and this board lists only their roles tied to state and local government"),
+  marker:["its title names work outside state and local government","their titles name work outside state and local government"],
+  abroad:["it is placed outside the US, where we do not read a role to see whether it is tied to state and local government",
+          "they are placed outside the US, where we do not read a role to see whether it is tied to state and local government"],
+  unknown:Array(2).fill("we could not work out who buys from them")};
+/* [how many of a company's waiting roles a nightly read reaches, [[why, how
+   many]] of the rest]: unread_waiting and unlisted (build_board.mark_waiting),
+   the rest never more than what waits. build_site.waiting_split is the same. */
+function waitingSplit(o){
+  let left=o.unread_waiting||0;
+  const u=o.unlisted&&typeof o.unlisted==="object"?o.unlisted:{}, rest=[];
+  for(const why of Object.keys(NOT_LISTED)){
+    const k=Math.min(parseInt(u[why],10)||0,left);
+    if(k>0){rest.push([why,k]);left-=k;}
+  }
+  return [left,rest];
+}
 function scopeNote(o){
+  // by case (2026-12-08): a role no nightly read reaches (unlisted) is said
+  // to be not listed, and why, and promised no read
+  const [wait,rest]=waitingSplit(o);
   const fed=o.federal_dropped||0, off=o.offtopic_dropped||0;
-  if(!fed&&!off)return "";
-  // what the filter did, not where the board's scope ends (see build_site)
+  // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
+  const giants=Object.entries(o.on_giants_board||{}).filter(e=>e[1])
+    .sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  if(!fed&&!off&&!giants.length)return "";
+  // what the filter did, not where the board's scope ends (see build_site);
+  // the roles that wait are inside offtopic_dropped, and said apart from it
   const bits=[];
-  if(off)bits.push(`${off} posting${off===1?"":"s"} our public-sector title filter does not keep`);
+  if(off)bits.push(`${off} posting${off===1?"":"s"} ${wait?"that wait or that ":""}our public-sector title filter does not keep`);
   if(fed)bits.push(`${fed} federal posting${fed===1?"":"s"}, which belong${fed===1?"s":""} on a federal board`);
-  return "Of what their board lists, this board leaves out "+bits.join(" and ")+".";
+  return (bits.length?"Of what their board lists, this board leaves out "+bits.join(" and ")+".":"")
+    +giants.map(([name,n],i)=>`${bits.length||i?" ":""}Their board lists ${n} posting${n===1?"":"s"} from ${name}'s own job board, which we read under ${name}.`).join("")
+    +(wait?` ${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"")
+    +rest.map(([why,k],i)=>` ${k} ${i||wait?"other role"+(k===1?"":"s"):"of their roles"} ${k===1?"is":"are"} not listed: ${NOT_LISTED[why][k===1?0:1]}.`).join("");
+}
+/* Why a company shows no roles when its roles wait or are not listed, for
+   emptyJobs' "because ...", by the same cases as scopeNote (2026-12-08), the
+   reason first: the roles a nightly read reaches wait to be read; the rest
+   are promised no read. */
+const NOT_LISTED_BECAUSE={
+  b2b:(n,who,one)=>`they also sell to businesses and this board lists only their roles tied to state and local government, so ${n} ${who} ${one?"is":"are"} not listed`,
+  marker:(n,who,one)=>`${n} ${who} ${one?"carries a title":"carry titles"} naming work outside state and local government, so ${one?"it is":"they are"} not listed`,
+  abroad:(n,who,one)=>`${n} ${who} ${one?"is":"are"} placed outside the US, where we do not read a role to see whether it is tied to state and local government, so ${one?"it is":"they are"} not listed`,
+  unknown:(n,who,one)=>`we could not work out who buys from them, so ${n} ${who} ${one?"is":"are"} not listed`};
+function waitingWhy(o){
+  const [wait,rest]=waitingSplit(o);
+  const parts=wait?[`${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well`]:[];
+  rest.forEach(([why,k])=>parts.push(NOT_LISTED_BECAUSE[why](k,parts.length?"other role"+(k===1?"":"s"):"of their roles",k===1)));
+  return parts.length>1?parts.slice(0,-1).join("; ")+"; and "+parts[parts.length-1]:(parts[0]||"");
+}
+/* The company card's corner for a company with nothing open whose roles wait:
+   "N waiting" for the roles a nightly read reaches, "N not listed" where none
+   of them is (2026-12-08). */
+/* The card's corner for a company whose only postings are a listed giant's,
+   read on the giant's own board (on_giants_board, 2026-12-08), or "". */
+function giantsCorner(o){
+  const g=Object.entries(o.on_giants_board||{}).filter(e=>e[1]).map(e=>e[0]).sort();
+  return g.length?"on "+g.join(" and ")+"'s board":"";
+}
+function waitingCorner(o){
+  const w=waitingSplit(o)[0];
+  return w?w.toLocaleString()+" waiting":(o.unread_waiting||0).toLocaleString()+" not listed";
 }
 /* The figure as printed: a number, or a dash when nobody could count. Roles
    captured by hand are a floor and still print. */
@@ -2836,9 +3058,9 @@ function noBoardNote(o){
   /* A board we HAVE and could not read this run is not a board we never found,
      and until now only the second case said anything. The first showed a bare
      zero: 64 companies on this build, 524 postings between them, every one of
-     their pages reading "0 open roles" with nothing to say otherwise. Market
-     Intel discloses the count in a sentence at the bottom of a different tab,
-     which is not where somebody decides whether to apply.
+     their pages reading "0 open roles" with nothing to say otherwise. A count
+     in a sentence at the bottom of a different tab (the old Market intel tab)
+     is not where somebody decides whether to apply.
 
      This is the same rule the rest of the board runs on. A page scan never
      proves absence; neither does a failed fetch. */
@@ -3104,7 +3326,12 @@ function roleView(id){
           company overall is mixed" stood over a company page that refuses to
           read a hiring phase from 52 days of record, and over boards nobody
           could read ("too few openings to read") (launch audit 2) */""}
+    ${/* the phase reads their WHOLE board, the roles that wait or are not
+          listed here too (build_board.mark_waiting, 2026-12-08), so it says so
+          where some are not listed: "5 roles open, all sellers" beside
+          "building" is not a contradiction once the sentence says why */""}
     ${o.phase&&boardState(o)==="read"?`<div class="kv">Their open roles read as <strong>${esc(o.phase)}</strong>${
+      o.phase_unlisted?", counting their roles not listed here":""}${
       o.open_roles?` — ${o.open_roles} role${o.open_roles===1?"":"s"} open, ${o.quota_roles||0} carrying a number`:""}.</div>`:""}
     ${/* BRIEFER HERE THAN ON THE COMPANY CARD, and expandable. A role card is
           read to answer "is this job worth my afternoon", and five paragraphs
@@ -3271,9 +3498,11 @@ function logoImg(cid){
    Nothing re-reads it nightly; a person may re-read the page it came from,
    which the company's checked_by_hand records - and then "not re-checked
    since" is false (fourth review, 2026-10-08). `short` is the card's form.
-   A capture stamps checked_by_hand itself, so only a LATER date is a re-read. */
+   A capture stamps checked_by_hand itself, so only a LATER date is a re-read.
+   The day it was found is found_on (2026-12-08): first_seen is the night the
+   board first listed it, which can be the next one. */
 function byHandText(p,o,short){
-  const seen=p&&p.first_seen, again=o&&o.checked_by_hand;
+  const seen=p&&(p.found_on||p.first_seen), again=o&&o.checked_by_hand;
   const reread=!!(again&&seen&&again>seen), empty=reread&&!!o.checked_empty;
   /* A re-read is a fact about the PAGE, not this posting: it is said as
      "page read again", and when that read found the page empty - the Scrub
@@ -3546,8 +3775,10 @@ function paySetAsideText(t){
 
 function jobs(){
   if(ROLE){roleView(ROLE);return}
-  const fams=[...new Set(D.postings.map(p=>p.family))].sort((a,b)=>(FAM[a]||a).localeCompare(FAM[b]||b));
-  const secs=[...new Set(D.postings.map(p=>p.sector))].sort();
+  const fams=[...new Set(D.postings.map(p=>p.family))].sort((a,b)=>FAM_ORDER(a)-FAM_ORDER(b)||String(a).localeCompare(String(b)));
+  // every group a role is filed under, not its main one alone: a group
+  // reached only through an extra filing would have no option to pick
+  const secs=[...new Set(D.postings.flatMap(p=>coFilings(p).map(f=>f.sector)))].sort();
   const states=[...new Set(D.postings.flatMap(p=>p.states||[]))].sort();
   const regions=[...new Set(D.postings.map(p=>p.region).filter(Boolean))].sort();
   const offStates=[...new Set(D.postings.map(p=>p.office&&p.office.state).filter(Boolean))].sort();
@@ -3711,14 +3942,14 @@ function jobs(){
          address. "First seen", not "Posted": the age select counts from the
          night this board first saw a role, and both dates keep their labels. -->
     <div class="jrow">
-      <button class="jtog" type="button" id="j-quota-pill" aria-pressed="true"
+      <button class="jtog" type="button" id="j-quota-pill" aria-pressed="false"
         data-click="toggleQuota"
-        title="only roles that carry a sales number"><svg class="jtog-ck" viewBox="0 0 24 24"
-        aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="v on"
+        title="only sales roles that carry a number"><svg class="jtog-ck" viewBox="0 0 24 24"
+        aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="v"
         id="j-quota-v">Quota-carrying only</span></button>
       ${ages.length?`
       <label class="jsel">First seen
-      <select id="j-since" aria-label="First seen: how recently this board first saw the role">
+      <select id="j-since" aria-label="First seen: how recently this board first listed the role">
         <option value="">Any age</option>
         ${ages.map(o=>`<option value="${esc(o.v)}">${esc(o.label)}</option>`).join("")}
       </select></label>`:""}
@@ -3753,7 +3984,7 @@ function jobs(){
          offers a source that actually splits the board, and every posting on
          this build came from an ATS. It comes back on its own. -->
     <div class="bar" id="j-bar" style="display:none">
-      <select id="j-fam" aria-label="Role family"><option value="">All role families</option>
+      <select id="j-fam" aria-label="Role"><option value="">Any kind of role</option>
         ${fams.map(f=>`<option value="${esc(f)}">${esc(FAM[f]||f)}</option>`).join("")}</select>
       <select id="j-sec" aria-label="Sector"><option value="">All sectors</option>
         ${secs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
@@ -3807,7 +4038,7 @@ function jobs(){
         duplicated: two places showing the same count is two places to drift. */""}
 
   <div class="fchips" id="j-chips"></div>
-  <div class="rhead"><h2 id="j-h">All quota-carrying roles</h2>
+  <div class="rhead"><h2 id="j-h">All SLED roles</h2>
     <div class="n" id="j-n" role="status"></div>
     <button class="applybtn" type="button" id="j-savesearch"
       data-click="saveSearch">save this search</button></div>
@@ -3818,7 +4049,7 @@ function jobs(){
   <p class="foot">Level is inferred from the title: the years a role actually asks for
     live in the description, which is not fetched. &ldquo;Not stated&rdquo; means the
     posting did not say where, not that it is remote.
-    <strong>First seen is when this board first read the posting, not when the employer
+    <strong>First seen is when this board first listed the posting, not when the employer
     posted it</strong> &mdash; where their own board publishes a posting date, it is shown
     underneath as &ldquo;posted&rdquo;, and where it does not there is nothing there${D.postings.length?` &mdash; this board&rsquo;s own history starts
     ${esc(D.postings.reduce((m,p)=>p.first_seen&&(!m||p.first_seen<m)?p.first_seen:m,""))},
@@ -4008,7 +4239,10 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
      digit, and the website host is matched too: citydetect -> citydetect.com. */
   const squash=t=>(t||"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const needle=squash(q);
-  if(needle.length>=3){
+  /* Not when the words found roles behind the Quota-carrying pill: then the
+     search was about those roles, and "swe" naming GIS WebTech (2026-12-08
+     review) hid the 70 software engineers the offer below shows. */
+  if(needle.length>=3&&!(quotaOnly&&noQuota)){
     /* THE TLD STAYS ON. Stripping it looked tidier and broke the commonest
        way a reader pastes a company: "citydetect.com" squashes to
        "citydetectcom", and a host trimmed to "citydetect" cannot contain it.
@@ -4028,6 +4262,10 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
         : o.unreadable ? `their board would not read on the last run (${esc(o.unreadable)})`
         : o.enumerable===false ? "their board is live but its roles cannot be read automatically"
         : o.scan_lead ? "a sales title appears in the text of their careers page, but no posting loaded for our reader"
+        : o.unread_waiting ? waitingWhy(o)
+        // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
+        : Object.keys(o.on_giants_board||{}).length ? Object.entries(o.on_giants_board).sort()
+            .map(([g,n])=>`their board lists ${n} posting${n===1?"":"s"} from ${esc(g)}'s own job board, which we read under ${esc(g)}`).join(", and ")
         : "they have nothing open that we can see";
       return `<div class="empty">${GHOST}We track <strong>${esc(o.name)}</strong> and
         show no roles for them, because ${why}.<br>
@@ -4045,11 +4283,21 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
       ${setAside.total.toLocaleString()} match everything else you set but cannot be
       compared to it — ${paySetAsideText(setAside)}.<br>
       <span class="payall" tabindex="0" role="button">Show those ${setAside.total.toLocaleString()} anyway &rarr;</span></div>`;
-  if(quotaOnly&&fam&&fam!=="gtm"&&noQuota)
-    return `<div class="empty">${GHOST}No <strong>${esc(FAM[fam]||fam)}</strong> roles carry a
-      quota, which is expected: quota-carrying means a sales number.<br>
+  /* THE PILL, WHATEVER THE ROLE SELECT SAYS (2026-12-08 review). The offer
+     waited for a Role filter, so a job word typed under the pill ("software
+     engineer", "developer": title text since the board opened on every SLED
+     role, not a family the pill releases itself for) read "nothing matches"
+     over 70 such roles. Any search the pill alone empties says so. */
+  if(quotaOnly&&noQuota){
+    const fn=fam&&fam!=="gtm"?esc(FAM[fam]||fam):"";
+    return `<div class="empty">${GHOST}${fn?`No <strong>${fn}</strong> roles carry a
+      quota, which is expected: quota-carrying means a sales number.`
+      :`None of the roles that match carry a quota.`}<br>
       <span id="j-relax" tabindex="0" role="button" style="color:var(--accent-text);cursor:pointer;font-weight:600">
-        Show all ${noQuota.toLocaleString()} ${esc(FAM[fam]||fam)} roles instead &rarr;</span></div>`;
+        ${fn?`Show all ${noQuota.toLocaleString()} ${fn} roles instead`
+          :`${noQuota.toLocaleString()} role${noQuota===1?" matches":"s match"} without
+        Quota-carrying only: show ${noQuota===1?"it":"them"}`} &rarr;</span></div>`;
+  }
   if(where&&noWhere)
     return `<div class="empty">${GHOST}Nothing matches that work mode. ${noWhere.toLocaleString()}
       role${noWhere===1?"":"s"} match everything else you have set.</div>`;
@@ -4079,6 +4327,26 @@ const URLKEYS={q:"j-q",fam:"j-fam",sec:"j-sec",st:"j-state",off:"j-office",
    link they sit on has to carry them, or the list it opens holds another
    number. */
 const COKEYS={csec:"c-sec",ccat:"c-cat",cph:"c-phase",crd:"c-reads"};
+/* AN OLD GROUP NAME OPENS THE GROUP IT BECAME (2026-12-15, the regroup: "old
+   links redirected"). A link mailed, bookmarked or saved before a sector or
+   sub-sector was renamed still names it; board.json `renamed` (schema.json's
+   map, scripts/group_names.py) says what it is called now. A split or removed
+   sub-sector became its whole sector, so its link opens wider rather than on
+   one child picked for it. One lookup, never a loop: the map has no chains.
+   A sub-sector named without its sector is resolved only when it is no
+   longer live anywhere and every old pair it could be agrees. */
+function oldGroup(sec,cat){
+  const R=(D&&D.renamed)||{}, own=k=>Object.prototype.hasOwnProperty.call(R,k)&&typeof R[k]==="string";
+  const cut=t=>{const i=t.indexOf(" / ");return i<0?[t,""]:[t.slice(0,i),t.slice(i+3)]};
+  sec=sec||""; cat=cat||"";
+  if(sec&&cat&&own(sec+" / "+cat))return cut(R[sec+" / "+cat]);
+  if(sec&&own(sec))return [cut(R[sec])[0],cat];
+  if(!sec&&cat&&!(D&&D.organizations||[]).some(o=>coFilings(o).some(f=>f.category===cat))){
+    const to=[...new Set(Object.keys(R).filter(k=>own(k)&&k.endsWith(" / "+cat)).map(k=>R[k]))];
+    if(to.length===1)return cut(to[0]);
+  }
+  return [sec,cat];
+}
 /* WHICH TAB AN ADDRESS MEANS, and it is not always written down.
 
    writeUrl omits `tab` on the job board, because jobs is the tab a filter
@@ -4094,9 +4362,10 @@ const COKEYS={csec:"c-sec",ccat:"c-cat",cph:"c-phase",crd:"c-reads"};
    copies of this rule is how it came to be true in one of them. */
 function tabFromUrl(u,fallback){
   if(!u)return fallback;
-  // "market" is what the sitemap and the head tags called the intel tab
-  // until 2026-10-07; a link already made with it opens the tab it meant
-  if(u.get("tab"))return u.get("tab")==="market"?"intel":u.get("tab");
+  // "intel" (and "market", its name until 2026-10-07) was the Market intel
+  // tab, taken out 2026-12-15 on the owner's word; a link already made with
+  // either opens the front page rather than a blank view
+  if(u.get("tab"))return /^(intel|market)$/.test(u.get("tab"))?"home":u.get("tab");
   if(u.get("role"))return "jobs";
   if(u.get("co"))return "companies";
   // a conference panel sits on the conferences tab; Back onto ?e= drew it
@@ -4104,7 +4373,7 @@ function tabFromUrl(u,fallback){
   if(u.get("e"))return "conferences";
   if(Object.keys(COKEYS).some(k=>u.has(k))||u.has("call")||u.has("chire"))return "companies";
   if(Object.keys(URLKEYS).some(k=>u.has(k))
-     ||["any","where","paynone","p","near","mi"].some(k=>u.has(k)))return "jobs";
+     ||["quota","any","where","paynone","p","near","mi"].some(k=>u.has(k)))return "jobs";
   return fallback;
 }
 let URL_LOADING=false;
@@ -4152,7 +4421,9 @@ function writeUrl(push){
   if(URL_LOADING||ROLE||CO)return;
   const u=new URLSearchParams(location.search);
   Object.keys(URLKEYS).forEach(k=>u.delete(k));
-  ["tab","any","where","paynone","p","co","role","e","call","chire","near","mi",...Object.keys(COKEYS)]
+  // `any` is written only beside a digest's window since 2026-12-08, and is
+  // always deleted, so a legacy ?any=1 elsewhere leaves on the first draw
+  ["tab","quota","any","where","paynone","p","co","role","e","call","chire","near","mi",...Object.keys(COKEYS)]
     .forEach(k=>u.delete(k));
   if(tab!=="jobs")u.set("tab",tab);
   if(tab==="companies"){
@@ -4174,8 +4445,16 @@ function writeUrl(push){
   // it had no address: the first redraw erased a digest's us= and a copied
   // link reopened on the United States.
   if($("#j-us")?.value==="")u.set("us","");
+  /* THE BOARD OPENS ON EVERY SLED ROLE (owner, 2026-12-08), so the address
+     records the other choice, the way chire=1 does for the companies list:
+     quota=1 while the Quota-carrying pill is on, nothing while it is off.
+     Until that day the pill was on by default and any=1 recorded it off. */
   const quota=$("#j-quota-pill");
-  if(quota&&quota.getAttribute("aria-pressed")!=="true")u.set("any","1");
+  if(quota&&quota.getAttribute("aria-pressed")==="true")u.set("quota","1");
+  /* A digest's window (from=) with the pill off keeps any=1: applyUrl reads
+     a window link with neither key as an old quota-only email's, so a reload
+     of this address would turn the pill back on (review of 2026-12-08). */
+  else if(u.has("from"))u.set("any","1");
   const where=$("#j-where")?.querySelector('[aria-pressed="true"]');
   if(where&&where.dataset.v)u.set("where",where.dataset.v);
   /* NEAR A CITY IS A FILTER, so the address carries it and "Copy link to this
@@ -4232,7 +4511,8 @@ function applyUrl(u){
   PAGE=Math.max(1,parseInt(u.get("p")||"1",10)||1);
   Object.entries(URLKEYS).forEach(([k,id])=>{
     if(!u.has(k))return;
-    const want=u.get(k);
+    // a sector renamed since the link was made opens what it became (oldGroup)
+    const want=k==="sec"?oldGroup(u.get(k),"")[0]:u.get(k);
     const el=$("#"+id);
     /* A control that was never RENDERED is the same failure as a <select>
        with no matching option, and until source became computed it could not
@@ -4249,10 +4529,20 @@ function applyUrl(u){
       DROPPED_FILTERS.push({key:k,want});
     }
   });
-  if(u.has("any")){
+  /* ?quota=1 turns the Quota-carrying pill on. A legacy ?any=1, the address
+     the pill wrote while it was on by default, asked for every role type:
+     that is the board's default now, so it is accepted and changes nothing
+     (writeUrl drops it on the next draw).
+     A MAILED LINK KEEPS MEANING WHAT IT MEANT (review of 2026-12-08). Only a
+     digest's "and N more" link carries its window (from=), and until
+     2026-12-08 a quota-only digest's carried neither key, while every
+     all-roles one carried any=1 (and still does). So a window link with
+     neither key is an old quota-only email's and opens with the pill on.
+     A search saved from a window keeps its any=1 (migrateQs). */
+  if(u.has("quota")||(u.has("from")&&!u.has("any"))){
     const pill=$("#j-quota-pill");
-    if(pill){pill.setAttribute("aria-pressed","false");
-      const v=$("#j-quota-v"); if(v){v.textContent="Quota-carrying only";v.className="v";}}
+    if(pill){pill.setAttribute("aria-pressed","true");
+      const v=$("#j-quota-v"); if(v){v.textContent="Quota-carrying only";v.className="v on";}}
   }
   if(u.has("where")){
     const seg=$("#j-where");
@@ -4380,9 +4670,94 @@ const SEARCH_KEY="solesource.searches.v1";
    an entry whose `qs` is not a bare "?a=b" is dropped rather than rendered.
    That is what keeps `javascript:` out of a link built from it. */
 function okQs(q){return typeof q==="string"&&/^\?[\w=&%.,+~:\/-]*$/.test(q)}
+/* A SAVED SEARCH KEEPS MEANING WHAT IT MEANT WHEN IT WAS SAVED. Until
+   2026-12-08 the board opened on quota-carrying roles and ?any=1 recorded the
+   pill switched off; since then it opens on every SLED role and ?quota=1
+   records the pill switched on. So a search saved before that day says the
+   opposite thing under the new reading, and each one is rewritten ONCE:
+   no `any` -> quota=1 added (it was a quota-carrying search), `any` -> dropped
+   (it was every role, the default now), except beside a digest's window
+   (from=): applyUrl reads a window with neither key as an old quota-only
+   email's, so there any=1 is kept, where writeUrl still writes it (review of
+   2026-12-08: a saved "customer success" window opened nothing). quota=1 goes where writeUrl writes
+   it, before where/near/mi/paynone, so the rewritten string is the address
+   the board settles on and currentSavedSearch still matches it.
+   The marker is on each record (v:2), not one flag for the whole store,
+   because records arrive after the first pass: a copy set aside under
+   another account comes back on sign-in, and a tab still running the old
+   page can save one. A record carrying v:2 is never touched, and a search
+   saved after the flip is written with it. */
+const SEARCH_V=2;
+function migrateQs(qs){
+  const parts=qs.slice(1).split("&").filter(Boolean);
+  const key=s=>s.split("=")[0];
+  let out;
+  if(parts.some(s=>key(s)==="any"))
+    out=parts.some(s=>key(s)==="from")?parts:parts.filter(s=>key(s)!=="any");
+  else if(parts.some(s=>key(s)==="quota"))out=parts;
+  else{
+    out=parts.slice();
+    const i=out.findIndex(s=>["where","near","mi","paynone"].includes(key(s)));
+    if(i<0)out.push("quota=1"); else out.splice(i,0,"quota=1");
+  }
+  return out.length?"?"+out.join("&"):"?tab=jobs";
+}
 function searchesAll(){
-  try{const v=JSON.parse(localStorage.getItem(SEARCH_KEY)||"[]");
-      return Array.isArray(v)?v.filter(x=>x&&okQs(x.qs)):[]}catch{return []}
+  let v;
+  try{v=JSON.parse(localStorage.getItem(SEARCH_KEY)||"[]")}catch{return []}
+  if(!Array.isArray(v))return [];
+  v=v.filter(x=>x&&okQs(x.qs));
+  if(v.some(x=>x.v!==SEARCH_V)){
+    const seen=new Set();
+    v=v.map(x=>x.v===SEARCH_V?x:{...x,qs:migrateQs(x.qs),v:SEARCH_V})
+       .filter(x=>okQs(x.qs)&&!seen.has(x.qs)&&seen.add(x.qs));
+    // a refused write leaves the store as it was, so the next read rewrites
+    // the same records the same way: never twice
+    writeSearches(v);
+  }
+  const moved=searchesRenamed(v);
+  if(moved){v=moved;writeSearches(v);}
+  return v;
+}
+/* A SEARCH SAVED BEFORE A GROUP WAS RENAMED (2026-12-15, the regroup: "old
+   links redirected"). applyUrl opens the group its ?sec= became (oldGroup),
+   then writeUrl puts the new name in the address, so the stored qs no longer
+   matched it: currentSavedSearch lost the search (its "first read since you
+   saved this" count went), a second save stored a duplicate, and the Saved
+   tab kept the old name. So once board.json carries the map, each stored
+   sec (and a companies search's csec/ccat) is rewritten through oldGroup in
+   place, the name's sector bit with it, a search that becomes one already
+   saved is dropped, and the store is written. Null when nothing changed. */
+function searchesRenamed(v){
+  if(!Object.keys((D&&D.renamed)||{}).length)return null;
+  const seen=new Set(), out=[];
+  let changed=false;
+  for(const x of v){
+    let u=new URLSearchParams(x.qs.slice(1)), name=x.name;
+    const was=u.get("sec");
+    if(was){const now=oldGroup(was,"")[0];
+      if(now&&now!==was){u.set("sec",now);
+        if(typeof name==="string")name=name.split(" · ").map(b=>b===was?now:b).join(" · ");}}
+    if(u.has("csec")||u.has("ccat")){
+      const [s,c]=oldGroup(u.get("csec"),u.get("ccat"));
+      if(s!==(u.get("csec")||"")||c!==(u.get("ccat")||"")){
+        // csec before ccat, where writeUrl writes them
+        const kept=[];let put=false;
+        for(const [k,val] of u){
+          if(k!=="csec"&&k!=="ccat"){kept.push([k,val]);continue}
+          if(put)continue;
+          put=true;if(s)kept.push(["csec",s]);if(c)kept.push(["ccat",c]);
+        }
+        u=new URLSearchParams(kept);
+      }
+    }
+    const qs="?"+u.toString();
+    if(qs!==x.qs||name!==x.name)changed=true;
+    if(seen.has(qs)){changed=true;continue}
+    seen.add(qs);
+    out.push(qs===x.qs&&name===x.name?x:{...x,qs,name});
+  }
+  return changed?out.filter(x=>okQs(x.qs)):null;
 }
 function writeSearches(v){
   try{localStorage.setItem(SEARCH_KEY,JSON.stringify(v.slice(0,40)));return true}catch{return false}
@@ -4408,7 +4783,7 @@ function saveSearch(){
     setTimeout(()=>{if(b)b.textContent="save this search"},1800)}};
   const all=searchesAll();
   if(all.some(x=>x.qs===qs)){say("already saved");return}
-  all.unshift({qs,name:searchLabel(),on:new Date().toISOString().slice(0,10)});
+  all.unshift({qs,name:searchLabel(),on:new Date().toISOString().slice(0,10),v:SEARCH_V});
   if(!writeSearches(all)){ storageRefused(); return; }
   say("saved");
   /* The tab badge is deliberately NOT touched. It counts kept ROLES and
@@ -4878,17 +5253,21 @@ function jhFlagLink(p,label){
    holds about this role - the fit, a failing gate, the application, the
    resume, the flag - and opens it there.
 
-   A FETCH, unlike the Flag's link: Job Hunter's /api/board-role answers this
-   board's address and no other (its serve.py), with the person's own sign-in
-   at its door, so nothing here can read anybody else's board. Nothing is
-   sent but the posting's id. Only an owner or beta user sees the button
-   (:root.jh); everything Job Hunter says is printed as text.
+   A FETCH OF THIS SITE, unlike the Flag's link (owner, 2026-11-23, design
+   C: "the board's server fetches the scoring popout for you with a
+   Cloudflare service token, so the popout never asks you to sign in"). The
+   page asks /api/jh/board-role here; that function checks the sign-in and
+   the role itself and asks Job Hunter's one route with the service token
+   and a signed assertion of who is asking (functions/api/jh/board-role.js),
+   so the panel never meets Job Hunter's door and nothing here can read
+   anybody else's board. Nothing is sent but the posting's id. Only an owner
+   or beta user sees the button (:root.jh); everything Job Hunter says is
+   printed as text.
 
    A DIALOG, like the conference panel: a backdrop that closes it, focus
    kept inside while it is open and given back after, Escape, and Back -
    opening it pushes an entry, so Back closes the panel rather than leaving
    the role (review, 2026-10-25). */
-function jhOrigin(){ return jhApp().replace(/\/app$/,""); }
 let JH_PANEL_SEQ=0, JH_PANEL_OPENER=null, JH_PANEL_POP=false, JH_PANEL_HREF=null;
 function jhPanelButton(p){
   const b=document.createElement("button");
@@ -4921,11 +5300,18 @@ function jhPanelHTML(r){
   if(!r||r.failed){
     const why=!r?"unreachable":r.failed;
     const say={
-      no_account:"You are signed in to Job Hunter, but no Job Hunter account is linked to that address.",
+      no_account:"Job Hunter knows your sign-in, but no Job Hunter account is linked to that address.",
+      not_allowed:"Job Hunter is in a closed beta, and your sign-in has no place in it yet. If its owner invited you, ask him to add the address you signed in with.",
+      signedout:"Your SLED JOBS sign-in has run out. Sign in again to see what Job Hunter holds.",
       signin:"Sign in to Job Hunter to see this role there.",
-      unreachable:"Job Hunter did not answer. It may be offline, or your sign-in there may need renewing; from here the two look the same.",
+      not_set_up:"The board's way in to Job Hunter is not set up yet.",
+      not_let_in:"Job Hunter did not let the board in to ask about this role. The board's way in to Job Hunter needs fixing; it is not your sign-in.",
+      slow_down:"That is a lot of roles in one minute. Wait a minute, then open this one again.",
+      unreachable:"Job Hunter did not answer. It may be offline (it runs on a computer that sleeps), or the board's way in to it may need fixing; from here the two look the same.",
     }[why]||`Job Hunter could not answer just now (${String(why)}).`;
-    return `<p>${esc(say)}</p>${go(jhApp(),"Open Job Hunter")}`;
+    return `<p>${esc(say)}</p>${why==="signedout"
+      ?go("/signin?to="+encodeURIComponent(location.pathname+location.search),"Sign in")
+      :go(jhApp(),"Open Job Hunter")}`;
   }
   if(!r.found)return `<p>This role is not on your Job Hunter board yet. Flag it to
     add it there.</p><p class="jhp-flaghost"></p>`;
@@ -4975,19 +5361,25 @@ function jhPanelHTML(r){
       cost?`<p class="jhp-cost">${cost.replace(/^ &middot; /,"")}</p>`:""}`
       :go(jhApp()+"#role/"+encodeURIComponent(r.id),"Open in Job Hunter")}`;
 }
-/* What Job Hunter's reply says: the answer, or which silence it was.
-   Job Hunter's own 401s carry the board's CORS header, so their words are
-   read: "no_account" is a person signed in at its door with no account. A
-   reply from Access ITSELF (an expired sign-in's redirect, a refusal) carries
-   no CORS header, so the browser refuses it before it reaches here and it
-   reads as "did not answer", whose words say a sign-in may need renewing
-   (second review, 2026-10-26). A redirect that does arrive (Access answering
-   CORS for the board) is the door: sign in. */
+/* What the reply says: Job Hunter's answer, or which silence it was. This
+   site's own function answers (functions/api/jh/board-role.js), so every
+   word is read: "not_signed_in" is the board's sign-in run out (the gate's
+   refusal says the same), "not_allowed" no place in the beta, "no_account"
+   Job Hunter's own 401 for a person with no account linked, "unreachable"
+   Job Hunter asleep, timed out or its door answering instead, "not_set_up"
+   the board's way in not configured, "not_let_in" Job Hunter not taking the
+   board's way in (any 401 of its own but no_account: nothing of the
+   person's is sent, so no sign-in mends it), "slow_down" this person's
+   twenty asks a minute used up. Any other 401 or 403 is a door: sign in.
+   So is a redirect. */
 async function jhAnswer(res){
   if(res.type==="opaqueredirect")return {failed:"signin"};
   if(res.ok)return await res.json();
-  let err=null; try{ err=(await res.json()).error; }catch(e){ err=null; }
-  return {failed:err==="no_account"?"no_account":res.status===401||res.status===403?"signin":res.status};
+  let b=null; try{ b=await res.json(); }catch(e){ b=null; }
+  const word=b&&typeof b==="object"?(b.failed||b.error):null;
+  if(word==="not_signed_in")return {failed:"signedout"};
+  if(word==="no_account"||word==="not_allowed"||word==="unreachable"||word==="not_set_up"||word==="not_let_in"||word==="slow_down")return {failed:word};
+  return {failed:res.status===401||res.status===403?"signin":res.status};
 }
 async function openJhPanel(p,btn){
   closeJhPanel();
@@ -5011,8 +5403,8 @@ async function openJhPanel(p,btn){
   el.focus();
   let r;
   try{
-    r=await jhAnswer(await fetch(jhOrigin()+"/api/board-role?id="+encodeURIComponent(p.id),
-      {credentials:"include",mode:"cors",redirect:"manual",cache:"no-store"}));
+    r=await jhAnswer(await fetch("/api/jh/board-role?id="+encodeURIComponent(p.id),
+      {credentials:"same-origin",mode:"same-origin",redirect:"manual",cache:"no-store"}));
   }catch(e){ r={failed:"unreachable"}; }
   // closed, or opened again for another role, while it was asking
   if(seq!==JH_PANEL_SEQ||!document.contains(el))return;
@@ -5055,6 +5447,12 @@ function saveButton(p,label){
   b.onclick=e=>{e.stopPropagation();toggleSave(p,b)};
   paintSave(b,isSaved(p.id));
   return b;
+}
+/* A saved row keeps its own copy of the group it was filed under, so a row
+   saved before a rename says the name the group carries now (oldGroup). */
+function savedGroup(x){
+  const [s,c]=oldGroup(x.sector,x.category);
+  return esc(s||"")+(c?" / "+esc(c):"");
 }
 function savedView(){
   /* Applied last. Not hidden - a sent application is still the thing you want
@@ -5190,8 +5588,7 @@ function savedView(){
     row.onclick=()=>co(o.company_id);
     row.innerHTML=`${tileHTML(o.company,o.company_id,"tile")}
       <div class="main"><div class="t">${esc(o.title||o.company||"")}</div>
-        <div class="m">${esc(o.sector||"")}${
-          o.category?" / "+esc(o.category):""}</div></div>
+        <div class="m">${savedGroup(o)}</div></div>
       <div class="when">saved ${esc(o.saved_on||"")}</div>`;
     row.appendChild(saveButton(o));
     cohost.appendChild(row);
@@ -5207,8 +5604,7 @@ function savedView(){
     row.onclick=()=>{live.has(p.id)?openRole(p.id):(surl&&window.open(surl,"_blank","noopener"))};
     row.innerHTML=`${tileHTML(p.company,p.company_id,"tile")}
       <div class="main"><div class="t">${esc(p.title)}</div>
-        <div class="m">${esc(p.company)} &middot; ${esc(p.sector||"")}${
-          p.category?" / "+esc(p.category):""} &middot; ${geoBits(p).map(esc).join(" &middot; ")}${
+        <div class="m">${esc(p.company)} &middot; ${savedGroup(p)} &middot; ${geoBits(p).map(esc).join(" &middot; ")}${
           payHTML(live.get(p.id))}
           ${gone?`<span class="chip warn">no longer on the board — ${esc(goneWhy(p.company_id,true))}</span>`:""}
         </div></div>
@@ -5306,7 +5702,7 @@ function drawJobs(){
     // extracted - as codes AND full names, so "account executive kansas"
     // finds a territory stored as KS.
     const geoCodes=[...(p.states||[]),p.office?p.office.state:null].filter(Boolean);
-    const hay=`${p.title} ${p.company} ${p.location||""} ${p.category} ${
+    const hay=`${p.title} ${p.company} ${p.location||""} ${coFilings(p).map(f=>f.category).join(" ")} ${
       p.office?officeText(p.office).replace(",",""):""} ${
       (p.states||[]).join(" ")} ${p.region||""} ${
       geoCodes.map(c=>STATE_FULL[c]||"").join(" ")}`.toLowerCase();
@@ -5323,7 +5719,7 @@ function drawJobs(){
     // then whatever the vocabulary did not recognise, as plain text. Every
     // word must land somewhere, not the phrase as one substring: "account
     // executive kansas" is a title plus a place, never adjacent.
-    if(WANT.terms.length&&!WANT.terms.every(alts=>alts.some(w=>hay.includes(w))
+    if(WANT.terms.length&&!WANT.terms.every(alts=>alts.some(w=>termHit(w,hay))
       ||brandTerm(alts,p.company_id)))
       return false;
     if(skip!=="quota"&&quotaOnly&&!p.quota_carrying)return false;
@@ -5439,9 +5835,11 @@ function drawJobs(){
      board the freshest row is the one worth the click. The other two orders
      exist because they discriminate: a salary sort does not, with three
      quarters of the board stating no figure it would be a control that files
-     most of the market in an arbitrary tail. */
+     most of the market in an arbitrary tail.
+     Within a day it is company A-Z and nothing else: the sellers-first
+     tie-break went on 2026-12-08, when the board opened on every SLED role
+     and a seller stopped being the row everybody came for. */
   const byNew=(a,b)=>(b.first_seen||"").localeCompare(a.first_seen||"")
-    ||(b.quota_carrying?1:0)-(a.quota_carrying?1:0)
     ||a.company.localeCompare(b.company);
   if(sort==="old")rows=rows.slice().sort((a,b)=>
     (a.first_seen||"").localeCompare(b.first_seen||"")||a.company.localeCompare(b.company));
@@ -5497,7 +5895,7 @@ function drawJobs(){
   fillCities();
   paintNear();
   paintWhere();
-  $("#j-h").textContent=quotaOnly?"All quota-carrying roles":"All roles";
+  $("#j-h").textContent=quotaOnly?"Quota-carrying roles":"All SLED roles";
   /* The count says what the filter did to the board, not just what survived
      it. Same idiom as the quota release one line up: the number, then a plain
      sentence about what is missing and why, then the one click that undoes
@@ -5890,8 +6288,9 @@ function jobCardHTML(g){
   const payHTML=gp.fig?`<span class="pay">${esc(gp.fig)}</span>`+(gp.note?" "+sil(gp.note):"")
     :sil(gp.note);
   lines.push(cardLine("pay",payHTML,"pay"));
-  /* TWO DATES, BOTH LABELLED. "first seen" is the day THIS board first read
-     the posting; "employer posted" is the date their own board gives. An
+  /* TWO DATES, BOTH LABELLED. "first seen" is the day THIS board first listed
+     the posting (a role that waited is listed the night it first shows,
+     2026-12-08); "employer posted" is the date their own board gives. An
      unlabelled "today" sitting over an employer date from March read as a
      brand-new job, so the words are visible, not in a tooltip, and "today"
      only gets the accent when the employer's date does not contradict it. */
@@ -5921,7 +6320,7 @@ function jobCardHTML(g){
       <div class="jc-save"></div>
       <div class="jc-age">
         <div class="jc-when"><span class="jc-ic">${CARD_ICON.age}</span><span
-          title="the day this board first read it">${w.txt?`first seen <span class="when ${
+          title="the day this board first listed it">${w.txt?`first seen <span class="when ${
           esc(stale?"":w.cls)}">${esc(w.txt)}</span>`:"date not recorded"}</span></div>${later
         ?`<div class="postedon">latest posting ${esc(later)}</div>`:""}${postedOn
         ?`<div class="postedon" title="the date the employer's own job board gives for this posting">employer posted ${esc(postedOn)}</div>`
@@ -6065,12 +6464,14 @@ function chipDefs(){
       if(id==="j-sec"&&$("#j-sec-pill"))$("#j-sec-pill").value="";
     }});
   });
+  // the board opens on every SLED role (2026-12-08), so the pill is a filter
+  // only while it is ON, and Clear all turns it off: back to every role
   const pill=$("#j-quota-pill");
-  if(pill&&pill.getAttribute("aria-pressed")!=="true")
-    out.push({label:"Any role type",clear:()=>toggleQuota(pill)});
+  if(pill&&pill.getAttribute("aria-pressed")==="true")
+    out.push({label:"Quota-carrying only",clear:()=>toggleQuota(pill)});
   /* Only while a floor is set, because that is the only time it changes what
-     you are looking at. It earns a chip for the same reason "Any role type"
-     does: it is a relaxation you chose, it is in the url, and a shared link
+     you are looking at. It earns a chip for the same reason the
+     Quota-carrying chip does: it is a relaxation you chose, it is in the url, and a shared link
      should show the person who opens it why the count is what it is. */
   if(PAY_KEEP&&/^\d+$/.test($("#j-pay")?.value||""))
     out.push({label:"Including postings with no comparable salary",
@@ -6138,7 +6539,7 @@ function drawChips(){
 // ------------------------------------------------------------------- companies
 function companies(){
   const missed=CO_MISSING; CO_MISSING=null;
-  const secs=[...new Set(D.organizations.map(o=>o.sector))].sort();
+  const secs=[...new Set(D.organizations.flatMap(o=>coFilings(o).map(f=>f.sector)))].sort();
   const hiring=D.organizations.filter(o=>o.open_roles>0).length;
   const withQuota=D.organizations.filter(o=>o.quota_roles>0).length;
   const noBoard=D.organizations.filter(o=>o.no_board_on_file).length;
@@ -6219,7 +6620,7 @@ function companies(){
     dispatch&rdquo;, &ldquo;school buses&rdquo; &mdash; resolves to the sector and
     category this board files companies under, and returns everyone in that bucket
     rather than everyone whose description happens to contain the word. It is a written
-    map of about 800 phrases onto 12 sectors and 69 categories, not a language model:
+    map of about 800 phrases onto ${new Set(COCONCEPTS.flatMap(c=>c.go.map(g=>g[0]))).size} sectors and ${new Set(COCONCEPTS.flatMap(c=>c.go.filter(g=>g[1]).map(g=>g[0]+" / "+g[1]))).size} categories, not a language model:
     the same query returns the same companies every time, it can tell you which bucket
     it chose, and it only knows the words somebody wrote down. Words it does not know
     are matched as plain text, and when it does resolve, whatever the words landed on
@@ -6250,15 +6651,27 @@ function companies(){
 /* An incoming list address, or a link that named a sector or sub-sector.
    Both are fields in the bar now (2026-10-19), so nothing has to open to
    show them. */
+/* The sector and sub-sector a companies link names. One renamed since the
+   link was made opens what it became (oldGroup). One this list cannot offer
+   at all is SAID, as the job board says it (DROPPED_FILTERS): set to a value
+   no option holds, a select falls to "Any" and the link opened every company
+   without a word. */
+function coUrlGroups(u){
+  const sec=$("#c-sec"), cat=$("#c-cat");
+  const [ws,wc]=oldGroup(u.get("csec"),u.get("ccat")), lost=[];
+  if(sec&&ws){ sec.value=ws; if(sec.value!==ws){ sec.value=""; lost.push(ws); } syncCoCats(); }
+  if(cat&&wc){ cat.value=wc; if(cat.value!==wc){ cat.value=""; lost.push(wc); } }
+  if(lost.length)$("#c-secpage")?.insertAdjacentHTML("beforebegin",`<div class="note flag" id="c-lost">This
+    link asked for ${lost.map(x=>`<strong>${esc(x)}</strong>`).join(" and ")}, which this list has
+    nothing filed under right now, so it was left off rather than showing nothing.</div>`);
+}
 function applyCoUrl(u){
   /* the pill companies() just drew is fresh: an automatic release from an
      earlier query (a conference's exhibitors) must not hand it back "on"
      over the call=1 this address asked for */
   CO_AUTO_OFF=false;
   if(!u)return;
-  const sec=$("#c-sec"), cat=$("#c-cat");
-  if(sec&&u.get("csec")){ sec.value=u.get("csec"); syncCoCats(); }
-  if(cat&&u.get("ccat"))cat.value=u.get("ccat");
+  coUrlGroups(u);
   // phase and board, each only to a value its select offers
   [["cph","c-phase"],["crd","c-reads"]].forEach(([k,id])=>{ const el=$("#"+id), v=u.get(k);
     if(el&&v&&[...el.options].some(o=>o.value===v))el.value=v; });
@@ -6512,7 +6925,8 @@ function loadActive(){
 function hotChip(id){
   const a = ACTIVE.get(id);
   if(!a) return "";
-  return ` <span class="hot" title="${a.was} quota-carrying role${a.was===1?"":"s"}`
+  // every SLED role since 2026-12-08 (scripts/momentum.py rule 4)
+  return ` <span class="hot" title="${a.was} open role${a.was===1?"":"s"}`
        + ` on ${esc(a.since||D.active_since||"the last comparable snapshot")}, ${a.now} now">`
        + `hiring hard</span>`;
 }
@@ -6632,9 +7046,10 @@ function drawCos(){
   const open=o=>!hiringOnly||o.open_roles>0||named(o);
   const rank=new Map();
   found.forEach(o=>rank.set(o.id,coNameRank(o,q)));
+  // open roles first since 2026-12-08 (every SLED role, not sellers first)
   const rows=found.filter(open).sort((a,b)=>
     rank.get(a.id)-rank.get(b.id)
-    ||b.quota_roles-a.quota_roles||b.open_roles-a.open_roles
+    ||(b.open_roles||0)-(a.open_roles||0)
     ||a.name.localeCompare(b.name));
 
   /* What the map set aside, counted against the SAME filters the list is
@@ -6652,7 +7067,7 @@ function drawCos(){
   /* Companies riding through the hiring filter on their name alone. Counted
      rather than assumed, and printed, because a row with nothing open sitting
      in a list headed "Hiring now" has to explain itself on the spot. */
-  const namedIdle=hiringOnly?rows.filter(o=>!(o.open_roles>0)).length:0;
+  const namedIdle=hiringOnly?rows.filter(o=>!(o.open_roles>0)&&!giantsCorner(o)).length:0;
   /* Counted off the rows that SURVIVED every filter, not off the match, so
      the sentence never explains a company the page is not showing. */
   const onScreen=new Set(rows.map(o=>o.id));
@@ -6684,10 +7099,11 @@ function drawCos(){
   /* CARDS, in the Conferences tab's shape (owner, 2026-10-19: "build option
      A with the company cards"). Three things a row never had to decide:
 
-     THE SPOTLIGHT. With nothing typed, the three hiring the most sellers
+     THE SPOTLIGHT. With nothing typed, the three with the most open roles
      among what the filters kept, the first one dark like the conference lead
-     card. Ranked by quota_roles, the field the home page's "Hiring hardest"
-     uses, on boards we read, as it does. Fewer than two is not a strip, so there is none, and the three are
+     card. Ranked by open_roles, the field the home page's "Hiring hardest"
+     uses, on boards we read, as it does (sellers until 2026-12-08, when the
+     board opened on every SLED role). Fewer than two is not a strip, so there is none, and the three are
      not repeated in the grid below.
 
      GROUPS. Browsing (no search, no sector chosen), cards sit under every
@@ -6701,18 +7117,18 @@ function drawCos(){
 
      THE COUNT CORNER keeps the row's honesty order exactly (coCard). */
   const browsing=!q&&!g("c-sec")&&!g("c-cat");
-  const spot=q?[]:rows.filter(o=>o.quota_roles>0&&boardState(o)==="read").slice()
-    .sort((a,b)=>b.quota_roles-a.quota_roles||b.open_roles-a.open_roles||a.name.localeCompare(b.name))
+  const spot=q?[]:rows.filter(o=>o.open_roles>0&&boardState(o)==="read").slice()
+    .sort((a,b)=>b.open_roles-a.open_roles||a.name.localeCompare(b.name))
     .slice(0,3);
   const spotIds=new Set(spot.length>=2?spot.map(o=>o.id):[]);
   if(spotIds.size){
     const sp=document.createElement("section");
     sp.className="cfspot cospot-wrap";
     sp.setAttribute("aria-labelledby","c-spot-h");
-    const sellers=rows.filter(o=>o.quota_roles>0&&boardState(o)==="read").length;
-    sp.innerHTML=`<div class="cfspot-head"><h3 class="lab" id="c-spot-h">Hiring the most sellers</h3>
+    const hiringRead=rows.filter(o=>o.open_roles>0&&boardState(o)==="read").length;
+    sp.innerHTML=`<div class="cfspot-head"><h3 class="lab" id="c-spot-h">Hiring the most</h3>
       <span class="rule" aria-hidden="true"></span>
-      <span class="of">The top ${spot.length} of ${sellers.toLocaleString()} companies hiring sellers on a board we read</span></div>
+      <span class="of">The top ${spot.length} of ${hiringRead.toLocaleString()} companies hiring on a board we read</span></div>
       <div class="cospot"></div>`;
     clist.appendChild(sp);
     const sg=sp.querySelector(".cospot");
@@ -6861,8 +7277,9 @@ function openEventDoor(t){
 
    THE COUNT CORNER says exactly what the row did, in the row's order:
    no board on file (where they post, or why there is no board), then a
-   board we cannot read, then sellers ("hiring a seller" is a quota-carrying
-   role), then open roles, and "nothing open" ONLY for a board we read.
+   board we cannot read, then open roles (sellers until 2026-12-08; the
+   sellers among them move to the foot), then roles that wait, and "nothing
+   open" ONLY for a board we read with nothing waiting.
    A zero here would be a claim we cannot make about the other two.
 
    ITS NAME is the company and the count corner (aria-labelledby); the rest
@@ -6881,10 +7298,13 @@ function coCard(o,q,cls,withSector){
   // the conference tags already have their own figure in the foot
   const desc=(o.description||"").split(" - exhibited at ")[0];
   const nconf=(o.conferences||[o.conference]).filter(Boolean).length;
-  const ph=o.phase&&boardState(o)==="read"?" &middot; "+esc(o.phase):"";
+  // the phase reads their whole hiring, roles not listed here too (phase_unlisted,
+  // 2026-12-08): the card says so, as the role view and the story do
+  const ph=o.phase&&boardState(o)==="read"?" &middot; "+esc(o.phase)
+    +(o.phase_unlisted?", counting roles not listed here":""):"";
   const parts=[];
   if(o.quota_roles&&o.open_roles&&!o.no_board_on_file&&!unreadable)
-    parts.push(`${o.open_roles.toLocaleString()} open role${o.open_roles===1?"":"s"}`);
+    parts.push(`${o.quota_roles.toLocaleString()} seller role${o.quota_roles===1?"":"s"}`);
   // a place on an exhibitor list, which is what we hold - not "seen at":
   // some lists are published months before the event
   if(nconf)parts.push(`on ${nconf} exhibitor list${nconf===1?"":"s"}`);
@@ -6897,6 +7317,7 @@ function coCard(o,q,cls,withSector){
         <span class="cocard-m">${withSector?esc(o.sector)+" &middot; ":""}${esc(o.category)}${
           (o.also||[]).filter(x=>!(x.sector===o.sector&&x.category===o.category))
             .map(x=>" &middot; "+(x.sector!==o.sector?esc(x.sector)+" / ":"")+esc(x.category)).join("")}${
+          o.schools_label?" &middot; Sells to: schools":""}${
           o.location?" &middot; "+esc(o.location):""}</span></span>
       <span class="cocard-n" id="cx-${esc(o.id)}">${o.no_board_on_file
         ?`<span class="cocard-st">${o.posts_at
@@ -6904,13 +7325,18 @@ function coCard(o,q,cls,withSector){
             :noBoardShort(o)}</span>`
         :unreadable
         ?`<span class="cocard-st warn">board not readable</span>`
-        :o.quota_roles
-          ?`<span class="cocard-k q">${o.quota_roles.toLocaleString()}</span>
-            <span class="cocard-u">${o.quota_roles===1?"seller":"sellers"}</span>`
-          :o.open_roles
-            ?`<span class="cocard-k">${o.open_roles.toLocaleString()}</span>
-              <span class="cocard-u">open</span>`
-            :`<span class="cocard-st">nothing open</span>`}</span></span>
+        :o.open_roles
+          ?`<span class="cocard-k">${o.open_roles.toLocaleString()}</span>
+            <span class="cocard-u">open</span>`
+          :o.unread_waiting
+            /* "waiting" only where a nightly read reaches the roles, else
+               "not listed" (waitingCorner, 2026-12-08) */
+            ?`<span class="cocard-st">${waitingCorner(o)}</span>`
+            /* their postings are a listed giant's, read under it (on_giants_board,
+               2026-12-08): "nothing open" would be false about their careers page */
+            :giantsCorner(o)
+              ?`<span class="cocard-st">${esc(giantsCorner(o))}</span>`
+              :`<span class="cocard-st">nothing open</span>`}</span></span>
     ${desc?`<span class="cocard-d" id="cd-${esc(o.id)}">${esc(desc)}</span>`:""}
     ${foot?`<span class="cocard-f">${foot}</span>`:""}`;
   a.querySelector(".tile")?.setAttribute("aria-hidden","true");
@@ -6979,6 +7405,10 @@ function companyStory(o, mine){
   let a=`${o.name} sells into ${o.sector.toLowerCase()}`;
   if(buyers)a+=` — ${buyers}`;
   a+=`, filed under ${o.category}.`;
+  /* and every other group it is filed under (coFilings), which the story
+     named nowhere: Tyler read as a finance vendor alone */
+  const more=coFilings(o).slice(1).map(f=>f.sector===o.sector?f.category:`${f.sector} / ${f.category}`);
+  if(more.length)a+=` Also filed under ${more.length>1?more.slice(0,-1).join(", ")+" and "+more[more.length-1]:more[0]}.`;
   if(o.description)a+=` ${o.description.replace(/\s*-\s*exhibited at.*$/,"")}.`
     .replace(/\.\.$/,".");
   if(o.location&&o.year_founded)
@@ -6994,13 +7424,17 @@ function companyStory(o, mine){
     let b=`They have ${n(o.open_roles)} role${o.open_roles===1?"":"s"} open`;
     if(o.quota_roles)b+=`, ${n(o.quota_roles)} of them carrying a number`;
     b+=`.`;
+    /* THE LABEL AS WRITTEN, AND SEMICOLONS BETWEEN (2026-12-08 review). The
+       Role labels hold acronyms and commas ("Finance, HR, legal & admin",
+       "Data & AI"); lowercased and comma-joined, Peregrine's read "8 in
+       finance, hr, legal & admin, 8 in sales & marketing", one list. "more
+       areas", not "other areas", beside the label "Other". */
     if(fam.length){
-      const top=fam.slice(0,3).map(([k,v])=>`${v} in ${(FAM[k]||k).toLowerCase()}`);
-      b+=` The mix is ${top.join(", ")}`;
-      if(fam.length>3)b+=` and ${fam.length-3} other area${fam.length-3===1?"":"s"}`;
-      b+=`.`;
+      const top=fam.slice(0,3).map(([k,v])=>`${v} in ${FAM[k]||k}`);
+      if(fam.length>3)top.push(`and ${fam.length-3} more area${fam.length-3===1?"":"s"}`);
+      b+=` The mix: ${top.join("; ")}.`;
     }
-    if(o.phase&&boardState(o)==="read")b+=` That reads as ${o.phase.replace(/^[a-z]+:\s*/,"")}.`;
+    if(o.phase&&boardState(o)==="read")b+=` ${o.phase_unlisted?"With their roles not listed here counted too, that":"That"} reads as ${o.phase.replace(/^[a-z]+:\s*/,"")}.`;
     P.push(b);
   }
 
@@ -7049,9 +7483,24 @@ function companyStory(o, mine){
 const brandParas=t=>(t||"").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)
   .map(s=>`<p>${esc(s)}</p>`).join("");
 const brandList=o=>(o.brands||[]).filter(b=>b&&b.name);
-/* the families build_site.SALES_FAMILIES leads with, so both pages order
-   their role groups the same way */
-const CO_SALES=new Set(["gtm","field"]);
+/* A BOARD WE READ FOR ITS SALES ROLES ONLY says so, rather than "all N
+   readable" (2026-12-08, when the board opened on every SLED role): the
+   Workday, Phenom, amazon.jobs, IBM and Oracle readers ask for sales searches
+   or sales categories only, and a listed giant keeps its sellers only (owner,
+   2026-11-29). build_site.sales_only_read is the same rule, and
+   selftest::check_role_labels holds the two lists to scripts/roles.py and
+   build_site. */
+const SALES_ONLY_ATS=new Set(["workday","phenom","amazonjobs","ibmcareers","oracle"]);
+const SLED_GIANT_IDS=new Set(["amazon-web-services","salesforce","ibm","oracle","esri",
+  "trimble","axon","palo-alto-networks","thomson-reuters","jacobs"]);
+function salesOnlyRead(o){
+  if(SLED_GIANT_IDS.has(o.id))return "sales roles only";
+  if(SALES_ONLY_ATS.has(o.ats))return "searched for sales roles only";
+  return "";
+}
+/* ROLE GROUPS ON A COMPANY CARD go biggest first, ties in the Role filter's
+   order, as build_site's static page orders them. Sales families (gtm,
+   field) led until 2026-12-08, when the board opened on every SLED role. */
 /* PAY FOR ONE OPENING IN SEVERAL PLACES, said the way the job card says it:
    a figure only when every posting states the same one. One city's band
    printed against forty places is a figure about thirty-nine nobody read. */
@@ -7364,15 +7813,6 @@ function coRivals(o,sibs,inCat){
    no source links on the page). Sources stay in the data, where the agent
    door checks every sentence against the page it came from; a write-up the
    owner wrote by hand is his own word and is labelled as his. */
-/* HOW MANY BOARDS CANNOT BE READ, asked once and answered once. Three
-   surfaces asked it and got three numbers: Market intel printed
-   D.unreadable (17, the last run's fetch failures), Companies said 912 (no
-   board on file at all, a different fact), and How computed 762. A reader
-   comparing two tabs finds the board contradicting itself. */
-function unreadableCount(){
-  return (D.organizations||[]).filter(o=>o.enumerable===false||o.unreadable).length;
-}
-
 /* THEIR OWN NEWSROOM, and the state matters more than the list.
    An empty list means one of five different things and a page that renders
    them all as "no news" makes a claim the record does not support. The
@@ -7577,7 +8017,7 @@ function co(id,fromUrl){
     ? (o.posts_at?esc(postsAtPhrase(o.posts_at)):esc(noBoardText(o)))
     : readable
     ? (o.ats&&o.ats!=="html"&&o.ats!=="unknown"
-        ? `read nightly${open?` · all ${open} readable`:""}`
+        ? `read nightly${salesOnlyRead(o)?` · ${salesOnlyRead(o)}`:open?` · all ${open} readable`:""}`
         : "a page we scan, not a board we can enumerate")
     : `${o.ats==="html"?"custom HTML":"their board"} · a person checks it`
       +(lastLooked(o)?` · last ${esc(lastLooked(o))}`:"");
@@ -7612,7 +8052,7 @@ function co(id,fromUrl){
       ||String(a[0].title||"").localeCompare(String(b[0].title||"")));
   };
   const groups=Object.entries(byFam).map(([fam,rows])=>[fam,openingsOf(rows)])
-    .sort((a,b)=>(!CO_SALES.has(a[0]))-(!CO_SALES.has(b[0]))||b[1].length-a[1].length);
+    .sort((a,b)=>b[1].length-a[1].length||FAM_ORDER(a[0])-FAM_ORDER(b[0]));
   const roleRows=(openings)=>openings.map(g=>{const p=g[0];
     const places=new Set(g.map(locCell)), more=places.size-1;
     return `<div class="corow">
@@ -7644,6 +8084,8 @@ function co(id,fromUrl){
         : readable&&scopeNote(o)
         ? `Their board is one we read every night, and it lists roles this board
            does not show. ${esc(scopeNote(o))}`
+        : readable&&noneListed(o)
+        ? esc(noneListed(o))
         : readable
         ? `Their board is one we read every night and it is empty right now.`
         : `Their board is live but built in a way we cannot read automatically,
@@ -7731,9 +8173,10 @@ function co(id,fromUrl){
           reviewed here like any other, and they cannot edit who their
           competitors are.</p></section>`
     : `<section class="coclaim"><h3>Work at ${esc(o.name)}?</h3>
-        <p>Claim this page and you can correct what it says, post your open
-          roles, and tell us if we have filed you in the wrong place. It takes
-          an email at your own domain, and no password.</p>
+        <p>Claim this page now and you can correct what it says, link roles
+          from your own careers site, and tell us if we have filed you in the
+          wrong place. It takes an email at your own domain, and no password.
+          Posting jobs is coming soon.</p>
         <a class="cobtn" href="${esc(safeUrl(claimHref(o.id)))}">Claim this page</a>
       </section>`;
   const rail=`<aside class="corail">
@@ -7753,6 +8196,14 @@ function co(id,fromUrl){
     </section>`:""}
     ${(o.also&&o.also.length)?`<section><h2>Also filed under</h2>
       ${o.also.map(a=>`<div class="r"><span>${esc(a.sector)} / ${esc(a.category)}</span></div>`).join("")}
+    </section>`:""}
+    ${/* SELLS TO: SCHOOLS (owner, 2026-12-15): a label, never a filing - the
+          school groups are kept for school products, so this company is not
+          listed under them. Its own words and where they are, where we hold them. */""}
+    ${o.schools_label?`<section><h2>Sells to: schools</h2>
+      <p class="note">${o.schools_label.quote?`In their words: &ldquo;${esc(o.schools_label.quote)}&rdquo;${
+        safeUrl(o.schools_label.url)?` (<a href="${esc(safeUrl(o.schools_label.url))}" rel="noopener">source</a>)`:""}. `:""}Not
+        listed under the school groups, which are kept for school products.</p>
     </section>`:""}
     ${coRivals(o,sibs,inCat)}
     ${coClaim(o)}
@@ -7821,89 +8272,6 @@ function coShowAll(fam){
   co(CO,true);
 }
 
-// ------------------------------------------------------------------ market intel
-function intel(){
-  const t=D.totals, secs=Object.entries(t.sectors).sort((a,b)=>b[1]-a[1]);
-  const fams=Object.entries(t.families).sort((a,b)=>b[1]-a[1]);
-  const maxF=Math.max(...fams.map(([,n])=>n));
-  const byPhase={};
-  // over boards we read: 1,763 unread or boardless companies were counted
-  // as "too few openings to read" (launch audit 2)
-  // boards, not companies: six share another company's board and carry no
-  // roles of their own, which made 443 "boards we read" beside 437
-  const readOrgs=D.organizations.filter(o=>boardState(o)==="read"&&!o.shares_board_with);
-  readOrgs.forEach(o=>{const k=(o.phase||"").split(":")[0];byPhase[k]=(byPhase[k]||0)+1;});
-  const hiring=D.organizations.filter(o=>o.open_roles>0).length;
-  const handRead=D.organizations.filter(o=>boardState(o)==="unread"&&o.open_roles>0).length;
-  const topGtm=[...D.organizations].sort((a,b)=>(b.families?.gtm||0)-(a.families?.gtm||0)).slice(0,8);
-  const topEng=[...D.organizations].sort((a,b)=>(b.families?.engineering||0)-(a.families?.engineering||0)).slice(0,8);
-  $("#view").innerHTML=`<h1 class="vh">Market intel</h1>
-    <div class="cards">
-      ${/* OPENINGS BESIDE OPENINGS. "8,062 open postings" stood beside 773
-            quota-carrying OPENINGS, and the bars below sum openings too
-            (launch audit 2, 2026-10-09). */""}
-      <div class="card"><div class="bignum">${(t.openings||0).toLocaleString()}</div><div class="lbl">open roles, in ${(t.postings||0).toLocaleString()} postings</div></div>
-      <div class="card"><div class="bignum">${(t.quota_carrying||0).toLocaleString()}</div><div class="lbl">quota-carrying</div></div>
-      <div class="card"><div class="bignum">${hiring.toLocaleString()}</div><div class="lbl">companies hiring</div></div>
-      <!-- ONE DEFINITION OF UNREADABLE, SHARED. This printed D.unreadable,
-           which is how many boards failed to FETCH on the last run (17),
-           under a label the Companies tab answers with 912 and the How tab
-           with 762. Three numbers, one question. The honest one is the How
-           tab's: a board exists and its roles cannot be read. -->
-      <div class="card"><div class="bignum">${unreadableCount().toLocaleString()}</div><div class="lbl">boards unreadable</div></div>
-    </div>
-    <h2 style="font-size:13px">Where the hiring is, by function</h2>
-    ${fams.map(([f,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
-      <span class="barfill" style="width:${Math.max(6,Math.round(n/maxF*300))}px"></span>
-      ${esc(FAM[f]||f)}</div>`).join("")}
-    <h2 style="font-size:13px;margin-top:20px">By sector</h2>
-    ${secs.map(([s,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
-      <span class="barfill" style="width:${Math.max(6,Math.round(n/secs[0][1]*300))}px"></span>
-      ${esc(s)}</div>`).join("")}
-    ${t.pay_stated_postings===undefined?"":`
-    <h2 style="font-size:13px;margin-top:20px">What we know about pay</h2>
-    <div class="kv"><strong>${t.pay_stated_postings.toLocaleString()}</strong> of
-      ${t.postings.toLocaleString()} postings state a figure${
-      t.pay_source?` (${Object.entries(t.pay_source).map(([k,n])=>
-        `${n.toLocaleString()} ${k==="ats"?"published by the job board"
-          :"read out of the description"}`).join(", ")})`:""}.</div>
-    ${t.jd_read_postings===undefined?"":`<div class="kv"><strong>${
-      t.jd_read_postings.toLocaleString()}</strong> descriptions read,
-      ${t.jd_unread_postings.toLocaleString()} postings not read.</div>`}
-    <p class="hint" style="max-width:74ch">Two separate facts, and they do not partition the
-      board: a posting we never read may state pay we have not seen, and a posting that states
-      nothing is not a posting that pays nothing. Neither number supports &ldquo;the rest pay
-      less&rdquo;.</p>`}
-    <h2 style="font-size:13px;margin-top:20px">Company phase, of the ${readOrgs.length.toLocaleString()} boards we read</h2>
-    ${Object.entries(byPhase).sort((a,b)=>b[1]-a[1]).map(([k,n])=>
-      `<div class="kv"><strong>${n}</strong> ${esc(k)}</div>`).join("")}
-    <div style="display:flex;gap:34px;flex-wrap:wrap;margin-top:20px">
-      <div><h2 style="font-size:13px">Biggest GTM pushes</h2>
-        <div id="i-gtm"></div></div>
-      <div><h2 style="font-size:13px">Biggest engineering builds</h2>
-        <div id="i-eng"></div></div>
-    </div>
-    <p class="hint">Hiring composition is the signal. A company hiring mostly engineers is
-    building; one hiring mostly sellers is pushing go to market; one hiring mostly delivery
-    and support is absorbing customers it already won. ${unreadableCount().toLocaleString()} boards are
-    ones our reader cannot open, a standing state rather than this run's failures, so those
-    companies show no count rather than a zero${handRead?`, except ${handRead.toLocaleString()} whose
-    roles a person captured by hand`:""}.</p>`;
-  // built rather than stringified, for the same reason as every other row here
-  const leaders=(hostId,list,key)=>{
-    const host=$("#"+hostId); if(!host)return;
-    list.filter(o=>o.families&&o.families[key]).forEach(o=>{
-      const d=document.createElement("div");
-      d.className="kv clk"; reachable(d);
-      d.innerHTML=`<strong>${o.families[key]}</strong> ${esc(o.name)}`;
-      d.onclick=()=>co(o.id);
-      host.appendChild(d);
-    });
-  };
-  leaders("i-gtm",topGtm,"gtm");
-  leaders("i-eng",topEng,"engineering");
-}
-
 // ---------------------------------------------------------- how it gets here
 /* In the header, one click from every page, because this board's entire claim
    is that it says where a number came from. Every figure on this page is read
@@ -7963,6 +8331,8 @@ function how(){
     const rows=[
       ["structured","a real API — titles, locations and links, re-read every run",
        "This is the number worth moving."],
+      ["page read","a careers page we read: it lists its roles in plain text, or lists none",
+       "Read by the page reader. No roles listed on a page is what the page says, not that they are not hiring."],
       ["page only","a careers page a person can read and a fetcher mostly cannot",
        "A worklist, not coverage: there is often no board behind these to find."],
       ["blocked","a bot wall or a transport failure",
@@ -8010,7 +8380,7 @@ function how(){
 
   <div class="sechead"><h2>What each card says</h2></div>
   <p class="hint" style="max-width:80ch"><strong>First seen</strong> is the day this board
-    first read the posting, not the day the employer posted it &mdash; we are not told
+    first listed the posting, not the day the employer posted it &mdash; we are not told
     that. This board&rsquo;s own history starts
     ${esc(D.postings.reduce((m,p)=>p.first_seen&&(!m||p.first_seen<m)?p.first_seen:m,""))},
     so nothing on it can read as older than that.<br>
@@ -8028,9 +8398,12 @@ function how(){
 
   <div class="sechead"><h2>How a company gets on the list</h2></div>
   <p class="hint" style="max-width:80ch">Anyone can send one in with the button at the top
-    of the page. A bot reads the site and proposes a sector and a job board; a person
-    reviews it before it appears. A submission is a claim, not a fact, and nothing reaches
-    this board without somebody agreeing with it.</p>
+    of the page. Only its website is made public; a note sent with it is kept private. While
+    the automatic check is on, a bot reads the company's own site, for up to 10 suggestions a
+    day, holds it to selling to US state or local government or to schools, and proposes a
+    sector and a job board; while it is off, or once the day's 10 are used, a person looks at
+    each one. A submission is a suggestion, not a fact, and nothing reaches this board
+    without a person agreeing with it.</p>
 
   <p class="foot">If a row here is wrong &mdash; a filled role still listed, a board
     pointed at the wrong company, a company we have miscategorised &mdash; the fastest fix
@@ -8054,11 +8427,12 @@ function how(){
     per conference, rebuilt nightly and readable with scripts off &mdash; which
     is also how most crawlers other than Google read a site.</p>
   ${(()=>{
-    const SALES=new Set(["gtm","field"]);
+    // every SLED role with an office state, as build_site.state_postings
+    // writes the /s/ pages (gtm and field only until 2026-12-08)
     const by={};
     D.postings.forEach(p=>{
       const st=(p.office||{}).state;
-      if(st&&SALES.has(p.family))(by[st]=by[st]||new Set()).add(p.opening_id);
+      if(st)(by[st]=by[st]||new Set()).add(p.opening_id);
     });
     const codes=Object.keys(by).sort();
     if(!codes.length)return "";
@@ -8092,19 +8466,25 @@ function how(){
    A FRONT PAGE since 2026-10-25 (owner: "r2 3 please", option 3 of round 2
    of the home page canvas). It replaced a banner of five rotating slides: a
    headline built from the run, the newest roles as cards, three columns
-   (who is hiring the most sellers, what is on the show floor, the highest
+   (who is hiring the most, what is on the show floor, the highest
    pay posted) and the departments as an index.
 
    Every figure is DERIVED, the rule the banner ran on. A quiet run drops the
    "new this run" claim instead of printing a zero, and a column with nothing
    to show is not drawn. A number that is not there is not a number to
    display. */
-/* THE ROLES THE JOBS TAB OPENS ON: quota-carrying, under the United States
-   default, which keeps everything NOT placed outside the US (unplaced rows
-   included - so never call these "in the United States"). Every number on
-   the front page that a click turns into the board counts this set, or the
-   banner says 675 over a link that lands on 478 (second review, 2026-10-07). */
-function boardDefault(rows){ return rows.filter(p=>p.quota_carrying&&p.is_us!==false); }
+/* THE ROLES THE JOBS TAB OPENS ON: every SLED role the board holds, under
+   the United States default, which keeps everything NOT placed outside the US
+   (unplaced rows included - so never call these "in the United States").
+   Every number on the front page that a click turns into the board counts
+   this set, or the banner says 675 over a link that lands on 478 (second
+   review, 2026-10-07). It was quota-carrying roles only until 2026-12-08,
+   when the owner opened the board on every SLED role ("the point of sledjobs
+   is bigger than just sales. sales is for me"); the Quota-carrying pill is
+   now a choice a visitor turns ON, and ?quota=1 records it.
+   scripts/scope_review.py board_default is the daily review's own set (the
+   sellers) and deliberately does NOT follow this one. */
+function boardDefault(rows){ return rows.filter(p=>p.is_us!==false); }
 /* A COUNT THAT OPENS A SENTENCE IS A WORD: "Fifteen new sales roles", the
    way a newspaper sets it. Past ninety-nine the figure reads better than the
    words, so it stays a figure. */
@@ -8398,7 +8778,7 @@ function sinceLastVisit(){
   const openings=new Set(q.map(p=>p.opening_id)).size;
   const cos=new Set(q.map(p=>p.company_id)).size;
   return `<div class="since">
-    <strong>${openings.toLocaleString()} quota-carrying role${openings===1?"":"s"}</strong>
+    <strong>${openings.toLocaleString()} role${openings===1?"":"s"}</strong>
     at ${cos.toLocaleString()} compan${cos===1?"y":"ies"} first reached this board
     since you were last here on ${esc(on)}.${(()=>{
       const h=visitHorizon(on);
@@ -8443,9 +8823,10 @@ function visitHorizon(on){
 }
 function home(){
   const orgs=D.organizations||[], gen=D.generated||"";
-  /* THE SAME ROLES THE JOBS TAB OPENS ON: quota-carrying, and the United
-     States default, which keeps everything not positively placed outside it
-     (filters' u==="us"). This counted every quota row worldwide, so the
+  /* THE SAME ROLES THE JOBS TAB OPENS ON: every SLED role the board holds
+     (quota-carrying only until 2026-12-08), and the United States default,
+     which keeps everything not positively placed outside it (filters'
+     u==="us"). This counted every quota row worldwide, so the
      front page promised "All 1,025" and its link landed on "472 roles", and
      two of the six newest roles shown were in Denmark and Pakistan (launch
      audit, 2026-10-06). A number on the front page is a promise about the
@@ -8503,7 +8884,9 @@ function home(){
      since 08-17 (launch audit 2). build_board sets seller_debut from both
      records; absent means not a debut, or not known to be one. */
   const debutIds=new Set(orgs.filter(o=>o.seller_debut).map(o=>o.id));
-  const debut=[...new Set(freshQ.filter(p=>debutIds.has(p.company_id)).map(p=>p.company))];
+  // a SELLER's req: the default holds every family since 2026-12-08, and an
+  // engineer new tonight at a seller_debut company is not its first seller
+  const debut=[...new Set(freshQ.filter(p=>p.quota_carrying&&debutIds.has(p.company_id)).map(p=>p.company))];
 
   /* WHAT THEY SELL INTO, in OPENINGS, as the board it opens leads with.
      Counting rows put "Parks & Rec 258" over a board reading "32 roles", 228
@@ -8514,7 +8897,7 @@ function home(){
      delivered 119. A promise and a result computed the same way cannot
      drift. */
   // the same list the sector dropdown is built from, in jobs()
-  const ALL_SECTORS=[...new Set(D.postings.map(x=>x.sector).filter(Boolean))];
+  const ALL_SECTORS=[...new Set(D.postings.flatMap(x=>coFilings(x).map(f=>f.sector)).filter(Boolean))];
   const bySec={}, secCo={}, coName={};
   q.forEach(p=>{
     ALL_SECTORS.forEach(name=>{ if(!inSector(p,name))return;
@@ -8538,11 +8921,12 @@ function home(){
   /* HIRING HARDEST, by the count the Companies tab prints and on boards we
      read, as its own spotlight ranks them: ranked on the US-only default it
      said ZOLL 48 ahead of Motorola 32, over a list showing Motorola 62 and
-     ZOLL 60 (launch audit 2, 2026-10-09). */
+     ZOLL 60 (launch audit 2, 2026-10-09). Open roles of every SLED family
+     since 2026-12-08, as the spotlight counts them (sellers before). */
   // the spotlight's own order, ties included, or a tie for third names a
   // company the page it links to does not
-  const hardest=orgs.filter(o=>(o.quota_roles||0)>0&&boardState(o)==="read")
-    .sort((a,b)=>b.quota_roles-a.quota_roles||(b.open_roles||0)-(a.open_roles||0)
+  const hardest=orgs.filter(o=>(o.open_roles||0)>0&&boardState(o)==="read")
+    .sort((a,b)=>b.open_roles-a.open_roles
       ||String(a.name).localeCompare(String(b.name)))
     .slice(0,3);
 
@@ -8564,7 +8948,7 @@ function home(){
   // who we know is standing there and has roles open, logos first
   const faces=r=>cfRoster(r.tag).filter(o=>(o.open_roles||0)>0)
     .sort((a,b)=>(D.logos&&D.logos[b.id]?1:0)-(D.logos&&D.logos[a.id]?1:0)
-      ||(b.quota_roles||0)-(a.quota_roles||0)).slice(0,3);
+      ||(b.open_roles||0)-(a.open_roles||0)).slice(0,3);
 
   /* PAY, WHERE POSTED: the highest yearly ranges on the board, by the top of
      the range, each one a figure every posting of the role states, and one
@@ -8629,10 +9013,10 @@ function home(){
       data-sec="${esc(name)}"><span>${esc(name)}</span> <b>${k.toLocaleString()}</b></a>`;
 
   const head=fo
-    ? `<span class="fp-u">${numWords(fo)} new</span> sales role${fo===1?"":"s"} reached the board this run.`
+    ? `<span class="fp-u">${numWords(fo)} new</span> role${fo===1?"":"s"} reached the board this run.`
     : qOpenings
-    ? `<span class="fp-u">${numWords(qOpenings)} sales role${qOpenings===1?"":"s"}</span> at govtech companies.`
-    : "No sales roles on the board this run.";
+    ? `<span class="fp-u">${numWords(qOpenings)} role${qOpenings===1?"":"s"}</span> at govtech companies.`
+    : "No roles on the board this run.";
   const n=qOpenings.toLocaleString();
   const topSec=secs.length?secs[0][0]:"";
   const cols=[];
@@ -8640,8 +9024,8 @@ function home(){
       <h2 id="fp-hire-h">Hiring hardest</h2>
       <div class="fp-hire">${hardest.map(o=>`<a href="?co=${encodeURIComponent(o.id)}" data-co="${esc(o.id)}">
         ${logo(o.name,o.id)}<span class="nm">${esc(o.name)}</span>
-        <b class="fp-big">${o.quota_roles.toLocaleString()}</b></a>`).join("")}</div>
-      <p class="fp-cap">Quota-carrying roles open at each, in every country.
+        <b class="fp-big">${o.open_roles.toLocaleString()}</b></a>`).join("")}</div>
+      <p class="fp-cap">Open roles at each, in every country.
         <a href="?tab=companies&amp;chire=1" data-tab>See who is hiring &rarr;</a></p>
     </section>`);
   if(floor.length){
@@ -8673,7 +9057,7 @@ function home(){
         ${q.length.toLocaleString()} postings state pay; we never guess the rest.</p>
     </section>`);
 
-  $("#view").innerHTML=`<h1 class="vh">SLED JOBS: sales jobs at govtech companies</h1>
+  $("#view").innerHTML=`<h1 class="vh">SLED JOBS: jobs at govtech companies</h1>
   <div class="fp">
   <section class="fp-top" aria-labelledby="fp-h">
     ${gen?`<p class="fp-eyebrow">The board, read ${esc(longDate(gen))}</p>`:""}
@@ -8690,8 +9074,8 @@ function home(){
       <a class="fp-chip" href="?pay=stated" data-board>States pay</a>
       ${topSec?`<a class="fp-chip" href="?sec=${encodeURIComponent(topSec)}" data-board>${esc(topSec)}</a>`:""}
     </div>
-    <p class="fp-scope">Counted as the board opens them: quota-carrying roles,
-      not placed outside the US.</p>
+    <p class="fp-scope">Counted as the board opens them: all the SLED roles it
+      carries, not placed outside the US.</p>
     ${sinceLastVisit()}
   </section>
 
@@ -9668,9 +10052,10 @@ function cfOpenPanel(tag,fromUrl){
   if(!CF_OPEN)CF_OPENER=document.activeElement;
   CF_OPEN=tag;
   // the middleware's title for a shared ?e= link, kept once the app draws
-  // "who is hiring" only over a floor where somebody is hiring a seller, as
-  // the /e/ page and the middleware say it (review of launch audit 3)
-  document.title=`${r.name||tag}${cfRoster(tag).some(o=>o.quota_roles)?": who is hiring":""} · SLED JOBS`;
+  // "who is hiring" only over a floor where somebody has a role open (a
+  // seller until 2026-12-08), as the /e/ page and the middleware say it
+  // (review of launch audit 3)
+  document.title=`${r.name||tag}${cfRoster(tag).some(o=>o.open_roles)?": who is hiring":""} · SLED JOBS`;
   let host=$("#cf-panel");
   if(!host){
     host=document.createElement("div");
@@ -9926,13 +10311,31 @@ function paintRating(box,d){
       e.stopPropagation();
       const v=+b.dataset.v;      // 1 for yes, 0 for no
       stars.querySelectorAll("button").forEach(x=>x.disabled=true);
+      /* SIGNED OUT IS A DOOR (final review, 2026-12-14). Once the boards are
+         open a signed-out reader sees these buttons, but /api/rate keeps its
+         sign-in: the gate answers 403 not_signed_in (rate.js never answers
+         403 itself), and the row said "That did not save. Try again later.",
+         which no later try mends. Ask for the sign-in, back to this page.
+         THE WORD, NOT THE STATUS: the gate's refusal of /api/* is always that
+         JSON, while a 403 whose body is not JSON is somebody else's (a
+         Cloudflare firewall or bot rule), and reading it as "sign in" told a
+         member who IS signed in to sign in, with no way forward. It did not
+         save, and the row says so. */
+      const signInToRate=()=>{
+        const to=safeUrl("/signin?to="+encodeURIComponent(location.pathname+location.search));
+        votes.innerHTML=`<a href="${esc(to)}">Sign in to rate</a>`;
+        votes.className="cfthin";
+        stars.querySelectorAll("button").forEach(x=>x.disabled=false);
+      };
+      let r=null;
       try{
-        const r=await fetch("/api/rate",{method:"POST",
+        r=await fetch("/api/rate",{method:"POST",
           headers:{"content-type":"application/json"},
           body:JSON.stringify({tag:box.dataset.rate,score:v})});
         const j=await r.json();
         if(j&&j.ok){ rememberRating(box.dataset.rate,v); rememberFresh(box.dataset.rate,j);
                      paintRating(box,j); }
+        else if(j&&j.error==="not_signed_in") signInToRate();
         else{
           /* Say what went wrong in the row itself. A silent failure here
              reads as "my vote counted" and it did not. */
@@ -9941,7 +10344,11 @@ function paintRating(box,d){
           stars.querySelectorAll("button").forEach(x=>x.disabled=false);
         }
       }catch{
-        votes.textContent="No connection \u2014 your rating was not saved.";
+        /* an answer whose body is not JSON (a firewall's 403 page, the
+           platform's error page) did arrive: it did not save. No answer at
+           all is no connection. */
+        votes.textContent=r?"That did not save. Try again later."
+                           :"No connection \u2014 your rating was not saved.";
         votes.className="cfthin";
         stars.querySelectorAll("button").forEach(x=>x.disabled=false);
       }
@@ -10399,7 +10806,7 @@ function wireCfRows(){
 }
 
 const VIEWS=Object.assign(Object.create(null),
-  {home,jobs,companies,conferences,saved:savedView,intel,how});
+  {home,jobs,companies,conferences,saved:savedView,how});
 /* ?tab= comes off a url a stranger can edit, so an unknown value falls back to
    the board rather than throwing and leaving a blank page behind. */
 /* THE BOARD IS OLD AND THE PAGE SHOULD SAY SO WHERE A VISITOR IS LOOKING.
@@ -10460,15 +10867,15 @@ function markNav(){
    roles" on every role and company, so a screen reader announced nothing
    when one opened and every tab in a browser read the same (launch audit 2,
    2026-10-09). The middleware gives a shared link the same words. */
-const VIEW_TITLES={jobs:"Sales jobs in govtech",companies:"Govtech companies",
-  conferences:"Govtech conferences",
-  intel:"Govtech market intel",saved:"Saved",how:"How listings get here"};
+// "jobs at govtech companies" since 2026-12-08: the board is every SLED role
+const VIEW_TITLES={jobs:"Jobs at govtech companies",companies:"Govtech companies",
+  conferences:"Govtech conferences",saved:"Saved",how:"How listings get here"};
 function viewTitle(){
   if(tab==="jobs"&&ROLE){
     const p=D.postings.find(x=>x.id===ROLE)||D.postings.find(x=>x.id.startsWith(ROLE+"::"));
     return (p?`${p.title} at ${p.company}`:"Role no longer listed")+" · SLED JOBS";
   }
-  return VIEW_TITLES[tab]?`${VIEW_TITLES[tab]} · SLED JOBS`:"SLED JOBS — govtech sales roles";
+  return VIEW_TITLES[tab]?`${VIEW_TITLES[tab]} · SLED JOBS`:"SLED JOBS — jobs at govtech companies";
 }
 /* Opening a role or a company moves focus to its heading, so the reader
    lands on what they opened rather than on <body>. Not at boot. */
@@ -10618,11 +11025,12 @@ async function whoAmI(){
       $("#tabs").appendChild(t);
     }
     document.documentElement.classList.add("jh");
-    /* THE PANEL ONLY WHERE JOB HUNTER ANSWERS IT: the board's own host, whose
-       Job Hunter is hunter.<it>. Its door gives the board's address, and no
-       other, leave to read (serve.py); on solesourcejobs.com or the pages.dev
-       alias the button would ask and never hear (second review, 2026-10-26).
-       The Flag and the tab are links, and work from anywhere. */
+    /* THE PANEL ONLY ON THE BOARD'S OWN HOST, whose Job Hunter is hunter.<it>
+       (second review, 2026-10-26). Since 2026-11-23 the panel asks this
+       site's own server, which answers only on the site's own address,
+       where the sign-in cookie lives (it is host-only); on
+       solesourcejobs.com or the pages.dev alias the button would ask and be
+       refused. The Flag and the tab are links, and work from anywhere. */
     if(new URL(JH_APP).hostname==="hunter."+location.hostname.replace(/^www\./,""))
       document.documentElement.classList.add("jhp");
   }
@@ -10729,8 +11137,11 @@ function start(d){
      at ?tab=submit, a tab this board never had, and landed on the job board
      with nothing to fill in (launch audit 2, 2026-10-09). With ?co= the
      context box starts on that company. The flag leaves the address once
-     read, so a reload does not reopen the form. */
+     read, so a reload does not reopen the form. Coming back from the
+     sign-in a signed-out Submit asked for, what was typed is put back first
+     (takeAddDraft), so the company's name does not replace the note. */
   if(wantAdd){
+    takeAddDraft();
     const o=addCo?(D.organizations||[]).find(x=>x.id===addCo):null;
     const ctx=document.getElementById("add-ctx");
     if(ctx&&o&&!ctx.value)ctx.value=`About ${o.name}: `;

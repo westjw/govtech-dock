@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Scope 3 Emissions and Waste After COP31: Why Traceability Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evreka.co/blog/scope-3-emissions-and-waste-traceability/"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://evreka.co/blog/ai-assistants-epr-csrd-reporting/"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "DIWASS vereisten: wat moet u indienen, wanneer en hoe",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://evreka.co/nl/blog/diwass-vereisten/"
   }
  ],
  "profile": {

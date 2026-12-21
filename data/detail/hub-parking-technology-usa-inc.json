@@ -1,8 +1,53 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-16",
    "date_source": "near-h1",
+   "first_seen": "2026-12-16",
+   "headline": "The Long-Term Value of Connected Parking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/the-long-term-value-of-connected-parking/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "New Case Study \u2013 Modernizing Parking Management at Malta International Airport",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/new-case-study-modernizing-parking-management-at-malta-international-airport/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "5 reasons to visit HUB & FAAC Technologies at Intersec Dubai",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/5-reasons-to-visit-hub-faac-technologies-at-intersec-dubai/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "25 Bays of Christmas: the HUB Advent Calendar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/25-bays-of-christmas-the-hub-advent-calendar/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-25",
+   "headline": "A more secure way to manage parking access",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hubparking.com/news/a-more-secure-way-to-manage-parking-access/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Building Operations That Work When Things Don't Go as Planned",
    "kind": "press",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hubparking.com/news/hub-parking-strengthens-australian-presence-through-strategic-nsw-partnership-with-rapid-automatic-access/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "New CAAT Torino Case Study: Digitalizing access management for the agri-food hub",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/new-caat-torino-case-study-digitalizing-access-management-for-the-agri-food-hub/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "HUB Parking Technology Broadens Collaboration with TPS Traffic & Parking Systems in Australia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/hub-parking-broadens-collaboration-with-tps-traffic-and-parking-systems-in-australia/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "index-text",
-   "first_seen": "2026-09-10",
-   "headline": "HUB Parking Technology Expands Customer Reach in the Netherlands with New PARKRable Partnership",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/hub-parking-technology-expands-customer-reach-in-the-netherlands-with-new-parkrable-partnership/"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Making payment fa... \u2192",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/making-payment-faster-in-just-one-scan-with-j4pay/"
-  },
-  {
-   "date": "2026-08-12",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Smart Parking - Summer Edition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hubparking.com/news/smart-parking-summer-edition/"
   }
  ],
  "profile": {

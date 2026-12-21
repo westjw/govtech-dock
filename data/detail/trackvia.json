@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "What did your team discover too late this year?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackvia.com/blog/catch-job-cost-overruns-earlier/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-14",
+   "headline": "4 Ways to Simplify Field Operations with TrackVia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackvia.com/blog/4-ways-to-simplify-field-operations-with-trackvia/"
+  },
+  {
    "date": "2026-11-20",
-   "date_source": "time",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Claude for Manufacturing is here. Is your plant data ready?",
    "kind": "press",
@@ -10,8 +28,8 @@
    "url": "https://trackvia.com/blog/claude-for-manufacturing-plant-data-ready/"
   },
   {
-   "date": "2026-11-20",
-   "date_source": "time",
+   "date": "2026-11-19",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "From AI Beginner to Building an App in 20 Minutes: How Innoved Institute Is Putting TrackVia AI to Work",
    "kind": "press",
@@ -19,8 +37,8 @@
    "url": "https://trackvia.com/blog/innoved-institute-from-ai-beginner-to-building-an-app-in-20-minutes/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "time",
+   "date": "2026-11-09",
+   "date_source": "card-date",
    "first_seen": "2026-11-13",
    "headline": "Your Inspections Went Digital. Your Safety and Compliance Record Didn\u2019t.",
    "kind": "press",
@@ -28,22 +46,13 @@
    "url": "https://trackvia.com/blog/manufacturing-safety-compliance-audit-readiness/"
   },
   {
-   "date": "2026-11-09",
-   "date_source": "time",
+   "date": "2026-10-29",
+   "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "4 Best Practices to Grow Your Business and Control Costs: Lessons from Cascade Stucco",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trackvia.com/blog/cascade-stucco-webinar-recap-grow-your-business-and-control-costs/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "The Next Chapter for Field Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://trackvia.com/blog/the-next-chapter-for-field-operations/"
   },
   {
    "date": "2026-10-06",
@@ -56,7 +65,16 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "time",
+   "date_source": "card-date",
+   "first_seen": "2026-10-05",
+   "headline": "The Next Chapter for Field Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackvia.com/blog/the-next-chapter-for-field-operations/"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "card-date",
    "first_seen": "2026-10-08",
    "headline": "Best Practices in Field Operations: Lessons from Vee-Jay Cement",
    "kind": "press",
@@ -73,8 +91,8 @@
    "url": "https://trackvia.com/press/trackvia-launches-next-generation-ai-ready-field-operations-platform/"
   },
   {
-   "date": "2026-09-30",
-   "date_source": "time",
+   "date": "2026-08-27",
+   "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Best Practices for Modern Field Operations",
    "kind": "press",
@@ -82,31 +100,50 @@
    "url": "https://trackvia.com/blog/best-practices-for-modern-field-operations/"
   },
   {
-   "date": "2026-08-27",
-   "date_source": "time",
+   "date": "2026-08-24",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "You Didn\u2019t Outgrow the Spreadsheet. You Outgrew What Replaced It.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trackvia.com/blog/you-didnt-outgrow-the-spreadsheet-you-outgrew-what-replaced-it/"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Disaster Response for State Agencies: A Field Workflow Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://trackvia.com/blog/disaster-response-for-state-agencies-a-field-workflow-guide/"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "You Shouldn\u2019t Have to Out-Work Your Software: A Workflow Automation Guide for Public Sector Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://trackvia.com/blog/a-workflow-automation-guide-for-public-sector-teams/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TrackVia sells a low-code workflow management platform that converts manual, paper-based processes into digital, automated workflows. The platform lets users build and customize workflow apps without coding, and connects with other business systems to centralize data. A mobile version extends the same workflow tools to remote and field workers, letting them receive work orders and capture data from any device.",
+   "TrackVia presents itself as being used across sectors such as construction, medical, and engineering, as shown by its published case studies. The platform is built for enterprise use, with compliance certifications aimed at organizations with security and regulatory requirements."
+  ],
+  "quote": {
+   "text": "Business Led, IT Approved \u00ae",
+   "url": "https://trackvia.com"
+  },
+  "sources": [
+   {
+    "url": "https://trackvia.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trackvia.com/platform/overview/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trackvia.com/platform/mobile/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://trackvia.com/platform/overview/",
+    "https://trackvia.com",
+    "https://trackvia.com/platform/mobile/"
+   ],
+   [
+    "https://trackvia.com",
+    "https://trackvia.com/platform/overview/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

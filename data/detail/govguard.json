@@ -1,0 +1,129 @@
+{
+ "news": [
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Texas Public Information Act: Deadlines, Exceptions, and Charges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/texas-public-information-act"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Florida Public Records Law: Response Times, Exemptions, and Fees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/florida-public-records-law"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "California Public Records Act: Deadlines, Exemptions, and Fees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/california-public-records-act"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "FOIA Software for Government Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/foia-software"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Police Records Redaction Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/police-records-redaction"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "The Real Cost of FOIA Is Staff Time: Where the Hours Actually Go",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/cost-of-foia-is-staff-time"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Legacy FOIA Software Tracks Requests. It Doesn't Do the Work.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/legacy-foia-software"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "How GovGuard Cuts FOIA Review Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/how-govguard-cuts-foia-review-time"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "FOIA Response Deadlines by State: All 50 States and Federal FOIA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/foia-response-deadlines-by-state"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Illinois FOIA Exemptions Explained: What Section 7 Lets You Redact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/illinois-foia-exemptions"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "How to Redact Body Camera Footage for Records Requests",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govguard.com/resources/how-to-redact-body-camera-footage"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "GovGuard builds AI agents that automate government workflows, starting with public records requests under FOIA. The platform is described as being for FOIA discovery and response, moving a request from intake to a redacted release. Each request is routed automatically to the right department based on type, records, and prior handling, and agents find responsive records across email, documents, and shared systems before ranking them by relevance.",
+   "The system flags personal and sensitive details and ties each one to a statutory exemption, then drafts a response letter in the agency's own templates with exemptions cited for staff review. The FAQ explains that the system connects securely to a city's archives, and when a request comes in, agents pinpoint relevant documents, auto-flag sensitive information, and draft the response letter for city staff. Records can be ingested from a wide variety of file types including emails and email archives, PDFs, documents and spreadsheets, uploaded directly or pulled from Microsoft 365."
+  ],
+  "quote": {
+   "text": "The platform for FOIA discovery and response.",
+   "url": "https://www.govguard.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.govguard.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govguard.com/"
+   ],
+   [
+    "https://www.govguard.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

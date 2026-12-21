@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-12",
+   "date": "2026-12-17",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "ROLLER Appoints Former Storable President Charlie Marriott to Help Accelerate Global Growth",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.roller.software/blog/roller-appoints-charlie-marriott-as-president"
+  },
+  {
+   "date": "2026-12-14",
    "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "ROLLER Completes SOC 1, SOC 2, ISO 27001, and PCI DSS Audits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/roller-completes-soc-1-soc-2-iso-27001-and-pci-dss-audits"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to Open a Children's Museum",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/how-to-open-a-childrens-museum"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to Open a Ninja Warrior Gym",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/how-to-open-a-ninja-warrior-gym"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "How to Win Members and Keep Them: Insights From the 2027 Benchmark Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/membership-insights-from-the-2027-attractions-industry-benchmark-report"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "What Brings Guests Back? Insights from the 2027 Benchmark Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/repeat-guest-insights-from-the-2027-attractions-industry-benchmark-report"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Sell the Celebration: Party Insights from the 2027 Benchmark Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/party-booking-insights-from-the-2027-attractions-industry-benchmark-report"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Online Booking Insights from the 2027 Attractions Industry Benchmark Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/online-booking-insights-from-the-2027-attractions-industry-benchmark-report"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Celebrating the 2026 ROLLER Partner Impact Awards at IAAPA Orlando",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/roller-partner-impact-awards-2026"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "IAAPA Expo 2026 Recap: A Record-Breaking Week in Orlando",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/iaapa-expo-2026-recap"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Five Questions I Wish I'd Asked Before We Built Our Own Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/five-questions-i-wish-id-asked-before-we-built-our-own-platform"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "How to Increase Average Order Value at Your Venue",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.roller.software/blog/how-to-increase-average-order-value"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "ROLLER at IAAPA Expo Europe 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/iaapa-expo-europe-2026-recap"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "What's Working, and What's Next, in AI-Powered Guest Retention",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/whats-working-and-whats-next-in-ai-powered-guest-retention"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "6 key takeaways from the 2027 Attractions Industry Benchmark Report",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/6-key-takeaways-from-the-2027-attractions-industry-benchmark-report"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "WWA Show 2026 Recap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/wwa-show-2026-recap"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Prison Island went from one activity to a multi-experience venue. ROLLER scaled with every step.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/prison-island"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "IATP 2026 Highlights and Key Takeaways",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/iatp-2026-recap"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Why We Rock the Spectrum Chose ROLLER + Patch Retention, and What It Fixed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/wrts-and-patch-retention"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Sk8 Expo 2026 Recap: Back at Margaritaville with the skating community",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/sk8-expo-2026-recap"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Loyalty Playbook: How to Turn One-Time Visitors into Regulars",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/loyalty-playbook-webinar-how-to-turn-one-time-visitors-into-regulars"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Dina built We Rock the Spectrum so no child would be left out. Then growth uncovered a barrier no one expected.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/we-rock-the-spectrum"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "What the 1 October Australian surcharge ban means for your venue and your card acceptance costs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/what-the-1-october-2026-surcharge-ban-means-for-your-venue"
   }
  ],
  "profile": {

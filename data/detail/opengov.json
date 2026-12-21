@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Licensed but Not Taxed: Where Business Records Break",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://opengov.com/resources/blog/licensed-but-not-taxed/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "How Government Procurement Strengthens Grant Compliance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://opengov.com/resources/blog/government-procurement-grant-compliance/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Government Tax and Revenue Software: How to Evaluate Vendors Before You\u2019re Locked Into the Wrong System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://opengov.com/resources/blog/tax-revenue-software-buyers-guide-2027/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "Government Procurement Turnover: How to Protect Your Record When Buyers Move On",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://opengov.com/resources/blog/government-procurement-turnover/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://opengov.com/resources/blog/311-request-management-system-costs/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "What Is Asset Aware Permitting? 5 Best Practices for Public Works Permits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://opengov.com/resources/blog/asset-aware-permitting-best-practices/"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Retirement Crisis in Local Government Finance: How to Protect Your Institutional Knowledge",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://opengov.com/resources/blog/institutional-knowledge-government/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Is a CIP: A Guide to Capital Improvement Plans, Capital Projects, and Capital Budgets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://opengov.com/resources/blog/capital-improvement-plans-101/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Large-Scale Government Procurement Needs a Different Approach to Compliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://opengov.com/resources/blog/large-scale-government-procurement-needs-a-different-approach-to-compliance/"
   }
  ],
  "profile": {

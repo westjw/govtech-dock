@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "eSmart Systems builds software for virtual inspection and intelligence of power grid assets, centered on its Grid Vision product. The platform structures asset and image data into a digital model of the grid, using computer vision models to detect defects and support risk-based decisions. It offers eighty or more computer vision models that detect defects across hundreds of defect types and works with multiple data capture methods.",
+   "Three applications sit on top of the platform: Grid Vision for grid asset intelligence, Permitto for certification and access for field crews, and AI Studio for rapid AI model generation. Buyers include municipal and investor owned utilities and transmission network operators who use Grid Vision for inspection, maintenance planning, and capital planning."
+  ],
+  "quote": {
+   "text": "A structured, intelligent data platform that turns asset and image data into a living digital twin",
+   "url": "https://www.esmartsystems.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.esmartsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.esmartsystems.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.esmartsystems.com/platform/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.esmartsystems.com",
+    "https://www.esmartsystems.com/platform/"
+   ],
+   [
+    "https://www.esmartsystems.com/platform/",
+    "https://www.esmartsystems.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

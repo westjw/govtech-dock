@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Valmont designs and manufactures custom utility structures that bring energy and opportunity to every corner of the nation. The company also makes light poles intended to make cities feel safer, alongside irrigation systems that help feed the world. Valmont has operated for 80 years, providing products and solutions to support vital infrastructure and advance agricultural productivity.",
+   "The company states it manufactures the things that matter, spanning utility poles, lighting infrastructure, and irrigation systems. Valmont also frames its infrastructure work as engineering that matters, alongside precision irrigation for agriculture."
+  ],
+  "quote": {
+   "text": "From creating custom utility structures that bring energy and opportunity to every corner of the nation, to light poles that make our cities feel safer and irrigation systems that help feed the world.",
+   "url": "https://www.valmont.com/company"
+  },
+  "sources": [
+   {
+    "url": "https://www.valmont.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.valmont.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.valmont.com/company",
+    "https://www.valmont.com"
+   ],
+   [
+    "https://www.valmont.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

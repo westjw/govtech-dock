@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-24",
+   "headline": "How to choose a community engagement platform (with RFP checklist)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govocal.com/blog/how-to-choose-a-community-engagement-platform"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-24",
+   "headline": "What is a community engagement platform?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govocal.com/blog/what-is-a-community-engagement-platform"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-10-05",
+   "headline": "Quoi de neuf chez Go Vocal : votes v\u00e9rifi\u00e9s, services structur\u00e9s, et une plateforme \u00e0 votre image",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govocal.com/fr-fr/blog/quoi-de-neuf-chez-go-vocal-aout-2026"
+  },
+  {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-10-29",
    "headline": "Participation without policy is a microphone nobody plugged in",
    "kind": "press",
@@ -10,8 +37,26 @@
    "url": "https://www.govocal.com/blog/participation-without-policy-microphone-nobody-plugged-in"
   },
   {
+   "date": "2026-10-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "From spreadsheets to streets: Meaningful community engagement in budgeting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govocal.com/blog/meaningful-community-engagement-in-municipal-budgeting"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "How can AI help prioritize issues based on public feedback?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govocal.com/blog/how-can-ai-help-prioritize-issues-based-on-public-feedback"
+  },
+  {
    "date": "2026-08-25",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "What's new on Go Vocal: reach more residents, run participation your way, and prove your results",
    "kind": "press",
@@ -20,7 +65,7 @@
   },
   {
    "date": "2026-08-25",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-10-05",
    "headline": "What's new on Go Vocal: consolidation, inclusion, and results you can stand behind",
    "kind": "press",
@@ -29,7 +74,7 @@
   },
   {
    "date": "2026-08-25",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-10-05",
    "headline": "Wat is er nieuw bij Go Vocal: meer bereik, meer grip, en een platform dat bij je past",
    "kind": "press",
@@ -38,7 +83,7 @@
   },
   {
    "date": "2026-08-25",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-10-05",
    "headline": "Wat is er nieuw bij Go Vocal: structuur, bereik en vertrouwen, ingebouwd in het platform",
    "kind": "press",
@@ -47,7 +92,7 @@
   },
   {
    "date": "2026-08-25",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-10-05",
    "headline": "Was ist neu bei Go Vocal: Struktur, Reichweite und Vertrauen, direkt in der Plattform",
    "kind": "press",
@@ -55,58 +100,13 @@
    "url": "https://www.govocal.com/de/blog/was-ist-neu-bei-go-vocal-august-2026"
   },
   {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Quoi de neuf chez Go Vocal : votes v\u00e9rifi\u00e9s, services structur\u00e9s, et une plateforme \u00e0 votre image",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govocal.com/fr-fr/blog/quoi-de-neuf-chez-go-vocal-aout-2026"
-  },
-  {
    "date": "2026-06-23",
-   "date_source": "json-ld",
+   "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Beyond online and offline: building listening infrastructure for hybrid participation",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govocal.com/blog/beyond-online-and-offline-building-listening-infrastructure-for-hybrid-participation"
-  },
-  {
-   "date": "2026-05-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Mayor Danene Sorace joins Go Vocal as Senior Strategic Advisor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govocal.com/blog/mayor-danene-sorace-joins-go-vocal-as-senior-strategic-advisor"
-  },
-  {
-   "date": "2026-05-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Mayor Danene Sorace joins Go Vocal as Senior Strategic Advisor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govocal.com/en-uk/blog/mayor-danene-sorace-joins-go-vocal-as-senior-strategic-advisor"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What\u2019s really changing in participation? Insights from Dutch municipalities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govocal.com/blog/whats-really-changing-in-participation-insights-from-dutch-municipalities"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Wat verandert er \u00e9cht in participatie? Inzichten van Nederlandse gemeenten",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govocal.com/nl-nl/blog/whats-really-changing-in-participation-insights-from-dutch-municipalities"
   }
  ],
  "profile": {

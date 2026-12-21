@@ -3,7 +3,7 @@
  "conference": "CEC Convention",
  "found": true,
  "source_url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
- "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 29 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-03; 25 a reader had dropped stayed dropped. Added 3 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-15; 26 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "A Rifkin Co-Fitness on the job division",
@@ -99,6 +99,30 @@
     "why": "Education staffing arm of Aya Healthcare",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Bloomsbury Academic",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: academic book publisher, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "academic book publisher, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Brigham Young University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university exhibiting an education programme, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university exhibiting an education programme, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -271,6 +295,19 @@
    }
   },
   {
+   "name": "Department of War Education Activity (DoWEA)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: federal defense department schools system, a government body that buys",
+   "read": {
+    "verdict": "agency",
+    "why": "federal defense department schools system, a government body that buys",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: federal defense department schools system, a government body that buys"
+  },
+  {
    "name": "Diffit for Teachers",
    "website": null,
    "is_govtech": true,
@@ -280,6 +317,18 @@
     "why": "AI tool for differentiated instructional materials, sold to teachers and schools",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Drexel University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university; exhibits at a special-education convention for its programmes, not a tech product vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university; exhibits at a special-education convention for its programmes, not a tech product vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {
@@ -489,6 +538,18 @@
    "is_govtech": null
   },
   {
+   "name": "Kent State University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university exhibiting an education programme, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university exhibiting an education programme, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "Kid Spark Education",
    "website": null,
    "is_govtech": false,
@@ -499,6 +560,17 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Kids Thrive",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "name alone does not say what Kids Thrive sells; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
   },
   {
    "name": "Lakeshore Learning Materials",
@@ -561,6 +633,29 @@
    }
   },
   {
+   "name": "LifeCourse Nexus",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university-based supports-framework programme (Charting the LifeCourse), not a software product",
+   "read": {
+    "verdict": "supplier",
+    "why": "university-based supports-framework programme (Charting the LifeCourse), not a software product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Mastermind Cognitive Training",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "cognitive-training offering; cannot tell whether it is a software product or a service; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
+  },
+  {
    "name": "Math Teachers Press, Inc.",
    "website": null,
    "is_govtech": false,
@@ -582,6 +677,34 @@
     "why": "Healthcare staffing firm",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "McGraw Hill",
+   "website": null
+  },
+  {
+   "name": "Miami University",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university exhibiting an education programme, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university exhibiting an education programme, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Michigan Association of Administrators of Special Education (MAASE)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: state association of special-education administrators, a trade body",
+   "read": {
+    "verdict": "supplier",
+    "why": "state association of special-education administrators, a trade body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -618,6 +741,30 @@
     "why": "Nonprofit advocacy organisation",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "National Professional Resources, Inc.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: educational resources and professional-development publisher, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "educational resources and professional-development publisher, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Nevada General Curriculum Access Center (UNLV)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university-run curriculum access programme, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university-run curriculum access programme, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -679,6 +826,18 @@
    "is_govtech": null
   },
   {
+   "name": "OAPSA",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Ohio association of pupil-services administrators, a trade body",
+   "read": {
+    "verdict": "supplier",
+    "why": "Ohio association of pupil-services administrators, a trade body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "OATECA",
    "website": null,
    "read": {
@@ -702,6 +861,17 @@
    }
   },
   {
+   "name": "Ori Learning",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "name alone does not say what Ori Learning sells; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
+  },
+  {
    "name": "Ozzystory",
    "website": null,
    "read": {
@@ -711,6 +881,18 @@
     "on": "2026-10-16"
    },
    "is_govtech": null
+  },
+  {
+   "name": "Paxton/Patterson",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: sells career-and-technical-education lab equipment and curriculum, hardware and training rather than software",
+   "read": {
+    "verdict": "supplier",
+    "why": "sells career-and-technical-education lab equipment and curriculum, hardware and training rather than software",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "Plural Publishing",
@@ -725,6 +907,18 @@
    }
   },
   {
+   "name": "Positive Education Program",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: nonprofit providing special-education and mental-health services to schools, a service provider",
+   "read": {
+    "verdict": "supplier",
+    "why": "nonprofit providing special-education and mental-health services to schools, a service provider",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "PRC-Saltillo",
    "website": null,
    "is_govtech": true,
@@ -734,6 +928,18 @@
     "why": "AAC devices sold with their own language software",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Provia Education Workforce Solutions",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: education staffing and workforce services, not a technology product",
+   "read": {
+    "verdict": "supplier",
+    "why": "education staffing and workforce services, not a technology product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -760,6 +966,18 @@
    }
   },
   {
+   "name": "Reading Horizons",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: sells literacy instruction software to school districts",
+   "read": {
+    "verdict": "vendor",
+    "why": "sells literacy instruction software to school districts",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "Real OT Solutions",
    "website": null,
    "is_govtech": false,
@@ -769,6 +987,30 @@
     "why": "Occupational therapy resources/services by its name",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Rethink Ed",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: sells special-education, behavior and social-emotional learning software platform to school districts",
+   "read": {
+    "verdict": "vendor",
+    "why": "sells special-education, behavior and social-emotional learning software platform to school districts",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Safety-Care by QBS",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: behavior-safety and crisis-intervention training provider, a training service",
+   "read": {
+    "verdict": "supplier",
+    "why": "behavior-safety and crisis-intervention training provider, a training service",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -844,6 +1086,30 @@
    }
   },
   {
+   "name": "Southern Methodist University: SCALE-UP",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: university programme (SMU SCALE-UP), not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "university programme (SMU SCALE-UP), not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Specialized Education Services, Inc",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: provides special-education schools and services to districts, a service provider",
+   "read": {
+    "verdict": "supplier",
+    "why": "provides special-education schools and services to districts, a service provider",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "SpedSync",
    "website": null,
    "is_govtech": true,
@@ -880,6 +1146,41 @@
    }
   },
   {
+   "name": "Student Run Enterprises",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: school-based student-run business programme and curriculum, not a software product",
+   "read": {
+    "verdict": "supplier",
+    "why": "school-based student-run business programme and curriculum, not a software product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "TAESE",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: Technical Assistance for Excellence in Special Education, a centre at Utah State University (taese.org) giving technical assistance and training to state and local education agencies: a university programme, services",
+   "read": {
+    "verdict": "supplier",
+    "why": "Technical Assistance for Excellence in Special Education, a centre at Utah State University (taese.org) giving technical assistance and training to state and local education agencies: a university programme, services",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "Tally100",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "name alone does not say what Tally100 sells; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
+  },
+  {
    "name": "Tandem",
    "website": null,
    "read": {
@@ -903,6 +1204,42 @@
    }
   },
   {
+   "name": "TFH Special Need Toys",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: sells toys and sensory products for special needs, physical goods",
+   "read": {
+    "verdict": "supplier",
+    "why": "sells toys and sensory products for special needs, physical goods",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "Time Timer, LLC.",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   }
+  },
+  {
+   "name": "TORSH",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: sells a video-based teacher coaching and professional-learning software platform to school districts",
+   "read": {
+    "verdict": "vendor",
+    "why": "sells a video-based teacher coaching and professional-learning software platform to school districts",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
    "name": "TouchMath",
    "website": null,
    "is_govtech": false,
@@ -912,6 +1249,18 @@
     "why": "Multisensory math curriculum publisher; mainly print",
     "by": "agent:reader",
     "on": "2026-10-16"
+   }
+  },
+  {
+   "name": "Ukeru Systems (Grafton Integrated Health Network)",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: crisis-prevention training and padded-equipment programme from a health network, not a software product",
+   "read": {
+    "verdict": "supplier",
+    "why": "crisis-prevention training and padded-equipment programme from a health network, not a software product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
    }
   },
   {
@@ -955,6 +1304,17 @@
    "website": null
   },
   {
+   "name": "Whole Selves",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "name alone does not say what Whole Selves sells; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
+  },
+  {
    "name": "Wilson Language Training Corp.",
    "website": null,
    "is_govtech": false,
@@ -981,6 +1341,6 @@
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 25,
+ "read_dropped": 26,
  "quality_was": "good"
 }

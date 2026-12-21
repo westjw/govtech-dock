@@ -1,0 +1,124 @@
+{
+ "news": [
+  {
+   "date": "2026-10-15",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Not the new guy for long: two Trinity interns on eight months at Propylon",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/not-the-new-guy-for-long-two-trinity-interns-on-eight-months-at-propylon/?utm_source=rss&utm_medium=rss&utm_campaign=not-the-new-guy-for-long-two-trinity-interns-on-eight-months-at-propylon"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "What Happens When Sensitive Government Data Enters Public AI Systems?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/what-happens-when-sensitive-government-data-enters-public-ai-systems/?utm_source=rss&utm_medium=rss&utm_campaign=what-happens-when-sensitive-government-data-enters-public-ai-systems"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "When Expertise Gets Lost in Admin: Rethinking how Committees Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/the-hidden-cost-of-committee-administration/?utm_source=rss&utm_medium=rss&utm_campaign=the-hidden-cost-of-committee-administration"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The Long Transition from Paper Lawmaking to Structured Legislative Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/the-long-transition-from-paper-lawmaking-to-structured-legislative-systems/?utm_source=rss&utm_medium=rss&utm_campaign=the-long-transition-from-paper-lawmaking-to-structured-legislative-systems"
+  },
+  {
+   "date": "2026-04-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating Change: Gareth Oakes on the Future of Legislative Technology in Australia and APAC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/insights-on-australian-legislative-landscape/?utm_source=rss&utm_medium=rss&utm_campaign=insights-on-australian-legislative-landscape"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond SharePoint: How to Enable Accurate AI for Audit and Accounting Professionals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/beyond-sharepoint-how-to-enable-accurate-ai/?utm_source=rss&utm_medium=rss&utm_campaign=beyond-sharepoint-how-to-enable-accurate-ai"
+  },
+  {
+   "date": "2026-03-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Rethinking Legislative Tech Stacks: Why XML-Centric Architectures Fail to Support Statute Management and Publishing Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/rethinking-legislative-tech-stacks-why-xml-centric-architectures-fail-to-support-statute-management-and-publishing-workflows/?utm_source=rss&utm_medium=rss&utm_campaign=rethinking-legislative-tech-stacks-why-xml-centric-architectures-fail-to-support-statute-management-and-publishing-workflows"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Drowning in Comments: Why Agencies Need a Better Way Forward",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/drowning-in-comments-why-agencies-need-a-better-way-forward/?utm_source=rss&utm_medium=rss&utm_campaign=drowning-in-comments-why-agencies-need-a-better-way-forward"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AI in Legislative Work: Propylon\u2019s Resolution Generation Tool for Faster, Safer Drafting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/ai-in-legislative-work-propylons-resolution-generation-tool-for-faster-safer-drafting/?utm_source=rss&utm_medium=rss&utm_campaign=ai-in-legislative-work-propylons-resolution-generation-tool-for-faster-safer-drafting"
+  },
+  {
+   "date": "2025-11-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Aligning product strategy with real-world customer operations: why we prioritize face-to-face interaction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://propylon.com/aligning-product-strategy-with-real-world-customer-operations/?utm_source=rss&utm_medium=rss&utm_campaign=aligning-product-strategy-with-real-world-customer-operations"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Propylon provides domain-driven software for legislatures, parliaments and government bodies, alongside tools for consumers of laws, standards and guidance. Its drafting tools work within Microsoft Word and Microsoft 365 to help staff write legislation and regulation while handling technical structure behind the scenes. A publishing engine adds structure and metadata to documents and exports them to multiple human- and machine-readable formats, while a research portal tracks and explains changes to rules.",
+   "Beyond legislatures, the company builds content management platforms for managing, updating, and publishing primary law, standards, regulations, and guidance. These tools integrate rule updates into policies, manuals, and guidance workflows so organizations can track compliance and stay current as rules change."
+  ],
+  "quote": {
+   "text": "Empowering rule-makers and rule-takers in the AI era",
+   "url": "https://propylon.com"
+  },
+  "sources": [
+   {
+    "url": "https://propylon.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://propylon.com/our-story/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://propylon.com"
+   ],
+   [
+    "https://propylon.com/our-story/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

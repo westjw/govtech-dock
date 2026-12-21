@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import admin                                                    # noqa: E402
 import agents                                                   # noqa: E402
 import employer_log                                             # noqa: E402
+import group_names                                              # noqa: E402
 import roles                                                    # noqa: E402
 
 # Kinds this door cannot land, and WHY each one, because "no applier yet" is
@@ -166,7 +167,7 @@ def _accept_read(p: dict, by: str, why: str, force: bool) -> dict:
 
 
 def _accept_board(p: dict, by: str, why: str, force: bool) -> dict:
-    import add_company, verify_boards
+    import add_company, ats, verify_boards
     cid = p.get("id")
     kind, ref = (p.get("ats_type") or "").strip(), (p.get("ats_ref") or "").strip()
     if not kind or not ref:
@@ -176,12 +177,15 @@ def _accept_board(p: dict, by: str, why: str, force: bool) -> dict:
     if c is None:
         return {"error": "no such company"}
     block = {"type": kind, "ref": ref}
-    ok, detail = add_company.verify(block)
+    # (read, then asked whose it is: one request for the readers that keep
+    # what they read whole - ats.one_ask_a_board, as at the desk)
+    with ats.one_ask_a_board():
+        ok, detail = add_company.verify(block)
+        said = verify_boards.board_says(kind, ref) if ok else None
     if not ok:
         return {"error": f"the board does not read right now: {detail}. "
                          f"Nothing was written; a slug is never wired on a "
                          f"proposal alone"}
-    said = verify_boards.board_says(kind, ref)
     who = verify_boards.judge(c, said)
     if who["verdict"] == "MISMATCH" and not force:
         return {"error": f"{who['why']}. If they were acquired, record the "
@@ -203,10 +207,23 @@ def _accept_board(p: dict, by: str, why: str, force: bool) -> dict:
 
 def _accept_bucket(p: dict, by: str, why: str, force: bool) -> dict:
     saw = p.get("saw") or {}
-    return admin.act_place({"id": p["id"], "sector": p.get("sector"),
-                            "category": p.get("category"), "why": why,
+    # THE MOVE THE DESK SHOWED. q_proposals draws a bucket proposal under the
+    # names its group carries now (admin._now_named, schema.json `renamed`),
+    # so accepting it lands that, not the stored old name validate() refuses
+    # after the person has ruled. One whose category was split since has no
+    # move to land: refused here, before anything is written.
+    renamed = group_names.renamed_of(admin.read("schema.json", {}))
+    sec, cat = admin._now_named(p.get("sector"), p.get("category"), renamed)
+    if sec is None and p.get("sector") is not None:
+        now = group_names.is_old(p.get("sector"), p.get("category"), renamed)
+        return {"error": f"{p.get('sector')} / {p.get('category')} is an old name - it was "
+                         f"renamed to {now} (schema.json `renamed`), so this proposal has no "
+                         f"category to file it under. File it on the wrong-bucket queue, "
+                         f"choosing one of {now}'s categories. Nothing was written"}
+    return admin.act_place({"id": p["id"], "sector": sec,
+                            "category": cat, "why": why,
                             "was": saw.get("filed_now"),
-                            "proposed": f"{p.get('sector')} / {p.get('category')}",
+                            "proposed": f"{sec} / {cat}",
                             "confidence": p.get("confidence"),
                             "description": saw.get("description"), "by": by})
 
@@ -299,6 +316,7 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
     """
     import notes as _notes
     import promote_profiles as _pp
+    import sync_claims as _sc
 
     edit = p.get("edit") if isinstance(p.get("edit"), dict) else {}
     kind = edit.get("kind")
@@ -311,6 +329,17 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
         # company's own words and nothing can say whose they were.
         return {"error": "no claimant domain survived intake, so nothing here "
                          "can be attributed to the company. Refuse it."}
+    if kind in ("category", "competitors", "contact"):
+        pass        # refused below whatever they wrote, so their words are not read
+    elif edit.get("held"):
+        # THEIR WORDS ARE IN KV, NOT IN THE ROW (owner, 2026-11-25: "Private
+        # until reviewed"; sync_claims.public_edit writes a stub). Read back
+        # into a COPY, so the row the store saves after this ruling still
+        # holds none of them: what this ruling lands is public from now on,
+        # as a page is; what it refuses never was.
+        edit, unread = _sc.held_edit(edit)
+        if unread:
+            return {"error": f"nothing was landed: {unread}"}
 
     if kind == "category":
         return {"error": "a category is a REQUEST, not an edit - claim.js says "
@@ -393,6 +422,15 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
 
     if kind == "contact":
         text = (edit.get("note") or "").strip()
+        if "note" in (edit.get("private") or []):
+            # KEPT IN KV, NOT IN THE REPO (sync_claims.public_edit): a message
+            # to a person is not copied into a public company record by a
+            # click. Read it, act on it by hand, then close the row.
+            return {"error": "their note is kept private, off the public repo: "
+                             "read it on this row or with python3 "
+                             "scripts/private_notes.py, act on it by hand, "
+                             "then close this row with Reject, saying what "
+                             "you did"}
         if not text:
             return {"error": "nothing was written"}
         try:

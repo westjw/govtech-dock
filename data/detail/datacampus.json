@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DataCampus positions itself as a complete data platform built specifically for higher education institutions. The platform offers a customizable lakehouse that unifies data across domains like student, finance, and HR systems, regardless of the underlying SIS or database. It includes lineage tracking from source to dashboard, along with row and column-level access controls to support governance.",
+   "The platform page describes eight pillars of a modern data architecture, including warehouse, catalog, lineage, governance, and self-service analytics. It is built on a dbt-driven lakehouse model that works across any student information system, database, or infrastructure. The platform also supports dashboards through tools like Tableau and Power BI, and can serve multiple institutions from one deployment."
+  ],
+  "quote": {
+   "text": "THE COMPLETE DATA PLATFORM FOR HIGHER EDUCATION",
+   "url": "https://www.hidatacampus.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hidatacampus.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hidatacampus.com/platform",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hidatacampus.com/"
+   ],
+   [
+    "https://www.hidatacampus.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

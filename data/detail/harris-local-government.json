@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2023-08-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Budgeting Unveiled: Navigating the Maze of Fund Accounting",
+   "kind": "product",
+   "kind_rule": "Unveiled",
+   "url": "https://blog.harrislocalgov.com/budgeting-unveiled"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Harris Local Government supplies the back office software that cities, counties and other local public bodies run on. It frames its own purpose as helping local officials work through problems.",

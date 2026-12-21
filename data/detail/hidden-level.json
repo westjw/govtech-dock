@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Hidden Level Expands Commercial Airspace Monitoring Portfolio with AE Shoals Contract",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://hiddenlevel.com/press/hidden-level-expands-commercial-airspace-monitoring-portfolio-with-ae-shoals-contract"
+  },
+  {
    "date": "2026-10-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://hiddenlevel.com/press/hidden-level-named-a-top-performer-in-dius-c-suas-low-cost-sensing-challenge"
-  },
-  {
-   "date": "2025-03-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Hidden Level\u2019s Co-Founder and CEO to Speak at Manifest Demo Day, America\u2019s Premier Showcase for Early-Stage Cutting-Edge Defense Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://hiddenlevel.com/press/hidden-levels-co-founder-and-ceo-to-speak-at-manifest-demo-day-americas-premier-showcase-for-early-stage-cutting-edge-defense-technology"
   }
  ],
  "profile": {

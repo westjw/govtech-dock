@@ -40,6 +40,7 @@ SUFFIX = re.compile(r"\b(inc|llc|corp(oration)?|co|company|ltd|lp|group|"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import admin                                            # noqa: E402
+import privacy                                          # noqa: E402
 import sweep_exhibitors as sweep                        # noqa: E402
 
 def norm(name: str) -> str:
@@ -142,9 +143,45 @@ def main() -> int:
     ap.add_argument("--no-hq-export", action="store_true",
                     help="leave the supplier export as it is (a batch of "
                          "floors can run supplier_refresh.py once at the end)")
+    # FOR THE WEEKLY SCRUB ON GITHUB ACTIONS (2026-12-16), which runs with nobody
+    # watching. The name rule's False files a name as a supplier with no reader
+    # ever having seen it (break-test 10: 4 such names sat on 3 floors intake would
+    # take), and a run the cap stopped half-way leaves names like that on floors it
+    # touched. So the scrub files a NEW SUPPLIER only on a reader's verdict. The
+    # name rule's True still lists a research candidate: read_floor's brief never
+    # offers such a name to a reader, so holding it too ended the floors' feed of
+    # candidates (99 on file came that way), and a candidate is only a research
+    # queue whose card lands through its own two-reader gate (round-1 review).
+    ap.add_argument("--only-read", action="store_true",
+                    help="file a NEW supplier only when a reader gave the name a verdict "
+                         "(vendor, supplier or agency); hold every other new name the name "
+                         "rule did not call govtech. A name the rule called govtech is still "
+                         "listed as a research candidate, and a name already on file is "
+                         "tagged as before. Outranks --allow-unread")
+    # AND ONLY THIS RUN'S (whole-scrub review, 2026-12-17). The scrub runs intake on each
+    # floor its door touched, and intake filed EVERY name on it that carries a verdict:
+    # older hand verdicts never filed among them (NASWA 2026: "Hilton Honors Military
+    # Program", a hotel's loyalty scheme read "vendor" in an earlier hand session and
+    # left unfiled, would be filed as a supplier the first Sunday a reader judged any
+    # other NASWA name).
+    ap.add_argument("--only-names", metavar="FILE",
+                    help="a JSON list of names (as norm() reads them): file a NEW supplier row only "
+                         "for these, the names a reader judged THIS run; an older verdict's name is "
+                         "held and counted (older_verdict). A name already on file is tagged as before")
+    ap.add_argument("--report-json", metavar="FILE",
+                    help="write the counts, and the ids of the records tagged, to FILE "
+                         "(no names): what a caller reads instead of parsing the lines below")
+    ap.add_argument("--quiet", action="store_true",
+                    help="print counts only, never a name: the output may reach a public log")
     a = ap.parse_args()
 
     staged = json.loads(pathlib.Path(a.file).read_text())
+    only_names = None
+    if a.only_names:
+        got = json.loads(pathlib.Path(a.only_names).read_text())
+        if not isinstance(got, list):
+            raise SystemExit(f"--only-names {a.only_names}: not a JSON list")
+        only_names = {norm(x) for x in got if isinstance(x, str)}
     # THE LAST GATE BEFORE THE BOARD. sweep_exhibitors grades a capture `menu`
     # when its names read as the association's own navigation rather than a
     # floor. Twenty files on disk are one, holding site sections, "EXPO HALL
@@ -213,6 +250,10 @@ def main() -> int:
     disputed: list[str] = []
     candidates = []
     unread: list[str] = []
+    no_verdict: list[str] = []
+    older_verdict: list[str] = []
+    contact: list[str] = []
+    tagged_ids: list[dict] = []
     seen_in_file: set[str] = set()
     for ex in staged["exhibitors"]:
         key = norm(ex["name"])
@@ -224,11 +265,29 @@ def main() -> int:
         # ("nothing in the name either way") and this filed every such name
         # as a supplier - 4,023 of them by 2026-10-09, menu items among them.
         # Held back for read_floor.py unless the caller says otherwise.
-        if not hit and ex.get("is_govtech") is None and not a.allow_unread:
+        if not hit and ex.get("is_govtech") is None and (a.only_read or not a.allow_unread):
             unread.append(ex["name"])
+            continue
+        # NO READER'S VERDICT, ONLY THE NAME RULE'S (--only-read): held the same way,
+        # unless the rule called it govtech - a candidate, below, files no supplier row
+        if not hit and a.only_read and ex.get("is_govtech") is not True \
+                and (ex.get("read") or {}).get("verdict") not in ("vendor", "supplier", "agency"):
+            no_verdict.append(ex["name"])
+            continue
+        # A VERDICT FROM ANOTHER RUN (--only-names): held, counted, never filed here. A name
+        # the name rule called govtech is a research candidate, as before (no reader's verdict
+        # files it)
+        if not hit and only_names is not None and key not in only_names and not ex.get("is_govtech"):
+            older_verdict.append(ex["name"])
+            continue
+        # A NAME THAT CARRIES AN ADDRESS OR A PHONE NUMBER is no supplier's (whole-scrub
+        # review): never filed, whatever was said of it
+        if not hit and privacy.contact_in(ex["name"]):
+            contact.append(ex["name"])
             continue
         if hit:
             kind, row = hit
+            tagged_ids.append({"kind": kind, "id": row.get("id")})
             # A READER'S `agency` REACHES A SUPPLIER ALREADY ON FILE (blind
             # review, 2026-10-28): only a new row carried it, so a transit
             # authority filed off an earlier floor stayed a supplier, bound for
@@ -282,17 +341,30 @@ def main() -> int:
     print(f"{event}: {len(staged['exhibitors'])} staged -> {tagged} already on "
           f"file (note extended), {new_suppliers} new suppliers, "
           f"{len(candidates)} govtech candidates for research"
-          + (f", {len(unread)} unread (held back)" if unread else ""))
+          + (f", {len(unread)} unread (held back)" if unread else "")
+          + (f", {len(no_verdict)} with no reader's verdict (held back)" if no_verdict else "")
+          + (f", {len(older_verdict)} read in another run (held back)" if older_verdict else "")
+          + (f", {len(contact)} carrying an address or a phone number (never filed)" if contact else ""))
+    # NAMES ONLY WHEN SOMEBODY IS READING THIS: --quiet prints the counts above and
+    # nothing else, since an unread floor name can be a person's (IMLA's gave a
+    # staff member) and the scrub's output may reach a public log
     if marked:
         print(f"  {len(marked)} supplier(s) on file a reader called a government body that buys, "
-              f"now not_a_supplier: {', '.join(marked[:8])}")
+              f"now not_a_supplier" + ("" if a.quiet else f": {', '.join(marked[:8])}"))
     if disputed:
         print(f"  {len(disputed)} name(s) a reader calls a supplier that an earlier reader called an "
-              f"agency - left not_a_supplier, for a person: {', '.join(disputed[:8])}")
-    if unread:
+              f"agency - left not_a_supplier, for a person" + ("" if a.quiet else f": {', '.join(disputed[:8])}"))
+    if unread and not a.quiet:
         print(f"  unread, not filed: {', '.join(unread[:8])}"
               + (f" and {len(unread) - 8} more" if len(unread) > 8 else ""))
         print(f"  read them first: python3 scripts/read_floor.py brief --files {a.file}")
+    if a.report_json:
+        pathlib.Path(a.report_json).write_text(json.dumps({
+            "event": event, "dry_run": bool(a.dry_run), "staged": len(staged["exhibitors"]),
+            "tagged": tagged, "new_suppliers": new_suppliers, "candidates": len(candidates),
+            "unread": len(unread), "no_verdict": len(no_verdict), "older_verdict": len(older_verdict),
+            "contact": len(contact), "marked": len(marked),
+            "disputed": len(disputed), "tagged_ids": tagged_ids}, indent=1) + "\n")
     if a.dry_run:
         return 0
 

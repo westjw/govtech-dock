@@ -1,0 +1,138 @@
+{
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Inside the World\u2019s First Live 5G SA Roaming Connection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/5g-roaming/inside-the-worlds-first-live-5g-sa-roaming-connection/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "The Handover: Inside the Biggest Moves of November 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/satellite/the-handover-inside-the-biggest-moves-of-november-2026/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Stop Auditing, Start Preventing: Closing Roaming Revenue Gaps on the Road to BCE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/monetization/stop-auditing-start-preventing-closing-roaming-revenue-gaps-on-the-road-to-bce/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "SMS Pumping is Quietly Eating Your Margins: What SaaS Providers Need to Know About Artificial Traffic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/messaging/sms-pumping-is-quietly-eating-your-margins-what-saas-providers-need-to-know-about-artificial-traffic/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "The Handover: Inside October 2026's Biggest Moves",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/satellite/the-handover-inside-october-2026s-biggest-moves/"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Shortening the Roaming Launch Timeline",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://www.syniverse.com/blog/5g-roaming/shortening-the-roaming-launch-timeline/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Webinar Replay + White Paper Download: Operationalizing AI in Roaming: Adoption Trends, High-Value Use Cases, and a Secure Path to Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/webinar/5g-roaming/operationalizing-ai-in-roaming/"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "5G SA Roaming: World's First Live Connection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/5g-roaming/5g-sa-roaming-worlds-first-live-connection/"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "BCE 2.0 and TAP0: Resetting the Rules for Roaming Settlement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/monetization/bce-2-0-and-tap0-resetting-the-rules-for-roaming-settlement/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Launch: Why Billing Will Decide the Direct-to-Device Race",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/satellite/beyond-the-launch-why-billing-will-decide-the-direct-to-device-race/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "E-Invoicing for Telecoms: What ViDA and National Mandates Actually Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/monetization/e-invoicing-for-telecoms-what-vida-and-national-mandates-actually-change/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Outsourcing Roaming Operations to Unlock Growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.syniverse.com/blog/3g-to-volte-roaming/outsourcing-roaming-operations-to-unlock-growth/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Syniverse operates a global communications platform covering mobile roaming, including 3G-to-VoLTE roaming, IPX network and signaling, and clearing and settlement services. The company offers private wireless network services alongside premium roaming services designed to maximize roaming revenue and deliver reliable subscriber experiences. Syniverse also provides messaging services including RCS for business, along with security, identity and intelligence tools such as mobile identity authentication and phone number verification.",
+   "These offerings are directed at mobile network operators and enterprises that need to reach customers through messaging and maintain mobile connectivity. The company positions its network as serving the intersection of mobile network operators, enterprises, and the networks they depend on."
+  ],
+  "quote": {
+   "text": "The world's most connected company",
+   "url": "https://www.syniverse.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.syniverse.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.syniverse.com/"
+   ],
+   [
+    "https://www.syniverse.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

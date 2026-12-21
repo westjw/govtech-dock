@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Verdant offers permitting and planning software for local government, covering the full process from resident intake to commission hearings. The platform brings resident intake, plan review, and hearings into a single system to avoid handoffs and re-keying of information. An example workflow shown is an ADU permit application that moves through plan review checks against code citations before a permit is issued.",
+   "The software is modular, letting an agency buy only the modules it needs, configured to its own ordinances, workflows, and forms. Verdant also includes a code comparison tool that benchmarks a jurisdiction's rules against peer jurisdictions to spot gaps and support ordinance drafting."
+  ],
+  "quote": {
+   "text": "Modern permitting and planning software for local government.",
+   "url": "https://www.verdantapp.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.verdantapp.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.verdantapp.com"
+   ],
+   [
+    "https://www.verdantapp.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

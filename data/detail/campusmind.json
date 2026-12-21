@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Bulk PDF Remediation: How to Scale It Across Your Document Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusmind.ai/blog/bulk-pdf-remediation"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Bulk PDF Remediation in Blackboard: What to Look For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusmind.ai/blog/blackboard-bulk-pdf-remediation"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "who should be responsible for PDF remediation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.campusmind.ai/blog/pdf-remediation-campus-responsibility"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -8,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/bulk-pdf-remediation-inside-canvas"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Bulk PDF Remediation Inside Canvas: What to Look For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://campusmind.ai/blog/bulk-pdf-remediation-canvas"
   },
   {
    "date": "2026-11-05",

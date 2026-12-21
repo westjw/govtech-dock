@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
-   "date_source": "time",
-   "first_seen": "2026-11-18",
-   "headline": "TRM Labs Selected to Support New Federal Threat Disruption Center Targeting Scams, Cybercrime, and Sextortion Schemes",
-   "kind": "contract",
-   "kind_rule": "Selected to",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-threat-disruption-center"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "TRM Labs Launches Beacon Concierge to Help Law Enforcement Worldwide Interdict and Seize Illicit Crypto Funds On Any Chain In Any Asset",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-launches-beacon-concierge-to-help-law-enforcement-worldwide-interdict-and-seize-illicit-crypto-funds-on-any-chain-in-any-asset"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "TRM Labs Launches Disruption Awards, Celebrating the People and Partnerships Disrupting Crime Together",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-launches-disruption-awards-celebrating-the-people-and-partnerships-disrupting-crime-together"
-  },
-  {
-   "date": "2026-11-09",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Leaked Documents Shed Light on the Banking Behind Iran\u2013China Trade",
+   "first_seen": "2026-12-19",
+   "headline": "Assessing Indirect Exposure for Sanctions: Valid and Invalid Paths",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/leaked-documents-shed-light-on-the-banking-behind-iran-china-trade"
+   "url": "https://www.trmlabs.com/resources/blog/indirect-exposure-valid-invalid-paths"
   },
   {
-   "date": "2026-11-06",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-06",
-   "headline": "OFAC Designates Eight Canadian Money Services Businesses Under Operation Economic Outcast",
+   "first_seen": "2026-12-19",
+   "headline": "EU\u2019s 22nd Sanctions Package Targets Crypto Businesses, including KuCoin, and Applies Its Third-Country Crypto Ban to Kyrgyzstan",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/ofac-designates-eight-canadian-money-services-businesses-under-operation-economic-outcast"
+   "url": "https://www.trmlabs.com/resources/blog/eu-s-22nd-sanctions-package-targets-crypto-businesses-including-kucoin-and-applies-its-third"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-14",
    "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "Binance Hack Update: North Korea Launders Proceeds Through Self-Minted Tokens and Chained Bridges",
+   "first_seen": "2026-12-14",
+   "headline": "A Record Year for Crypto Hacks, With Nearly USD 9 Billion Stolen",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "TRM Labs Gives Institutions Risk-Based Visibility Into Native USDC on the Canton Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-supports-native-usdc-on-the-canton-network"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-14",
+   "headline": "TRM Labs Introduces Ardence for Cyber Defense",
    "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.trmlabs.com/resources/blog/binance-hack-update-north-korea-launders-proceeds-through-self-minted-tokens-and-chained-bridges"
+   "kind_rule": "Introduces",
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-introduces-ardence-for-cyber-defense-to-support-federal-agencies-preparing-for-january-10-national-security-presidential-memorandum-deadline"
   },
   {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "North Korea Steals USD 6.36 Billion From Binance in the Largest Hack in History",
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Former DOJ Cybercrime Prosecutor Jessica Peck Joins TRM Labs as Mission Director",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history"
+   "url": "https://www.trmlabs.com/resources/blog/former-doj-cybercrime-prosecutor-jessica-peck-joins-trm-labs-as-mission-director"
   },
   {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "North Korea Has Stolen USD 12.8 Billion in Crypto, USD 7.4 Billion of It in 2026",
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Webinars Expert briefings, live and on-demand",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026"
+   "url": "https://www.trmlabs.com/resources/webinars"
   },
   {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "FBI Seizes Virtualine Domain After Provider Led Bulletproof Hosting Sector in Illicit Inflows",
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "UK Beacon Sprint 2026: Results, Impact, and What\u2019s Next",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/fbi-seizes-virtualine-domain-after-provider-led-bulletproof-hosting-sector-in-illicit-inflows"
+   "url": "https://www.trmlabs.com/resources/blog/uk-beacon-sprint-2026-results-impact"
   },
   {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "Crypto Continues to Flow Through Sihanoukville Casinos Despite Cambodia's Crackdown",
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-05",
+   "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/crypto-continues-to-flow-through-sihanoukville-casinos-despite-cambodias-crackdown"
+   "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
   },
   {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "OFAC Designates Facilitators of North Korean IT Worker Schemes Targeting US Businesses",
+   "date": "2026-12-04",
+   "date_source": "time",
+   "first_seen": "2026-12-05",
+   "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/ofac-designates-facilitators-of-north-korean-it-worker-schemes-targeting-us-businesses"
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-supports-fbi-hsi-tdc-sextortion-operations"
   },
   {
-   "date": "2026-10-26",
-   "date_source": "index-text",
-   "first_seen": "2026-10-26",
-   "headline": "Recap: TRM Labs Quarterly Policy Roundtable, Q3 2026",
+   "date": "2026-12-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-03",
+   "headline": "Inside the Wildlife Trafficking Economy, Up 1,570% from 2024 to 2026: A Myawaddy Telegram Vendor",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/recap-trm-labs-quarterly-policy-roundtable-q3-2026"
+   "url": "https://www.trmlabs.com/resources/blog/inside-the-wildlife-trafficking-economy-up-1570-from-2024-to-2026-a-myawaddy-telegram-vendor"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "November 2026 Product and Blockchain Intelligence Releases",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.trmlabs.com/resources/blog/november-2026-product-and-blockchain-intelligence-releases"
   }
  ],
  "profile": {

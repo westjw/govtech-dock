@@ -40,7 +40,8 @@
  */
 import { signedIn } from "../_identity.js";
 import { fromOurPage } from "../_session.js";
-import { cleanSaved, cleanRemoved } from "../_saved.js";
+import { cleanSaved, cleanRemoved, renameSaved } from "../_saved.js";
+import { renameSector } from "../_renamed.js";
 import { ownerTag } from "./saved.js";
 import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell,
          SITE, FROM, NAME } from "../_mail.js";
@@ -114,6 +115,15 @@ const CADENCES = new Set(["daily", "twice", "weekly"]);
  * cannot happen quietly. */
 const FAMILIES = new Set(["gtm", "cs", "ops", "engineering", "product", "data",
                           "policy", "ga", "exec", "field", "other"]);
+/* The Role filter's plain words (scripts/roles.py ROLE_LABEL; selftest's
+ * check_role_labels holds this copy to it), for the confirmation mail. */
+const ROLE_LABEL = {
+  gtm: "Sales & marketing", engineering: "Engineering", product: "Product & design",
+  data: "Data & AI", cs: "Customer success & support",
+  field: "Field & implementation", ops: "Operations",
+  ga: "Finance, HR, legal & admin", exec: "Executives",
+  policy: "Policy & government affairs", other: "Other",
+};
 const SENIORITY = new Set(["junior", "mid", "senior", "leadership"]);
 const MODES = new Set(["remote", "hybrid", "onsite"]);
 /* Real postal codes only. "ZZ" passes a two-letter regex, stores cleanly, and
@@ -129,6 +139,18 @@ const notConfigured = () =>
 
 /* --- small helpers ------------------------------------------------------ */
 
+/* THE SETTINGS AS THEY READ NOW. A subscription stored before a sector was
+ * renamed keeps the old name in KV, which the repo cannot rewrite; handed
+ * back as it is, the settings page found no such option, showed "Any
+ * sector", and saving it widened the alert to every sector. The digest
+ * matches it under the new name (scripts/digest.py) and the page is shown
+ * the same; the stored copy is rewritten the next time it is saved. */
+function prefsNow(prefs) {
+  if (!prefs || typeof prefs.sector !== "string") return prefs;
+  const sector = renameSector(prefs.sector);
+  return sector === prefs.sector ? prefs : { ...prefs, sector };
+}
+
 function cleanPrefs(raw) {
   const p = raw && typeof raw === "object" ? raw : {};
   const states = Array.isArray(p.states)
@@ -141,12 +163,19 @@ function cleanPrefs(raw) {
         .filter((s) => /^[a-z0-9][a-z0-9-]{0,80}$/.test(s)))].slice(0, 20)
     : [];
   const n = Number(p.min_count);
+  const family = FAMILIES.has(p.family) ? p.family : null;
   return {
     cadence: CADENCES.has(p.cadence) ? p.cadence : "weekly",
-    quota_only: p.quota_only === true,
-    family: FAMILIES.has(p.family) ? p.family : null,
+    // THE QUOTA TICK IS A SUB-OPTION OF SALES & MARKETING (2026-12-08). A
+    // quota-carrying title is always a sales-family one, so the tick with any
+    // other Role matched nothing and the alert never sent: it is refused here,
+    // whatever the page sent. No Role (an older page, or a stored "Any") keeps
+    // it, which is the same set as Sales & marketing with the tick.
+    quota_only: p.quota_only === true && (family === null || family === "gtm"),
+    family,
     seniority: SENIORITY.has(p.seniority) ? p.seniority : null,
-    sector: typeof p.sector === "string" ? p.sector.slice(0, 60) : null,
+    // under the name the sector carries now (functions/_renamed.js)
+    sector: typeof p.sector === "string" ? renameSector(p.sector.slice(0, 60)) : null,
     work_mode: MODES.has(p.work_mode) ? p.work_mode : null,
     states,
     companies,
@@ -160,15 +189,29 @@ function cleanPrefs(raw) {
 
 /* A token from a URL, used only as a KV key. Constrain its shape so a crafted
  * one cannot reach for a neighbouring key. */
+/* What the alert is about, in the Role filter's words: "govtech roles" for
+ * every role (the board's default since 2026-12-08), the Role's own name when
+ * one was chosen, and the quota tick said in plain words. */
+function alertWhat(prefs) {
+  const fam = prefs && prefs.family && ROLE_LABEL[prefs.family];
+  const quota = prefs && prefs.quota_only;
+  if (quota) return "alerts for sales roles that carry a number";
+  // the label's first letter only: "data & AI", "finance, HR, legal & admin"
+  if (prefs.family === "other") return "alerts for other govtech roles";
+  if (fam) return `alerts for govtech roles in ${fam[0].toLowerCase()}${fam.slice(1)}`;
+  return "govtech role alerts";
+}
+
 function confirmMail(token, prefs) {
   const link = `${SITE}/alerts?t=${token}&confirm=1`;
   const when = { daily: "every weekday morning",
                  twice: "Tuesday and Thursday mornings",
                  weekly: "Wednesday mornings" }[prefs.cadence];
+  const what = alertWhat(prefs);
   const text =
 `Confirm your SLED JOBS alerts
 
-Someone - hopefully you - asked for govtech sales role alerts ${when}.
+Someone - hopefully you - asked for ${what} ${when}.
 Click to confirm. Until you do, nothing is sent.
 
 ${link}
@@ -179,11 +222,11 @@ after it was first made, and nothing is sent once it has.
 The same link is your settings page afterwards: change what you get, or stop
 the alerts, without a password.`;
   const html = shell(
-    `Confirm to start getting govtech sales roles ${when}.`,
+    `Confirm to start getting new govtech roles ${when}.`,
     `<div style="font-size:20px;font-weight:800;letter-spacing:-.015em;
  line-height:1.3">Confirm your ${NAME} alerts</div>
 <p style="margin:12px 0 0;color:#1F2536">Someone &mdash; hopefully you &mdash; asked
- for govtech sales role alerts <strong>${when}</strong>. Until you confirm,
+ for ${what.replace(/&/g, "&amp;")} <strong>${when}</strong>. Until you confirm,
  nothing is sent.</p>
 <div style="padding:20px 0 4px">${button(link, "Confirm alerts")}</div>
 <p style="margin:16px 0 0;color:#556F82;font-size:13px">If this was not you,
@@ -239,8 +282,8 @@ export async function onRequestGet({ request, env }) {
     // worse than one that says j****@gmail.com.
     email: sub.email.replace(/^(.)[^@]*/, (_m, a) => a + "****"),
     confirmed: !!sub.confirmed,
-    prefs: sub.prefs,
-    saved: sub.saved || [],
+    prefs: prefsNow(sub.prefs),
+    saved: (sub.saved || []).map((r) => renameSaved(r)),
     removed: sub.removed || {},
     last_sent: sub.last_sent || null,
     // WHOSE LIST THIS IS, as the sign-in's list is tagged (functions/api/
@@ -311,7 +354,7 @@ export async function onRequestPost({ request, env }) {
       if (!holder || holder === token) await env.ALERTS.put(ek, token);
       await env.ALERTS.delete(budgetKey(ek));      // a real reader: budget spent on them
     }
-    return json({ ok: true, confirmed: true, prefs: sub.prefs });
+    return json({ ok: true, confirmed: true, prefs: prefsNow(sub.prefs) });
   }
 
   if (action === "update") {

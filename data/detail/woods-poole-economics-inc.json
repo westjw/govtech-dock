@@ -1,0 +1,48 @@
+{
+ "news": [
+  {
+   "date": "2026-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "2026 Release is Now Available!",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://www.woodsandpoole.com/2026-release-is-now-available/"
+  },
+  {
+   "date": "2025-05-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-19",
+   "headline": "Useful Web Tool on Woods & Poole Home Page",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.woodsandpoole.com/useful-web-tool-on-woods-poole-home-page/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Woods & Poole Economics specializes in long-term county economic and demographic data projections, maintaining a database for all U.S. counties with projections through 2060 across hundreds of variables. The database covers population, employment, and income data, along with more than 900 variables for states, regions, counties, and Core Based Statistical Areas, spanning every year from 1970 to 2060. The data and projections are delivered as downloadable spreadsheet files, updated annually with new historical data.",
+   "Users of the data include public utilities, state and local government, consultants, retailers, market research firms, and planners."
+  ],
+  "quote": {
+   "text": "Woods & Poole has been making county projections since 1983.",
+   "url": "https://www.woodsandpoole.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.woodsandpoole.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.woodsandpoole.com"
+   ],
+   [
+    "https://www.woodsandpoole.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

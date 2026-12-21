@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Zencity offers local government teams a platform that consolidates resident feedback into one source for defensible insight. The Listen product monitors social media, local news, Nextdoor and 311 requests in one real-time feed classified for a jurisdiction. The Ask product runs statistically representative surveys and turns resident input into decision-ready evidence.",
+   "Local governments use the platform to ground budget and investment decisions in resident feedback rather than assumptions. More than 600 local governments globally are described as using this AI-native infrastructure for community-driven workflows."
+  ],
+  "quote": {
+   "text": "Powering the work of government with community voices",
+   "url": "https://zencity.io"
+  },
+  "sources": [
+   {
+    "url": "https://zencity.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zencity.io/product/listen",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zencity.io/product/ask",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zencity.io/product/communicate",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zencity.io",
+    "https://zencity.io/product/listen",
+    "https://zencity.io/product/ask"
+   ],
+   [
+    "https://zencity.io/product/listen",
+    "https://zencity.io"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

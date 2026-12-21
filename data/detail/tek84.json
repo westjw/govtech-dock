@@ -1,4 +1,33 @@
 {
+ "news": [
+  {
+   "date": "2026-11-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Suspect in Florida jewelry theft swallows $770K worth of Tiffany earrings just before arrest, police say",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tek84.com/suspect-in-florida-jewelry-theft-swallows-770k-worth-of-tiffany-earrings/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tek84 Unveils New Brand Identity Built to Magnify What Security Officers Can Do",
+   "kind": "product",
+   "kind_rule": "Unveils",
+   "url": "https://www.tek84.com/tek84-unveils-new-brand-identity-built-to-magnify-what-security-officers-can-do/"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tek84 Launches TekDetect\u2122 AI-Assisted Threat Detection for Body Scanners",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.tek84.com/tek84-launches-tekdetect-ai-assisted-threat-detection-for-body-scanners/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tek84 makes X-ray body scanners that look for contraband hidden on or inside a person. The company says its customers include correctional facilities, government agencies, airports, military organizations, and critical infrastructure operators.",

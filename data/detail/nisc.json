@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Step Into the New Generation of Mapping!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nisc.coop/blog/step-into-the-new-generation-of-mapping/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nisc.coop/blog/wake-emc-reduces-truck-rolls-by-nearly-50-percent-for-disconnects-with-niscs-multi-channel-messenger/"
-  },
-  {
-   "date": "2025-08-20",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Enhanced Customer Engagement with Enhanced Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nisc.coop/blog/enhanced-customer-engagement-with-enhanced-data/"
   }
  ]
 }

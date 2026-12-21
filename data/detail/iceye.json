@@ -1,0 +1,152 @@
+{
+ "news": [
+  {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Fighting wildfires from space: How SAR and thermal imaging are improving wildfire response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/ororatech-fighting-wildfires-from-space-how-sar-and-thermal-imaging-are-improving-wildfire-response?hsLang=en"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond the Echo - Low-latency SAR applied in practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/beyond-the-echo-low-latency-sar-applied-in-practice?hsLang=en"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "The claims are coming: 5 decisions observed flood data lets you make sooner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/5-claims-decisions-with-observed-flood-data?hsLang=en"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Finland trains dispersed air operations under space-based ISR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/how-finland-trains-dispersed-air-operations-under-space-based-isr"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Three new ICEYE satellites, including one for MDA CHORUS\u2122, successfully launched",
+   "kind": "product",
+   "kind_rule": "launched",
+   "url": "https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched?hsLang=en"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Team Rubicon uses satellite data for faster emergency response at the speed of need",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/how-team-rubicon-uses-satellite-data-for-faster-emergency-response-at-the-speed-of-need"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How can Object Detection & Identification improve defense operations?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/how-can-object-detection-identification-improve-defense-operations"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How FEMA is leveraging SAR satellite-derived analytics for disaster response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/how-fema-is-leveraging-sar-satellite-derived-analytics-for-disaster-response"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "ICEYE unveils Gen5, the sharpest commercially built SAR satellite",
+   "kind": "product",
+   "kind_rule": "unveils",
+   "url": "https://www.iceye.com/newsroom/press-releases/iceye-unveils-gen5-the-sharpest-commercially-built-sar-satellite?hsLang=en"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Civil Security Hub Poland adds ICEYE flood and wildfire monitoring to support Polish emergency services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/newsroom/press-releases/civil-security-hub-poland-adds-iceye-flood-and-wildfire-monitoring?hsLang=en"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Hurricane Dorian: How today\u2019s tech would have changed everything",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/hurricane-dorian-how-todays-tech-would-have-changed-everything"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Characterising illegal deforestation activity in the Amazon with high-resolution SAR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/characterising-illegal-deforestation-activity-in-the-amazon-with-high-resolution-sar"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "ICEYE operates a satellite constellation using synthetic aperture radar technology to monitor changes anywhere on Earth. For defense and intelligence organizations, the company provides space-based ISR, including a deployable ground unit and 25 cm resolution imagery. A software product called Object Detection & Identification merges SAR imagery with AI to classify vessels, aircraft and vehicles for defense and security users.",
+   "ICEYE also sells natural catastrophe monitoring, providing near real-time hazard and damage data for commercial and non-commercial organizations. The company also markets flood monitoring to banks to reduce flood-driven credit losses and to utilities and energy companies for similar hazard insight."
+  ],
+  "quote": {
+   "text": "ICEYE owns the world's largest and most advanced SAR (synthetic aperture radar) satellite constellation.",
+   "url": "https://www.iceye.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.iceye.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/solutions/insurance?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.iceye.com",
+    "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en"
+   ],
+   [
+    "https://www.iceye.com/solutions?hsLang=en",
+    "https://www.iceye.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

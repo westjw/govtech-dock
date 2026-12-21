@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2022-07-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Offender360 Acquired by Harris",
+   "kind": "funding",
+   "kind_rule": "Acquired by",
+   "url": "https://syscon.net/offender360-acquired-by-harris/"
+  },
+  {
+   "date": "2022-06-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "CTA Technology Summit 2022",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/cta-2022/"
+  },
+  {
+   "date": "2021-02-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Remote Hackathon with Yonder",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/remote-hackathon-2020/"
+  },
+  {
+   "date": "2020-04-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "COVID-19 Protocol Module Now Available",
+   "kind": "product",
+   "kind_rule": "Now Available",
+   "url": "https://syscon.net/covid-19-protocol-module-now-available/"
+  },
+  {
+   "date": "2019-01-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Celebrating 15 Years with the CTA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/celebrating-15-years-with-the-cta/"
+  },
+  {
+   "date": "2018-10-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Syscon is Heading to ICPA 2018 in Montreal!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/icpa2018/"
+  },
+  {
+   "date": "2018-10-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connect with Syscon: Follow Us On Social Media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/get-syscon-news-now/"
+  },
+  {
+   "date": "2018-10-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Where We\u2019re Headed: Corrections Tech 2020",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/correctionstech2020/"
+  },
+  {
+   "date": "2018-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What\u2019s New About the New Syscon.net?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://syscon.net/check-out-the-new-syscon-net/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Syscon Justice Systems sells corrections software built around an offender management system called Elite. Elite is presented as a fully-integrated case management tool that covers all corrections processes, with a module overview available to download.",

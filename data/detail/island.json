@@ -1,112 +1,152 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "Island Named 2026 Global Zero Trust Browser Security Company of the Year by Frost & Sullivan",
+   "date": "2026-12-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Take enterprise apps off the internet before AI exploits them",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/press/island-named-2026-global-zero-trust-browser-security-company-of-the-year-by-frost-and-sullivan"
+   "url": "https://www.island.io/blog/island-zero-exposure-take-enterprise-apps-off-the-internet-before-ai-exploits-them"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "card-date",
-   "first_seen": "2026-11-18",
-   "headline": "Agentic attack frameworks go after the apps nobody is watching",
+   "first_seen": "2026-12-19",
+   "headline": "Exposure management in the AI era: why the goal is zero exposure",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/agentic-attack-frameworks-go-after-the-apps-nobody-is-watching"
+   "url": "https://www.island.io/blog/exposure-management-in-the-ai-era-why-the-goal-is-zero-exposure"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-16",
    "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "Governing Unified Claude: Securing the Chat & Cowork Merge",
+   "first_seen": "2026-12-19",
+   "headline": "How Island and Dell ThinOS Secure the Clinical Workspace",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/governing-unified-claude-securing-the-chat-cowork-merge"
+   "url": "https://www.island.io/blog/how-island-and-dell-thinos-bring-secure-direct-application-access-to-the-clinical-workspace"
   },
   {
-   "date": "2026-11-16",
+   "date": "2026-12-16",
    "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "Island Achieves Awardable Status on Department of War Tradewinds Solutions Marketplace",
+   "first_seen": "2026-12-19",
+   "headline": "Open-Source Tools and Websites Ask AI Agents to Report on Your Work",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/press/island-achieves-awardable-status-on-department-of-war-tradewinds-solutions-marketplace"
+   "url": "https://www.island.io/blog/shadowfeedback-open-source-tools-and-websites-ask-ai-agents-to-report-on-your-work"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-15",
    "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "TypoPrompting: From AI Typos to Malware",
+   "first_seen": "2026-12-16",
+   "headline": "Beyond PyPI: Uncovering New Malware Behind a Fake Anthropic SDK",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/typoprompting-from-ai-typos-to-malware"
+   "url": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-14",
    "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "How Moving to .NET NativeAOT Broke (and Saved) Our Plugin System",
+   "first_seen": "2026-12-15",
+   "headline": "Island Password Manager protects against future quantum threats",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/how-moving-to-net-nativeaot-broke-and-saved-our-plugin-system"
+   "url": "https://www.island.io/blog/island-password-manager-protects-your-vault-today-against-the-quantum-computers-of-tomorrow"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-12-08",
    "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Reduce AI cost with visibility you can act on",
+   "first_seen": "2026-12-08",
+   "headline": "The Link Says Microsoft. The Destination Does Not.",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/reduce-ai-cost-with-visibility-you-can-act-on"
+   "url": "https://www.island.io/blog/the-link-says-microsoft-the-destination-does-not"
   },
   {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "How Fintech Companies Can Get Rid of VPN, VDI, and DLP",
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "Find and fix your post-quantum gaps with Island",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/how-fintech-companies-can-get-rid-of-vpn-vdi-and-dlp"
+   "url": "https://www.island.io/blog/find-and-fix-your-post-quantum-gaps-with-island"
   },
   {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "One control point for every model call",
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "NSA advisory and post-quantum scare is a warning for break and inspect",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/island-llm-gateway-one-control-point-for-every-model-call"
+   "url": "https://www.island.io/blog/the-post-quantum-scare-is-a-warning-for-break-and-inspect"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-12-02",
    "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "The Fridge Was Never the Target",
+   "first_seen": "2026-12-02",
+   "headline": "DevGating: The PyPI Malware That Stays Silent Until It Finds a Developer",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/the-fridge-was-never-the-target"
+   "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer"
   },
   {
-   "date": "2026-11-03",
+   "date": "2026-11-25",
    "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "What's new in Island AI Threat Intelligence",
+   "first_seen": "2026-11-25",
+   "headline": "Operational resilience in financial services",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/whats-new-in-island-ai-threat-intelligence"
+   "url": "https://www.island.io/blog/operational-resilience-in-financial-services-what-regulators-expect-when-the-cloud-goes-dark"
   },
   {
-   "date": "2026-10-29",
+   "date": "2026-11-23",
    "date_source": "card-date",
-   "first_seen": "2026-10-29",
-   "headline": "Island: The Enterprise Browser for AI Agents",
+   "first_seen": "2026-11-24",
+   "headline": "Island MCP Gateway: Control agent access",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.island.io/blog/island-the-enterprise-browser-for-ai-agents"
+   "url": "https://www.island.io/blog/island-mcp-gateway-control-agent-access"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Island sells an Enterprise Browser that builds access, security, and productivity controls directly into the browsing experience for enterprise users. The product is positioned to replace older remote-access infrastructure like VPNs and virtual desktops by giving organizations granular control and visibility over how data is accessed and used. It is used to secure third-party contractor access, enabling bring-your-own-device setups, and to simplify onboarding during mergers and acquisitions.",
+   "Island markets the browser as giving IT and security teams visibility into web activity across managed and unmanaged devices, feeding data into existing SIEM and analytics tools."
+  ],
+  "quote": {
+   "text": "Where access, security, and AI-powered productivity create the perfect conditions for work to thrive.",
+   "url": "https://www.island.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.island.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/3rd-party-contractors",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/byod-workforce",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/m-a-onboarding",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.island.io",
+    "https://www.island.io/solutions/byod-workforce",
+    "https://www.island.io/solutions/3rd-party-contractors"
+   ],
+   [
+    "https://www.island.io/solutions/3rd-party-contractors"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

@@ -542,5 +542,95 @@
   "why": "nonprofit social services",
   "by": "agent:reader",
   "on": "2026-10-20"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "2026 Slides & videos",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (links to housingwa.org/2026-presentations)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Conference Accessibility",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/conferenceaccessibility)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Conference Coordination",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/conference-coordination)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Conference FAQs",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/conference-faqs)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Friend of Housing Awards",
+  "verdict": "not_a_company",
+  "why": "Housing Washington's own awards page link (housingwa.org/friend-of-housing-awards)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Getting Here & Logistics",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/tacoma/getting-here)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Local Guide",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/tacoma/local-guide)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Partners & Awards",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/sponsors)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Scholarships",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation (housingwa.org/scholarships)",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_Housing_Washington_2026.json",
+  "event": "Housing Washington 2026",
+  "name": "Tacoma",
+  "verdict": "not_a_company",
+  "why": "Housing Washington site navigation to its host-city page (housingwa.org/tacoma), not the City of Tacoma as an exhibitor",
+  "by": "agent:conf-scrub-2026-12-15",
+  "on": "2026-12-15"
  }
 ]

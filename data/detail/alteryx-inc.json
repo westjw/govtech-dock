@@ -31,7 +31,7 @@
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
-   "headline": "Fixing the Foundational Gaps: What Every CFO Should Know Before Scaling AI",
+   "headline": "Build analytics your business can act on",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.alteryx.com/blog/data-pipeline-monitoring-how-to-catch-data-quality-issues-before-they-reach-the-business"
@@ -62,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.alteryx.com/blog/capacity-not-consumption-a-different-way-to-price-ai"
+  },
+  {
+   "date": "2026-07-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "VURA: A Framework for Trustworthy AI at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.alteryx.com/blog/vura-a-framework-for-trustworthy-ai-at-scale"
   },
   {
    "date": "2026-05-05",
@@ -99,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.alteryx.com/resources/professional-services"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Alteryx sells a platform called Alteryx One that connects and prepares data from disparate sources such as spreadsheets, ERPs, and CRMs into automated analytic workflows. The platform supports two main uses: automating operations such as month-end close and reconciliation, and generating insights for reporting and forecasting. Alteryx One also includes Agent Studio, which lets business users build agents on approved datasets to ask questions in plain language and receive governed answers.",
+   "The platform integrates with major data systems including Snowflake, Databricks, Google BigQuery, AWS, SAP, and Salesforce. Alteryx states it has served thousands of organizations over more than 25 years, helping business teams connect, prepare, and automate messy data without coding."
+  ],
+  "quote": {
+   "text": "AI is only as reliable as the data and logic behind it.",
+   "url": "https://www.alteryx.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.alteryx.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/platform/whats-new",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/platform/ai-analytics/agentic-analytics/agent-studio",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.alteryx.com/",
+    "https://www.alteryx.com/platform/ai-analytics/agentic-analytics/agent-studio"
+   ],
+   [
+    "https://www.alteryx.com/",
+    "https://www.alteryx.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

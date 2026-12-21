@@ -1,0 +1,148 @@
+{
+ "news": [
+  {
+   "date": "2026-12-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "HOTMA's Multifamily Deadline Moves to 2028: Where That Leaves the Housing Credit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/hotmas-multifamily-deadline-moves-to-2028-where-that-leaves-the-housing-credit/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The 2027 Housing Credit Ceiling Is Set: What It Means for State HFAs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/the-2027-housing-credit-ceiling-is-set-what-it-means-for-state-hfas/"
+  },
+  {
+   "date": "2026-10-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "AI Moves to the Top of the State Technology Agenda: What It Means for HFAs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/ai-moves-to-the-top-of-the-state-technology-agenda-what-it-means-for-hfas/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Federal Implementation Capacity and the Expanding Administrative Role of State HFAs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/federal-implementation-capacity/"
+  },
+  {
+   "date": "2026-08-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "2026\u2019s LIHTC Allocation Surge: What It Means for State HFA Compliance Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/2026-lihtc-allocation-surge/"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The ROAD to Housing Act Is Now Law: What It Means for HFAs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/the-road-to-housing-act-is-now-law/"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Takeaways from NCSHA Housing Credit Connect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/takeaways-from-ncsha-housing-credit-connect/"
+  },
+  {
+   "date": "2026-04-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Quiet Power of Mortgage Revenue Bonds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/the-quiet-power-of-mortgage-revenue-bonds/"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Federal Housing Policy Update: Spring 2026",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.prolinksolutions.com/federal-housing-policy-update-spring-2026/"
+  },
+  {
+   "date": "2026-02-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From BABA to Nonbanks: The Operational and Financial Forces Shaping Housing Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/from-baba-to-nonbanks-the-operational-and-financial-forces-shaping-housing-policy/"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Implementing NSPIRE Across Affordable Housing Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/implementing-nspire-across-affordable-housing-programs/"
+  },
+  {
+   "date": "2025-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What December\u2019s LIHTC Allocations Reveal About 2026 Development Trends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.prolinksolutions.com/what-decembers-lihtc-allocations-reveal/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "ProLink Solutions builds software for the affordable housing industry, serving state and local housing finance agencies, LIHTC syndicators and investors. Its ProLinkHFA platform supports public sector customers in deal origination, tax credit allocation, bond issuance, asset management and compliance monitoring on one platform. ProLinkAIM is built for LIHTC syndicators and CRA investors to manage the entire deal lifecycle with a central database, automated workflows, and reporting.",
+   "ProLinkFHA addresses FHA loan underwriting, covering HUD Section 221(d)(4) and 223(f) multifamily projects as well as HUD Section 232/LEAN healthcare facilities. ProLink+ was built so government agencies could deploy emergency funds more effectively during fund deployment challenges tied to COVID-19. Housing agencies, developers and investors use the platform to fund and produce affordable housing for low-income families."
+  ],
+  "quote": {
+   "text": "ProLinkHFA supports our public sector customers in deal origination, tax credit allocation, bond issuance, asset management and compliance monitoring on one platform.",
+   "url": "https://www.prolinksolutions.com/product/"
+  },
+  "sources": [
+   {
+    "url": "https://www.prolinksolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prolinksolutions.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prolinksolutions.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.prolinksolutions.com/",
+    "https://www.prolinksolutions.com/product/"
+   ],
+   [
+    "https://www.prolinksolutions.com/product/",
+    "https://www.prolinksolutions.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-08-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Not a Surveillance Camera: What the Frost Unit Actually Does",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/not-a-surveillance-camera-what-the-frost-unit-actually-does"
+  },
+  {
+   "date": "2026-08-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Frost Featured in The Municipal: Seeing the Storm Coming",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/frost-featured-in-the-municipal"
+  },
+  {
+   "date": "2026-05-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Off-Season Build: 8 Moves Snow Contractors Should Make Between May and September",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/off-season-build-8-moves-snow-contractors-should-make-between-may-and-september"
+  },
+  {
+   "date": "2026-05-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Proof of Work Is Non-Negotiable: The $33,000 Claim",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/why-proof-of-work-is-non-negotiable-the-33-000-claim"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Acquire or Be Acquired: M&A Guide for Snow Removal Companies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/acquire-or-be-acquired-ma-guide-for-snow-removal-companies"
+  },
+  {
+   "date": "2023-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Featured Froster: Steve Masalin, Town of Ledyard, CT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/featured-froster-steve-masalin-town-of-ledyard-ct"
+  },
+  {
+   "date": "2023-06-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Interview with Neal Glatt, Managing Partner, The Snowfighters Institute",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/interview-with-neal-glatt-managing-partner-the-snowfighters-institute"
+  },
+  {
+   "date": "2023-06-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Snowjobs Podcast Features Frost Solutions, Carrington Lawn & Landscape",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frostsolutions.io/blogs/snowjobs-podcast-features-frost-solutions-carrington-lawn-landscape"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Frost Solutions sells road weather monitoring hardware and software for the crews who fight snow and ice. The stated audience is municipalities and contractors.",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Buyer\u2019s Guide for Enterprise Content Management Systems in Human Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://nctinc.com/blog/buyers-guide-for-enterprise-content-management-systems-in-human-services/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://nctinc.com/blog/how-does-technology-reduce-the-administrative-burden-on-social-workers/"
-  },
-  {
-   "date": "2026-05-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Is Intelligent Document Processing in Human Services?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://nctinc.com/blog/what-is-intelligent-document-processing-in-human-services/"
   }
  ],
  "profile": {

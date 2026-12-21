@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Lessons From the Midterms: Elevating Partners, Engaging Voters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.democracy.works/news/lessons-from-the-midterms-elevating-partners-engaging-voters"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "near-h1",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.democracy.works/news/after-a-million-more-election-notifications-voters-are-doing-their-homework"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-13",
-   "headline": "Building Voter Confidence: Early Voting, Explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.democracy.works/news/building-voter-confidence-early-voting-explained"
   }
  ],
  "profile": {

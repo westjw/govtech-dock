@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company sells two customer service products for transit agencies. RideInfo is an AI voice agent that answers riders calling to ask when their bus is coming, using live arrival data by phone, text, or web chat at any hour. Feedback gives agency staff one queue for complaints, commendations, ADA requests, and lost items submitted through the web, email, or phone, each with an owner and a deadline.",
+   "The company describes itself as built specifically for transit agencies rather than retail or IT help desk customer service. Staff at the buying agency can change fields and workflows themselves rather than filing a ticket with the vendor."
+  ],
+  "quote": {
+   "text": "RideInfo answers the rider's question. Feedback tracks each complaint until your team answers it.",
+   "url": "https://www.transitpulse.io/"
+  },
+  "sources": [
+   {
+    "url": "https://www.transitpulse.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.transitpulse.io/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.transitpulse.io/"
+   ],
+   [
+    "https://www.transitpulse.io/about",
+    "https://www.transitpulse.io/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

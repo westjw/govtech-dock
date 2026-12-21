@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "Planning Your Fire Department\u2019s Tech Stack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stationwise.com/blog/planning-your-fire-departments-tech-stack"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "index-text",
    "first_seen": "2026-11-10",
@@ -98,15 +107,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stationwise.com/blog/what-your-firefighter-work-schedule-is-actually-costing-you"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How to Define Scope Before You Sign with a Fire Department Software Vendor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.stationwise.com/blog/how-to-define-scope-before-you-sign-with-a-fire-department-software-vendor"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Stationwise provides fire department scheduling software that fills vacancies, automates time entry, and supports department-wide communication. The product lets departments fill vacancies according to their own rules and send overtime callouts to request volunteers. It also tracks hours through integrated time cards that are audited with employee signatures and manager approval.",
+   "A dedicated product page organized by job role describes features such as filling vacancies from integrated staffing lists and automating daily hiring. The same page describes sending time cards to payroll quickly and calculating FLSA hours automatically for each employee. Stationwise also integrates with other systems, sending roster and paycode data to payroll tools to keep records current."
+  ],
+  "quote": {
+   "text": "Fight Fires, Not Software",
+   "url": "https://www.stationwise.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.stationwise.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.stationwise.com/product/job-roles",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.stationwise.com/product/integrations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.stationwise.com/"
+   ],
+   [
+    "https://www.stationwise.com/product/job-roles",
+    "https://www.stationwise.com/product/integrations"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

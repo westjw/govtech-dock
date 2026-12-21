@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "What to Do When a Developer Sends an Unsolicited Offer Letter for Your Land",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/what-to-do-when-a-developer-sends-an-unsolicited-offer-letter-for-your-land"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "What the BAAJA Act Means for Landowners: Faster Energy Projects, More Lease Demand",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/what-the-baaja-act-means-for-landowners-faster-energy-projects-more-lease-demand"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Top States for Solar Energy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/top-states-for-solar-energy"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "How to Lease Your Land for Solar: A Landowner's Case Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/how-to-lease-your-land-for-solar-a-landowner-s-case-study"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "U.S. Air Force Leasing Unused Land for Data Centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/u-s-air-force-leasing-unused-land-for-data-centers"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Data Center Land Leases: What Landowners Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/data-center-land-leases-what-landowners-need-to-know"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/best-apps-for-landowners-in-2026"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Top Solar Companies Leasing Land in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/top-solar-companies-leasing-land-in-2026"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "How to Rezone Your Property: A Step-by-Step Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/how-to-rezone-your-property-a-step-by-step-guide"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Texas Border Wall Sparks Landowner Dispute: The Fight Over Property Lines, Land Rights and Eminent Domain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/texas-border-wall-sparks-landowner-dispute-the-fight-over-property-lines-land-rights-and-eminent-d"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Can You Lease Water Rights Without Selling Your Land?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/can-you-lease-water-rights-without-selling-your-land"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Why Solar Projects Take Years: The Interconnection Queue, Explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/why-solar-projects-take-years-the-interconnection-queue-explained"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Should I Hire a Land Broker or Sell Land Myself?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/should-i-hire-a-land-broker-or-sell-land-myself"
   }
  ],
  "profile": {

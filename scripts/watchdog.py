@@ -33,6 +33,17 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
     Cloudflare build that failed left an old site live with a good board
     sitting unpublished - and GitHub emails nobody about a failed check from
     an app (launch audit, 2026-10-06). See deploy_faults().
+  - the daily role review still reaches main. It runs only after a refresh
+    that succeeded, and a refresh that went red after its data commit left
+    the day's roles on main with no review and nobody told. See
+    role_review_faults().
+  - the weekly conference scrub still reaches main, once it runs on its own.
+    Written and asleep until its workflow has an automatic trigger: a button
+    nobody presses is not a scrub that stopped. See scrub_faults().
+  - the crawler's key directory is not about to expire (Web Bot Auth). Its
+    signature is good for a year; from 45 days out this says so every night,
+    so the owner re-signs it long before Cloudflare stops trusting it. See
+    bot_directory_faults().
 
 It asserts nothing about whether the numbers are GOOD. A quiet week is a quiet
 week. It only reports the shapes that mean the machinery stopped.
@@ -44,6 +55,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.request
@@ -203,6 +215,175 @@ def deploy_status(env=None, fetch=None, now=None) -> list[tuple[str, str, bool]]
                  f"{type(e).__name__}: {e}", False)]
 
 
+# THE DAILY ROLE REVIEW (.github/workflows/role-review.yml) runs only after a nightly
+# refresh that SUCCEEDED. Three days with no review on main is the machinery, not a
+# blip: one or two red refreshes in a row are the next night's review's to catch up
+# (it reads the oldest openings first).
+ROLE_REVIEW_DAYS = 3
+ROLE_REVIEW_WORKFLOW = ".github/workflows/role-review.yml"
+# The review's own commit, as review_roles.main writes it ("Role review 2026-12-09: 12
+# read, 3 off ..."). An allow-list of that one shape: never its dry run's ("Role review
+# <date> (dry run): ..."), which reads nothing onto the board, nor the keep-bill step's
+# ("Role review <date>: not committed; ..."), which means the review failed.
+ROLE_REVIEW_COMMIT = re.compile(r"^Role review \d{4}-\d{2}-\d{2}: \d+ read\b")
+# Pages of 100 of main's commits asked for (125 were made on main's busiest day so far).
+ROLE_REVIEW_PAGES = 10
+
+
+def role_review_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
+    """No role review has reached main in ROLE_REVIEW_DAYS days (pre-push review, 2026-12-08).
+
+    role-review.yml follows only a refresh that concluded success, on purpose. But 6 of
+    the 30 refreshes before 2026-12-08 went red, every one in a step AFTER its data
+    commit: that day's roles were on main, no review ran, and nothing said so, which is
+    the silence the review was moved to GitHub to end (owner, 2026-12-08: "fix please.
+    move the review to github"). So this asks GitHub whether a commit of the review's
+    own (ROLE_REVIEW_COMMIT) reached main in the last three days. Three nights with
+    nothing new to read would also show here, and a board with no new role in three
+    days is worth a look too.
+
+    ONLY ONCE role-review.yml IS ON MAIN (this job checks main out), and only once it
+    has been there the whole window: the window starts at the oldest commit on main that
+    touched it, so a review that has not had three nights yet is not called stopped.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set), like
+    deploy_status. A failed question is SOFT and says "could not ask GitHub", which
+    watchdog.yml reads as "leave any open issue open"."""
+    env = os.environ if env is None else env
+    root = ROOT if root is None else pathlib.Path(root)
+    if not (root / ROLE_REVIEW_WORKFLOW).exists():
+        return []
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=ROLE_REVIEW_DAYS)
+    try:
+        page, full = 0, True
+        while full and page < ROLE_REVIEW_PAGES:
+            page += 1
+            commits = fetch(f"/repos/{repo}/commits?sha=main&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                            f"&per_page=100&page={page}")
+            if any(ROLE_REVIEW_COMMIT.match(str((c.get("commit") or {}).get("message") or ""))
+                   for c in commits):
+                return []
+            full = len(commits) >= 100
+        if full:
+            return [("could not ask GitHub whether the role review ran",
+                     f"main has more than {ROLE_REVIEW_PAGES * 100} commits in {ROLE_REVIEW_DAYS} days and "
+                     f"no role review among them; read the role-review runs in Actions", False)]
+        touched = fetch(f"/repos/{repo}/commits?sha=main&per_page=100"
+                        f"&path={urllib.request.quote(ROLE_REVIEW_WORKFLOW)}")
+        dates = [d for d in (_when(((c.get("commit") or {}).get("committer") or {}).get("date"))
+                             for c in touched) if d]
+        if len(touched) < 100 and (not dates or min(dates) > since):
+            return []
+        return [(f"no role review has reached main in {ROLE_REVIEW_DAYS} days",
+                 "role-review.yml reads each night's new roles after a nightly refresh that SUCCEEDED. "
+                 "No commit of its own (\"Role review <date>: N read ...\") is on main since "
+                 f"{since:%Y-%m-%d %H:%M} UTC: the refreshes went red (a red refresh starts no "
+                 "review, though its roles reached main), the review itself failed every night (its "
+                 "runs in Actions say why: no key, the API refusing), or it was switched off. Roles "
+                 "are going unread; run it by hand from Actions (role-review, Run workflow)", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the role review ran", f"{type(e).__name__}: {e}", False)]
+
+
+# THE WEEKLY CONFERENCE SCRUB (.github/workflows/conference-scrub.yml, round 5 of its move to
+# GitHub Actions, 2026-12-17). Nine days, a week and two: one Sunday that failed is the next
+# due day's to catch up (it runs Sunday to Wednesday), two in a row is the machinery.
+SCRUB_DAYS = 9
+SCRUB_WORKFLOW = ".github/workflows/conference-scrub.yml"
+# The scrub's own commit, as conference_scrub.commit_message writes a live run's ("Weekly
+# conference scrub 2099-01-04: 12 floor name(s) read, ..."). An allow-list of that one
+# shape: never a dry run's ("... (dry run): its spend log only"), the keep-bill step's
+# ("...: not committed; its spend log only") or a step that stopped before its message.
+SCRUB_COMMIT = re.compile(r"^Weekly conference scrub \d{4}-\d{2}-\d{2}: \d+ floor name\(s\) read\b")
+SCRUB_PAGES = 10
+
+
+def scrub_triggers(root=None) -> list[str]:
+    """The scrub workflow's triggers other than the button (workflow_dispatch), read off
+    its `on:` block: [] while it is a button and nothing else, as the owner was promised
+    until he says go."""
+    root = ROOT if root is None else pathlib.Path(root)
+    try:
+        text = (root / SCRUB_WORKFLOW).read_text()
+    except OSError:
+        return []
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(?:on|['\"]on['\"]|true):\s*(.*?)\s*(?:#.*)?$", ln)
+        if not m:
+            continue
+        inline = m.group(1)
+        if inline:
+            names = re.findall(r"[A-Za-z_]+", inline)
+        else:
+            names = []
+            for nxt in lines[i + 1:]:
+                if nxt.strip() == "" or nxt.lstrip().startswith("#"):
+                    continue
+                if not nxt.startswith((" ", "\t")):
+                    break
+                k = re.match(r"^(\s+)([A-Za-z_]+)\s*:", nxt)
+                if k and len(k.group(1)) <= 2:
+                    names.append(k.group(2))
+        return sorted(set(names) - {"workflow_dispatch"})
+    return []
+
+
+def scrub_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
+    """No weekly conference scrub has reached main in SCRUB_DAYS days.
+
+    ASLEEP UNTIL THE SCRUB RUNS ON ITS OWN: while its workflow is a button and nothing
+    else (scrub_triggers() empty) this says nothing and asks nothing, so it can be on main
+    before the owner says go (he was promised he sees the scrub before it runs). Once a
+    trigger is there it asks GitHub, as role_review_faults does, whether a live run's own
+    commit (SCRUB_COMMIT) reached main in the window. And only once the workflow has been
+    as it is the whole window: a commit to it inside the window (the trigger being added)
+    starts the clock again.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set). A failed question is
+    SOFT and says "could not ask GitHub", which watchdog.yml reads as "leave any open issue
+    open"."""
+    if not scrub_triggers(root):
+        return []
+    env = os.environ if env is None else env
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=SCRUB_DAYS)
+    try:
+        page, full = 0, True
+        while full and page < SCRUB_PAGES:
+            page += 1
+            commits = fetch(f"/repos/{repo}/commits?sha=main&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                            f"&per_page=100&page={page}")
+            if any(SCRUB_COMMIT.match(str((c.get("commit") or {}).get("message") or "")) for c in commits):
+                return []
+            full = len(commits) >= 100
+        if full:
+            return [("could not ask GitHub whether the conference scrub ran",
+                     f"main has more than {SCRUB_PAGES * 100} commits in {SCRUB_DAYS} days and no scrub "
+                     f"among them; read the conference-scrub runs in Actions", False)]
+        touched = fetch(f"/repos/{repo}/commits?sha=main&per_page=100&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                        f"&path={urllib.request.quote(SCRUB_WORKFLOW)}")
+        if touched:
+            return []
+        return [(f"no weekly conference scrub has reached main in {SCRUB_DAYS} days",
+                 "conference-scrub.yml runs on its own now, and no live run's commit (\"Weekly conference "
+                 f"scrub <date>: N floor name(s) read ...\") is on main since {since:%Y-%m-%d %H:%M} UTC: "
+                 "its runs failed (they say why in Actions: no key, the API refusing, a door's alarm), "
+                 "it was not due (the tries file's last_run), or it was switched off. Conference floors, "
+                 "dates and facts are going unread", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the conference scrub ran", f"{type(e).__name__}: {e}", False)]
+
+
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -212,6 +393,31 @@ def load(p: pathlib.Path, default=None):
 
 def today() -> dt.date:
     return dt.date.today()
+
+
+def cliff_baseline(stem: str, prev: dict) -> tuple[str, int]:
+    """(where, postings): what the one-run cliff measures tonight's board against.
+
+    Yesterday's snapshot, except after a rescope (2026-12-08). The owner moved the board
+    from sellers to every SLED role and it fell from about 15,000 postings to about 3,000
+    on purpose; measured against the old-scope night this leg called it a broken fetcher
+    and opened the public issue for a day or two. So while yesterday is not a night of
+    the site gate's rescope record's scope (dated on or before it, or drawn by older
+    code), the record's own count stands in, as it does in the gate
+    (build_site.drawn_under), and the leg stays armed against it. The record is read
+    through the gate's own reader, so the two never disagree about whether it is whole;
+    a gate that will not import is no record (measured as before: loud, not quiet)."""
+    plain = (f"on {stem}", len(prev.get("ids") or []))
+    try:
+        import build_site
+        if build_site.ROOT / "data" != DATA:
+            return plain                 # a sandboxed DATA never reads the live record
+        rb = build_site.rebaseline()
+        if rb and not build_site.drawn_under(stem, prev, rb):
+            return (f"in the rescope record of {rb['on']}", rb["postings"])
+    except Exception:                    # noqa: BLE001 - see docstring
+        pass
+    return plain
 
 
 def check() -> list[dict]:
@@ -258,11 +464,11 @@ def check() -> list[dict]:
             f"and every card on the site would say no roles")
     elif len(snaps) >= 2:
         prev = load(DATA / "history" / f"{snaps[-2]}.json", {})
-        before = len(prev.get("ids") or [])
+        where, before = cliff_baseline(snaps[-2], prev)
         if before and len(postings) < before * (1 - CLIFF):
             lost = before - len(postings)
             bad(f"{lost:,} postings vanished in one run",
-                f"{before:,} on {snaps[-2]} and {len(postings):,} now, a fall "
+                f"{before:,} {where} and {len(postings):,} now, a fall "
                 f"of {lost / before:.0%}. The market does not do that; a "
                 f"fetcher that stopped answering does")
 
@@ -285,7 +491,41 @@ def check() -> list[dict]:
         bad(what, why, hard)
     for what, why, hard in deploy_faults():
         bad(what, why, hard)
+    for what, why, hard in role_review_faults():
+        bad(what, why, hard)
+    for what, why, hard in scrub_faults():
+        bad(what, why, hard)
+    for what, why, hard in bot_directory_faults():
+        bad(what, why, hard)
     return out
+
+
+def bot_directory_faults(path: pathlib.Path | None = None, now: float | None = None
+                         ) -> list[tuple[str, str, bool]]:
+    """The key directory's signature is close to running out (Web Bot Auth,
+    owner 2026-12-19). functions/_bot_directory.js is signed for a year on the
+    owner's Mac; nothing on GitHub can re-sign it, and a crawling workflow's
+    self-test only notes the deadline (it must not stop a crawl weeks early),
+    so the nightly alert is here. A hard fault from DIRECTORY_WARN_DAYS out:
+    the issue it opens is assigned to the owner. Reads the file only (no
+    cryptography: the self-test verifies the signature itself)."""
+    import bot_auth
+    path = bot_auth.DIRECTORY_FILE if path is None else path
+    d = bot_auth.read_directory(path)
+    fix = ("run `python3 scripts/bot_auth.py --sign-directory` on the owner's Mac and commit "
+           "functions/_bot_directory.js (CLAUDE.md, Web Bot Auth)")
+    if not d or not d.get("expires"):
+        return [("the crawler's key directory is missing or unreadable",
+                 f"{path.name} holds no signed directory, so sites cannot check the crawler's "
+                 f"signatures: {fix}", True)]
+    left = bot_auth.days_left(d, now=now)
+    if left <= 0:
+        return [("the crawler's key directory signature has expired",
+                 f"Cloudflare no longer trusts the crawler's signatures: {fix}", True)]
+    if bot_auth.expires_soon(d, now=now):
+        return [(f"the crawler's key directory signature runs out in {left:.0f} days",
+                 f"after that Cloudflare stops trusting the crawler's signatures: {fix}", True)]
+    return []
 
 
 WORKDAY_SNAPSHOT_STALE_HOURS = 20

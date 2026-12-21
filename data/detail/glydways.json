@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Glydways builds a transit system combining autonomous vehicles, AI orchestration, and dedicated infrastructure. The fleet of self-driving Glydcars operates together on dedicated guideways to provide a direct ride that bypasses traffic. The company positions this as a high-capacity, lower-cost form of transit meant to be financially sustainable for cities.",
+   "Glydways describes its system as a form of public transit built on existing infrastructure rather than new rail construction. The founder describes the system as able to move more people than rail using less space and lower cost to build and operate, while giving a private, on-demand ride."
+  ],
+  "quote": {
+   "text": "Our fleet of self-driving Glydcars work in harmony on dedicated guideways to provide you with a congestion-free ride every time.",
+   "url": "https://www.glydways.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.glydways.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.glydways.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.glydways.com"
+   ],
+   [
+    "http://www.glydways.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

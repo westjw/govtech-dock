@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "NG9-1-1 Transition Update: What the Latest Moves Mean for OSPs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intrado.com/blog/ng9-1-1-transition-update-what-the-latest-moves-mean-for-osps"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intrado.com/blog/national-preparedness-month-how-intrado-helps-organizations-stay-ready"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "You Are Not Alone: Recognizing 988 Day of Awareness",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.intrado.com/blog/you-are-not-alone-recognizing-988-day-of-awareness"
   }
  ],
  "profile": {

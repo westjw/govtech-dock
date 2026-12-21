@@ -1,7 +1,88 @@
 {
  "news": [
   {
-   "date": "2026-11-18",
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Food Processing Use Cases",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/food-processing-use-cases"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Multi-Site Enterprise Security Monitoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/multi-site-enterprise-security-monitoring"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Prevention vs. Prosecution: Loss Prevention Survey Data on Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/prevention-vs-prosecution"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The Hierarchy of Site Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/the-hierarchy-of-site-needs"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Physical Protection Without the Digital Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/physical-protection-without-the-digital-vulnerabilities"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "From Alert to Action: LVT's Latest Product Updates",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.lvt.com/blog/lvt-q3-2026-product-updates"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Shifting Loss Prevention Strategy from Reactive Recording to Active Deterrence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/shifting-loss-prevention-strategy-from-reactive-recording-to-active-deterrence"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Physical Security Assessment Checklist for 2027 Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/physical-security-assessment-checklist-for-2027-planning"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "An Empty Property Shouldn't Be an Open Invitation: How to Keep Vacant Properties Protected",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/an-empty-property-shouldnt-be-an-open-invitation-how-to-keep-vacant-properties-protected"
+  },
+  {
+   "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Auto Tracking Spotlight: Intelligent Targeting and Active Deterrence",
@@ -10,103 +91,22 @@
    "url": "https://www.lvt.com/resources/auto-tracking-spotlight-intelligent-targeting-active-deterrence"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Personalized Deterrence With Intelligent Safety",
+   "first_seen": "2026-12-02",
+   "headline": "Snipes Security That Sells and Deterred Crime",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.lvt.com/resources/intelligent-safety"
+   "url": "https://www.lvt.com/resources/snipes-security-that-sells-and-deterred-crime"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-02",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Stop Sifting and Start Solving With Intelligent Investigations",
+   "first_seen": "2026-12-02",
+   "headline": "LVT Strengthens Seattle-Area Footprint, Hiring Technology Talent to Accelerate Product Innovations in Physical AI",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.lvt.com/resources/intelligent-investigations"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Criminals Can't Hide from Intelligent Deterrence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/intelligent-deterrence"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "LVT Joins ONVIF to Scale Integrations with Open Ecosystem Security Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/press/lvt-joins-onvif-to-scale-integrations"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "How Sprouts Elevated Security Operations With LVT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/how-sprouts-elevated-security-operations-with-lvt"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Cloud Video Surveillance for Outdoor Sites: How VSaaS Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/cloud-video-surveillance-vsaas-outdoor-sites"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Cargo Theft Prevention Checklist: 7 Steps to Protect Freight",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/cargo-theft-prevention-checklist-7-steps-to-protect-freight"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Winter and Holiday Shutdown Construction Site Security Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/winter-holiday-shutdown-construction-site-security-checklist"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "The Mechanics of Off-Grid Autonomous Security: How a Mobile Security Tower Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/the-mechanics-of-off-grid-autonomous-security-how-a-mobile-security-tower-works"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Hospital Security Systems: A Practical Guide for Healthcare Facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/hospital-security-systems-a-practical-guide-for-healthcare-facilities"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "Your Hospital Is Open 24/7. Is Your Parking Garage Protected 24/7?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/your-hospital-is-open-24-7-is-your-parking-garage-protected-24-7"
+   "url": "https://www.lvt.com/press/lvt-strengthens-seattle-area-footprint"
   }
  ],
  "profile": {

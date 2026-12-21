@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tightrope offers cloud-based digital signage software for organizations of every size, used to create, schedule, and manage content on screens with emergency alerts. The company also provides a community video platform for government, education, and public access broadcasters that allows programming to be published across cable TV, streaming apps, video on demand, and live events from a single schedule. It sells AI-powered video accessibility software for local government that delivers real-time captions, translations in 72+ languages, and audio descriptions to displays, mobile devices, and streams.",
+   "Tightrope also runs a content-sharing marketplace for PEG channels, letting stations share shows nationwide and discover broadcast-ready programming without subscriptions or contracts."
+  ],
+  "quote": {
+   "text": "AI-powered video accessibility for local government.",
+   "url": "https://www.trms.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.trms.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trms.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trms.com"
+   ],
+   [
+    "https://www.trms.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

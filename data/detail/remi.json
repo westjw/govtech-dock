@@ -108,5 +108,37 @@
    "kind_rule": null,
    "url": "https://www.remi.com/news/anticipating-the-impacts-of-the-1-2-trillion-bipartisan-infrastructure-bill"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "REMI builds dynamic economic and demographic models that help federal, state, and regional decision-makers test the effects of policies before they are implemented. Its product line includes PI+, TranSight, and Tax-PI, among other specialized tools. The company also offers a browser-based tool and economic consulting services delivered by its own economists.",
+   "Its models evaluate areas such as tax and fiscal policy, demographics and population, and workforce and labor markets. Policy analysis and consulting support is aimed at agencies, researchers, and organizations evaluating complex economic and policy decisions."
+  ],
+  "quote": {
+   "text": "government decision-makers should test the economic effects of their policies before they're implemented",
+   "url": "https://www.remi.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.remi.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.remi.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.remi.com/about-us",
+    "https://www.remi.com"
+   ],
+   [
+    "https://www.remi.com",
+    "https://www.remi.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

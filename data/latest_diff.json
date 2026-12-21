@@ -1,97 +1,237 @@
 {
-  "date": "2026-11-23",
-  "previous": "2026-11-22",
+  "date": "2026-12-21",
+  "previous": "2026-12-20",
   "changes": [
     {
-      "company": "Paymentus",
-      "id": "paymentus",
+      "company": "Pavilion",
+      "id": "pavilion",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 405 for https://www.withpavilion.co"
+    },
+    {
+      "company": "Ubicquia",
+      "id": "ubicquia",
       "from": "Yes",
       "to": "Unknown",
-      "note": "network error: robots.txt on www.payment"
+      "note": "HTTP 403 for https://www.ubicquia.com/ca"
+    },
+    {
+      "company": "Eproval",
+      "id": "eproval",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Aurigo Software",
       "id": "aurigo-software",
       "from": "Unknown",
-      "to": "Yes",
-      "note": "Federal Account Executive (Austin, U.S.)"
+      "to": "Sales (non-AE)",
+      "note": "Account Manager, Renewals and Expa only"
     },
     {
-      "company": "Octave",
-      "id": "octave",
+      "company": "MSAB",
+      "id": "msab",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Senior Account Manager (Remote; Dortmund, )"
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Whip Around",
-      "id": "whip-around",
+      "company": "VirTra",
+      "id": "virtra",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://www.virtra.com/care"
+    },
+    {
+      "company": "Sentrycs",
+      "id": "sentrycs",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Connixt",
+      "id": "connixt",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Luminator Technology Group",
+      "id": "luminator-technology-group",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Gainwell Technologies",
-      "id": "gainwell-technologies",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Account Business Manager only"
+      "company": "ADP",
+      "id": "adp",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://jobs.adp.com/en/?rb"
     },
     {
-      "company": "IDEMIA",
-      "id": "idemia",
+      "company": "Blue Voice",
+      "id": "blue-voice",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Oracle NetSuite for Government",
+      "id": "oracle-netsuite-for-government",
       "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "HTTP 502 for https://uscareers-idemia.ic"
+      "note": "HTTP 403 for https://www.oracle.com/care"
     },
     {
-      "company": "GE Vernova",
-      "id": "ge-vernova",
+      "company": "PeerConnect",
+      "id": "peerconnect",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Trilliant",
+      "id": "trilliant",
       "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://trilliant.com/caree"
+    },
+    {
+      "company": "ProudCity",
+      "id": "proudcity",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://proudcity.com/caree"
+    },
+    {
+      "company": "AccessE11",
+      "id": "accesse11",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "FIDO Tech",
+      "id": "fido-tech",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "Embross",
+      "id": "embross",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Oracle Utilities",
+      "id": "oracle-utilities",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://www.oracle.com/corp"
+    },
+    {
+      "company": "OpusXenta",
+      "id": "opusxenta",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Labrie Group",
+      "id": "labrie-group",
+      "from": "Unknown",
       "to": "Sales (non-AE)",
       "note": "sales roles, none AE"
     },
     {
-      "company": "Uplight",
-      "id": "uplight",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Utility Sales Manager/Director only"
+      "company": "CourtSmart",
+      "id": "courtsmart",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: robots.txt on www.courtsm"
     },
     {
-      "company": "Esri Canada",
-      "id": "esri-canada",
+      "company": "IQGeo",
+      "id": "iqgeo",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Executive - Enterprise (United States)"
+    },
+    {
+      "company": "Aquanuity, Inc.",
+      "id": "aquanuity-inc",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Account Manager, Ontario Region (Canada)"
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "EBSCO Information Services",
-      "id": "ebsco-information-services",
+      "company": "GIS WebTech",
+      "id": "gis-webtech",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Cribl, Inc",
+      "id": "cribl-inc",
       "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Inside Sales Representative only"
+      "to": "Unknown",
+      "note": "HTTP 404 for https://api.ashbyhq.com/pos"
     },
     {
-      "company": "Huntress",
-      "id": "huntress",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Channel Account Manager I only"
-    },
-    {
-      "company": "Cotiviti",
-      "id": "cotiviti",
+      "company": "Truv",
+      "id": "truv",
       "from": "Sales (non-AE)",
       "to": "Unknown",
-      "note": "HTTP 502 for https://careers-cotiviti.ic"
+      "note": "network error: HTTPSConnectionPool(host="
     },
     {
-      "company": "Syniverse",
-      "id": "syniverse",
-      "from": "Yes",
+      "company": "Omnitronics, Inc.",
+      "id": "omnitronics-inc",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "robots.txt on www.omnitronicsworld.com a"
+    },
+    {
+      "company": "OnePlan",
+      "id": "oneplan",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://www.oneplan.io/jobs"
+    },
+    {
+      "company": "Divot Assets",
+      "id": "divot-assets",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Tecore",
+      "id": "tecore",
+      "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Solutions Engineer only"
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Abre",
+      "id": "abre",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     }
   ]
 }

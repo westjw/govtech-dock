@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Appellate provides a system called Astro that replaces outdated workflows in police towing operations with automation intended to save time, ensure compliance, and protect communities. The platform covers dispatch, compliance, tracking, release workflows, officer accountability, and vendor audits, aiming to cut administrative work significantly. Specific features include digital tow reports sent instantly, online document upload for vehicle owners to reclaim vehicles without station visits, real-time tow tracking with timestamps and officer IDs, and monitoring of vendor licenses, pricing, and insurance.",
+   "Appellate was founded to modernize and improve the towing management process for law enforcement agencies. The company describes ASTRO, its Automated System for Towing and Recovery Operations, as providing real-time data insights so officers can conduct searches and collect accurate identification and inventory data."
+  ],
+  "quote": {
+   "text": "Built for law enforcement, Astro replaces outdated workflows with automation to save time, ensure compliance, and protect your community.",
+   "url": "https://www.appellatetech.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.appellatetech.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.appellatetech.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.appellatetech.com/"
+   ],
+   [
+    "https://www.appellatetech.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

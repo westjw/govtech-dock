@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Introducing Hyland OpenArch, the Open Source, AI-Ready Content Hub Across All Unstructured Data Sources",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.hyland.com/en/company/newsroom/introducing-hyland-openarch"
+  },
+  {
    "date": "2026-05-29",
    "date_source": "time",
    "first_seen": "2026-11-10",
@@ -8,6 +17,54 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hyland.com/en/resources/articles/ai-readiness"
+  },
+  {
+   "date": "2026-04-30",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Hyland named a Leader in 2026 Gartner\u00ae Magic Quadrant\u2122 for Document Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hyland.com/en/company/newsroom/hyland-named-leader-2026-gartner-magic-quadrant-document-management"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Hyland sells a content management and automation platform called Content Innovation Cloud, which connects enterprise content, enriches it with context, and activates it within governed business processes. The platform includes named components such as Content Federation Service, Enterprise Context Engine, and Enterprise Agent Mesh for connecting systems and scaling automated decision-making.",
+   "For higher education specifically, Hyland automates the capture and routing of applications, speeds financial aid packaging, and automates transcript capture and evaluation. It also unites student information into a single source so staff can store and access data quickly, and offers process automation software with workflow and queue management features used by at least one university. A customer testimonial on the process automation page comes from a programmer analyst at a university, describing use of Hyland's automation tool for forms and processes."
+  ],
+  "quote": {
+   "text": "Unite student information into one single source of truth, so the people who need to store and access data can do so quickly and easily.",
+   "url": "https://www.hyland.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.hyland.com/en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform/process-automation",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform/content-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hyland.com/en/platform"
+   ],
+   [
+    "https://www.hyland.com/en",
+    "https://www.hyland.com/en/platform/process-automation"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

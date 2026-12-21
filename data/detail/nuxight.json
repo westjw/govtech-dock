@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "nuXight sells AI-Accelerated Grading, software that speeds up the feedback educators write rather than substituting for it. The homepage says the product is built around a patent-pending methodology invented by a school principal. It claims grading time is cut by 90% using AI while every single word of the feedback stays the educator's.",
+   "The pages present the product as designed for schools of any type and any size, with sections for schools under 100 students, 101 to 500 students, and 500 or more students.",
+   "Two customers are named on the page: KAM School, in Cupertino, CA, and Prajna Literature and Art Institute, in Taipei, Taiwan. Both appear under a heading for customer comments, and each testimonial is signed by an owner and principal."
+  ],
+  "quote": {
+   "text": "nuXight, built around a patent-pending methodology invented by a school principal, uses AI to change the equation.",
+   "url": "https://nuxight.com"
+  },
+  "sources": [
+   {
+    "url": "https://nuxight.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://nuxight.com"
+   ],
+   [
+    "https://nuxight.com"
+   ],
+   [
+    "https://nuxight.com"
+   ]
+  ],
+  "written_on": "2026-11-30",
+  "by_kind": "site"
+ }
+}

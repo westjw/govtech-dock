@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CemeteryFind offers a database customized for cemetery records with a variety of data fields allowing records to be found instantly. The system lets cemetery staff view scanned paper records and computer files together, add new lot sales and burials, and link paper maps to burial and lot owner records. CemeteryFind also performs on-site scanning of burial cards, lot cards, ledger books, deeds, and maps anywhere in the United States, merging them into a new searchable database.",
+   "The public can search burial records that cemeteries have chosen to list, free of charge. Cemeteries can purchase a private CemeteryFind account, with the option to make burial information visible to the public. Cemetery customers describe using the system for record backup and for assisting visitors with locating burials via printed maps."
+  ],
+  "quote": {
+   "text": "All searches are free for the public to use.",
+   "url": "https://cemeteryfind.com"
+  },
+  "sources": [
+   {
+    "url": "https://cemeteryfind.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://cemeteryfind.com"
+   ],
+   [
+    "https://cemeteryfind.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

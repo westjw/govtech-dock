@@ -99,5 +99,40 @@
    "kind_rule": null,
    "url": "https://zactax.com/blog/2026/02/what-is-semantic-search"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ZacTax provides revenue analytics and strategic consulting for local governments. Its core offering is sales and property tax analytics that goes beyond audits, covering revenue forecasting and development pattern evaluation. It also offers fractional and contract CFO support covering reconciliations, budgeting, and audit prep.",
+   "A subscription-based partnership brings city management and strategic planning support to client teams. Planning and development services connect land use decisions with long-term fiscal sustainability. The company positions itself as a standing partner rather than a one-off vendor, building tools city teams can use on their own going forward."
+  ],
+  "quote": {
+   "text": "Better fiscal choices lead to stronger communities.",
+   "url": "https://zactax.com/about-us/our-why"
+  },
+  "sources": [
+   {
+    "url": "https://zactax.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zactax.com/about-us/our-why",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zactax.com/about-us/our-approach",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zactax.com"
+   ],
+   [
+    "https://zactax.com",
+    "https://zactax.com/about-us/our-approach"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

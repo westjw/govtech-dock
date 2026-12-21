@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Connect with us at the 2026 Charleston Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/connect-with-us-at-the-2026-charleston-conference/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Research4Life Introduction to the LLMC Database",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/research4life-introduction-to-the-llmc-database/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "JoinLLMC at WLA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/joinllmc-at-wla-2026/"
+  },
+  {
+   "date": "2026-10-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visit with LLMC at MAALL",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/visit-with-llmc-at-maall/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Connect with LLMC at IALL",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/connect-with-llmc-at-iall/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Meet with LLMC at ATALM 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/meet-with-llmc-at-atalm-2026/"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Catch up with LLMC at WestPac",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/catch-up-with-llmc-at-westpac/"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Virtual Annual Member Meeting July 14, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/virtual-annual-member-meeting-july-14-2026/"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Training Webinars in August and September",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/training-webinars-in-august-and-september/"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Visit LLMC at Booth #406 at the AALL Annual\u00a0Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/visit-llmc-at-the-aall-annual-conference/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "LLMC is a nonprofit library consortium that provides access to global legal and historical documents through its database. The organization was founded in 1976 as a nonprofit cooperative of libraries dedicated to preserving legal and government materials. Early work used microform, and LLMC supplied libraries with reproductions of aging and at-risk legal collections.",

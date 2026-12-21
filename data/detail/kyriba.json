@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Building the treasury AI harness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/treasury-ai-operating-model/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Can your treasury prove what financial flexibility is worth?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/financial-flexibility-liquidity-buffer/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "April Moh Named Gold Winner of B2B Marketer of the Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/news/april-moh-b2b-marketer-year/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "2027 treasury and finance predictions: from visibility to governed, real-time execution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/treasury-finance-predictions-2027/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "ISO 20022 address compliance: the deadline moved, the destination has not",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/iso-20022-address-deadline-extension/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "AI Was Everywhere at AFP 2026. Now Treasury Has to Make It Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/ai-everywhere-afp-2026-treasury-make-work/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "Kyriba Named to Fast Company\u2019s Annual Brands That Matter List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/news/fast-company-brands-matter-kyriba/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-23",
+   "headline": "What's in your treasury's emergency kit?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/treasury-emergency-kit/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -35,78 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/news/kyriba-named-worlds-best-treasury-management-system/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "What SIBOS 2026 means for banks in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/sibos-2026-banks-2027/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Four hours old: what Brazilian treasury is telling us about cash visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/brazilian-treasury-cash-visibility/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "The taxonomy of false confidence: why cybersecurity deserves more CFO attention",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/taxonomy-false-confidence-cybersecurity-cfo-attention/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Before an AI agent moves money, treasury needs to govern its authority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/govern-ai-agent-payment-authority/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Payment volume grew 74%. Complexity grew faster.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/payments-complexity-vs-payment-volume/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Spain\u2019s Finance Leaders Rank Political Instability as Top Risk, While 75% Report Financial Impact from Poor Visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/news/risk-radar-spain-political-instability/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Kyriba receives 2026 IDC SaaS treasury management customer satisfaction award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/2026-idc-saas-treasury-customer-satisfaction-award/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Political Risk Is a Top Concern, But 86% of French Finance Leaders Cannot Quantify Its Financial Impact",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/news/political-risk-french-finance-leaders/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kyriba sells a cloud liquidity platform that connects banking and ERP data, protects payments, forecasts cash, and optimizes financial decisions. The treasury product covers cash management, liquidity planning, bank account management, and cash flow forecasting built from AP, AR, and ERP data. It also offers connectivity to thousands of banks and bank account centralization with audit trails and compliance reporting.",
+   "Kyriba also sells an agentic AI layer called TAI that runs treasury workflows, answers questions, and executes governed actions with human approval. TAI can perform payment reconciliation, variance analysis, and compliance checks within the Kyriba workflow."
+  ],
+  "quote": {
+   "text": "Kyiba is trusted by Federal, State, and Local governmental agencies to safeguard and manage cash and optimize treasury and finance planning.",
+   "url": "https://www.kyriba.com/products/liquidity-performance/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kyriba.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/liquidity-performance/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/kyriba-trusted-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/treasury/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kyriba.com/products/liquidity-performance/",
+    "https://www.kyriba.com/products/treasury/"
+   ],
+   [
+    "https://www.kyriba.com/products/kyriba-trusted-ai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

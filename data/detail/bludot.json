@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.bludot.io/post/building-stronger-business-relationships-in-golden-colorado"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Bludot provides a business database and insights tool giving economic development teams a list of local businesses, industry sectors, and employee sizes. The platform includes a CRM for Business Retention and Expansion tracking, with automated tracking and direct communication tools. It also offers business licensing, certifications and permitting management, site and building tracking, and a public-facing business directory.",
+   "Bludot describes itself as economic development software built for modern teams that manages outreach, business data, projects, and public-facing directories in one connected platform. The company states its customers are cities, counties, and economic development organizations working to build stronger local business ecosystems."
+  ],
+  "quote": {
+   "text": "A comprehensive list of your local businesses, industry sectors, employee sizes, and more, immediately at your finger tips.",
+   "url": "https://www.bludot.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.bludot.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bludot.io/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bludot.io"
+   ],
+   [
+    "https://www.bludot.io/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

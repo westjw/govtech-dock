@@ -1,4 +1,105 @@
 {
+ "news": [
+  {
+   "date": "2026-12-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hidden Bluetooth Trackers on Police Vehicles: A Growing Threat to Officer Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/hidden-bluetooth-trackers-on-police-vehicles-a-growing-threat-to-officer-safety/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When a Prison Cell Becomes a Scam Call Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/when-a-prison-cell-becomes-a-scam-call-center/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Payment Security Pyramid: Why I Tap Before I Swipe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/the-payment-security-pyramid-why-i-tap-before-i-swipe/"
+  },
+  {
+   "date": "2026-09-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "WiFi Pineapples and Evil Twins",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/wifi-pineapples-and-evil-twins/"
+  },
+  {
+   "date": "2026-08-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Flock Cameras: The Technology, the Privacy Debate and the Wireless Challenge Behind Every Installation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/flock-cameras-the-technology-the-privacy-debate-and-the-wireless-challenge-behind-every-installation/"
+  },
+  {
+   "date": "2026-05-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "How ShinyHunters Weaponized Finals Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/how-shinyhunters-weaponized-finals-week/"
+  },
+  {
+   "date": "2026-03-08",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "When Smart Doorbells Go Silent: Wireless Interference Questions in the Nancy Guthrie Investigation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/when-smart-doorbells-go-silent-wireless-interference-questions-in-the-nancy-guthrie-investigation/"
+  },
+  {
+   "date": "2026-02-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Avalanches to Abductions: How Wireless Signal Detection Is Reshaping Search And Rescue",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/from-avalanches-to-abductions-how-wireless-signal-detection-is-reshaping-search-and-rescue/"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Crossing the Line: ICE and Their Protesters Using Technology for Good and Bad",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/crossing-the-line-ice-and-their-protesters-using-technology-for-good-and-bad/"
+  },
+  {
+   "date": "2026-02-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ESD K-9s, Bluetooth Tracking Tags, and the Limits of Scent in a Wireless World",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/esd-k-9s-bluetooth-tracking-tags-and-the-limits-of-scent-in-a-wireless-world/"
+  },
+  {
+   "date": "2026-01-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Wireless Threats: Inside & Outside The Box",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bvsystems.com/wireless-threats-inside-outside-the-box/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Berkeley Varitronics Systems is a privately owned family business that has delivered custom wireless RF engineering products and solutions since 1972. It sells wireless security, detection and testing equipment to law enforcement, government and critical infrastructure buyers. The instruments detect covert cell phones, BLE tags, skimmers and rogue wireless devices.",

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "Meet the ChatGPT College Planner, a new player in student recruitment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.terminalfour.com/blog/posts/meet-the-chatgpt-college-planner-a-new-player-in-student-recruitment.html"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Taking the load off: Helping students through exam season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.terminalfour.com/blog/posts/taking-the-load-off-helping-students-through-exam-season.html"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "After the AI hype: Is your university ready for 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.terminalfour.com/blog/posts/after-the-ai-hype-is-your-university-ready-for-2027.html"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -80,33 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.terminalfour.com/blog/posts/the-hidden-cost-of-outdated-content-on-university-websites.html"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "time",
-   "first_seen": "2026-09-11",
-   "headline": "AI Recommendations: The trust gap your website can't fill alone",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.terminalfour.com/blog/posts/ai-recommendations-the-trust-gap-your-website-cant-fill-alone.html"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Celebrating 100 years? Give people something to talk about",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.terminalfour.com/blog/posts/celebrating-100-years-give-people-something-to-talk-about.html"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "It\u2019s time for Clearing 2026! What digital teams did before Results Day",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.terminalfour.com/blog/posts/its-time-for-clearing-2026-what-digital-teams-did-before-results-day.html"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Terminalfour provides a digital engagement and web content management platform built for higher education institutions. The platform helps universities and colleges manage websites, recruit and retain students, and engage staff and alumni through digital strategies. It includes tools for content editing, migration of hundreds of websites, multilingual support, and publishing across websites, apps, and social media.",
+   "A dedicated search product helps prospective students find courses, events, people, and content across university websites. A separate communications product offers email marketing, SMS, landing pages, and marketing automation aimed at student recruitment and alumni engagement."
+  ],
+  "quote": {
+   "text": "A digital engagement and web content management platform for higher education",
+   "url": "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.terminalfour.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/email-marketing-and-marketing-automation/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/terminalfour-search/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/"
+   ],
+   [
+    "https://www.terminalfour.com/products/terminalfour-search/",
+    "https://www.terminalfour.com/products/email-marketing-and-marketing-automation/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

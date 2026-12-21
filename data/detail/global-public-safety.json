@@ -1,0 +1,111 @@
+{
+ "news": [
+  {
+   "date": "2026-12-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Leadership Transitions: Considerations for New Sheriffs and Jailers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jailtracker.com/2026/12/15/sheriff-jailer-leadership-transition-guide/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Van Buren County, Michigan Selects JailTracker Solution to Modernize Law Enforcement and Corrections Operations",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://jailtracker.com/2026/11/23/van-buren-county-jail-management-system-modernization/"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Registration Now Open for JailTracker User Conference 2027 (JTUC27) in Nashville",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jailtracker.com/2026/10/28/registration-now-open-for-jailtracker-user-conference-2027-jtuc27-in-nashville/"
+  },
+  {
+   "date": "2026-03-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Web Shift: Is it Time to Rethink Your Jail Management System?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jailtracker.com/2026/03/12/web-based-jail-management-system-benefits/"
+  },
+  {
+   "date": "2025-05-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JailTracker Welcomes Chris Felton as Regional Solutions Consultant",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://jailtracker.com/2025/05/28/jailtracker-welcomes-chris-felton-as-regional-solutions-consultant/"
+  },
+  {
+   "date": "2024-12-18",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Future of Corrections Technology is Happening Now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://jailtracker.com/2024/12/18/everything-you-need-to-know-about-the-latest-jail-managment-advancements-and-how-you-can-implement-them-today/"
+  },
+  {
+   "date": "2024-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JailTracker Welcomes Hannah Merter to the Client Success Team",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://jailtracker.com/2024/08/05/jailtracker-welcomes-hannah-merter-to-the-client-success-team/"
+  },
+  {
+   "date": "2024-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JailTracker\u2019s Parent Company Welcomes New Client Support VP",
+   "kind": "leadership",
+   "kind_rule": "Welcomes",
+   "url": "https://jailtracker.com/2024/08/05/jailtrackers-parent-company-welcomes-new-client-support-vp/"
+  },
+  {
+   "date": "2024-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JailTracker\u2019s Parent Company Announces the Promotion of Rodney Ford to Director of Sales and Marketing",
+   "kind": "product",
+   "kind_rule": "Announces the",
+   "url": "https://jailtracker.com/2024/08/05/jailtrackers-parent-company-announces-the-promotion-of-rodney-ford-to-director-of-sales-and-marketing/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "JailTracker produces specialized information software solutions for the corrections community. The offender management software manages inmate data, facility operations, and security protocols, from intake to release, covering scheduling, record-keeping, and resource allocation. The software also includes access control, biometric identification and surveillance integration to guard against unauthorized access or misconduct.",
+   "The platform is used across more than 230 corrections and jail facilities in 29 states. Each implementation is adapted to the workflows of individual agencies, with support staff experienced in corrections."
+  ],
+  "quote": {
+   "text": "Global\u2019s premier Offender Management Solution, JailTracker, is used across 230+ corrections and jail facilities in 29 states nationwide.",
+   "url": "https://jailtracker.com/"
+  },
+  "sources": [
+   {
+    "url": "https://jailtracker.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://jailtracker.com/"
+   ],
+   [
+    "https://jailtracker.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

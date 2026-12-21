@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BusRight provides software described as an all-in-one student transportation command center for school districts. The platform supports building and merging bus routes quickly and assigning stops. It includes tablet-based turn-by-turn navigation built for buses, with an offline mode for poor connectivity areas, aimed at drivers. Parents can receive real-time push notifications through iOS and Android accessibility to track their child's bus.",
+   "Beyond software, BusRight Solutions offers a team of former educators and transportation professionals who work alongside district staff on route building, optimization, and daily operations. This service tier handles tasks such as enrollment changes, Special Education transportation, state reporting, driver communication and training, and compliance and data management. The support tiers are built for districts of varying size, including larger districts with more complex operations that get a dedicated team."
+  ],
+  "quote": {
+   "text": "Safely Mobilizing Our Nation\u2019s Future",
+   "url": "https://www.busright.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.busright.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.busright.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.busright.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.busright.com/"
+   ],
+   [
+    "https://www.busright.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

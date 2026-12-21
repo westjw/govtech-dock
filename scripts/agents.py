@@ -2592,6 +2592,16 @@ def ingest(kind: str, proposals: list[dict], model: str = "") -> dict:
             "at": now,
             "status": "pending",
         }
+        # A WEB (V2) SHORTLIST IS ITS add / keep / drop / searches, and this
+        # intake stored none of them: the row kept the thesis and lost every
+        # competitor, so the sources could never be fetched, the shortlist could
+        # never be accepted, and nothing said so (found 2026-12-01, the first
+        # time the web engine was run end to end: 129 stored shortlists with no
+        # edges). Stored only when the proposal carries them, so a v1 row stays
+        # exactly what it was.
+        for f in ("add", "keep", "drop", "searches", "existing"):
+            if p.get(f) is not None:
+                store[key][f] = p[f]
         kept += 1
     # THE COUNT IS SHOWN, THEN THE WRITE IS FORCED, which is exactly the deal
     # journal.py asks for: it refuses a bulk write "unless the caller passes

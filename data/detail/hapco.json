@@ -1,4 +1,69 @@
 {
+ "news": [
+  {
+   "date": "2026-09-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "HAPCO CELEBRATES 75 YEARS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hapco.com/hapco-celebrates-75-years/"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hapco Breaks Ground in Oklahoma City",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hapco.com/hapco-breaks-ground-on-new-oklahoma-city-manufacturing-facility/"
+  },
+  {
+   "date": "2026-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Introducing A Year Of Celebration: Hapco\u2019s 75th Anniversary",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.hapco.com/introducing-a-year-of-celebration-hapcos-75th-anniversary/"
+  },
+  {
+   "date": "2025-09-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hapco Solar Pole Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hapco.com/hapco-solar-pole/"
+  },
+  {
+   "date": "2025-01-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hapco Pole Products names Tom Hardy as President & CEO",
+   "kind": "leadership",
+   "kind_rule": "as President",
+   "url": "https://www.hapco.com/hapco-pole-products-names-tom-hardy-as-president-ceo/"
+  },
+  {
+   "date": "2022-01-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "JOIN OUR SUCCESS STORY",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hapco.com/join-our-success-story/"
+  },
+  {
+   "date": "2021-11-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Field Mounted Tenon Adapters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hapco.com/11976-2/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Hapco designs, engineers, and manufactures light poles and the hardware that hangs on them, selling to the lighting professionals who specify poles for a project. Its poles show up in street, area, roadway, utility, municipal, and pedestrian lighting work.",

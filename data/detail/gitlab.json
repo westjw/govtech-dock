@@ -1,112 +1,151 @@
 {
  "news": [
   {
-   "date": "2026-11-20",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Java4Shell: GitLab helps find and remediate a critical Java flaw",
+   "first_seen": "2026-12-19",
+   "headline": "What our EAB heard about scaling agents without losing trust",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/java4shell-critical-java-flaw-how-gitlab-helps/"
+   "url": "https://about.gitlab.com/blog/executive-advisory-board-scaling-agents-trust/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "The best way to use your coding agents with GitLab",
+   "first_seen": "2026-12-19",
+   "headline": "The NSPM-19 clock is running on your agency's code",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/coding-agents-with-gitlab/"
+   "url": "https://about.gitlab.com/blog/nspm-19-clock-running-agency-code/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Rotate a leaked GitLab token and let GitLab Duo fix the code",
+   "first_seen": "2026-12-19",
+   "headline": "GitLab.com now supports post-quantum SSH keys",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/secret-detection-token-rotate-and-fix/"
+   "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Turn Slack conversations into trusted software, faster",
+   "first_seen": "2026-12-19",
+   "headline": "Amazon Ergo is now on GitLab Duo Agent Platform",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-slack-integration-for-software-factory/"
+   "url": "https://about.gitlab.com/blog/amazon-ergo-on-duo-agent-platform/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Keep recurring work moving with scheduled automations",
+   "first_seen": "2026-12-19",
+   "headline": "Cap daily AI spend so no one day or person maxes out your budget",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-scheduled-automations/"
+   "url": "https://about.gitlab.com/blog/gitlab-credits-cost-controls/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Cut your vulnerability backlog with agentic remediation",
+   "first_seen": "2026-12-19",
+   "headline": "Go beyond the diff to catch breaking changes before they merge",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-agentic-remediation/"
+   "url": "https://about.gitlab.com/blog/code-review-lite-and-standard/"
   },
   {
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Duo Agent Platform now does up to 2x more per GitLab Credit",
+   "first_seen": "2026-12-19",
+   "headline": "GitLab Secret Scanning: Redesigned for speed, accuracy, and coverage",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/duo-agent-platform-does-more-per-gitlab-credit/"
+   "url": "https://about.gitlab.com/blog/gitlab-secret-scanning/"
   },
   {
-   "date": "2026-11-18",
+   "date": "2026-12-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "GitLab Transcend Hackathon: Meet the 'Life After Code' winners",
+   "first_seen": "2026-12-19",
+   "headline": "Find and remove risky agent skills with Skill Analyzer",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-transcend-hackathon-life-after-code/"
+   "url": "https://about.gitlab.com/blog/agent-skill-scanning/"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-12-14",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "What CISA\u2019s new cyber strategy means for how you ship software",
+   "first_seen": "2026-12-15",
+   "headline": "Who decides whether AI-generated code is safe to ship?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/cisa-2030-cyber-strategy/"
+   "url": "https://about.gitlab.com/blog/ai-generated-code-safe-to-ship/"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Turn Jira tickets into GitLab merge requests with Duo Agent Platform",
+   "first_seen": "2026-12-04",
+   "headline": "GitLab named a Leader in the 2026 Gartner Magic Quadrant for Application Security Testing",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/jira-ticket-to-gitlab-mr-with-duo-agent-platform/"
+   "url": "https://about.gitlab.com/blog/gitlab-gartner-mq-ast-2026/"
   },
   {
-   "date": "2026-11-11",
+   "date": "2026-12-04",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "How to prevent leaks from Claude Code's 'Don't ask again' file",
+   "first_seen": "2026-12-04",
+   "headline": "How to deploy AI Gateway for Duo Agent Platform with Amazon Bedrock",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/prevent-leaks-from-claude-code-dont-ask-again-file/"
+   "url": "https://about.gitlab.com/blog/deploy-ai-gateway-duo-agent-platform/"
   },
   {
-   "date": "2026-11-09",
+   "date": "2026-12-03",
    "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "How to design a decision-grade pilot for agentic AI",
+   "first_seen": "2026-12-03",
+   "headline": "GitLab named a Leader in The Forrester Wave: DevOps Platforms, Q4 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/how-to-develop-a-decision-grade-ai-pilot/"
+   "url": "https://about.gitlab.com/blog/gitlab-forrester-devops-wave-2026/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GitLab provides a platform for agentic software engineering that combines planning, source control, and CI/CD in one place. The platform lets teams define how human teams and AI agents work together, turning issues into merge requests and remediating vulnerabilities inside set guardrails. Security scanning, policies, and approvals run inside the pipeline rather than alongside it, generating audit evidence as changes move through.",
+   "On the CI/CD side, GitLab automates build, test, package, and deploy steps and offers a CI/CD Catalog of reusable, versioned pipeline components. Source code management features include merge requests, access controls, compliance pipelines, audit events, and secret detection to protect code and secrets."
+  ],
+  "quote": {
+   "text": "Teams orchestrate, agents execute, turning issues into merge requests, remediating vulnerabilities, and reviewing code, all inside the guardrails you set.",
+   "url": "https://about.gitlab.com"
+  },
+  "sources": [
+   {
+    "url": "https://about.gitlab.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/continuous-integration/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/source-code-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/agile-delivery/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://about.gitlab.com"
+   ],
+   [
+    "https://about.gitlab.com/solutions/continuous-integration/",
+    "https://about.gitlab.com/solutions/source-code-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

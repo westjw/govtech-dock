@@ -28,6 +28,15 @@
    "url": "https://etatransit.com/resources/podcast/"
   },
   {
+   "date": "2026-08-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "New awarded contracts and the launch of innovative technologies are just the start of the latest ETA news.",
+   "kind": "contract",
+   "kind_rule": "awarded contracts",
+   "url": "https://etatransit.com/resources/press-release/"
+  },
+  {
    "date": "2026-07-27",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://etatransit.com/resources/blog/cad-avl-technology-future-transit-operations/"
-  },
-  {
-   "date": "2025-05-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "EV vs. Hydrogen Buses: How U.S. Public Transit Agencies Are Navigating the Zero-Emission Transition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://etatransit.com/resources/blog/ev-vs-hydrogen-buses-how-u-s-public-transit-agencies-are-navigating-the-zero-emission-transition/"
   }
  ],
  "profile": {

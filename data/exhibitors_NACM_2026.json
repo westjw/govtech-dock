@@ -1,9 +1,76 @@
 {
  "event_tag": "NACM 2026",
  "conference": "NACM Annual",
- "found": false,
+ "found": true,
  "source_url": "https://nacmnet.org/2026-annual-conference/",
- "source_note": "287KB read, 68 candidate name(s) after filtering. Not staged as exhibitors: this url is the association's own site rather than a list of who exhibits at it (4% carry a corporate marker, 13% name a site section - this reads as the association's own pages)",
- "exhibitors": [],
- "why": "this url is the association's own site rather than a list of who exhibits at it (4% carry a corporate marker, 13% name a site section - this reads as the association's own pages)"
+ "source_note": "Read on 2026-12-16 by Claude from the 'CONFERENCE SPONSORS' logo block of NACM's 2026 Annual Conference page (Jacksonville): 10 logos, each linking its company's own site; named from that link and the logo's file name (no alt text). 10 name(s), 10 with a website the page linked. Names only.",
+ "exhibitors": [
+  {
+   "name": "Amazon Web Services",
+   "website": "https://aws.amazon.com/"
+  },
+  {
+   "name": "equivant",
+   "website": "https://www.equivant.com/"
+  },
+  {
+   "name": "For The Record",
+   "website": "https://fortherecord.com/"
+  },
+  {
+   "name": "i3 Verticals",
+   "website": "https://www.i3verticals.com/"
+  },
+  {
+   "name": "Infax",
+   "website": "https://www.infax.com/courts-market.html"
+  },
+  {
+   "name": "Linebarger Goggan Blair & Sampson",
+   "website": "https://www.lgbs.com/",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Law firm doing delinquent-debt and tax collection for governments (lgbs.com); NACM drink-ticket sponsor logo",
+   "read": {
+    "verdict": "supplier",
+    "why": "Law firm doing delinquent-debt and tax collection for governments (lgbs.com); NACM drink-ticket sponsor logo",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   }
+  },
+  {
+   "name": "Mission Critical Partners",
+   "website": "https://www.missioncriticalpartners.com/",
+   "read": {
+    "verdict": "unsure",
+    "why": "split: reader supplier (Public-safety and justice consulting and managed-services firm (site title 'Public Safety Consulting Expertise'); NACM sponsor logo); skeptic unsure (Consulting and managed services, but its site also sells the DataScape AI/data-lake analytics platform to government; APCO 2026 held it the same way)",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "is_govtech": null
+  },
+  {
+   "name": "State Justice Institute",
+   "website": "https://www.sji.gov",
+   "is_govtech": false,
+   "is_govtech_why": "reader: Federal grant agency funding state courts (sji.gov); NACM sponsor logo",
+   "read": {
+    "verdict": "agency",
+    "why": "Federal grant agency funding state courts (sji.gov); NACM sponsor logo",
+    "by": "agent:reader+skeptic",
+    "on": "2026-12-16"
+   },
+   "not_a_supplier": "reader: Federal grant agency funding state courts (sji.gov); NACM sponsor logo"
+  },
+  {
+   "name": "Thomson Reuters",
+   "website": "https://www.thomsonreuters.com/en"
+  },
+  {
+   "name": "Tyler Technologies",
+   "website": "https://www.tylertech.com/"
+  }
+ ],
+ "why": null,
+ "quality": "read",
+ "quality_was": "doubtful"
 }

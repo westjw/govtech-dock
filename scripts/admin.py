@@ -47,7 +47,9 @@ import ats  # noqa: E402
 import add_company    # noqa: E402
 import discover_ats   # noqa: E402
 import find_websites  # noqa: E402
+import group_names    # noqa: E402
 import coverage       # noqa: E402
+import placements     # noqa: E402
 import roles          # noqa: E402
 import salary         # noqa: E402
 
@@ -60,8 +62,11 @@ DATA = ROOT / "data"
 # type is legal exactly when something can read it, plus "unknown", which
 # means nothing has looked yet.
 ATS_TYPES = set(ats.FETCHERS) | {"unknown"}
-# A company's primary shelf plus at most one more. Owner's ruling, 2026-09-03.
-MAX_PLACEMENTS = 2
+# A company's main group plus at most two more (owner, 2026-12-15: "Main group
+# plus 2, and up to 5 for big multi-line suites you name"). The suites, and
+# their own number, are data: data/placement_suites.json (placements.cap_for).
+# It was two, primary included, from 2026-09-03.
+MAX_PLACEMENTS = 3
 STATUSES = {"Yes", "Sales (non-AE)", "None found", "Unknown"}
 
 # A company id is a filename in every direction it travels: assets/logos/<id>.png
@@ -254,8 +259,18 @@ def validate(companies: list) -> str | None:
     """
     schema = read("schema.json", {"sectors": []})
     cats = {s["name"]: set(s["categories"]) for s in schema["sectors"]}
+    # OLD NAMES ARE ALIASES, NEVER LIVE VALUES (scripts/group_names.py). A
+    # broken `renamed` map - a chain, a cycle, a target that is not in the
+    # schema, an old name still live - refuses every write, as a schema that
+    # cannot be read would: the links and alerts it serves go wrong silently.
+    bad = group_names.problems(schema)
+    if bad:
+        return f"schema.json: {bad[0]}"
+    renamed = group_names.renamed_of(schema)
     seen = set()
     this_year = dt.date.today().year
+    suites = placements.suites(read)
+    legacy = placements.legacy_also(read(placements.LEGACY_ALSO_FILE, {}), renamed)
     for c in companies:
         who = c.get("name", "?")
         # AN INTEGER OR NOTHING. Two appliers once wrote str(year); validate()
@@ -285,6 +300,12 @@ def validate(companies: list) -> str | None:
         if c["id"] in seen:
             return f"duplicate id {c['id']}"
         seen.add(c["id"])
+        now = group_names.is_old(c["sector"], c["category"], renamed)
+        if now is not None:
+            return (f"{who}: {c['sector']} / {c['category']} is an old name - it was "
+                    f"renamed to {now} (schema.json `renamed`). File it under the "
+                    f"new name" + (", choosing one of its categories" if
+                                   group_names.split(now)[1] is None else ""))
         if c["sector"] not in cats:
             return f"{who}: unknown sector {c['sector']}"
         if c["category"] not in cats[c["sector"]]:
@@ -295,28 +316,64 @@ def validate(companies: list) -> str | None:
         # other two. sector/category stay the PRIMARY home - the xlsx puts
         # each company on exactly one tab, and a canonical answer to "where
         # does this live" is worth keeping - and `also` carries the rest.
-        placements = {(c["sector"], c["category"])}
+        filed = {(c["sector"], c["category"])}
+        if c.get("also") is not None and not isinstance(c.get("also"), list):
+            return f"{who}: also must be a list of extra groups"
         for extra in c.get("also") or []:
+            # THE EVIDENCE'S SHAPE, where it is present (placements.also_problem):
+            # a new extra carries {quote, url, by, on}; the 167 filed before the
+            # 2026-12-15 ruling carry none and stay valid.
+            bad = placements.also_problem(extra)
+            if bad:
+                return f"{who}: also: {bad}"
             s2, c2 = extra.get("sector"), extra.get("category")
+            now = group_names.is_old(s2, c2, renamed)
+            if now is not None:
+                return (f"{who}: also names {s2} / {c2}, an old name - it was renamed "
+                        f"to {now} (schema.json `renamed`)")
             if s2 not in cats:
                 return f"{who}: also names unknown sector {s2}"
             if c2 not in cats[s2]:
                 return f"{who}: also: {c2} is not a category of {s2}"
-            if (s2, c2) in placements:
+            if (s2, c2) in filed:
                 return f"{who}: filed twice under {s2} / {c2}"
-            placements.add((s2, c2))
-        # TWO SHELVES, NOT A CATALOGUE. A vendor really can sell into more
+            # ITS EVIDENCE, whoever wrote it: a quote and a url, unless it was
+            # filed before the ruling or was the company's main group
+            bad = placements.unquoted_problem(c["id"], extra, legacy)
+            if bad:
+                return f"{who}: {bad}"
+            filed.add((s2, c2))
+        # A FEW SHELVES, NOT A CATALOGUE. A vendor really can sell into more
         # than one department and filing it under one hides it from the
-        # others - that is why `also` exists. But a company on four shelves
+        # others - that is why `also` exists. But a company on every shelf
         # is on none of them: the value of a placement is that somebody
         # browsing that category expected to find them there, and a record
         # that answers every filter tells a reader nothing about who it is
-        # for. The owner's ruling is two, primary included.
-        if len(placements) > MAX_PLACEMENTS:
-            shelves = ", ".join(f"{s} / {k}" for s, k in sorted(placements))
-            return (f"{who}: filed on {len(placements)} shelves ({shelves}); "
-                    f"a company may sit on {MAX_PLACEMENTS}, its primary and "
-                    f"one more. Drop one before adding another")
+        # for. The owner's ruling (2026-12-15) is the main group plus two,
+        # and five in all for the suites he named (placement_suites.json).
+        cap = placements.cap_for(c["id"], suites, MAX_PLACEMENTS)
+        if len(filed) > cap:
+            shelves = ", ".join(f"{s} / {k}" for s, k in sorted(filed))
+            return (f"{who}: filed on {len(filed)} shelves ({shelves}); "
+                    f"a company may sit on {cap}, its main group and "
+                    f"{cap - 1} more. Drop one before adding another")
+        # "SELLS TO: SCHOOLS" IS A LABEL, NOT A FILING (owner, 2026-12-15: "keep
+        # the school groups for school products"). It is checked for its
+        # evidence and never counted above.
+        if placements.SCHOOLS_LABEL in c and c[placements.SCHOOLS_LABEL] is not None:
+            bad = placements.schools_label_problem(c[placements.SCHOOLS_LABEL])
+            if bad:
+                return f"{who}: {bad}"
+            # A LABEL OR A SCHOOL FILING, NEVER BOTH (review, 2026-12-15): the
+            # label is for a company the school groups do not hold. Filed under
+            # one, main or extra, it is in that group's list already, and the
+            # label beside it reads as a second, weaker claim about the same buyer
+            school = sorted({s for s, _k in filed if s in placements.SCHOOL_GROUPS})
+            if school:
+                return (f"{who}: carries a 'Sells to: schools' label and is filed under "
+                        f"{school[0]}. The label is for a company the school groups do "
+                        f"not hold (owner: \"keep the school groups for school "
+                        f"products\"): drop the label, or the {school[0]} filing")
         if (c.get("ats") or {}).get("type") not in ATS_TYPES:
             return f"{who}: bad ats type {(c.get('ats') or {}).get('type')}"
         if (c.get("hiring") or {}).get("status") not in STATUSES:
@@ -553,6 +610,7 @@ def q_websites(companies, board) -> list:
                                      for o in (has_site or twins)] or None,
                     "proposed": proposed.get(c["id"]),
                     "finding": None if c["id"] in proposed else finding.get(c["id"]),
+                    # NOT build_board.TIER (known divergence): TIER-None sectors are 2 here
                     "tier": 1 if c["sector"] in ("General Gov", "Public Works", "Parks & Rec")
                             else 2})
     return out
@@ -767,6 +825,23 @@ def _page_read_nothing(c: dict) -> bool:
     return h.get("status") == "Unknown" and not h.get("roles")
 
 
+def _page_was_read(org: dict | None) -> bool:
+    """The page reader (scripts/page_reader.py) read this company's careers
+    page: it lists roles, or says in words that none are listed (board.json's
+    organization `page_read`, coverage.PAGE_READ_KINDS).
+
+    THAT PAGE IS READ, WHATEVER refresh.py SAID OF IT. refresh.py runs before
+    the build and knows nothing of the reader, so the company it read keeps
+    hiring.status "Unknown" with "page scan found no listings" - the very
+    state _page_read_nothing calls a page that reads nothing. Asked only of
+    that, the Boards queue listed 177 of 240 page-read companies as "careers
+    page reads nothing" while their roles were on the board (blind review,
+    2026-12-08), and asked the owner to find a board for each. coverage.py
+    has called them "page read", not the worklist, since 2026-11-29; the desk
+    says the same."""
+    return ((org or {}).get("page_read") or {}).get("kind") in coverage.PAGE_READ_KINDS
+
+
 def _html_probe(c: dict, pr: dict) -> dict:
     """The blocked/worklist split for a page-only board, read off refresh.
 
@@ -807,7 +882,8 @@ def _board_rows(companies, board):
         # it links to, or record where they post. 33 of Parks & Rec's 142
         # were in that state on 2026-09-26 while the page sweep named the
         # gap on every one of their pages.
-        page_read_nothing = _page_read_nothing(c)
+        # (a page the page reader read is read, whatever refresh said: _page_was_read)
+        page_read_nothing = _page_read_nothing(c) and not _page_was_read(o)
         if not (no_board or o.get("unreadable") or page_read_nothing):
             continue
         if is_dismissed("boards", c["id"]):
@@ -875,6 +951,53 @@ def q_blocked(companies, board) -> list:
     return out
 
 
+def q_blocked_sources(companies, board) -> list:
+    """Third-party sites that turn our readers away, as scripts/blocked_sources.py logs them.
+
+    These are SOURCES, not companies: pages the competitor research would like
+    to cite and a script cannot read, so they are not the "Blocked boards"
+    retry pile. The rows are read as they stand in data/blocked_sources.json;
+    a person dismisses one when the block does not matter or has lifted.
+    Not about a company on the board, so it cannot be filtered by sector.
+    """
+    rows = read("blocked_sources.json", [])
+    out = [r for r in rows if isinstance(r, dict) and r.get("id")
+           and not is_dismissed("sources", r["id"])]
+    out.sort(key=lambda r: (r.get("status") != "open", r.get("kind") or "", r.get("name") or r["id"]))
+    return out
+
+
+def q_problems(companies, board) -> list:
+    """Open problems a working session found and the data cannot say for itself, as
+    scripts/open_problems.py keeps them (owner, 2026-12-03: "add the problems to the
+    admin board for both conferences and companies").
+
+    The other queues are COMPUTED from the data; this one is a register a person
+    reads. A row is dismissed with the generic dismissal under queue key `problems`
+    (that settles it for the desk and nothing else changes on the board), or resolved
+    in the file by whoever fixed it. A row whose subject no longer exists (a company
+    merged away, a conference tag retired) is kept and marked `gone`, never hidden:
+    the register has gone stale and a person should see that. Conferences first, then
+    companies, each by topic, so a person works one topic at a time.
+    """
+    import open_problems as op
+    rows = [r for r in op.load() if r.get("status") == "open" and not is_dismissed("problems", r["id"])]
+    known = None
+    out = []
+    for r in rows:
+        r = dict(r)
+        if r.get("subject_ids"):
+            if known is None:
+                cids, sids, tags = op.known_ids()
+                known = (cids | {c.get("id") for c in companies}, sids, tags)
+            r["gone"] = op.subjects_gone(r, known[0], known[1], known[2])
+        out.append(r)
+    out.sort(key=lambda r: (op.AREAS.index(r["area"]) if r.get("area") in op.AREAS else 9,
+                            op.TOPICS.index(r["topic"]) if r.get("topic") in op.TOPICS else 99,
+                            r.get("filed_on") or "", r["id"]))
+    return out
+
+
 def q_placement(companies, board) -> list:
     """Companies whose description disagrees with the sector they are filed in.
 
@@ -896,13 +1019,18 @@ def q_placement(companies, board) -> list:
         # question is whether the sector it is filed under scores anywhere: if
         # the description contains no vocabulary from its own sector but plenty
         # from another, the filing is the thing to doubt.
-        if not sec or sec == c["sector"] or conf == "low":
+        # EVERY GROUP IT IS FILED UNDER, not the main one alone: a company
+        # already also filed under the guessed sector has been placed there,
+        # and asking again re-opened a question somebody had answered.
+        secs = placements.filing_sectors(c)
+        if not sec or sec in secs or conf == "low":
             continue
-        if any(line.startswith(c["sector"] + " /") for line in (why or [])):
+        if any(line.startswith(s + " /") for s in secs for line in (why or [])):
             continue
         out.append({"id": c["id"], "name": c["name"], "description": desc,
                     "current": {"sector": c["sector"], "category": c["category"]},
                     "suggested": {"sector": sec, "category": cat},
+                    "also": list(c.get("also") or []),
                     "why": why})
     return out
 
@@ -933,7 +1061,7 @@ ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "ycombinator.com",
-    "gnahiring.com", "trakstar.com", "oraclecloud.com", "paycomonline.net",
+    "gnahiring.com", "trakstar.com", "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "gem.com",
     "hirebridge.com",
     "isolvedhire.com",
@@ -941,6 +1069,9 @@ ATS_HOSTS = (
     "zohorecruit.com",
     "comeet.co",
     "successfactors.eu", "sapsf.com", "sapsf.eu", "sapsf.cn",
+    # (Eightfold's shared host, app.eightfold.ai, serves every tenant's career
+    # site by ?domain=, and Eightfold AI is a company on file: 2026-11-27)
+    "eightfold.ai",
 )
 
 
@@ -1788,11 +1919,14 @@ def reversals(limit: int = 8) -> list:
     # ONE ROW PER DESK REQUEST: a placement journals the company and its
     # ruling, and the shift's Undo takes both back, which read as two rulings
     # and "2 taken back" (review, 2026-10-24)
+    # one request named whole (journal.ruling_keys): an id can name two
+    # entries once the desk's and main's same-day ids meet in one journal
+    keys = journal.ruling_keys(rows)
     members: dict = collections.defaultdict(list)
-    for r in rows:
-        members[r.get("same_ruling_as") or r.get("id")].append(r)
+    for r, k in zip(rows, keys):
+        members[k].append(r)
     out, seen = [], set()
-    for r in reversed(rows):
+    for r, group in reversed(list(zip(rows, keys))):
         if r.get("action") in ("undo", "reopen"):
             continue
         # The strip is headed "Last rulings", so it shows the person's. It
@@ -1800,7 +1934,6 @@ def reversals(limit: int = 8) -> list:
         # heading, which is the same misattribution the sitting counter had.
         if not _is_person(r.get("by")):
             continue
-        group = r.get("same_ruling_as") or r.get("id")
         if group in seen:
             continue
         seen.add(group)
@@ -1809,7 +1942,7 @@ def reversals(limit: int = 8) -> list:
         out.append({"id": first["id"], "action": first["action"],
                     "n": sum(m.get("n", 0) for m in mine),
                     "at": first.get("at"), "why": first.get("why", ""),
-                    "reversed": any(m["id"] in undone for m in mine)})
+                    "reversed": any(journal.entry_key(m) in undone for m in mine)})
         if len(out) >= limit:
             break
     return out
@@ -1872,17 +2005,46 @@ def act_board_proposal(body: dict) -> dict:
                          f"its postings, see where it lands "
                          f"(apply.workable.com/<slug>/j/...), and put the board on file "
                          f"by that slug. Nothing was written."}
-    ok, detail = add_company.verify(block)
+    if block.get("type") == "adp":
+        # AN ADP BOARD IS ACCEPTED AS ITS OWN LINK NAMES IT (reader review,
+        # 2026-11-28). A row filed before 2026-11-27 lost the link's language:
+        # Userful's was filed as cid|ccId, read in en_US, which answers
+        # nothing, while its link names en_CA, which lists 2 - and accepting
+        # it wrote the false zero onto the record. The address the row was
+        # found at is read again, and where it names this career centre in one
+        # spelling of its own, that spelling is the one read and written (an
+        # address cut short names no other career centre: board_key keeps it
+        # apart, and the row's own ref stands).
+        import find_site_boards
+        mine = board_proposals.board_key("adp", block.get("ref"))
+        spelt = sorted({h[3] for h in find_site_boards.refs_in_address(str(found.get("saw") or ""))[0]
+                        if h[2] == "adp" and board_proposals.board_key("adp", h[3]) == mine})
+        if len(spelt) > 1:
+            return {"error": f"the address this board was found at names it in more than one "
+                             f"language ({', '.join(spelt)}), and ADP lists a career centre's "
+                             f"postings in each apart: put the board on file in the language "
+                             f"they hire in. Nothing was written."}
+        if spelt and spelt[0] != block.get("ref"):
+            block = dict(block, ref=spelt[0])
+    # (read, then asked whose it is: one request for the readers that keep
+    # what they read whole - a Jobvite feed, a TriNet Hire list, a JobScore
+    # feed - ats.one_ask_a_board; blind review of 2026-11-24)
+    with ats.one_ask_a_board():
+        ok, detail = add_company.verify(block)
+        said = verify_boards.board_says(block["type"], block["ref"]) if ok else None
     if not ok:
         return {"error": f"the board no longer reads: {detail}"}
-    said = verify_boards.board_says(block["type"], block["ref"])
     who = verify_boards.judge(c, said)
     if who["verdict"] == "MISMATCH" and not body.get("force"):
         return {"error": f"{who['why']}. If they were acquired, record the "
                          f"parent first - otherwise this reports somebody "
                          f"else's requisitions as {c['name']}'s."}
     c["ats"] = {"type": block["type"], "ref": block["ref"]}
-    if said.get("name") and said["name"].lower() != c["name"].lower():
+    # (a probe that states several names - AWS's rows state five Amazon entities - names no one
+    # owner: its first name by sort order is an arbitrary one of them, and board_owner is
+    # published on the card)
+    if said.get("name") and said["name"].lower() != c["name"].lower() \
+            and len(said.get("names") or [said["name"]]) <= 1:
         c["board_owner"] = said["name"]
     err = validate(companies)
     if err:
@@ -2568,7 +2730,8 @@ JOURNAL_RULINGS = {
     "identity-ruling": "review", "resolve-submission": "submissions",
     "set-board": "boards", "retry-board": "boards", "posts-at": "boards",
     "save-website": "websites", "merge": "duplicates",
-    "also": "placement", "move": "placement",
+    "also": "placement", "also-remove": "placement", "also-promote": "placement",
+    "move": "placement",
     # A SITTING SPENT ACCEPTING WRITE-UPS COUNTED AS NOTHING. Proposal rulings
     # were journalled under these actions and none was in this map, so 32 of
     # the owner's rulings reached no sitting count, receipt, best or meter.
@@ -2649,13 +2812,19 @@ def _ruling_stamps(mine_only: bool = True) -> list[tuple[dt.datetime, str]]:
 
 
 def _undone_ids(rows: list) -> set:
-    """The journal entries an undo has taken back and nothing has put back.
-    Walked newest first, so an undo that was itself undone (admin_undo.py
-    --undo on an undo) cancels nothing."""
+    """The journal entries an undo has taken back and nothing has put back,
+    each named WHOLE (journal.entry_key: its id and its at) - one id can
+    name two entries once a publish carries the desk's and main's same-day
+    ids into one journal, and keyed by the bare id an undo of one marked
+    both taken back (2026-11-25 fifth review). Walked newest first, so an
+    undo that was itself undone (admin_undo.py --undo on an undo) cancels
+    nothing."""
+    import journal
+    targets = dict(journal.undo_targets(rows))
     undone: set = set()
-    for r in reversed(rows):
-        if r.get("undo_of") and r.get("id") not in undone:
-            undone.add(r["undo_of"])
+    for i in range(len(rows) - 1, -1, -1):
+        if i in targets and journal.entry_key(rows[i]) not in undone:
+            undone.add(targets[i])
     return undone
 
 
@@ -2696,11 +2865,10 @@ def _journal_rulings(mine_only: bool = True) -> list[tuple[dt.datetime, str, str
     # request writes with the request's first (same_ruling_as), and a stamp
     # is counted once.
     counted: set = set()
-    for r in rows:
+    for r, one in zip(rows, journal.ruling_keys(rows)):
         queue = _ruling_queue(r)
-        if not queue or r.get("id") in undone:
+        if not queue or journal.entry_key(r) in undone:
             continue
-        one = r.get("same_ruling_as") or r.get("id")
         if one in counted:
             continue
         counted.add(one)
@@ -2767,7 +2935,7 @@ def receipt() -> dict:
     opened = []
     for r in mine:
         # a board an undo took away again is not a door this sitting opened
-        if r.get("file") != "companies.json" or r.get("id") in gone:
+        if r.get("file") != "companies.json" or journal.entry_key(r) in gone:
             continue
         for cid, ch in (r.get("changes") or {}).items():
             b4 = ((ch.get("before") or {}).get("ats") or {}).get("type")
@@ -3133,7 +3301,7 @@ def coverage_split(companies, board, sector: str = "") -> dict:
     orgs = {o["id"]: o for o in board.get("organizations", [])}
     n = collections.Counter(
         cov.state(c, log.get(c["id"]), orgs.get(c["id"])) for c in seq)
-    order = ["structured", "page only", "blocked", "absent", "unchecked"]
+    order = list(cov.ORDER)
     total = sum(n.values()) or 1
     # THE DENOMINATOR THAT MEANS SOMETHING. Against every company it reads as
     # failure; against the companies that HAVE a board to find it reads as
@@ -3191,14 +3359,16 @@ def coverage_split(companies, board, sector: str = "") -> dict:
     # every company minus the ones checked and boardless; of_findable is the
     # share of those with some board on file.
     findable = total - n["absent"]
-    on_file = n["structured"] + n["page only"]
+    on_file = n["structured"] + n["page read"] + n["page only"]
     return {
         "sector": sector or None,
         "total": total,
         "findable": findable,
         "of_findable": round(100 * on_file / findable) if findable else None,
+        # ("page read" only once the page reader has read one: with the
+        # reader off this box is the five rows it always was)
         "buckets": [{"name": k, "n": n[k], "pct": round(100 * n[k] / total)}
-                    for k in order],
+                    for k in order if k != "page read" or n[k]],
         "by_ats": sorted(per.values(), key=lambda e: -e["n"]),
         "unread_hosts": sorted(hosts.values(), key=lambda e: -e["n"])[:20],
         # THE BUCKET NO INTEGRATION CAN REACH. A page-only board whose host is
@@ -3210,6 +3380,17 @@ def coverage_split(companies, board, sector: str = "") -> dict:
             if cov.state(c, log.get(c["id"]), orgs.get(c["id"])) == "page only"
             and _own_board_host(c, _host)]),
     }
+
+
+def _now_named(sector, category, renamed: dict) -> tuple:
+    """A proposed (sector, category) under the names they carry now
+    (schema.json `renamed`). A pair since SPLIT has no category to propose
+    any more: (None, None), so the row says it has no proposal instead of
+    offering a move validate() would refuse after the person has ruled."""
+    s2, c2 = group_names.resolve(sector, category, renamed)
+    if category is not None and c2 is None:
+        return None, None
+    return s2, c2
 
 
 def q_miscategorized(companies, board) -> list:
@@ -3230,6 +3411,7 @@ def q_miscategorized(companies, board) -> list:
     dismissed = read("admin_dismissed.json", {})
     hiring = {o["id"]: o.get("open_roles", 0)
               for o in board.get("organizations", [])}
+    renamed = group_names.renamed_of(read("schema.json", {}))
     proposals = {}
     pdir = DATA / "conference_intake" / "placements"
     if pdir.exists():
@@ -3255,8 +3437,12 @@ def q_miscategorized(companies, board) -> list:
         # "Endpoint management and security platform" contains none of its
         # vocabulary. Where a proposal exists it wins, and it says so.
         prop = proposals.get(c["id"])
-        if prop and prop.get("proposed_sector"):
-            sec, cat = prop["proposed_sector"], prop["proposed_category"]
+        # A proposal written before a rename is offered under the name its
+        # group carries now; one into a category since SPLIT names no
+        # category any more, and the guesser's placement stands.
+        if prop and prop.get("proposed_sector") and _now_named(
+                prop["proposed_sector"], prop.get("proposed_category"), renamed)[1]:
+            sec, cat = _now_named(prop["proposed_sector"], prop["proposed_category"], renamed)
             conf = prop.get("confidence") or "medium"
             why = [prop.get("why") or "proposed from the description"]
         out.append({
@@ -3268,10 +3454,10 @@ def q_miscategorized(companies, board) -> list:
             # several departments - "Tyler under Courts is not Tyler leaving
             # General Gov" is act_also's own rule - and this row never carried
             # them, so a person ruling saw one home while the record held two.
-            # It matters twice: act_also is an add/remove TOGGLE, so if the
-            # proposal ever matches an entry already here, "Also file here"
-            # REMOVES it rather than adding it. No row is in that state today;
-            # nothing was stopping one.
+            # (act_also was an add/remove TOGGLE until 2026-12-15, so a
+            # proposal matching an entry here REMOVED it; adding, removing and
+            # promoting are three actions now, and the row draws each extra
+            # with its own Remove and Make main, and its quote where it has one.)
             "also": list(c.get("also") or []),
             "confidence": conf, "evidence": why})
     # Hiring first: a wrong bucket on a company with 100 open roles is seen by
@@ -3356,13 +3542,9 @@ def _vkey(name: str) -> str:
     return slug(name)
 
 
-def act_also(body: dict) -> dict:
-    """Add or drop an extra department for a company.
-
-    Moving is the wrong verb for a vendor that genuinely sells into several:
-    Tyler under Courts is not Tyler leaving General Gov. The primary stays
-    put and this adds alongside it, so a filter on either finds them.
-    """
+def _extra_target(body: dict):
+    """(companies, company, sector, category) for an extra-group action, or
+    an {"error"} dict saying what is missing."""
     cid, sector, category = body.get("id"), body.get("sector"), body.get("category")
     if not cid or not sector or not category:
         return {"error": "need a company, a sector and a category"}
@@ -3370,38 +3552,144 @@ def act_also(body: dict) -> dict:
     c = next((x for x in companies if x["id"] == cid), None)
     if c is None:
         return {"error": "no such company"}
-    also = [a for a in (c.get("also") or [])
-            if not (a.get("sector") == sector and a.get("category") == category)]
-    dropped = len(also) != len(c.get("also") or [])
-    if not dropped:
-        if (c["sector"], c["category"]) == (sector, category):
-            return {"error": "that is already its primary home"}
-        # THE ACTION KNOWS WHAT YOU TRIED TO DO; validate() only knows the
-        # file is wrong. Its message reads "filed on 3 shelves ... drop one
-        # before adding another", which is true, unhelpful, and looks like
-        # the record is already broken rather than the add being refused.
-        # Name the two it has and say how to remove one - clicking a shelf it
-        # already sits on is what drops it, and nothing else here says so.
-        if len(also) + 1 > MAX_PLACEMENTS - 1:
-            shelves = [f"{c['sector']} / {c['category']}"] + [
-                f"{a['sector']} / {a['category']}" for a in also]
-            return {"error": f"{c['name']} already sits on {' and '.join(shelves)}. "
-                             f"A company may hold {MAX_PLACEMENTS}: drop one first by "
-                             f"clicking the shelf it is on, then add this one."}
-        also.append({"sector": sector, "category": category})
-    c["also"] = also or None
-    if c["also"] is None:
+    return companies, c, sector, category
+
+
+def _shelves(c: dict) -> list[str]:
+    return [f"{f['sector']} / {f['category']}" for f in placements.filings(c)]
+
+
+def _save_extra(companies: list, c: dict, action: str, body: dict, message: str) -> dict:
+    """validate(), journal, write - the one way every extra-group action lands."""
+    if not c.get("also"):
         c.pop("also", None)
     err = validate(companies)
     if err:
         return {"error": err}
-    bad = save_companies(companies, "also", why=(body.get("why") or ""),
+    bad = save_companies(companies, action, why=(body.get("why") or ""),
                          by=(body.get("by") or "owner"))
     if bad:
         return {"error": bad}
-    verb = "no longer also in" if dropped else "also filed under"
-    return {"ok": True, "message": f"{c['name']} {verb} {sector} / {category}",
-            "also": c.get("also") or []}
+    return {"ok": True, "message": message, "sector": c["sector"],
+            "category": c["category"], "also": c.get("also") or []}
+
+
+def act_also(body: dict) -> dict:
+    """ADD an extra group for a company, beside its main one. Never removes.
+
+    Moving is the wrong verb for a vendor that genuinely sells into several:
+    Tyler under Courts is not Tyler leaving General Gov. The main group stays
+    put and this adds alongside it, so a filter on either finds them.
+
+    IT USED TO BE A TOGGLE: the same click removed an entry already there, so a
+    double-click added and then took it away, and the row looked the same
+    either way. Removing is act_also_remove now, and making an extra the main
+    group is act_also_promote; this only ever adds, and says so when the
+    company is already filed there.
+
+    A NEW EXTRA CARRIES ITS EVIDENCE (owner, 2026-12-15: each extra group
+    "needs a quote from the company's own site naming that buyer"): `quote`
+    and `url` are required, and the entry keeps them with who filed it and
+    the day. The board never carries them (build_board strips `also`).
+    """
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    if (c["sector"], c["category"]) == (sector, category):
+        return {"error": "that is already its main group"}
+    if any((a.get("sector"), a.get("category")) == (sector, category)
+           for a in c.get("also") or []):
+        return {"error": f"{c['name']} is already also filed under {sector} / "
+                         f"{category}; nothing to add (Remove takes it off)"}
+    quote = (body.get("quote") or "").strip() if isinstance(body.get("quote"), str) else ""
+    url = (body.get("url") or "").strip() if isinstance(body.get("url"), str) else ""
+    if not quote or not url:
+        return {"error": f"an extra group needs the words from {c['name']}'s own site "
+                         f"that name {sector} as a buyer, and the link to that page"}
+    if not placements.is_web_address(url):
+        return {"error": f"the link must be an http(s) address, got {url!r}"}
+    # THE ACTION KNOWS WHAT YOU TRIED TO DO; validate() only knows the
+    # file is wrong. Its message reads "filed on 4 shelves ... drop one
+    # before adding another", which is true, unhelpful, and looks like
+    # the record is already broken rather than the add being refused.
+    # Name the shelves it has and say how to remove one.
+    also = list(c.get("also") or [])
+    cap = placements.cap_for(c["id"], placements.suites(read), MAX_PLACEMENTS)
+    if len(also) + 2 > cap:
+        return {"error": f"{c['name']} already sits on {' and '.join(_shelves(c))}. "
+                         f"A company may hold {cap}, its main group and {cap - 1} more: "
+                         f"remove one first with its Remove button, then add this one."}
+    also.append({"sector": sector, "category": category, "quote": quote, "url": url,
+                 "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()})
+    c["also"] = also
+    return _save_extra(companies, c, "also", body,
+                       f"{c['name']} also filed under {sector} / {category}")
+
+
+def act_also_remove(body: dict) -> dict:
+    """Take one extra group off a company. Never adds; the main group is not an
+    extra and is never removed here (move it, or promote an extra first)."""
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    also = [a for a in (c.get("also") or [])
+            if (a.get("sector"), a.get("category")) != (sector, category)]
+    if len(also) == len(c.get("also") or []):
+        if (c["sector"], c["category"]) == (sector, category):
+            return {"error": f"{sector} / {category} is {c['name']}'s main group, not "
+                             f"an extra; move it, or make an extra the main group first"}
+        return {"error": f"{c['name']} is not also filed under {sector} / {category}; "
+                         f"nothing to remove"}
+    c["also"] = also
+    return _save_extra(companies, c, "also-remove", body,
+                       f"{c['name']} no longer also in {sector} / {category}")
+
+
+def act_also_promote(body: dict) -> dict:
+    """Make one of a company's extra groups its main group, and the main group
+    an extra: a swap, so the company sits on the same shelves after it.
+
+    The verb act_move could not be: moving the main group onto a pair already
+    in `also` was refused as "filed twice", and there was no other way to say
+    "this one is what they lead with". The old main group keeps its place as
+    an extra, marked who moved it and when and `from_main` (validate() takes an
+    extra with no quote only when it was filed before the ruling or was a main
+    group); it carries no quote because it was never filed on one. The
+    promoted entry's quote and url leave with it - the main group carries no
+    evidence keys - and the journal's before-image keeps them.
+
+    A CATCH-ALL MAIN GROUP IS DROPPED, never kept as an extra (review,
+    2026-12-15): Make main on a Wrong bucket row turned "Suppliers & Services"
+    into an extra with no quote, the row left the queue, and the company sat
+    on the catch-all's shelf with nobody shown it. An extra names a sub-group
+    whose buyer the company's own words name; a catch-all names none."""
+    got = _extra_target(body)
+    if isinstance(got, dict):
+        return got
+    companies, c, sector, category = got
+    also = list(c.get("also") or [])
+    i = next((k for k, a in enumerate(also)
+              if (a.get("sector"), a.get("category")) == (sector, category)), None)
+    if i is None:
+        if (c["sector"], c["category"]) == (sector, category):
+            return {"error": "that is already its main group"}
+        return {"error": f"{c['name']} is not also filed under {sector} / {category}: "
+                         f"add it as an extra first, or move the main group there"}
+    was = f"{c['sector']} / {c['category']}"
+    if c["category"] == placements.CATCH_ALL:
+        also.pop(i)
+        kept = f"{was} was a catch-all, so it was dropped, not kept as an extra"
+    else:
+        also[i] = {"sector": c["sector"], "category": c["category"],
+                   placements.FROM_MAIN: True,
+                   "by": (body.get("by") or "owner"), "on": dt.date.today().isoformat()}
+        kept = f"{was} stays as an extra"
+    c["sector"], c["category"] = sector, category
+    c["also"] = also
+    return _save_extra(companies, c, "also-promote", body,
+                       f"{c['name']}: main group is now {sector} / {category}; {kept}")
 
 
 def act_place(body: dict) -> dict:
@@ -3725,6 +4013,7 @@ def q_leads(companies, board) -> list:
                     "board": (c.get("ats") or {}).get("ref"),
                     "note": h.get("note") or "",
                     "checked": h.get("checked"),
+                    # NOT build_board.TIER (known divergence): Public Safety 1 here, TIER-None sectors 2
                     "tier": 1 if c["sector"] in ("General Gov", "Public Safety",
                                                  "Public Works", "Parks & Rec") else 2})
     out.sort(key=lambda r: (r["tier"], r["name"].lower()))
@@ -3793,6 +4082,7 @@ def q_proposals(companies, board) -> list:
     rows = ([dict(v, key=k) for k, v in raw.items() if isinstance(v, dict)]
             if isinstance(raw, dict) else raw)
     by_id = {c["id"]: c for c in companies}
+    renamed = group_names.renamed_of(read("schema.json", {}))
     out = []
     for r in rows:
         if not isinstance(r, dict) or r.get("status") != "pending":
@@ -3856,8 +4146,10 @@ def q_proposals(companies, board) -> list:
             # a co-bidder suggestion: the pair and every solicitation both bid
             # on, each with the government's document to open
             "cobid": r.get("cobid"),
-            "proposed_sector": r.get("sector") if r.get("kind") == "bucket" else None,
-            "proposed_category": r.get("category") if r.get("kind") == "bucket" else None,
+            # under the names the groups carry now (_now_named)
+            **dict(zip(("proposed_sector", "proposed_category"),
+                       _now_named(r.get("sector"), r.get("category"), renamed)
+                       if r.get("kind") == "bucket" else (None, None))),
             "filed_now": (r.get("saw") or {}).get("filed_now"),
         })
     # the ones that found something first: a proposal with postings is a
@@ -3865,6 +4157,34 @@ def q_proposals(companies, board) -> list:
     # rather than a task.
     out.sort(key=lambda r: (r["none_found"], not r["warn"], -(r["n"] or 0),
                            r["name"] or ""))
+    return out
+
+
+def _claim_words(items: list) -> list:
+    """The proposals tab's claim rows with what the claimant sent, read back
+    from KV for this one response.
+
+    PRIVATE UNTIL A PERSON REVIEWS IT (owner, 2026-11-25). A claim row in
+    agent_proposals.json is a stub (sync_claims.public_edit) and the words
+    stay in their claimprop: record, so the person deciding reads them here,
+    on the owner's own machine, and nowhere else: a COPY of each row, never
+    written back. q_proposals itself stays a reader of files - the batch
+    piles, the page belt and the counts call it, and none of them needs the
+    words - so only the tab's own route asks KV. A row this desk cannot read
+    (no CF_* variables here, or a record past its 90 days) carries
+    `held_unread`, and admin.html says where the words are and why."""
+    import sync_claims
+    kv = None
+    out = []
+    for r in items:
+        ed = r.get("edit") if isinstance(r, dict) else None
+        if not isinstance(ed, dict) or r.get("kind") != "claim" or not ed.get("held"):
+            out.append(r)
+            continue
+        if kv is None:
+            kv = sync_claims._kv() or False
+        got, why = sync_claims.held_edit(ed, kv or None)
+        out.append(dict(r, edit=got if got is not None else dict(ed, held_unread=why)))
     return out
 
 
@@ -4184,7 +4504,7 @@ def act_logo_refuse(body: dict) -> dict:
                                    f"looks once more on their site"}
 
 
-QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked,
+QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
           "calendar": _q_calendar, "sweeps": q_sweeps,
@@ -4241,7 +4561,7 @@ def _page_belt():
     return page_belt
 
 LABEL = {"users": "Users", "profiles": "Write-ups to check", "proposals": "Agent proposals", "leads": "Warm leads", "boardfound": "Boards we found", "founded": "Founding year", "miscategorized": "Wrong bucket", "vendors": "Vendor scope", "scope": "Scope review", "submissions": "Submissions", "duplicates": "Duplicates", "websites": "Missing websites",
-         "boards": "No board found", "blocked": "Blocked boards", "placement": "Wrong placement",
+         "boards": "No board found", "blocked": "Blocked boards", "sources": "Blocked sources", "problems": "Open problems", "placement": "Wrong placement",
          "unclassified": "Unclassified roles", "acquisitions": "Acquisitions",
          "review": "Website review", "calendar": "Conference dates",
          "sweeps": "Conference floors",
@@ -4314,9 +4634,18 @@ def act_merge(body: dict) -> dict:
     drop = next((c for c in companies if c["id"] == drop_id), None)
     if not keep or not drop:
         return {"error": "company not found"}
+    # A NAMED SUITE (placement_suites.json) is the owner's ruling about that id:
+    # merged away, the ruling would name a company not on file and cap nothing.
+    # The ruling is changed first, by a person.
+    if drop_id in (placements.suites(read).get("companies") or []):
+        return {"error": f"{drop['name']} is named in data/{placements.SUITES_FILE} as a "
+                         f"suite that may hold five groups; merge the other way, or change "
+                         f"that ruling first"}
     filled = []
     for k, v in drop.items():
-        if k in ("id", "name"):
+        # `also` is a UNION field, made below: inherited whole by a survivor
+        # with none, the drop's extras skipped the check made there
+        if k in ("id", "name", "also"):
             continue
         # A child folded into its own parent carries parent/board_owner
         # pointing AT the survivor. Inheriting one of those makes a company
@@ -4353,17 +4682,45 @@ def act_merge(body: dict) -> dict:
     # whenever keep already had any `also` list, so a filter on that shelf no
     # longer found the vendor. A placement is research about where a buyer
     # looks for them; a merge never loses research.
+    # THE DROP'S MAIN GROUP ARRIVES MARKED `from_main` (review, 2026-12-15):
+    # it was filed as a main home, never on a quote, and validate() takes an
+    # extra with no quote only when it was a main group or was filed before
+    # the ruling. An extra the drop holds from before the ruling, with no
+    # quote, is refused by name rather than carried: the legacy list holds it
+    # under the drop's id, so under the survivor's it is an extra nobody
+    # sourced, and dropping it quietly would lose research.
     merged_also = list(keep.get("also") or [])
     have = {(a.get("sector"), a.get("category")) for a in merged_also}
     have.add((keep.get("sector"), keep.get("category")))   # never also-yourself
-    for a in (drop.get("also") or []) + [{"sector": drop.get("sector"),
-                                          "category": drop.get("category")}]:
+    was_main = {"sector": drop.get("sector"), "category": drop.get("category"),
+                placements.FROM_MAIN: True, "by": (body.get("by") or "owner"),
+                "on": dt.date.today().isoformat()}
+    # A CATCH-ALL MAIN GROUP IS NOT CARRIED (second review, 2026-12-15), as
+    # Make main drops it: an extra names a sub-group whose buyer the
+    # company's words name, and "Suppliers & Services" names none - carried
+    # marked from_main, it was an unquoted extra validate() takes for good
+    carried = [was_main]
+    dropped_main = None
+    if drop.get("category") == placements.CATCH_ALL:
+        carried, dropped_main = [], f"{drop.get('sector')} / {drop.get('category')}"
+    unsourced = []
+    for a in (drop.get("also") or []) + carried:
         pair = (a.get("sector"), a.get("category"))
         if pair in have or not all(pair):
             continue
         have.add(pair)
-        merged_also.append({"sector": a["sector"], "category": a["category"]})
+        if not ((a.get("quote") and a.get("url")) or a.get(placements.FROM_MAIN) is True):
+            unsourced.append(" / ".join(pair))
+            continue
+        # its evidence travels with it (quote, url, by, on), where it has any
+        merged_also.append({k: a[k] for k in placements.ALSO_KEYS if k in a})
         filled.append("also")
+    if unsourced:
+        return {"error": f"{drop['name']} is also filed under {', '.join(unsourced)} from "
+                         f"before 2026-12-15, with no quote, so it cannot move to "
+                         f"{keep['name']}: an extra group carries the company's own words "
+                         f"naming that buyer. Remove it from {drop['name']} first (or add it "
+                         f"to {keep['name']} with its quote and link), then merge"}
     if merged_also:
         keep["also"] = merged_also
     remaining = [c for c in companies if c["id"] != drop_id]
@@ -4397,15 +4754,260 @@ def act_merge(body: dict) -> dict:
     err = validate(remaining)
     if err:
         return {"error": err}
+    # THE TWIN'S RULINGS ON ITS ROLES go to the survivor's ids (_twin_rulings),
+    # and two that disagree are a person's to settle before anything is written
+    carry, clash, unruled = _twin_rulings(drop_id, keep_id)
+    # WHAT TO RULE FIRST COMES WITH THE REFUSAL (review, 2026-12-15, round 4):
+    # both said "(the Scope tab)", which lists only postings a filter held -
+    # none of these - so a refused merge could be finished only by a hand-made
+    # /api/scope call with an id the desk never showed. The ids are named, and
+    # `rule_first` carries them: the Duplicates tab draws a row for each under
+    # the pair, its In scope / Not this board posting /api/scope on each id.
+    if clash:
+        ids = [i for rest, _say in clash for i in (f"{drop_id}::{rest}", f"{keep_id}::{rest}")]
+        return {"error": f"{drop['name']} and {keep['name']} hold scope rulings on the same "
+                         f"role that disagree: {'; '.join(say for _rest, say in clash[:4])}"
+                         + (f" and {len(clash) - 4} more" if len(clash) > 4 else "")
+                         + f". Rule each the same way under both ids ({_ids_said(ids)}): In scope "
+                           f"or Not this board on its row under this pair in the Duplicates tab "
+                           f"rules both. Then merge. Nothing was written",
+                "rule_first": [{"title": _role_title(rest), "ids": [f"{drop_id}::{rest}", f"{keep_id}::{rest}"],
+                                "says": say} for rest, say in clash]}
+    # ...and an opening's ruling or read never decides the survivor's own roles
+    # with that title, which nobody read under it (review, 2026-12-15, round 3):
+    # a person's ruling on the survivor's opening (company::title) settles it
+    # THE TWIN'S OPENING RULING ON THAT TITLE IS RULED WITH IT (review,
+    # 2026-12-15, round 5). The survivor's opening ruled the other way from
+    # the twin's - the usual reason to rule it at all - and the next press was
+    # refused again as rulings that disagree, a second set of rows to rule: the
+    # merge finished on the third press. Where the twin holds a ruling on the
+    # title's opening, its row names both ids, and one press rules them alike.
+    if unruled:
+        decided = read("scope_decisions.json", {})
+        side = {True: "in scope", False: "out of scope"}
+
+        def twin_ruled(t):
+            v = decided.get(f"{drop_id}::{t}")
+            return side[bool(v.get("in_scope"))] if isinstance(v, dict) else None
+
+        def first_ids(t):
+            return ([f"{drop_id}::{t}"] if twin_ruled(t) else []) + [f"{keep_id}::{t}"]
+        ids = [i for t in unruled for i in first_ids(t)]
+        return {"error": f"{keep['name']} has roles of its own titled "
+                         + ", ".join(repr(t) for t in unruled[:8])
+                         + (f" and {len(unruled) - 8} more" if len(unruled) > 8 else "")
+                         + f", and {drop['name']}'s scope rulings or role reads on those titles "
+                           f"would decide them unread: rule each title under {keep['name']} first, "
+                           f"by its opening id ({_ids_said(ids)}) - In scope or Not this board on its "
+                           f"row under this pair in the Duplicates tab, which rules {drop['name']}'s "
+                           f"opening the same way where it holds a ruling on the title - then merge. "
+                           f"Nothing was written",
+                "rule_first": [{"title": t, "ids": first_ids(t),
+                                "says": f"{keep['name']}'s own roles titled so, which {drop['name']}'s "
+                                        f"ruling or read would decide unread"
+                                        + (f"; {drop['name']} has it {twin_ruled(t)}, and this rules "
+                                           f"both alike" if twin_ruled(t) else "")} for t in unruled]}
     if repointed:
         filled.append(f"repointed {repointed} competitor edge(s)")
     bad = save_companies(remaining, "merge", why=(body.get("why") or ""),
                          by=(body.get("by") or "owner"))
     if bad:
         return {"error": bad}
-    return {"ok": True, "message": f"merged {drop['name']} into {keep['name']}"
-                                   + (f", inherited {', '.join(sorted(set(filled)))}"
-                                      if filled else "")}
+    msg = f"merged {drop['name']} into {keep['name']}" + (
+        f", inherited {', '.join(sorted(set(filled)))}" if filled else "") + (
+        f"; {drop['name']}'s main group {dropped_main} was a catch-all, so it was dropped, "
+        f"not kept as an extra" if dropped_main else "")
+    carried, bad = _carry_twin_rulings(carry, why=(body.get("why") or ""),
+                                       by=(body.get("by") or "owner"))
+    if bad:
+        # the captures stay under the drop's id, which the build leaves off:
+        # under the survivor's, one ruled out of scope would publish
+        return {"ok": True, "warning": bad,
+                "message": f"{msg} - but its rulings on its roles, and its hand captures, "
+                           f"stay under {drop_id}, which the build leaves off: {bad}"}
+    if carried:
+        msg += ", carried " + " and ".join(
+            f"{n} {what}" for what, n in carried.items() if n) + f" to {keep['name']}'s ids"
+    moved, same, bad = _repoint_captures(drop_id, keep, why=(body.get("why") or ""),
+                                         by=(body.get("by") or "owner"))
+    if bad:
+        return {"ok": True, "warning": bad,
+                "message": f"{msg} - but its hand captures stay under {drop_id}, which "
+                           f"the build leaves off: {bad}"}
+    if moved or same:
+        msg += f", moved {moved} hand capture(s)" + (
+            f" ({same} the survivor already held)" if same else "")
+    return {"ok": True, "message": msg}
+
+
+# THE RULINGS KEYED BY A POSTING OR AN OPENING (review, 2026-12-15). A person's
+# scope ruling (scope_decisions.json) and a reader's role read (scope_reviews.json:
+# "a role is read once", and a SLED or MIXED read with the role's own words is the
+# ruling in at a held company, build_board.read_in_ids) are keyed by a posting id
+# or an opening id, and both begin with the company id (build_board.opening_id).
+# A merge files the twin's hand captures - and, where the survivor inherits its
+# board, its crawled rows - under the survivor's id, where a ruling keyed by the
+# drop's no longer matches: a capture ruled out of scope is exempt from HOLD UNTIL
+# READ, so it went straight back on the board. SAP Concur's "SMB Premier" and
+# Nearmap's "Enterprise Account Executive, Insurance" are captures ruled out today.
+TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
+                ("scope_reviews.json", "role read(s)"))
+
+
+def _twin_rulings(drop_id: str, keep_id: str) -> tuple[dict, list[tuple[str, str]], list[str]]:
+    """What a merge copies to the survivor: ({file: {survivor's key: record}},
+    clashes as (what follows the company id, said), titles a person rules
+    first). Every record keyed by one of the
+    drop's posting or opening ids is copied to the same id under the survivor,
+    as written plus `merged_from` (the key it was ruled under); the drop's
+    stay. One the survivor already holds is never overwritten: a reader's read
+    stays the survivor's own, and a person's scope ruling that says the other
+    way is a clash, named.
+
+    AN OPENING'S RULING OR READ NEVER DECIDES THE SURVIVOR'S OWN ROLES UNREAD
+    (review, 2026-12-15, round 3). An opening id is company::title, so the
+    drop's ruling or read on a title, copied, became the ruling on every role
+    the survivor has with that title, which nobody read: a capture of its own
+    went off the board on the drop's ruling out, and at a held survivor its
+    own crawled rows showed on the drop's ruling in or SLED read. A posting
+    id's record always carries: it names one requisition (title::hash), the
+    drop's, never a bare title. An opening's carries only where the survivor
+    has no role of its own with that title (_own_titles). Where it has one,
+    the title is returned for a person to rule under the survivor first, and
+    the merge is refused: ruled by its opening, that ruling decides every row
+    of the title, the drop's moved ones too, and the drop's opening record
+    stays behind; ruled row by row (each on the board or captured, by posting
+    id - the Scope tab keys one so), the drop's carries for the drop's rows."""
+    pre = f"{drop_id}::"
+    carry, clash, unruled = {}, [], set()
+    decided = read("scope_decisions.json", {})
+    own = None
+    for name, _what in TWIN_RULINGS:
+        d = read(name, {})
+        for k, v in d.items():
+            if not (isinstance(k, str) and k.startswith(pre) and isinstance(v, dict)):
+                continue
+            rest = k[len(pre):]
+            have = d.get(f"{keep_id}::{rest}")
+            if have is None:
+                own = _own_titles(keep_id) if own is None else own
+                if rest in own:
+                    if f"{keep_id}::{rest}" in decided:
+                        continue                # a person ruled the survivor's opening
+                    if not (own[rest] and all(i in decided for i in own[rest])):
+                        unruled.add(rest)       # its own rows, not all ruled: a person's
+                        continue
+                carry.setdefault(name, {})[f"{keep_id}::{rest}"] = {**v, "merged_from": k}
+            elif name == "scope_decisions.json" and isinstance(have, dict) \
+                    and bool(have.get("in_scope")) != bool(v.get("in_scope")):
+                side = {True: "in scope", False: "out of scope"}
+                clash.append((rest, f"{rest!r} is {side[bool(v.get('in_scope'))]} under {drop_id} "
+                                    f"and {side[bool(have.get('in_scope'))]} under {keep_id}"))
+    return carry, clash, sorted(unruled)
+
+
+def _own_titles(company_id: str) -> dict:
+    """{title: posting ids} for the roles a company has of its own: its rows on
+    the board (board.json), its hand captures (manual.json, keyed as the build
+    keys one) and its roles noted in held_roles.json (waiting to be read, or
+    let in by the review). A noted role is noted once per opening, so its
+    other rows have no id here: a title with one is ruled by its opening only
+    (its ids come back empty). A row a crawl cut as federal or off-topic is
+    on no file, so it is not here."""
+    import build_board as bb
+    out: dict = {}
+    held = set()
+    for p in (read("board.json", {}).get("postings") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            out.setdefault(p["title"], set()).add(p.get("id"))
+    for p in (read("manual.json", {"checks": {}, "postings": []}).get("postings") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            t = ats.plain(p["title"])
+            out.setdefault(t, set()).add(bb.posting_id(company_id, t, p.get("url"),
+                                                       p.get("location") or ""))
+    notes = read("held_roles.json", {})
+    for p in (notes.get("roles") or []) + (notes.get("let_in") or []):
+        if isinstance(p, dict) and p.get("company_id") == company_id and p.get("title"):
+            out.setdefault(p["title"], set())
+            held.add(p["title"])
+    return {t: (set() if t in held else ids) for t, ids in out.items()}
+
+
+def _ids_said(ids: list) -> str:
+    """A refusal's ids, eight at most and how many more."""
+    return ", ".join(ids[:8]) + (f" and {len(ids) - 8} more" if len(ids) > 8 else "")
+
+
+def _role_title(rest: str) -> str:
+    """The title in what follows the company id in an opening id (the title)
+    or a posting id (title::its 8-hex digest, build_board.posting_id)."""
+    t, sep, tail = rest.rpartition("::")
+    return t if sep and re.fullmatch(r"[0-9a-f]{8}", tail) else rest
+
+
+def _carry_twin_rulings(carry: dict, why: str, by: str) -> tuple[dict, str | None]:
+    """Write what _twin_rulings found, each file journalled under the merge's
+    action (one undo takes back the whole merge). FORCE, as for the captures:
+    the count is the merge's, which a person chose; additions are never a
+    rewrite, so RUNAWAY cannot trip. Returns ({what: copied}, refusal)."""
+    done = {}
+    for name, what in TWIN_RULINGS:
+        add = carry.get(name) or {}
+        if not add:
+            continue
+        d = read(name, {})
+        new = {k: v for k, v in add.items() if k not in d}
+        if not new:
+            continue
+        d.update(new)
+        bad = save_decisions(name, d, "merge", why=why, by=by, force=True)
+        if bad:
+            return done, f"{name}: {bad}"
+        done[what] = len(new)
+    return done, None
+
+
+def _repoint_captures(drop_id: str, keep: dict, why: str, by: str) -> tuple[int, int, str | None]:
+    """THE DROPPED TWIN'S HAND CAPTURES FOLLOW THE SURVIVOR (2026-12-15).
+    build_board.merge_manual leaves off a capture whose company has no
+    organization, so a merge that left them under the dropped id took them
+    off the board. Each is filed under the survivor and keyed the way
+    act_capture keys one; one the survivor already holds (same title, link
+    and place) is the same posting and goes. Returns (moved, already held,
+    refusal); manual.json is written only when a capture names the drop."""
+    man = read("manual.json", {"checks": {}, "postings": []})
+    posts = man.get("postings") or []
+    if not any(p.get("company_id") == drop_id for p in posts):
+        return 0, 0, None
+    kid = keep["id"]
+
+    def sig(p):
+        return (p.get("title"), (p.get("url") or "").strip(), (p.get("location") or "").strip())
+    held = {sig(p) for p in posts if p.get("company_id") == kid}
+    ids = {p.get("id") for p in posts if p.get("company_id") != drop_id}
+    out, moved, same = [], 0, 0
+    for p in posts:
+        if p.get("company_id") != drop_id:
+            out.append(p)
+            continue
+        title, url, loc = sig(p)
+        pid = f"{kid}::{title}"
+        if pid in ids:
+            pid += "::" + hashlib.sha1(f"{url}|{loc}".encode()).hexdigest()[:8]
+        if sig(p) in held or pid in ids:
+            same += 1
+            continue
+        held.add(sig(p))
+        ids.add(pid)
+        out.append({**p, "id": pid, "company_id": kid, "company": keep["name"],
+                    "sector": keep.get("sector"), "category": keep.get("category")})
+        moved += 1
+    man["postings"] = out
+    # FORCE, as act_capture does: the count is the merge's, which a person
+    # chose; each re-keyed capture is two records to the journal (old id
+    # out, new id in), so BLAST would refuse a twin with 13. RUNAWAY stands.
+    bad = save_decisions("manual.json", man, "merge", why=why, by=by, force=True)
+    return (0, 0, bad) if bad else (moved, same, None)
 
 
 def act_patch(body: dict) -> dict:
@@ -5664,6 +6266,11 @@ def act_move(body: dict, action: str = "move") -> dict:
               else cats[sec][0]
     if cat not in cats[sec]:
         return {"error": f"{cat} is not a category of {sec}"}
+    # ONTO ONE OF ITS OWN EXTRAS is a promote, not a move: validate() would
+    # refuse it as "filed twice" and name no way out.
+    if any((a.get("sector"), a.get("category")) == (sec, cat) for a in c.get("also") or []):
+        return {"error": f"{c['name']} is already also filed under {sec} / {cat}: "
+                         f"Make main swaps it with the main group"}
     was = f"{c['sector']} / {c['category']}"
     c["sector"], c["category"] = sec, cat
     err = validate(companies)
@@ -5690,18 +6297,231 @@ def sort_companies(sector: str) -> dict:
     # them here means the board shows its own suggestions instead of hiding them
     # in another tab.
     flagged = {i["id"]: i["suggested"] for i in q_placement(companies, board)}
-    rows = [{"id": c["id"], "name": c["name"], "category": c["category"],
-             "description": c.get("description"), "website": c.get("website"),
-             "location": c.get("location"),
-             "year_founded": c.get("year_founded"),
-             "events": _events(c.get("description")),
-             "ats": (c.get("ats") or {}).get("type"),
-             "postings": posts.get(c["id"], 0),
-             "suggested": flagged.get(c["id"])}
-            for c in companies if c["sector"] == sector]
+    # AN EXTRA GROUP'S CARD COUNTS THE ROLES FILED IN THAT GROUP (review,
+    # 2026-12-15): it showed the company's whole posting count, so a card on
+    # a board whose buyer none of its ads name sorted to the top on roles
+    # that board never sees. The role rule (placements.role_also) is applied
+    # here as build_board.file_roles applies it - by placements.ad_names, the
+    # model's buyer read of the role where one applies, else the ad's
+    # buyers_in_ad and its title - so a board drawn before the rule counts the
+    # same, and the desk and the board cannot disagree.
+    pats = None
+    reads = read(placements.BUYER_READS_FILE, {})
+    filed, why_filed = _roles_by_extra(companies, board, reads, schema, sector)
+
+    def row(c, category, extra):
+        return {"id": c["id"], "name": c["name"], "category": category,
+                "description": c.get("description"), "website": c.get("website"),
+                "location": c.get("location"),
+                "year_founded": c.get("year_founded"),
+                "events": _events(c.get("description")),
+                "ats": (c.get("ats") or {}).get("type"),
+                "postings": (filed.get((c["id"], sector, category), 0) if extra
+                             else posts.get(c["id"], 0)),
+                # the roles the rule files on an extra in another group, each with
+                # its quote and 'read <date>' or the matcher's word (2026-12-15)
+                **({"roles": _role_lines(why_filed, c["id"], sector, category)}
+                   if extra and c["sector"] != sector else {}),
+                "suggested": flagged.get(c["id"]),
+                # AN EXTRA GROUP IS ON THE BOARD TOO, badged: a company filed
+                # here through `also` was invisible on the board of the group
+                # it is filed in. Its card names its main group, and a drag
+                # of it would move the main group, so the page does not drag it.
+                **({"also": True, "main": f"{c['sector']} / {c['category']}"}
+                   if extra else {})}
+    rows = [row(c, c["category"], False) for c in companies if c["sector"] == sector]
+    rows += [row(c, a.get("category"), True) for c in companies
+             if c["sector"] != sector
+             for a in c.get("also") or [] if a.get("sector") == sector]
+    rows += [row(c, a.get("category"), True) for c in companies
+             if c["sector"] == sector
+             for a in c.get("also") or []
+             if a.get("sector") == sector and a.get("category") != c["category"]]
     rows.sort(key=lambda r: (-r["postings"], r["name"].lower()))
-    return {"sector": sector, "sectors": list(cats), "categories": cats[sector],
-            "companies": rows}
+    out = {"sector": sector, "sectors": list(cats), "categories": cats[sector], "companies": rows}
+    # THE BUYER READS' LINE, only once there is something to say (blind review,
+    # 2026-12-15: switched off, every Sort board page said "0 read · 285 matcher"):
+    # the nightly phase switched on, or reads on file. Of THIS board's roles: the
+    # companies with this group as an extra in another group
+    if _buyer_phase_on() or (isinstance(reads, dict) and reads):
+        out["buyer_reads"] = buyer_read_check(companies, board, reads, schema,
+                                              pats or placements.buyer_patterns(schema), sector=sector)
+    return out
+
+
+def _roles_by_extra(companies: list, board: dict, reads, schema: dict, sector: str | None = None):
+    """(filed, why) of the board's roles on the groups a company is filed in besides its
+    main one, as build_board.file_roles files them (placements.role_also on
+    placements.ad_filing: the model's buyer read of the role where one applies, else the
+    ad's buyers_in_ad and its title), so the desk and the board cannot disagree: `filed`
+    counts the rows each (company id, group, category) holds, and `why`, for an extra in
+    another group than the role's main one, gives each opening filed there its line
+    (_filed_why: the read's quote and day, or the matcher's word and why) - ONE LINE AN
+    OPENING, the matcher's word where it files any of the opening's rows, so a read that
+    covers one location of it is never shown as covering them all. With `sector`, that
+    group alone (the Sort board's)."""
+    pats = None
+    renamed = group_names.renamed_of(schema)
+    filed: collections.Counter = collections.Counter()
+    why: dict = collections.defaultdict(dict)
+    by_id = {c["id"]: c for c in companies}
+    for p in board.get("postings", []):
+        if not any(isinstance(a, dict) and (sector is None or a.get("sector") == sector)
+                   for a in p.get("also") or []):
+            continue
+        if pats is None:
+            pats = placements.buyer_patterns(schema)
+        f = placements.ad_filing(p, reads, pats, renamed)
+        for a in placements.role_also(p["also"], p.get("sector"), f["named"]) or []:
+            if sector is not None and a["sector"] != sector:
+                continue
+            key = (p["company_id"], a["sector"], a["category"])
+            filed[key] += 1
+            if a["sector"] != p.get("sector"):
+                seen = why[key]
+                oid = p.get("opening_id") or p.get("id")
+                line = _filed_why(p, f, a["sector"], reads, _review_can_read(p, by_id.get(p["company_id"])))
+                if oid not in seen or (line["by"] == "matcher" and seen[oid]["by"] == "read"):
+                    seen[oid] = line
+    return filed, why
+
+
+def _role_lines(why: dict, cid: str, sector: str, category: str) -> list:
+    """The lines of the roles one extra group holds (_roles_by_extra), by title."""
+    return sorted((why.get((cid, sector, category)) or {}).values(),
+                  key=lambda r: (r["title"].lower(), r["opening_id"]))
+
+
+def placement_roles(items: list, companies: list, board: dict) -> list:
+    """THE PLACEMENT QUEUE'S EXTRA GROUPS WITH THEIR ROLES (blind review, 2026-12-15):
+    each extra in another group than the company's main one carries `roles`, the lines
+    the Sort board's card shows (_role_lines: each role the rule files there, with the
+    model's quote and its day, or the matcher's word and why), so a person deciding
+    whether to keep, remove or promote an extra sees what it holds. Only for the items
+    the page is sent (the queue's counts never need it); new dicts, the items untouched."""
+    want = {i["id"] for i in items if i.get("also")}
+    if not want:
+        return items
+    schema = read("schema.json", {"sectors": []})
+    reads = read(placements.BUYER_READS_FILE, {})
+    sub = {"postings": [p for p in board.get("postings", []) if p.get("company_id") in want]}
+    _filed, why = _roles_by_extra([c for c in companies if c["id"] in want], sub, reads, schema)
+    out = []
+    for i in items:
+        if i["id"] not in want:
+            out.append(i)
+            continue
+        main = (i.get("current") or {}).get("sector")
+        also = [dict(a, roles=_role_lines(why, i["id"], a.get("sector"), a.get("category")))
+                if isinstance(a, dict) and a.get("sector") != main else a for a in i["also"]]
+        out.append(dict(i, also=also))
+    return out
+
+
+def _review_roles():
+    """scripts/review_roles.py, imported the first time the desk asks (it is heavy and
+    the desk needs two small things of it: the switch and what its reads can reach), or
+    None when it will not import."""
+    try:
+        import review_roles
+    except Exception:                                     # noqa: BLE001 - the desk still draws
+        return None
+    return review_roles
+
+
+def _buyer_phase_on() -> bool:
+    """Is the nightly buyer read switched on (review_roles.BUYER_PHASE)?"""
+    rr = _review_roles()
+    return bool(rr and getattr(rr, "BUYER_PHASE", False))
+
+
+def _review_can_read(p: dict, co) -> bool:
+    """Can the nightly buyer read ever get this row's ad (review_roles._readable: never a
+    Workday board, a hand capture, an HQ job or a page-read row)?"""
+    rr = _review_roles()
+    return True if rr is None else bool(rr._readable(p, co or {}))
+
+
+def _read_gap(p: dict, f: dict, reads, groups, readable: bool = True) -> str:
+    """Why no buyer read files this posting for `groups` and the matcher does, or "" when
+    a read does (blind review, 2026-12-15: every fallback said "no read yet"):
+      "group added since its read" - a read applies, but was not asked about one of them;
+      "ad changed since its read"  - a read is on file of another ad (its digest);
+      "no ad the review can read"  - a Workday role, a hand capture, an HQ or page-read row;
+      "no read yet"                - none on file, or only a paid try with no answer."""
+    r = f.get("read")
+    if r:
+        return "" if set(groups) <= r["asked"] else "group added since its read"
+    rec = (reads or {}).get(p.get("opening_id") or "") if isinstance(reads, dict) else None
+    if placements.is_read(rec):
+        return "ad changed since its read"
+    return "no read yet" if readable else "no ad the review can read"
+
+
+def _filed_why(p: dict, f: dict, sector: str, reads=None, readable: bool = True) -> dict:
+    """Why the role rule files one posting under an extra group (`sector`, not its
+    main one): {title, opening_id, by, on, quote, title_names, why}. `by` is "read" when
+    the model's read of its ad was asked about the group (`on` its day, `quote` its
+    words when the model named it), else "matcher", and `why` says why no read applies
+    (_read_gap: no read yet, ad changed since its read, group added since its read, no
+    ad the review can read); `title_names` when the title alone names the buyer."""
+    r = f.get("read")
+    by_read = bool(r) and sector in r["asked"]
+    return {"title": p.get("title") or "", "opening_id": p.get("opening_id") or p.get("id") or "",
+            "by": "read" if by_read else "matcher", "on": r["on"] if by_read else None,
+            "quote": (r["named"].get(sector) or None) if by_read else None,
+            "title_names": sector in f["title"],
+            "why": None if by_read else _read_gap(p, f, reads, [sector], readable)}
+
+
+def buyer_read_check(companies: list, board: dict, reads: dict, schema: dict, pats: dict,
+                     sector: str | None = None) -> dict:
+    """THE MODEL AGAINST THE MATCHER, for a person to spot-check (owner, 2026-12-15:
+    the desk "lists every role where the model and the matcher disagree"). Over every
+    opening on the board at a company with an extra in another group
+    (placements.cross_groups, from companies.json) - with `sector`, only the companies
+    with THAT group as an extra in another group, the Sort board's own (blind review,
+    2026-12-15) - EVERY ROW OF IT (an opening advertised in several places is one role):
+    `read` openings a buyer read applies to on every row (asked about `sector`, or about
+    every extra), `fallback` openings the matcher files on one row at least, `why` those
+    counted by why (_read_gap), and `disagree`, each opening with a read whose filing
+    the model and the matcher differ on, on any of its rows (with `sector`, on that
+    group): {company, title, opening_id, on, model: [groups], matcher: [groups the
+    matcher files on any row], quotes: {group: quote}, postings: rows}, its groups the
+    company's extras in another group. The matcher is computed anyway, so this is a
+    free, ongoing measure of both."""
+    renamed = group_names.renamed_of(schema)
+    cos = {c["id"]: c for c in companies
+           if placements.cross_groups(c) and (sector is None or sector in placements.cross_groups(c))}
+    by: dict = collections.defaultdict(list)
+    for p in board.get("postings", []):
+        if p.get("company_id") in cos:
+            by[p.get("opening_id") or p.get("id")].append(p)
+    n_read = n_fall = 0
+    whys: collections.Counter = collections.Counter()
+    disagree = []
+    for oid, rows in by.items():
+        c = cos[rows[0]["company_id"]]
+        extras = set(placements.cross_groups(c))
+        scope = {sector} if sector else extras
+        fs = [placements.ad_filing(p, reads, pats, renamed) for p in rows]
+        gaps = [g for g in (_read_gap(p, f, reads, scope, _review_can_read(p, c)) for p, f in zip(rows, fs)) if g]
+        if gaps:
+            n_fall += 1
+            whys[gaps[0]] += 1
+            continue
+        n_read += 1
+        r = fs[0]["read"]
+        model = extras & fs[0]["named"]
+        matchers = [extras & (f["title"] | f["matcher"]) for f in fs]
+        if any(scope & m != scope & model for m in matchers):
+            disagree.append({"company": c.get("name") or c["id"], "title": rows[0].get("title") or "",
+                             "opening_id": oid, "on": r["on"], "model": sorted(model),
+                             "matcher": sorted(set().union(*matchers)),
+                             "quotes": {g: q for g, q in sorted(r["named"].items()) if g in extras},
+                             "postings": len(rows)})
+    disagree.sort(key=lambda d: (d["company"].lower(), d["title"].lower(), d["opening_id"]))
+    return {"read": n_read, "fallback": n_fall, "why": dict(sorted(whys.items())), "disagree": disagree}
 
 
 def sort_roles() -> dict:
@@ -5824,9 +6644,13 @@ def sweep_gaps(c: dict, board_org: dict | None, news: dict,
             # file contradicts is the honesty rule inverted. The gap stays
             # for the html board whose scan read nothing, which is the
             # same row `No board found` now offers.
+            # A PAGE THE PAGE READER READ is a readable board too, though
+            # refresh still calls it "Unknown" (_page_was_read): `board_org`
+            # is the company's organization on board.json, or None.
             h = c.get("hiring") or {}
             page_read = ((c.get("ats") or {}).get("type") == "html"
-                         and h.get("status") not in (None, "", "Unknown"))
+                         and (h.get("status") not in (None, "", "Unknown")
+                              or _page_was_read(board_org)))
             if not page_read:
                 out.append({"gap": "board", "queue": "boards",
                             "what": "no readable board and no note on where "
@@ -5856,7 +6680,7 @@ def sweep_gaps(c: dict, board_org: dict | None, news: dict,
 STRUCTURED_ATS = {"ashby", "greenhouse", "lever", "workable", "recruitee",
                   "breezy", "smartrecruiters", "bamboohr", "workday",
                   "rippling", "jazzhr", "icims", "paylocity", "oracle",
-                  "jibe", "adp", "gusto", "gem", "hirebridge", "applicantpro", "teamtailor", "pinpoint", "zohorecruit", "comeet", "jobvite", "successfactors"}
+                  "jibe", "adp", "gusto", "gem", "hirebridge", "applicantpro", "teamtailor", "pinpoint", "zohorecruit", "comeet", "trakstar", "jobvite", "jobvitefeed", "trinethire", "jobscore", "clearcompany", "phenom", "eightfold", "successfactors", "amazonjobs", "ibmcareers"}
 
 
 def q_sweep(companies, board, category: str | None = None,
@@ -5885,8 +6709,8 @@ def q_sweep(companies, board, category: str | None = None,
                      if isinstance(store, dict) else [])
                      if isinstance(v, dict) and v.get("kind") == "rival"
                      and v.get("status") == "pending"}
-    jobs = {o.get("id"): o.get("open_roles", 0) or 0
-            for o in board.get("organizations", [])}
+    orgs = {o.get("id"): o for o in board.get("organizations", [])}
+    jobs = {i: o.get("open_roles", 0) or 0 for i, o in orgs.items()}
     # WHAT A PERSON HAS ALREADY GONE AND GOT. A capture gap closes when the
     # postings land, not when somebody notes where they are.
     man = read("manual.json", {})
@@ -5900,7 +6724,7 @@ def q_sweep(companies, board, category: str | None = None,
             continue
         if category and c.get("category") != category:
             continue
-        gaps = sweep_gaps(c, None, news, rival_pending, captured)
+        gaps = sweep_gaps(c, orgs.get(c["id"]), news, rival_pending, captured)
         rev = reviews.get(c["id"])
         out.append({
             "id": c["id"], "name": c.get("name"),
@@ -5966,7 +6790,7 @@ def page_detail(companies, board, cid: str) -> dict:
 
     page = (ROOT / "public" / "c" / f"{cid}.html")
     rev = page_reviews.load().get(cid)
-    gaps = sweep_gaps(c, None, news, rival_pending, captured)
+    gaps = sweep_gaps(c, jobs.get(cid), news, rival_pending, captured)
     org = jobs.get(cid) or {}
     return {
         "company": c,
@@ -6290,25 +7114,49 @@ def act_undo(body: dict) -> dict:
     with undo_of, which reversals() and the receipt already read."""
     import journal
     ids = body.get("entries")
+
+    def named(i):
+        return (isinstance(i, str) and i) or (
+            isinstance(i, dict) and isinstance(i.get("id"), str) and i["id"]
+            and isinstance(i.get("at"), str))
     if (not isinstance(ids, list) or not ids or len(ids) > 10
-            or not all(isinstance(i, str) and i for i in ids)):
+            or not all(named(i) for i in ids)):
         return {"error": "an undo needs the journal ids its ruling made, at most ten"}
     rows = journal._entries()
-    pos = {r.get("id"): i for i, r in enumerate(rows)}
-    entries = []
-    for eid in dict.fromkeys(ids):
-        e = rows[pos[eid]] if eid in pos else None
+    pos = {journal.entry_key(r): i for i, r in enumerate(rows)}
+    entries, keys = [], set()
+    for item in ids:
+        # AN ENTRY NAMED WHOLE (the ledger sends its id and at), or by its id
+        # alone - which may name two entries once the desk's and main's
+        # same-day ids meet in one journal: then nothing is undone, and each
+        # is named (2026-11-25 fifth review: the later was taken, main's
+        # ruling reversed, and the reply said the desk's was undone)
+        eid, at = (item, None) if isinstance(item, str) else (item["id"], item["at"])
+        try:
+            e = journal.find(eid, at, rows)
+        except journal.AmbiguousId as amb:
+            return {"error": f"{eid} names {len(amb.entries)} journal entries ("
+                             + "; ".join(journal.describe_entry(x) for x in amb.entries)
+                             + f"): the desk and main each gave it out. Nothing was undone. "
+                               f"Take back the one you mean from the ledger, where each is "
+                               f"a row of its own, or with scripts/admin_undo.py --undo {eid} "
+                               f"--at <its at>.",
+                    "ambiguous": [journal.entry_key(x) for x in amb.entries]}
         if not e:
-            return {"error": f"no journal entry {eid}; nothing was undone"}
+            return {"error": f"no journal entry {eid}{' at ' + at if at else ''}; "
+                             f"nothing was undone"}
+        if journal.entry_key(e) in keys:
+            continue
+        keys.add(journal.entry_key(e))
         if e.get("action") in ("undo", "reopen") or e.get("undo_of"):
             return {"error": f"{eid} is itself an undo; nothing was undone"}
-        if journal.undone(eid):
+        if journal.undone(e, rows):
             return {"error": f"{eid} was already undone; nothing was undone"}
         if not _is_person(e.get("by")):
             return {"error": f"{eid} was written by {e.get('by')}, not at this desk. "
                              f"Undo it with scripts/admin_undo.py; nothing was undone"}
         entries.append(e)
-    entries.sort(key=lambda e: pos[e["id"]], reverse=True)
+    entries.sort(key=lambda e: pos[journal.entry_key(e)], reverse=True)
     state, plans = {}, []
     for e in entries:
         f = e.get("file") or ""
@@ -6318,6 +7166,9 @@ def act_undo(body: dict) -> dict:
                 return {"error": f"{f or 'its file'} is not on disk; nothing was undone"}
             state[f] = json.loads(p.read_text())
         restored, conflicts = journal.plan_undo(e, state[f])
+        # a move made before a rename comes back under the groups' names now
+        group_names.undo_restores(e, restored, group_names.renamed_of(
+            read("schema.json", {})))
         if conflicts:
             return {"error": f"{len(conflicts)} record(s) in {f} changed after {e['id']} "
                              f"({', '.join(conflicts[:4])}); undoing it would revert newer "
@@ -6334,7 +7185,7 @@ def act_undo(body: dict) -> dict:
     for e, f, payload in plans:
         # one ruling can be several entries (a placement and its ruling
         # record); undo_batch keeps them one undo when a shift counts undos
-        mark = {"undo_of": e["id"], "undo_batch": plans[0][0]["id"]}
+        mark = {"undo_of": e["id"], "undo_of_at": e.get("at"), "undo_batch": plans[0][0]["id"]}
         if f == "companies.json":
             read_companies()                 # the before-state save_companies journals
             bad = save_companies(payload, "undo", why=f"undid {e['id']}", by="owner",
@@ -6428,7 +7279,8 @@ ACTIONS = {"merge": act_merge, "patch": act_patch, "move": act_move,
            "scope": act_scope, "scope-all": act_scope_all,
            "vendor-scope": act_vendor_scope,
            "vendor-scope-all": act_vendor_scope_all,
-           "also": act_also, "retry-board": act_retry_board, "save-website": act_save_website, "posts-at": act_posts_at, "suggest": act_suggest, "board-proposal": act_board_proposal, "acquisition-ruling": act_acquisition_ruling, "conference-date": act_conference_date, "set-founded": act_set_founded, "identity-ruling": act_identity_ruling, "place": act_place,
+           "also": act_also, "also-remove": act_also_remove,
+           "also-promote": act_also_promote, "retry-board": act_retry_board, "save-website": act_save_website, "posts-at": act_posts_at, "suggest": act_suggest, "board-proposal": act_board_proposal, "acquisition-ruling": act_acquisition_ruling, "conference-date": act_conference_date, "set-founded": act_set_founded, "identity-ruling": act_identity_ruling, "place": act_place,
            "submit": act_submit, "resolve-submission": act_resolve_submission,
            "inspect-submission": act_inspect_submission,
            "confirm-founded": act_confirm_founded,
@@ -7187,7 +8039,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             items = QUEUES[name](companies, board)
             items, did_filter = in_sector(name, items, want, companies)
             return self._json({
-                "items": items[:400],
+                # a claim row's words come from KV, for this response only; an
+                # extra group's roles on the placement card, for the rows sent
+                "items": (_claim_words(items[:400]) if name == "proposals"
+                          else placement_roles(items[:400], companies, board) if name == "placement"
+                          else items[:400]),
                 # WHETHER THE NUMBER ABOVE IS THE FILTERED ONE. A queue that
                 # cannot resolve a company reports the whole thing and says so,
                 # rather than answering a question it did not understand.

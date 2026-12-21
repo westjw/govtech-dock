@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Daily Pre-Use Equipment Inspections: How to Standardize Them Across Every Jobsite",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/standardize-pre-use-equipment-inspections/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "What Makes a DVIR App Easy for Drivers? How to Test One in Your Own Yard",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/easy-dvir-app-for-drivers/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Multi-Location DOT Compliance: How to Keep Inspection Records Audit-Ready at Every Site",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/multi-location-dot-compliance/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "How to Track Mobile Mechanic Labor Hours and Costs by Work Order",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/track-mobile-mechanic-labor-hours/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Best Fleetio Alternatives for Mid-Size and Enterprise Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/fleetio-alternatives-enterprise-fleets/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "CVSA International Roadcheck 2027: Focus Areas and How to Prepare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/international-roadcheck-2027/"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "index-text",
+   "first_seen": "2026-11-29",
+   "headline": "Construction Fleet Management Challenges and How to Fix Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/construction-fleet-management-challenges/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-25",
+   "headline": "Fleet Standardization Across Your Construction Jobsites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/fleet-standardization/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-24",
+   "headline": "Predictive Maintenance for Heavy Equipment: A Practical Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/predictive-maintenance-for-heavy-equipment/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "How to Reduce Equipment Downtime in Construction Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/how-to-reduce-equipment-downtime/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -17,96 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/dot-requirements-non-cdl-vehicles/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Fleet Safety Policy Template: What to Include (Free Download)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/fleet-safety-policy-template/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Distracted Driving Policy for Fleets: What to Include",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/distracted-driving-policy/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "FMCSA Hours of Service Rules Explained: 11-Hour, 14-Hour, and 30-Minute Break",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/hours-of-service-rules/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-13",
-   "headline": "DOT Safety Ratings Explained: Satisfactory, Conditional, and Unsatisfactory",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/dot-safety-rating/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "DOT Annual Inspection vs. State Inspection: What's the Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/dot-inspection-vs-state-inspection/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "DOT Compliance Software: What It Does and What to Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/dot-compliance-software/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "Why Fleet Labor Costs Are So Hard to Predict, and How to Estimate Them Accurately",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/estimate-fleet-labor-costs/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "Vehicle Maintenance BASIC: The Violations That Hurt Your CSA Score Most",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/vehicle-maintenance-basic/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "OSHA vs. DOT: Which Safety Rules Apply to Your Fleet?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/osha-vs-dot/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "How to Get Drivers to Buy Into Your Fleet Safety Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/driver-buy-in-safety-program/"
   }
  ],
  "profile": {

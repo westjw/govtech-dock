@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Polar Vortex Cold Weather Forecast: What the Record-Early Disruption Means for January 2026\u201327",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/polar-vortex-cold-weather-forecast-2026/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-14",
+   "headline": "Did Texas\u2019s New Heat Rules Actually Sideline Practice? Here\u2019s What the Weather Data Shows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/2026-uil-heat-mandate-analysis/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-09-28",
+   "headline": "El Ni\u00f1o 2026 Winter Forecast: White Christmas Outlook and Map",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/el-nino-2026-winter-forecast/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Tornado Watch vs. Warning, As Explained by a Meteorologist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/tornado-watch-vs-warning/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "How Long Do Thunderstorms Last? Data from 650,000+ Storm Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/how-long-do-thunderstorms-last/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-25",
+   "headline": "How McCarthy-Vaughn Keeps 2,000 Construction Workers Aligned on Every Weather Call",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/mccarthy-vaughn-partnership/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "Wind Chill Calculator, Chart & Current Forecast",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/wind-chill-calculator-chart/"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://perryweather.com/resources/ymca-of-central-texas/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "Lightning Delay Rules: When to Stop, Reset the Clock, and Resume Activity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/lightning-delay-rules/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "What It Takes To Run a PGA Jr. League Tournament",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/how-the-pga-jr-league-plans-for-unexpected-weather/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "What is California Assembly Bill 2503?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/what-is-california-assembly-bill-2503/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "What is the Sarah Marsh Heaven\u2019s 27 Camp Safety Act? Alabama HB381",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/sarah-marsh-heavens-27-camp-safety-act/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "What is Heat Index? Chart and Free Calculator",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/what-is-heat-index/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "El Ni\u00f1o 2026 Winter Forecast: U.S. Weather Outlook for 2026-27",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/el-nino-2026-winter-forecast/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Perry Weather Lands $110M Growth Investment, Plans Major Dallas Hiring Expansion for Weather Ops & Safety Platform",
-   "kind": "funding",
-   "kind_rule": "Lands $110M Growth Investment",
-   "url": "https://perryweather.com/resources/perry-weather-announces-series-c/"
   }
  ],
  "profile": {

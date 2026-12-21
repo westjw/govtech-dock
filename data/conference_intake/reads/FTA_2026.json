@@ -1,0 +1,119 @@
+[
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Advan Research",
+  "verdict": "vendor",
+  "why": "Sells card-transaction and location data platforms; FTA blurb: finds unregistered businesses for sales-tax recovery; site has a Civic & Public Sector line",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Avalara",
+  "verdict": "vendor",
+  "why": "Avalara Tax Research for Governments: rates/boundaries platform, 1099 portal for state and local tax agencies (FTA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Eversheds Sutherland",
+  "verdict": "supplier",
+  "why": "Law firm (state and local tax practice), per its FTA sponsor blurb",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "EY",
+  "verdict": "supplier",
+  "why": "Big Four professional-services firm (assurance, consulting, tax), per FTA blurb; consulting, not a product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "H&R Block",
+  "verdict": "supplier",
+  "why": "Consumer tax-preparation company; FTA industry sponsor, sells no product to tax agencies (no blurb on the feed)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Intuit",
+  "verdict": "supplier",
+  "why": "TurboTax/QuickBooks maker selling to consumers and businesses; FTA industry sponsor, no product sold to tax agencies (no blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "IVIX",
+  "verdict": "vendor",
+  "why": "AI platform that finds tax noncompliance for tax authorities (FTA sponsor blurb, ivix.ai)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Mathtech, Inc.",
+  "verdict": "supplier",
+  "why": "Employee-owned consulting firm: PMO, IV&V, procurement advisory for agencies (FTA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "SitusHawk",
+  "verdict": "vendor",
+  "why": "Audit and compliance workflow/analytics platform for tax administrators (FTA blurb; situshawk.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Specialized Tax Recovery",
+  "verdict": "vendor",
+  "why": "SaaS platform for aircraft tax discovery and valuation sold to state and local agencies (specializedtaxrecovery.com)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "TransUnion",
+  "verdict": "vendor",
+  "why": "Identity, data and tax-fraud analytics products for tax agencies (FTA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Truetax by Govra",
+  "verdict": "vendor",
+  "why": "Govra's Truetax suite: tax-compliance software for government (FTA sponsor blurb)",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_FTA_2026.json",
+  "event": "FTA 2026",
+  "name": "Vertex Inc",
+  "verdict": "supplier",
+  "why": "Indirect-tax software sold to companies (vertexinc.com: Fortune 500, no government line); FTA industry sponsor, not a gov product",
+  "by": "agent:reader+skeptic",
+  "on": "2026-12-16"
+ }
+]

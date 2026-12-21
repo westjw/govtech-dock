@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-09-30",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "From Purchased to Plate: The Data Gap Nobody\u2019s Talking About",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/from-purchased-to-plate-the-data-gap-nobodys-talking-about/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Your Recipes Have More to Give. Most Are Just Never Asked To.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/your-recipes-have-more-to-give-most-are-just-never-asked-to/"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tech Tools to Systemize Your SOPs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/tech-tools-to-systemize-your-sops/"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "One Process, Many Roles, Shared Success: Rethinking the Production Record",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/one-process-many-roles-shared-success-rethinking-the-production-record/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Best Time to Start Is When Someone Else Can Do the Heavy Lifting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/the-best-time-to-start-is-when-someone-else-can-do-the-heavy-lifting/"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What This Year Could Look Like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://menulogic.io/what-this-year-could-look-like/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "MenuLogic K12 sells software that its homepage calls a decision support system for school nutrition teams. The product is presented around clarity for the menu, operations, and budget, and confidence for the team. The homepage says technology streamlines operations, enhances efficiency, and provides data-driven insights for better decision-making and resource utilization.",

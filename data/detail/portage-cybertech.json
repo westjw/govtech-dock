@@ -1,10 +1,37 @@
 {
  "news": [
   {
-   "date": "2026-09-22",
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Addressing AI-Enabled Cybersecurity Threats",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/news/preparing-for-the-post-quantum-era/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "Addressing AI-Enabled Cybersecurity Threats",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/news/addressing-ai-enabled-cybersecurity-threats/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/blog/building-canadas-skilled-trades-workforce-starts-with-strong-digital-foundations/"
+  },
+  {
+   "date": "2026-10-23",
    "date_source": "index-text",
    "first_seen": "2026-10-26",
-   "headline": "The Digital Front Door Is Open, Most Residents Still Can\u2019t Find It",
+   "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.portagecybertech.com/en/blog/if-youre-not-ahead-youre-behind-5-signs-your-government-website-identity-model-is-already-outdated/"
@@ -46,10 +73,10 @@
    "url": "https://www.portagecybertech.com/fr/blog/lavenir-numerique-du-canada-repose-sur-bien-plus-que-la-technologie/"
   },
   {
-   "date": "2026-06-02",
+   "date": "2026-06-01",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Empowering APEGA Members with Cloud Signatures",
+   "headline": "Portage CyberTech and Vertosoft Partner to Expand Access to Trusted Digital Solutions for the Public Sector",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.portagecybertech.com/en/news/portage-cybertech-and-vertosoft-partner-to-expand-access-to-trusted-digital-solutions-for-the-public-sector/"
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.portagecybertech.com/en/blog/100-critical-questions-for-choosing-the-right-public-sector-ciam/"
-  },
-  {
-   "date": "2025-01-27",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Importance of Meeting WCAG Guidelines When Delivering Services Online in the Public Sector",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/blog/importance-of-meeting-wcag-guidelines/"
-  },
-  {
-   "date": "2024-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Verifiable Credentials: A Look into the Future",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/blog/verifiable-credentials-a-look-into-the-future/"
-  },
-  {
-   "date": "2024-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Enhancing Public Sector User Experience Through CIAM",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/blog/enhancing-public-sector-user-experience-through-ciam/"
   }
  ],
  "profile": {

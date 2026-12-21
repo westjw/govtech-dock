@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Blog // December 16, 2026 Top EHS & ESG Software Platforms for 2027: How to Choose by Compliance Priority",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/top-ehs-esg-software/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Blog // December 16, 2026 EHS Software Pricing in 2027: Pricing Models, Hidden Costs, and How to Calculate Total Cost of Ownership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/ehs-software-pricing/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "Blog // December 15, 2026 What Is the Safe Drinking Water Act? Rules and Reporting Duties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/what-is-the-safe-drinking-water-act/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "ESG // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/csr-vs-esg/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "Blog // November 23, 2026 PFAS Management in Municipal Biosolids Starts with Better Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/pfas-management-in-municipal-biosolids-starts-with-better-data/"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "index-text",
    "first_seen": "2026-11-11",
@@ -62,51 +107,46 @@
    "kind": "product",
    "kind_rule": "updates",
    "url": "https://www.locustec.com/resources/webinars/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 10, 2026 What Does Scalability Mean for Complex Environmental Data?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/scalability-for-complex-environmental-data/"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 8, 2026 How Global Companies Can Manage EU and US Refrigerant Compliance on One Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/eu-us-refrigerant-compliance-software/"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // September 3, 2026 Sustainability Talk Is Cheap. Where Is the Data?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/sustainability-talk-verified-environmental-data/"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // August 27, 2026 How Can Buyers Tell Whether Environmental Software Is Truly Proven?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/how-can-buyers-tell-whether-environmental-software-is-truly-proven/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // August 26, 2026 EU F-Gas Regulation: How Equipment Operators Can Turn Compliance Requirements into Practical Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/eu-f-gas-regulation-compliance-workflows/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Locus Technologies provides a cloud-native software-as-a-service platform for environmental, health and safety compliance, ESG reporting, and water quality data management. The platform unifies environmental, ESG, and water data into one system of record for organizations facing regulatory complexity. The platform supports an ecosystem of purpose-built apps covering areas such as Title V permits, refrigerant tracking, hazardous waste management, and ESG reporting.",
+   "The platform connects to data sources including ERPs, SCADA, IoT devices, mobile devices, and laboratory imports, and supports no-code app creation by power users. It is engineered to scale from the smallest water utility to the largest chemical manufacturer. Case studies describe use by an oil and gas sector client, a national retailer's waste disposal program, a port authority's embodied carbon calculations, and a public works department's water quality compliance."
+  ],
+  "quote": {
+   "text": "One unified, audit-grade, cloud-native SaaS platform for EHS compliance , ESG, and water .",
+   "url": "https://www.locustec.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.locustec.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/applications/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/customers/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/customers/testimonials/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.locustec.com/"
+   ],
+   [
+    "https://www.locustec.com/applications/platform/",
+    "https://www.locustec.com/",
+    "https://www.locustec.com/customers/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

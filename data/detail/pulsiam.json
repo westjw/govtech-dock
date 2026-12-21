@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Pulsiam offers SafetyNet One, a suite of Computer-Aided Dispatch and Records Management software. The platform is built to manage missions such as dispatching resources to a pileup, protecting assets via sensors and cameras, preparing for disasters, or ensuring safety at a large public event. The company positions this suite as covering Public Safety, Disaster Management, Place Management, Private Security, Smart Cities, and Natural Resources missions.",
+   "Modules such as RMS, JMS, and FMS can be added to the core CAD and Mobile components as a customer's needs grow. Pulsiam states it has over 30 years of incident management experience and that its solutions support over 100 million people around the globe."
+  ],
+  "quote": {
+   "text": "One platform. Many missions.",
+   "url": "https://www.pulsiam.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.pulsiam.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pulsiam.com/"
+   ],
+   [
+    "https://www.pulsiam.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "news": [
+  {
+   "date": "2026-10-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Case for Integrated Reading and Writing Instruction: Critical Thinking about Informational Texts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/the-case-for-integrated-reading-and-writing-instruction-critical-thinking-about-informational-texts/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "NoRedInk Celebrates National Day on Writing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/noredink-celebrates-national-day-on-writing/"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Case for Integrated Reading and Writing Instruction: Foundational Literacy Skills",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/the-case-for-integrated-reading-and-writing-instruction-foundational-literacy-skills/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Root of the Screen Time Problem Isn\u2019t the Screen",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/the-root-of-the-screen-time-problem-isnt-the-screen/"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Making Thinking Visible: How Read-Write-Reason\u2122 Unlocks Reading, Writing, and Rigor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/making-thinking-visible-how-read-write-reason-unlocks-reading-writing-and-rigor/"
+  },
+  {
+   "date": "2024-08-20",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "New in NoRedInk: AI Grading, Reading Mode, and More",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/new-in-noredink-ai-grading-reading-mode/"
+  },
+  {
+   "date": "2023-10-25",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Engage Students with These Pre-Made Elementary Writing Prompts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/pre-made-elementary-writing-prompts/"
+  },
+  {
+   "date": "2023-08-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Use This Writing Lesson Plan to Teach Show, Don\u2019t Tell",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/elementary-writing-lesson-plan-show-dont-tell/"
+  },
+  {
+   "date": "2023-03-29",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Everything You Need to Know About NoRedInk Tutorials",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/introduction-interactive-noredink-tutorials/"
+  },
+  {
+   "date": "2023-03-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "12 Simple Extension Activities to Keep Students Motivated",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/extension-activities-keep-students-motivated/"
+  },
+  {
+   "date": "2023-03-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Using NoRedInk with Students Who Have IEPs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/using-noredink-students-ieps/"
+  },
+  {
+   "date": "2023-02-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "4 Ways to Incorporate Text-Based Writing into Your Instruction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noredink.com/insights/blog/incorporate-text-based-writing-into-instruction/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "NoRedInk is a writing platform built for Grades 3 to 12 that helps teachers deliver writing instruction through modeling, scaffolding, practice, and feedback. The platform includes adaptive skill-building exercises, lightweight writing prompts, scaffolded essays, and guided reviews that give students practice opportunities. It also offers a Language Support Suite with translations, simplified definitions, and text-to-speech to help English learners access grade-level writing tasks.",
+   "A dedicated elementary version for Grades 3 to 5 provides adaptive exercises, video-based tutorials, and flexible diagnostics tied to standards. NoRedInk Premium is sold only to schools and districts rather than to individual homeschool users or parents."
+  ],
+  "quote": {
+   "text": "NoRedInk is used in 60% of US school districts",
+   "url": "https://www.noredink.com/product/elementary-grades-3-5/"
+  },
+  "sources": [
+   {
+    "url": "https://www.noredink.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/overview/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/read-write-reason/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/elementary-grades-3-5/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.noredink.com"
+   ],
+   [
+    "https://www.noredink.com/product/elementary-grades-3-5/",
+    "https://www.noredink.com/product/read-write-reason/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

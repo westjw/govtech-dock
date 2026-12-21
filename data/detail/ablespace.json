@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Echolalia in Autism: Types, Examples, and Strategies to Support Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ablespace.io/blog/echolalia-in-autism/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "7 Ways DashTrial Simplifies ABA Data Collection for BCBAs and RBTs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ablespace.io/blog/how-dashtrial-simplifies-aba-data-collection/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "time",
+   "first_seen": "2026-12-02",
+   "headline": "Errorless Learning in Special Education: Strategies and Examples",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ablespace.io/blog/errorless-learning-in-special-education/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "time",
    "first_seen": "2026-11-18",
@@ -80,33 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ablespace.io/blog/art-and-music-therapy/"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Independent Functioning IEP Goals: 140+ SMART Examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ablespace.io/blog/independent-functioning-iep-goals/"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to Help Students With Dyslexia: A Teacher's Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ablespace.io/blog/how-to-help-students-with-dyslexia/"
-  },
-  {
-   "date": "2026-07-08",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "15 Special Education Myths Every Educator Should Stop Believing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ablespace.io/blog/15-special-education-myths/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "AbleSpace provides IEP tracking software that lets special education teams record goal data, service minutes, and accommodations in one workflow. The platform supports more than ten measurement types for tracking goals and behaviors, converts paper data sheets into digital graphs, and generates audit-ready service minute reports. It also produces Medicaid billing notes from session data and offers AI-assisted drafting of progress notes, worksheets, and IEP goals for teachers, therapists, and paraprofessionals.",
+   "For schools and districts, AbleSpace offers standardized workflows, role-based access, IEP and SIS integrations, and district-wide compliance reporting."
+  ],
+  "quote": {
+   "text": "Track goals, service minutes, and accommodations in one place \u2014 and let AbleSpace automate your progress reports, Medicaid billing, and assessments.",
+   "url": "https://www.ablespace.io/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ablespace.io/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ablespace.io/"
+   ],
+   [
+    "https://www.ablespace.io/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
 }

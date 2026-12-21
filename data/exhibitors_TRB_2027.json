@@ -3,7 +3,7 @@
  "conference": "TRB Annual",
  "found": true,
  "source_url": "https://trb27.myexpoonline.com/exhibitors",
- "source_note": "Read from https://trb27.myexpoonline.com/exhibitors and its offset pages by scripts/sweep_exhibitors.py's sweep(), one page at a time, merged by name: https://trb27.myexpoonline.com/exhibitors: 57; https://trb27.myexpoonline.com/exhibitors?offset=50: 40; https://trb27.myexpoonline.com/exhibitors?offset=100: 55; https://trb27.myexpoonline.com/exhibitors?offset=150: 24; https://trb27.myexpoonline.com/exhibitors?offset=200: 14. 162 name(s). Quality: good (44% carry a corporate marker, 0% name a site section, 3% use the words a site names itself with). Names only.",
+ "source_note": "Read from https://trb27.myexpoonline.com/exhibitors and its offset pages by scripts/sweep_exhibitors.py's sweep(), one page at a time, merged by name: https://trb27.myexpoonline.com/exhibitors: 57; https://trb27.myexpoonline.com/exhibitors?offset=50: 40; https://trb27.myexpoonline.com/exhibitors?offset=100: 55; https://trb27.myexpoonline.com/exhibitors?offset=150: 24; https://trb27.myexpoonline.com/exhibitors?offset=200: 14. 162 name(s). Quality: good (44% carry a corporate marker, 0% name a site section, 3% use the words a site names itself with). Names only. Added 6 name(s) re-swept from https://trb27.myexpoonline.com/exhibitors by scripts/sweep_exhibitors.py on 2026-12-03; 9 a reader had dropped stayed dropped. Added 9 name(s) re-swept from https://trb27.myexpoonline.com/exhibitors by scripts/sweep_exhibitors.py on 2026-12-15; 8 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "AASHTO",
@@ -66,6 +66,18 @@
     "why": "AID: pavement engineering consultancy",
     "by": "agent:reader",
     "on": "2026-10-26"
+   }
+  },
+  {
+   "name": "AI-InfraSolutios",
+   "website": null,
+   "is_govtech": true,
+   "is_govtech_why": "reader: TRB 2027 exhibitor, booth #1025; its own site ai-infrasolutions.com shows the same Eelde, Netherlands address as the TRB listing; it sells AI geodata and asset software (Spatiall Data, Spatiall AI Data, Spatiall Studio) 'voor bedrijven en overheden' and offers 'Infra Asset Management in de publieke ruimte'. Skeptic agrees: a technology product sold to government. Caveat for the card round: Netherlands-based, no US state or local customer shown, and the floor spells the name without the n (AI-InfraSolutions)",
+   "read": {
+    "verdict": "vendor",
+    "why": "TRB 2027 exhibitor, booth #1025; its own site ai-infrasolutions.com shows the same Eelde, Netherlands address as the TRB listing; it sells AI geodata and asset software (Spatiall Data, Spatiall AI Data, Spatiall Studio) 'voor bedrijven en overheden' and offers 'Infra Asset Management in de publieke ruimte'. Skeptic agrees: a technology product sold to government. Caveat for the card round: Netherlands-based, no US state or local customer shown, and the floor spells the name without the n (AI-InfraSolutions)",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
    }
   },
   {
@@ -151,6 +163,19 @@
   {
    "name": "Aquaphalt",
    "website": null
+  },
+  {
+   "name": "ARPA-I",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: US DOT Advanced Research Projects Agency-Infrastructure, a federal body",
+   "read": {
+    "verdict": "agency",
+    "why": "US DOT Advanced Research Projects Agency-Infrastructure, a federal body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: US DOT Advanced Research Projects Agency-Infrastructure, a federal body"
   },
   {
    "name": "ARRB Systems",
@@ -255,6 +280,42 @@
    }
   },
   {
+   "name": "BTS",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: US DOT Bureau of Transportation Statistics, a federal body",
+   "read": {
+    "verdict": "agency",
+    "why": "US DOT Bureau of Transportation Statistics, a federal body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: US DOT Bureau of Transportation Statistics, a federal body"
+  },
+  {
+   "name": "BUYBOARD",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: BuyBoard is a cooperative purchasing programme for governments, not a technology product",
+   "read": {
+    "verdict": "supplier",
+    "why": "BuyBoard is a cooperative purchasing programme for governments, not a technology product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "CargoFish LLC",
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "held by reader and skeptic: TRB 2027 exhibitor, booth #331, New Jersey address; the listing gives no description and no website. cargofish.com (a guess, title 'CargoFish LLC | Move What Matters') shows no text without a script on its home, about or terms page, so what it sells could not be read",
+    "by": "agent:conf-scrub-2026-12-15",
+    "on": "2026-12-15"
+   },
+   "is_govtech": null
+  },
+  {
    "name": "CATT Laboratory",
    "website": null,
    "is_govtech": null,
@@ -278,6 +339,22 @@
    }
   },
   {
+   "name": "Civil Engineering Sciences, a Science Partner Journal",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: academic journal publisher exhibiting at a transportation conference, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "academic journal publisher exhibiting at a transportation conference, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
+  },
+  {
+   "name": "CivilGrid",
+   "website": null
+  },
+  {
    "name": "CM Labs Simulations",
    "website": null,
    "read": {
@@ -299,6 +376,10 @@
     "by": "agent:reader",
     "on": "2026-10-26"
    }
+  },
+  {
+   "name": "Compass IoT",
+   "website": null
   },
   {
    "name": "CONTROLS Inc.",
@@ -357,6 +438,10 @@
    }
   },
   {
+   "name": "DeepWalk",
+   "website": null
+  },
+  {
    "name": "DENSO Products and Services Americas, Inc",
    "website": null,
    "read": {
@@ -374,6 +459,19 @@
   {
    "name": "Design-Build Institute of America",
    "website": null
+  },
+  {
+   "name": "District Department of Transportation",
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: District of Columbia Department of Transportation, a city government agency",
+   "read": {
+    "verdict": "agency",
+    "why": "District of Columbia Department of Transportation, a city government agency",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: District of Columbia Department of Transportation, a city government agency"
   },
   {
    "name": "Drivewyze, Inc.",
@@ -1322,6 +1420,6 @@
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 24,
+ "read_dropped": 29,
  "quality_was": "good"
 }

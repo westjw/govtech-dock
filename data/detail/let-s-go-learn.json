@@ -9,5 +9,45 @@
    "kind_rule": null,
    "url": "https://www.letsgolearn.com/resources/special-education-topics/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Let's Go Learn provides online diagnostic assessments in math and reading for K-12 students, including those with Individualized Education Programs and in Special Education. The math assessment suite includes ADAM, an adaptive assessment, along with DOMA, DOMA Pre-Algebra, and DOMA Algebra for diagnosing specific skill gaps. The reading suite includes DORA along with DORA Phonemic Awareness, DORA Spanish/EDELL, and a DORA Dyslexia Screener, paired with personalized math and ELA instruction through LGL Math Edge and LGL ELA Edge.",
+   "The company also offers a Behavior Intervention System with a mobile technology component called BEAM for collecting behavior data in schools. These tools are built to support present-level diagnostics, progress monitoring, and IEP goal writing for students with IEPs or in MTSS and RTI programs. Buyers include K-12 schools and districts, homeschool families, and tutors or afterschool and extended school year programs."
+  ],
+  "quote": {
+   "text": "K-12 learning acceleration for intervention and special education.",
+   "url": "https://www.letsgolearn.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.letsgolearn.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.letsgolearn.com/company/case-endorsement/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.letsgolearn.com/solutions/behavior-intervention/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.letsgolearn.com/solutions/diagnostic-assessments/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.letsgolearn.com/"
+   ],
+   [
+    "https://www.letsgolearn.com/solutions/behavior-intervention/",
+    "https://www.letsgolearn.com/company/case-endorsement/",
+    "https://www.letsgolearn.com/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

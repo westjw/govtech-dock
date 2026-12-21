@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Group Chats in Elementary School: What Parents Should Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/group-chats-elementary-school/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "index-text",
+   "first_seen": "2026-12-16",
+   "headline": "My Kid Wants a Phone for the Holidays. How Do I Decide?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/is-my-child-ready-phone-holidays/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Thinking About Nex Playground? Here\u2019s What Parents Should Know First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/nex-playground-parents-guide/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Sharenting Over the Holidays: What to Share and What to Keep in the Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/child-privacy-holiday-season/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "How Scammers Target Teens During Holiday Shopping Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/holiday-shopping-scams-teens/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "My Teen Wants Instagram. What Should I Know Before Saying Yes?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/is-instagram-safe-for-teens/"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "index-text",
+   "first_seen": "2026-11-27",
+   "headline": "What Is Bark Sync? A Guide for Parents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/what-is-the-bark-sync/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bark.us/blog/youtube-kids-isnt-foolproof/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "How to Start Talking to Your Preschooler About Online Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/online-safety-for-preschoolers/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "Safer Music Devices for Kids: A Roundup of Our Top Choices",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/safer-music-devices/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "The Big Tech Lawsuits Parents Should Know About",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/big-tech-lawsuits/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "How Do I Know My Kid Is Ready To Trick-or-Treat Without Me?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/what-age-can-kids-trick-or-treat-alone/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-20",
-   "headline": "Bullying in Online Games: Voice Chat, Trash Talk, and When It Crosses a Line",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/bullying-in-video-games/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-16",
-   "headline": "iOS 27: A Parent\u2019s Guide to New Features",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/ios-27/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "Is TikTok Actually Dangerous for My Kid?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/is-tiktok-dangerous/"
   }
  ],
  "profile": {

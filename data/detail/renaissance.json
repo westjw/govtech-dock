@@ -1,0 +1,152 @@
+{
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Improving comprehension for multilingual learners: Making learning more accessible",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/improving-comprehension-for-multilingual-learners-making-learning-more-accessible/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Strengthening reading comprehension in middle and high school: The next chapter in literacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/strengthening-reading-comprehension-in-middle-and-high-school/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How shorter assessments deliver reliable results for schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/how-shorter-assessments-deliver-reliable-results-for-schools/"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Reading fluency strategies to improve student literacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/reading-fluency-strategies-to-improve-student-literacy/"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Why reading for pleasure is one of education\u2019s greatest untapped opportunities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/why-reading-for-pleasure-is-one-of-educations-greatest-untapped-opportunities/"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Future of dyslexia screening: 4 key takeaways for educators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/future-of-dyslexia-screening-4-key-takeaways-for-educators/"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "How AI should increase instructional alignment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/how-ai-should-increase-instructional-alignment/"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Beyond engagement: Why literacy must be about more than test scores",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/beyond-engagement-why-literacy-must-be-about-more-than-test-scores/"
+  },
+  {
+   "date": "2026-08-07",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Authentic books for students: Celebrating 40 years of Accelerated Reader",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/authentic-books-for-students-celebrating-40-years-of-accelerated-reader/"
+  },
+  {
+   "date": "2026-07-28",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "5 key points for educators about curriculum-based measurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/5-key-points-for-educators-about-curriculum-based-measurement/"
+  },
+  {
+   "date": "2026-07-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "The top proven reading comprehension strategies for educators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/the-top-proven-reading-comprehension-strategies-for-educators/"
+  },
+  {
+   "date": "2026-07-08",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AI for schools: How human-centered tools increase instructional impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.renaissance.com/blog/ai-for-schools-how-human-centered-tools-increase-instructional-impact/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Renaissance provides assessment and instruction software for pre-K through grade 12 schools, including Star Assessments, FastBridge, DnA, SchoolCity, and other tools covering reading, math, early literacy, and social-emotional behavior. The DnA product lets educators build standards-based assessments using a large item bank spanning ELA, math, science, and history, with reporting meant to guide classroom and district decisions. FastBridge combines curriculum-based measures and computer-adaptive tests to screen and monitor progress in reading, math, and social-emotional behavior within a multi-tier support framework.",
+   "These tools connect to the curricula schools already use and integrate with student information systems and learning management systems common in schools."
+  ],
+  "quote": {
+   "text": "DnA empowers educators to build standards-based assessments and transform classroom results into actionable insights that strengthen formative practices and guide instruction and district decisions.",
+   "url": "https://www.renaissance.com/products/assessment/dna/"
+  },
+  "sources": [
+   {
+    "url": "https://www.renaissance.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/dna/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.renaissance.com/products/assessment/",
+    "https://www.renaissance.com/products/assessment/dna/",
+    "https://www.renaissance.com/products/assessment/fastbridge/"
+   ],
+   [
+    "https://www.renaissance.com/products/assessment/dna/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

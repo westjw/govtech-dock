@@ -1,4 +1,15 @@
 {
+ "news": [
+  {
+   "date": "2026-12-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Stagecoach Renews Optibus, Brings Performance Suite into Agreement",
+   "kind": "contract",
+   "kind_rule": "Renews Optibus, Brings Performance Suite into Agreement",
+   "url": "https://blog.optibus.com/stagecoach-renews-optibus-brings-performance-suite-into-agreement"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Optibus sells an end-to-end, AI-powered platform for planning and operating more equitable, sustainable, and efficient public transportation. The site groups its buyers into authorities and cities, operators, shuttles, and consultancies.",

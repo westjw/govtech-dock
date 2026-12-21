@@ -76,10 +76,16 @@ THE RESULTS FILE (the wiring door reads exactly this):
          another type only for a company named with --only --include-wired),
      "pages": [{"asked", "final", "same_site", "status", "note"}],
          status: read | robots | blocked | error | left-site
+         and, on a page of THEIR OWN that reads as a careers page, "careers":
+         true (absorb; file_careers_pages.py files it when no board is behind
+         it). The key is absent from every other row.
      "candidates": [{"type", "ref", "element", "saw", "times", "page", "hop"}],
          element: href | iframe | script | text | request | frame | redirect
      "off_site":   [the same shape, seen on a page that is not their own site],
      "elsewhere":  [{"vendor", "saw", "page", "element", "times"}],
+         a clearcompany-legacy row also "note" (what came back when it was
+         asked where ClearCompany sends it, or why it was not asked) and,
+         where that was a failure of the day, "on_the_day": true
      "left_site":  [{"from", "to_host"}],
      "job_like_links": int or null, "says_no_openings": bool,
      "error": str or null}}}
@@ -93,6 +99,15 @@ asks no board, so whoever verifies the ref may find a page wrote it wrong.
 address whose answer pointed at the board, and `saw` is where it pointed.
 For an off_site row it is the address the reference was really seen on: the
 other site's page, or the other site's address that did the redirecting.
+
+A POSTING IS NOT A BOARD (owner, 2026-11-23). A link to ONE job on Paylocity
+(recruiting.paylocity.com/recruiting/jobs/Details/<id>...) names no board -
+its address's tenant segment is not the board's (PlayMetrics' postings say
+EMINOR-INC) - so it is a candidate of type `paylocity-posting`, its ref the
+posting's own address, one row per posting a page links (a careers page
+linking twelve postings gives twelve, so the door can try another when one
+has closed). No fetcher takes that type: the wiring door asks the posting's
+page which board it names, and that is the find. Nothing here asks it.
 
 `generated` is when the OLDEST record in the file was read. A run that picks
 a file up again keeps the first run's stamp, so nothing in the file is older
@@ -117,12 +132,15 @@ a platform it does read that name no board (gusto-posting, paylocity-other,
 adp-other, workday-no-site, workday-myworkdaysite, greenhouse-shortlink) or
 that sit where its reader does not ask (greenhouse-eu, lever-eu); where a
 company posts instead (linkedin, indeed ...); and `other:<site>` for a job
-frame or a careers link that leaves for a host nothing here knows.
+frame or a careers link that leaves for a host nothing here knows. A
+Paylocity Apply address whose posting id their own site also links as a
+posting is that posting's own form, and in no row (posting_forms).
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import collections
 import datetime as dt
 import hashlib
@@ -143,6 +161,7 @@ import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ats            # noqa: E402
+import careers_rules  # noqa: E402
 import discover_ats   # noqa: E402
 import find_boards    # noqa: E402
 import privacy        # noqa: E402
@@ -177,143 +196,25 @@ RENDER_AT_ONCE = 2
 
 # ------------------------------------------------------------- whose page
 
-def _host(url: str) -> str:
-    u = url or ""
-    try:
-        h = urllib.parse.urlparse(u if "//" in u else "https://" + u).netloc
-    except ValueError:              # "http://[not-an-address": a page can write anything
-        return ""
-    return h.lower().split(":")[0].removeprefix("www.")
+# THE GROUND A WEBSITE NAMES, AND WHOSE PAGE AN ADDRESS IS, LIVE IN
+# careers_rules (moved 2026-11-29: discovery asked only "the same registered
+# domain" and filed a parent's careers page for a product line whose website
+# is a page inside the parent's site; the two finders now share one definition
+# and cannot disagree). Kept here under their old names: Whose, site_index and
+# the walk below read them as they always did.
+_host = careers_rules._host
+own_site = careers_rules.own_site
+_site_of = careers_rules.registered
+_locale = careers_rules._locale
+_bare = careers_rules._bare
+_segments = careers_rules._segments
+Ground = careers_rules.Ground
+ground = careers_rules.ground
+_within = careers_rules._within
+_LOCALE_ONLY = careers_rules._LOCALE_ONLY       # (a Rippling board's locale reads below)
 
 
-def own_site(page: str, website: str) -> bool:
-    """The page's host is the website's host, or one sits under the other
-    (careers.acme.com and acme.com).
-
-    THE SAME RULE AS page_belt._same_site, word for word, and selftest holds
-    the two together. It is written out here because page_belt imports the
-    whole admin server, and a finder that runs on a bare CI machine should
-    not need the admin to know what a host is.
-
-    IT IS THE FIRST HALF OF WHOSE PAGE AN ADDRESS IS, AND NOT ENOUGH ALONE.
-    It decides which links the walk may follow and which addresses it may
-    ask. Whether what a page says is the COMPANY'S pointer is `Whose.of`.
-    """
-    a, b = _host(page), _host(website)
-    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
-
-
-# A locale in an address is not a part of a site: acme.com/en-us is acme.com,
-# and so is us.acme.com. THE LIST IS SHORT ON PURPOSE. A word left off it
-# costs a company whose site lives under /fi its automatic answer (its
-# careers page files under off_site, and a person looks). A word wrongly on
-# it turns a product line's path into "the whole host" and hands that
-# product the parent's board, which is the mistake this section exists to
-# stop. "it" is Italian and it is also somebody's IT division: not here.
-_LOCALE_WORDS = frozenset({"en", "us", "uk", "gb", "ca", "au", "de", "fr", "es", "eu",
-                           "usa", "eng", "intl", "global"})
-# "en-US", "fr_ca": the one shape that is a locale whatever its letters.
-_LOCALE_ONLY = re.compile(r"^[a-z]{2}[-_][a-z]{2}$", re.I)
-# The page a site's front door answers at is not a part of the site either.
-_FRONT_DOOR = frozenset({"home", "index", "default", "main", "welcome"})
-_FILE_NAME = re.compile(r"\.[a-z0-9]{2,5}$", re.I)
-_TWO_PART_TLD = {"co", "com", "org", "net", "gov", "ac", "edu"}
-
-
-def _site_of(host: str) -> str:
-    """acme.co.uk from careers.acme.co.uk. By rule of thumb, not by the public
-    suffix list: near enough to name a platform in a tally, to say which
-    label of a host could be a locale, and to keep two records of one site
-    on one machine."""
-    labels = host.lower().split(".")
-    n = 3 if (len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _TWO_PART_TLD) else 2
-    return ".".join(labels[-n:])
-
-
-def _locale(word: str) -> bool:
-    w = word.lower()
-    if w in _LOCALE_WORDS or _LOCALE_ONLY.match(w):
-        return True
-    a, sep, b = w.replace("_", "-").partition("-")
-    return bool(sep) and a in _LOCALE_WORDS and b in _LOCALE_WORDS      # usa_en
-
-
-def _bare(host: str) -> str:
-    """A host with a locale label in front taken off: us.acme.com is acme.com."""
-    labels = host.split(".")
-    floor = len(_site_of(host).split("."))
-    while len(labels) > floor and _locale(labels[0]):
-        labels.pop(0)
-    return ".".join(labels)
-
-
-def _segments(url: str) -> list[str]:
-    """An address's path, lower case, with any locale in front of it taken
-    off: /us/en/surveillance/x is surveillance, x."""
-    try:
-        path = urllib.parse.urlsplit(url if "//" in url else "https://" + url).path
-    except ValueError:
-        return []
-    segs = [s for s in path.lower().split("/") if s]
-    while segs and _locale(segs[0]):
-        segs.pop(0)
-    return segs
-
-
-class Ground(typing.NamedTuple):
-    """The part of the web a website on file names: a host and, when the
-    website is a page inside a larger site, the path it lives under ("" is
-    the whole host)."""
-    host: str
-    base: str
-
-
-def ground(website: str) -> "Ground | None":
-    """What a website on file claims, and no more than it claims.
-
-      www.faac.com/milo/            faac.com, under /milo only
-      security.gallagher.com        that host, and not gallagher.com above it
-      www.sage.com/en-us/           all of sage.com: a locale is not a part
-      lexisnexis.com/en-us/x.page   all of lexisnexis.com: a file in the root
-    """
-    host = _host(website or "")
-    if not host:
-        return None
-    segs = _segments(website)
-    if segs and _FILE_NAME.search(segs[-1]):
-        segs.pop()
-    if segs and segs[-1] in _FRONT_DOOR:
-        segs.pop()
-    return Ground(_bare(host), "/" + "/".join(segs) if segs else "")
-
-
-def _within(page: str, g: Ground) -> bool:
-    """Is this address in that part of the web: on the host or under it, and
-    under the path when there is one."""
-    h = _bare(_host(page))
-    if not h or not (h == g.host or h.endswith("." + g.host)):
-        return False
-    if not g.base:
-        return True
-    rel = "/" + "/".join(_segments(page))
-    return h == g.host and (rel == g.base or rel.startswith(g.base + "/"))
-
-
-def site_index(companies: list) -> dict:
-    """Every website on file by host: {host: [(Ground, company id), ...]}.
-
-    FROM EVERY RECORD, wired or not and in scope or not. A record that
-    already reads its own board still owns its site, and the product line on
-    file inside that site must not be handed the board it already holds.
-    """
-    out: dict = {}
-    for c in companies:
-        if not isinstance(c, dict) or not c.get("id"):
-            continue
-        g = ground(str(c.get("website") or "").strip())
-        if g:
-            out.setdefault(g.host, []).append((g, c["id"]))
-    return out
+site_index = careers_rules.site_index
 
 
 class Whose:
@@ -374,24 +275,13 @@ class Whose:
                                 f"site the website on file names")
             return "part", (f"on {h}, and the website on file ({_host(self.site)}) is "
                             f"only a part of that site")
-        mine = (me.host.count("."), me.base.count("/"))
-        better, equal = [], []
-        labels = _bare(h).split(".")
-        for i in range(max(1, len(labels) - 1)):
-            for g, cid in self.on_file.get(".".join(labels[i:]), ()):
-                if cid == self.id or not _within(url, g):
-                    continue
-                theirs = (g.host.count("."), g.base.count("/"))
-                if theirs > mine:
-                    better.append(cid)
-                elif theirs == mine:
-                    equal.append(cid)
+        better, equal = careers_rules.claimants(url, me, self.id, self.on_file)
         if better:
             return "part", (f"inside the part of this site that is on file as another "
-                            f"record's website ({', '.join(sorted(set(better))[:3])})")
+                            f"record's website ({', '.join(better[:3])})")
         if equal:
             return "shared", (f"this website is also on file for "
-                              f"{', '.join(sorted(set(equal))[:3])}, and a site cannot say "
+                              f"{', '.join(equal[:3])}, and a site cannot say "
                               f"which record a board belongs to")
         return "own", ""
 
@@ -438,7 +328,13 @@ HINTS = {
     "pinpoint": ("pinpointhq.com",),
     "zohorecruit": ("zohorecruit.",),
     "comeet": ("comeet.",),
+    "trakstar": ("trakstar.com", "recruiterbox.com"),
     "jobvite": ("jobvite.com",),
+    "jobvitefeed": ("jobvite.com",),
+    "trinethire": ("trinethire.com",),
+    "jobscore": ("jobscore.com",),
+    "clearcompany": ("clearcompany.com",),
+    "eightfold": ("eightfold.ai",),
 }
 # Jibe (iCIMS Talent Cloud) lives on the company's own careers host and its
 # address names nobody. What gives it away is the script host its pages load.
@@ -454,8 +350,12 @@ JIBE_MARK = "jibecdn.com"
 # 2026-11-18, api.lever.co answered nine postings for "Wayground", the
 # spelling on file and on that company's page, and HTTP 404 for "wayground":
 # the lowered ref would have lost a board the page named correctly. Two of
-# the 33 Lever boards on file are spelt with a capital.
-LOWERED = {"recruitee", "breezy", "bamboohr", "jazzhr", "icims", "pinpoint"}
+# the 33 Lever boards on file are spelt with a capital. SO DOES JOBSCORE, in
+# the path its slug sits in: asked on 2026-11-24, /jobs/Finalsite/feed.atom
+# answered 404 and /jobs/finalsite/feed.atom is the board - so a JobScore
+# slug is kept as spelled (it was lowered here at first; blind review of
+# 2026-11-24).
+LOWERED = {"recruitee", "breezy", "bamboohr", "jazzhr", "icims", "pinpoint", "trakstar"}
 
 # The vendor's own furniture, never a customer. Three tables' worth, joined
 # rather than copied, plus what turned up here: Workable's /j/ short links,
@@ -530,13 +430,112 @@ def _paylocity(m):
     return (f"{ref}/{tail}" if tail else ref), ident
 
 
+_ADP_NESTED = re.compile(r"\?|://")
+_ADP_OWN_KEYS = re.compile(r"(?:^|[?&])(?:cid|ccid|lang|locale|sid)=", re.I)
+# what ends a sentence an address is written in: no cid, ccId, language or
+# sid ends in one ('... &lang=en_CA.' in prose)
+_ADP_TRAIL = ".,;:!?)]}"
+
+
+def _adp_query(address: str) -> dict | None:
+    """{key lowered: [each value]} of an ADP address's query, read as ADP's
+    own app reads it: split at '&' and at the first '=', each value
+    percent-decoded and a '+' left a '+' (a base64 sid carries them) - or
+    None for an address whose query cannot be told from another's.
+
+    ITS OWN QUERY ONLY (reader review, 2026-11-28): an address carried inside
+    the query ('...?cid=C&returnUrl=<ADP address>?cid=C2%26ccId=...%26
+    lang=fr_CA', once soften has undone the %26) lent the first cid the
+    second's career centre and language. The query ends where another
+    address begins (a second '?', or '://'), and where what follows names a
+    cid, a ccId, a language, a locale or a sid of its own, which address
+    they belong to is not known: None, counted as adp-other, never a board
+    read in a career centre or a language its own link did not name. And a
+    sentence's last mark after the address ('...&lang=en_CA.') is not part
+    of its last value."""
+    query = address.rstrip(_ADP_TRAIL).split("?", 1)[1] if "?" in address else ""
+    query = query.split("#", 1)[0]
+    nested = _ADP_NESTED.search(query)
+    if nested:
+        if _ADP_OWN_KEYS.search(query[nested.start():]):
+            return None
+        query = query[:nested.start()]
+    out: dict = {}
+    for part in query.split("&"):
+        if part:
+            k, _, v = part.partition("=")
+            out.setdefault(k.strip().lower(), []).append(urllib.parse.unquote(v).strip())
+    return out
+
+
+def _adp_board(cid: str, q: dict, api: bool):
+    """(ref, key) for career centre `cid` as the address `q` names it, or None.
+
+    THE REF KEEPS THE CAREER CENTRE AND ITS LANGUAGE (ats.fetch_adp, THE REF;
+    2026-11-27): a ref that lost its ccId read 120Water's 3 postings of 6, and
+    one that lost its language read Userful's board as empty. The ccId is
+    the link's own (an empty one is ADP's default); the language is what
+    ADP reads it from - a careers page link's `lang` (ADP's app takes the
+    language from the address's lang), and on an address of the API itself
+    its `locale`, which decides the list (measured 2026-11-27 on Userful:
+    lang=en_US&locale=en_CA listed its 2 postings, lang=en_CA&locale=en_US
+    none), else its `lang`. A ccId or a language in another shape, or two
+    of either, is not read as a board: the default is never put in place of
+    one the link named. Written as ats.adp_canonical writes it ("cid" for
+    the default career centre in en_US), so every ref found before reads
+    the same. The key is the career centre in its language: two of one
+    client's career centres on one page are two boards, and one career
+    centre linked in two languages is two spellings of one board
+    (board_proposals.board_key), which the wiring door holds for a person
+    rather than read in whichever language a page used more."""
+    ccs = [v for v in q.get("ccid", []) if v]
+    if len(set(ccs)) > 1 or any(not ats.ADP_CC_RX.fullmatch(v) for v in ccs):
+        return None
+    cc = ccs[0] if ccs else ats.ADP_CCID
+    said = [v for v in (q.get("locale", []) if api and q.get("locale") else q.get("lang", [])) if v]
+    # (A LANGUAGE IN ANOTHER SHAPE - 'en_us', 'en-US' - IS HELD, NOT READ AS
+    # en_US: ADP's own app opens a link whose lang is none of its own in the
+    # client's default locale, which only a request states, and en_US in its
+    # place is how Userful's board read as empty - a false zero, published
+    # as nothing open. Held, the address is counted as adp-other; reader
+    # review, 2026-11-28.)
+    if len(set(said)) > 1 or any(not ats.ADP_LANG_RX.fullmatch(v) for v in said):
+        return None
+    lang = said[0] if said else ats.ADP_LANG
+    return ats.adp_canonical(cid, cc, lang), f"{cid}|{cc}|{lang}"
+
+
 def _adp(m):
-    # THE cid IS THE REF, with "|<ccId>" only when the link names a career
-    # centre other than ADP's default (ats.fetch_adp reads both forms).
-    cid = m.group(1).lower()
-    cc = re.search(r"\bccId=([0-9]+_[0-9]+)", m.group(0), re.I)
-    cc = cc.group(1) if cc else ""
-    return (f"{cid}|{cc}" if cc and cc != ats.ADP_CCID else cid), cid
+    # THE cid IS THE REF, with the career centre and the language the link
+    # names after it (_adp_board).
+    q = _adp_query(m.group(0))
+    return _adp_board(m.group(1).lower(), q, "job-requisitions" in m.group(0)) if q is not None else None
+
+
+def _adp_sid(m):
+    # A CAREER CENTRE LINKED BY ITS sid (2026-11-27): recruitment.html?cid=1&
+    # sid=<base64>. ADP's app reads such a link's client as
+    # atob(decodeURIComponent(sid)), and sends sid to its API only where cid
+    # is "1". The sid is decoded here, and only a GUID - a cid - is a board:
+    # a sid that does not decode, or decodes to anything else, is not (and
+    # the address is then counted as adp-other). Seen on no careers page yet;
+    # asked of ADP on 2026-11-27, cid=1 with sid=<base64 of a known cid> and
+    # no other client parameter answered 404, so that a published sid
+    # decodes to its board's cid is not measured either - a decoded GUID
+    # that is no cid answers 404 when read, an error, never a board with
+    # nothing open.
+    q = _adp_query(m.group(0))
+    sids = [v for v in q.get("sid", []) if v] if q is not None else []
+    if q is None or q.get("cid") != ["1"] or len(set(sids)) != 1:
+        return None
+    raw = sids[0]
+    try:
+        cid = base64.b64decode(raw + "=" * (-len(raw) % 4), validate=True).decode("ascii").strip().lower()
+    except (ValueError, UnicodeDecodeError):
+        return None
+    if not ats.ADP_CID_RX.fullmatch(cid):
+        return None
+    return _adp_board(cid, q, "job-requisitions" in m.group(0))
 
 
 def _gusto(m):
@@ -634,6 +633,103 @@ def _comeet_hosted(m):
     return f"https://www.comeet.com/jobs/{slug}/{uid}", uid.lower()
 
 
+def _jobvite_account(m):
+    # the company id, exactly as the page wrote it: ids mind case (q6NaVfwI),
+    # and one that is not in Jobvite's shape is no account this reads
+    account = m.group(1)
+    return (account, account) if ats.JOBVITE_ACCOUNT.fullmatch(account) else None
+
+
+def _trinethire_board(m):
+    # '<number>-<slug>' as the page wrote it, or the number alone (which
+    # answers as the board itself: /companies/5502/jobs/embed, 2026-11-24) -
+    # and '<number>-', a slug left empty, is the number alone too, as
+    # ats.trinethire_ref reads it (it was filed trinethire-other, naming no
+    # board: blind review 13's verifier, 2026-11-24). Keyed on the NUMBER,
+    # which alone selects the board - one board is written 5502-fraudscope
+    # and 5502-codoxo - with any leading zero off
+    number, slug = m.group(1), m.group(2)
+    return (f"{number}-{slug}" if slug else number), number.lstrip("0") or "0"
+
+
+def _jobscore_loader(m):
+    # JobScore's script loader builds its address at run time -
+    # '//careers.jobscore.com/jobs/' + c + '/widget.js' - and hands it the
+    # slug as its LAST argument, })(document, 'script', '<slug>') (ImageTrend's
+    # careers page, 2026-11-23): the slug is that argument, read only from the
+    # call that closes the loader's OWN function - a function(d, s, c) whose
+    # third parameter the address is built from, and the first call after
+    # the address closed '})(', '}(' or '}' and no other function (no
+    # 'function', no '=>') between them (blind review of 2026-11-24: matched
+    # from the address to the first '})(' after it, a loader closed
+    # '}(document, ...))' took Facebook's 'facebook-jssdk' from the snippet
+    # after it, or a second account's slug, which made two accounts one).
+    # Spelled as the page spells it - JobScore minds the case (LOWERED) - and
+    # never JobScore's own name or its furniture.
+    slug = m.group("slug")
+    low = slug.lower()
+    return None if _furniture(low) or low == "jobscore" else (slug, low)
+def _clearcompany_site(m):
+    # the hosted site's slug as the page wrote it, keyed lower-cased; never
+    # 'internal', which robots.txt closes and which is no employer's site; and
+    # never an address of ONE BRAND's view of a site (clearcompany_one_brand):
+    # that is clearcompany-brand, a doubt (ELSEWHERE)
+    slug = m.group(1)
+    if slug.lower() in ats._CC_CLOSED or clearcompany_one_brand(
+            _whole_address(m.string, m.start(), m.end()) or m.string[m.start():m.start() + 2000]):
+        return None
+    return slug, slug.lower()
+
+
+def _eightfold_shared(m):
+    # the group an address on the shared host names (?domain=), lower-cased
+    # as a domain is: ref and key the careers page with that group, which
+    # the identity probe asks and holds to it (a group the host does not
+    # know answers as another tenant's, and is refused there: asked
+    # eightfold.ai, app.eightfold.ai answered as volkscience.com). THE FIRST
+    # domain= OF THE ADDRESS, AND ALL OF IT (blind review of the identity,
+    # 2026-11-27): the pattern stops at the first, as a server reading the
+    # query does, and takes its value up to the next &, ;, #, quote, space or
+    # tag mark; a value that is not a whole group - 'acme_gov.example',
+    # 'acme%2Egov.example', one running into a bracket - names no board
+    # here (the finder files the address as eightfold-tenant, a doubt),
+    # never the group its first letters would read as
+    group = m.group(1).lower()
+    group = group[:-1] if group.endswith(".") else group      # a sentence's full stop
+    if not _EF_SHARED_GROUP.fullmatch(group):
+        return None
+    ref = f"https://{ats.EIGHTFOLD_SHARED_HOST}/careers?domain={group}"
+    try:
+        ats.eightfold_ref(ref)
+    except ats.AtsError:
+        return None
+    return ref, ref
+
+
+_EF_SHARED_GROUP = re.compile(r"[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?")
+
+
+# A hosted-site address's query asking for one brand (?brand=, &brand=): the
+# site's own widget turns every key of FilterTypeEnum in the page's query into
+# a filter on the list it draws, brand among them, whether or not the site
+# shows a brand menu (its code, measured 2026-11-23)
+_CC_BRAND_QUERY = r"\?(?:[^#\s\"'<>]{0,800}?[&;])?brand="
+_CC_BRAND = re.compile(_CC_BRAND_QUERY, re.I)
+
+
+def clearcompany_one_brand(address) -> bool:
+    """Does this hosted-site address ask for ONE BRAND's view of its site? A
+    company's page linking apply.clearcompany.com/<slug>?brand=<id> points at
+    the part of a site that is theirs, and the site may carry its sister
+    brands' postings too - no row names its brand, and its settings list the
+    brands only where the site shows a brand menu - so it is never a board
+    here, read whole under their name: it is clearcompany-brand, a doubt the
+    door holds for the owner (blind review of the identity, 2026-11-24)."""
+    s = soften(address) if isinstance(address, str) else ""
+    q = s.find("?")
+    return q >= 0 and bool(_CC_BRAND.match(s, q))
+
+
 def _here(kind, pattern, make=None):
     return _Pat(kind, re.compile(pattern, re.I), make or _slug(kind), "find_site_boards")
 
@@ -642,8 +738,10 @@ def _here(kind, pattern, make=None):
 # NOT borrowed, and why: workday (skips only en-US, and has no form for the
 # API address a rendered page calls), rippling (reads "embed" as the board in
 # ats.rippling.com/embed/<board>/jobs), paylocity (no scheme, and no /List/
-# shape), oracle (ats.fetch_oracle reads site CX_1 only, so a tenant with a
-# named site cannot be read: filed under "elsewhere" until it can).
+# shape), oracle (its ref is "<host>|<site number>", ats.oracle_ref, and a
+# site number is never read out of an address - a tenant can link its site by
+# a name - so the host alone is no board: filed under "elsewhere" until the
+# finder reads the number off a page's own <base>, data-sitenumber).
 _FROM_MARKERS = {"ashby", "greenhouse", "lever", "smartrecruiters", "workable",
                  "recruitee", "breezy", "bamboohr", "jazzhr", "icims"}
 
@@ -684,10 +782,14 @@ BOARDS: list[_Pat] = (
         _here("jazzhr", r"app\.jazz\.co/widgets/basic/create/([a-z0-9-]{2,60})"),
         _here("paylocity", rf"recruiting\.paylocity\.com/recruiting/jobs/(All|List)/"
                            rf"({UUID}|\d{{1,9}})(?:/([A-Za-z0-9_.-]+))?", _paylocity),
-        # ADP: the careers page a person opens, and the API that page calls.
+        # ADP: the careers page a person opens, and the API that page calls;
+        # and the same page linked by the client's sid with cid=1 (_adp_sid)
         _here("adp", r"workforcenow\.adp\.com/mascsr/default/(?:mdf/recruitment/recruitment\.html"
                      r"|careercenter/public/events/staffing/v1/job-requisitions)"
                      rf"\?[^\s\"'<>]*?\bcid=({UUID})[^\s\"'<>]*", _adp),
+        _here("adp", r"workforcenow\.adp\.com/mascsr/default/(?:mdf/recruitment/recruitment\.html"
+                     r"|careercenter/public/events/staffing/v1/job-requisitions)"
+                     r"\?[^\s\"'<>]*?\bcid=1(?![0-9A-Za-z_-])[^\s\"'<>]*", _adp_sid),
         _here("gusto", rf"jobs\.gusto\.com/boards/([a-z0-9][a-z0-9-]*-{UUID})", _gusto),
         _here("gem", r"jobs\.gem\.com/([a-z0-9][a-z0-9._-]{0,80})"),
         _here("hirebridge", r"(?<![a-z0-9-])(?:recruit|hbapi|alerts)\.hirebridge\.com/"
@@ -698,6 +800,20 @@ BOARDS: list[_Pat] = (
                             r"\.teamtailor\.com(?![a-z0-9-])", _teamtailor_hosted),
         _here("pinpoint", r"(?<![a-z0-9.-])([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
                           r"\.pinpointhq\.com(?![a-z0-9-])"),
+        # A TRAKSTAR HIRE BOARD, by its tenant's slug (lower case: a host is, and
+        # the feed's path ignores case - LOWERED) in any address of its own:
+        # <slug>.hire.trakstar.com (the board's home, a posting with its
+        # ?source= or ?apply=, the feed), the old name's <slug>.recruiterbox.com
+        # (which sends a browser on to the tenant's own), and the feed's own
+        # channel link, recruiterbox.com/jobfeeds/<slug>. The host's end is
+        # pinned: .com followed by another label (trakstar.com.evil.example) is
+        # no Trakstar. Trakstar's own labels (www, help, blog, support...) are
+        # the shared furniture, never a tenant, and every other address of
+        # Trakstar's is trakstar-other
+        _here("trakstar", r"(?<![a-z0-9.-])([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
+                          r"\.(?:hire\.trakstar|recruiterbox)\.com(?![a-z0-9-])(?!\.[a-z0-9])"),
+        _here("trakstar", r"(?<![a-z0-9.-])(?:www\.)?recruiterbox\.com/jobfeeds/"
+                          r"([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?![a-z0-9_-])"),
         _here("zohorecruit", r"(?<![a-z0-9.-])https?://([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
                              r"\.zohorecruit\.(?:com|eu|in))/jobs/([A-Za-z0-9_-]{1,80})"
                              r"(?![A-Za-z0-9_-])", _zoho_link),
@@ -713,7 +829,186 @@ BOARDS: list[_Pat] = (
         # __assets__ (the first character cannot be an underscore)
         _here("jobvite", r"(?<![a-z0-9.-])jobs\.jobvite\.com/([A-Za-z0-9][A-Za-z0-9_-]{0,80})"
                          r"(?![A-Za-z0-9_-])"),
+        # A JOBVITE ACCOUNT NAMED BY ITS COMPANY ID on app.jobvite.com: the
+        # widget's script and its frame (ci=), a talent network link, or a
+        # CompanyJobs page (c=) - Tyler Technologies' careers pages, seen
+        # 2026-11-23. Its board is the account's XML feed
+        # (ats.fetch_jobvitefeed). Where their site names a jobs.jobvite.com
+        # career site, that stays the board and these are jobvite-tenant, as
+        # they were before the feed had a reader (jobvite_account_forms,
+        # jobvite_account_board). hire.jobvite.com is left a tenant form: no
+        # site measured here names an account there.
+        _here("jobvitefeed", r"(?<![a-z0-9.-])app\.jobvite\.com/(?:CompanyJobs/(?:Careers|Job|Xml)\.aspx"
+                             r"|TalentNetwork/[^\s\"'<>?#]{0,200}|__assets__/scripts/[^\s\"'<>?#]{0,200})"
+                             r"\?(?:[^\s\"'<>#]{0,300}?[&;])?ci?=([A-Za-z0-9]{8})(?![A-Za-z0-9])",
+              _jobvite_account),
+        # A TRINET HIRE BOARD, by its company number on app.trinethire.com and
+        # in any form - the list a careers page frames (/jobs/embed: Codoxo's
+        # and SoundThinking's iframes), the career page (/jobs), a posting
+        # (/jobs/<job id>-<slug>) - and only there: the host whole and the
+        # number's own path segment whole (ats.fetch_trinethire reads its
+        # /jobs/embed, whatever form it was found in), its slug left empty
+        # too (/companies/<n>-/jobs)
+        _here("trinethire", r"(?<![a-z0-9.-])app\.trinethire\.com/companies/([0-9]{1,12})"
+                            r"(?:-([a-z0-9-]{0,200}))?(?![a-z0-9-])", _trinethire_board),
+        # A JOBSCORE BOARD, by its account's slug, in the three forms a
+        # company's own page names it in (2026-11-23): a link to the hosted
+        # board, its feed or a posting, under /careers/ or /jobs/ on careers.,
+        # www., hire. or widgets.jobscore.com or the bare domain (the loader's
+        # fallback link is one); the widget's iframe, widgets.jobscore.com/
+        # jobs/<slug>/widget_iframe (Finalsite's), and any other page of the
+        # widget's that names an account the same way (its widget.js among
+        # them: blind review of 2026-11-24 - a second account named so was
+        # dropped beside the first, and the door wired one of two); and the
+        # script loader, whose slug is its last argument (ImageTrend's). The
+        # slug as the page spells it (JobScore minds the case: LOWERED).
+        # JobScore's own hosts and pages - its asset hosts, the 'Powered by'
+        # link (www.jobscore.com/?utm_source=<slug>) - are no board:
+        # jobscore-other; an account or a job named in a shape none of these
+        # reads is jobscore-tenant, a doubt (ELSEWHERE)
+        _here("jobscore", r"(?<![a-z0-9.-])(?:(?:careers|www|hire|widgets)\.)?jobscore\.com/(?:careers|jobs)/"
+                          r"([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?![a-z0-9_-])"),
+        _here("jobscore", r"\bfunction\s*\(\s*[A-Za-z_$][\w$]{0,40}\s*,\s*[A-Za-z_$][\w$]{0,40}\s*,\s*"
+                          r"(?P<arg>[A-Za-z_$][\w$]{0,40})\s*\)\s*\{[^<]{0,2000}?"
+                          r"(?<![a-z0-9.-])careers\.jobscore\.com/jobs/['\"]\s*\+\s*(?P=arg)\s*\+\s*"
+                          r"['\"]/widget\.js['\"](?:(?!function\b|=>)[^<]){0,2000}?\}\s*\)?\s*\(\s*"
+                          r"document\s*,\s*['\"]script['\"]\s*,\s*"
+                          r"['\"](?P<slug>[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)['\"]\s*\)",
+              _jobscore_loader),
+        # A CLEARCOMPANY BOARD, by its hosted site's slug on
+        # apply.clearcompany.com - a link to the site (Rehrig's 'Explore
+        # Current Openings'), a posting on it (?jobId=), its /<slug>/redirect -
+        # the host whole and the slug's own path segment whole. Never the
+        # tenant host <label>.clearcompany.com (robots.txt: Disallow: /), whose
+        # label is not proven to be the slug; a legacy HRM Direct board is
+        # asked where ClearCompany sends it (clearcompany_legacy)
+        _here("clearcompany", r"(?<![a-z0-9.-])apply\.clearcompany\.com/([a-z0-9](?:[a-z0-9-]{0,80}))"
+                              r"(?![a-z0-9_.%~-])", _clearcompany_site),
+        # AN EIGHTFOLD BOARD ON ITS SHARED HOST, by the group the address
+        # names: app.eightfold.ai/careers, any page under it, asking
+        # ?domain=<group> (2026-11-27). The board on an employer's OWN host
+        # (apply.ukg.com, careers.aventiv.com) is never named by its address -
+        # it is the page itself, read off what the page carries
+        # (eightfold_own_site); <label>.eightfold.ai/careers names a tenant
+        # and no group (eightfold-tenant, a doubt), and any other eightfold.ai
+        # address names no board (eightfold-other) - never a bare eightfold.ai
+        # match: one is a Facebook pixel's address on Eightfold's own site,
+        # another its privacy page
+        # (the FIRST domain= of the query, its value whole up to the next &,
+        # ;, #, quote, space or tag mark: _eightfold_shared reads it)
+        _here("eightfold", r"(?<![a-z0-9.-])app\.eightfold\.ai/careers(?:/[^\s\"'<>?#]{0,200})?"
+                           r"\?(?:[^\s\"'<>#&;]{0,400}[&;]){0,24}?(?-i:domain)=([^\s\"'<>#&;]{0,300})",
+              _eightfold_shared),
     ])
+
+# A POSTING, AND NOT A BOARD (owner, 2026-11-23: "their site links a posting,
+# and that posting's page names exactly one board" counts as check 1). Ten
+# companies' careers pages link single Paylocity postings -
+# /recruiting/jobs/Details/<id>/<Tenant>/<Title>, or /Recruiting/Jobs/Details/
+# <id> bare - and never their board. The address names no board: its tenant
+# segment is not the board's tenant (PlayMetrics' postings say EMINOR-INC, its
+# board is PlayMetrics), and Paylocity serves the posting by its id alone. So
+# it is a candidate that says it is a posting (POSTING), its ref the posting's
+# own address on Paylocity's host as the page wrote its path (no query, no
+# fragment), one per posting id. No fetcher takes it and this file asks
+# nothing of it: the wiring door asks the posting's page which board it names
+# (wire_found.resolved_by_posting). KEPT APART FROM BOARDS, every pattern of
+# which names a board some fetcher reads.
+POSTING = "paylocity-posting"
+POSTING_HINTS = {POSTING: ("paylocity.com",)}
+
+
+def _paylocity_posting(m):
+    path = m.group(1).rstrip(".")
+    return f"https://recruiting.paylocity.com/{path}", m.group(2)
+
+
+POSTINGS: list[_Pat] = [
+    _here(POSTING, r"(?<![a-z0-9.-])recruiting\.paylocity\.com/(recruiting/jobs/details/"
+                   r"([0-9]{1,12})(?:/[A-Za-z0-9_.~%-]{1,200}){0,2})(?![A-Za-z0-9_.~%-])",
+          _paylocity_posting),
+]
+
+# A POSTING'S OWN APPLY FORM IS NO OTHER FORM (2026-11-24). Beside each posting
+# BS&A Software's careers page links, it links that posting's Apply form -
+# recruiting.paylocity.com/recruiting/jobs/Apply/<the same id>/<Tenant>/<Title>
+# - and the catch-all under ELSEWHERE filed every one as paylocity-other, a
+# form that names no board, which the wiring door read as a second place they
+# hire through and held the board their postings name (2026-11-23). An Apply
+# address (in any case, with its path's rest or without) whose posting id
+# their own site ALSO links as a posting (POSTINGS, a candidate) is that
+# posting's own form: not paylocity-other, so no doubt and no note for any
+# door or count that reads `elsewhere`. Decided HERE, where every address is
+# still in hand: _tally keeps each paylocity-other address's posting id
+# beside its row (_EACH), and posting_forms decides once the whole site is
+# read - a row of the file keeps one address and a count, and nobody reading
+# it could tell thirteen Apply forms from twelve and an address of something
+# else. One whose id their site does not link as a posting is paylocity-other
+# as before.
+_APPLY = re.compile(r"(?<![a-z0-9.-])recruiting\.paylocity\.com/recruiting/jobs/apply/"
+                    r"([0-9]{1,12})(?:/[A-Za-z0-9_.~%-]{1,200}){0,2}(?![A-Za-z0-9_.~%-])", re.I)
+_EACH = "_each"     # a paylocity-other row's addresses, [(posting id or None, saw)]; never written
+CC_LEGACY = "clearcompany-legacy"
+# a clearcompany-legacy row's whole addresses and the hop its page was read
+# at, {"hop", "addresses"}, for clearcompany_legacy to ask; never written
+_LEGACY = "_legacy"
+
+
+def apply_id(text: str, at: int) -> str | None:
+    """The posting id of the Paylocity Apply address that begins at `at` in
+    `text` - where ELSEWHERE's paylocity-other matched, at its host - or None
+    for any other address on that host."""
+    m = _APPLY.match(text, at)
+    return m.group(1) if m else None
+
+
+def _apply_of(address: str) -> str | None:
+    """The posting id when every paylocity-other address in one address (a
+    redirect's, a landing's) is the Apply form of that one posting, or None:
+    such a row stands for the whole address, kept whole or left out whole."""
+    text = soften(address or "")
+    ids = {apply_id(text, s) for s, _e, v in find_refs(text)[1] if v == "paylocity-other"}
+    return ids.pop() if len(ids) == 1 and None not in ids else None
+
+
+def _with_forms(row: dict, vendor: str, address: str, hop: int | None = None) -> dict:
+    """A one-address `elsewhere` row (a redirect's, a landing's), carrying
+    that address's Apply posting id where it is paylocity-other, and the
+    address itself where it is a legacy HRM Direct board (clearcompany_legacy
+    asks it)."""
+    if vendor == "paylocity-other":
+        row[_EACH] = [(_apply_of(address), row["saw"])]
+    if vendor == CC_LEGACY and hop is not None:
+        row[_LEGACY] = {"hop": hop, "addresses": [address]}
+    return row
+
+
+def posting_forms(rec: dict) -> dict:
+    """The whole site's say on each Paylocity Apply form it links, filled in
+    place: one whose posting id a paylocity-posting candidate of theirs names
+    leaves `elsewhere` - a row of nothing else goes, and a row with other
+    addresses beside keeps those, its `saw` the first of them and its `times`
+    their count - and every other row is left exactly as it is. Every row's
+    _EACH is taken off here, finished look or not (keep): it never reaches
+    the file."""
+    linked = set()
+    for c in rec.get("candidates") or []:
+        m = POSTINGS[0].rx.search(str(c.get("ref") or "")) if c.get("type") == POSTING else None
+        if m:
+            linked.add(m.group(2))
+    kept = []
+    for e in rec.get("elsewhere") or []:
+        if isinstance(e, dict):
+            e.pop(_LEGACY, None)         # (clearcompany_legacy's, never written either)
+        each = e.pop(_EACH, None) if isinstance(e, dict) else None
+        left = [(pid, saw) for pid, saw in each or () if pid not in linked]
+        if not each or len(left) == len(each):
+            kept.append(e)
+        elif left:
+            kept.append({**e, "saw": left[0][1], "times": len(left)})
+    if "elsewhere" in rec:
+        rec["elsewhere"] = kept
+    return rec
 
 # Job platforms nothing here can read. Kept as a TALLY, because which reader
 # is worth writing next is a question the repo could not answer: no tool
@@ -729,9 +1024,13 @@ ELSEWHERE: list[tuple[str, str, "re.Pattern"]] = [
         # app./hire.jobvite.com: its CompanyJobs pages and talent network) or a
         # job of one (j?cj=) but no career site this door can read: another
         # account beside their board, and a doubt (blind review, 2026-11-22).
+        # IN ANY PATH there (review 12's verifier, 2026-11-23): one the account
+        # forms do not list - CompanyJobs/Apply.aspx?c=, an __assets__ page's
+        # ci= - was "any other jobvite.com address", which names no board, so
+        # beside the widget it was its furniture and as a link a note, and
+        # the door wired the widget's account with another named beside it.
         ("jobvite-tenant", "jobvite.com",
-         r"(?<![a-z0-9.-])(?:app|hire)\.jobvite\.com/(?:CompanyJobs/(?:Careers|Job|Xml)\.aspx"
-         r"|TalentNetwork/[^\s\"'<>?]{0,200})\?[^\s\"'<>]{0,300}?\b(?:c|ci)=[A-Za-z0-9]{5,12}"),
+         r"(?<![a-z0-9.-])(?:app|hire)\.jobvite\.com/[^\s\"'<>]{0,500}?\b(?:c|ci)=[A-Za-z0-9]{5,12}"),
         # a link to ONE job (j?cj=), whose account the link does not show
         ("jobvite-joblink", "jobvite.com",
          r"(?<![a-z0-9.-])(?:app|hire)\.jobvite\.com/j/?\?[^\s\"'<>]{0,300}?\bcj=[A-Za-z0-9]{5,12}"),
@@ -758,8 +1057,35 @@ ELSEWHERE: list[tuple[str, str, "re.Pattern"]] = [
         ("comeet-tenant", "comeet.",
          r"comeet\.(?:co|com)/jobs/(?:[A-Za-z0-9_-]{1,80}/)?[0-9A-F]{2}\.[0-9A-F]{3}(?![0-9A-F])"),
         ("comeet-other", "comeet.", _B + r"comeet\.(?:co|com)(?![a-z0-9-])"),
-        ("eightfold", "eightfold.ai", _B + r"eightfold\.ai"),
-        ("phenom", "phenompeople.com", _B + r"phenompeople\.com"),
+        # any address of Trakstar Hire's or its old name's that names no tenant
+        # (its marketing site, a help page, hire.trakstar.com with no label in
+        # front of it): a platform we read, naming no board
+        ("trakstar-other", "trakstar.com", _B + r"trakstar\.com"),
+        ("trakstar-other", "recruiterbox.com", _B + r"recruiterbox\.com"),
+        # EIGHTFOLD (2026-11-27), beside its board's shared-host address
+        # (BOARDS) and its own-host career site (eightfold_own_site): a
+        # tenant's own label on eightfold.ai, whose group the address does not
+        # name - a tenant form, a doubt - and every other address of
+        # Eightfold's (its marketing site, a privacy page, a pixel's address
+        # naming domain=eightfold.ai, the assets its career sites load from
+        # static.vscdn.net): a platform we read, naming no board
+        ("eightfold-tenant", "eightfold.ai",
+         r"(?<![a-z0-9.-])(?!(?:app|www|static|cdn|api)\.eightfold\.ai(?![a-z0-9-]))"
+         r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.eightfold\.ai/careers(?![a-z0-9_-])"),
+        # ...and the shared host's careers address asking a domain= that is no
+        # group the board pattern takes ('acme_gov.example', 'acme%2Egov'):
+        # a tenant this cannot name, a doubt, never a board of the group its
+        # first letters read as (blind review of the identity, 2026-11-27).
+        # Where the board pattern took the address, this is that board.
+        ("eightfold-tenant", "eightfold.ai",
+         r"(?<![a-z0-9.-])app\.eightfold\.ai/careers[^\s\"'<>#]{0,1200}?[?&;](?-i:domain)="),
+        ("eightfold-other", "eightfold.ai", _B + r"eightfold\.ai"),
+        ("eightfold-other", "vscdn.net", r"(?<![a-z0-9.-])static\.vscdn\.net(?![a-z0-9-])"),
+        # (every phenompeople.com address - its CareerConnectResources scripts,
+        # its pictures: a Phenom site's own furniture, a supporting mark only.
+        # The board is the site's baseUrl, which its page's phApp object or a
+        # link to its search or postings names: phenom_sites; 2026-11-27)
+        ("phenom-other", "phenompeople.com", _B + r"phenompeople\.com"),
         # SAP SUCCESSFACTORS' LEGACY PORTALS, career<N>.successfactors.(com|eu)
         # and career<N>.sapsf.(com|eu|cn) (?company=...): robots.txt says
         # Disallow: /, so one is never a board, and the CSB site of the same
@@ -783,15 +1109,66 @@ ELSEWHERE: list[tuple[str, str, "re.Pattern"]] = [
          r"(?![a-z0-9-])"),
         ("taleo", "taleo.net", _B + r"taleo\.net"),
         ("oraclecloud", "oraclecloud.com", r"[a-z0-9-]{1,63}\.fa\.[a-z0-9-]{1,63}\.oraclecloud\.com"),
-        ("clearcompany", "clearcompany.com", _B + r"clearcompany\.com"),
-        ("hrmdirect", "hrmdirect.com", _B + r"hrmdirect\.com"),
+        # CLEARCOMPANY (2026-11-24), beside its board's own address (BOARDS).
+        # Its widget drawn straight into a page by its bootstrap, the site
+        # named by its id alone (data-site-id, or ?siteId=): a ClearCompany
+        # site whose slug - the board's ref - the page does not show, and
+        # which is never guessed. A tenant form: a doubt.
+        ("clearcompany-site", "clearcompany.com",
+         r"(?<![a-z0-9.-])careers-content\.clearcompany\.com/js/v1/career-site\.js"
+         r"(?:\?[^\s\"'<>]{0,400}?\bsiteid=[0-9a-f]{8}-|[^<>]{0,800}?\bdata-site-id\s*=\s*[\"']?[0-9a-f]{8}-)"),
+        # A legacy HRM Direct board (ClearCompany owns HRM Direct), framed or
+        # linked: its label is not the hosted site's slug, so it names no
+        # board this door can name until ClearCompany's own redirect names
+        # one - which clearcompany_legacy asks, robots.txt first at every hop
+        # (Clearfield's frame lands on apply.clearcompany.com/clearfield). A
+        # tenant form until then.
+        ("clearcompany-legacy", "hrmdirect.com",
+         r"(?<![a-z0-9.-])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.hrmdirect\.com/employment(?![a-z0-9_.-])"),
+        # ONE BRAND's view of a hosted site (clearcompany_one_brand), which is
+        # no board here: a tenant form, a doubt (blind review, 2026-11-24)
+        ("clearcompany-brand", "clearcompany.com",
+         r"(?<![a-z0-9.-])apply\.clearcompany\.com/[^\s\"'<>?#]{1,200}" + _CC_BRAND_QUERY),
+        # AN ACCOUNT'S OWN HOST, <label>.clearcompany.com - its classic career
+        # site (/careers/jobs), its portal, its apply forms: robots.txt closes
+        # it (Disallow: /), so it is never read, and its label is not proven to
+        # be any hosted site's slug. Another account, or theirs: a tenant form,
+        # a doubt, beside a board or not (blind review, 2026-11-24: filed as
+        # naming no board, it vanished beside the board and was a note
+        # elsewhere). Every host of ClearCompany's own services is not one.
+        ("clearcompany-tenant", "clearcompany.com",
+         r"(?<![a-z0-9.-])(?!(?:apply|careers-api|careers-content|cc-client-cdn|www)\.clearcompany\.com"
+         r"(?![a-z0-9-]))[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.clearcompany\.com(?![a-z0-9-])"),
+        # every other ClearCompany address: its assets (careers-content's
+        # dynamic-embed height helper beside a legacy frame, cc-client-cdn's
+        # logos), its own site - a platform we read, naming no board
+        ("clearcompany-other", "clearcompany.com", _B + r"clearcompany\.com"),
+        ("hrmdirect", "hrmdirect.com", _B + r"hrmdirect\.com(?!/employment(?![a-z0-9_.-]))"),
         ("applicantpro-other", "isolvedhire.com", _B + r"isolvedhire\.com"),
-        ("trinethire", "trinethire.com", _B + r"trinethire\.com"),
         ("hibob", "hibob.com", _B + r"careers\.hibob\.com"),
         ("avature", "avature.net", _B + r"avature\.net"),
         ("csod", "csod.com", _B + r"csod\.com"),
         ("personio", "personio.", _B + r"personio\.(?:de|com)(?![a-z0-9-])"),
-        ("jobscore", "jobscore.com", _B + r"jobscore\.com"),
+        # A JOBSCORE ADDRESS THAT NAMES AN ACCOUNT OR A JOB IN A SHAPE NO BOARD
+        # FORM READS: a slug run into an underscore, under /careers/ or /jobs/
+        # on any jobscore.com host; the same paths on a host of jobscore.com's
+        # that is none of the board's four; and one job's apply link
+        # (/apply_flow/...?job_id=<22 characters>, which robots.txt closes, so
+        # it is never followed to its board). Another account beside their
+        # board, or a job whose account it does not show: a doubt, never
+        # JobScore's own form (blind review of 2026-11-24: filed as
+        # jobscore-other, it was dropped beside the board it sat by, and as a
+        # link on another of their pages it was a note)
+        ("jobscore-tenant", "jobscore.com",
+         r"(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.)*jobscore\.com/(?:careers|jobs)/[a-z0-9-]*_[a-z0-9_-]*"
+         r"|(?<![a-z0-9.-])(?!(?:careers|www|hire|widgets)\.jobscore\.com)(?:[a-z0-9-]{1,63}\.)+"
+         r"jobscore\.com/(?:careers|jobs)/[a-z0-9_]"
+         r"|(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.)*jobscore\.com/apply_flow/[^\s\"'<>]{0,300}?"
+         r"\bjob_id=[a-z0-9_-]{22}"),
+        # any other jobscore.com address (JobScore's own site and asset
+        # hosts, the 'Powered by' link, a page naming no slug): a platform we
+        # read, naming no board
+        ("jobscore-other", "jobscore.com", _B + r"jobscore\.com"),
         ("careerplug", "careerplug.com", _B + r"careerplug\.com"),
         ("hireology", "hireology.com", _B + r"hireology\.com"),
         # where a company posts instead of keeping a board of its own
@@ -805,6 +1182,9 @@ ELSEWHERE: list[tuple[str, str, "re.Pattern"]] = [
         ("workday-no-site", "myworkdayjobs.com", _B + r"wd\d+\.myworkdayjobs\.com"),
         ("gusto-posting", "jobs.gusto.com", _B + r"jobs\.gusto\.com/postings/"),
         ("paylocity-other", "paylocity.com", _B + r"recruiting\.paylocity\.com"),
+        # any other address of TriNet Hire's (its own site, a sign-in, a page
+        # naming no company number): a platform we read, naming no board
+        ("trinethire-other", "trinethire.com", _B + r"trinethire\.com"),
         ("adp-other", "adp.com", _B + r"(?:workforcenow|myjobs|recruiting)\.adp\.com"),
         ("greenhouse-shortlink", "grnh.se", _B + r"grnh\.se/[a-z0-9]+"),
         # A PLATFORM WE READ, ON A HOST ITS READER DOES NOT ASK. A board kept
@@ -837,7 +1217,17 @@ def _other_region(text: str, m) -> bool:
 # second account, and a doubt - unless they name the very tenant the board is
 # (same_tenant). The door says so in those words.
 TENANT_FORMS = {"zohorecruit-tenant": "zohorecruit", "comeet-tenant": "comeet",
-                "jobvite-tenant": "jobvite", "jobvite-joblink": "jobvite"}
+                "jobvite-tenant": "jobvite", "jobvite-joblink": "jobvite",
+                # (tenant_of names no JobScore account in it, so it is never
+                # the board's own: a doubt beside it, always)
+                "jobscore-tenant": "jobscore",
+                # (a ClearCompany site named by its id alone, a legacy HRM
+                # Direct board its own redirect has not named a slug for, one
+                # brand's view of a site, an account's own host: 2026-11-24)
+                "clearcompany-site": "clearcompany", "clearcompany-legacy": "clearcompany",
+                "clearcompany-brand": "clearcompany", "clearcompany-tenant": "clearcompany",
+                # (a tenant's label on eightfold.ai, naming no group: 2026-11-27)
+                "eightfold-tenant": "eightfold"}
 _TENANT_UID = re.compile(r"(?<![0-9A-F])([0-9A-F]{2}\.[0-9A-F]{3})(?![0-9A-F])", re.I)
 
 
@@ -866,6 +1256,25 @@ def same_tenant(row: dict, candidates) -> bool:
                            for c in candidates)
 
 
+def jobvite_account_forms(boards: dict, others: dict) -> tuple[dict, dict]:
+    """One page's tally, where it names a Jobvite account by its company id
+    (a jobvitefeed board) AND a jobs.jobvite.com career site: the career site
+    is the page's board, and the account is filed as the form it was before
+    its feed had a reader - jobvite-tenant, another account beside their
+    board, a doubt. A slug names a career site and an id an account, and
+    nothing on a page ties one to the other (tenant_of). (sightings' rows,
+    keyed (kind, key, element) and (vendor, element).)"""
+    kinds = {kind for kind, _key, _el in boards}
+    if "jobvitefeed" not in kinds or "jobvite" not in kinds:
+        return boards, others
+    for bkey in [b for b in boards if b[0] == "jobvitefeed"]:
+        row = boards.pop(bkey)
+        form = others.setdefault(("jobvite-tenant", bkey[2]), {
+            "vendor": "jobvite-tenant", "element": bkey[2], "saw": row["saw"], "times": 0})
+        form["times"] += row["times"]
+    return boards, others
+
+
 # The forms above that belong to a platform we read. A redirect that lands on
 # one is walked one hop further, because the platform's own next hop usually
 # IS the board (a grnh.se short link, a Workday tenant with no site named).
@@ -875,7 +1284,10 @@ _NO_BOARD_IN_IT = {"workday-no-site": "workday", "gusto-posting": "gusto",
                    "greenhouse-shortlink": "greenhouse", "teamtailor-other": "teamtailor",
                    "applicantpro-other": "applicantpro", "pinpoint-other": "pinpoint",
                    "zohorecruit-other": "zohorecruit", "comeet-other": "comeet",
-                   "jobvite-other": "jobvite", "successfactors-other": "successfactors"}
+                   "trakstar-other": "trakstar",
+                   "jobvite-other": "jobvite", "successfactors-other": "successfactors",
+                   "trinethire-other": "trinethire", "jobscore-other": "jobscore",
+                   "clearcompany-other": "clearcompany", "phenom-other": "phenom", "eightfold-other": "eightfold"}
 # A platform's form that is somewhere else to hire through on any other page
 # and the board's own furniture on the board's own pages: a Career Site
 # Builder page names its tenant's legacy portal in its j2w.init ssoUrl, and
@@ -914,16 +1326,17 @@ _READABLE_HOST = re.compile(
 def find_refs(text: str) -> tuple[list[tuple], list[tuple]]:
     """Every board, and every platform nothing reads, that `text` names.
 
-    Boards come back as (start, end, kind, ref, key); the rest as (start, end,
-    vendor). WHERE TWO PATTERNS OF ONE KIND OVERLAP, THE ONE THAT STARTS FIRST
+    Boards come back as (start, end, kind, ref, key) - a Paylocity posting
+    among them, of kind POSTING; the rest as (start, end, vendor). WHERE TWO
+    PATTERNS OF ONE KIND OVERLAP, THE ONE THAT STARTS FIRST
     AND RUNS LONGEST STANDS: "jobs.ashbyhq.com/flock%20safety" is one board
     called "flock safety", not also one called "flock", and a page that names
     a board once is counted once however many tables know its form.
     """
     low = text.lower()
     hits = []
-    for p in BOARDS:
-        if not any(h in low for h in HINTS[p.kind]):
+    for p in BOARDS + POSTINGS:
+        if not any(h in low for h in HINTS.get(p.kind) or POSTING_HINTS[p.kind]):
             continue
         for m in p.rx.finditer(text):
             if p.kind in ("greenhouse", "lever") and _other_region(text, m):
@@ -1201,6 +1614,48 @@ def _address(text: str, start: int, end: int) -> str:
     return text[a:b]
 
 
+_WHOLE = 4000       # an address running further than this off a match is not known whole
+
+
+def _whole_address(text: str, start: int, end: int) -> str:
+    """The whole address a match sits in, from where that address BEGINS to
+    where it ends, as the page wrote it - or "" where either end lies more
+    than _WHOLE characters off, so it is not known whole. (_address looks 60
+    characters back, which is less than the address a match sits in: a
+    jobs.jobvite.com loader written near the start of an app.jobvite.com
+    address was read as on app.jobvite.com - review 12's verifier,
+    2026-11-23.)"""
+    lo, hi = max(0, start - _WHOLE), min(len(text), end + _WHOLE)
+    a = max(text.rfind(c, lo, start) for c in _STOP) + 1
+    if a == 0 and lo > 0:
+        return ""
+    ends = [i for i in (text.find(c, end, hi) for c in _STOP) if i >= 0]
+    if not ends and hi < len(text):
+        return ""
+    return text[a:min(ends) if ends else hi]
+
+
+# Jobvite's own keys for an account (c=, ci=) and a job (j=, cj=), with a
+# value in the shape the tenant forms read
+_JV_NAMES_ONE = re.compile(r"\b(?:c|ci|j|cj)=[A-Za-z0-9]{5,12}", re.I)
+_JV_MENTION = re.compile(_B + r"jobvite\.com", re.I)       # (jobvite-other's own pattern)
+
+
+def jobvite_widget_asset(address: str) -> bool:
+    """Is this WHOLE address (_whole_address) one the account widget loads
+    beside itself: on app.jobvite.com, the widget's own host, naming no
+    account and no job, and holding no other Jobvite address? Only these
+    are the widget's furniture on its page (sightings). One that names another
+    account in a path the account forms do not list is jobvite-tenant
+    before it gets here (ELSEWHERE); a jobs.jobvite.com career site's
+    loader is not on the widget's host; and one inside an app.jobvite.com
+    address makes that address no furniture either (review 12's verifier,
+    2026-11-23: each was dropped beside the widget, and the door wired its
+    feed with no doubt)."""
+    return (bool(address) and _host(address) == ats.JOBVITE_FEED_HOST
+            and len(_JV_MENTION.findall(address)) == 1 and not _JV_NAMES_ONE.search(address))
+
+
 def _saw(text: str, start: int, end: int) -> str:
     """The matched text widened to the whole address as the page wrote it,
     at most 160 characters, with any person's e-mail address taken out (the
@@ -1260,13 +1715,33 @@ def _tally(text: str, element: str, page_url: str, website: str,
             row["_spelt"][json.dumps(ref)] += 1
         for start, end, vendor in oth:
             # (a legacy portal is kept apart by the tenant its whole address
-            # names, which a 160-character `saw` can cut off)
-            key = (vendor, element) if vendor not in _ON_ITS_OWN_BOARD else \
-                (vendor, element, legacy_tenant(_address(text, start, end)))
+            # names, which a 160-character `saw` can cut off; and a Jobvite
+            # address naming no board by its WHOLE address's host and by
+            # whether it is the account widget's own asset - the key's last
+            # part, which sightings reads - so the widget's assets are never
+            # one row with a career site's loader, or with an app.jobvite.com
+            # address holding one: jobvite_widget_asset)
+            if vendor in _ON_ITS_OWN_BOARD:
+                key = (vendor, element, legacy_tenant(_address(text, start, end)))
+            elif vendor == "jobvite-other":
+                whole = _whole_address(text, start, end)
+                key = (vendor, element, _host(whole) if whole else "", jobvite_widget_asset(whole))
+            else:
+                key = (vendor, element)
+            saw = _saw(text, start, end)
             row = others.setdefault(key, {
-                "vendor": vendor, "element": element,
-                "saw": _saw(text, start, end), "times": 0})
+                "vendor": vendor, "element": element, "saw": saw, "times": 0})
             row["times"] += 1
+            if vendor == "paylocity-other":
+                # (each address, and the posting id where it is one's Apply
+                # form: posting_forms decides once the site is read)
+                row.setdefault(_EACH, []).append((apply_id(text, start), saw))
+            if vendor == CC_LEGACY:
+                # (each legacy address whole, for clearcompany_legacy to ask
+                # where ClearCompany sends it; one not known whole is not asked)
+                whole = _whole_address(text, start, end)
+                if whole:
+                    row.setdefault(_LEGACY, []).append(whole)
         at = text.lower().find(JIBE_MARK)
         if at >= 0 and _host(page_url):
             host = urllib.parse.urlsplit(page_url).netloc.lower()
@@ -1435,6 +1910,137 @@ def successfactors_origin(page_url: str) -> str:
         return ""
 
 
+# A PHENOM CAREER SITE (2026-11-27) is drawn from JSON its page carries, on the
+# employer's own careers host (careers.conduent.com, www.qualtrics.com/
+# careers/), and its address names no vendor. The board is its baseUrl,
+# https://<host>[/<prefix>]/<cc>/<lang>/ (ats.phenom_base), learnt two ways:
+#
+#   THE PAGE IS ONE: its own script carries `var phApp = phApp || {...}`, whose
+#     baseUrl (and refNum) name the site - read with raw_decode
+#     (ats.phenom_app), never a pattern over the JSON.
+#   A LINK to <baseUrl>search-results, <baseUrl>job/<jobId> or
+#     <baseUrl>c/<category>-jobs on a host of the company's own (the
+#     registrable domain of its website, as a CSB link is held), in a link, a
+#     frame or a redirect: the fallback where the page is not the site itself
+#     (their main site linking its careers site). That shape on anybody else's
+#     host proves nothing. EACH IN THE SHAPE MEASURED, AND NO LOOSER (blind
+#     review of 2026-11-27: any /<cc>/<lang>/(search-results|job/|c/) on their
+#     domain was filed as a Phenom board - a store's /us/en/c/radios, a support
+#     article's /us/en/job/how-to-reset, a site search's search-results.html -
+#     and held a real board beside it as "more than one board"):
+#     'search-results' ends its path segment; a posting's jobId carries a digit
+#     (every one measured does: 24898, R173423, 8301319, a UUID); a category is
+#     '<slug>-jobs', as all six sites name theirs (c/sales-jobs).
+#
+# cdn.phenompeople.com's CareerConnectResources scripts are a supporting mark
+# only (phenom-other, which names no board). A row's applyUrl is never the
+# board: it is the system behind the site (Workday, Greenhouse, Ashby), and
+# the rows are cut out of the page before anything is tallied
+# (phenom_unrowed). The door holds the board's host to the website on file
+# (ats.phenom_on_site).
+_PH_LINK = re.compile(r"(?<![a-z0-9.-])https://([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9]"
+                      r"(?:[a-z0-9-]{0,61}[a-z0-9])?)+)((?:/[a-z0-9-]{1,80}){0,4}?)/([a-z]{2})/"
+                      r"([a-z]{2})/(?:search-results(?![a-z0-9._-])"
+                      r"|job/(?=[a-z0-9_-]*[0-9])[a-z0-9][a-z0-9_-]{0,127}(?![a-z0-9._-])"
+                      r"|c/[a-z0-9][a-z0-9-]{0,79}-jobs(?![a-z0-9._-]))", re.I)
+_PH_LINKED = frozenset({"href", "iframe", "frame", "redirect", "request"})
+
+
+def phenom_unrowed(text: str) -> str:
+    """A script piece with each phApp.ddo object cut out where the piece is a
+    Phenom page's (it carries the phApp object): the ddo holds the page's
+    rows, whose applyUrls are the system behind the site and whose fields can
+    name a person, and nothing in it is where the page points."""
+    if "phApp" not in text or ats.phenom_app(text) is None:
+        return text
+    out, at = [], 0
+    for m in ats._PH_DDO.finditer(text):
+        if m.start() < at:
+            continue
+        try:
+            end = json.JSONDecoder().raw_decode(text, m.end())[1]
+        except ValueError:
+            continue
+        out += [text[at:m.end()], "{}"]
+        at = end
+    return "".join(out) + text[at:]
+
+
+def _phenom_ref(base) -> str:
+    """A baseUrl as the board's ref (its host lower-cased), or ""."""
+    if not isinstance(base, str):
+        return ""
+    try:
+        parts = urllib.parse.urlsplit(base.strip())
+        host = (parts.hostname or "").lower()
+        if parts.scheme != "https" or parts.query or parts.fragment \
+                or (parts.netloc or "").lower() != host:
+            return ""                          # (a port, a name before the host)
+        return ats.phenom_base(f"https://{host}{parts.path}")
+    except (ats.AtsError, ValueError):
+        return ""
+
+
+def phenom_sites(pieces, website: str) -> list[tuple[str, str, str]]:
+    """[(element, the board's ref, what showed it)] for the Phenom sites one
+    page's own markup names (see A PHENOM CAREER SITE above)."""
+    out = []
+    for element, text in pieces:
+        if element == "script" and "phApp" in text:
+            app = ats.phenom_app(text)
+            ref = _phenom_ref(app.get("baseUrl")) if isinstance(app, dict) else ""
+            if ref:
+                out.append((element, ref, _short(f"var phApp = phApp || {{baseUrl: {ref}}}")))
+    site = _site_of(_host(website)) if website else ""
+    for element, text in pieces if site else ():
+        low = text.lower()
+        if element not in _PH_LINKED or not any(k in low for k in ("/search-results", "/job/", "/c/")):
+            continue
+        text = soften(text)
+        for m in _PH_LINK.finditer(text):
+            host = m.group(1).lower()
+            if _site_of(host) != site:
+                continue
+            ref = _phenom_ref(f"https://{host}{m.group(2)}/{m.group(3)}/{m.group(4)}/".lower())
+            if ref:
+                out.append((element, ref, _saw(text, m.start(), m.end())))
+    return out
+
+
+# AN EIGHTFOLD CAREER SITE ON THE EMPLOYER'S OWN HOST (apply.ukg.com,
+# careers.curriculumassociates.com, careers.aventiv.com, measured 2026-11-23)
+# names no vendor in its address: careers.curriculumassociates.com/careers?
+# start=0&pid=1443153067206 reads like any careers page, and /careers?pid=
+# and /careers/job/<id> are shapes other platforms use too - hints at most,
+# never a board. THE PAGE ITSELF says it: a script of its own assigns
+# window._EF_GROUP_ID = "<group>", and its <code id="pcsx-data"> - PCSX on,
+# its domain the same group - confirms it (ats.eightfold_group, the reader's
+# own test). The board is that page's host with that group, never a group
+# made up from the company's website (app.eightfold.ai answers eightfold.ai
+# as volkscience.com). Assets on static.vscdn.net are a supporting mark only
+# (eightfold-other): never a board alone.
+def eightfold_own_site(page: str, page_url: str = "") -> list[tuple[str, str]]:
+    """[(ref, what showed it)] for an Eightfold career site that IS this page:
+    the group one of the page's own scripts names (a comment is not on the
+    page), confirmed by its pcsx-data, at the page's own host."""
+    if "_EF_GROUP_ID" not in (page or "") or "pcsx-data" not in (page or ""):
+        return []
+    body, scripts = _apart(page or "")
+    js = "\n".join(scripts)
+    found = set(ats._EF_GROUP_ID.findall(js))
+    try:
+        host = (urllib.parse.urlsplit(page_url or "").hostname or "").lower()
+        group = ats.eightfold_group(body + "\n" + js, page_url or "the page")
+        ref = f"https://{host}/careers?domain={group}"
+        ats.eightfold_ref(ref)
+    except (ats.AtsError, ValueError):
+        return []
+    if found != {group}:
+        return []
+    m = ats._EF_GROUP_ID.search(js)
+    return [(ref, _saw(js, m.start(), m.end()))]
+
+
 def sightings(page: str, page_url: str, website: str, *,
               requests_seen: typing.Iterable[str] = (),
               frames_seen: typing.Iterable[str] = ()) -> tuple[list[dict], list[dict]]:
@@ -1445,7 +2051,9 @@ def sightings(page: str, page_url: str, website: str, *,
     boards: dict = {}
     others: dict = {}
     maybe: dict = {}
-    pieces = zones(page or "")
+    # (a Phenom page's rows - their applyUrls, the system behind the site - are
+    # its data, never where the page points: phenom_unrowed)
+    pieces = [(el, phenom_unrowed(t) if el == "script" else t) for el, t in zones(page or "")]
     for element, text in pieces:
         _tally(text, element, page_url, website, boards, others, maybe)
     for element, urls in (("request", requests_seen), ("frame", frames_seen)):
@@ -1486,6 +2094,12 @@ def sightings(page: str, page_url: str, website: str, *,
         row = boards.setdefault(("teamtailor", host, "href"), _board_row("teamtailor", "href", saw))
         row["times"] += 1
         row["_spelt"][json.dumps(f"https://{host}")] += 1
+    # A PHENOM SITE, at the baseUrl its own page's phApp object states, or a
+    # link to its search or postings on a host of the company's own
+    for element, ref, saw in phenom_sites(pieces, website):
+        row = boards.setdefault(("phenom", ref, element), _board_row("phenom", element, saw))
+        row["times"] += 1
+        row["_spelt"][json.dumps(ref)] += 1
     # A CAREER SITE BUILDER PAGE IS ITS OWN BOARD, at its own origin; what it
     # says of SAP's hosts is its own furniture, its tenant's legacy portal
     # included (_ON_ITS_OWN_BOARD)
@@ -1507,11 +2121,35 @@ def sightings(page: str, page_url: str, website: str, *,
             return (_ON_ITS_OWN_BOARD.get(k[0]) == "successfactors" and len(k) > 2
                     and (k[2] == "" or k[2] in own))
         others = {k: v for k, v in others.items() if not its_own(k)}
+    # AN EIGHTFOLD CAREER SITE IS ITS OWN BOARD, at its own host and group
+    # (eightfold_own_site); whose page it is, absorb says, as of any board
+    for ref, saw in eightfold_own_site(page or "", page_url):
+        row = boards.setdefault(("eightfold", ref, "script"), _board_row("eightfold", "script", saw))
+        row["times"] += 1
+        row["_spelt"][json.dumps(ref)] += 1
+        # ...and its og:url and canonical link are the address it was ASKED at,
+        # echoed: on the shared host, asked ?domain=eightfold.ai, the page that
+        # answered as volkscience.com wrote eightfold.ai in both (2026-11-23).
+        # Another group on the page's own host is that echo, never a second board
+        here = urllib.parse.urlsplit(ref).hostname
+        for k in [k for k in boards if k[0] == "eightfold" and k[1] != ref
+                  and urllib.parse.urlsplit(k[1]).hostname == here]:
+            del boards[k]
+    boards, others = jobvite_account_forms(boards, others)
     # an address of a platform we read that names no board says nothing once
     # the page HAS named that platform's board (Paylocity's own scripts, 23
     # of them, beside the frame that loaded them)
     kinds = {kind for kind, _key, _el in boards}
     others = {k: v for k, v in others.items() if _NO_BOARD_IN_IT.get(k[0]) not in kinds}
+    # ...and beside a Jobvite ACCOUNT (a jobvitefeed board), what its widget
+    # loads beside itself, and nothing else Jobvite on the page: an address on
+    # app.jobvite.com naming no account or job and holding no other Jobvite
+    # address, read off the whole address (jobvite_widget_asset, the key's
+    # last part). A career site's loader is a board nothing ties to the
+    # account, and so is any address it sits in (blind review 12 and its
+    # verifier, 2026-11-23).
+    if "jobvitefeed" in kinds:
+        others = {k: v for k, v in others.items() if not (k[0] == "jobvite-other" and k[-1] is True)}
     named = [{"type": kind, "ref": json.loads(row["_spelt"].most_common(1)[0][0])}
              for (kind, _key, _el), row in boards.items() if row["_spelt"]]
     others = {k: v for k, v in others.items() if not same_tenant(v, named)}
@@ -2334,7 +2972,12 @@ def pick_links(links: list[tuple[str, str]], website: str) -> tuple[list[dict], 
             continue
         if _LISTING.search(words) or _LISTING_PATH.search(path):
             rank = 0
-        elif _CAREERS_PAGE.search(path) or sub or _CAREERS.search(words):
+        elif (_CAREERS_PAGE.search(path) or sub or _CAREERS.search(words)
+              or careers_rules.label_says_careers(words)
+              or careers_rules.path_ends_careers(path)):
+            # (careers_rules, 2026-11-29: "Work at Acme", /jobs.htm,
+            # /join-our-team. They were weak links - one read a company, and
+            # whichever came first - behind any address with "job" in it.)
             rank = 1
         elif (discover_ats.CAREER_PATH.search(path)
               or discover_ats.CAREER_HREF.search(path + "?" + parts.query)):
@@ -2375,13 +3018,13 @@ def _inside(page: str, tag: str) -> str:
 
 
 def careers_page(url: str, page: str, words: str) -> bool:
-    """Is this a careers page? discover_ats._is_careers' rule, with its own
+    """Is this a careers page? discover_ats._careers_shaped's rule, with its own
     patterns: the path says so, or the title or first heading does and the
     path is not an article's; and there is a page's worth of words on it."""
     path = urllib.parse.urlsplit(url).path
-    if not discover_ats.CAREER_PATH.search(path):
+    if not (discover_ats.CAREER_PATH.search(path) or careers_rules.path_ends_careers(path)):
         head = _inside(page, "title") + " " + _inside(page, "h1")
-        if not discover_ats.CAREER_TITLE.search(head) or discover_ats.ARTICLE_PATH.search(path):
+        if not discover_ats.CAREER_TITLE.search(head) or careers_rules.ARTICLE_PATH.search(path):
             return False
     return len(words or "") >= 400
 
@@ -2488,9 +3131,11 @@ def _flat(items) -> list[str]:
 
 
 def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = False,
-           via: str | None = None) -> bool:
+           via: str | None = None, weak: bool = False) -> bool:
     """File one page's reading into the company's record. True when it was a
-    page of their own site that could be read.
+    page of their own site that could be read. `weak` is a page reached by a
+    link that merely holds a careers word (pick_links rank 2 and below): read
+    for the boards it names, never marked as a careers page.
 
     THE WHOLE RULE IS IN WHICH LIST A REFERENCE LANDS IN. `candidates` only
     from a page that is the company's own and nobody else's (`Whose.of` says
@@ -2548,8 +3193,9 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
                 "type": bkind, "ref": ref, "element": "redirect", "saw": _short(to),
                 "times": 1, "page": seen_on, "hop": hop})
         for vendor in dict.fromkeys(v for _s, _e, v in others):
-            rec["elsewhere"].append({"vendor": vendor, "saw": _short(to), "page": seen_on,
-                                     "element": "redirect", "times": 1})
+            rec["elsewhere"].append(_with_forms({"vendor": vendor, "saw": _short(to),
+                                                 "page": seen_on, "element": "redirect",
+                                                 "times": 1}, vendor, to, hop if mine else None))
         page["status"], page["same_site"] = "left-site", False
         doubt = ""
         if boards and not straight:
@@ -2595,7 +3241,10 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
             for row in others:
                 rec["elsewhere"].append({"vendor": row["vendor"], "saw": row["saw"],
                                          "page": final, "element": row["element"],
-                                         "times": row["times"]})
+                                         "times": row["times"],
+                                         **({_EACH: row[_EACH]} if _EACH in row else {}),
+                                         **({_LEGACY: {"hop": hop, "addresses": row[_LEGACY]}}
+                                            if _LEGACY in row and own else {})})
             links = pr.get("links") or []
             n = job_like(links)
             rec["job_like_links"] = max(rec["job_like_links"] or 0, n)
@@ -2605,6 +3254,18 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
                     and discover_ats.NO_OPENINGS.search(pr.get("words") or "")):
                 rec["says_no_openings"] = True
             page["note"] = f"{len(boards)} board reference(s)"
+            # A CAREERS PAGE OF THEIR OWN (2026-11-29): the site linked it,
+            # listed it or answered a guess with it (never a link that merely
+            # held a careers word: `weak`); its path or its title says
+            # careers; and where its address says only "jobs", its own words
+            # say careers too (careers_rules.page_vouches). Marked, so a
+            # page with no board behind it can be filed as what it is. Never
+            # the home page, and never a page two records share.
+            if (own and (hop > 0 or guessed) and not weak
+                    and careers_page(final, pr["html"], pr.get("words") or "")
+                    and careers_rules.page_vouches(final, pr["html"],
+                                                   discover_ats.platform_host)):
+                page["careers"] = True
             if kind == "shared":
                 page["note"] += f", filed under off_site: {why}"
             if inside:
@@ -2626,8 +3287,9 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
         # where it landed may itself be a platform's address (a Gusto posting,
         # a Workday tenant with no site): that much is known without reading it
         for vendor in dict.fromkeys(v for _s, _e, v in refs_in_address(final)[1]):
-            rec["elsewhere"].append({"vendor": vendor, "saw": _short(final),
-                                     "page": pr["asked"], "element": "redirect", "times": 1})
+            rec["elsewhere"].append(_with_forms({"vendor": vendor, "saw": _short(final),
+                                                 "page": pr["asked"], "element": "redirect",
+                                                 "times": 1}, vendor, final))
     if guessed and "guessed path" not in page["note"]:
         # the site was never seen to link this address; we typed it
         page["note"] = (page["note"] + " (a guessed path)").strip()
@@ -2640,7 +3302,50 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
 # guessed /careers says nothing at all (it once wrote ~127 records pointing
 # at home pages).
 CONTROL_PATH = "/zz-no-such-page-8471"
-GUESSES = ("/careers", "/jobs")
+# How many guessed paths one site may be asked, from careers_rules.guesses
+# (most likely first; /careers.htm and /jobs.htm only of a site whose own
+# pages end that way). It was two, /careers and /jobs. Each is one plain
+# request of a site that offered no careers link, and the sweep is ~1,900
+# sites, so the list stays short.
+GUESS_ASKS = 5
+GUESSES = careers_rules.GUESS_PATHS[:2]
+
+
+_DEAD = re.compile(r"HTTP (?:404|410)\b")
+
+
+def _answers(pr: dict, readable: bool, page: dict) -> bool:
+    """Has a careers link the site offered come to something - so that
+    nothing is guessed? Not when it is dead (404 or 410), and not when it
+    opened a page of theirs that is no careers page (not marked `careers`
+    by absorb). Everything else has: a pointer to a board, a page on another
+    site, a refusal, robots.txt, an error that may be gone tomorrow."""
+    if pr.get("status") == "error" and _DEAD.match(pr.get("note") or ""):
+        return False
+    return not (readable and not page.get("careers"))
+
+
+async def sitemap_careers(root: str, site: str, plain, deadline: float | None) -> list[str]:
+    """Careers addresses the site's own sitemap lists, where its robots.txt
+    named one (robots.sitemaps: the file was read before the home page was,
+    and nothing is asked for it again). The sitemap, and at most one sitemap
+    it names, each read as any address is - robots.txt at every hop - and
+    only on the company's own site. A sitemap is the site saying where its
+    pages are, which a guessed path is not."""
+    todo = [u for u in robots.sitemaps(root) if own_site(u, site)][:1]
+    reads = 0
+    while todo and reads < careers_rules.MAX_SITEMAP_READS:
+        reads += 1
+        got = await plain(todo.pop(0), site, deadline)
+        if got["status"] != "ok" or not own_site(got["final"], site):
+            break
+        found, kids = careers_rules.sitemap_candidates(got["html"], site)
+        found = [u for u in found if own_site(u, site)]
+        if found:
+            return found
+        # (an index's one child; MAX_SITEMAP_READS ends a chain of indexes)
+        todo = [k for k in kids if own_site(k, site)][:1]
+    return []
 
 
 def same_page(a: str, b: str) -> bool:
@@ -2709,6 +3414,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
     answered = False            # a careers link the site itself offered has been asked
     guessed = False
     weak = looks = 0
+    mapped = False              # the site's sitemap has been asked for a careers page
+    from_map: set[str] = set()
     strays: list[tuple[str, str, str]] = []
     while pages < PAGES[mode]:
         if time.monotonic() > deadline:
@@ -2724,10 +3431,14 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             # page it gives an address that cannot exist.
             #
             # "OFFERED NOTHING" IS MEANT. A site whose own careers link was
-            # followed has answered, whatever the link came to: a redirect
-            # to its board, a page on its parent's site, a dead address. So
-            # has one whose careers link plainly leaves for another host, or
-            # links the platform it posts on. The first version went on to
+            # followed has answered when the link came to something: a
+            # redirect to its board, a page on its parent's site, a refusal,
+            # a careers page of its own. So has one whose careers link
+            # plainly leaves for another host, or links the platform it
+            # posts on. NOT one whose careers link is dead (404, 410) or
+            # opens a page of theirs that is no careers page (second review,
+            # 2026-11-29: `_answers`): that site offered no WORKING careers
+            # page, and the real one at /careers is a guess away. The first version went on to
             # ask such a site for an address that cannot exist and for
             # /careers besides - two requests, one of them nonsense on
             # purpose, of every company whose careers link goes straight to
@@ -2736,18 +3447,30 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     or rec["candidates"] or rec["off_site"]
                     or any(e.get("element") == "href" for e in rec["elsewhere"])):
                 break
-            guessed = True
             root = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(home["final"]))
+            if not mapped:
+                # THE SITEMAP BEFORE ANY GUESS: an address the site lists is
+                # followed as a link of its own is, and a site that listed
+                # one is asked for nothing we typed.
+                mapped = True
+                for u in await sitemap_careers(root, site, plain, deadline):
+                    from_map.add(_key(u))
+                    push(u, 1, 1, len(urllib.parse.urlsplit(u).path), via=home["final"])
+                if queue:
+                    continue
+            guessed = True
             ctl = await plain(root + CONTROL_PATH, site, deadline)
             if ctl["status"] == "blocked":
                 break                   # the site has said no; nothing is guessed at it
             fakes = [home["html"]] + ([ctl["html"]] if ctl["status"] == "ok" else [])
-            for g in GUESSES:
+            # (a guess that comes to nothing is one plain request and no page
+            # of theirs: only a real page counts against the pages a company
+            # may have read)
+            for g in careers_rules.guesses(home.get("links") or [], site, GUESS_ASKS):
                 if pages >= PAGES[mode] or time.monotonic() > deadline:
                     break
                 if _key(root + g) in done:
                     continue
-                pages += 1
                 got = await plain(root + g, site, deadline)
                 got["note"] = ((got.get("note") or "") + " (a guessed path)").strip()
                 turned_away = None
@@ -2786,6 +3509,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     absorb(rec, turned_away, 1, who, guessed=True)
                 refused = "blocked" in (got["status"], (turned_away or {}).get("status"))
                 if found:
+                    pages += 1
                     careers_read = True
                     if not refused:
                         offer(got, 1)
@@ -2811,8 +3535,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             if rec["candidates"] or (weak if item["rank"] == 2 else looks):
                 continue
             weak, looks = weak + (item["rank"] == 2), looks + (item["rank"] >= 3)
-        if item["hop"] > 0 and item["rank"] % 3 <= 1:
-            answered = True             # (a link that reads as careers, on a platform or not)
+        led = item["hop"] > 0 and item["rank"] % 3 <= 1   # a link that reads as careers
         done.add(_key(item["url"]))
         pages += 1
         pr = await read(item["url"], site, deadline)
@@ -2834,10 +3557,19 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                 "note": ("the same page as an address already read" if status == "read"
                          else "lands on the same page, not on their own site, as an "
                               "address already asked")})
+            # (a careers link that lands on a page of theirs already read is
+            # a dead link; one that leaves for the site an earlier address
+            # left for has answered)
+            answered = answered or (led and status == "left-site")
             continue
         done.add(key)
-        readable = absorb(rec, pr, item["hop"], who, via=item["via"])
+        readable = absorb(rec, pr, item["hop"], who, via=item["via"], weak=item["rank"] >= 2)
         landed[key] = rec["pages"][-1]
+        if led and _answers(pr, readable, rec["pages"][-1]):
+            answered = True
+        if _key(item["url"]) in from_map:
+            rec["pages"][-1]["note"] = (rec["pages"][-1]["note"]
+                                        + " (listed in the site's sitemap)").strip()
         if pr["status"] == "blocked":
             # A REFUSAL IS NOT ASKED TWICE. The site said no to this crawler;
             # its other pages are not tried to see whether they agree.
@@ -2846,7 +3578,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             continue
         if item["hop"] == 0 and home is None and _key(item["url"]) == _key(site):
             home = pr
-        if item["hop"] > 0 or (on_record and _key(item["url"]) == _key(ref)):
+        if ((item["hop"] > 0 and rec["pages"][-1].get("careers"))
+                or (on_record and _key(item["url"]) == _key(ref))):
             careers_read = True
         offer(pr, item["hop"])
     # Careers-looking links that leave for a host nothing here knows: a
@@ -2861,10 +3594,205 @@ async def look(company: dict, mode: str, read, plain=read_plain,
         rec["elsewhere"].append({"vendor": f"other:{name}",
                                  "saw": _short(url), "page": on_page,
                                  "element": "href", "times": 1})
+    await clearcompany_legacy(rec, who, deadline)
+    jobvite_account_board(rec)
+    posting_forms(rec)
     rec["elsewhere"] = [e for e in rec["elsewhere"] if not _board_furniture(e, rec["candidates"])
                         and not same_tenant(e, rec["candidates"])]
     rec.update(_no_addresses(rec))
     return rec
+
+
+class _CcLanded(Exception):
+    """A legacy board's redirect named ClearCompany's hosted site: raised
+    before that address is asked anything (the board is never read here)."""
+
+
+CC_LEGACY_ASKED = 2         # legacy addresses asked a company, at most
+
+
+def clearcompany_landing(url: str) -> dict:
+    """Where ClearCompany sends a legacy HRM Direct board's address:
+    {"slug", "to", "hops", "note", "on_the_day"}. Asked hop by hop through
+    ats.follow, so robots.txt is asked before each one, under the crawler's
+    own name and at the host gate, and every hop held to the address's own
+    host (<label>.hrmdirect.com) - refused before it is asked anything -
+    until a redirect names apply.clearcompany.com/<slug>, which ends the walk
+    unasked: the slug is in the address. Anything else (an answer that sends
+    nobody on, a hop to any other host, robots.txt closing it, one brand's
+    view of a site, the network) is no slug, and the note says why.
+    `on_the_day` is true where what came back was a failure of the day - the
+    network, a timeout, a 5xx, a 429, a challenge (202), a robots.txt that
+    would not say - which the door skips and asks again, and never files
+    (blind review of the finder, 2026-11-24). Never raises."""
+    host, hops = _host(url), []
+
+    def stay(u: str):
+        if hops and ats.clearcompany_hosted_slug(u) is not None:
+            raise _CcLanded(u)
+        if _host(u) != host:
+            raise ats.AtsError(f"{_short(url)} leads off to {_host(u)}, which is neither its own "
+                               f"host nor ClearCompany's hosted site")
+
+    def one(u: str):
+        resp = _request(u)
+        hops.append(u)
+        return resp
+
+    def no(note: str, day: bool = False, to=None) -> dict:
+        return {"slug": None, "to": to, "hops": hops, "note": note, "on_the_day": day}
+    try:
+        resp = ats.follow(url, one, may=stay)
+        status = getattr(resp, "status_code", None)
+        try:
+            resp.close()
+        except Exception:                    # noqa: BLE001
+            pass
+        return no(f"answered HTTP {status} without sending its reader on to ClearCompany's hosted "
+                  f"site", day=isinstance(status, int) and (status >= 500 or status in (202, 429)))
+    except _CcLanded as got:
+        to = str(got.args[0])
+        if clearcompany_one_brand(to):
+            return no(f"sends its reader on to {_short(to)}, one brand's view of a site that can "
+                      f"carry other brands' postings", to=to)
+        return {"slug": ats.clearcompany_hosted_slug(to), "to": to, "hops": hops, "note": "",
+                "on_the_day": False}
+    except ats.RateLimited as exc:            # (asked to slow down: a day's answer)
+        return no(privacy.redact(str(exc))[:160], day=True)
+    except ats.RobotsRefused as exc:          # robots.txt says no - or would not say (a 5xx)
+        return no(privacy.redact(str(exc))[:160], day=getattr(exc, "kind", "") != "disallowed")
+    except ats.AtsError as exc:               # robots.txt unanswered, a hop off the host, a loop
+        why = privacy.redact(str(exc))[:160]
+        return no(why, day=why.startswith("network error"))
+    except Exception as exc:                  # noqa: BLE001 - DNS, TLS, a timeout
+        return no(f"network error: {type(exc.__cause__ or exc).__name__}", day=True)
+
+
+_CC_FOLLOWED = frozenset({"iframe", "frame", "href", "redirect"})
+
+
+def _cc_legacy_url(address: str) -> str:
+    """The address a legacy board is asked at: its wrappings off (soften) and
+    https where the page wrote none - one board however a page wrote it."""
+    url = soften(address)
+    return ("https:" + url if url.startswith("//") else
+            url if url.startswith("http") else "https://" + url)
+
+
+async def clearcompany_legacy(rec: dict, who: "Whose", deadline: float | None = None) -> None:
+    """A legacy HRM Direct board their own page frames or links, made the
+    board ClearCompany's own redirect names, filled in place.
+
+    ClearCompany owns HRM Direct, and its legacy boards (<label>.hrmdirect.com
+    /employment/...) answer with a redirect to the hosted site, apply.
+    clearcompany.com/<slug> (Clearfield's careers page frames one, measured
+    2026-11-23; Rehrig's record on file is another). The label is not the
+    slug - that would be a guess, and a guess is never a ref - so each such
+    address seen on a page of their OWN (a frame, a link, their own redirect)
+    is asked where it goes (clearcompany_landing: robots.txt at every hop, the
+    address's own host and nothing else), at most CC_LEGACY_ASKED addresses a
+    company - each address once however a page wrote it (_cc_legacy_url) -
+    within the company's own time. Where every address of a row lands on one
+    slug, that slug is a candidate from that page, as that page's element -
+    their page points at the board, by way of the vendor's own redirect - and
+    the row leaves `elsewhere`, with the ClearCompany furniture beside it on
+    the same page (its iframe height helper, its pictures: clearcompany-other),
+    as a page naming a board leaves it (sightings). Any other answer keeps the
+    row: a tenant form, a doubt the door holds for the owner, with its `note`
+    saying what came back or why it was not asked, and `on_the_day` where that
+    was a failure of the day (clearcompany_landing; the door skips it and asks
+    again, blind review of the finder, 2026-11-24)."""
+    rows = [e for e in rec.get("elsewhere") or [] if isinstance(e, dict)
+            and e.get("vendor") == CC_LEGACY and e.get(_LEGACY)]
+    landed: dict = {}                           # the address asked -> what came back
+    why_not: dict = {}                          # the address asked -> why it was not
+    for e in rows:
+        if e.get("element") not in _CC_FOLLOWED or who.of(str(e.get("page") or ""))[0] != "own":
+            continue
+        for url in dict.fromkeys(_cc_legacy_url(a) for a in e[_LEGACY].get("addresses") or ()):
+            if url in landed:
+                continue
+            if len(landed) >= CC_LEGACY_ASKED:
+                why_not[url] = (f"not asked: this company's {CC_LEGACY_ASKED} legacy addresses "
+                                f"were asked already")
+                continue
+            left = (deadline - time.monotonic()) if deadline is not None else ASIDE_SECONDS
+            if left <= 0:
+                landed[url] = {"slug": None, "to": None, "hops": [], "on_the_day": True,
+                               "note": "not asked: this company's time was up"}
+                continue
+            try:
+                landed[url] = await _aside(clearcompany_landing, url, seconds=min(ASIDE_SECONDS, left))
+            except asyncio.TimeoutError:
+                landed[url] = {"slug": None, "to": None, "hops": [], "on_the_day": True,
+                               "note": "no answer before this company's time was up"}
+    named: dict = {}                            # page -> its row's board
+    kept = []
+    for e in rec.get("elsewhere") or []:
+        legacy = e.pop(_LEGACY, None) if isinstance(e, dict) else None
+        if not isinstance(e, dict) or e.get("vendor") != CC_LEGACY:
+            kept.append(e)
+            continue
+        urls = list(dict.fromkeys(_cc_legacy_url(a) for a in (legacy or {}).get("addresses") or ()))
+        got = [landed.get(u) for u in urls]
+        slugs = {g["slug"].lower() for g in got if g and g.get("slug")}
+        if not got or len(slugs) != 1 or not all(g and g.get("slug") for g in got):
+            # KEPT, AND SAID WHY: what came back, or why it was not asked
+            if not urls:
+                notes = [("not asked: seen on a page that is not theirs alone"
+                          if who.of(str(e.get("page") or ""))[0] != "own" else
+                          "not asked: its address was not known whole")]
+            elif e.get("element") not in _CC_FOLLOWED:
+                notes = [f"not asked: named in a {e.get('element') or 'form'} - only a link, a "
+                         f"frame or a redirect of theirs is followed"]
+            elif who.of(str(e.get("page") or ""))[0] != "own":
+                notes = ["not asked: seen on a page that is not theirs alone"]
+            else:
+                notes = [(g or {}).get("note") or why_not.get(u) or "" for g, u in zip(got, urls)]
+                if len(slugs) > 1:
+                    notes.append(f"its addresses land on {len(slugs)} hosted sites")
+            e["note"] = _short("; ".join(dict.fromkeys(n for n in notes if n)))
+            if any(g and g.get("on_the_day") for g in got):
+                e["on_the_day"] = True
+            kept.append(e)
+            continue
+        first = next(g for g in got if g and g.get("slug"))
+        rec["candidates"].append({
+            "type": "clearcompany", "ref": first["slug"], "element": e.get("element"),
+            "saw": _short(f"{e.get('saw') or ''} -> {first['to']}"), "times": e.get("times") or 1,
+            "page": e.get("page"), "hop": legacy.get("hop", 0)})
+        named[str(e.get("page") or "")] = True
+    if named:
+        kept = [e for e in kept if not (isinstance(e, dict) and e.get("vendor") == "clearcompany-other"
+                                        and str(e.get("page") or "") in named)]
+    rec["elsewhere"] = kept
+
+
+def jobvite_account_board(rec: dict) -> None:
+    """The whole site's say on a Jobvite account named by its company id (a
+    jobvitefeed candidate), filled in place.
+
+    WHERE THEIR SITE NAMES A jobs.jobvite.com CAREER SITE, on any page, that
+    is the candidate, and every account form is filed as it was before the
+    feed had a reader: jobvite-tenant, a doubt (the page-level rule is
+    jobvite_account_forms; this is the same across pages). Otherwise the
+    account is the board.
+
+    ITS FURNITURE IS NOT SORTED HERE: the widget's own assets beside it were
+    left out as its page was read (sightings, jobvite_widget_asset), off the
+    whole address. Here only `saw` was left, cut to 160 characters and its
+    people taken out, and a page's other Jobvite address - a jobs.jobvite.com
+    career site's loader, written near the start of an app.jobvite.com
+    address - read as the widget's own and was dropped, and the door wired
+    the feed with no doubt (review 12's verifier, 2026-11-23)."""
+    feeds = [c for c in rec["candidates"] if c.get("type") == "jobvitefeed"]
+    if not feeds:
+        return
+    if any(c.get("type") == "jobvite" for c in rec["candidates"]):
+        rec["candidates"] = [c for c in rec["candidates"] if c.get("type") != "jobvitefeed"]
+        rec["elsewhere"].extend({"vendor": "jobvite-tenant", "saw": c.get("saw"),
+                                 "page": c.get("page"), "element": c.get("element"),
+                                 "times": c.get("times") or 1} for c in feeds)
 
 
 def _board_host(kind: str, ref) -> str:
@@ -3079,7 +4007,9 @@ def summary(companies: dict) -> list[str]:
     """Counts only. The Actions log is public, and a company's name beside
     "blocked" or "left for another site" is not ours to publish there."""
     n = len(companies)
-    pointed = [r for r in companies.values() if r["candidates"]]
+    # (a posting is not a board: counted apart, never as a platform pointed to)
+    pointed = [r for r in companies.values() if any(c["type"] != POSTING for c in r["candidates"])]
+    posted = [r for r in companies.values() if any(c["type"] == POSTING for c in r["candidates"])]
     unread = [r for r in companies.values()
               if not any(p["status"] == "read" for p in r["pages"])]
     left = [r for r in companies.values() if r["left_site"]]
@@ -3088,7 +4018,7 @@ def summary(companies: dict) -> list[str]:
     doubted = [r for r in nothing if r["off_site"]]
     by_kind = collections.Counter()
     for r in pointed:
-        for kind in {c["type"] for c in r["candidates"]}:
+        for kind in {c["type"] for c in r["candidates"]} - {POSTING}:
             by_kind[kind] += 1
     # a tenant form or a no-board form belongs to a platform we read: it is
     # not one with "no reader" (third review's Jobvite reviewer, 2026-11-21)
@@ -3098,6 +4028,8 @@ def summary(companies: dict) -> list[str]:
             (by_form if v in TENANT_FORMS or v in _NO_BOARD_IN_IT else by_vendor)[v] += 1
     out = [f"{n} companies in the file",
            f"  {len(pointed)} whose own site points to a board we can read",
+           f"  {len(posted)} whose own site links a Paylocity posting (the wiring door asks "
+           f"the posting's page which board it names)",
            f"  {len(nothing)} read, no readable board named as their own"
            + (f" ({len(doubted)} of them with one named where it is not theirs to "
               f"claim: off_site)" if doubted else ""),
@@ -3139,7 +4071,7 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
     def keep(c: dict, rec: dict) -> None:
         # (again here: a look that was stopped from outside never reached
         # its own last line)
-        rec = results[c["id"]] = _no_addresses(rec)
+        rec = results[c["id"]] = _no_addresses(posting_forms(rec))
         fresh[0] += 1
         if a.show:
             print(_line(c["id"], rec), flush=True)
@@ -3177,7 +4109,7 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
                          "python -m playwright install chromium") from exc
     gate = asyncio.Semaphore(RENDER_AT_ONCE)
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
 
         async def one(c: dict) -> None:
             async with gate:

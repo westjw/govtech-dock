@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.adtran.com/en/newsroom/press-releases/20261209-australian-defence-science-and-technology-group-testing-demonstrates-oscilloquartz"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Sure advances 5G expansion across Guernsey, Jersey and the Isle of Man with Adtran and Fibre Technologies Ltd",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.adtran.com/en/newsroom/press-releases/20261201-sure-advances-5g-expansion-across-guernsey-jersey-and-the-isle-of-man-with-adtran"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "Comsol Networks selects managed optical fiber network solution from Adtran and NEC XON to drive 5G growth in South Africa",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.adtran.com/en/newsroom/press-releases/20261124-comsol-networks-selects-managed-optical-fiber-network-solution-from-adtran-and-nec-xon"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "time",
    "first_seen": "2026-11-19",
@@ -38,7 +65,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "card-date",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Oscilloquartz and Iridium expand resilient positioning and navigation capabilities with new PNT service integration",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20260819-oscilloquartz-expands-us-aerospace-defense-and-government-presence-to-address-rising-demand"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "SAP strengthens its cloud infrastructure in Germany with BSI-approved Layer 1 encryption from Adva Network Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.adtran.com/en/newsroom/press-releases/20260819-sap-strengthens-its-cloud-infrastructure-in-germany-with-bsi-approved-layer-1-encryption"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "TEC reduces pressure on support teams with proactive outage communications powered by Adtran and GOCare",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.adtran.com/en/newsroom/press-releases/20260811-tec-reduces-pressure-on-support-teams-with-proactive-outage-communications"
-  },
-  {
-   "date": "2026-08-06",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Adtran launches Mosaic One Fabric, empowering operators to build custom AI agents and workflows",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://www.adtran.com/en/newsroom/press-releases/20260806-adtran-launches-mosaic-one-fabric-empowering-operators-to-build-custom-ai-agents"
   }
  ],
  "profile": {

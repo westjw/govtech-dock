@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-09-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How to get WhatsApp right in higher ed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/whatsapp-guide-for-higher-ed"
+  },
+  {
+   "date": "2026-09-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Stop broadcasting. Start conversations.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/stop-broadcasting-start-conversations"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "How Leeds turns Forum insights into real results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/leeds-forum-insights"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "What\u2019s new in Gecko: Q1 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/whats-new-in-gecko-q1-2026"
+  },
+  {
+   "date": "2026-04-01",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Clarity and confidence in the final stage of the admissions cycle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/clarity-and-confidence-in-the-final-stage-of-the-admissions-cycle"
+  },
+  {
+   "date": "2026-02-19",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "A simple segmentation framework for event season follow up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/segmentation-framework-for-event-follow-up"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "What HE really needs from AI training right now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/what-he-really-needs-from-ai-training-right-now"
+  },
+  {
+   "date": "2026-02-18",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Five most common gaps in offer holder comms and how to close them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/five-common-gaps-in-offer-holder-comms"
+  },
+  {
+   "date": "2026-01-23",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "Why your data is safe with us",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/why-your-data-is-safe-with-us"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Gecko sells a student engagement platform to colleges and universities. The tools are described as designed exclusively for higher education and built around AI. Enquiries from every channel land in a single inbox for staff to answer.",

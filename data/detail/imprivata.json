@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Navigating new cyber risks: Imprivata experts share their 2027 predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/navigating-new-cyber-risks-imprivata-experts-share-their-2027-predictions"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-10",
+   "headline": "Identity Security Signals: Autonomous cyberattacks, ransomware resilience, and the urgency of securing access",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/identity-security-signals-autonomous-cyberattacks-ransomware-resilience-and-urgency-securing"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Who should have access to criminal justice information? Rethinking access control in public safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/who-should-have-access-criminal-justice-information-rethinking-access-control-public-safety"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-03",
+   "headline": "Keep care moving: Fast, secure access for independent hospitals, medical practices, and specialty clinics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/keep-care-moving-fast-secure-access-independent-hospitals-medical-practices-and-specialty"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "card-date",
+   "first_seen": "2026-11-25",
+   "headline": "What the reported NCIC security incident means for law enforcement agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/what-reported-ncic-security-incident-means-law-enforcement-agencies"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "card-date",
    "first_seen": "2026-11-17",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imprivata.com/blog/five-years-evolution-future-imprivata-privileged-access"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "card-date",
-   "first_seen": "2026-10-20",
-   "headline": "Make secure access easier wherever work happens",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/blog/make-secure-access-easier-wherever-work-happens"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "Authentication Issues Cost Frontline Organizations Thousands of Working Hours Each Year According to Research from Imprivata and FIDO Alliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/company/press/authentication-issues-cost-frontline-organizations-thousands-working-hours-each-year"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "card-date",
-   "first_seen": "2026-10-15",
-   "headline": "When risk rises, security should get smarter, not harder",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/blog/when-risk-rises-security-should-get-smarter-not-harder"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "card-date",
-   "first_seen": "2026-10-14",
-   "headline": "Beyond compliance: Improving workforce efficiency in aged care",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/blog/beyond-compliance-improving-workforce-efficiency-aged-care"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "time",
-   "first_seen": "2026-10-14",
-   "headline": "Imprivata and Verosint merge branding, websites and other marketing materials in support of the recent Imprivata acquisition of Verosint",
-   "kind": "funding",
-   "kind_rule": "acquisition of",
-   "url": "https://www.imprivata.com/company/press/imprivata-and-verosint-websites-merge-2026"
   }
  ],
  "profile": {

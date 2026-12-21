@@ -1,0 +1,143 @@
+{
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion to Showcase Edge AI Traffic Safety Solutions at the 2026 ITS Washington Annual Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-to-showcase-edge-ai-traffic-safety-solutions-at-the-2026-its-washington-annual-conference"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Sponsors NTICC 2026, Showcasing Edge AI Solutions for Tribal Transportation Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-sponsors-nticc-2026-showcasing-edge-ai-solutions-for-tribal-transportation-safety"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Returns to PacTrans Region 10 Transportation Conference for a Fourth Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-returns-to-pactrans-region-10-transportation-conference-for-a-fourth-consecutive-year"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Selected for USDOT SBIR Phase I Award to Develop TrafficPro.AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-selected-for-usdot-sbir-phase-i-award-to-develop-trafficpro-ai"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "USDOT Roadway Safety Innovation Expo Recap: AIWaysion Showcases Edge AI Intersection Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/usdot-roadway-safety-innovation-expo-recap-aiwaysion-showcases-edge-ai-intersection-safety"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Exhibits at Inaugural MIDTRANS 2026 in Lawrence, Kansas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-exhibits-at-inaugural-midtrans-2026-in-lawrence-kansas"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Featured in Cities Today for Washington, DC Autonomous Vehicle Monitoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-featured-in-cities-today-for-washington-dc-autonomous-vehicle-monitoring"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Presents Edge AI Graffiti Detection Research at IEEE ITSC 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-presents-edge-ai-graffiti-detection-research-at-ieee-itsc-2026"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Invited to USDOT\u2019s Inaugural Roadway Safety Innovation Expo in Washington D.C",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-invited-to-usdot-s-inaugural-roadway-safety-innovation-expo-in-washington-d-c"
+  },
+  {
+   "date": "2026-09-04",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Wins DC Autonomous Vehicle Observation (AVO) Zone Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-wins-dc-autonomous-vehicle-observation-avo-zone-challenge"
+  },
+  {
+   "date": "2026-08-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Concludes Successful Curb Activity Pilot with NYC DOT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-concludes-successful-curb-activity-pilot-with-nyc-dot"
+  },
+  {
+   "date": "2026-08-05",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "AIWaysion Supports AI-Powered Crowd Analytics at FIFA World Cup 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aiwaysion.com/post/aiwaysion-supports-ai-powered-crowd-analytics-at-fifa-world-cup-2026"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "AIWaysion builds plug-and-play edge AI hardware and software for roadway infrastructure, combining computer vision and sensor fusion with onboard AI processing. The devices collect traffic data such as vehicle volume, speed, classification, and travel time, as well as pedestrian and micromobility counts. They also support road safety functions including adaptive signal control, dilemma zone protection, wrong way driving detection, and integration with signal controllers, beacons, message boards, and V2X message generation, plus smart parking and curb management event tracking.",
+   "The company states it has been deployed at over 200 locations and names state and local DOTs as users of its technology. AIWaysion is a University of Washington spin-off founded by two professors, positioning the company within transportation engineering research origins."
+  ],
+  "quote": {
+   "text": "200+ Deployed Locations | 15+ State & Local DOTs | BABA Compliant | US Patented Tech.",
+   "url": "https://www.aiwaysion.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.aiwaysion.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aiwaysion.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aiwaysion.com/"
+   ],
+   [
+    "https://www.aiwaysion.com/",
+    "https://www.aiwaysion.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

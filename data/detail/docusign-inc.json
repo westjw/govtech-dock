@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Can AI Extract Data From Contracts? How to Turn Signed Agreements Into Searchable Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/ai-contract-data-extraction"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "Can AI Identify Contract Risk Across Your Whole Portfolio? What Legal Teams Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/AI-identify-contract-risk-legal-portfolio-exposure"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "How to Use AI to Manage Supplier Contracts in Procurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/AI-supplier-contract-management-procurement"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Navigating California\u2019s 2027 SaaS Sales Tax",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/california-saas-sales-tax-2027"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Moving eSignature to Azure Meant Sharding its Database First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/how-we-migrated-esign-to-microsoft-azure-part-1"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -62,51 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/docusign-leader-2026-idc-marketscape-worldwide-contract-life-cycle-management-software-corporate-legal"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Docusign Acquires Suplari to Accelerate AI-Powered Contract Management for Procurement",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://www.docusign.com/blog/docusign-acquires-suplari"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Take the Friction Out of HR Operations with Docusign IAM for HR",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/streamline-hr-operations-iam-for-hr"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "From Investment to Impact: Modernizing Agreement Management for the Rural Health Transformation Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/from-investment-to-impact-modernizing-agreement-management-for-the-rural-health-transformation-program"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Financial Institutions Can Now Use Mobile Driver\u2019s Licenses to Meet CIP Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/financial-institutions-can-now-use-mobile-drivers-licenses-to-meet-cip-requirements"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "How to Transform Fragmented Agreement Tools into a Strategic Enterprise Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/how-to-transform-fragmented-agreement-tools-into-a-strategic-enterprise-platform"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Docusign sells an agreement management platform that lets users analyze agreements with AI, sign documents electronically, and automate workflows. The platform supports sending, signing and tracking documents from almost any device, including collaborative commenting and shared templates. It also offers Contract Lifecycle Management software to create, review, negotiate, route and manage contracts.",
+   "Docusign markets its products across multiple business functions, including Sales, Customer Experience, Procurement, Human Resources, and Legal. For procurement teams, it offers tools to streamline intake-to-procurement workflows while maintaining compliance. Agreement Preparation tools are used by financial and insurance organizations for loan agreements, mortgage paperwork and insurance forms."
+  ],
+  "quote": {
+   "text": "Analyze agreements with AI, sign documents electronically, and automate workflows with the Intelligent Agreement Management (IAM) platform.",
+   "url": "https://www.docusign.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.docusign.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/clm",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/platform/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/agreement-preparation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.docusign.com",
+    "https://www.docusign.com/products/clm"
+   ],
+   [
+    "https://www.docusign.com",
+    "https://www.docusign.com/products/agreement-preparation"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

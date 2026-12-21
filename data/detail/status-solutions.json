@@ -1,4 +1,87 @@
 {
+ "news": [
+  {
+   "date": "2026-09-14",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Status Solutions Adds New Inovonics Duress Card to Situational Awareness Offering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/status-solutions-adds-new-inovonics-duress-card-to-situational-awareness-offering/"
+  },
+  {
+   "date": "2026-08-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Verizon Business and Status Solutions Network Showcase How Connectivity, Technology, and Community Partnerships Strengthen School Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/verizon-business-and-status-solutions-network/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Status Solutions Network empowers communities to support school safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/status-solutions-network-empowers-school-safety/"
+  },
+  {
+   "date": "2026-05-13",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Pulaski County & Pulaski County Public Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/pulaski-county-public-schools/"
+  },
+  {
+   "date": "2025-07-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Status Solutions Wins 2025 Campus Safety BEST Award for CATIE Mobile",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/campus-safety-best-catie-mobile-2025/"
+  },
+  {
+   "date": "2025-04-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Status Solutions Announces Strategic Partnership with Critical Response Group to Enhance CATIE Mobile\u2019s Emergency Response Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/partnership-with-critical-response-group/"
+  },
+  {
+   "date": "2025-04-03",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Northern Medina County Chamber Alliance \u2013 The Buzz on Business",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/northern-medina-county-chamber-alliance/"
+  },
+  {
+   "date": "2025-03-19",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "SARA Implementation Boosts Safety in All Pulaski County Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/pulaski-county-schools/"
+  },
+  {
+   "date": "2025-01-24",
+   "date_source": "feed",
+   "first_seen": "2026-12-19",
+   "headline": "Advancing Safety and Efficiency at Stonehill Communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.statussolutions.com/stonehill-communities/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Status Solutions sells situational awareness technology covering life safety, environmental monitoring, security, and mass notification. The company describes those services as life safety assurance, real-time security monitoring and data analysis, environmental awareness, and mass notification technologies.",

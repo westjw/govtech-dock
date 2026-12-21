@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "More visibility, more control: Introducing the latest enhancements to Maintenance Manager",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.brightlysoftware.com/blog/more-visibility-more-control-introducing-the-latest-enhancements-to-maintenance-manager"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Transforming asset management: How good data and OCR overcome the hidden costs of poor asset visibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/transforming-asset-management-how-good-data-and-ocr-overcome-the-hidden-costs-of-poor-asset"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Managing high-volume healthcare inspections without sacrificing traceability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/managing-high-volume-healthcare-inspections-without-sacrificing-traceability"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -19,6 +46,15 @@
    "url": "https://www.brightlysoftware.com/blog/when-should-you-replace-an-asset-look-beyond-asset-age"
   },
   {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "When should you replace an asset? Look beyond asset age",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/when-should-you-replace-an-asset-look-beyond-asset-age"
+  },
+  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -26,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brightlysoftware.com/blog/why-connected-operations-are-essential-in-senior-living-communities"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-15",
+   "headline": "Why connected operations are essential in senior living communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/why-connected-operations-are-essential-in-senior-living-communities"
   },
   {
    "date": "2026-10-22",
@@ -55,58 +100,13 @@
    "url": "https://www.brightlysoftware.com/blog/three-key-considerations-for-choosing-an-asset-management-software-partner"
   },
   {
-   "date": "2026-10-14",
+   "date": "2026-10-15",
    "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "From workforce pressure to smarter operations: How technology is changing senior living",
+   "first_seen": "2026-12-15",
+   "headline": "Three key considerations for choosing an asset management software partner",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/from-workforce-pressure-to-smarter-operations-how-technology-is-changing-senior-living"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "From workforce pressure to smarter operations: How technology is changing senior living",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/from-workforce-pressure-to-smarter-operations-how-technology-is-changing-senior-living"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Launching a CMMS in two weeks: A practical guide for manufacturers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/launching-a-cmms-in-two-weeks-a-practical-guide-for-manufacturers"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The property tax squeeze: Why scenario modeling is no longer optional",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/the-property-tax-squeeze-why-scenario-modeling-is-no-longer-optional"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Rethinking healthcare\u2019s approach to infrastructure investment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/ai-aspirations-vs-operational-reality-overcoming-implementation-anxieties"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Rethinking healthcare\u2019s approach to infrastructure investment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/rethinking-healthcares-approach-to-infrastructure-investment"
+   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/three-key-considerations-for-choosing-an-asset-management-software-partner"
   }
  ],
  "profile": {

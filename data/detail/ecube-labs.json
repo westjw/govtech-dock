@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2021-08-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Tres experiencias inmersivas familiares(El C. C. Gl\u00f2ries ofrece realidad aumentada, 3D sin gafas y originales fotos)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/tres-experiencias-inmersivas-familiaresel-c-c-glories-ofrece-realidad-aumentada-3d-sin-gafas-y-originales-fotos/"
+  },
+  {
+   "date": "2021-04-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "3 model cities without waste, \u201cJapan, South Korea, Taiwan\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/3-model-cities-without-waste-japan-south-korea-taiwan/"
+  },
+  {
+   "date": "2021-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "THE MOST INTERESTING SMART WASTE STARTUP STARTUPS IN THE WORLD IN 2020",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/vuoden-2020-kiinnostavimmat-alykkaan-jatehuollon-startup-yritykset-maailmassa/"
+  },
+  {
+   "date": "2021-02-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What Is Smart Dumpster Monitoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/what-is-smart-dumpster-monitoring/"
+  },
+  {
+   "date": "2020-11-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Extended Producer Responsibility: Better Recycling and Resource Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/extended-producer-responsibility-better-recycling-and-resource-management/"
+  },
+  {
+   "date": "2020-10-28",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "5 Ways to Reduce Halloween Waste",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/5-ways-to-reduce-halloween-waste/"
+  },
+  {
+   "date": "2020-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Trash Bin Installation 101: Important Questions to Ask (Part 1)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/trash-bin-installation-101-important-questions-to-ask-part-1/"
+  },
+  {
+   "date": "2020-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Pay-as-you-throw: What it is and Why it Should be Implemented",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecubelabs.com/pay-as-you-throw-what-it-is-and-why-it-should-be-implemented/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Ecube Labs sells waste management systems pitched at cities that want cleaner streets and lower collection costs. The company was established in 2011. Buyers are cities and waste collection organizations trying to cut costs by dropping unnecessary pickups and running dynamic routes and schedules.",

@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "24Pet provides microchip products for pet identification, sold under the transitioning 24Petwatch to PetPlace brand, along with a registry for lost pet recovery. The microchips are ISO certified and come with registration materials for implanting facilities to use. The company also offers shelter management software products, Chameleon and PetPoint, for animal tracking and operations.",
+   "Chameleon is used by municipal animal shelters for data management, licensing, and field operations. PetPoint is a cloud-based shelter software option that organizes intake, kennel management, medical care, and adoption workflows. The homepage states the company provides solutions tailored for rescues, shelters, and veterinary clinics."
+  ],
+  "quote": {
+   "text": "Transformative Shelter Management Software",
+   "url": "https://www.24pet.com/products/chameleon"
+  },
+  "sources": [
+   {
+    "url": "https://www.24pet.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.24pet.com/products/microchips",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.24pet.com/products/chameleon",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.24pet.com/products/petpoint",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.24pet.com/products/microchips",
+    "https://www.24pet.com/products/chameleon"
+   ],
+   [
+    "https://www.24pet.com/products/chameleon",
+    "https://www.24pet.com/products/petpoint",
+    "https://www.24pet.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

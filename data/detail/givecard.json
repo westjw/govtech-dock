@@ -81,5 +81,35 @@
    "kind_rule": null,
    "url": "https://www.givecard.com/news/empowering-women-in-crisis-through-agile-giving-with-givecard"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GiveCard operates a platform for issuing prepaid cards and disbursing funds, built for organizations that need to move and track money quickly. The platform lets organizations issue cards, disburse funds, and manage recipients from a single dashboard.",
+   "The product includes fraud detection systems, support for over 20 languages, brandable SMS and email communications, and audit-ready funding history. It also supports digital wallets, on demand card funding, custom activation flows, and custom user roles and access. The platform is designed to integrate into existing software setups, including platforms like Salesforce, Quickbooks, and Netsuite."
+  ],
+  "quote": {
+   "text": "The simplest way to disburse funds at scale",
+   "url": "https://www.givecard.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.givecard.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.givecard.com/product",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.givecard.com"
+   ],
+   [
+    "https://www.givecard.com/product"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "A Christmas Carol for the Agentic Age",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.druidai.com/blog/a-christmas-carol-for-the-agentic-age"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Introducing Druid WorkOne: where people and agents work as one",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.druidai.com/news/introducing-druid-workone-where-people-and-agents-work-as-one"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "time",
    "first_seen": "2026-11-11",
@@ -8,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/news/druid-wins-two-microsoft-awards-for-ai-agents-that-do-real-work"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "time",
+   "first_seen": "2026-10-21",
+   "headline": "The AI Reality Check: Druid AI Production Data Reveals the Gap Between AI Hype and Enterprise Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.druidai.com/news/druid-ai-production-data-reveals-the-gap-between-ai-hype-and-enterprise-adoption"
   },
   {
    "date": "2026-10-26",
@@ -80,33 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/ai-in-college-admissions"
-  },
-  {
-   "date": "2026-07-31",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "What student engagement platforms do after hours",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.druidai.com/blog/student-engagement-platforms"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "The AI agent reference model: a complete anatomy of a production agent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.druidai.com/blog/ai-agent-reference-model-complete-anatomy-production-ai-agent"
-  },
-  {
-   "date": "2026-07-03",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Your biggest access channel is still a phone queue. And your automation strategy ignores it.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.druidai.com/blog/ai-voice-agents-for-healthcare-the-phone-queue-is-still-your-biggest-access-channel.-now-it-can-run-itself"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Druid AI sells AI agents built for enterprise work, designed to understand business context, connect to existing systems, and execute multi-step processes. The platform includes a Conductor orchestration layer that routes work across specialist agents and systems to complete end-to-end tasks. Customers can use models such as Azure OpenAI, Anthropic Claude, or Druid's own private LLM, with retrieval-augmented generation to keep answers grounded in company data.",
+   "Druid AI markets this platform across sectors including healthcare, higher education, banking, insurance, and retail. The company positions its offering for higher education use cases such as scaling enrollment and retention through continuous student support."
+  ],
+  "quote": {
+   "text": "AI Agents built for enterprise",
+   "url": "https://www.druidai.com/platform/druid-ai-agents"
+  },
+  "sources": [
+   {
+    "url": "https://www.druidai.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/druid-ai-agents",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/enterprise-agentic-platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/ai-agent-orchestration",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.druidai.com/platform/druid-ai-agents",
+    "https://www.druidai.com/platform/ai-agent-orchestration"
+   ],
+   [
+    "https://www.druidai.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

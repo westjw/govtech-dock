@@ -1,0 +1,153 @@
+{
+ "news": [
+  {
+   "date": "2026-10-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How does Beacon compare to Forethought",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/beacon-and-forethought-comparison"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Lovejoy ISD built a repeatable foundation for lesson plans",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/how-lovejoy-isd-built-a-repeatable-foundation-for-lesson-plans"
+  },
+  {
+   "date": "2026-10-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Ector County ISD improved student support with assessment data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/how-ector-county-isd-improved-student-support-with-assessment-data"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Entry and exit tickets are your most valuable play",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/entry-and-exit-tickets"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Curriculum and Assessment Leaders Have to Work Together to Improve Student Performance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/curriculum-and-assessment-leaders-have-to-work-together"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Single Test Analysis: Easily Analyze Student Assessment Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/single-test-analysis-easily-analyze-student-assessment-data"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Mutli-Test Analysis: Study Assessment Trends Over Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/mutli-test-analysis-study-assessment-trends-over-time"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Mastery Tracker: Monitor Student Progress with Assessment Scores and Teacher Observations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/mastery-tracker-monitor-student-progress-with-assessment-scores-and-teacher-observations"
+  },
+  {
+   "date": "2026-07-31",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Admins can prepare their new teachers for success with these 8 practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/how-admins-can-prepare-their-new-teachers-for-success"
+  },
+  {
+   "date": "2026-06-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "When Passion Is Not Enough: Why Supporting Educators Requires Systemic Change",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/when-passion-is-not-enough-why-supporting-educators-requires-systems"
+  },
+  {
+   "date": "2026-05-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "What is the difference between through-year assessments and standardized tests?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/what-is-the-difference-between-through-year-assessments-and-standardized-tests"
+  },
+  {
+   "date": "2026-03-31",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Curriculum 101: Use assessment data to create effective interventions and enrichment programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eduphoria.com/resources/use-assessment-data-to-create-effective-interventions-and-enrichment-programs"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Eduphoria builds education software for K-12 districts, including Aware for authoring, administering, and analyzing online assessments. Aware includes a secure LockDown Browser for test administration and data visualization tools for analyzing results. The company also offers Strive, a teacher evaluation and professional growth management system covering the cycle from goal creation to summative evaluation.",
+   "A third product, Beacon, supports curriculum planning by letting instructional teams collaborate on scope and sequence and curriculum activities. Strive also produces exports that contain data fields required for Teacher Incentive Allotment applications in Texas."
+  ],
+  "quote": {
+   "text": "Author, administer, and analyze your online assessments in one dynamic application.",
+   "url": "https://www.eduphoria.com/products/aware"
+  },
+  "sources": [
+   {
+    "url": "https://www.eduphoria.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products/aware",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products/strive",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.eduphoria.com/products",
+    "https://www.eduphoria.com/products/aware",
+    "https://www.eduphoria.com/products/strive"
+   ],
+   [
+    "https://www.eduphoria.com/products",
+    "https://www.eduphoria.com/products/strive"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

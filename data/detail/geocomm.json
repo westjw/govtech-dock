@@ -1,0 +1,146 @@
+{
+ "news": [
+  {
+   "date": "2026-07-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "GeoComm and geoConvergence Announce Partnership to Support the Future of Indoor Mapping",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/geocomm-and-geoconvergence-announce-partnership-to-support-the-future-of-indoor-mapping"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "AI-Powered Target Location: Finding the Place Responders Actually Need to Go",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/ai-powered-target-location-finding-the-place-responders-actually-need-to-go"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Map Conversion Is a Workflow Problem, Not a GIS Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/map-conversion-is-a-workflow-problem-not-a-gis-problem"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "How New Mexico Strengthened Emergency Response with Public Safety Grade GIS Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/how-new-mexico-strengthened-emergency-response-with-public-safety-grade-gis-data"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Palm Beach County Schools Strengthen Safety with Indoor Maps Across 200+ Campuses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/palm-beach-county-schools-strengthen-safety-with-indoor-maps-across-200-campuses"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "The Next Generation of DFR Will Be About Decision Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/the-next-generation-of-dfr-will-be-about-decision-intelligence"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "How Caller Location Guides NG9-1-1 Call Routing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/how-caller-location-guides-ng9-1-1-call-routing"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "What Is School Emergency Call Routing in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/what-is-school-emergency-call-routing-in-2026"
+  },
+  {
+   "date": "2026-07-10",
+   "date_source": "dateline",
+   "first_seen": "2026-12-19",
+   "headline": "Why School Safety is Built Before a Crisis",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/why-school-safety-is-built-before-a-crisis"
+  },
+  {
+   "date": "2026-06-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "GeoComm Launches Map Converter to Accelerate the Conversion of Static Floorplans into Response Ready Indoor GIS Data",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.geocomm.com/posts/geocomm-launches-map-converter-to-accelerate-the-conversion-of-static-floorplans-into-response-ready-indoor-gis-data"
+  },
+  {
+   "date": "2026-06-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "GeoComm Joins Make Our Schools Safe as 2026 Annual Partner to Help Strengthen School Emergency Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/geocomm-joins-make-our-schools-safe-as-2026-annual-partner-to-help-strengthen-school-emergency-response"
+  },
+  {
+   "date": "2026-04-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Pickens County School District Strengthens School Safety with GeoComm\u2019s Interactive Indoor Mapping Solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geocomm.com/posts/pickens-county-school-district-strengthens-school-safety-with-geocomms-interactive-indoor-mapping-solution"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "GeoComm provides location data and mapping products built for emergency response, including continuously maintained GIS data and interactive indoor maps that guide responders through buildings during emergencies. The company also produces outdoor maps intended to help responders locate incidents and navigate communities, alongside campus maps meant to improve coordination between schools and first responders. GeoComm positions its data and maps as embeddable within other platforms, extending its location intelligence beyond its own direct customers.",
+   "The company describes itself as serving public safety and school safety since its founding, with a stated reach across communities nationwide."
+  ],
+  "quote": {
+   "text": "Public safety grade location data & maps",
+   "url": "https://www.geocomm.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.geocomm.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.geocomm.com/category/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.geocomm.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.geocomm.com"
+   ],
+   [
+    "https://www.geocomm.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

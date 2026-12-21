@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-19",
+   "headline": "'Twas the Night Before Christmas, and the Phone Still Rang",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/twas-the-night-before-christmas"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Don\u2019t Write Off December: 12 Holiday Hesitations Admissions \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/12-holiday-hesitations"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Waitlist Call: What a Mother Hears When She Asks for \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/the-waitlist-call"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Best Admissions Month We Ever Had Was December What one holiday season taught me about leadership, patient engagement, and the power of a better \u2026 Blog",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/the-best-admissions-month-we-ever-had-was-december"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "After the Table Clears: The Calls That Come With \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/after-the-table-clears"
+  },
+  {
+   "date": "2026-11-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "More Calls, Fewer People: A Thanksgiving Week Plan for Your \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/more-calls-fewer-people"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Safety Is the Design, Not the Disclaimer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/safety-is-the-design"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Guide, Not Gatekeeper: Five Habits of Care for the First \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/guide-not-gatekeeper"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "An Empty Bed Starts With a Phone Call: Five Numbers Worth \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/an-empty-bed-starts-with-a-phone-call"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "The Hardest Yes in Health Care: What AI Has to Get Right \u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://anonymoushealth.com/blog/the-hardest-yes-in-health-care"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Anonymous Health sells artificial intelligence software to behavioral health providers, positioned as enterprise class AI for that field. Its central product is described as the world's first AI contact center for behavioral health.",

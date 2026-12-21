@@ -1,0 +1,120 @@
+{
+ "news": [
+  {
+   "date": "2026-08-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "The Best Way to Eliminate a Bottleneck Might Not Be What You Think",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/the-best-way-to-eliminate-a-bottleneck-might-not-be-what-you-think"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Why Distribution Efficiency Doesn't End at the Dock Door",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/why-distribution-efficiency-doesnt-end-at-the-dock-door"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Becoming the Delivery Partner Retailers Prefer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/becoming-the-delivery-partner-retailers-prefer"
+  },
+  {
+   "date": "2026-05-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Tosca Ltd. and Rehrig Pacific Revolutionize Specialty Egg Shipping with New 6315 Reusable Packaging Container",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/tosca-ltd-and-rehrig-pacific-revolutionize-specialty-egg-shipping-with-new-6315-reusable-packaging-container"
+  },
+  {
+   "date": "2026-05-07",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Why So Many Protein Operations Are Rethinking Bin Quality",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/why-so-many-protein-operations-are-rethinking-bin-quality"
+  },
+  {
+   "date": "2026-01-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Changing the Game in Foodservice Delivery with Rehrig Pacific\u2019s Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/changing-the-game-in-foodservice-delivery-with-rehrig-pacifics-solutions"
+  },
+  {
+   "date": "2025-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-19",
+   "headline": "Breaking the Mold with the Flex Bin",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/breaking-the-mold-with-the-flex-bin"
+  },
+  {
+   "date": "2025-08-19",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Rehrig Pacific Named an Official Bin Manufacturing Partner for AutoStore in U.S.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/rehrig-pacific-named-an-official-bin-manufacturing-partner-for-autostore-in-us"
+  },
+  {
+   "date": "2025-07-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "From The Jetsons to Just-in-Time: The Future of Warehouse Automation Starts with Smarter Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/from-the-jetsons-to-just-in-time-the-future-of-warehouse-automation-starts-with-smarter-infrastructure"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Rehrig Pacific makes residential roll-out carts intended for curbside collection programs. Its waste and recycling product line also includes commercial front-load containers, public litter containers, round cans, and recycling bins in multiple sizes. The company also offers technology products for tracking these containers, including work order and inventory tools and industrial container tracking.",
+   "The company positions itself as providing solutions to municipality and waste hauler customers for collection programs. Rehrig Pacific also describes itself as a supplier of returnable plastic products and material handling solutions supporting broader supply chain operations. Historically the company built its container tracking software for municipalities and private waste haulers as well."
+  ],
+  "quote": {
+   "text": "Comprehensive and sustainable solutions that empower our municipality and waste hauler customers to do more.",
+   "url": "https://www.rehrigpacific.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.rehrigpacific.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rehrigpacific.com/waste-and-recycling/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.rehrigpacific.com/about/history",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.rehrigpacific.com/waste-and-recycling/products"
+   ],
+   [
+    "https://www.rehrigpacific.com",
+    "https://www.rehrigpacific.com/about/history"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

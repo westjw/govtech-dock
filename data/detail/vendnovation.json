@@ -1,0 +1,115 @@
+{
+ "news": [
+  {
+   "date": "2026-12-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Police Training Equipment: Closing the Gap Between Officer Readiness and Accountability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/law-enforcement-equipment-management/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Secure Storage for Correctional Facilities: The Role of Smart Lockboxes in Cellphone Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/how-correctional-facilities-are-securely-storing-cellphones/"
+  },
+  {
+   "date": "2026-08-26",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Q&A With VendNovation\u2019s Emily Kay Fischer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/qa-with-vendnovations-emily-kay-fischer/"
+  },
+  {
+   "date": "2026-07-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Burnsville Library Installs Harm Reduction Vending Machine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/burnsville-harm-reduction-vending-machine/"
+  },
+  {
+   "date": "2026-06-16",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Law Enforcement Asset Management: How Smart Lockers Improve Accountability, Security, and ROI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/law-enforcement-asset-management/"
+  },
+  {
+   "date": "2026-05-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "New DEA Regulations for EMS Ambulances: How Automated Dispensing is the Answer",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/new-dea-regulations-for-ems-ambulances/"
+  },
+  {
+   "date": "2026-04-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Why Vending Machine Inventory Management is Critical for High-Demand Industries",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/why-vending-machine-inventory-management-is-critical/"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Smarter Vending Machine Management Starts in the Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/smarter-vending-machine-management-starts-in-the-cloud/"
+  },
+  {
+   "date": "2025-10-23",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "VendNovation\u2019s Harm Reduction Vending Machines Coming to Adirondacks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vendnovation.com/vendnovations-harm-reduction-vending-machines-coming-to-adirondacks/"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "VendNovation provides cloud-based vending management software that gives organizations centralized control and real-time visibility into product dispensing. The company integrates smart vending machines, smart lockers, kiosks, and accessories with this software to enable user authentication, credit card payments, transaction reporting, and inventory management. It also offers a conversion kit that turns existing vending equipment into connected, smart-control systems without full replacement.",
+   "These dispensing solutions are positioned for a range of industries including PPE and MRO supply delivery, harm reduction supplies, medical supplies and narcotics control, student health services, school cafeterias, IT asset distribution, and public safety gear."
+  ],
+  "quote": {
+   "text": "Our cloud-based vending management software enables organizations to have centralized control and real-time visibility into product dispensing from anywhere at any time.",
+   "url": "https://vendnovation.com"
+  },
+  "sources": [
+   {
+    "url": "https://vendnovation.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vendnovation.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vendnovation.com"
+   ],
+   [
+    "https://vendnovation.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

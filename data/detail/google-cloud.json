@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Google Cloud provides state and local governments with AI-powered solutions intended to drive efficiency, engagement, and innovation across agency operations. Its offerings span health and human services, including Document AI for eligibility checks on programs such as SNAP, TANF, WIC, and Medicaid. It also sells the Gemini platform, a full-stack foundation for building, scaling, and governing enterprise-grade AI agents grounded in organizational data.",
+   "Products used by government customers include BigQuery, Cloud Load Balancing, Pub/Sub, Cloud SQL, Compute Engine, Datastream, Looker, and Google Kubernetes Engine. Transportation agencies can also use its tools, such as geospatial platforms and traffic data analysis, to improve infrastructure planning and road safety."
+  ],
+  "quote": {
+   "text": "Gemini platform is our open and comprehensive platform that empowers businesses to rapidly build, scale, govern and optimize enterprise-grade agents grounded in your enterprise data.",
+   "url": "https://cloud.google.com/products/gemini-enterprise-agent-platform"
+  },
+  "sources": [
+   {
+    "url": "https://cloud.google.com/gov/state-and-local",
+    "fetched_on": null
+   },
+   {
+    "url": "https://cloud.google.com/products/gemini-enterprise-agent-platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://cloud.google.com/customers/ildhs",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://cloud.google.com/gov/state-and-local",
+    "https://cloud.google.com/products/gemini-enterprise-agent-platform"
+   ],
+   [
+    "https://cloud.google.com/customers/ildhs",
+    "https://cloud.google.com/gov/state-and-local"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Singlewire Software\u2019s InformaCast Alert Named Platinum Winner in THE Journal\u2019s 2026 Product of the Year Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.singlewire.com/news/informacast-alert-wins-the-journal-product-of-the-year-award"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Integrated Campus Safety Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.singlewire.com/news/integrated-campus-safety-platform"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Singlewire Software Launches Unified Campus Safety Management Suite",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.singlewire.com/news/launches-unified-campus-safety-management-suite"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.singlewire.com/news/singlewire-informacast-wearable-alert-badge-wins-2026-vision-award"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Build Emergency Readiness Into School Comms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.singlewire.com/news/build-emergency-readiness-into-school-comms"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Singlewire Software Report Finds K-12 Emergency Readiness Is Built in the Daily Routine",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.singlewire.com/news/singlewire-software-report-finds-k12-emergency-readiness-built-in-dailyroutine"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "8th Annual Vision Awards Winners Announced",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.singlewire.com/news/8th-annual-vision-award-winners-announced-singlewire"
   }
  ],
  "profile": {

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The platform extracts fields, business rules, calculations, integrations and submission handling, then rebuilds them as named rules and controls that analysts can read and change without a developer. Output is deployed as a responsive web and native mobile application with accessibility, translation, secured fields, retention and audit trails built in, hosted as SaaS, PaaS or on-premises.",
+   "Unstackr provides practical AI solutions for data capture, including forms, data extraction, integration, and workflow, aimed at organisations with document-driven processes. It has worked with healthcare, finance, insurance, and public sector clients across North America to modernise document-driven business processes. The company positions itself as a path for governments and large enterprises to move from legacy forms to modern web applications within weeks rather than years."
+  ],
+  "quote": {
+   "text": "A viable path for legacy forms to modern enterprise web applications within weeks instead of years.",
+   "url": "https://unstackr.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://unstackr.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://unstackr.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://unstackr.com"
+   ],
+   [
+    "https://unstackr.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

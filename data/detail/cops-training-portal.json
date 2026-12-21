@@ -1,4 +1,42 @@
 {
+ "news": [
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "New Learning Partner, Two New Courses: Resources to Share with Your Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://copstrainingportal.org/2026/12/new-learning-partner-two-new-courses-resources-to-share-with-your-community/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "From IACP Conference Topics to Practical Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://copstrainingportal.org/2026/10/from-iacp-conference-topics-to-practical-training/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Gearing up for the 2026 IACP Annual Conference and Expo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://copstrainingportal.org/2026/10/gearing-up-for-the-2026-iacp-annual-conference-and-expo/"
+  },
+  {
+   "date": "2026-05-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Introduction to Blue Alert",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://copstrainingportal.org/2026/05/news-posts/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "The COPS Training Portal provides no-cost training materials to law enforcement organizations, training academies and individual officers, supporting training already conducted at the local level. It is powered by the National Center for Policing Innovation.",

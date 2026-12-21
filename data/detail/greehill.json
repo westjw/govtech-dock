@@ -1,4 +1,114 @@
 {
+ "news": [
+  {
+   "date": "2026-12-03",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What changes when Smart Tree Inventory becomes routine?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/smart-tree-inventory-routine/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What COP31 Cities Still Need to Know About Their Trees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/cop31-urban-tree-canopy/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "San Francisco: From Street Tree Mapping to Smarter Urban Forest Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/san-francisco-from-street-tree-mapping-to-smarter-urban-forest-management/"
+  },
+  {
+   "date": "2026-11-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "What happens when local tree expertise meets a global network?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/local-tree-expertise-global-network/"
+  },
+  {
+   "date": "2026-10-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Palermo\u2019s urban forest, from a 160-year-old Ficus to 66,000 trees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/palermo-urban-forest/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "25,000 trees for Transport for London",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/london-street-trees-tfl/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Lyon\u2019s street trees: what comes after the map",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/lyon-street-trees-after-the-map/"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Webinar: From Canopy Goals to On-the-Ground Action",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/webinar-from-canopy-goals-to-on-the-ground-action/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Urban tree planting: why the next million trees will be harder",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/urban-tree-planting-next-million-trees/"
+  },
+  {
+   "date": "2026-09-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The people taking us forward",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/the-people-taking-us-forward/"
+  },
+  {
+   "date": "2026-09-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Working and climbing together",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/shaping-27-day-2/"
+  },
+  {
+   "date": "2026-09-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "One Company. One Direction.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.greehill.com/shaping-27-day-1/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "greehill turns an urban forest into a continuously updated, predictive system that reveals the condition of every tree and anticipates risk early. The company captures street-level tree data, builds verified digital twins, and turns them into operational metrics and predictive signals across streets, parks, and districts. LiDAR scanning, AI analysis, and operational workflows connect in one system for predicting change and managing trees every day.",

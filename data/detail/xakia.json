@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Legal Intake Software for In-House Teams (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-legal-intake-software"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Legal Workflow Automation Software for In-House Teams (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-legal-workflow-software"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-04",
+   "headline": "Best Enterprise Legal Management Software (2027)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/best-enterprise-legal-management-software"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-25",
+   "headline": "Meet the team: Cesmina Dela Pena",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.xakiatech.com/blog/meet-the-team-cesmina-dela-pena"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "near-h1",
    "first_seen": "2026-11-18",
@@ -71,42 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.xakiatech.com/blog/legal-dashboards-for-in-house-teams"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Legal Spend Management: Stop Guessing Where the Budget Goes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/legal-spend-management-visibility-and-control"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Best Legal Intake Software for In-House Teams (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/best-legal-intake-software"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Free Contract Management Software for In-House Legal Teams: What Xakia Does Differently",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/free-contract-management-software"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Best Legal Workflow Software for In-House Teams (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.xakiatech.com/blog/best-legal-workflow-software"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Xakia provides in-house legal teams with matter management, intake, contracts, spend, and reporting tools in one platform. The platform covers legal request intake, matter tracking, contract creation, and spend control, with AI features for contract review and redlining. It also includes document management and search capabilities linked to matters, and integrates with systems like SharePoint, iManage, and NetDocuments.",
+   "Xakia describes its product as combining matter management, contract management, spend management, legal intake, automation and AI, entity management and legal data analytics for corporate legal departments."
+  ],
+  "quote": {
+   "text": "Powerful matter management. Without the price tag.",
+   "url": "https://www.xakiatech.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.xakiatech.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/about/legaltech-integrations-document-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/case-study",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.xakiatech.com/",
+    "https://www.xakiatech.com/about/legaltech-integrations-document-management"
+   ],
+   [
+    "https://www.xakiatech.com/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

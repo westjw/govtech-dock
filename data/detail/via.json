@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-16",
+   "headline": "2026: A year of moving transit forward.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/2026-a-year-of-moving-transit-forward"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Rethinking public transit in a changing Rochester",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/rethinking-public-transit-in-a-changing-rochester"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Taking Control of AWS NAT Gateway Costs Through Better Traffic Visibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/taking-control-of-aws-nat-gateway-costs-through-better-traffic-visibility"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae?hsLang=en"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/news/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae?hsLang=en"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "Voters keep saying yes to transit.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/voters-keep-saying-yes-to-transit.-we-launched-the-center-for-american-mobility-cam-to-back-them-up"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "time",
+   "first_seen": "2026-11-25",
+   "headline": "A win at the polls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/a-win-at-the-polls"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "time",
+   "first_seen": "2026-11-24",
+   "headline": "How the 2026 midterm elections could shape public transportation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/how-the-2026-midterm-elections-could-shape-public-transportation"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "time",
    "first_seen": "2026-11-17",
@@ -11,7 +83,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "How New Braunfels built microtransit from scratch and hit 80,000 rides in year one.",
    "kind": "press",
@@ -20,7 +92,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Unlock the next level of planning: Additional Remix features you need to know",
    "kind": "press",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/via-partners-with-detroit-public-schools-community-district-to-deliver-critical-transportation-for-students-experiencing-housing-instability"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Designing Service-to-Service Networking - Via's Internal Communication Layer",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/designing-service-to-service-networking-vias-internal-communication-layer"
-  },
-  {
-   "date": "2026-10-31",
-   "date_source": "time",
-   "first_seen": "2026-10-31",
-   "headline": "Getting Every Rider Ready for a Big Transit Network Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/getting-every-rider-ready-for-a-big-transit-network-change"
-  },
-  {
-   "date": "2026-10-31",
-   "date_source": "time",
-   "first_seen": "2026-10-31",
-   "headline": "A big bet on transit.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/a-big-bet-on-transit"
-  },
-  {
-   "date": "2026-10-31",
-   "date_source": "time",
-   "first_seen": "2026-10-31",
-   "headline": "Big themes from APTA TRANSform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/big-themes-from-apta-transform"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "time",
-   "first_seen": "2026-10-28",
-   "headline": "Rewriting the Rulebook on Fixed Route: your biggest questions, answered",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/rewriting-the-rulebook-on-fixed-route-your-biggest-questions-answered"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "How the City of Kenora tripled ridership with Microtransit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/how-the-city-of-kenora-tripled-ridership-with-microtransit"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Via announces launch of Fixed Route Live Operations solution",
-   "kind": "product",
-   "kind_rule": "launch",
-   "url": "https://ridewithvia.com/resources/via-announces-launch-of-fixed-route-live-operations-solution?hsLang=en"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Power up your planning: The Remix features you need to know this October.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/the-remix-features-you-need-to-know-this-october"
   }
  ],
  "profile": {

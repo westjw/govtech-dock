@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.goswift.ly/blog/durham-region-transit-case-study"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How KC Streetcar replaced its CAD/AVL system with Swiftly in twelve weeks, just in time for the World Cup",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.goswift.ly/blog/kc-streetcar-case-study"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Know who to coach, who to celebrate, and when it\u2019s the schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.goswift.ly/blog/operator-reports-coaching-on-time-performance"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
@@ -35,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/simplify-ntd-reporting"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goswift.ly/blog/durham-region-transit-case-study"
   },
   {
    "date": "2026-09-23",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/transforming-transit-with-high-quality-data"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Get started with transit data therapy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goswift.ly/blog/3-lessons-from-hundreds-of-data-therapy-sessions"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Accurate, actionable OTP reporting: New tools and best practices",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goswift.ly/blog/on-time-performance-measurement-best-practices"
   }
  ],
  "profile": {

@@ -1,0 +1,845 @@
+{
+ "_comment": "THE EXTRAS FILED BEFORE THE OWNER'S RULING OF 2026-12-15, one [company id, sector, category] per entry: the 167 `also` entries on file that day, none with a quote. admin.validate() lets an extra stand without its quote and url only when it is one of these (read through schema.json `renamed`) or a main group Make main or a merge demoted (`from_main`). Nothing is added here: a new extra brings its evidence. The placement pass re-reads every one of them.",
+ "ruled": {
+  "by": "owner",
+  "on": "2026-12-15",
+  "said": "Re-read the 167 existing extras in the same pass"
+ },
+ "also": [
+  [
+   "24-7-software",
+   "Parks & Rec",
+   "Park Assets, Forestry & Visitor Data"
+  ],
+  [
+   "accela",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "accesso-technology-group",
+   "Parks & Rec",
+   "Destination Marketing & Tourism"
+  ],
+  [
+   "active-network",
+   "Parks & Rec",
+   "Camps & Youth Programs"
+  ],
+  [
+   "amadeus-airport-it-americas-inc",
+   "Airports & Aviation",
+   "Airfield & Operations"
+  ],
+  [
+   "amplifund",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "ankored",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "archistar",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "arly",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "arrive",
+   "Transit & Parking",
+   "Fare & Payments"
+  ],
+  [
+   "aspira",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "assetworks",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "aurigo-software",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "avila",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "avolve-software",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "azora-software",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "barkpass",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "better-impact",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "biddingo",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "bitco-software",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "bitfocus",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "blitz",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "bond-sports",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "bookking",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "brightly",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "camino-technologies",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "camis",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "campdoc",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "canibuild",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "caseworthy",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "centeredge-software",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "citizenserve",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "city-detect",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "citygrows",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "cityreporter",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "cityview",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "civica",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "clariti",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "cloudpermit",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "colorado-time-systems",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "comcate",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "common-sense-ai",
+   "General Gov",
+   "IT & AI Platforms"
+  ],
+  [
+   "communitypass",
+   "Parks & Rec",
+   "Camps & Youth Programs"
+  ],
+  [
+   "computronix",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "conduent",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "consat",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "contentactive",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "courtreserve",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "cuseum",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "cyclomedia",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "datamark",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "daxko",
+   "Parks & Rec",
+   "Camps & Youth Programs"
+  ],
+  [
+   "daysmart-recreation",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "eagleview",
+   "General Gov",
+   "IT & AI Platforms"
+  ],
+  [
+   "eccovia",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "ecivis",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "economic-impact-catalyst",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "epermithub",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "equifax",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "everdriven",
+   "K-12 Schools",
+   "Transportation"
+  ],
+  [
+   "ezfacility",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "faster",
+   "Transit & Parking",
+   "Fleet & Operations"
+  ],
+  [
+   "futurefit-ai",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "galaxy-digital",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "geocivix",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "gogov",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "govbuilt",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "govpilot",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "govsense",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "govstream-ai",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "govwell",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "granicus",
+   "Parks & Rec",
+   "Destination Marketing & Tourism"
+  ],
+  [
+   "greensight",
+   "Parks & Rec",
+   "Park Assets, Forestry & Visitor Data"
+  ],
+  [
+   "gridics",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "harris",
+   "Utilities & Energy",
+   "Grid & Energy"
+  ],
+  [
+   "hexagon",
+   "Public Works",
+   "Fleet & Asset Mgmt"
+  ],
+  [
+   "i3-verticals",
+   "K-12 Schools",
+   "Operations & SIS"
+  ],
+  [
+   "icc-innovation",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "idemia",
+   "Public Safety",
+   "Police"
+  ],
+  [
+   "idox-group",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "imagry",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "indra-group",
+   "Airports & Aviation",
+   "Airfield & Operations"
+  ],
+  [
+   "infilla",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "infor",
+   "General Gov",
+   "Permitting & Licensing"
+  ],
+  [
+   "init",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "iworq-systems",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "leagueapps",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "lightcast",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "liveview-technologies",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "loop",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "maximum-solutions",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "metropolis",
+   "Transit & Parking",
+   "Fare & Payments"
+  ],
+  [
+   "milestone-systems",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "mitchell-humphrey-co",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "momentus-technologies",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "munilogic",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "mygovernmentonline",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "mygovernmentonline-scpdc",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "myrec-com",
+   "Parks & Rec",
+   "Suppliers & Services"
+  ],
+  [
+   "myvolunteer",
+   "Parks & Rec",
+   "Suppliers & Services"
+  ],
+  [
+   "national-center-for-safety-initiatives",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "novotx",
+   "Public Works",
+   "Suppliers & Services"
+  ],
+  [
+   "nuvve",
+   "K-12 Schools",
+   "Transportation"
+  ],
+  [
+   "objective-corporation",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "offerioai",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "opencounter",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "opengov",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "oracle",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "outdoorlink",
+   "Parks & Rec",
+   "Grounds, Irrigation & Turf"
+  ],
+  [
+   "park-assist",
+   "Airports & Aviation",
+   "Parking & Ground Transport"
+  ],
+  [
+   "peach-safety",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "peak-software-systems",
+   "Parks & Rec",
+   "Park Assets, Forestry & Visitor Data"
+  ],
+  [
+   "perry-weather",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "placemetry",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "placer-ai",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "planstreet",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "playeasy",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "player-s-health",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "playerspace",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "playground-guardian",
+   "Parks & Rec",
+   "Screening, Safety & Compliance"
+  ],
+  [
+   "playsight",
+   "Parks & Rec",
+   "Facility Booking & Workforce"
+  ],
+  [
+   "porter-lee",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "productive-parks",
+   "Parks & Rec",
+   "Suppliers & Services"
+  ],
+  [
+   "prophoenix",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "reach-media-network",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "rec",
+   "Parks & Rec",
+   "Suppliers & Services"
+  ],
+  [
+   "rectimes",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "revize",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "roadbotics",
+   "Public Works",
+   "Fleet & Asset Mgmt"
+  ],
+  [
+   "roller",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "rta-fleet-management",
+   "Public Works",
+   "Fleet & Asset Mgmt"
+  ],
+  [
+   "safience",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "sagitec-solutions",
+   "Health & Human Services",
+   "Workforce & Labor"
+  ],
+  [
+   "sdl",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "sita-information-networking-computing-usa-inc",
+   "Airports & Aviation",
+   "Security & Screening"
+  ],
+  [
+   "smart-parking",
+   "Transit & Parking",
+   "Parking & Curb"
+  ],
+  [
+   "social-explorer",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "sportreach",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "sportskey",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "ssci",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "sterling-volunteers",
+   "Parks & Rec",
+   "Volunteer Management"
+  ],
+  [
+   "stqry",
+   "Parks & Rec",
+   "Park Assets, Forestry & Visitor Data"
+  ],
+  [
+   "swiftgov",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "swimtopia",
+   "Parks & Rec",
+   "Aquatics"
+  ],
+  [
+   "symbium",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "tempest",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "thesheriffapp",
+   "Public Safety",
+   "Suppliers & Services"
+  ],
+  [
+   "tikler",
+   "Housing & Community Dev",
+   "Housing & Assistance"
+  ],
+  [
+   "tolemi",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "trailhead-labs",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "transit",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "travelstorys",
+   "Parks & Rec",
+   "Park Assets, Forestry & Visitor Data"
+  ],
+  [
+   "tyler-technologies",
+   "Courts & Justice",
+   "Courts & Case Management"
+  ],
+  [
+   "upace",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "urbanfootprint",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "us-edirect",
+   "Parks & Rec",
+   "Destination Marketing & Tourism"
+  ],
+  [
+   "verdant",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ],
+  [
+   "via",
+   "Transit & Parking",
+   "Suppliers & Services"
+  ],
+  [
+   "visit-widget",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "volgistics",
+   "Parks & Rec",
+   "Recreation Management"
+  ],
+  [
+   "volunteerlocal",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "weatherstem",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "with",
+   "General Gov",
+   "Suppliers & Services"
+  ],
+  [
+   "xplor-recreation",
+   "Parks & Rec",
+   "Youth Sports & Leagues"
+  ],
+  [
+   "yodel-pass",
+   "Parks & Rec",
+   "Events, Venues & Ticketing"
+  ],
+  [
+   "zoll-medical",
+   "Public Safety",
+   "Fire"
+  ],
+  [
+   "zoomgrants",
+   "Housing & Community Dev",
+   "Planning & Economic Development"
+  ]
+ ]
+}

@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Security detail: Cloud-based advanced traffic management system security compliance is now a digital infrastructure imperative.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/cloud-based-atms-security-compliance/"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Connecting Intersections: Moving V2X From Concept to Deployment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/moving-v2x-from-concept-to-deployment/"
+  },
+  {
+   "date": "2026-08-20",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Econolite Partners with Integra Traffic as Exclusive Northwest Distributor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/integra-traffic-exclusive-northwest-distributor/"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ECONOlife Vol. 2 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/august-2026-econolife-newsletter/"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Hamburg Advances Adaptive Traffic Control with Umovity, PTV Group, and Econolite",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/hamburg-adaptive-traffic-signal-control-umovity/"
+  },
+  {
+   "date": "2026-04-22",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ECONOlife Vol. 1 2026 APR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/econolite-econolife-april-2026/"
+  },
+  {
+   "date": "2024-04-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Econolite and PTV Group Featured in ITS International Magazine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/its-international-twinpeaks/"
+  },
+  {
+   "date": "2024-04-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "ITS America Conference & Expo 2024: Join Umovity in Phoenix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.econolite.com/its-america-official-preview/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Econolite sells traffic management equipment and services to transportation agencies responsible for roadway efficiency. The catalog includes traffic control cabinets in standard configurations and to unique specifications. It sells traffic signal controllers for intersection management. Detection sensors cover vehicles, bicycles and pedestrians. The company is also a licensed electrical contractor doing traffic signal and ITS maintenance and repair.",

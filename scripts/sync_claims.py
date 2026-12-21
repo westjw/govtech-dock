@@ -20,6 +20,12 @@ A claimant's edits arrive as `claim` proposals in the ordinary agent queue,
 beside the evidence, and a person accepts them. A claim is a relationship, not
 a permission: it says who may send us corrections, never which corrections are
 true. The one thing it changes on its own is the badge.
+
+WHAT THEY TYPED STAYS IN KV UNTIL IT IS ACCEPTED (owner, 2026-11-25: "Private
+until reviewed"). The queue row is a stub that says who sent what kind when,
+and where the words are kept; held_edit() reads them back from KV for the
+desk, for a person's Accept and for the self-serve lander. Nothing else
+copies them anywhere.
 """
 from __future__ import annotations
 
@@ -41,6 +47,97 @@ import proposal_rulings                                         # noqa: E402
 
 CLAIMS = "claims.json"
 EMAILY = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}", re.I)
+
+# NOTHING A CLAIMANT TYPES CROSSES INTO THE PUBLIC REPO UNTIL IT IS ACCEPTED
+# (owner, 2026-11-25: "Private until reviewed"). The legal check of
+# 2026-11-22 made this an allowlist that let what is written FOR THE PAGE
+# cross - a description, a longer description, a logo link, a role - and
+# kept what is written TO A PERSON in KV, and claim.html said so: "copied into
+# this site's public GitHub repository at the next nightly update, whether or
+# not a person has reviewed it yet". The owner ruled that every word stays
+# private until a person reviews it. So the row this sync writes into
+# data/agent_proposals.json is a STUB: who sent it (domain, the six-character
+# tail the employer log already carries), when, which kind, which of its
+# fields are held (`private`), and the KV key they are held under (`held`,
+# the key employer_log's proposal_sent already names). The words stay in
+# their claimprop: record (claim.js, 90 days). They are read back from there,
+# and only there, by held_edit(): for the desk to show them (admin.py, the
+# proposals queue), when a person accepts one (proposal_rulings._accept_claim)
+# and when the self-serve lander lands a verified claimant's own edit
+# (land_self_serve). What lands on the company's page is public from then on,
+# as a page is; what is not accepted never reaches the repo, and KV deletes
+# it at its 90 days. Never add a typed field to EDIT_ALWAYS.
+EDIT_ALWAYS = ("kind", "at", "by_domain", "company_id", "token_tail",
+               "self_serve_expected")
+# every field claim.js stores for a kind that a claimant TYPED, by kind: held
+# in KV, named on the stub so the desk can say where the words are
+PRIVATE_TEXT = {
+    "description": ("description",),
+    "profile": ("paragraphs",),
+    "logo": ("url",),
+    "job": ("title", "location", "url"),
+    "category": ("wants", "why"),
+    "contact": ("note",),
+}
+
+
+def _typed(v) -> bool:
+    if isinstance(v, list):
+        return any(str(x or "").strip() for x in v)
+    return bool(str(v or "").strip())
+
+
+def public_edit(p: dict) -> dict:
+    """The stub of one claimant proposal: everything but what they typed."""
+    out = {k: p[k] for k in EDIT_ALWAYS if k in p}
+    held = [k for k in PRIVATE_TEXT.get(p.get("kind"), ()) if _typed(p.get(k))]
+    if held:
+        out["private"] = held
+    key = str(p.get("_key") or "")
+    if p.get("company_id") and key.startswith(f"claimprop:{p['company_id']}:"):
+        out["held"] = key
+    return out
+
+
+def held_edit(edit: dict, kv=None) -> tuple[dict | None, str]:
+    """A claim row's edit with the claimant's words read back from KV:
+    (the edit with its words, "") or (None, why not, in fixed words).
+
+    A COPY, NEVER THE ROW. The words must not reach the store: a merged row
+    that one ruling failed on would be written into the public
+    agent_proposals.json by the next ruling's save. Only an edit that points
+    at a claimprop: record OF ITS OWN CLAIM is read - the same company, kind
+    and claim tail - so a stub that names another key reads nothing, and
+    anything address-shaped is dropped as scrub() drops it. A row that holds
+    nothing (older rows, which carried their words) is returned as it is."""
+    edit = dict(edit) if isinstance(edit, dict) else {}
+    key = str(edit.get("held") or "")
+    if not key:
+        return edit, ""
+    cid = str(edit.get("company_id") or "")
+    if not cid or not key.startswith(f"claimprop:{cid}:"):
+        return None, "this row points at words that are not its own claim's"
+    kv = kv if kv is not None else _kv()
+    if kv is None:
+        return None, ("their words are kept privately in the site's store, and "
+                      "this machine cannot read it: set CF_ACCOUNT_ID, "
+                      "CF_KV_NAMESPACE_ID and CF_API_TOKEN, as verify_claims "
+                      "needs")
+    try:
+        rec = kv.get(key)
+    except Exception as e:                                  # noqa: BLE001
+        return None, f"the private store could not be read ({type(e).__name__})"
+    if not isinstance(rec, dict):
+        return None, ("their words are no longer kept: the store deletes them "
+                      "90 days after they were sent")
+    if str(rec.get("company_id") or "") != cid or rec.get("kind") != edit.get("kind") \
+            or str(rec.get("token_tail") or "") != str(edit.get("token_tail") or ""):
+        return None, "the words kept under this row's key are another claim's"
+    rec = scrub(rec)
+    for k in PRIVATE_TEXT.get(edit.get("kind"), ()):
+        if k in rec:
+            edit[k] = rec[k]
+    return edit, ""
 
 
 def _kv():
@@ -209,7 +306,7 @@ def as_proposals(props: list, companies: list) -> list:
             "confidence": "medium",
             "why": f"sent by somebody at {p.get('by_domain') or 'the company'}",
             "evidence": f"claimed page, confirmed at {p.get('by_domain')}",
-            "edit": {k: v for k, v in p.items() if not k.startswith("_")},
+            "edit": public_edit(p),
         })
     return out
 
@@ -262,6 +359,13 @@ def land_self_serve(write: bool) -> dict:
         if not write:
             out["landed"] += 1
             continue
+        # THE WORDS ARE READ FROM KV, where they were kept: the row is a stub
+        # (public_edit). Read first so a record that cannot be read is named
+        # in fixed words; the ruling reads it again through the same door.
+        _, unread = held_edit(edit)
+        if unread:
+            out["failed"].append({"key": key, "why": unread})
+            continue
         res = proposal_rulings.rule(
             store, key, True,
             why=f"self-serve: {cid} is verified and sent this itself",
@@ -269,8 +373,13 @@ def land_self_serve(write: bool) -> dict:
         if res.get("error"):
             # ONE BAD EDIT DOES NOT STOP THE NIGHT. It is named and left
             # pending, which puts it in front of a person - the right place
-            # for something the automatic door could not land.
-            out["failed"].append({"key": key, "why": res["error"]})
+            # for something the automatic door could not land. NOT ITS
+            # REASON: a door's refusal can quote what they sent (a logo's
+            # address, a role's title), this prints in the nightly's public
+            # log, and what is not accepted stays private. The desk shows it.
+            out["failed"].append({"key": key, "why": "its door refused it; it "
+                                  "waits for a person, who sees why at the "
+                                  "desk"})
         else:
             out["landed"] += 1
     return out

@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-11-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Community College Enrollment Is Growing. But Where Are Students Going?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/community-college-enrollment-is-growing-but-where-are-students-going"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Animals Are Talking. Are Colleges Listening?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/the-animals-are-talking-are-colleges-listening"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Energy Storage Took Off. Where Are the Degrees?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/energy-storage-took-off-where-are-the-degrees"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Pell Grants Are Changing. Do You Know What Happens to Your Students After Graduation?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/pell-grants-are-changing-do-you-know-what-happens-to-your-students-after-graduation"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Taming Your Dynamical Enrollment Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/taming-your-dynamical-enrollment-data"
+  },
+  {
+   "date": "2026-10-09",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "The Rise of the Hybrid Major: More Colleges Are Combining Programs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/the-rise-of-the-hybrid-major-more-colleges-are-combining-programs"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Top New Academic Programs Announced in August 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/graydata/top-new-academic-programs-announced-in-august-2026"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Beyond Headcount: Why Low-Enrollment Programs Matter More Than You Think",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.graydi.us/blog/gray-insights/beyond-headcount-why-low-enrollment-programs-matter-more-than-you-think"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Gray Decision Intelligence sells analytics software that colleges and universities use to weigh their academic programs. The product is the Program Evaluation System, which the company calls the only complete one for higher education. It is meant to help institutions make decisions that increase revenue, reduce cost and save time.",

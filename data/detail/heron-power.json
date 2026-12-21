@@ -1,0 +1,89 @@
+{
+ "news": [
+  {
+   "date": "2026-11-12",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Intersect Reserves 1.5 GW of Heron Link Manufacturing Capacity for Solar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://heronpower.com/news-stories/intersect-reserves-1-5-gw-of-heron-link-manufacturing-capacity-for-solar"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Vantage and Heron Power Electronics Announce Gigawatt-Scale 800 VDC Agreement to Accelerate AI Infrastructure Delivery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://heronpower.com/news-stories/vantage-and-heron-power-electronics-announce-gigawatt-scale-agreement"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Heron Power and RWE Sign Pilot Agreement, Outline Path to Multi-Year Capacity Reservation",
+   "kind": "contract",
+   "kind_rule": "Sign Pilot Agreement",
+   "url": "https://heronpower.com/news-stories/heron-power-and-rwe-sign-pilot-agreement"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Heron Power Secures $60 Million Credit Facility and Adds Ex-Tesla CFO Zach Kirkhorn to Its Board",
+   "kind": "funding",
+   "kind_rule": "Secures $60 Million",
+   "url": "https://heronpower.com/news-stories/heron-power-secures-60-million-credit-facility-and-adds-ex-tesla-cfo-zach-kirkhorn-to-its-board"
+  },
+  {
+   "date": "2026-08-13",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Heron Power Selects First Factory Location to Build Next-Generation Power Electronics in the United States",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://heronpower.com/news-stories/press-release-heron-power-selects-first-factory-location-to-build-next-generation-power-electronics-in-the-united-states"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "reader",
+   "first_seen": "2026-12-18",
+   "headline": "Heron Power Collaborates with LG Energy Solution Vertech, Uniting American-Made Battery Energy Storage Systems and Solid State Transformers to Power the Modern Grid",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://heronpower.com/news-stories/lg-vertech-collaboration"
+  }
+ ],
+ "profile": {
+  "paragraphs": [
+   "Heron Power manufactures power electronics intended to advance a more efficient, reliable, and affordable electric grid. Its core offering is an integrated medium-voltage power conversion platform designed for large-scale power needs. The platform is described as achieving single-stage conversion at 98.6% DC-to-MV efficiency with software-defined controls and a fail-operational design rated at 99.5% availability.",
+   "The company points to rising electricity demand from electrification, manufacturing, and AI as the reason grid power hardware needs new solutions. Heron is building a manufacturing facility intended to produce 40 GW of its Heron Links product annually starting in late 2027."
+  ],
+  "quote": {
+   "text": "Built for the grid ahead",
+   "url": "https://heronpower.com"
+  },
+  "sources": [
+   {
+    "url": "https://heronpower.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://heronpower.com/company/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://heronpower.com/company/about",
+    "https://heronpower.com"
+   ],
+   [
+    "https://heronpower.com/company/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}
