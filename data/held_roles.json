@@ -134478,6 +134478,21 @@
    "read_by": "page-reader"
   },
   {
+   "id": "teledyne-flir::Account Manager::ded98535",
+   "opening_id": "teledyne-flir::Account Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - Goleta, CA",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Goleta-CA/Account-Manager_REQ38540",
+   "first_seen": "2026-12-15",
+   "source": "ats"
+  },
+  {
    "id": "teledyne-flir::Accountant::7bfce2d8",
    "opening_id": "teledyne-flir::Accountant",
    "company": "Teledyne FLIR",
@@ -134580,6 +134595,21 @@
    "location": "US - San Diego, CA",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---San-Diego-CA/Applications-Engineer--Technical-Sales---Export-Classification-Focus-_REQ38100",
    "first_seen": "2026-11-17",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Area Sales Manager::914672ec",
+   "opening_id": "teledyne-flir::Area Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Area Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "UK - Field",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Field/Area-Sales-Manager_REQ30989",
+   "first_seen": "2026-11-15",
    "source": "ats"
   },
   {
@@ -134775,6 +134805,21 @@
    "location": "Sweden - Link\u00f6ping",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Sweden---Linkping/Operations-Specialist_REQ36713",
    "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Customer Sales Representative::3c10ceed",
+   "opening_id": "teledyne-flir::Customer Sales Representative",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Customer Sales Representative",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Germany - Heidelberg",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Germany---Heidelberg/Customer-Sales-Representative_REQ38039",
+   "first_seen": "2026-12-01",
    "source": "ats"
   },
   {
@@ -135168,6 +135213,36 @@
    "source": "ats"
   },
   {
+   "id": "teledyne-flir::Industrial Sales \u2013 Regional Sales Manager (US Mid-West)::2eacaabb",
+   "opening_id": "teledyne-flir::Industrial Sales \u2013 Regional Sales Manager (US Mid-West)",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Industrial Sales \u2013 Regional Sales Manager (US Mid-West)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "4 Locations",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---Pennsylvania/Industrial-Sales---Regional-Sales-Manager--US-Mid-West-_REQ37590",
+   "first_seen": "2026-12-16",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Inside Sales Manager::634146e2",
+   "opening_id": "teledyne-flir::Inside Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Inside Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - Mountain View, CA",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Mountain-View-CA/Inside-Sales-Manager_REQ35658",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
    "id": "teledyne-flir::Inside Sales Supervisor::74f1351b",
    "opening_id": "teledyne-flir::Inside Sales Supervisor",
    "company": "Teledyne FLIR",
@@ -135195,6 +135270,36 @@
    "location": "US - Farmington Hills, MI",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Farmington-Hills-MI/Inventory-Analyst_REQ38146",
    "first_seen": "2026-11-24",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Key Account Manager - Data Centers (Northern Virginia or Maryland)::2a1bf2de",
+   "opening_id": "teledyne-flir::Key Account Manager - Data Centers (Northern Virginia or Maryland)",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Key Account Manager - Data Centers (Northern Virginia or Maryland)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "2 Locations",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---Virginia/Key-Account-Manager---Data-Centers--Mid-Atlantic-_REQ37940-1",
+   "first_seen": "2026-12-09",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Key Account Manager \u2013 Software Solutions, AURA / ADGiLE (Remote - US Based)::3915f08d",
+   "opening_id": "teledyne-flir::Key Account Manager \u2013 Software Solutions, AURA / ADGiLE (Remote - US Based)",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Key Account Manager \u2013 Software Solutions, AURA / ADGiLE (Remote - US Based)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "3 Locations",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---Texas/Key-Account-Manager---Software-Solutions--AURA---ADGiLE_REQ37930-1",
+   "first_seen": "2026-12-05",
    "source": "ats"
   },
   {
@@ -135360,6 +135465,36 @@
    "location": "US - San Diego, CA - CS",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---San-Diego-CA---CS/Navy-Medicine-SME_REQ37539",
    "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::North America Sales Manager - Regional Sales Manager::bda31340",
+   "opening_id": "teledyne-flir::North America Sales Manager - Regional Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "North America Sales Manager - Regional Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - Field - California",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---California/North-America-Sales-Manager---Regional-Sales-Manager_REQ37765",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::OEM Sales Manager \u2013 Central Mediterranean::c95f5d94",
+   "opening_id": "teledyne-flir::OEM Sales Manager \u2013 Central Mediterranean",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "OEM Sales Manager \u2013 Central Mediterranean",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Italy - Milan",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Italy---Milan/OEM-Sales-Manager---Central-Mediterranean_REQ37722-1",
+   "first_seen": "2026-12-12",
    "source": "ats"
   },
   {
@@ -135798,6 +135933,36 @@
    "source": "ats"
   },
   {
+   "id": "teledyne-flir::Regional Sales Manager \u2013 Advanced Detection, Early Fire Detection::df6bd135",
+   "opening_id": "teledyne-flir::Regional Sales Manager \u2013 Advanced Detection, Early Fire Detection",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Regional Sales Manager \u2013 Advanced Detection, Early Fire Detection",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - Field - California",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---California/Growth-New-RSM--Early-Fire-Detection_REQ37936-1",
+   "first_seen": "2026-12-05",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Regional Sales Manager \u2013Advanced Detection, Early Fire Detection (Central Region USA)::a0cdb062",
+   "opening_id": "teledyne-flir::Regional Sales Manager \u2013Advanced Detection, Early Fire Detection (Central Region USA)",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Regional Sales Manager \u2013Advanced Detection, Early Fire Detection (Central Region USA)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "2 Locations",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Field---Texas/Regional-Sales-Manager--Early-Fire-Detection_REQ37945-1",
+   "first_seen": "2026-12-09",
+   "source": "ats"
+  },
+  {
    "id": "teledyne-flir::SAP Integrations Developer::9ac47881",
    "opening_id": "teledyne-flir::SAP Integrations Developer",
    "company": "Teledyne FLIR",
@@ -135858,6 +136023,21 @@
    "source": "ats"
   },
   {
+   "id": "teledyne-flir::Sales Director - EMEA::1a7d9d05",
+   "opening_id": "teledyne-flir::Sales Director - EMEA",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Sales Director - EMEA",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Germany - Hamburg (Atlantic Haus)",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Germany---Hamburg-Atlantic-Haus/Sales-Director---EMEA_REQ37864",
+   "first_seen": "2026-11-19",
+   "source": "ats"
+  },
+  {
    "id": "teledyne-flir::Sales Engineer::3d3bab2d",
    "opening_id": "teledyne-flir::Sales Engineer",
    "company": "Teledyne FLIR",
@@ -135884,6 +136064,21 @@
    "is_us": false,
    "location": "Germany - Field",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Germany---Field/Sales-Engineer---Protocol-Test-Solutions-Europe_REQ35621",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Sales Manager - South & Central America::eb662110",
+   "opening_id": "teledyne-flir::Sales Manager - South & Central America",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Sales Manager - South & Central America",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Brazil - Rio de Janeiro",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Brazil---Rio-de-Janeiro/Sales-Manager---South---Central-America_REQ28354",
    "first_seen": "2026-11-15",
    "source": "ats"
   },
@@ -136353,6 +136548,36 @@
    "source": "ats"
   },
   {
+   "id": "teledyne-flir::Technical Sales Manager::163d9c78",
+   "opening_id": "teledyne-flir::Technical Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Technical Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "US - Poway, CA (TDY)",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Poway-CA-TDY/Technical-Sales-Manager_REQ35951",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Technical Sales Manager - US & Canada::a5c59ed1",
+   "opening_id": "teledyne-flir::Technical Sales Manager - US & Canada",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Technical Sales Manager - US & Canada",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "US - El Segundo, CA",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---El-Segundo-CA/Technical-Sales-Manager---US---Canada_REQ35294",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
    "id": "teledyne-flir::Technical Support Engineer::39c65c5b",
    "opening_id": "teledyne-flir::Technical Support Engineer",
    "company": "Teledyne FLIR",
@@ -136365,6 +136590,21 @@
    "location": "Sweden - T\u00e4by",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/Sweden---Tby/Technical-Support-Engineer_REQ33660",
    "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::Teledyne LABS Latin America Sales Manager::360242e8",
+   "opening_id": "teledyne-flir::Teledyne LABS Latin America Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "Teledyne LABS Latin America Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "4 Locations",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Houston-TX---CS/Teledyne-LABS-Latin-America-Sales-Manager_REQ36135",
+   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -136424,6 +136664,36 @@
    "is_us": false,
    "location": "UK - Bromborough (TDY)",
    "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Bromborough-TDY/Trim-Shop-Operative_REQ37523",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::UK Commercial Account Manager::50efb2bc",
+   "opening_id": "teledyne-flir::UK Commercial Account Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "UK Commercial Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "UK - Fareham",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Fareham/UK-Commercial-Account-Manager_REQ35905-1",
+   "first_seen": "2026-11-15",
+   "source": "ats"
+  },
+  {
+   "id": "teledyne-flir::UK Sales Manager::40ea322e",
+   "opening_id": "teledyne-flir::UK Sales Manager",
+   "company": "Teledyne FLIR",
+   "company_id": "teledyne-flir",
+   "title": "UK Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "UK - Field",
+   "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Field/UK-Sales-Manager_REQ35948",
    "first_seen": "2026-11-15",
    "source": "ats"
   },

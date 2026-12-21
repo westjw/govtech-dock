@@ -19139,5 +19139,403 @@
   "on": "2026-12-20",
   "by": "agent:role-review-ci-2026-12-20",
   "ad_sha": "36e1a31c23a98998"
+ },
+ "aventiv-technologies::Account Manager": {
+  "verdict": "SLED",
+  "why": "The ad explicitly describes managing relationships with contracted agencies and prefers Government/Corrections industry experience, consistent with Aventiv's government-first buyer base.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21"
+ },
+ "iqgeo::Account Executive - Enterprise": {
+  "verdict": "UNCLEAR",
+  "why": "The ad names telecom and utility operators as buyers, consistent with the profile's business-first description, with no mention of municipal, public power, or other state/local buyers; since this company is held until read, this generic enterprise AE role stays unclear rather than defaulting to B2B.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21"
+ },
+ "verkada::Senior Software Engineer - Alarms": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role building alarm detection software with no named buyer segment; company-wide examples like schools are boilerplate, not role-specific.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "5180ad75174e843d"
+ },
+ "verkada::Associate Solutions Engineering Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal training program manager role for Associate Solutions Engineers with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "b1c837320a7815ba"
+ },
+ "verkada::Business Systems - Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal business systems/IT role supporting CIO org and FLOPS functions, no buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "ecf61aeaacaa26f0"
+ },
+ "verkada::Enterprise Development Representative": {
+  "verdict": "B2B",
+  "why": "Role explicitly feeds into the Enterprise Division and Mid-Market Account Executive track, both commercial sales lines, naming no public-sector buyer.",
+  "quote": "designed to fast-track entry-level sales professionals into world class Mid-Market Account Executives at Verkada",
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "bf5d8c6478650567"
+ },
+ "verkada::Enterprise Sales Enablement Manager": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Role is defined entirely as support for the Enterprise Sales team and enterprise-level accounts, a commercial line with no public buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "d9d4000f8063e4d0"
+ },
+ "verkada::Hardware Engineering Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware program management role focused on manufacturing and supply chain with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "800cc7b500a83917"
+ },
+ "verkada::Marketing (Sales) Development Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Entry-level sales development role with no specific buyer segment or vertical named in its duties.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "eb7668c7e0e33c1a"
+ },
+ "verkada::Sales Development Representative (AAE), Salt Lake City": {
+  "verdict": "B2B",
+  "why": "Role explicitly trains associates into Mid-Market Account Executives through the Verkademy program, a commercial sales track with no public-sector buyer named.",
+  "quote": "Graduates from this program will transition into Mid-Market Account Executives",
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "23019350cbbac146"
+ },
+ "verkada::Senior Product Counsel": {
+  "verdict": "UNCLEAR",
+  "why": "Product legal role covering regulatory compliance broadly including government contractor and commercial alarm issues, but no specific SLED buyer named for the role's own work.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "fbf95969159e11b2"
+ },
+ "verkada::Stock Administrator": {
+  "verdict": "UNCLEAR",
+  "why": "Internal equity administration role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "94e57ff37af1aa53"
+ },
+ "verkada::Sales Compensation Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal sales operations/compensation role with no specific buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "bca7d35b654ea787"
+ },
+ "verkada::Senior Systems Engineer - Streaming": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role on video streaming infrastructure for the camera platform generally, with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "6d76f88d3d33ec9d"
+ },
+ "verkada::Backend Software Engineering Intern 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Generic backend engineering internship with no mention of a specific buyer segment.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "343ed3269d32d647"
+ },
+ "verkada::Embedded Software Engineering Intern 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Embedded firmware internship describing device/firmware work with no buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "53a9442e61e5e8da"
+ },
+ "verkada::Frontend Software Engineering Intern 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Frontend internship on Command platform with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "3307cbaded4569ca"
+ },
+ "verkada::Mobile Software Engineering Intern 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Mobile app internship with no buyer segment named in the role's own words.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "c19ff9e62af533f5"
+ },
+ "verkada::Security Software Engineering Intern 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Backend-style internship description with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "343ed3269d32d647"
+ },
+ "verkada::Senior/Staff Software Engineer, Platform Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Infrastructure engineering role focused on scaling systems, no buyer named in the role's own words.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "9f73177f330c67d7"
+ },
+ "verkada::Lead Product Designer": {
+  "verdict": "UNCLEAR",
+  "why": "Product design role describing UX/UI work with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "c87b0ba6a8b60a58"
+ },
+ "verkada::Localization Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate localization role covering product and marketing content, no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "d4e66297496158c0"
+ },
+ "verkada::Technical Content Delivery Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal LMS/enablement role for the Solutions Engineering org, no specific buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "43f91b067772a4b6"
+ },
+ "verkada::Director of Sales - NYC": {
+  "verdict": "UNCLEAR",
+  "why": "Sales leadership role for NYC/Northeast territory with no public-sector buyer named; also a sales role outside this board's non-sales scope.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "80312efecbf8b967"
+ },
+ "verkada::Product Manager, Partner Commerce & Ecosystem": {
+  "verdict": "UNCLEAR",
+  "why": "Product role for internal partner commerce platforms (vStore, Partner Portal), no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "674e627c1995642a"
+ },
+ "verkada::Staff Software Engineer, Identity & Access Management Platform": {
+  "verdict": "UNCLEAR",
+  "why": "Internal access management platform role for Verkada's own employees and systems, no external buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "1443b185c25145a8"
+ },
+ "verkada::Embedded Engineer - Streaming": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role on streaming infrastructure with no mention of which buyers it serves.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "5f7a4a7f2cec0292"
+ },
+ "verkada::Product Design Mechanical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Mechanical design role for intercom hardware, described only as 'enterprise hardware' with no public-sector buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "48e3e84dbf784a48"
+ },
+ "verkada::Global Sourcing Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Procurement and supply chain role with no mention of any customer base.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "8b4a40cbc1f9a30c"
+ },
+ "verkada::(Sr) Associate / Manager, Strategic Finance & Business Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/business operations role with no buyer or customer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "3997fef7cbcd6091"
+ },
+ "verkada::Embedded UI Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role building UI for access control devices with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "2fbf29c6f193e0c5"
+ },
+ "verkada::Staff Frontend Engineer - Design Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Frontend design systems role described only as supporting 'enterprise applications' with no public sector mention.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "0fa4eb44319cc820"
+ },
+ "verkada::Technical Support Engineer - University Graduate 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Support role described as serving 'enterprise customers' with no public sector buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "380d8688f3c53353"
+ },
+ "verkada::Technical Support Engineering Intern - Spring 2027": {
+  "verdict": "UNCLEAR",
+  "why": "Intern support role described as helping 'enterprise clients' with no public sector buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "aba2a7377b01076e"
+ },
+ "verkada::Dec 2026 Grads: Sales Development Representative (AAE), Salt Lake City": {
+  "verdict": "B2B",
+  "why": "Sales development role with no public-sector buyer named in its own words; it targets Mid-Market Account Executive track and private prospects.",
+  "quote": "Graduates from this program will transition into Mid-Market Account Executives",
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "40a91e607f0f1a3f"
+ },
+ "verkada::GRC Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal security compliance/governance role with no buyer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "d16e13231b0d4816"
+ },
+ "verkada::Product Marketing Manager, Workplace": {
+  "verdict": "UNCLEAR",
+  "why": "Product marketing role described as B2B tech environment with no public sector buyer named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "230491cb0055b8a8"
+ },
+ "verkada::Enterprise Solutions Engineer - Finnish Speaking": {
+  "verdict": "B2B",
+  "why": "Role is based in Finland but its own words name Fortune 500 companies, a private commercial buyer, as the target, not a foreign government; FEDERAL requires a government buyer, not merely a foreign location.",
+  "quote": "partner directly with their field account executives to expand the Verkada footprint upmarket into Fortune 500 companies",
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "79da97ef49b68fe6"
+ },
+ "verkada::Senior Embedded Engineer - Command Connector": {
+  "verdict": "UNCLEAR",
+  "why": "Pure embedded Linux engineering role with no mention of any buyer or customer segment.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "371d1b35aab5fbac"
+ },
+ "verkada::Senior Software Engineer - Command Connector": {
+  "verdict": "UNCLEAR",
+  "why": "Systems-level Linux engineering role for the Command Connector product with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "3292f6baa977b3a7"
+ },
+ "verkada::Software Engineering Manager - Search": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering management role for search/CV infrastructure with no named buyer or customer segment.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "f366534186bd689b"
+ },
+ "verkada::Enterprise Development Representative (December 2026 Grads)": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: Role is explicitly within the Enterprise Division targeting mid-market businesses, with no public-sector buyers named in its own words.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "41d1fd4195f17af9"
+ },
+ "verkada::Senior Embedded Engineer - Cameras BSP": {
+  "verdict": "UNCLEAR",
+  "why": "Embedded camera firmware/BSP engineering role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "3677ac83ea474cb0"
+ },
+ "verkada::Embedded Engineering Manager - Storage Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering management role for on-camera storage systems with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "8b72752d4c7d8910"
+ },
+ "verkada::Senior Embedded Engineer - Camera Platform": {
+  "verdict": "UNCLEAR",
+  "why": "On-device camera platform engineering role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "1886bf81a2e52563"
+ },
+ "verkada::Growth Manager": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role is explicitly described as a B2B growth function focused on pipeline generation and ABM for the core product suite, with no public-sector buyers named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "74d352088f32576f"
+ },
+ "verkada::Senior Embedded Engineer - Camera Firmware": {
+  "verdict": "UNCLEAR",
+  "why": "Camera firmware engineering role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "91239676cab7a976"
+ },
+ "verkada::Senior Software Engineer, Business Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Internal business-systems engineering role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "d2c53b9b3578c8f1"
+ },
+ "verkada::VU Athlete": {
+  "verdict": "UNCLEAR",
+  "why": "Entry-level tech sales development program for student-athletes with no customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "6b6f442556dce12f"
+ },
+ "verkada::Customer Operations & Logistics Coordinator, Salt Lake City": {
+  "verdict": "UNCLEAR",
+  "why": "Order fulfillment and logistics support role with no buyer or customer segment named.",
+  "quote": null,
+  "on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21",
+  "ad_sha": "23837ad189d24262"
  }
 }

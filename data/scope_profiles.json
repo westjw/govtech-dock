@@ -29510,5 +29510,117 @@
   ],
   "read_on": "2026-12-20",
   "by": "agent:role-review-ci-2026-12-20"
+ },
+ "ikegps": {
+  "does": "Sells field data collection software and devices plus pole loading analysis tools (IKE Device, IKE Office Pro, PoleForeman, IKE Insight) used for pole inspections, joint-use management, make-ready engineering and permitting, primarily to investor-owned electric utilities, communications companies, and the engineering firms that serve them.",
+  "buyers_why": "The pages name investor-owned electric utilities, communications companies, and engineering firms as customers (8 of 10 largest investor-owned electric utilities, 5 of 10 largest communications companies, 500+ enterprise companies). These are overwhelmingly private-sector entities (investor-owned utilities, telecoms, engineering firms), not government agencies, though public utilities or municipal broadband could be a minor overlap not detailed on the pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at ikeGPS most likely targets private-sector utility, telecom, or engineering-firm buyers rather than government agencies, since the pages emphasize investor-owned utilities and commercial communications companies.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "utilities",
+   "communications companies",
+   "engineering firms",
+   "investor-owned electric utilities",
+   "enterprise companies"
+  ],
+  "federal_markers": [
+   "Federal council allocates aid to expedite the broadband permitting review proces"
+  ],
+  "sources": [
+   {
+    "url": "https://ikegps.com/",
+    "quote": "Utilities, engineering firms, and communications companies rely on IKE for accurate field data, from overhead to underground, and for pole loading analysis that holds up"
+   },
+   {
+    "url": "https://ikegps.com/industries/communications/",
+    "quote": "Across North America, communications companies are working hard to expand their networks and bring broadband services to over 30 million Americans who don\u2019t yet have it."
+   },
+   {
+    "url": "https://ikegps.com/industries/engineering-firms/",
+    "quote": "helping you serve your utility and communication clients better."
+   }
+  ],
+  "read_on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21"
+ },
+ "sentrycs": {
+  "does": "Makes counter-drone (C-UAS) systems using passive RF cyber technology to detect, track, identify and mitigate unauthorized drones, sold to defense, homeland security, law enforcement, prisons and critical infrastructure operators.",
+  "buyers_why": "Pages emphasize defense, homeland security, law enforcement and critical infrastructure customers worldwide, which spans federal/military, state and local (police, prisons) and private infrastructure operators, with no breakdown of revenue share or specific government program names.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely covers security-sector sales broadly (defense, federal/homeland security, law enforcement, critical infrastructure) rather than being explicitly scoped to state/local government or education buyers.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "law enforcement",
+   "homeland security",
+   "critical infrastructure",
+   "prisons"
+  ],
+  "non_gov_markers": [
+   "critical infrastructure operators",
+   "airports",
+   "events"
+  ],
+  "federal_markers": [
+   "defense",
+   "homeland security agencies"
+  ],
+  "sources": [
+   {
+    "url": "https://sentrycs.com/",
+    "quote": "Advanced counter drone technology providing real time drone detection, tracking, identification and mitigation for defense, homeland security and critical infrastructure environments."
+   },
+   {
+    "url": "https://sentrycs.com/",
+    "quote": "Counter UAS and Anti Drone Solutions are used by defense organizations, homeland security agencies, and critical infrastructure operators to protect sensitive airspace from drone threats."
+   }
+  ],
+  "read_on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21"
+ },
+ "teledyne-flir": {
+  "does": "Makes thermal, acoustic, and optical gas imaging cameras and sensors, plus video management and traffic/intelligent transportation software, sold across industrial, public safety, research, and commercial markets including first responders, law enforcement, traffic agencies, oil & gas, and manufacturing",
+  "buyers_why": "The page lists many commercial/industrial use cases (oil & gas, food & beverage, HVAC, research, test & measurement) alongside public-safety and transportation use cases (law enforcement, search and rescue, intelligent transportation systems), with no breakdown of revenue or customer share between government and private buyers.",
+  "generic_title_rule": "A generic title like Account Executive is not tied to any buyer segment here; the page organizes by product/application (e.g., Tactical & Law Enforcement, Intelligent Transportation, Oil & Gas) rather than by government vs. commercial sales roles, so buyer type would need to be inferred from the specific business unit or product line named in the job ad.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "Law Enforcement",
+   "First Responders",
+   "Search and Rescue",
+   "Intelligent Transportation Systems",
+   "Traffic Command & Control"
+  ],
+  "non_gov_markers": [
+   "Oil & Gas",
+   "Food & Beverage Manufacturing",
+   "Research & Science",
+   "Industrial Imaging & Inspection",
+   "HVAC & Air Quality",
+   "Test & Measurement"
+  ],
+  "federal_markers": [
+   "Teledyne FLIR Defense"
+  ],
+  "sources": [
+   {
+    "url": "https://www.flir.com/",
+    "quote": "Tactical & Law Enforcement Systems"
+   },
+   {
+    "url": "https://www.flir.com/",
+    "quote": "Intelligent Transportation Systems"
+   },
+   {
+    "url": "https://www.flir.com/",
+    "quote": "Oil & Gas"
+   }
+  ],
+  "read_on": "2026-12-21",
+  "by": "agent:role-review-ci-2026-12-21"
  }
 }
