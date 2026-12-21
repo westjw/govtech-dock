@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
    "kind": "contract",

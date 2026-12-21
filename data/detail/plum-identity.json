@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2019-03-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Blog Post Title One",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2019-03-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Blog Post Title Two",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2019-03-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Blog Post Title Three",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2019-03-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Blog Post Title Four",
    "kind": "press",

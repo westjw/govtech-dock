@@ -46,15 +46,6 @@
    "url": "https://www.vexcel-imaging.com/news/were-exhibiting-geosmart-india/"
   },
   {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "Night-time aerial data collection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vexcel-imaging.com/news/night-time-aerial-data-collection-with-ultracam-and-ultramap/"
-  },
-  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vexcel-imaging.com/news/were-exhibiting-eaasi-summit-2/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-03",
+   "headline": "We\u2019re exhibiting: EAASI Summit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vexcel-imaging.com/news/were-exhibiting-eaasi-summit/"
   }
  ],
  "profile": {

@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-02-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "DistribuTECH 2026 in San Diego",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-01-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Resilient Link Blog NENA",
    "kind": "press",

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-30",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Case for Integrated Reading and Writing Instruction: Critical Thinking about Informational Texts",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-20",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "NoRedInk Celebrates National Day on Writing",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Case for Integrated Reading and Writing Instruction: Foundational Literacy Skills",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Root of the Screen Time Problem Isn\u2019t the Screen",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Making Thinking Visible: How Read-Write-Reason\u2122 Unlocks Reading, Writing, and Rigor",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2024-08-20",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "New in NoRedInk: AI Grading, Reading Mode, and More",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2023-10-25",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Engage Students with These Pre-Made Elementary Writing Prompts",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2023-08-23",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Use This Writing Lesson Plan to Teach Show, Don\u2019t Tell",
    "kind": "press",

@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Don\u2019t Write Off December: 12 Holiday Hesitations Admissions \u2026",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Waitlist Call: What a Mother Hears When She Asks for \u2026",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Best Admissions Month We Ever Had Was December What one holiday season taught me about leadership, patient engagement, and the power of a better \u2026 Blog",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "After the Table Clears: The Calls That Come With \u2026",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "More Calls, Fewer People: A Thanksgiving Week Plan for Your \u2026",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Safety Is the Design, Not the Disclaimer",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Guide, Not Gatekeeper: Five Habits of Care for the First \u2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "An Empty Bed Starts With a Phone Call: Five Numbers Worth \u2026",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Hardest Yes in Health Care: What AI Has to Get Right \u2026",
    "kind": "press",

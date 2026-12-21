@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "How to reach the silent majority. Lessons from Liverpool City Council",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orlo.tech/blog/how-to-reach-the-silent-majority-8-lessons-from-liverpool-city-council/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/what-is-media-monitoring/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Media monitoring services vs software: which does your public sector team need?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://orlo.tech/blog/media-monitoring-services-vs-software/"
   }
  ],
  "profile": {

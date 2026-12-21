@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Software-defined vehicles: AI is changing car navigation, and the map matters more, not less",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How do mapmakers keep millions of roads up to date?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "For machines, context is king. And context starts with a map",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Software-defined vehicles: quality built Europe's carmakers, speed and scale will define what comes next",
    "kind": "press",
@@ -49,23 +49,23 @@
    "date": "2026-12-16",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "Software-defined vehicles: the code is no longer the bottleneck",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.here.com/learn/blog/software-defined-vehicles-europe-repeatable-delivery"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
    "headline": "How place search makes sense of incomplete names",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.here.com/learn/blog/how-place-search-makes-sense-of-incomplete-names"
   },
   {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Can an AI coding agent build a HERE app using documentation alone?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.here.com/developer/blog/ai-coding-agent-build-a-here-app"
+  },
+  {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "What does truck navigation need that a consumer map app can't provide?",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Why is the shortest route rarely the best route for a delivery fleet?",
    "kind": "press",
@@ -82,13 +82,13 @@
    "url": "https://www.here.com/learn/blog/shortest-route-vs-best-route-delivery-fleet"
   },
   {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date": "2026-12-14",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "Can an AI coding agent build a HERE app using documentation alone?",
+   "headline": "Software-defined vehicles: the code is no longer the bottleneck",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.here.com/developer/blog/ai-coding-agent-build-a-here-app"
+   "url": "https://www.here.com/learn/blog/software-defined-vehicles-europe-repeatable-delivery"
   },
   {
    "date": "2026-12-14",

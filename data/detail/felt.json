@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Print in Felt: from live map to finished report in minutes",
    "kind": "press",
@@ -10,8 +10,8 @@
    "url": "https://felt.com/blog/print-layouts-and-image-export"
   },
   {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date": "2026-11-11",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Felt\u2019s new pricing: start with what you need, grow at your own pace",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Build maps into your product, at a price that scales with you",
    "kind": "press",
@@ -28,8 +28,8 @@
    "url": "https://felt.com/blog/build-maps-into-your-product"
   },
   {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
+   "date": "2026-10-13",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "AI raster analysis is here: zonal stats, elevation profiles and more",
    "kind": "press",
@@ -37,8 +37,8 @@
    "url": "https://felt.com/blog/raster-analysis"
   },
   {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
+   "date": "2026-09-15",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Offline Mode is here: uninterrupted access to any Felt map",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-08-11",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Query your warehouse directly: live maps without ETL or Python",
    "kind": "press",
@@ -55,8 +55,8 @@
    "url": "https://felt.com/blog/query-your-warehouse-directly-live-maps-without-etl-or-python"
   },
   {
-   "date": "2026-06-02",
-   "date_source": "json-ld",
+   "date": "2026-08-11",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "A brand new era of GIS, powered by Felt AI",
    "kind": "press",
@@ -64,8 +64,8 @@
    "url": "https://felt.com/blog/a-brand-new-era-of-gis"
   },
   {
-   "date": "2026-04-28",
-   "date_source": "json-ld",
+   "date": "2026-06-02",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Every AI agent now has a full GIS: Introducing Felt\u2019s MCP server",
    "kind": "product",
@@ -73,8 +73,8 @@
    "url": "https://felt.com/blog/introducing-felt-mcp-server"
   },
   {
-   "date": "2026-03-17",
-   "date_source": "json-ld",
+   "date": "2026-04-28",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Field App: One connected system for data collection, operations, and decisions",
    "kind": "press",
@@ -82,8 +82,8 @@
    "url": "https://felt.com/blog/connected-system-from-field-to-office"
   },
   {
-   "date": "2025-12-16",
-   "date_source": "json-ld",
+   "date": "2026-03-17",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Introducing Lightning: Real-time editing for tiled data",
    "kind": "product",
@@ -91,8 +91,8 @@
    "url": "https://felt.com/blog/lightning-tiles"
   },
   {
-   "date": "2025-11-11",
-   "date_source": "json-ld",
+   "date": "2025-12-16",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Felt\u2019s powerful GIS platform goes mobile: Introducing Field App for iOS and Android",
    "kind": "product",
@@ -100,8 +100,8 @@
    "url": "https://felt.com/blog/field-app-for-ios-and-android"
   },
   {
-   "date": "2025-10-16",
-   "date_source": "json-ld",
+   "date": "2025-11-11",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "AI-native GIS meets government security: Felt is now available on AWS GovCloud",
    "kind": "product",

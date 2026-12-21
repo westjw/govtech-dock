@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Who Is Liable When an AI Agent Goes Rogue?",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",

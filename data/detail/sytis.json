@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-02-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Fortify. A Practical Roadmap to a More Resilient U.S. Grid",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-02-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Leading. \u201cThe Last Word With\u2026 Darryl Mendivil\u201d",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-01-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Response. San Francisco Substation Failure",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Spotlighted. SYTIS and Morro Bay Fire Highlight Thermal Safety Initiative",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2025-11-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Optimizing. Condition-Based Maintenance Using Remote Infrared Camera Systems",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-10-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Advancing. SYTIS Expands AI-Driven Fire Detection in Morro Bay",
    "kind": "press",

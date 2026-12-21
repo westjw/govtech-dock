@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2023-06-28",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "News & updates: June 2023",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2023-01-31",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Unite 2023 May 25th to 26th | Global Community Conference, Barcelona",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2022-11-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SmartSimple to further strengthen authentication with platform-wide rollout of MFA",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2022-09-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "A Truly Global Gathering Planned at SmartSimple\u2019s 2022 Unite EMEA Conference",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2022-05-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How to Successfully Automate your Granting Process",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2020-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How SmartSimple Cloud\u2019s Committee Manager Module Simplifies Research Reviewer Assignments",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2020-08-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Simplifying Collaboration Using Invitations in SmartSimple Cloud",
    "kind": "press",

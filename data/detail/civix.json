@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Mississippi Secretary of State Launches New UCC Filing System, their First Go Register Module to Go Live",
    "kind": "contract",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-08-06",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Civix Consulting Group Launches Link, a Grants Management Solution Built for HUD Programs",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-07-28",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Election Technology Built for\u00a0Resilience and\u00a0Regulatory Readiness",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-07-02",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Civix Celebrates Launch of Kentucky\u2019s New Electronic Lobbyist Reporting System",
    "kind": "product",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-06-15",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "CCG Spotlight:\u00a0 Baldwin County Homeownership Assistance Program",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-04-20",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Guide to Competing for FEMA\u2019s $1B BRIC Funding",
    "kind": "funding",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-04-16",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Preparing\u00a0for WCAG 2.1\u00a0AA Alignment Across the\u00a0Civix\u00a0Platform",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-04-01",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Civix Partners with Oklahoma Ethics Commission to Advance Campaign Finance Transparency",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-03-25",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Civix Achieves SOC 2 Type 2 Compliance for Go Elect and Go Grants, Expanding Security Transparency for Government Partners",
    "kind": "press",

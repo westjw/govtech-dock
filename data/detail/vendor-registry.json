@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2019-11-19",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Under-appreciated Things That Winning Bidders Do: Follow Instructions",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2019-10-17",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Under-appreciated Things That Winning Bidders Do: Use the Q&A",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2019-09-30",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Under-appreciated Things That Winning Bidders Do: Communicate Well",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2019-09-27",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "New Blog Series for Vendors: Under-appreciated Things That Winning Bidders Do",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2019-06-06",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Tariffs Impact School and Local Governments",
    "kind": "press",

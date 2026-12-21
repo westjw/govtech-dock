@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "5 Data Capacity Lessons from KABOOM!",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-07-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "5 Community Needs Assessment Best Practices",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-04-06",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "The First Draft Doesn't Have to Be Perfect",
    "kind": "press",

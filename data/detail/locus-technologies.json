@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Blog // December 16, 2026 Top EHS & ESG Software Platforms for 2027: How to Choose by Compliance Priority",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Blog // December 16, 2026 EHS Software Pricing in 2027: Pricing Models, Hidden Costs, and How to Calculate Total Cost of Ownership",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-16",
    "headline": "Blog // December 15, 2026 What Is the Safe Drinking Water Act? Rules and Reporting Duties",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "ESG // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "Blog // November 23, 2026 PFAS Management in Municipal Biosolids Starts with Better Data",
    "kind": "press",

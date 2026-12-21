@@ -11,7 +11,7 @@
   },
   {
    "date": "2023-05-05",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "INovah 2.70 Launches with PCI-SSF Validation",
    "kind": "product",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2022-01-30",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "City of Kent Updates Payment Options with iNovah",
    "kind": "product",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2020-02-07",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Fort Worth Introduces New iNovah Integration",
    "kind": "product",

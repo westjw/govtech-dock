@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2025-01-23",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Idaho Selects Amira Learning to Provide Required Idaho Reading Indicator Test",
    "kind": "contract",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2024-12-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Amira Learning Receives Top Endorsement for K-2 Dyslexia Screening in California",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2024-11-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Amira Learning Unveils AI-Powered Intelligent Growth Engine",
    "kind": "product",

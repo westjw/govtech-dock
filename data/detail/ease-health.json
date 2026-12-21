@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "HIPAA Security Rule Update: A Behavioral Health Checklist",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://easehealth.com/blog/hipaa-security-rule-update-behavioral-health-checklist"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Emergency EHR Migration: Plan Your Exit Before You Need It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/ehr-exit-plan-before-you-need-it"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Third-Party Risk: Software Sprawl Is an Attack Surface",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/behavioral-health-software-sprawl-attack-surface"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "AI Voice Cloning Scams and Deepfakes Aimed at Clinics",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/ai-voice-cloning-deepfake-scams-clinics"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "How Much Cash Reserve to Hold for an EHR or Billing Outage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/behavioral-health-outage-cash-reserve"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "CMS 1500 Paper Claim and UB-04 Fallback in an Outage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/paper-claims-fallback-cms-1500-ub-04"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Backup Clearinghouse Plan: Keep Claims Moving in an Outage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/backup-clearinghouse-plan-behavioral-health"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Your Own Offline EHR Backup: What to Keep and Test",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/offline-ehr-backup-behavioral-health"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Your EHR Is Down: What to Do in the First 72 Hours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/ehr-vendor-outage-first-72-hours"
+  },
+  {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "EHR Security for Behavioral Health: Beyond the Certificate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/behavioral-health-ehr-security-guide"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -17,96 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/indiana-medicaid-iot-php-rules"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Kentucky AODE Change of Ownership, New Sites and Moves",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/kentucky-aode-license-change-of-ownership"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Missouri DBH Approval to Add a Level of Care or New Site",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/missouri-add-level-of-care-new-site"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Nevada Medicaid PHP and IOP Rules: Hours and Authorization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/nevada-medicaid-php-iop-requirements"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "West Virginia SUD Facility Sale or Move: License and Notices",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/west-virginia-sud-facility-sale-relocation-license"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Wisconsin Medicaid Residential SUD Billing: H0018 Per Diem",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/wisconsin-medicaid-residential-sud-billing"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "South Carolina Second Site or Facility Purchase: DPH Rules",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/south-carolina-new-site-change-of-ownership"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Washington Apple Health Residential SUD and Detox Billing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/washington-apple-health-residential-sud-billing"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Florida SUD Staffing and Caseload Rules by Level of Care",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/florida-sud-staffing-caseload-rules"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Illinois SUD Program Relocation: 30-Day Notice and Fees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/illinois-sud-program-relocation-notice"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Michigan Medicaid Work Requirements and the SUD Exemption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/michigan-medicaid-work-requirements-sud-exemption"
   }
  ],
  "profile": {

@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-09-08",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Baldwin EMC: From Static Mapboard to Dynamic Control Room",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2025-05-27",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Powering Reliability: Custom Dashboards for Electric Utility Operations",
    "kind": "press",

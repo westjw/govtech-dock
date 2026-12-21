@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Funding Decision Lessons From Washington\u2019s Cybersecurity Grant Cycle",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-10-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Enabling Better Decisions at the Speed of Mission: What IL6 Means for the Air & Space Force",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2025-10-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Transforming VA Planning: From PRO Veterans Act to Real Impact",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2025-09-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "A Repeatable, Cost-Effective Path to Modern TIP Development",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2025-07-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "FY26 NDAA Chairman's Mark: Why Now is the Time to Embrace Decision Intelligence",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-07-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Opinion: True PPBE Reform Starts with the 2026 NDAA",
    "kind": "press",

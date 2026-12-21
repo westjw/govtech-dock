@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "North Sydney Council goes live with Objective Build",
+   "kind": "contract",
+   "kind_rule": "goes live with",
+   "url": "https://www.objective.com/resources/blog-north-sydney-council-goes-live-with-objective-build"
+  },
+  {
+   "date": "2026-12-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Setting up a new regulator: lessons from those who've done it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/insight-paper-setting-up-a-new-regulator"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -17,6 +35,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.objective.com/resources/blog-nine-enforcement-priorities-for-2027"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Is your organisation putting all its cyber eggs in one basket?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/blog-australia-cyber-crisis"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "At ASIC\u2019s 2026 Annual Forum, Chair Sarah Court announced nine enforcement priorities for 2027.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/blog-nine-enforcement-priorities-for-2027-2"
   },
   {
    "date": "2026-10-31",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.objective.com/resources/european-regulator-modernises-gambling-regulation-with-objective-regworks"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "Objective Isoplan Solution Overview",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/objective-isoplan-solution-overview"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "$321 Million \u2013 Corporate watchdog strikes again",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/blog-corporate-watchdog-strikes-again"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Corporate watchdog cracks down on Australian insurers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/corporate-watchdog-cracks-down-on-australian-insurers"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "\"Objective Build Remote Inspection is going to revolutionise how we perform our inspections going forward\".",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/creating-greater-inspection-capacity-at-timaru-district-council"
   }
  ],
  "profile": {

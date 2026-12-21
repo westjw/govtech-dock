@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "ROLLER Appoints Former Storable President Charlie Marriott to Help Accelerate Global Growth",
    "kind": "leadership",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "How to Win Members and Keep Them: Insights From the 2027 Benchmark Report",
    "kind": "press",

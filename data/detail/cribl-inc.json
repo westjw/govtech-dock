@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-07-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "What is agentic telemetry?",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-07-14",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "A new way to SIEM",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-03-11",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The future of Search is here: Faster, simpler investigations with AI",
    "kind": "press",

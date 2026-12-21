@@ -10,26 +10,8 @@
    "url": "https://quicklaunch.io/resources/release-notes/"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Identity Management for Small Colleges That Actually Fits Campus Life",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/blog/identity-management-for-small-colleges/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "IDaaS for Colleges That Handle MFA and Provisioning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://quicklaunch.io/blog/idaas-for-colleges-mfa-and-provisioning"
-  },
-  {
    "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "IDaaS Over Microsoft Entra for Higher Ed",
    "kind": "press",
@@ -37,13 +19,22 @@
    "url": "https://quicklaunch.io/blog/idaas-over-microsoft-entra-for-higher-ed/"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Quicklaunch and Carahsoft Partner to Expand AI-Powered Identity and Integration Solutions Across Higher Education and the Public Sector",
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Identity Management for Small Colleges That Actually Fits Campus Life",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://quicklaunch.io/newsroom/quicklaunch-and-carahsoft-partner-to-expand-ai-powered-identity-and-integration-solutions-across-higher-education-and-the-public-sector/"
+   "url": "https://quicklaunch.io/blog/identity-management-for-small-colleges/"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "IDaaS for Colleges That Handle MFA and Provisioning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/blog/idaas-for-colleges-mfa-and-provisioning"
   },
   {
    "date": "2026-11-11",
@@ -65,7 +56,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Self-Healing Agents Don't Decide When Humans Step In. You Do.",
    "kind": "press",
@@ -74,7 +65,16 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "time",
+   "first_seen": "2026-11-12",
+   "headline": "Quicklaunch and Carahsoft Partner to Expand AI-Powered Identity and Integration Solutions Across Higher Education and the Public Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://quicklaunch.io/newsroom/quicklaunch-and-carahsoft-partner-to-expand-ai-powered-identity-and-integration-solutions-across-higher-education-and-the-public-sector/"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Kilgore College Goes Live on Quicklaunch Student Provisioning",
    "kind": "contract",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Your Sync Already Stopped. Here's What Breaks Next",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The College of Science, Technology and Applied Arts of Trinidad and Tobago Goes Live on Quicklaunch IntegrationX",
    "kind": "contract",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Your First AI Agent Audit Is Closer Than You Think",
    "kind": "press",

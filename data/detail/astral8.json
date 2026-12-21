@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-10-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "How Volunteer Fire Departments Can Do More With a Tight Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/how-volunteer-fire-departments-can-do-more-with-a-tight-budget"
+  },
+  {
    "date": "2026-06-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -31,46 +40,10 @@
    "date": "2026-06-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Fire Department Shift Accountability: Keeping Nothing Lost Between Crews",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/fire-department-shift-accountability-keeping-nothing-lost-between-crews"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Best Software for Multi-Station Fire Departments: How to Choose",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/best-software-for-multi-station-fire-departments-how-to-choose"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Apparatus Out-of-Service and Work Order Tracking: A Practical Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/apparatus-out-of-service-and-work-order-tracking-a-practical-guide"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
    "headline": "What Is a Fire Truck Check? A Simple Explainer",
    "kind": "press",
    "kind_rule": null,
    "url": "https://astral8.io/resources/what-is-a-fire-truck-check-a-simple-explainer"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Paper vs Digital Truck Checks: An Honest Comparison",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/paper-vs-digital-truck-checks-an-honest-comparison"
   },
   {
    "date": "2026-06-09",
@@ -85,28 +58,55 @@
    "date": "2026-06-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Daily Apparatus Check Template (Free, Ready to Use)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/daily-apparatus-check-template-free-ready-to-use"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "How Volunteer Fire Departments Can Do More With a Tight Budget",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://astral8.io/resources/how-volunteer-fire-departments-can-do-more-with-a-tight-budget"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
    "headline": "Free Fire Department Software for Small Departments: What to Know",
    "kind": "press",
    "kind_rule": null,
    "url": "https://astral8.io/resources/free-fire-department-software-for-small-departments-what-to-know"
+  },
+  {
+   "date": "2026-06-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Paper vs Digital Truck Checks: An Honest Comparison",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/paper-vs-digital-truck-checks-an-honest-comparison"
+  },
+  {
+   "date": "2026-06-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Statistics That Actually Help You Run the Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/statistics-that-actually-help-you-run-the-department"
+  },
+  {
+   "date": "2026-05-27",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Release Notes: Statistics, NERIS, and Reliability Updates",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://astral8.io/resources/release-notes-statistics-neris-and-reliability-updates"
+  },
+  {
+   "date": "2026-05-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Crew Messages: Fast Fire Department Communication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/crew-messages-fast-fire-department-communication"
+  },
+  {
+   "date": "2026-05-20",
+   "date_source": "card-date",
+   "first_seen": "2026-12-19",
+   "headline": "Built With Departments, One Idea at a Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://astral8.io/resources/built-with-departments-one-idea-at-a-time"
   }
  ],
  "profile": {

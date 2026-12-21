@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "feed",
+   "first_seen": "2026-12-20",
+   "headline": "Protected: Preparing for England\u2019s new national curriculum: start with the evidence you already have",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/preparing-for-new-national-curriculum-england/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "feed",
    "first_seen": "2026-12-19",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://seesaw.com/blog/capture-connect-close-out-video/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "feed",
+   "first_seen": "2026-12-20",
+   "headline": "Protected: Intentional Tech for Young Learners: Why Seesaw is Focusing on \u201cCapture, Connect, and Close Out\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/capture-connect-close-out/"
   },
   {
    "date": "2026-12-17",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://seesaw.com/blog/dfe-inclusion-strategy-2026/"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "How Life Skills Hub supports every learner in its specialist school with Seesaw",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://seesaw.com/blog/life-skills-hub/"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "How Jennett\u2019s Park CE Primary School transformed teaching and learning with Seesaw",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://seesaw.com/blog/jennets-park/"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-03-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "CENTERS, LLC and DoubleSpot Announce Strategic Partnership to Advance AI-Powered Campus Operations",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2025-04-15",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "DoubleSpot at ACCED-I 2025: AI-Driven Innovation for Campuses",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-02-02",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "2025 IAPD/IPRA Annual Conference: Shaping the Future of Parks and Recreation",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-01-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Integration with Visix Digital Signage via Our New API",
    "kind": "product",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2024-12-03",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "From Campus Innovation to Industry Disruptor: DoubleSpot\u2019s Journey",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2024-11-14",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "UI Student Startup DoubleSpot Lands Partnership with SCD",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2024-01-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "RST Student Startup Built to Help Venues Stay Booked",
    "kind": "press",

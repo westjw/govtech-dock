@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Payer profitability: which contracts lose money in primary care",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Is your SaaS business ready for ASC 606 revenue recognition and AI token-based pricing?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Dental practice overhead by location for staffing decisions",
    "kind": "press",

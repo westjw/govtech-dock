@@ -1,17 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-06-30",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "How Leeds turns Forum insights into real results",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://geckoengage.com/blog/leeds-forum-insights"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "og:published",
+   "date": "2026-09-07",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How to get WhatsApp right in higher ed",
    "kind": "press",
@@ -19,13 +10,22 @@
    "url": "https://geckoengage.com/blog/whatsapp-guide-for-higher-ed"
   },
   {
-   "date": "2026-05-27",
-   "date_source": "og:published",
+   "date": "2026-09-07",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Stop broadcasting. Start conversations.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://geckoengage.com/blog/stop-broadcasting-start-conversations"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "og:published",
+   "first_seen": "2026-12-19",
+   "headline": "How Leeds turns Forum insights into real results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://geckoengage.com/blog/leeds-forum-insights"
   },
   {
    "date": "2026-04-22",

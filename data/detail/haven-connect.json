@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2021-12-15",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Is Your Property Management Software Safe from Log4j? Haven Connect is",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2021-12-08",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "New Feature: Automated Fraud Detection!",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2021-12-06",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "What are the Real Costs of Paper Files? Part 2 of 2",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2021-12-01",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "What are the Real Costs of Paper Files? Part 1 of 2",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2021-11-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Top 3 Benefits of Virtual Document Collection",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2021-11-17",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "1/4 Million+ Affordable Housing Applications and Counting!",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2021-06-23",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Haven Connect Celebrates 100,000 Affordable Housing Applicants",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2020-11-18",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Three Solutions for COVID-related Problems in Affordable Housing Operations",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2020-11-10",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Preparing For A Massive Influx of Affordable Housing Applications",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2020-09-14",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "To Prevent Further Spread of COVID-19, Evictions Temporarily Halted",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2020-08-31",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Why We Do What We Do",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2020-08-18",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Ensure Resident Safety During the COVID-19 Outbreak",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Vape Detection: Where IT and Physical Security Meet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/vape-detection-where-it-and-physical-security-meet"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/illegal-sources-of-vape-products"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Are the Signs of Vaping? How to Spot the Hidden Clues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/signs-of-vaping"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Our SAT Prep is Improving More Than Test Scores. It\u2019s Improving How We Teach.",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Closing the Gaps Between Collecting and Using Comprehensive Student Data",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Using Learner Profiles to Empower Student Ownership and Growth",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "When Should AI Be Used in the Classroom? Learning Science Offers a Guide",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Otus Tops the Education Category in the 2026 SmartBrief Innovation Awards in AI",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-06",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PLC Meeting Agendas: Structure That Works",
    "kind": "press",
@@ -65,9 +65,9 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "East Baton Rouge Parish School System and Otus Partnership",
+   "headline": "East Baton Rouge Parish School System and Otus Partner to Drive Student Success Through Data-Informed Decision-Making",
    "kind": "press",
    "kind_rule": null,
    "url": "https://otus.com/resources/press/east-baton-rouge-parish-school-system-and-otus-partnership"
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-09-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "A New Approach to Middle School Math Data Boosted Our State Test Scores",
    "kind": "press",

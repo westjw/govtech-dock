@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "How to Choose Reading Challenge Software for Your Public Library",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "How Schools Can Reduce Screen Time and Keep Students Reading",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-12",
    "headline": "Student Reading Snapshot: Turning Reading Data Into Action",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-30",
    "headline": "Meet Book Talks with Benny",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-29",
    "headline": "for Native American and Indigenous Heritage Month",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-20",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-20",
    "headline": "7 Questions That Reveal Whether Your Reading Program Is Working",
    "kind": "press",

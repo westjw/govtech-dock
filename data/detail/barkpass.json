@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Your Residents Are Not a Sales Lead: The BarkPass Privacy Promise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.barkpass.com/post/pet-licensing-resident-data-privacy"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.barkpass.com/post/the-0-medicare-boost-how-parks-rec-can-solve-the-senior-isolation-crisis"
-  },
-  {
-   "date": "2026-05-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Resident Experience: Why the First 30 Seconds of Pet Registration Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.barkpass.com/post/the-resident-experience-why-the-first-30-seconds-of-pet-registration-matters"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PrePass CTO Chas Wurster Appointed to Help Shape ATRI\u2019s Trucking Industry Research Priorities",
    "kind": "leadership",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Why the Retired PrePass ELD App Was Removed from FMCSA\u2019s Registry, and What It Means for You",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Access mobile bypass at 19 new Oregon weigh stations.",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "New Mexico mobile bypass available at 23 more sites.",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "2027 Toll rate updates: What fleets need to know",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "See the bigger picture across bypass and tolls.",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Turn toll data into intelligence you can act on.",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Get more intelligence from every bypass.",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Building the future of connected transportation",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Truck driver pre-employment screening: Close compliance gaps before day one.",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-10-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Build a stronger fleet safety program by turning data into action.",
    "kind": "press",

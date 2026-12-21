@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Security deposits: A property manager\u2019s guide to laws, deductions and refunds",
    "kind": "press",

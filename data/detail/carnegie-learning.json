@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "They asked teachers what superpower they wanted. Then they built it.",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Mississippi State Board of Education Approves Carnegie Learning\u2019s Lenses on Literature Curriculum",
    "kind": "press",
@@ -28,8 +28,8 @@
    "url": "https://www.carnegielearning.com/company/press/mississippi-state-board-of-education-approves-carnegie-learning-lenses-on-literature-curriculum"
   },
   {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date": "2026-11-24",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Texas State Board of Education Approves Carnegie Learning\u2019s Elementary Math Program",
    "kind": "press",
@@ -37,8 +37,8 @@
    "url": "https://www.carnegielearning.com/company/press/texas-state-board-of-education-approves-carnegie-learning-elementary-math-program"
   },
   {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date": "2026-11-20",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Carnegie Learning Named to the 2027 GSV 150, Recognized Among the World's Most Transformational Growth Companies",
    "kind": "press",
@@ -46,8 +46,8 @@
    "url": "https://www.carnegielearning.com/company/press/carnegie-learning-named-to-2027-gsv-150"
   },
   {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date": "2026-11-16",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "MetaMetrics and Carnegie Learning Partner to Bring New Reading Growth Insights to Students This School Year",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Renaissance and Carnegie Learning Partner to Turn Insights into Instructional Action",
    "kind": "press",
@@ -64,8 +64,17 @@
    "url": "https://www.carnegielearning.com/company/press/renaissance-carnegie-learning-partner-to-turn-insights-into-instructional-action"
   },
   {
+   "date": "2026-11-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Carnegie Learning Invests in the Future of Writing Instruction with Acquisition of Ethiqly",
+   "kind": "funding",
+   "kind_rule": "Acquisition of",
+   "url": "https://www.carnegielearning.com/company/press/carnegie-learning-acquires-ethiqly"
+  },
+  {
    "date": "2026-11-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Your Guide to ACTFL 2026 in San Antonio",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Colorado class sees sixfold jump in students meeting math expectations",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "NCTE 2026: A Book Lover's Guide to Philadelphia",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-10-19",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "What Happens When Students Play Their Way to Better Math Scores",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.carnegielearning.com/blog/springfield-district-186"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Make the Most of NCTM 2026 in Denver",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.carnegielearning.com/blog/things-to-do-nctm-2026"
   }
  ],
  "profile": {

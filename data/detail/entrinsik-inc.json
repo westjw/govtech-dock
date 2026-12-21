@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Commission Reconciliation in Insurance Agencies: How to Manage Discrepancies and Recover Lost Commissions",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "Cal Lutheran Featured in Tambellini Group Case Study on AI-Assisted App Development",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "Right Data. Right Person. Right Time. Three Things Insurance Agencies Should Take Into 2027",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "5 Lessons Insurance Agencies Should Take Away From 2026",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-30",
    "headline": "How Informer GO Helps Agencies Improve Producer Performance and Client Retention",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-24",
    "headline": "Insurance Agency Modernization: Empowering Your Team to Build Smarter Solutions",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-20",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "The Four Levels of Reporting Maturity: Where Does Your Agency Stand?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "What Your Regional Manager Should See Every Monday Morning",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-21",
    "headline": "Five Characteristics of a Decision-Ready Dashboard",
    "kind": "press",

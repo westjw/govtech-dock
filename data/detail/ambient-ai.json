@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "time",
+   "first_seen": "2026-12-20",
+   "headline": "Google Green Light AI Reaches 100+ Cities With Fewer Stops",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ambientai.com/blog/green-light-ai-traffic-signals-100-cities/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "time",
    "first_seen": "2026-12-19",

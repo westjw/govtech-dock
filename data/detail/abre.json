@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-09-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Launches \u201cVera,\u201d Analytics Agent Built to Retire Static K-12 Dashboards",
    "kind": "product",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-03-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre and the Association of Latino Administrators and Superintendents (ALAS) Deepen Partnership Built Around Shared Mission Focused on Student Equity",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-02-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre and CALSA Partner to Advance Educational Leadership and Latino Student Success Across California",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Dallas ISD Further Invests in Modernizing Its Data with Abre",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2025-09-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Launches the First Connected K-12 Data Platform to Simplify Technology and Accelerate Outcomes",
    "kind": "product",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2025-07-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Abre Expands Advisory Council with New Esteemed Education Leaders",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-02-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Introducing \u201cOpen Insights\u201d: A Groundbreaking New Podcast by Abre Exploring Ideas in K-12 Education",
    "kind": "product",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-02-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "New Jersey School Creating Equity for Students Through Data",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Casebook\u2019s Impact on Foster Care Services: How Child Welfare Case Management Software Simplifies Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/casebooks-impact-on-foster-care-services/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/nonprofit-case-management-software-the-key-to-smarter-more-impactful-operations/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "7 Ways Collaborative Case Management Improves Social Service Outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/7-ways-collaborative-case-management-improves-social-service-outcomes/"
   }
  ],
  "profile": {

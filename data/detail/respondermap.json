@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2025-11-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Empowering First Responders: Download Our Essential App",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2025-11-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Real-Time Road Monitoring for First Responders and Citizens",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-11-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Enhancing Response Times with Real-Time Hazard Updates",
    "kind": "product",

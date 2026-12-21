@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-09-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat and the First Nations Child and Family Caring Society Announce 2026 Shannen\u2019s Dream Scholarship Recipients",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat Earns Spot on TIME\u2019s World\u2019s Top EdTech Companies 2026 List",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-01-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat and Wiley Partner to Enhance Student Engagement in Psychology and Anatomy & Physiology",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-01-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "UW\u2013Madison Saves Students $1M Annually While Scaling Active Learning with Top Hat",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2025-10-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Top Hat Unveils AI-Powered Content Enhancer to Accelerate Title II Accessibility Compliance in Higher Ed",
    "kind": "product",

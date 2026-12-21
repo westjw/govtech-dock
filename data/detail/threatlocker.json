@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Holiday Light and Decoration Damage Claims: Documenting Roof, Gutter and Electrical Issues",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/holiday-light-and-decoration-damage-claims-documenting-roof-gutter-and-electrical-issues"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/call-centre-metrics-industry-standards-example"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Integrate Blitzz with Procore: Bring Remote Video Inspections Into Your Project Workflow",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/integrate-blitzz-with-procore-bring-remote-video-inspections-into-your-project-workflow"
   }
  ],
  "profile": {

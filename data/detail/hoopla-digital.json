@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Reveals How Pop Culture Shaped Library Borrowing in 2026",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Named to Fast Company\u2019s Annual Brands That Matter List",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-06",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Hoopla Digital Honored as Winner of 2026 Anthem Awards",
    "kind": "press",

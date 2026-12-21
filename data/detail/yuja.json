@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-19",
+   "date_source": "og:published",
+   "first_seen": "2026-12-20",
+   "headline": "YuJa EqualGround v26.9.0 Release \u2013 AlwaysOn Compliance, Interaction Testing With Compass AI, Google Drive Integration, and More\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.yuja.com/blog/yuja-equalground-v26-9-0-release-alwayson-compliance-ai-powered-deep-scans-google-drive-integration-and-more/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.yuja.com/blog/news/upper-iowa-university-yuja-verity/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "T\u00c9LUQ University Selects YuJa Lumina to Streamline Video Management for Distance Education December 4, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.yuja.com/blog/news/teluq-university-yuja-lumina/"
   }
  ],
  "profile": {

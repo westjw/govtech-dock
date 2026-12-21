@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "2027 Host Cities Beyond the Headline Events",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Destinations That Defined 2026",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Christmas Eve vs. Christmas Day: Which Is Better for Flying?",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "CLEAR Travel Tips: What Is Travel Tuesday? How To Score a Deal This Season",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "CLEAR Airport Guide: Boston Logan International Airport",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "How to Get Through Airport Security Faster",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "CLEAR vs. TSA PreCheck\u00ae: What Are the Differences?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "International Travelers Can Now Enroll in CLEAR+",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Avoid PDX Security Wait Times with CLEAR+",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "How to Get the Most Out of Your CLEAR+ Membership",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Flying With Older Adults: A Guide to Multigenerational Travel",
    "kind": "press",

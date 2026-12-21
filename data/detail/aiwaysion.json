@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion to Showcase Edge AI Traffic Safety Solutions at the 2026 ITS Washington Annual Conference",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Sponsors NTICC 2026, Showcasing Edge AI Solutions for Tribal Transportation Safety",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Returns to PacTrans Region 10 Transportation Conference for a Fourth Consecutive Year",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-02",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Selected for USDOT SBIR Phase I Award to Develop TrafficPro.AI",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "USDOT Roadway Safety Innovation Expo Recap: AIWaysion Showcases Edge AI Intersection Safety",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-09-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Exhibits at Inaugural MIDTRANS 2026 in Lawrence, Kansas",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-09-11",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Featured in Cities Today for Washington, DC Autonomous Vehicle Monitoring",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-09-10",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Presents Edge AI Graffiti Detection Research at IEEE ITSC 2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-09-09",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Invited to USDOT\u2019s Inaugural Roadway Safety Innovation Expo in Washington D.C",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-09-04",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Wins DC Autonomous Vehicle Observation (AVO) Zone Challenge",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-08-29",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Concludes Successful Curb Activity Pilot with NYC DOT",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-08-05",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "AIWaysion Supports AI-Powered Crowd Analytics at FIFA World Cup 2026",
    "kind": "press",

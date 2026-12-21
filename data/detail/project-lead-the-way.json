@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "If AI Can Write Code, Why Should Students Still Learn Computer Science?",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Project Lead The Way and MBA Research & Curriculum Center Launch PLTW Business to Grow Career-Connected Learning Opportunities",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PLTW Curriculum Updates & Planning Guide",
    "kind": "product",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "CEI partners with Project Lead The Way to expand STEM pipelines in Eastern Idaho",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Project Lead The Way Announces 2026-27 National Award Recipients Celebrating Excellence in Education",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Why Career Exploration for Middle Schoolers Matters in CTE Pathways",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Engineering Their Futures: PLTW Alumni Put Learning to Work at Ardagh",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-09-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PLTW Announces 2026\u201327 Grant Offerings to Help Schools Expand STEM and Career-Connected Learning",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-09-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Project Lead The Way Wins Two 'Educators Pick Best of STEM\u00ae 2026' Awards",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-08-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Cultivating Higher-Order Skills Through Authentic Cybersecurity Experiences",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-08-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Behind Every Great Race: PLTW Students Discover Careers That Power Motorsports",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-08-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "How School Counselors Can Support Career Exploration with Confidence",
    "kind": "press",

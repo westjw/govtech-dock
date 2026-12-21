@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "IDDE Dye Testing Documentation Software for Field Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/idde-dye-testing-documentation-software-for-field-records/"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/municipal-npdes-compliance-software-for-reporting-and-permit-limits/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Stormwater BMP Performance Tracking: Measures and Methods",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-bmp-performance-tracking-measures-and-methods/"
   }
  ],
  "profile": {

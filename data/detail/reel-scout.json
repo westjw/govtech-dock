@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-06-22",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Chickasaw Nations Productions Chooses Reel-Scout Chickasaw Nations Productions has selected Reel-Scout\u2122 as its official location management solution to better showcase and promote the its ",
    "kind": "contract",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-06-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Recognition Reel-Scout Named Top Film Office Software for 2026 We're excited to share that Reel-Scout has been recognized as the Top Film Office Software 2026 , as well as being one of the Top Cinema ",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-05-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Albuquerque Film Office Chooses Reel-Scout Albuquerque Film Office has selected Reel-Scout\u2122 as its location management solution. Reel-Scout\u2019s digital location library and database will hel",
    "kind": "contract",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-04-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Film Nevada Chooses Reel-Scout Film Nevada has selected Reel-Scout\u2122 as its official location management solution, equipping the film office with a robust digital location library and\u2026",
    "kind": "contract",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-04-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Ottawa Film Office Chooses Reel-Scout The Ottawa Film Office has chosen Reel-Scout\u2122 as its location management solution. Reel-Scout will provide Ottawa with a digital location library and ",
    "kind": "contract",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-01-05",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Shreveport-Bossier Film & Entertainment Commission Chooses Reel-Scout The Shreveport-Bossier Film & Entertainment Commission has selected Reel-Scout\u2122 as its official location management pl",
    "kind": "contract",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2025-11-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Creative Saskatchwan Chooses Reel-Scout Creative Saskatchewan has chosen Reel-Scout\u2122 as its location management solution. Reel-Scout\u2122 will provide the film office with a digital location l",
    "kind": "contract",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-11-05",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Santa Fe Film Office Chooses Reel-Scout Santa Fe Film Office has chosen Reel-Scout\u2122 as its location management solution. Reel-Scout\u2122 will provide the film office with a digital location li",
    "kind": "contract",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-10-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Client news Screen Scotland Chooses Reel-Scout Screen Scotland has chosen Reel-Scout\u2122 as its location, project, and crew management solution. Reel-Scout\u2122 will provide the film office with a digital lo",
    "kind": "contract",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2024-12-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Security Reel-Scout Joins GovRAMP to Strengthen Cybersecurity Standards At Reel-Scout, Inc., our mission has always been to deliver the best tools and services for film commissions and production comp",
    "kind": "press",

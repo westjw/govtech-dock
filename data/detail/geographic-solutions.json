@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "With a Little Help from Our Friends: The New VOS Sapphire AI+ Help Center",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Blog/with-a-little-help-from-our-friends-vos-sapphire-ais-new-help-center"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-20",
+   "headline": "Geographic Solutions' Paul Toomey Explores AI-Driven Workforce Innovation for HR Tech Cube",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-paul-toomey-explores-ai-driven-workforce-innovation-for-hr-tech-cube"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geographicsolutions.com/News-Events/Newsroom/justice-trends-features-paul-toomey-on-closing-the-gap-in-reentry-employment-services-through-digitization"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Geographic Solutions Partners with New Hampshire to Accommodate New Medicaid Work Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-partners-with-new-hampshire-to-accommodate-new-medicaid-work-requirements"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Geographic Solutions Recognized as a 2026 Inc. Power Partner Award Winner for Fourth Consecutive Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geographicsolutions.com/News-Events/Newsroom/geographic-solutions-recognized-as-a-2026-inc-power-partner-award-winner-for-fourth-consecutive-year"
   }
  ],
  "profile": {

@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Introducing Tosca Cloud Bridge: Skip the big bang and move to the cloud at your own pace",
    "kind": "product",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "November\u2019s outages highlight the cost of untested patches",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Stuck in AI pilot mode? A practical path to enterprise-ready QE",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "What\u2019s next for QE in government in 2027",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Oracle AI World 2026 recap: The key to confidence is tested business processes",
    "kind": "press",
