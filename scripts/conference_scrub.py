@@ -24,14 +24,15 @@
                                                       # the tags the data gained listed for the
                                                       # box check; no key, no network
 
-BUILT, NOT PRESSED, NOT SCHEDULED (rounds 2 to 5, 2026-12-17). The owner, asked whether the
-Sunday scrub moves to GitHub Actions or stays a local task that stops at a permission
-prompt nobody answers: "Move to GitHub Actions (Recommended)". He was promised he sees
-it before it runs. .github/workflows/conference-scrub.yml is a button with no schedule,
-and nobody presses it until he says so; OWNER_SAID_GO below stays empty until he says
-go, and the selftest fails while it is empty and the workflow has any trigger but the
-button. CLAUDE.md, "The weekly conference scrub on GitHub Actions", says why each rule
-is here.
+ON, WEEKLY, SINCE THE OWNER SAID GO (2026-12-22). Built in rounds 2 to 5 (2026-12-17) as a
+button only, on the promise he sees it before it runs; he saw a reach press and a $1 dry
+run on 2026-12-22 and said go (OWNER_SAID_GO below, his dated words). The workflow now
+also runs after the role review, live, Sunday to Wednesday until the New York week's
+run is marked done (--due; a run that stops early leaves the week open), with the $5.00
+cap counted over the whole week (SCRUB_PER_WEEK); the first
+automatic run waits for Sunday 2026-12-27 (SCRUB_NOT_BEFORE in the workflow's due job),
+since he asked for "the sunday run". CLAUDE.md, "The weekly conference scrub on GitHub
+Actions", says why each rule is here.
 
 A RUN WITH A KEY SPENDS THE OWNER'S API BALANCE ("ONLY USE API credits": every call
 goes through scripts/llm.py under the key, as the nightly role review's do). --limits,
@@ -129,10 +130,10 @@ week_of = sc.week_of
 
 # THE OWNER'S GO, IN HIS DATED WORDS. Empty: he has not said go, so the workflow is a
 # button and nothing else (check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key
-# fails on any other trigger while this is empty). When he says go, his words and the
-# day go here, in the same change that adds the trigger designed in the workflow's
-# header.
-OWNER_SAID_GO = ""
+# fails on any other trigger while this is empty). He said go on 2026-12-22, after the
+# reach press and the $1 dry run, in the same change that added the trigger designed in
+# the workflow's header. Emptying it takes the trigger out with it (the selftest).
+OWNER_SAID_GO = '2026-12-22: "yes turn on the sunday run at $5"'
 
 # THE PER-STAGE LIMITS (plan D3, G1.3; his answer to G1.3 is pending): the most a run
 # takes of each queue. Each has a flag and a SCRUB_* twin.
@@ -1131,6 +1132,18 @@ def main(argv: list | None = None, *, runner=None) -> int:
         return settle_after(st)
     if st.due:
         ok, why = due(st.today, sc.read_tries())
+        # THE FIRST AUTOMATIC RUN WAITS FOR HIS SUNDAY (owner, 2026-12-22: "turn on the
+        # sunday run"): the go came on a Tuesday of a week with no live run, which
+        # --due alone calls due that same night. The workflow's due job sets this; a
+        # date that has passed changes nothing, and a date it cannot read is refused.
+        nb = os.environ.get("SCRUB_NOT_BEFORE", "").strip()
+        if ok and nb:
+            try:
+                first = dt.date.fromisoformat(nb)
+            except ValueError:
+                raise SystemExit(f"SCRUB_NOT_BEFORE is {nb!r}: a date, YYYY-MM-DD")
+            if st.today < first:
+                ok, why = False, f"the first automatic run waits for {first.isoformat()} (SCRUB_NOT_BEFORE)"
         print(f"{'DUE' if ok else 'NOT DUE'}: {why}")
         if st.github_output:
             _write_whole(st.github_output, f"due={'true' if ok else 'false'}\n")

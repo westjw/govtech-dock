@@ -3509,7 +3509,19 @@ Since 2026-12-16 a site that refused our crawler (robots.txt) or answered 429 is
 floor_recheck's own words (never the organiser's link words), and writes no note or
 address that carries an e-mail address or a phone number.
 
-## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - BUILT, NOT PRESSED, NOT SCHEDULED
+## The weekly conference scrub on GitHub Actions (owner, 2026-12-16) - ON SINCE 2026-12-22
+
+**ON (2026-12-22).** He saw the two test presses (a reach check, run 51181614150,
+and a $1 dry run, run 51183677333, $0.65: 3 things would have landed, 26 held for
+him) and said: "yes turn on the sunday run at $5". `conference_scrub.OWNER_SAID_GO`
+holds those words; the workflow now also runs after the role review (the nightly's,
+or one a hand-pressed refresh started), live, Sunday to Wednesday until the New York
+week's run is marked done (a run that stops before its stages finish leaves the week
+open, so up to four tries), at the $5.00 cap counted over the whole week, built as the header's design says (a `due` job outside the data group, a
+second `--due` look inside it). His "sunday run": the go came on a Tuesday of a week
+with no live run, so the due job carries `SCRUB_NOT_BEFORE: "2026-12-27"` and the
+first automatic run waits for that Sunday; a passed date changes nothing. Before
+2026-12-22 the section below described it as a button only; that history stays.
 
 The owner, asked where the Sunday scrub should run: "Move to GitHub Actions
 (Recommended)". The local task had not completed a run (permission prompts), and
@@ -3649,8 +3661,9 @@ Built in round 2 (2026-12-17), the floor stage only:
   scrub), and, inside the group, the scrub job's first step running `--due` again
   with every later step gated on it (the role review can complete twice in a night;
   the second scrub, queued behind the first, must find the week stamped and spend
-  nothing). `conference_scrub.OWNER_SAID_GO` is empty, and the selftest fails if the
-  workflow has any other trigger while it is.
+  nothing). Built 2026-12-22 when he said go: `conference_scrub.OWNER_SAID_GO` holds
+  his dated words, and the selftest pins them, the trigger (after role-review
+  completes, nothing else), the due job's guard and the second look.
 - **What is committed** (break-test 1): a live run commits whatever it changed under
   data/, landed or not - the recheck's stamps, the tries file, a held verdict -
   held to the stage step's ALLOWED list (a path outside it fails the step and
@@ -11989,8 +12002,10 @@ or challenge rule moves with it, and the User-Agent keeps its product token
 - **The weekly conference scrub (GitHub Actions):** `python3
   scripts/conference_scrub.py --limits` says what a run may spend and read, and
   `--due` whether this week's run is still to do; neither needs a key or writes
-  anything. The workflow, conference-scrub.yml, is **not pressed and not scheduled
-  until the owner says go**. See "The weekly conference scrub on GitHub Actions".
+  anything. The workflow, conference-scrub.yml, runs after the role review, live,
+  Sunday to Wednesday until the week's run is marked done ($5 a week in all) since he said go (2026-12-22; first run Sunday
+  2026-12-27). Before any hand press, check nothing in the data group is queued or
+  running. See "The weekly conference scrub on GitHub Actions".
 - **Fold supplier rows that are board companies:** `python3 scripts/merge_supplier_twins.py`
   lists twins (a supplier whose name or alias, by intake's norm(), is a board
   company's) and `--write` moves their exhibited-at tags onto the company,

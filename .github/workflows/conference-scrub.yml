@@ -6,10 +6,12 @@ name: conference-scrub
 # (Recommended)"). scripts/conference_scrub.py says how it runs; CLAUDE.md, "The
 # weekly conference scrub on GitHub Actions", says why.
 #
-# NOT ON A SCHEDULE until the owner says go, deliberately, and NOT PRESSED until he
-# says so either: he was promised he sees it before it runs. A button and nothing
-# else (no schedule, no workflow_run, no push). The selftest fails while
-# conference_scrub.OWNER_SAID_GO is empty and this file has any other trigger.
+# ON SINCE THE OWNER SAID GO (2026-12-22, after a reach press and a $1 dry run: "yes
+# turn on the sunday run at $5"; conference_scrub.OWNER_SAID_GO holds his words). A
+# button, and the automatic run after the nightly role review that the design below
+# describes - no schedule, no push. The first automatic run waits for Sunday
+# 2026-12-27 (SCRUB_NOT_BEFORE on the due job). The selftest fails on any other
+# trigger, and on this one if OWNER_SAID_GO is emptied.
 #
 # IT SPENDS THE OWNER'S API BALANCE when it is not a dry run or a reach check: at
 # most max_usd a run (default $5.00, checked before every call, split into stage
@@ -37,7 +39,7 @@ name: conference-scrub
 # runs whenever the stage step itself staged anything but the spend log, never on
 # the scrub's word. The commit needs that self-test to have passed.
 #
-# WHEN HE SAYS GO - the design for the automatic run (break-test 14), not built:
+# THE AUTOMATIC RUN - the design (break-test 14), BUILT 2026-12-22 when he said go:
 #   on: workflow_run of role-review, types [completed] (the nightly chain is refresh,
 #       then role review, then this: three levels, GitHub's limit, never competing
 #       with the nightly for the data group's one pending slot)
@@ -103,6 +105,13 @@ on:
         description: "conferences this run reads facts for (default 20)"
         required: false
         default: "20"
+  # AFTER THE NIGHTLY ROLE REVIEW (owner said go, 2026-12-22): the due job decides
+  # whether this New York week's live run is still to do.
+  workflow_run:
+    workflows:
+      - role-review
+    types:
+      - completed
 
 permissions:
   contents: write
@@ -110,6 +119,10 @@ permissions:
 jobs:
   scrub:
     runs-on: ubuntu-latest
+    # a press always (the due job says due=true for one); an automatic run only when
+    # the due job found this week's run still to do
+    needs: due
+    if: ${{ needs.due.outputs.due == 'true' }}
     timeout-minutes: 150
     concurrency:
       # The same group as refresh, news, role-review and write-profiles: every job
@@ -138,6 +151,25 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Still due, now that this run holds the data group (no model, no key)
+        id: again
+        # THE SECOND LOOK (round-2 review): the role review can complete twice in a
+        # night, both due jobs read main before either scrub stamped the week, and
+        # the second scrub, queued behind the first in the group, would run live
+        # and spend the week's remainder. Here, inside the group, --due is asked
+        # again; the recheck and the scrub are gated on it, and every step after
+        # them on theirs, so a second scrub ends green having spent nothing. A
+        # press has no week to check.
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_run" ]; then
+            python scripts/conference_scrub.py --due --github-output "$GITHUB_OUTPUT"
+          else
+            echo "a press: no week to check"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Self-test BEFORE spending anything
         run: python scripts/selftest.py
 
@@ -161,6 +193,7 @@ jobs:
 
       - name: Look for the floors that are due (no model)
         id: recheck
+        if: ${{ steps.again.outputs.due == 'true' }}
         # Organisers' pages through the crawler (robots.txt at every hop, our
         # crawler's name; a refusal is listed, never tried another way). It stops
         # fetching at SCRUB_RECHECK_MINUTES (20) and stamps what it read; this
@@ -194,7 +227,7 @@ jobs:
         # so a step this timeout kills inside a stage reads "it may have landed":
         # the steps below redraw, check and self-test it, unless the run is
         # cancelled.
-        if: ${{ inputs.reach_only != true }}
+        if: ${{ steps.again.outputs.due == 'true' && inputs.reach_only != true }}
         timeout-minutes: 100
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
@@ -370,3 +403,50 @@ jobs:
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push
+
+  due:
+    # THE AUTOMATIC RUN'S FIRST LOOK: its OWN job with NO concurrency group, so a
+    # night with nothing to do never queues in govtech-dock-data and never costs
+    # news or a hand-started refresh the group's one pending slot. Only after a
+    # role review a refresh started - the nightly, or a refresh pressed by hand -
+    # (its own event is workflow_run: a hand-pressed role review, its dry run
+    # included, starts no live scrub, since
+    # a workflow_run's inputs are empty and empty reads as live), that succeeded,
+    # on this repository's main. A press is always due. No key, no model.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # read-only: it decides, the scrub job (in the data group) writes
+    permissions:
+      contents: read
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'workflow_run' && github.repository == 'westjw/govtech-dock') }}
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Is this New York week's run still to do (no model, no key)
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+          # his Sunday (2026-12-22: "turn on the sunday run"): a date that has
+          # passed changes nothing
+          SCRUB_NOT_BEFORE: "2026-12-27"
+        run: |
+          if [ "$EVENT" = "workflow_run" ]; then
+            python scripts/conference_scrub.py --due --github-output "$GITHUB_OUTPUT"
+          else
+            echo "a press: it runs when pressed"
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi

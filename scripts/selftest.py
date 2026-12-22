@@ -118407,6 +118407,13 @@ def _cs_workflow_problems(yml: str) -> list:
             out.append("its header does not say it is NOT ON A SCHEDULE until the owner says go")
     elif not set(on) <= {"workflow_dispatch", "workflow_run"} or "workflow_dispatch" not in on:
         out.append(f"it runs on {sorted(on)}: by hand, and after the role review once he said go")
+    else:
+        # HE SAID GO (2026-12-22): the button, and the run after the role review and nothing else
+        wr = on.get("workflow_run") or {}
+        if wr.get("workflows") != ["role-review"] or wr.get("types") != ["completed"]:
+            out.append(f"its automatic trigger is {wr}: after role-review completes, no other workflow")
+        if "ON SINCE THE OWNER SAID GO" not in yml:
+            out.append("its header does not say it is ON SINCE THE OWNER SAID GO, with his words")
     # THE LATER TRIGGER, DESIGNED NOW (break-test 14): its own due job outside the data group,
     # a guard on the upstream's own event, the due check off the tries file
     # ... and, inside the group, a second look at --due before anything is spent: two role
@@ -118435,8 +118442,66 @@ def _cs_workflow_problems(yml: str) -> list:
                    "stand outside it")
     jobs = wf.get("jobs") or {}
     job = jobs.get("scrub") or {}
-    if list(jobs) != ["scrub"] or job.get("if") or job.get("permissions") is not None:
-        out.append(f"its jobs are {list(jobs)}: one job, scrub, with no condition or permissions of its own")
+    gate = "steps.again.outputs.due=='true'" if cs.OWNER_SAID_GO else None
+    if not cs.OWNER_SAID_GO:
+        if list(jobs) != ["scrub"] or job.get("if") or job.get("permissions") is not None:
+            out.append(f"its jobs are {list(jobs)}: one job, scrub, with no condition or permissions of its own")
+    else:
+        # THE AUTOMATIC RUN AS DESIGNED (break-test 14): the scrub waits for the due job's word;
+        # the due job stands outside the data group, guards on the role review's own event,
+        # asks --due with no key, and says due=true for a press
+        if list(jobs) != ["scrub", "due"] or job.get("permissions") is not None or job.get("needs") != "due" \
+                or _cs_flat(job.get("if")) != "${{needs.due.outputs.due=='true'}}":
+            out.append(f"its jobs are {list(jobs)}: scrub, which needs due and runs only on due=true, and due")
+        dj = jobs.get("due") or {}
+        want_due_if = ("${{github.event_name=='workflow_dispatch'||(github.event.workflow_run.conclusion=='success'"
+                       "&&github.event.workflow_run.head_branch=='main'&&github.event.workflow_run.event=="
+                       "'workflow_run'&&github.repository=='westjw/govtech-dock')}}")
+        if dj.get("concurrency") is not None or dj.get("permissions") != {"contents": "read"}:
+            out.append("the due job has a concurrency group, or permissions other than contents: read: it stands "
+                       "outside the data group and writes nothing")
+        if _cs_flat(dj.get("if")) != want_due_if:
+            out.append(f"the due job runs when {dj.get('if')!r}: a press, or a role review the nightly started "
+                       f"that succeeded on this repository's main")
+        if (dj.get("outputs") or {}) != {"due": "${{ steps.due.outputs.due }}"} \
+                or (dj.get("env") or {}) != {"TZ": "America/New_York"}:
+            out.append("the due job does not hand on its due step's answer, or sets env beyond the owner's clock")
+        dstep = next((st for st in dj.get("steps") or [] if st.get("id") == "due"), {})
+        dflat = _cs_flat(dstep.get("run"))
+        if dflat != _cs_flat('if [ "$EVENT" = "workflow_run" ]; then python scripts/conference_scrub.py --due '
+                             '--github-output "$GITHUB_OUTPUT" else echo "a press: it runs when pressed" echo '
+                             '"due=true" >> "$GITHUB_OUTPUT" fi') \
+                or (dstep.get("env") or {}).get("EVENT") != "${{ github.event_name }}":
+            out.append("the due job's step does not ask conference_scrub.py --due on an automatic run")
+        # his Sunday, exactly: a passed date changes nothing, so there is never a reason to drop it
+        nb = (dstep.get("env") or {}).get("SCRUB_NOT_BEFORE")
+        if nb != _CS_FIRST_SUNDAY or set(dstep.get("env") or {}) != {"EVENT", "SCRUB_NOT_BEFORE"}:
+            out.append(f"the due job's SCRUB_NOT_BEFORE is {nb!r}: {_CS_FIRST_SUNDAY}, the Sunday he asked for, "
+                       f"and its step no other env")
+        # the due job's steps, exactly: checkout (main, no kept credentials), python, pip, --due;
+        # its token read-only, so nothing outside the data group can write main
+        want_steps = [{"uses": "actions/checkout@v5", "with": {"ref": "main", "persist-credentials": "false"}},
+                      {"uses": "actions/setup-python@v6", "with": {"python-version": "3.12"}},
+                      {"name": "Install dependencies", "run": "pip install -r requirements.txt"}]
+        got_steps = [{k: v for k, v in st.items()} for st in (dj.get("steps") or [])]
+        if got_steps[:3] != want_steps or len(got_steps) != 4 or got_steps[3].get("id") != "due" \
+                or set(got_steps[3]) != {"name", "id", "env", "run"}:
+            out.append(f"the due job's steps are not checkout (main, persist-credentials false), python, pip and "
+                       f"the --due step alone: {[st.get('name') or st.get('uses') for st in got_steps]}")
+        if "secrets" in json.dumps(dj):
+            out.append("the due job is handed a secret: it asks no model")
+        # THE SECOND LOOK, inside the group, before the self-test and anything after it
+        steps0 = job.get("steps") or []
+        ai = next((i for i, st in enumerate(steps0) if st.get("id") == "again"), -1)
+        ti = next((i for i, st in enumerate(steps0) if str(st.get("run") or "").strip() == "python scripts/selftest.py"), -1)
+        aflat = _cs_flat(steps0[ai].get("run")) if ai >= 0 else ""
+        if ai < 0 or ti < 0 or ai > ti or steps0[ai].get("if") or "ANTHROPIC_API_KEY" in (steps0[ai].get("env") or {}) \
+                or (steps0[ai].get("env") or {}).get("EVENT") != "${{ github.event_name }}" \
+                or aflat != _cs_flat('if [ "$EVENT" = "workflow_run" ]; then python scripts/conference_scrub.py --due '
+                                     '--github-output "$GITHUB_OUTPUT" else echo "a press: no week to check" echo '
+                                     '"due=true" >> "$GITHUB_OUTPUT" fi'):
+            out.append("the scrub job does not look at --due again (id again, no key) before its self-test on an "
+                       "automatic run")
     if job.get("concurrency") != {"group": "govtech-dock-data", "cancel-in-progress": "false"}:
         out.append(f"the job's concurrency is {job.get('concurrency')}: govtech-dock-data, never cancelled")
     # NOTHING HANDED TO EVERY STEP but the owner's clock: an env at workflow or job level
@@ -118471,8 +118536,9 @@ def _cs_workflow_problems(yml: str) -> list:
         out.append(f"the key reaches {[st.get('name') for st in keyed]}: one step, the scrub (id scrub, "
                    f"--require-key, its outputs, message and alarm where the steps after it read them), "
                    f"and no other secret in the file")
-    if _cs_flat(k.get("if")) != "${{inputs.reach_only!=true}}":
-        out.append(f"the scrub step runs when {k.get('if')!r}: never on a reach check")
+    if _cs_flat(k.get("if")) != ("${{%s&&inputs.reach_only!=true}}" % gate if gate else "${{inputs.reach_only!=true}}"):
+        out.append(f"the scrub step runs when {k.get('if')!r}: never on a reach check"
+                   + (", and only when the second look says due" if gate else ""))
     # EVERY SETTING REACHES THE SCRIPT THROUGH ENV, EACH FROM ITS OWN BOX
     boxes = {"SCRUB_MAX_USD": "max_usd", "SCRUB_DRY_RUN": "dry_run", "SCRUB_REACH_ONLY": "reach_only",
              "SCRUB_STAGES": "stages", "SCRUB_RECHECK_LIMIT": "recheck_limit",
@@ -118525,7 +118591,7 @@ def _cs_workflow_problems(yml: str) -> list:
     def cond(i):
         return _cs_flat(steps[i].get("if")) if 0 <= i < len(steps) else "<missing>"
     conds = {
-        "the recheck": (rck, ""),
+        "the recheck": (rck, "${{%s}}" % gate if gate else ""),
         "what it cost": (cost, "${{!cancelled()}}"),
         # whatever became of the scrub step, its timeout included
         "the settle step": (stl, "${{!cancelled()&&steps.scrub.outcome!='skipped'}}"),
@@ -118759,6 +118825,77 @@ _CS_WF_MUTANTS = [
 ]
 
 
+# THE OWNER'S GO (2026-12-22, after the reach press and the $1 dry run), word for word
+_CS_OWNER_GO = '2026-12-22: "yes turn on the sunday run at $5"'
+# the first automatic run waits for this Sunday (his "the sunday run"; the go came on a Tuesday)
+_CS_FIRST_SUNDAY = "2026-12-27"
+
+# ONCE HE SAID GO, three of the button-only mutants describe the file as it no longer is;
+# each is swapped for its counterpart, and the automatic run gets its own broken copies
+_CS_WF_MUTANTS_GO_SWAP = {
+    "a workflow_run trigger": ("a workflow_run after the nightly refresh, not the role review",
+                               "      - role-review\n", "      - daily-refresh\n"),
+    "no header saying it waits": ("no header saying he said go", "ON SINCE THE OWNER SAID GO", "On for now"),
+    # the guard now lives in the due job's own condition (the header's prose says it too)
+    "a later trigger with no guard on its upstream's event": (
+        "a later trigger with no guard on its upstream's event",
+        "github.event.workflow_run.event == 'workflow_run' && github.repository",
+        "github.event.workflow_run.conclusion == 'success' && github.repository"),
+    "the scrub on a reach check": ("the scrub on a reach check",
+                                   "        if: ${{ steps.again.outputs.due == 'true' && inputs.reach_only != true }}\n",
+                                   "        if: ${{ steps.again.outputs.due == 'true' }}\n"),
+}
+_CS_WF_MUTANTS_GO = [
+    ("a due job inside the data group", "    timeout-minutes: 10\n    # read-only:",
+     "    timeout-minutes: 10\n    concurrency:\n      group: govtech-dock-data\n      cancel-in-progress: false\n"
+     "    # read-only:"),
+    ("a due job with no guard on the role review's own event",
+     "&& github.event.workflow_run.event == 'workflow_run' &&", "&&"),
+    ("a due job after a role review that failed", "github.event.workflow_run.conclusion == 'success' && ", ""),
+    ("a due job on any branch", "github.event.workflow_run.head_branch == 'main' && ", ""),
+    ("a scrub that does not wait for the due job", "    needs: due\n    if: ${{ needs.due.outputs.due == 'true' }}\n", ""),
+    ("a recheck not gated on the second look", "        id: recheck\n        if: ${{ steps.again.outputs.due == 'true' }}\n",
+     "        id: recheck\n"),
+    ("a scrub not gated on the second look",
+     "        if: ${{ steps.again.outputs.due == 'true' && inputs.reach_only != true }}\n",
+     "        if: ${{ inputs.reach_only != true }}\n"),
+    ("a second look that trusts the due job",
+     'python scripts/conference_scrub.py --due --github-output "$GITHUB_OUTPUT"\n          else\n            echo "a press: no week to check"',
+     'echo "due=true" >> "$GITHUB_OUTPUT"\n          else\n            echo "a press: no week to check"'),
+    ("a due job that never asks --due",
+     'python scripts/conference_scrub.py --due --github-output "$GITHUB_OUTPUT"\n          else\n            echo "a press: it runs when pressed"',
+     'echo "due=true" >> "$GITHUB_OUTPUT"\n          else\n            echo "a press: it runs when pressed"'),
+    ("the key in the due job", '          SCRUB_NOT_BEFORE: "2026-12-27"\n',
+     '          SCRUB_NOT_BEFORE: "2026-12-27"\n          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n'),
+    ("a first-run date it cannot read", 'SCRUB_NOT_BEFORE: "2026-12-27"', 'SCRUB_NOT_BEFORE: "next sunday"'),
+    ("no first-run date", '          SCRUB_NOT_BEFORE: "2026-12-27"\n', ""),
+    ("a first-run date before his Sunday", 'SCRUB_NOT_BEFORE: "2026-12-27"', 'SCRUB_NOT_BEFORE: "2026-12-01"'),
+    ("a second look that says due whatever --due said",
+     '            echo "a press: no week to check"\n            echo "due=true" >> "$GITHUB_OUTPUT"\n          fi\n',
+     '            echo "a press: no week to check"\n            echo "due=true" >> "$GITHUB_OUTPUT"\n          fi\n'
+     '          echo "due=true" >> "$GITHUB_OUTPUT"\n'),
+    ("a due job that says due whatever --due said",
+     '            echo "a press: it runs when pressed"\n            echo "due=true" >> "$GITHUB_OUTPUT"\n          fi\n',
+     '            echo "a press: it runs when pressed"\n            echo "due=true" >> "$GITHUB_OUTPUT"\n          fi\n'
+     '          echo "due=true" >> "$GITHUB_OUTPUT"\n'),
+    ("a due job with a step that pushes", "      - name: Is this New York week's run still to do",
+     "      - name: Push\n        run: git push origin HEAD:main\n\n      - name: Is this New York week's run still to do"),
+    ("a due job that may write", "    permissions:\n      contents: read\n", ""),
+    ("a due job that keeps the checkout's credentials", "          ref: main\n          persist-credentials: false\n",
+     "          ref: main\n"),
+]
+
+
+def _cs_wf_mutants() -> list:
+    """The broken copies the workflow check must catch: the button-only list while he has not
+    said go; once he has, with the three that no longer describe the file swapped and the
+    automatic run's own added."""
+    import conference_scrub as cs
+    if not cs.OWNER_SAID_GO:
+        return list(_CS_WF_MUTANTS)
+    return [_CS_WF_MUTANTS_GO_SWAP.get(m[0], m) for m in _CS_WF_MUTANTS] + _CS_WF_MUTANTS_GO
+
+
 def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
     """conference-scrub.yml: a button the owner has not pressed, holding the key once.
 
@@ -118807,13 +118944,13 @@ def check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key() -> int:
     errors = 0
     if not _CS_WF.exists():
         return fail("no .github/workflows/conference-scrub.yml: the weekly scrub has no workflow")
-    if cs.OWNER_SAID_GO != "":
-        errors += fail(f"conference_scrub.OWNER_SAID_GO is {cs.OWNER_SAID_GO!r}: the owner has not said go "
-                       f"(2026-12-17); it changes only with his dated words, with the trigger")
+    if cs.OWNER_SAID_GO not in ("", _CS_OWNER_GO):
+        errors += fail(f"conference_scrub.OWNER_SAID_GO is {cs.OWNER_SAID_GO!r}: the owner said go on 2026-12-22 in "
+                       f"these words, {_CS_OWNER_GO!r}; it changes only with his dated words, with the trigger")
     yml = _CS_WF.read_text()
     for p in _cs_workflow_problems(yml):
         errors += fail(f"conference-scrub.yml: {p}")
-    for label, old, new in _CS_WF_MUTANTS:
+    for label, old, new in _cs_wf_mutants():
         if yml.count(old) < 1:
             errors += fail(f"the workflow mutant {label!r} no longer applies: {old[:60]!r} is not in the file")
             continue
@@ -119118,11 +119255,25 @@ def check_the_scrub_due_check_reads_the_tree_not_git() -> int:
         sc.TRIES = tmp / "conference_scrub_tries.json"
         subprocess.run = subprocess.Popen = subprocess.check_output = subprocess.call = os.system = no_process
         gh = tmp / "out.txt"
-        for label, tries, today, want in (
-                ("no tries file", None, "2026-12-20", "due=true"),
-                ("a live run this Sunday", {"on": "2026-12-20", "dry_run": False}, "2026-12-22", "due=false"),
-                ("a live run last week", {"on": "2026-12-13", "dry_run": False}, "2026-12-21", "due=true"),
-                ("a Thursday", None, "2026-12-24", "due=false")):
+        keep_nb = os.environ.pop("SCRUB_NOT_BEFORE", None)
+        # THE FIRST AUTOMATIC RUN WAITS FOR HIS SUNDAY (owner, 2026-12-22: "turn on the sunday
+        # run"): SCRUB_NOT_BEFORE, set on the workflow's due job, holds a due week until that
+        # day; a day that has passed changes nothing; a date it cannot read stops the check
+        for label, tries, today, want, nb in (
+                ("no tries file", None, "2026-12-20", "due=true", None),
+                ("a live run this Sunday", {"on": "2026-12-20", "dry_run": False}, "2026-12-22", "due=false", None),
+                ("a live run last week", {"on": "2026-12-13", "dry_run": False}, "2026-12-21", "due=true", None),
+                ("a Thursday", None, "2026-12-24", "due=false", None),
+                ("the Tuesday he said go, before his first Sunday", None, "2026-12-22", "due=false", "2026-12-27"),
+                ("his first Sunday", None, "2026-12-27", "due=true", "2026-12-27"),
+                ("a first-run day long past", {"on": "2027-01-03", "dry_run": False}, "2027-01-11", "due=true",
+                 "2026-12-27"),
+                ("a week already run, first-run day past", {"on": "2027-01-10", "dry_run": False}, "2027-01-11",
+                 "due=false", "2026-12-27")):
+            if nb is None:
+                os.environ.pop("SCRUB_NOT_BEFORE", None)
+            else:
+                os.environ["SCRUB_NOT_BEFORE"] = nb
             sc.TRIES.unlink(missing_ok=True)
             if tries is not None:
                 sc.TRIES.write_text(json.dumps({"last_run": tries}))
@@ -119139,7 +119290,21 @@ def check_the_scrub_due_check_reads_the_tree_not_git() -> int:
             if rc != 0 or said != want + "\n" or now != before or not out.getvalue().strip():
                 errors += fail(f"--due with {label} on {today}: exit {rc!r}, wrote {said!r}, wanted {want!r}; it "
                                f"reads the tries file alone, prints why, and changes nothing")
+        os.environ["SCRUB_NOT_BEFORE"] = "next sunday"
+        sc.TRIES.unlink(missing_ok=True)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                cs.main(["--due", "--today", "2026-12-20", "--github-output", str(gh)])
+            errors += fail("--due with SCRUB_NOT_BEFORE='next sunday' answered: a date it cannot read must stop it")
+        except SystemExit:
+            pass
+        if gh.exists():
+            errors += fail("--due with a SCRUB_NOT_BEFORE it cannot read wrote an answer for the workflow")
+            gh.unlink(missing_ok=True)
     finally:
+        os.environ.pop("SCRUB_NOT_BEFORE", None)
+        if keep_nb is not None:
+            os.environ["SCRUB_NOT_BEFORE"] = keep_nb
         sc.TRIES, subprocess.run, subprocess.Popen, subprocess.check_output, subprocess.call, os.system = keep
         shutil.rmtree(tmp, ignore_errors=True)
     errors += _scrub_real_unchanged(real, "the due check")
@@ -125157,9 +125322,22 @@ def _fx_watchdog_problems() -> list:
     def scrub(m):
         return {"commit": {"message": m + "\n\nCo-Authored-By: x"}}
     asked: list = []
-    if watchdog.scrub_triggers() or watchdog.scrub_faults(env=env, fetch=gh(other), now=now) or asked:
-        out.append(f"the watchdog reads triggers {watchdog.scrub_triggers()} on the real conference-scrub.yml "
-                   f"and asked {asked[:1]}: it is a button until the owner says go, and the watchdog sleeps")
+    if not cs.OWNER_SAID_GO:
+        if watchdog.scrub_triggers() or watchdog.scrub_faults(env=env, fetch=gh(other), now=now) or asked:
+            out.append(f"the watchdog reads triggers {watchdog.scrub_triggers()} on the real conference-scrub.yml "
+                       f"and asked {asked[:1]}: it is a button until the owner says go, and the watchdog sleeps")
+    else:
+        # HE SAID GO (2026-12-22): the real workflow runs after the role review, so the
+        # watchdog is awake on it: a week with no live scrub on main is said, a live run clears it
+        if watchdog.scrub_triggers() != ["workflow_run"]:
+            out.append(f"the watchdog reads triggers {watchdog.scrub_triggers()} on the real conference-scrub.yml: "
+                       f"['workflow_run'] since the owner said go")
+        got = watchdog.scrub_faults(env=env, fetch=gh(other), now=now)
+        if [h for _, _, h in got] != [True]:
+            out.append(f"the watchdog on the real workflow, no scrub on main in {watchdog.SCRUB_DAYS} days: {got}, "
+                       f"wanted one hard fault")
+        if watchdog.scrub_faults(env=env, fetch=gh(other + [scrub(live)]), now=now):
+            out.append("the watchdog on the real workflow is not cleared by a live run's own commit")
     with tempfile.TemporaryDirectory() as t:
         root = pathlib.Path(t)
         wf = root / ".github" / "workflows"
@@ -125169,6 +125347,8 @@ def _fx_watchdog_problems() -> list:
                 ("a button and a schedule", "name: s\non:\n  workflow_dispatch:\n  # weekly\n  schedule:\n"
                                             "    - cron: '0 9 * * 0'\njobs:\n  a:\n", ["schedule"]),
                 ("triggers on one line", "name: s\non: [push, workflow_dispatch]\n", ["push"]),
+                ("a button and the run after the role review", "name: s\non:\n  workflow_dispatch:\n  workflow_run:\n"
+                 "    workflows:\n      - role-review\n    types:\n      - completed\n", ["workflow_run"]),
                 ("no workflow at all", None, [])):
             p = wf / "conference-scrub.yml"
             p.unlink(missing_ok=True)
@@ -125239,8 +125419,12 @@ def check_watchdog_waits_for_the_scrubs_trigger() -> int:
     commits than it pages through, or GitHub not answering, is a SOFT note; nothing is
     asked outside Actions; and check() carries what it finds.
 
-    Mutants it catches: a watchdog awake while the workflow is a button; a dry run's
-    commit taken for a run."""
+    Since the owner said go (2026-12-22, conference_scrub.OWNER_SAID_GO) the real workflow
+    runs after the role review: the watchdog reads ['workflow_run'] on it, says a hard
+    fault when no live scrub reached main in the window, and a live run's commit clears it.
+
+    Mutants it catches: a watchdog awake while the workflow is a button; one asleep on a
+    workflow that runs on its own; a dry run's commit taken for a run."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import watchdog
     errors = 0
@@ -125249,6 +125433,8 @@ def check_watchdog_waits_for_the_scrubs_trigger() -> int:
     keep_trig, keep_re = watchdog.scrub_triggers, watchdog.SCRUB_COMMIT
     for label, mutate in (("a watchdog awake while the workflow is a button",
                            lambda: setattr(watchdog, "scrub_triggers", lambda root=None: ["schedule"])),
+                          ("a watchdog asleep on a workflow that runs on its own",
+                           lambda: setattr(watchdog, "scrub_triggers", lambda root=None: [])),
                           ("a dry run's commit taken for a run",
                            lambda: setattr(watchdog, "SCRUB_COMMIT", re.compile(r"^Weekly conference scrub")))):
         try:
