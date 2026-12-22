@@ -94403,8 +94403,11 @@ def check_discovery_hands_the_finders_platforms_to_the_wiring_door() -> int:
         day it is named goes to the holds and to the door all the same, and is
         named in the log only past the holds; and a board the door passes on a
         ruling of 2026-11-29 and not on proven() - one that names nobody, a
-        name in another form, a confirmed empty list - is left for the board
-        sweep, whose plan somebody reads;
+        name in another form, a confirmed empty list - is wired too (owner,
+        2026-12-21), saying on its record, in the log and in the count which
+        ruling it was, each one he can take back; a ruling the door learns
+        later is left for the board sweep, whose plan somebody reads, and a
+        row already in his queue is still his;
       - what the run prints names no company and no board (the log is
         public); a dry run wires and files nothing, says "would be", and
         asks everything again; the cap keeps a board found for two together;
@@ -94956,63 +94959,106 @@ def check_discovery_hands_the_finders_platforms_to_the_wiring_door() -> int:
                                f"lost the rest of its work, or left those companies asleep: "
                                f"{said[-400:]!r}")
 
-        # --- UNATTENDED, A BOARD IS WIRED ON proven() AND ON NOTHING ELSE ----
-        # Since the owner's rulings of 2026-11-29 the door passes a board that
-        # names nobody on the company's own website, one whose name is the
-        # company's in another form, and a confirmed empty list - with a
-        # session reading the plan, and two readers for the last. All three
-        # rulings are on here, and the sweep leaves each board for that
-        # session. (ADP Web Co is the other side of the line: an ADP board
-        # that links the website on file is proven()'s own pass, the owner's
-        # ruling of 2026-11-27, and it is wired.) THE CONTROL: with this one
-        # rule taken out the same door wires all three, so nothing else in
-        # the fixture is holding them.
+        # --- THE OWNER'S RULINGS OF 2026-11-29, WITH NOBODY READING THE PLAN -
+        # By hand, readers go over the door's plan before a board is wired on
+        # one of them. Asked on 2026-12-21 whether this sweep should wire them
+        # all the same, and told nobody would read its plan first, he said
+        # "Wire those too". So a board that names nobody (on the company's own
+        # website), one whose name is the company's in another form and a
+        # confirmed empty list are wired here, as ADP Web Co's is (an ADP
+        # board that links the website on file, his ruling of 2026-11-27).
+        # Nobody looks, so nothing may say a board names a company it does
+        # not name: the record, the log and the printed count each say which
+        # ruling it was. Wait Co's board names nobody too, and has waited in
+        # his queue since before: that row is his, whatever a ruling makes of
+        # the board, and the company is not probed.
+        import wire_found
         U2 = "1f2b3c4d-1111-2222-3333-444455556666"
-        pages[_wb_site("adpweb-co")] = (f'<a href="{adp.replace(U, U2)}&ccId=19000101_000001">'
-                                        "Careers</a>")
+        ruled = {"adpweb-co": ("ADP Web Co", f"{adp.replace(U, U2)}&ccId=19000101_000001",
+                               ("adp", U2), "the website on file (ADP states no employer name)"),
+                 "mute-co": ("Mute Co", "https://muteco.pinpointhq.com/", ("pinpoint", "muteco"),
+                             "the board names no employer, and their own domain"),
+                 "form-co": ("Formco Systems", "https://jobs.jobvite.com/formco",
+                             ("jobvite", "formco"), "the company's name in another form"),
+                 "empty-co": ("Empty Co", "https://emptyco.pinpointhq.com/",
+                              ("pinpoint", "emptyco"), "an empty list, confirmed")}
+        people = {cid: n_ for cid, (n_, *_x) in ruled.items()} | {"wait-co": "Wait Co"}
+        for cid, (_n, url, *_x) in ruled.items():
+            pages[_wb_site(cid)] = f'<a href="{url}">Careers</a>'
+        pages[_wb_site("wait-co")] = '<a href="https://waitco.pinpointhq.com/">Careers</a>'
+        wait_row = dict(held_row, id="wait-co", name="Wait Co",
+                        found={"type": "pinpoint", "ref": "waitco"},
+                        saw="https://waitco.pinpointhq.com/",
+                        identity_why="the board names no employer")
         web = {f"adp/{U2}": {"kind": "adp", "site": _wb_site("adpweb-co"), "site_stated": True,
                              "names": [], "name": None, "stated": False, "how": "the logo's link"}}
-        left = {"empty-co": ("Empty Co", "https://emptyco.pinpointhq.com/"),
-                "mute-co": ("Mute Co", "https://muteco.pinpointhq.com/"),
-                "form-co": ("Formco Systems", "https://jobs.jobvite.com/formco")}
-        for cid, (_n, url) in left.items():
-            pages[_wb_site(cid)] = f'<a href="{url}">Careers</a>'
         with _WiringBox([_wb_co(cid, n_, kind="unknown", website=_wb_site(cid))
-                         for cid, (n_, _u) in left.items()]
-                        + [_wb_co("adpweb-co", "ADP Web Co", kind="unknown",
-                                  website=_wb_site("adpweb-co"))],
-                        dict(boards, **{f"adp/{U2}": (2, None)}), says=web,
+                         for cid, n_ in people.items()],
+                        dict(boards, **{f"adp/{U2}": (2, None), "pinpoint/waitco": (3, None)}),
+                        files={bp.FOUND.name: [wait_row]}, says=web,
                         rulings=("website", "empty", "name-form")) as box:
             ats.fetch = lambda block: []
             pristine = {n_: (box.tmp / n_).read_bytes()
                         for n_ in ("companies.json", bp.FOUND.name, "board.json")}
             code, said, recs, queue, log = run(box.tmp, sweep)
-            notes = {cid: str((log.get(cid) or {}).get("note")) for cid in left}
-            if any((recs[cid].get("ats") or {}).get("type") != "unknown" for cid in left) or queue \
-                    or any("the board sweep's" not in x for x in notes.values()) \
-                    or "two readers" not in notes["empty-co"] \
-                    or "3 passing only on a ruling" not in said \
-                    or not {"pinpoint/emptyco", "pinpoint/muteco", "jobvite/formco"} \
-                    <= set(box.asked):
-                errors += fail(f"the unattended sweep wired or filed a board that passes only on a "
-                               f"ruling a session applies with the plan read: "
-                               f"{ {cid: recs[cid].get('ats') for cid in left} }, {notes}, "
-                               f"{said[-260:]!r}")
-            if recs["adpweb-co"].get("ats") != {"type": "adp", "ref": U2} \
-                    or "went to the wiring door: 1 wired" not in said:
-                errors += fail(f"an ADP board that links the website on file was not wired: the "
-                               f"website is proven()'s own second check there: "
-                               f"{recs['adpweb-co'].get('ats')}, {log.get('adpweb-co')}")
-            fresh(box, pristine)
-            rule, da._this_sweeps = da._this_sweeps, lambda row: row
-            try:
-                code, said, recs, queue, log = run(box.tmp, sweep)
-            finally:
-                da._this_sweeps = rule
-            if any((recs[cid].get("ats") or {}).get("type") == "unknown" for cid in left):
-                errors += fail(f"the control does not hold: with the sweep's own rule out, the "
-                               f"door still wired only some of the three, so the case above "
-                               f"proves nothing: { {c_: log.get(c_) for c_ in left} }")
+            for cid, (_n, _url, (kind, ref), words) in ruled.items():
+                rec, told = recs[cid], log.get(cid) or {}
+                if rec.get("ats") != {"type": kind, "ref": ref} \
+                        or not str(rec.get("ats_note") or "").startswith("wired ") \
+                        or words not in str(rec.get("ats_note")) \
+                        or told.get("found") is not True or words not in str(told.get("note")):
+                    errors += fail(f"{cid}, whose board passes on a ruling the owner gave this "
+                                   f"sweep, is {rec.get('ats')} with the note "
+                                   f"{rec.get('ats_note')!r} and the log {told}: it is wired, and "
+                                   f"both say how ({words!r})")
+            if "Formco" not in (recs["form-co"].get("also_known_as") or []):
+                errors += fail("the name a board uses in another form was not recorded as one of "
+                               "the company's names, as the door's apply records it")
+            if "went to the wiring door: 4 wired on its two checks (1 on the website the board " \
+               "links, 1 on the company's own website, the board naming nobody, 1 on a name in " \
+               "another form, 1 listing nothing today)" not in said \
+                    or any(x in said for x in [*people, *people.values(), "muteco", "formco",
+                                               "emptyco", "waitco", U2]):
+                errors += fail(f"nobody reads this sweep's plan, so its printed count says how many "
+                               f"boards went on each ruling, and names none (the log is public): "
+                               f"{said[-420:]!r}")
+            if (recs["wait-co"].get("ats") or {}).get("type") != "unknown" \
+                    or (box.tmp / bp.FOUND.name).read_bytes() != pristine[bp.FOUND.name] \
+                    or "wait-co" in log or "pinpoint/waitco" in box.asked \
+                    or "1 company is held for the owner" not in said:
+                errors += fail(f"a board waiting in the owner's queue was taken out of his hands by "
+                               f"a ruling: {recs['wait-co'].get('ats')}, {log.get('wait-co')}, "
+                               f"queue {sorted(queue)}, asked {sorted(set(box.asked))}")
+
+            # --- each is one he can take back, and a new one waits for him ---
+            keep_on, plan = (da.WIRES_ON, da.WIRES_EMPTY_LISTS), wire_found.plan
+
+            def learnt(*a_, **k_):
+                rows_ = plan(*a_, **k_)
+                for r_ in rows_:
+                    if r_["id"] == "mute-co":
+                        r_["check_2"]["by"] = "a-ruling-of-next-year"
+                return rows_
+
+            for cid, off in (("adpweb-co", "website"), ("mute-co", "own-website"),
+                             ("form-co", "name-form"), ("empty-co", "empty"),
+                             ("mute-co", "learnt later")):
+                fresh(box, pristine)
+                try:
+                    da.WIRES_ON = tuple(x for x in keep_on[0] if x != off)
+                    da.WIRES_EMPTY_LISTS = off != "empty"
+                    wire_found.plan = learnt if off == "learnt later" else plan
+                    code, said, recs, queue, log = run(box.tmp, sweep)
+                finally:
+                    (da.WIRES_ON, da.WIRES_EMPTY_LISTS), wire_found.plan = keep_on, plan
+                wired = {c_ for c_ in people if (recs[c_].get("ats") or {}).get("type") != "unknown"}
+                if wired != set(ruled) - {cid} or set(queue) != {"wait-co"} \
+                        or "the board sweep's" not in str((log.get(cid) or {}).get("note")) \
+                        or "1 passing only on a ruling this sweep does not apply" not in said:
+                    errors += fail(f"with {off!r} not given to this sweep it wired {sorted(wired)}; "
+                                   f"{cid}'s board is the board sweep's, whose plan somebody "
+                                   f"reads, and the others are wired: {log.get(cid)}, "
+                                   f"{said[-260:]!r}")
     finally:
         (da.DATA, da.LOG, da.SUSPECTS, da.get, fsb.read_plain, sys.argv, da.FINDER_PAUSE) = keep
     return errors

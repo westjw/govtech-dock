@@ -28,9 +28,10 @@ board found that way is not written on a slug that looks like the name.
 Once the sweep is over the finder reads the company's site its own way, and
 its record goes to scripts/wire_found.py's own judgement - the owner's rule
 of 2026-11-18, two checks that must agree: the company's own site points to
-the board, and the board itself names the company. WIRE is written; HOLD is
-filed in his "Boards we found" queue; SKIP says why in the log. See
-read_their_sites() and through_the_door().
+the board, and the board itself names the company, or passes on one of his
+rulings since (WIRES_ON). WIRE is written; HOLD is filed in his "Boards we
+found" queue; SKIP says why in the log. See read_their_sites() and
+through_the_door().
 
   python scripts/discover_ats.py [--limit 300] [--workers 8] [--write]
   python scripts/discover_ats.py --stats
@@ -151,13 +152,19 @@ FINDER_KINDS = ("adp", "applicantpro", "teamtailor", "pinpoint", "jobvite")
 # who files what discovery holds for the owner (board_proposals.file_found
 # takes an agent's handle, never a person's)
 FILED_BY = "agent:discovery"
-# How the door's check 2 may stand for a board THIS sweep wires: on proven(),
-# the one test verify_boards has for a board nobody looks at - the name the
-# board states (the door leaves "by" unset) or, for ADP alone, the website it
-# links. The owner's rulings of 2026-11-29 pass boards proven() refuses; a
-# session reads the door's plan before it applies one, and nobody reads this
-# run's. An allow-list, so a ruling made later waits for a decision here too.
-PROVEN_BY = (None, "website")
+# How the door's check 2 may stand for a board THIS sweep wires, in the door's
+# own words for it (check_2's "by"). proven() is verify_boards' test for a
+# board nobody looks at: the name the board states (the door leaves "by"
+# unset) or, for ADP alone, the website it links. The other two are the
+# owner's rulings of 2026-11-29: the company's own website pointing at a
+# board that names nobody, and a name that is the company's in another form.
+# By hand, readers go over the door's plan before one of those is applied, or
+# a confirmed empty list; this sweep has none. Asked on 2026-12-21 whether it
+# should wire them all the same, and told nobody would read the plan first,
+# he said "Wire those too". An allow-list, and each entry one he can take
+# back: a ruling the door learns later waits for his word here.
+WIRES_ON = (None, "website", "own-website", "name-form")
+WIRES_EMPTY_LISTS = True
 # Companies one run hands the door. The door asks each board two or three
 # questions, one at a time, after the sweep; and what it holds is filed in one
 # journal entry, which over journal.BLAST (25) records must be confirmed by a
@@ -650,13 +657,10 @@ def _this_sweeps(row: dict) -> dict:
     a SKIP that says whose it is instead.
 
     ANOTHER PLATFORM'S BOARD is the board sweep's (through_the_door). AND SO
-    IS ONE THAT PASSES ON A RULING AND NOT ON proven(). A board is wired with
-    nobody looking only where it names the company itself - ADP's website is
-    the one exception, and proven()'s own. Since 2026-11-29 the door also
-    passes a board that names nobody, one that names the company in another
-    form, and a confirmed empty list, each on a ruling of the owner's; a
-    session reads the plan before it applies one (two readers, for the empty
-    list), and nobody reads this run's (PROVEN_BY).
+    IS ONE THAT PASSES ON A RULING NOT GIVEN TO THIS SWEEP: the board sweep
+    has readers for its plan and this run has none, so what it may wire on is
+    a list of the owner's (WIRES_ON, WIRES_EMPTY_LISTS), never whatever the
+    door has learnt to pass since.
     """
     import board_proposals
     if row["action"] == "SKIP":
@@ -669,15 +673,13 @@ def _this_sweeps(row: dict) -> dict:
     if row["action"] != "WIRE":
         return row
     c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
-    if isinstance(row.get("empty_list"), dict):
-        why = ("it lists nothing today, and a confirmed empty list is wired only once two "
-               "readers have asked where the company hires")
-    elif c2.get("by") not in PROVEN_BY:
-        why = (f"it passes only on a ruling of the owner's that goes with a look at the door's "
-               f"plan ({c2.get('by')}), and nobody reads this run's")
+    if isinstance(row.get("empty_list"), dict) and WIRES_EMPTY_LISTS is not True:
+        why = "it lists nothing today, and this sweep wires no confirmed empty list"
+    elif c2.get("by") not in WIRES_ON:
+        why = f"it passes only on a ruling this sweep does not apply ({c2.get('by')})"
     else:
         return row
-    return {**row, "action": "SKIP", "kind": "look", "why": f"{why}: the board sweep's"}
+    return {**row, "action": "SKIP", "kind": "ruling", "why": f"{why}: the board sweep's"}
 
 
 def through_the_door(records: dict, companies: list, by_id: dict, *, write: bool,
@@ -689,16 +691,17 @@ def through_the_door(records: dict, companies: list, by_id: dict, *, write: bool
     read_their_sites' records of companies nobody holds; `stopped_at` is the
     board each probe stopped at, for the words.
 
-    THE OWNER'S RULE OF 2026-11-18, UNCHANGED BECAUSE IT IS THE SAME CODE. A
-    found board is wired only when two separate checks agree - the company's
-    own site points to the board, and the board itself names the company -
-    and nothing on file argues with it; a parent's board, a name mismatch and
+    THE OWNER'S RULES, UNCHANGED BECAUSE IT IS THE SAME CODE. A found board
+    is wired only when two separate checks agree - the company's own site
+    points to the board, and the board itself names the company (2026-11-18)
+    or passes on a ruling of his since (2026-11-29, WIRES_ON) - and nothing
+    on file argues with it; a parent's board, a name mismatch and
     anything doubtful go to his "Boards we found" queue. That judgement is
     scripts/wire_found.py's, on a finder results file, which is what it
     reads (load_results): plan() reads each board, asks it whose it is and
     weighs what the site showed; decide() asks again, at the write, what has
-    moved. This writes what they decide, only of FINDER_KINDS, and wires only
-    what proven() passes (_this_sweeps):
+    moved. This writes what they decide, only of FINDER_KINDS and only on what
+    the owner gave this sweep to wire on (_this_sweeps):
 
       WIRE  the record takes the board as the door's apply writes it
             (wire_found.wire_record: the board, and both checks on ats_note)
@@ -804,9 +807,13 @@ def through_the_door(records: dict, companies: list, by_id: dict, *, write: bool
             res.update(found={"type": row["type"], "ref": row["ref"]},
                        postings=row.get("postings"),
                        note=f"{b} {would}wired: {row.get('postings')} posting(s) readable; "
-                            f"their own site points to it and it names them (the wiring "
-                            f"door's two checks)")
+                            f"their own site points to it, and {wf.check_2_words(row)}"
+                            + (" (an empty list, confirmed)" if row.get("empty_list") else ""))
             n["wired"] += 1
+            # (nobody reads this run's plan, so it says how many went on a
+            # ruling and not on the name the board states)
+            n[row["check_2"].get("by") or "by name"] += 1
+            n["empty list"] += bool(row.get("empty_list"))
         elif cid in left:
             res.update(retry_soon=True,
                        note=f"{b} passed the wiring door's checks and was left alone at the "
@@ -836,7 +843,7 @@ def through_the_door(records: dict, companies: list, by_id: dict, *, write: bool
             if kind == "unreadable":
                 res["retry_soon"] = True
                 n["again"] += 1
-            n[kind if kind in ("elsewhere", "look") else "skipped"] += 1
+            n[kind if kind in ("elsewhere", "ruling") else "skipped"] += 1
         if not write:
             # a look is not an answer: nothing was written or filed
             res["retry_soon"] = True
@@ -1871,14 +1878,19 @@ def main() -> int:
         checkpoint()
     if door_said:
         # counts only: the workflow's log is public
-        words = (("wired", "wired on its two checks"),
+        on = [f"{door_said[k]} {w}" for k, w in (
+            ("website", "on the website the board links"),
+            ("own-website", "on the company's own website, the board naming nobody"),
+            ("name-form", "on a name in another form"),
+            ("empty list", "listing nothing today")) if door_said[k]]
+        words = (("wired", "wired on its two checks" + (f" ({', '.join(on)})" if on else "")),
                  ("held", "held for the owner in Boards we found"),
                  ("not_taken", "held, and already waiting or ruled on in that queue"),
                  ("unfiled", "held, and not filed"), ("left", "left alone at the write"),
                  ("skipped", "skipped"),
                  ("elsewhere", "settled on another platform's board, left for the board sweep"),
-                 ("look", "passing only on a ruling that goes with a look at the plan, left "
-                          "for the board sweep"),
+                 ("ruling", "passing only on a ruling this sweep does not apply, left for the "
+                            "board sweep"),
                  ("later", "over this run's share"), ("unasked", "not asked"))
         said = [f"{door_said[k]} {w}" for k, w in words if door_said[k]]
         again_n = sum(door_said[k] for k in ("unfiled", "left", "again", "later", "unasked"))
