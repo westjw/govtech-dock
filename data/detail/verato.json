@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Connected care starts with trusted identity in healthcare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://verato.com/blog/trusted-identity-in-healthcare-civitas-webinar-recap/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://verato.com/blog/how-provider-data-management-improves-provider-credentialing/"
-  },
-  {
-   "date": "2026-08-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "The MATCH IT Act just reached the senate. Here\u2019s what it means for patient matching.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://verato.com/blog/what-the-match-it-act-means-for-patient-matching/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Can You Switch Camp Registration Software Before Summer? How to Know When to Move (and When to Wait)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://learn.arly.com/blog/switch-camp-registration-software-before-summer"
+  },
+  {
    "date": "2026-06-15",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/turn-your-space-into-a-year-round-revenue-generator-with-youth-programming"
-  },
-  {
-   "date": "2025-04-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-12",
-   "headline": "Funding Diversity Matters for Youth Programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://learn.arly.com/blog/funding-diversity-matters-for-youth-programs"
   }
  ],
  "profile": {

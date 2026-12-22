@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Admitted Student Engagement: 10 Strategies to Turn Admits Into Enrollments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/admitted-student-engagement/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Higher Education Technology for Universities: Five Tests to Run Before the Next Budget Cycle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/higher-education-technology-enrollment-leaders/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Yield Rate vs Acceptance Rate: What They Reveal About Enrollment Performance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/yield-rate-vs-acceptance-rate/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/enrollment-forecasting-2/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Student Enrollment Process: Key Stages & Strategies for Enrollment Lifecycle",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/student-enrollment-process/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Digital Transformation in Higher Education: Strategy, Examples, and Roadmap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/digital-transformation-in-higher-education/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Top 10 Admissions & Enrollment Software For Higher Education Institutes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/admissions-enrollment-software-tools/"
   }
  ],
  "profile": {

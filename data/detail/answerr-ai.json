@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Skills Assessment Template: Free Excel Download and Example",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/skills-assessment-template"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Interview Scorecard Template: Free Excel Download and Example",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/interview-scorecard-template"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Employee Skills Assessment: 7 Steps, Methods and Questions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/employee-skills-assessment"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "AI Policy Template for Employees: Free Word Download",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-policy-template"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "AI Training for Employees: An 8-Week Upskilling Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-training-for-employees"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Skills Mapping: Free Template, Example and 6 Steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/skills-mapping"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Talent Assessment: Types, Tools and a 6-Step Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/talent-assessment"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/answerr-vs-workera-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Answerr vs HackerRank (2026): AI skills assessment compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-hackerrank-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Answerr vs CodeSignal (2026): AI skills assessment compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-codesignal-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "AI Skills Taxonomy: Starter Template and Directory of Public Sources",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-taxonomy"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Skills-Based Hiring: 6 Steps, a Scorecard and What AI Changes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skills-based-hiring"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Skills Gap Analysis: Template, Example and 6 Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skills-gap-analysis"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "How to Benchmark Your Workforce's AI Skills",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-benchmark-workforce-ai-skills"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "AI Skills Matrix Template for Teams, With Levels and Gap Analysis",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-matrix-template"
   }
  ],
  "profile": {

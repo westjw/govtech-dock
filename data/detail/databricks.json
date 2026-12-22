@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "AI for insurance underwriting, built on your own data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/ai-insurance-underwriting-built-your-own-data"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Multi-AI on Databricks: the 2026 models and how to choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/multi-ai-databricks-2026-models-and-how-choose"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Production ML for the agentic era: 2026 in review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/production-ml-agentic-era-2026-review"
+  },
+  {
    "date": "2026-12-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Using Lakebase to make Lakebase more reliable",
    "kind": "press",
@@ -10,8 +37,8 @@
    "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
   },
   {
-   "date": "2026-12-17",
-   "date_source": "index-text",
+   "date": "2026-12-18",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
    "kind": "press",
@@ -19,8 +46,8 @@
    "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
   },
   {
-   "date": "2026-12-17",
-   "date_source": "index-text",
+   "date": "2026-12-18",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "How Databricks runs 700+ software factories on Omnigent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-16",
-   "headline": "Building Databricks\u2019 cross-cloud billing and rating engine",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/building-databricks-cross-cloud-billing-and-rating-engine"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
   }
  ],
  "profile": {

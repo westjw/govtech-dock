@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-21",
+   "headline": "Stay-or-Pay Contracts in Healthcare: New Laws and the Debate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crafteducation.com/post/stay-or-pay-contracts-in-healthcare-new-laws-and-the-debate"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/why-every-new-teacher-needs-a-mentor"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-03",
-   "headline": "Texas PREP Allotment: What $40 Million Means for Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crafteducation.com/post/texas-prep-allotment-what-40-million-means-for-districts"
   }
  ],
  "profile": {

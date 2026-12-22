@@ -1,7 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-12-19",
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "Brain Co. Coding Interview Preparation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/brain-co-coding-interview-preparation"
+  },
+  {
+   "date": "2026-12-21",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Helping Underwriters Win Competitive Quotes with AI Policy Comparison",
@@ -39,6 +48,15 @@
   {
    "date": "2026-12-08",
    "date_source": "index-text",
+   "first_seen": "2026-11-11",
+   "headline": "Tishman Speyer Builds on AI Strategy Through Partnership with Brain Co.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/tishman-speyer-builds-on-ai-strategy-through-partnership-with-brain-co"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "We Built Our Own Document Parser. Here's How It Stacks Up.",
    "kind": "press",
@@ -53,15 +71,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/how-we-build-ship-and-support-software-with-ai-agents"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Tishman Speyer Builds on AI Strategy Through Partnership with Brain Co.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/tishman-speyer-builds-on-ai-strategy-through-partnership-with-brain-co"
   },
   {
    "date": "2026-11-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/a-design-system-with-judgment"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Knighthead Life Selects Brain Co. to Power Annuity Operations",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://brain.co/blog/knighthead-life-selects-brain-co-to-power-annuity-operations"
   }
  ],
  "profile": {

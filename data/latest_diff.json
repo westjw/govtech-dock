@@ -1,150 +1,24 @@
 {
-  "date": "2026-12-21",
-  "previous": "2026-12-20",
+  "date": "2026-12-22",
+  "previous": "2026-12-21",
   "changes": [
     {
-      "company": "Pavilion",
-      "id": "pavilion",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 405 for https://www.withpavilion.co"
-    },
-    {
-      "company": "Ubicquia",
-      "id": "ubicquia",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.ubicquia.com/ca"
-    },
-    {
-      "company": "Eproval",
-      "id": "eproval",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Aurigo Software",
-      "id": "aurigo-software",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Account Manager, Renewals and Expa only"
-    },
-    {
-      "company": "MSAB",
-      "id": "msab",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "VirTra",
-      "id": "virtra",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.virtra.com/care"
-    },
-    {
-      "company": "Sentrycs",
-      "id": "sentrycs",
+      "company": "Kaseware",
+      "id": "kaseware",
       "from": "Unknown",
       "to": "Sales (non-AE)",
       "note": "sales roles, none AE"
     },
     {
-      "company": "Connixt",
-      "id": "connixt",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Luminator Technology Group",
-      "id": "luminator-technology-group",
+      "company": "Journal Technologies",
+      "id": "journal-technologies",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "ADP",
-      "id": "adp",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://jobs.adp.com/en/?rb"
-    },
-    {
-      "company": "Blue Voice",
-      "id": "blue-voice",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Oracle NetSuite for Government",
-      "id": "oracle-netsuite-for-government",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.oracle.com/care"
-    },
-    {
-      "company": "PeerConnect",
-      "id": "peerconnect",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Trilliant",
-      "id": "trilliant",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://trilliant.com/caree"
-    },
-    {
-      "company": "ProudCity",
-      "id": "proudcity",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://proudcity.com/caree"
-    },
-    {
-      "company": "AccessE11",
-      "id": "accesse11",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "FIDO Tech",
-      "id": "fido-tech",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "Embross",
-      "id": "embross",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Oracle Utilities",
-      "id": "oracle-utilities",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.oracle.com/corp"
-    },
-    {
-      "company": "OpusXenta",
-      "id": "opusxenta",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Labrie Group",
-      "id": "labrie-group",
+      "company": "GE Vernova",
+      "id": "ge-vernova",
       "from": "Unknown",
       "to": "Sales (non-AE)",
       "note": "sales roles, none AE"
@@ -152,86 +26,51 @@
     {
       "company": "CourtSmart",
       "id": "courtsmart",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on www.courtsm"
-    },
-    {
-      "company": "IQGeo",
-      "id": "iqgeo",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive - Enterprise (United States)"
-    },
-    {
-      "company": "Aquanuity, Inc.",
-      "id": "aquanuity-inc",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "GIS WebTech",
-      "id": "gis-webtech",
+      "company": "Convey",
+      "id": "convey",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Executive (US - Remote)"
+    },
+    {
+      "company": "FutureFit AI",
+      "id": "futurefit-ai",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Truv",
+      "id": "truv",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Solutions Architect only"
+    },
+    {
+      "company": "Omnitronics, Inc.",
+      "id": "omnitronics-inc",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Altumint, Inc.",
-      "id": "altumint-inc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Cribl, Inc",
-      "id": "cribl-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://api.ashbyhq.com/pos"
-    },
-    {
-      "company": "Truv",
-      "id": "truv",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
-    },
-    {
-      "company": "Omnitronics, Inc.",
-      "id": "omnitronics-inc",
+      "company": "Pear Suite",
+      "id": "pear-suite",
       "from": "None found",
-      "to": "Unknown",
-      "note": "robots.txt on www.omnitronicsworld.com a"
-    },
-    {
-      "company": "OnePlan",
-      "id": "oneplan",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.oneplan.io/jobs"
-    },
-    {
-      "company": "Divot Assets",
-      "id": "divot-assets",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "Tecore",
-      "id": "tecore",
-      "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
+      "note": "Customer Success Manager only"
     },
     {
-      "company": "Abre",
-      "id": "abre",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
+      "company": "Buzz Solutions",
+      "id": "buzz-solutions",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Customer Success Manager (Southeas only"
     }
   ]
 }

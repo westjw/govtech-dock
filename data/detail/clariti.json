@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "What changed in permitting in 2026, and what to watch in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.claritisoftware.com/blog/permitting-trends-2026"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.claritisoftware.com/blog/8-questions-to-ask-ai-plan-review-vendors-before-you-buy"
-  },
-  {
-   "date": "2026-02-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "5 Questions to Assess Your Readiness for AI Plan Review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.claritisoftware.com/blog/5-questions-to-assess-your-readiness-for-ai-plan-review"
   }
  ],
  "profile": {

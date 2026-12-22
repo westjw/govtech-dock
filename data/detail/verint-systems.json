@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "AI Customer Service Laws Are a Verdict on Bad Chatbots. Here\u2019s What Comes Next.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/ai-customer-service-laws-human-handoff/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verint.com/resources/verint-master-class-how-to-achieve-workforce-automation-with-ai-agents/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Verint Master Class: How to Turn Customer Conversations into Impactful ROI with CX Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/resources/how-to-turn-customer-conversations-into-impactful-roi-with-cx-intelligence/"
   }
  ],
  "profile": {

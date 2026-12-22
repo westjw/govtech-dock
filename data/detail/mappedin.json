@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Best stadium wayfinding software in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/stadium-wayfinding-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Mercedes-Benz Stadium partners with Mappedin to launch interactive 3D map for a smarter fan experience at every event",
+   "kind": "product",
+   "kind_rule": "launch",
+   "url": "https://www.mappedin.com/resources/news/mercedes-benz-stadium-interactive-3d-map/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "introduces",
    "url": "https://www.mappedin.com/resources/news/southwest-general-introduces-interactive-digital-wayfinding/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "The best digital directory software in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mappedin.com/resources/blog/best-digital-directory-software/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "8 ways Fan Experience teams use VenueOS to drive gameday revenue and seamless experiences in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mappedin.com/resources/blog/fan-experience-game-day-revenue/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Minnesota Paid Leave W-2 Reporting and 2027 Payroll Changes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mysoftwaresolutions.com/news/minnesota-paid-leave-w-2-reporting-and-2027-payroll-changes"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mysoftwaresolutions.com/news/a-guide-to-data-reporting-and-analytics-for-local-governments"
-  },
-  {
-   "date": "2026-08-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The True Cost of Local Government ERP Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mysoftwaresolutions.com/news/the-true-cost-of-local-government-erp-software"
   }
  ],
  "profile": {

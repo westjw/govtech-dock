@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "time",
+   "first_seen": "2026-12-21",
+   "headline": "Creatio and ONE New Experience Partner to Advance AI Adoption Across Romania\u2019s Financial Services Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25134"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "time",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.creatio.com/company/news/25093"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "time",
-   "first_seen": "2026-11-18",
-   "headline": "Creatio Named a Pioneer in Gartner\u00ae Emerging Market Quadrant for No-Code Agent Builders, October 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25091"
   }
  ],
  "profile": {

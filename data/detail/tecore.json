@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2020-12-16",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Tecore Networks: Adaptable Software-Defined Wireless Networks",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2020-12-16",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Tecore CEO Salkini Aims for Coverage in the Wild",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2020-03-23",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "SOFIC 2020 Canceled Due to Coronavirus Concerns",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2020-02-21",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "MWC 2020 is canceled due to coronavirus concerns",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2018-10-16",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Tecore Joining Mavenir Lead OpenRAN Ecosystem",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2018-04-18",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Expert: Templeton Can\u2019t Fulfill Vow to Jam Cell Phones at South Carolina Prisons",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2017-05-01",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "High-tech system blocks inmates\u2019 cell phones in Md. prisons",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2016-05-24",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Seeking New Solutions for Rural Access",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2015-08-24",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "The Key to C4ISR Mission Success: Commercial Networks",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2015-07-30",
-   "date_source": "json-ld",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Blocking Calls: New System Targets Cell Phones Inside Jail Walls",
    "kind": "press",

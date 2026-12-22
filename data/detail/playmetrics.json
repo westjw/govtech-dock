@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-21",
+   "headline": "PROFILES: Interview with Michelle Cunningham",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.playmetrics.com/blog/profiles/michelle-cunningham"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "feed",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.playmetrics.com/blog/pop-warner-strengthens-its-operational-foundation-with-playmetrics"
-  },
-  {
-   "date": "2026-06-05",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "PlayMetrics Selected to Power Tennessee State Soccer Association\u2019s Membership and Competition Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.playmetrics.com/blog/playmetrics-selected-to-power-tennessee-state-soccer-association"
   }
  ],
  "profile": {

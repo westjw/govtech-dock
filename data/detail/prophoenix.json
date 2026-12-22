@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "Hear It From Our Customers!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prophoenix.com/2026/12/hear-it-from-our-customers/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://prophoenix.com/2026/06/national-users-conference-september-28th-to-october-1st-2026/"
-  },
-  {
-   "date": "2026-06-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Visit us booth 1937 AC Police Security Expo",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://prophoenix.com/2026/06/visit-us-booth-1937-ac-police-security-expo/"
   }
  ],
  "profile": {

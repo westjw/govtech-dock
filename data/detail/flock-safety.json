@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "As a Mom, a Penguin Onesie Defined a Historic Year in Public Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/as-a-mom-a-penguin-onesie-defined-a-historic-year-in-public-safety"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
-   "headline": "How Flock built leading safety and accountability tools into the product",
+   "headline": "How Flock Built Leading Safety and Accountability Tools Into the Product",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/how-flock-built-leading-safety-and-accountability-tools-into-the-product"
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Flock and Getac: Why Agencies Deserve Open, Connected Tools With Privacy Built In",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/flock-drone-as-first-responder-and-license-plate-reader-cameras-give-officers-context-when-every-second-counts"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "What We Heard at IACP 2026: Leadership Feedback Shaping Flock\u2019s Next Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/what-we-heard-at-iacp-2026-leadership-feedback-shaping-flocks-next-steps"
   }
  ],
  "profile": {

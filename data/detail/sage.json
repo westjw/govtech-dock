@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Dental service organization structure: the finance view",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/dental-service-organization-structure-finance/"
+  },
+  {
    "date": "2026-12-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Payer profitability: which contracts lose money in primary care",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Is your SaaS business ready for ASC 606 revenue recognition and AI token-based pricing?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/senior-living-accounting-census-billed-revenue-reconciliation/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "card-date",
-   "first_seen": "2026-12-02",
-   "headline": "Single audit checklist for community health centers: building the grant audit trail",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/single-audit-readiness-community-health-center-grant-audit-trail-checklist/"
   }
  ]
 }

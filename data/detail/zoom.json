@@ -1,4 +1,96 @@
 {
+ "news": [
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "How to test an AI customer service agent before launch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/test-ai-customer-service-agent/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "From call to conversation: Why your phone should do more than just ring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/ai-phone-answering-services-for-small-businesses/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "AI quality assurance vs manual QA: Which one do you need?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/ai-quality-assurance-vs-manual-qa/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Zoom Scheduler for WordPress.com: add booking and AI support to your website",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/zoom-scheduler-wordpress-woocommerce/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "How to start a podcast: a step-by-step guide for beginners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/how-to-start-a-podcast/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "How to host a virtual sales kickoff your team will actually remember",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/how-to-host-your-sales-kickoff-using-zoom-events/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "checklist: how to plan, host, and follow up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/your-zoom-webinar-management-countdown/"
+  },
+  {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "CCaaS buyer's guide: how to choose the right contact center platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/ccaas-buyers-guide/"
+  },
+  {
+   "date": "2026-12-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "The hidden cost of juggling multiple collaboration vendors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/hidden-cost-multiple-collaboration-vendors/"
+  },
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Zoomtopia 2026 wrap-up: connecting conversations to what comes next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zoom.com/en/blog/zoomtopia-2026-wrap-up/"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Zoom offers a platform built around meetings, chat, phone, mail and calendar, whiteboard, clips, and rooms, alongside contact center tools and AI services. Zoom CX is described as a set of solutions for customer experience teams, including a contact center, workforce management, virtual agent, and quality management tools.",

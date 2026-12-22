@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-17",
-   "date_source": "card-date",
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Wayland for Linux VDI is now GA in Omnissa Horizon 8",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/announcing-wayland-linux-vdi-ga/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "AI agents and holiday work: survey reveals trust gaps",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Horizon Cloud updates: lower cost, tighter control",
    "kind": "product",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Post-quantum cryptography: Approach and guidance from Omnissa",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Shorter peak-season lines start with better frontline IT",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/ai-accelerates-linux-vulnerability-discovery/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "card-date",
-   "first_seen": "2026-12-05",
-   "headline": "Horizon Agent for macOS: Apple silicon access in Horizon 8",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/introducing-horizon-agent-macos/"
   }
  ],
  "profile": {

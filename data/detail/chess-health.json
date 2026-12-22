@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Digital Tools Help Put Rural Health Transformation Funding to Work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chess.health/press-releases/digital-tools-help-put-rural-health-transformation-funding-to-work/"
+  },
+  {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "CHESS Health\u2019s Rewards Engine Named a Winner in Inaugural Behavioral Health Business Product of the Year Awards",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "Navigating Changes to SAMHSA\u2019s Approach to MOUD and Harm Reduction",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Substance Use Disorder Prevention: A Guide to Early Identification and Intervention",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "The Rise of Cychlorphine, Kratom, and 7-OH: Why Prevention Is the First Line of Defense",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chess.health/blog/rural-health-transformation-is-here/"
-  },
-  {
-   "date": "2026-05-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Connections App Named \u201cBest Mental Health App\u201d",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.chess.health/press-releases/connections-app-named-best-mental-health-app/"
   }
  ],
  "profile": {

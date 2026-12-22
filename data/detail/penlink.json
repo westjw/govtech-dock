@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Organized Retail Crime Intelligence: The Context Behind the Incident",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.penlink.com/blog/organized-retail-crime-intelligence/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.penlink.com/blog/ai-in-policing-uk-europe/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Human-Machine Teaming: Why the Analyst Still Asks the Next Question",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.penlink.com/blog/human-machine-teaming/"
   }
  ],
  "profile": {

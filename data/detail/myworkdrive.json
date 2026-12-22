@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "DIFC's Private Right of Action: Why Financial Firms Need to Prove Control Over Who Accesses Client Files",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myworkdrive.com/blog/difc-data-protection-private-right-of-action-client-file-access"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "CUI handoffs to subcontractors: where the CMMC audit trail breaks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myworkdrive.com/blog/cui-subcontractor-handoff-audit-trail"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/news/microsoft-365-outage-file-access"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "UK: Account for Supplier Access to File Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myworkdrive.com/blog/uk-third-party-file-access-audit"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Netherlands: The Cbw 24-Hour Deadline and File Access",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myworkdrive.com/blog/netherlands-cyberbeveiligingswet-file-incidents"
   }
  ],
  "profile": {

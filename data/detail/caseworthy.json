@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "What is Case Management? A Guide for Human Services Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://caseworthy.com/articles/what-is-case-management-a-guide-for-human-services-organizations/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://caseworthy.com/news/caseworthy-inc-unifies-flagship-applications-into-clienttrack-by-caseworthy-combining-trusted-technology-for-human-services/"
-  },
-  {
-   "date": "2025-02-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "CaseWorthy, Inc. Acquires Adjacent Social and Human Services Software Company Eccovia",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://caseworthy.com/news/caseworthy-inc-acquires-adjacent-social-and-human-services-software-company-eccovia/"
   }
  ],
  "profile": {

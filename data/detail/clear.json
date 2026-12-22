@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "2027 Host Cities Beyond the Headline Events",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Destinations That Defined 2026",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to Get Through Airport Security Faster",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Flying With Older Adults: A Guide to Multigenerational Travel",
    "kind": "press",

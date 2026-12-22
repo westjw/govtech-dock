@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "How to Track FMLA Leave and Approvals Without Paper Forms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/track-fmla-leave-approvals-without-paper/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "Flat Rate Technician Pay: Merging Repair Order Hours With Clock Hours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/flat-rate-technician-repair-order-hours-payroll/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "Benefits Deduction Codes and Carrier Feeds That Match Payroll",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/benefits-deduction-codes-carrier-feeds-payroll/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/restaurant-pos-payroll-integration-hours-tips/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Why New Hire Paperwork Fails on a Phone and How to Fix Mobile Onboarding for Hourly Employees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/mobile-onboarding-hourly-employees/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Netchex vs. Compass Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-compass-payroll/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "5 Best Compass Payroll Services Alternatives for Northeast Ohio Small Businesses",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-compass-payroll-alternatives/"
   }
  ],
  "profile": {

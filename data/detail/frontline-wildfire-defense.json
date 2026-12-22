@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "feed",
+   "first_seen": "2026-12-21",
+   "headline": "The \u201cBurn Scar Myth\u201d and How Soon a Wildfire Can Return",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlinewildfire.com/wildfire-news-and-resources/the-burn-scar-myth-and-how-soon-a-wildfire-can-return/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "feed",
    "first_seen": "2026-12-19",

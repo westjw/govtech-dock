@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-21",
+   "headline": "A Phishing Kit Built to Stop Scanners at a Button and Wait for a Person",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/clickgating-a-phishing-kit-built-to-stop-scanners-at-a-button-and-wait-for-a-person"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Island Extends Its Third Liquidity Program to Employees, Backed by Cyberstarts and Archer Capital Group",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/press/island-extends-its-third-liquidity-program-to-employees-backed-by-cyberstarts-and-archer-capital-group"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "card-date",
-   "first_seen": "2026-11-25",
-   "headline": "Operational resilience in financial services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/operational-resilience-in-financial-services-what-regulators-expect-when-the-cloud-goes-dark"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-24",
-   "headline": "Island MCP Gateway: Control agent access",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/island-mcp-gateway-control-agent-access"
   }
  ],
  "profile": {

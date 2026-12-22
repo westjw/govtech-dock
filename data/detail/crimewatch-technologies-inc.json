@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Welcome Officer Nicholas Pagano",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lebanon/western-lebanon-county-regional-pd/112443/post/welcome-officer-nicholas-pagano"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Important Parking Notification for Residents on North Penn Street, Lancaster Avenue, and Windsor Avenue for 12/22/2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/important-parking-notification-residents-north-penn-street-lancaster-avenue-and-0"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Route 3 Santa Eun",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/delaware/upper-chichester-twp-pd/216829/post/route-3-santa-eun"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Congratulations to our new Officers!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/franklin/waynesboro-pd/60062/post/congratulations-our-new-officers"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Geisinger Delivers Joy (and cookies)!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lycoming/lycoming-regional-pd/217993/post/geisinger-delivers-joy-and-cookies"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "PUBLIC SERVICE ANNOUNCEMENT: SCAM & FRAUD AWARENESS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/public-service-announcement-scam-fraud-awareness"
+  },
+  {
    "date": "2026-12-20",
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/deland-pd-apprehend-fleeing-individual"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Thank you Keystone Ford and Keystone Rural Health Center!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/thank-you-keystone-ford-and-keystone-rural-health-center"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "POLICE ACTIVITY DECEMBER 18, 2026!!!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-18-2026"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Woman back in custody after fleeing DeLand Police, VSO while handcuffed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/woman-back-custody-after-fleeing-deland-police-vso-while-handcuffed"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Message from Chief Ruegg-December 19, 2026 - Parking Tickets Issued in Error",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/message-chief-ruegg-december-19-2026-parking-tickets-issued-error"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Burglary Suspect Apprehended in Luzerne County Following Failure to Appear in Court",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/burglary-suspect-apprehended-luzerne-county-following-failure-appear-court"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "Lancaster Township Police Apprehend Suspect Wanted for Aggravated Assault and Strangulation Following Domestic Violence Investigation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/lancaster-township-police-apprehend-suspect-wanted-aggravated-assault-and-strangulation"
   }
  ],
  "profile": {

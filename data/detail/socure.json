@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Fraud 4.0 has outgrown the document check: Why DocV evolved into DocV Omega",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/DocV-Omega-evolution-story"
+  },
+  {
    "date": "2026-12-16",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Naughty or nice? What shoppers admit about holiday fraud",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The new Socure brand: Trust isn\u2019t a feature. It\u2019s infrastructure. Socure is the AI-native trust infrastructure for the agentic economy.",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "How Socure\u2019s real time alert helped prevent an estimated $4.4 million in fraud losses",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "BM Technologies and Socure expand partnership to help more aid reach real students",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "AI companion growth depends on getting age assurance right",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "What is know your agent (KYA)? How to verify AI agents",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "AI shopping agents on Black Friday: Your best customer may look like a bot",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "It took one fake recruiter to reach billions in Binance wallets",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "SAFE for Kids Act: Age assurance beyond social media",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "The next marketplace customer isn't human. It\u2019s an AI agent.",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Introducing Agent Intelligence: Detection, identity, and trust evaluation for AI agents",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.socure.com/blog/introducing-agent-intelligence"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "time",
-   "first_seen": "2026-12-11",
-   "headline": "Fight fraud globally without rebuilding your strategy market by market",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socure.com/blog/fight-fraud-globally-phone-email-riskscores"
   }
  ],
  "profile": {

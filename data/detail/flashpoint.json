@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "How OSINT Can Help Security Teams Identify Drone Threats to Data Centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/how-osint-can-help-security-teams-identify-drone-threats-to-data-centers/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Weekly Vulnerability Prioritization Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -35,15 +53,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/how-public-research-tools-and-communities-fuel-prompt-injection-and-ai-attacks/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Weekly Vulnerability Prioritization Report",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
    "date": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/the-cyber-threat-landscape-2026-year-end-analysis/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "TCLBanker: Inside a Sophisticated Banking Trojan Targeting Brazilian Financial Institutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/tclbanker-inside-a-sophisticated-banking-trojan/"
   }
  ],
  "profile": {

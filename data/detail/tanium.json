@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-21",
+   "headline": "AI in 2026: What changed in model capability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/ai-in-2026-what-changed-in-model-capability"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-21",
+   "headline": "How Tanium helps you stay prepared for Microsoft security updates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/how-tanium-helps-you-stay-prepared-for-microsoft-security-updates"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-21",
+   "headline": "Enterprise-Grade IT Visibility for Everyone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/it-visibility-for-everyone-research"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "card-date",
+   "first_seen": "2026-12-21",
+   "headline": "The State of AI and Automation in IT and Security Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/aiautomationresearch"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/teamviewer-cve-2026-125690-find-and-patch-every-instance"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "card-date",
-   "first_seen": "2026-12-08",
-   "headline": "Gartner IOCS 2026: The New IT Operations Playbook for the Agentic Era",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/gartner-iocs-2026"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "card-date",
-   "first_seen": "2026-12-05",
-   "headline": "Managing Every Endpoint in Real Time in the Age of AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/resources/wbr-managing-every-endpoint"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "card-date",
-   "first_seen": "2026-12-03",
-   "headline": "The post-quantum clock just sped up. Start with what you have.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/post-quantum-clock-start-with-what-you-have"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "card-date",
-   "first_seen": "2026-11-25",
-   "headline": "Tanium Converge 2026 Defined a New Era for IT and Security: Real-time Visibility. Agentic Defense.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/press-releases/tanium-converge-2026-defined-a-new-era-for-it-and-security"
   }
  ],
  "profile": {

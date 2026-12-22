@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "NSPM-19 readiness: Requirements, deadlines, and next steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/nspm-19-requirements-and-deadlines"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.elastic.co/blog/security-partner-activation-for-revenue-kickstart"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Elastic 9.6: AlertZero, ES|QL S3 Data Federation, Universal Alerting, and more!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/whats-new-elastic-9-6-0"
   }
  ],
  "profile": {

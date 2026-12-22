@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-12-21",
+   "headline": "WEX earns five 2026 Geotab Elite partner designations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/wex-earns-five-2026-geotab-elite-partner-designations/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/ev-adoption-how-a-construction-company-began-the-transition-to-a-mixed-energy-fleet/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "5 tips to help employees with FSA spend down",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/5-tips-help-your-employees-with-fsa-spend-down/"
   }
  ],
  "profile": {

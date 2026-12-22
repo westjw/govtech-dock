@@ -1,13 +1,40 @@
 {
  "news": [
   {
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/resources/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "time",
+   "first_seen": "2026-12-21",
+   "headline": "Informative Ransomware-as-a-service: Why criminal groups depend on trust Learn how ransomware-as-a-service groups split payments with affiliates, why reputation matters, and what a ransomware negotiat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/ransomware-as-a-service-why-criminal-groups-depend-on-trust.html"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Informative Ransomware-as-a-service: Why criminal groups depend on trust Learn how ransomware-as-a-service groups split payments with affiliates, why reputation matters, and what a ransomware negotiat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/resources/blog/ransomware-as-a-service-why-criminal-groups-depend-on-trust.html"
   },
   {
    "date": "2026-12-18",
@@ -35,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/cyber-insurance-and-ai-why-cybersecurity-is-no-longer-just-an-it-concern.html"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
   },
   {
    "date": "2026-12-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/patch-tuesday-recap-december-8-2026.html"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "time",
-   "first_seen": "2026-12-16",
-   "headline": "Cybersecurity news Patch Tuesday recap, December 8, 2026 Microsoft\u2019s December 2026 Patch Tuesday fixes 1,327 CVEs, 105 rated Critical. The exploited and most critical vulnerabilities to prioritize. Ke",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/patch-tuesday-recap-december-8-2026.html"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Informative How default deny mitigates the core risks surrounding quantum computing Dec 17, 2026 \u00b7 6 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-default-deny-mitigates-the-core-risks-surrounding-quantum-computing.html"
   }
  ],
  "profile": {

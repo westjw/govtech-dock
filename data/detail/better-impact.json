@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Member Spotlight: Meet Meghan Baumer of the Volunteer Center of the Lehigh Valley",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.betterimpact.com/blog/member-spotlight-meghan-baumer-volunteer-center-lehigh-valley"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",

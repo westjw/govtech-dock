@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-20",
    "headline": "Jamie Candee Named EdTech Leader of the Year in the 2026 CODiE Awards",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Edmentum Releases 2025\u201326 Annual Impact Report Demonstrating Outcomes Aligned to Districts\u2019 Top Priorities",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-06-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Middle School Students Gained Over Half a Year of Extra Learning When Schools Combined Personalized Digital Instruction with Standards-Aligned Practice",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-02-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Edmentum and Roadtrip Nation Partner to Embed Real-World Career Stories Directly into Core Courses",
    "kind": "press",

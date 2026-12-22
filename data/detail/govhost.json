@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-05-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "GovHost launches Cloud Mobile App to deliver real\u2011time field awareness for public safety teams",
    "kind": "product",
@@ -11,12 +11,57 @@
   },
   {
    "date": "2025-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "GovHost Acquires True North Software to Expand Public Safety Technology Portfolio",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.govhost.com/post/govhost-acquires-true-north-software-to-expand-public-safety-technology-portfolio"
+  },
+  {
+   "date": "2025-06-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "GovHost Introduces Unified Support Center",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.govhost.com/post/govhost-introduces-unified-support-center"
+  },
+  {
+   "date": "2025-05-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "National Correctional Officers Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govhost.com/post/national-correctional-officers-week"
+  },
+  {
+   "date": "2025-04-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "Celebrating National Public Safety Telecommunicators Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govhost.com/post/celebrating-national-public-safety-telecommunicators-week"
+  },
+  {
+   "date": "2025-03-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "GovHost Acquires Intellitech Corporation",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.govhost.com/post/govhost-acquires-intellitech-corporation"
+  },
+  {
+   "date": "2025-02-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "GovHost Announces Kyle Indermuehle as New CEO",
+   "kind": "leadership",
+   "kind_rule": "as New CEO",
+   "url": "https://www.govhost.com/post/govhost-announces-kyle-indermuehle-as-new-ceo"
   }
  ],
  "profile": {

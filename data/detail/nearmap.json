@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-21",
+   "headline": "How you Nearmapped in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nearmap.com/blog/how-you-nearmapped-in-2026"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nearmap.com/blog/sunbelt-is-building-americas-missing-homes"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "You\u2019re not just using property intelligence. You\u2019re shaping it.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nearmap.com/blog/shaping-property-intelligence-with-nearmap-labs"
   }
  ],
  "profile": {
