@@ -265378,7 +265378,75 @@
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "ReadSpeaker makes text-to-speech software that reads websites, documents and course content aloud. For education, the company builds reading support into learning management systems, assessments and course materials. On the enterprise side it licenses engines, APIs and custom voices across industries including defense, transportation, healthcare and publishing.",
+        "webReader adds a listen button to websites so visitors can hear content read aloud with real-time highlighting. docReader does the same for published documents such as PDF, Word and PowerPoint files, including scanned documents via OCR."
+      ],
+      "quote": {
+        "text": "Assistive technology for some. Learning technology for all.",
+        "url": "http://readspeaker.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "http://readspeaker.com",
+          "quote": "Turn any text into a natural voice inside your product, your call center, or your brand, at the scale you sell at."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "http://readspeaker.com",
+          "quote": "Learning management systems I want reading support inside the LMS we already use Read-out-loud and study tools inside the course, not beside it. Moodle certified, plus Blackboard, Brightspace, Schoology and the rest."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "http://readspeaker.com",
+          "quote": "Players, APIs, on-premise engines and custom brand voices, from one vendor, in 90+ languages. Listening is not a fallback, it is a channel."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "http://readspeaker.com/products/webreader/",
+          "quote": "Add a Listen button to your website and every visitor can hear your content read aloud in 90+ languages, with real-time highlighting. Installed with two sections of HTML, no rebuild on your side."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "http://readspeaker.com/products/docreader/",
+          "quote": "docReader adds a Listen button to every PDF, Word and PowerPoint file on your site, read aloud for every reader in 90+ languages."
+        }
+      ],
+      "sources": [
+        {
+          "url": "http://readspeaker.com",
+          "sha": "1d28a9fd8e475236",
+          "fetched_on": null
+        },
+        {
+          "url": "http://readspeaker.com/products/webreader/",
+          "sha": "bc85653eea38f5e9",
+          "fetched_on": null
+        },
+        {
+          "url": "http://readspeaker.com/products/docreader/",
+          "sha": "045c423ccfb3a528",
+          "fetched_on": null
+        },
+        {
+          "url": "http://readspeaker.com/products/speechmaker-studio/",
+          "sha": "6d380e7ad1388897",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "redbeam",
@@ -296421,7 +296489,81 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-04",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Itineris builds the UMAX Utility Suite, an AI-powered platform combining CIS, CRM, ERP, and data solutions for utilities. The platform runs on Microsoft Dynamics 365, Azure, and the Power Platform, with integrations including Power BI and Power Apps. It is designed to serve utilities across electricity, gas, water, stormwater, wastewater, and EV charging operations.",
+        "Customers using UMAX include energy suppliers and water utilities such as NieuweStroom, a Dutch B2B energy supplier, and De Watergroep, a drinking water company in Belgium. The company also serves municipal and public utilities, including Boston Water and Sewer Commission and the New York City Department of Environmental Protection. Additional customers include TTEP, which supplies electricity and gas to medium-sized businesses and large industrial end-users in the Netherlands."
+      ],
+      "quote": {
+        "text": "Itineris\u2019 UMAX Utility Suite is a flexible, AI-powered CIS, CRM & ERP platform that helps you streamline operations, deliver personalized customer experiences, and act on real-time insights.",
+        "url": "https://itineris.net"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://itineris.net/global/platform/",
+          "quote": "Itineris\u2019 UMAX Utility Suite is a flexible, AI-powered platform for utilities, combining CIS, CRM, ERP, and data solutions."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://itineris.net/global/platform/",
+          "quote": "UMAX runs on the Microsoft Dynamics 365 platform and Azure Cloud, delivering secure, reliable, always-accessible data to transform your operations and elevate customer service ."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://itineris.net",
+          "quote": "Whether you serve electricity, gas, water, stormwater, wastewater, or EV charging, we deliver solutions tailored to your needs ."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://itineris.net/global/customers/",
+          "quote": "NieuweStroom, a Dutch B2B energy supplier and a pioneer in dynamic energy contracts, aims to at least double its business in the next two years."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://itineris.net/global/customers/",
+          "quote": "Boston Water and Sewer Commission (BWSC) manages the largest and oldest system of its kind in New England, providing drinking water and sewer services to more than one million people daily."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://itineris.net/global/customers/",
+          "quote": "TTEP provides electricity and gas to more than 35,000 medium-sized businesses and large industrial end-users in the Netherlands."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://itineris.net",
+          "sha": "82653b714832c7fa",
+          "fetched_on": null
+        },
+        {
+          "url": "https://itineris.net/global/platform/",
+          "sha": "5761344298cbb1f8",
+          "fetched_on": null
+        },
+        {
+          "url": "https://itineris.net/global/customers/",
+          "sha": "7082ae86cf7ceece",
+          "fetched_on": null
+        },
+        {
+          "url": "https://itineris.net/global/company/",
+          "sha": "1230af7d376808c0",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "astral8",
@@ -304006,7 +304148,66 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: 2026 GovTech Market Map (Commonweal)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Govify sells AI-powered hiring software built for local governments. The platform helps agencies attract talent by amplifying job postings and improving hiring processes. It covers the hiring lifecycle from posting a role to onboarding, including panel review with AI candidate summaries and tracking background checks through day one.",
+        "The product integrates with existing HR technology including messaging, job board, workflow, AI and HR platform tools. Pricing is structured in tiers scaled to community size, with one plan for areas up to 10,000 residents and features such as AI-talent matching included in every plan. The company positions itself as built specifically for towns, cities, and counties across the United States."
+      ],
+      "quote": {
+        "text": "Powering the future of government work.",
+        "url": "https://www.govify.us/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.govify.us/",
+          "quote": "AI-powered hiring for the public sector Hiring tools for local governments"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.govify.us/",
+          "quote": "Govify\u2019s platform helps you attract top talent by amplifying your job postings and improving your hiring processes."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.govify.us/",
+          "quote": "Send the offer and track background checks, references and relocation until day one."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.govify.us/",
+          "quote": "Seamlessly connect Govify to your existing HR tech stack. Whether you have your own ATS already or look to integrate with an ERP, Govify has you covered."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.govify.us/",
+          "quote": "Every plan includes AI-talent matching"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.govify.us/",
+          "quote": "Built for every town, city, and county in the US. Manage your people operations with Govify today."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.govify.us/",
+          "sha": "c9d3ccc7d364a5ee",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "govguard",
