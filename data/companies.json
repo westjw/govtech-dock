@@ -72966,7 +72966,59 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Protran Technology offers secondary warning systems that act as a line of defense against human error, warning equipment operators of hazards before they become accidents.",
+        "Protran Technology develops secondary safety systems for the transit bus and railway transportation sectors, and its consulting and training services have been provided to railway operators and technical engineers under the Zeta Tech brand. Protran has the technical and manufacturing expertise to customize products and services to meet specific customer specifications, and is a division of Harsco Rail, a global manufacturer and supplier of railway track maintenance and construction equipment. Its mission is to provide customized safety technology solutions for the transportation industry so transit agencies can implement a secondary warning system under current or future standard operating procedures."
+      ],
+      "quote": {
+        "text": "Protran Technology is a division of Harsco Rail, a global manufacturer and supplier of railway track maintenance and construction equipment.",
+        "url": "https://www.protrantechnology.com/about-us/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.protrantechnology.com",
+          "quote": "offers\u00a0 secondary warning systems \u00a0as a line of defense against potential human error, warning equipment operators of hazards\u00a0 before\u00a0 they become accidents"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.protrantechnology.com/about-us/",
+          "quote": "The business is also known for its high-quality rail consulting and training services, which have long been provided to leading railway operators and technical engineers under the Zeta Tech brand."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.protrantechnology.com/about-us/",
+          "quote": "Protran has the technical and manufacturing expertise to customize products and services to meet specific customer specifications."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.protrantechnology.com/about-us/",
+          "quote": "Our mission is to provide customized safety technology solutions for the Transportation Industry that allow Transit Agencies to implement a Secondary Warning system while following current or future Standard Operating Procedures."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.protrantechnology.com",
+          "sha": "0ace4bbf53ccaf1f",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.protrantechnology.com/about-us/",
+          "sha": "15fe06500b923902",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "xovis",
@@ -100230,7 +100282,75 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Uber operates multisided platforms that match riders with independent drivers and connect people with other transportation options. The company also connects consumers with restaurants, grocers, and other merchants for delivery, and links shippers with carriers in freight.",
+        "Uber Eats offers food, grocery, and retail delivery to consumers ordering through the app or website. Uber Health provides healthcare organizations a dashboard to schedule rides for patients and caregivers, while Uber Freight matches carriers with shippers. Uber for Business gives organizations a dashboard to manage employee travel, meal programs, and ground transportation needs."
+      ],
+      "quote": {
+        "text": "Uber is committed to helping cities around the world make public transportation more accessible, equitable, and efficient.",
+        "url": "https://www.uber.com/us/en/about/uber-offerings/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.uber.com/us/en/about/uber-offerings/",
+          "quote": "Our technology helps us develop and maintain multisided platforms that match consumers looking for rides and independent providers of ride services, as well as with other forms of transportation, including public transit, bikes, and scooters."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.uber.com/us/en/about/uber-offerings/",
+          "quote": "We also connect consumers and restaurants, grocers, and other merchants so they can buy and sell meals, groceries, and other items, then we match them with independent delivery service providers. Plus, Uber connects shippers and carriers in the freight industry."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.uber.com/us/en/about/uber-offerings/",
+          "quote": "Food Delivery: Uber Eats makes it easy to enjoy the restaurant dishes you love without ever leaving home. Order food delivery on-demand, whether you\u2019re looking for meals, desserts, beverages or some other kind of takeout."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.uber.com/us/en/about/uber-offerings/",
+          "quote": "We\u2019ve partnered with healthcare organizations to provide their members and patients with access to care by offering them flexible ride-scheduling options."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.uber.com/",
+          "quote": "Uber for Business gives your organization more control, deeper insights, and features built for enterprise users. Manage and track business travel, meal programs, and more on one dashboard."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.uber.com/",
+          "sha": "bb0cff85b6ecc74c",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.uber.com/us/en/about/",
+          "sha": "124312bf40bd285e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.uber.com/us/en/about/uber-offerings/",
+          "sha": "cbd4a6869be7f06a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.uber.com/us/en/about/how-does-uber-work/",
+          "sha": "8b3254ea33af5551",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "uptale-usa-inc",
@@ -112828,7 +112948,75 @@
     ],
     "competitors_checked_on": "2026-09-02",
     "competitors_none_found": false,
-    "board_owner": "Wrap Technologies, Inc."
+    "board_owner": "Wrap Technologies, Inc.",
+    "profile": {
+      "paragraphs": [
+        "Wrap Technologies sells the BolaWrap 150, a belt-carried remote restraint tool intended to give officers an option before escalation to force. The device deploys a tether to encumber a person from a distance of roughly ten to twenty-five feet, relying on restraint rather than pain compliance. It uses a tether instead of electrical shock, strikes, or chemical irritants to help officers gain control when verbal communication alone is not enough.",
+        "Alongside the device, the company offers training and certification support, including WRAP Tactics for digital learning and certification management. It also offers WRAP Reality, an immersive virtual reality training platform for de-escalation and use-of-force decision-making."
+      ],
+      "quote": {
+        "text": "Advantage from a distance.",
+        "url": "https://www.wrap.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.wrap.com/products/bolawrap-150",
+          "quote": "The BolaWrap\u00ae 150 is a belt-carried, pain-free restraint tool designed for early intervention."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.wrap.com/",
+          "quote": "Temporarily restrains a subject from 10\u201325 feet away."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.wrap.com/",
+          "quote": "Uses a tether instead of electrical shock, strikes, or chemical irritants."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.wrap.com/",
+          "quote": "Courses and resources for agency personnel. WRAP Tactics\u2122 supports digital learning, certification management and agency training records."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.wrap.com/products/wrap-reality",
+          "quote": "WRAP Reality\u2122 is immersive virtual reality training that reinforces lawful decision-making under stress: the dry fire for practical de-escalation and use-of-force decision-making."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.wrap.com/",
+          "sha": "409c46c2342304d9",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.wrap.com/products",
+          "sha": "209c212998894fce",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.wrap.com/products/bolawrap-150",
+          "sha": "37a1c52017858829",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.wrap.com/products/wrap-reality",
+          "sha": "6c4f5a5b5ba1ce25",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "fortem-technologies",
@@ -135285,7 +135473,71 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Calsense provides irrigation central control and monitoring tools, including controllers, two-wire systems, software, and sensors that work together. The systems monitor water continuously, with controllers that communicate to manage flow, run pumps, detect breaks, and track usage at each station. The products also adjust automatically to daily weather and a site's water budget, with all data connecting back to one place for oversight.",
+        "Calsense serves organizations that manage parks, schools, cities, and other commercial spaces. The company describes its buyers as cities, schools, campuses, and communities who need to manage water. It names a city park, a school district, a university campus, and an HOA as the kinds of sites it works with, each with different landscapes, budgets, and rules."
+      ],
+      "quote": {
+        "text": "Use every drop of water well.",
+        "url": "https://calsense.com/about-us/company-overview/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://calsense.com",
+          "quote": "Controllers, two-wire, software, and sensors that work together and cut down on maintenance."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://calsense.com/about-us/company-overview/",
+          "quote": "Controllers talk to each other to manage flow, run pumps, catch breaks, and track usage down to each station."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://calsense.com/about-us/company-overview/",
+          "quote": "They also adjust to daily weather and your water budget, so you don\u2019t have to."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://calsense.com",
+          "quote": "Our technology and services are trusted by those who manage parks, schools, cities and other commercial spaces."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://calsense.com/about-us/company-overview/",
+          "quote": "Calsense helps cities, schools, campuses, and communities manage water with confidence."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://calsense.com/about-us/company-overview/",
+          "quote": "A city park, a school district, a university campus, and an HOA each come with their own landscapes, budgets, and rules."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://calsense.com",
+          "sha": "580e8c1ddc357db1",
+          "fetched_on": null
+        },
+        {
+          "url": "https://calsense.com/about-us/company-overview/",
+          "sha": "c51f07a910111265",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "banyan-water",
@@ -170608,7 +170860,66 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "UniteGPS offers a Driver App built for Crosswalk K-12 routes, providing turn-by-turn voice directions and the next stop's arrival time. The app plans routes that fit school vehicles, avoiding low bridges and weight limits for buses and vans, and paces driving to each state's legal speed limits. Drivers sign in to accounts created by their district, and routes continue to work without cell signal since maps download automatically on first sign-in.",
+        "Each stop is announced by voice with its side of the street and marked served automatically, and drivers can skip a stop and add it back during a run. If a vehicle goes off route, the app recalculates a new route back to the remaining stops ahead rather than to a stop already passed. The product is used by school districts to build and run routes, track ridership, and respond to parent questions about whether a bus stopped."
+      ],
+      "quote": {
+        "text": "Great student transportation starts with great leaders. We build both.",
+        "url": "https://unitegps.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://unitegps.com",
+          "quote": "Your Crosswalk K-12 routes, with turn-by-turn voice directions and the next stop's arrival time."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://unitegps.com",
+          "quote": "Directions the app plans, to the first stop or back onto the route, avoid low bridges and weight limits for buses and vans."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://unitegps.com",
+          "quote": "District routes keep working through dead zones. Maps are download by themselves the first time you sign in."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://unitegps.com",
+          "quote": "Skip a stop before or during the drive. The last stop always stays the destination."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://unitegps.com",
+          "quote": "Off route? A new route comes right away, back to the route ahead, never to a stop already passed."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://unitegps.com",
+          "quote": "If a parent calls saying that the bus didn't stop, we can look and see that they were there."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://unitegps.com",
+          "sha": "d7194507a061fa5e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "bytecurve",
@@ -185019,7 +185330,59 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Resting Gardens is cemetery software for records, plots, and maps, letting families search a public page while staff keep the private book of the cemetery. The platform lets visitors discover and explore cemeteries, with specific cemeteries such as St. Edwards Cemetery and St. Paul Cemetery listed as searchable locations. Cemeteries not yet listed can be added to the platform so their records and maps can be put online.",
+        "Staff tools only return records for cemeteries an account can access, and cemetery data including plot, resident, and map data belongs to the cemetery itself."
+      ],
+      "quote": {
+        "text": "Make a cemetery understandable: who is buried where, and how to find them, without locking the records inside one office.",
+        "url": "https://www.restinggardens.com/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.restinggardens.com/about",
+          "quote": "Resting Gardens is cemetery software for records, plots, and maps. Families search a public page. Staff keep the private book of the cemetery."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.restinggardens.com",
+          "quote": "Discover and explore cemeteries using our comprehensive platform"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.restinggardens.com",
+          "quote": "Add it and we will help you put records and maps online."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.restinggardens.com/about",
+          "quote": "Plot, resident, and map data belong to the cemetery. A backup export is the practical way to take a copy with you."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.restinggardens.com",
+          "sha": "cbabe6168b8f737a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.restinggardens.com/about",
+          "sha": "6ff5f7c12616e1bd",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "p-rennia",
@@ -202920,7 +203283,81 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Tarana sells a fixed wireless access platform called ngFWA, built from base nodes and remote nodes, aimed at delivering fiber-class performance over wireless links. The product line includes Base Nodes installed at towers and Remote Nodes installed at customer premises, with capacity up to 6.4 Gbps per sector. A typical deployment passes thousands of homes per site, with cloud-based provisioning for each radio.",
+        "The buyers are internet service providers and network operators building or upgrading broadband networks, including rural and municipal projects. Operators use the platform to extend fiber footprints, retire copper and DSL, relieve 5G spectrum pressure, and participate in government-funded broadband programs. Electric cooperatives and telephone cooperatives are named among the operators combining ngFWA with fiber to reach rural members."
+      ],
+      "quote": {
+        "text": "Only Tarana ngFWA provides network operators with the ability to deliver fiber-class performance at wireless economics.",
+        "url": "https://www.taranawireless.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.taranawireless.com",
+          "quote": "Only Tarana ngFWA provides network operators with the ability to deliver fiber-class performance at wireless economics."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.taranawireless.com/ngfwa/products/",
+          "quote": "Capacity Up to 6.4 Gbps per sector | 25.6 Gbps per 4-sector site"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.taranawireless.com/ngfwa/products/",
+          "quote": "A typical site passes 2,500 homes, and Tarana Cloud Suite (TCS) provisions every radio from the cloud."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.taranawireless.com/solutions/",
+          "quote": "Tarana\u2019s next-generation fixed wireless access (ngFWA) connects homes and businesses wirelessly with fiber-class performance."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.taranawireless.com/solutions/",
+          "quote": "Reach homes and businesses beyond your fiber footprint."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.taranawireless.com",
+          "quote": "How electric cooperatives can combine fiber and ngFWA to reach rural members."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.taranawireless.com",
+          "sha": "5acf18d05a243e65",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.taranawireless.com/solutions/",
+          "sha": "bdb82a816e603007",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.taranawireless.com/company/",
+          "sha": "fb843da473121149",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.taranawireless.com/ngfwa/products/",
+          "sha": "ad7c0bcbcd483f0b",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "katapult-engineering",
@@ -216866,7 +217303,60 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "CaseBase provides an AI assistant for probation, parole and community corrections officers that reduces time spent on paperwork. The tool records office visits and produces transcripts, case notes, and follow-up items for the next meeting with a client. It also drafts personalized case plans, checks interview responses against scoring guides, matches clients to programs, drafts reports like pre-sentence investigations, flags potential violations in monitoring data, and plans field visit routes.",
+        "The company names several county community supervision agencies as users of the platform. Specific agencies named include county probation and community corrections departments in Texas and Indiana."
+      ],
+      "quote": {
+        "text": "CaseBase helps probation, parole and community corrections officers spend less time on paperwork and more time with clients.",
+        "url": "https://www.casebase.co"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.casebase.co",
+          "quote": "CaseBase helps probation, parole and community corrections officers spend less time on paperwork and more time with clients."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.casebase.co",
+          "quote": "CaseBase records your officers\u2019 visits so they can focus on their clients. At the end of every contact, officers get a full transcript of the conversation, a detailed case note, and follow-ups for their next meeting with the client."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.casebase.co",
+          "quote": "CaseBase uses interviews, assessments, case history, and your agency\u2019s instructions to draft a personalized case plan that follows agency policies and meets the client\u2019s needs."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.casebase.co",
+          "quote": "Trusted by more than 1,000 officers from community supervision programs like"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.casebase.co",
+          "quote": "Lubbock County CSCD Texas"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.casebase.co",
+          "sha": "8a70501dbc34a006",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "advanced-utility-systems",
@@ -230037,7 +230527,81 @@
     "sells_to_gov": "unclear",
     "buyer_source": null,
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The page names no customer, market or sector of any kind, so it settles neither whether a government buys nor whether anyone else does."
+    "scope_note": "The page names no customer, market or sector of any kind, so it settles neither whether a government buys nor whether anyone else does.",
+    "profile": {
+      "paragraphs": [
+        "RL Core Technologies sells RLTune, a reinforcement learning engine that continuously optimizes industrial process control in real time. The software learns directly from live plant data rather than requiring process models or digital twins, and writes optimized setpoints into existing control systems. It is built to integrate with SCADA, DCS and PLC systems already installed at a site, operating within operator-defined guardrails rather than replacing existing control infrastructure.",
+        "Applications named on the product page include chemical dosing and aeration optimization, battery charge and discharge optimization, reactor and distillation control, and yield and consistency optimization in food and beverage. The homepage lists industries it serves as industrial water, chemicals, oil and gas, water and wastewater, energy and microgrids, mining and minerals, data centers and process industries. Case studies describe deployments optimizing scrubber chemical dosing at a wastewater plant and coagulant dosing and backwashing at a drinking water plant."
+      ],
+      "quote": {
+        "text": "RLTune integrates with your existing control systems, learns from operational data and delivers optimized setpoints in real time.",
+        "url": "https://rlcore.ai"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://rlcore.ai",
+          "quote": "RLTune continuously learns from live process data and autonomously optimizes industrial operations to reduce operating costs, increase throughput and improve operational resilience."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://rlcore.ai/product",
+          "quote": "RLTune does not require first-principles models or high-fidelity digital twins. It learns from the real plant using a constrained, safe-by-design form of reinforcement learning - eliminating the need for time-consuming simulation models or extensive historical data."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://rlcore.ai/product",
+          "quote": "Built to Work with Existing Systems Operates alongside existing SCADA, DCS, and PLC systems while strictly enforcing operator-defined constraints. No replacement of safety logic. No disruption to core control architecture."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://rlcore.ai/product",
+          "quote": "Chemical dosing and aeration optimization"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://rlcore.ai",
+          "quote": "RLTune Industrial Water Chemicals, Oil & Gas Water & Wastewater Energy & Microgrids Mining & Minerals Data Centers Process Industries"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://rlcore.ai/customers",
+          "quote": "EPCOR deployed RLTune software for real-time control of scrubber ORP, pH and make-up water flowrate setpoints"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rlcore.ai",
+          "sha": "7ec1c07cc2a42da1",
+          "fetched_on": null
+        },
+        {
+          "url": "https://rlcore.ai/about",
+          "sha": "ce783b8ec8838d43",
+          "fetched_on": null
+        },
+        {
+          "url": "https://rlcore.ai/product",
+          "sha": "957242c4da253ed7",
+          "fetched_on": null
+        },
+        {
+          "url": "https://rlcore.ai/customers",
+          "sha": "e85c26d536b87713",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "streametric",
@@ -236766,7 +237330,69 @@
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "NEC Software Solutions provides software and digital services to public service organisations, working with UK governments and agencies to design and deliver critical services at scale. Its offerings span local government, housing, healthcare and public safety, including geospatial intelligence and service design tools that help housing providers and protect residents. In healthcare, the company supplies screening platforms such as OptoMize, used by an NHS trust to manage diabetic eye screening appointments and reduce missed appointments.",
+        "The company also sells spend analytics and benchmarking tools through NEC AdviseInc, used by NHS Wales to support procurement decision-making."
+      ],
+      "quote": {
+        "text": "Working with UK governments and agencies, we combine software, cloud and service expertise to design and deliver critical services at scale.",
+        "url": "https://www.necsws.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.necsws.com",
+          "quote": "Working with UK governments and agencies, we combine software, cloud and service\u00a0expertise\u00a0to\u00a0design and\u00a0deliver critical services at scale."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.necsws.com",
+          "quote": "Through software, geospatial intelligence and service design that protects and engages residents, we help housing providers to thrive."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.necsws.com/case-studies/healthcare/screening/optomize-booking-portal-nhs-east-cheshire/",
+          "quote": "In 2013, the Trust implemented NEC\u2019s OptoMize solution, a comprehensive platform that combines advanced imaging workflows, pathway automation, and programme oversight."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.necsws.com/case-studies/healthcare/healthcare/unlocking-a-new-approach-to-value-based-procurement/",
+          "quote": "NHS Wales already uses NEC AdviseInc\u2019s spend analytics and benchmarking capabilities to support procurement decision-making."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.necsws.com",
+          "sha": "d7a14915620e30e9",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.necsws.com/about/",
+          "sha": "25f3b6ac4cf17557",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.necsws.com/case-studies/healthcare/screening/optomize-booking-portal-nhs-east-cheshire/",
+          "sha": "cec2516a3ee179d2",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.necsws.com/case-studies/healthcare/healthcare/unlocking-a-new-approach-to-value-based-procurement/",
+          "sha": "76bac9a5891bc224",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "cantata-health-solutions",
@@ -245348,7 +245974,71 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Unifuse AI is an enterprise platform built for higher education that connects siloed campus systems and uses AI agents to work on recruitment, retention, and career outcomes. The platform connects to existing student information systems, learning management systems, CRMs, ERPs, and campus SaaS tools without requiring institutions to replace them. It keeps one live record per student that merges connected systems, campus policy, and staff notes so decisions reflect current information.",
+        "Agents built on this record monitor for defined signals, reason against institutional rules, and act by sending outreach or updating records in the systems staff already use. The solutions are organized around enrollment, student success, and career teams, each working from the same underlying student record instead of separate spreadsheets and systems. For career teams specifically, the platform is meant to track students from first semester through graduation and into their first role."
+      ],
+      "quote": {
+        "text": "One platform to run, connect, unify, and govern all your campus workflows.",
+        "url": "https://unifuse.ai"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://unifuse.ai",
+          "quote": "Unifuse AI is the enterprise platform for higher ed that connects siloed data and puts AI to work on recruitment, retention, and career outcomes."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://unifuse.ai",
+          "quote": "Unifuse AI connects to your existing SIS, LMS, CRM, ERP, and campus SaaS tools. You orchestrate everything without building custom glue code."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://unifuse.ai",
+          "quote": "Every connected system, every campus policy, every note your people add. Unifuse AI keeps it in one live record that stays with the institution."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://unifuse.ai",
+          "quote": "Outreach, tasks, and record updates land in the systems your staff already use."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://unifuse.ai/solutions",
+          "quote": "Enrollment, student success, and career teams all work with the same students. They rarely get to see the same student. Unifuse AI fixes that, across the systems you already run."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://unifuse.ai/solutions",
+          "quote": "The Unifuse AI career solution enables your career team to make an impact from first semester through graduation."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://unifuse.ai",
+          "sha": "8010259801c004df",
+          "fetched_on": null
+        },
+        {
+          "url": "https://unifuse.ai/solutions",
+          "sha": "14d754af71a82128",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "docupet",
@@ -260079,7 +260769,65 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Zagaran builds custom software including web apps, mobile apps, data pipelines, and cloud infrastructure for clients with mission-critical needs. Its work spans building web apps for consumers and the public as well as private internal tools for teams to automate processes. Case studies include a statewide housing portal replacing paper applications, a rental voucher program expansion, and vacancy and waiver management for a state housing agency.",
+        "The company was founded in 2013 by four friends from Harvard and began with academic research projects before expanding its client base. It describes its client base as having grown beyond Boston startups to include governments, academia, and Fortune 500 companies."
+      ],
+      "quote": {
+        "text": "If you can dream it, we can build it.",
+        "url": "https://zagaran.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://zagaran.com/",
+          "quote": "We handle all your custom software needs. Clients trust us to deliver mission-critical outcomes."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://zagaran.com/",
+          "quote": "We build web apps for consumers and the public, and we build private web apps for teams to automate and control their processes."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://zagaran.com/",
+          "quote": "Replacing decentralized paper applications with a single statewide housing portal"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://zagaran.com/about/",
+          "quote": "Founded in 2013 by four friends from Harvard, our first projects supported academic research."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://zagaran.com/about/",
+          "quote": "We have expanded beyond Boston and continue to serve startups, governments, academia, Fortune"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://zagaran.com/",
+          "sha": "46182ee59895f976",
+          "fetched_on": null
+        },
+        {
+          "url": "https://zagaran.com/about/",
+          "sha": "57ec3fa6e96e6e0d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-22",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-2026-12-22",
+      "ruled_on": "2026-12-22"
+    }
   },
   {
     "id": "hackerone",
