@@ -669,5 +669,23 @@
     "filed_on": "2026-12-16",
     "status": "open",
     "count": 7
+  },
+  {
+    "id": "co-gusto-boards-await-verified-bot",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "subject": "Gusto job boards refuse our crawler (403) until Cloudflare verifies the govtech-dock bot",
+    "says": "Seven companies whose careers page is a Gusto board answer our crawler with 403, so their roles are off the board (the owner chose publish-without-them on 2026-12-19). We now sign every crawl request with Web Bot Auth (directory live at /.well-known/http-message-signatures-directory, about page at /crawler), and the bot was submitted to Cloudflare's BotBase on 2026-12-21. Cloudflare asked for the Data Collection category instead of Search; it was resubmitted the same day as Data Collection (Direct, Reference) and is waiting for review. Rippling boards are read through Rippling's own job API and are not part of this row.",
+    "next": "Owner: check BotBase about once a day. When it says Approved, tell the session: it checks crawltest.com/cdn-cgi/web-bot-auth for a 200 (keys can take up to a day after approval), then tries the seven Gusto boards at the normal pace. If Gusto still refuses, the boards stay off; nothing gets around the block. If Changes requested, answer what Cloudflare asks without rewriting the /crawler page to win a category. If still waiting after about a week, ask Cloudflare.",
+    "evidence": [
+      "scripts/bot_auth.py",
+      "https://sledjobs.com/crawler",
+      "https://sledjobs.com/.well-known/http-message-signatures-directory"
+    ],
+    "filed_by": "agent:web-bot-auth-2026-12-22",
+    "filed_on": "2026-12-22",
+    "status": "open",
+    "count": 7
   }
 ]
