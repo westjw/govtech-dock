@@ -5363,21 +5363,6 @@
    "source": "ats"
   },
   {
-   "id": "amazon-web-services::Fed ISV Partner Account Manager, FedTech::d9e631a5",
-   "opening_id": "amazon-web-services::Fed ISV Partner Account Manager, FedTech",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "Fed ISV Partner Account Manager, FedTech",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "US, VA, Arlington; US, MA, Boston; US, TX, Austin; US, NY, New York; US, CA, Menlo Park; US, IL, Chicago; US, TX, San Antonio; US, OH, Columbus; US, NC, Raleigh; US, TX, Dallas",
-   "url": "https://www.amazon.jobs/en/jobs/10634748/fed-isv-partner-account-manager-fedtech",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
    "id": "amazon-web-services::Pr ProServe Account Executive - Financial Services, NAMER FINANCIAL SERVICES, Pr. ProServe Account Manager::f55bbf2f",
    "opening_id": "amazon-web-services::Pr ProServe Account Executive - Financial Services, NAMER FINANCIAL SERVICES, Pr. ProServe Account Manager",
    "company": "Amazon Web Services (AWS)",
@@ -40958,21 +40943,6 @@
    "source": "ats"
   },
   {
-   "id": "esri::GIS Account Manager - Education::bb1c5ca6",
-   "opening_id": "esri::GIS Account Manager - Education",
-   "company": "Esri",
-   "company_id": "esri",
-   "title": "GIS Account Manager - Education",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Denver, CO - Louisville",
-   "url": "https://www.esri.com/careers/5319216007?gh_jid=5319216007",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
    "id": "esri::GIS Account Manager \u2013 Infrastructure::51c1e377",
    "opening_id": "esri::GIS Account Manager \u2013 Infrastructure",
    "company": "Esri",
@@ -43732,21 +43702,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Account Executive, Cards::b0e35463",
-   "opening_id": "fiserv::Account Executive, Cards",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Account Executive, Cards",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote, Iowa; Remote, Arizona; Remote, Idaho; Remote, Nebraska; Remote, North Carolina; Remote, Pennsylvania; Remote, South Carolina; Remote, Texas",
-   "url": "https://careers.fiserv.com/us/en/job/R-10408936/Account-Executive-Cards",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::Account Manager::03e16fb1",
    "opening_id": "fiserv::Account Manager",
    "company": "Fiserv",
@@ -45889,21 +45844,6 @@
    "location": "Panama, Panam\u00e1, Panama",
    "url": "https://careers.fiserv.com/us/en/job/R-10407937/Technology-Client-Management-Sales",
    "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::VP - Account Executive (Digital & Payments)::d893d8e0",
-   "opening_id": "fiserv::VP - Account Executive (Digital & Payments)",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "VP - Account Executive (Digital & Payments)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "leadership",
-   "is_us": true,
-   "location": "Remote, Texas; Remote, Wisconsin",
-   "url": "https://careers.fiserv.com/us/en/job/R-10408858/VP-Account-Executive-Digital-Payments",
-   "first_seen": "2026-12-22",
    "source": "ats"
   },
   {
@@ -100616,21 +100556,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::NA Sales Representative - ERP Applications, CPG::b6581134",
-   "opening_id": "oracle::NA Sales Representative - ERP Applications, CPG",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NA Sales Representative - ERP Applications, CPG",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/354907",
-   "first_seen": "2026-12-22",
-   "source": "ats"
-  },
-  {
    "id": "oracle::NA Sales Representative - ERP Applications, MFG::636976b5",
    "opening_id": "oracle::NA Sales Representative - ERP Applications, MFG",
    "company": "Oracle",
@@ -100658,21 +100583,6 @@
    "location": "United States",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/348151",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::NA Sales Representative, Applications, Retail::03cc39db",
-   "opening_id": "oracle::NA Sales Representative, Applications, Retail",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NA Sales Representative, Applications, Retail",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/354913",
-   "first_seen": "2026-12-22",
    "source": "ats"
   },
   {
@@ -101033,21 +100943,6 @@
    "location": "WELLINGTON, New Zealand",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347661",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Senior Inside Sales Executive - Oracle Health Mid-Market::1ea2a655",
-   "opening_id": "oracle::Senior Inside Sales Executive - Oracle Health Mid-Market",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Senior Inside Sales Executive - Oracle Health Mid-Market",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/354771",
-   "first_seen": "2026-12-22",
    "source": "ats"
   },
   {
@@ -124774,21 +124669,6 @@
    "location": "",
    "url": "https://www.skydio.com/jobs/d5b1ab09-41cb-4f50-9ac8-6838997687fc/?gh_jid=d5b1ab09-41cb-4f50-9ac8-6838997687fc",
    "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
-   "id": "skydio::View & Apply for DHS Enterprise Account Manager at San Mateo, California, United States::454c6aa6",
-   "opening_id": "skydio::View & Apply for DHS Enterprise Account Manager at San Mateo, California, United States",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for DHS Enterprise Account Manager at San Mateo, California, United States",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "",
-   "url": "https://www.skydio.com/jobs/0a2d9551-8a04-4146-9d85-0ba7eb28a7c8/?gh_jid=0a2d9551-8a04-4146-9d85-0ba7eb28a7c8",
-   "first_seen": "2026-12-22",
    "source": "ats"
   },
   {
@@ -168867,6 +168747,14 @@
   }
  ],
  "let_in": [
+  {
+   "id": "esri::GIS Account Manager - Education::bb1c5ca6",
+   "opening_id": "esri::GIS Account Manager - Education",
+   "company_id": "esri",
+   "title": "GIS Account Manager - Education",
+   "url": "https://www.esri.com/careers/5319216007?gh_jid=5319216007",
+   "first_seen": "2026-12-22"
+  },
   {
    "id": "frontline-education::Director, Solutions Architecture::98449884",
    "opening_id": "frontline-education::Director, Solutions Architecture",

@@ -11554,5 +11554,101 @@
    "company": "Fiserv",
    "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs"
   }
+ },
+ "fiserv::Account Executive, Cards": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: The ad names financial institutions and enterprise clients in Card Services as the explicit buyer base, matching the profile's non-gov marker for financial institution seats, with no public-sector language anywhere in the text.",
+  "saw": {
+   "title": "Account Executive, Cards",
+   "company": "Fiserv",
+   "description": "you will be the primary point of contact for financial institutions, managing a geographically based portfolio of clients"
+  }
+ },
+ "fiserv::VP - Account Executive (Digital & Payments)": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: The ad repeatedly identifies financial institutions as the clients served by the Digital Banking Group team, a private banking-technology line with no government or public-sector mention.",
+  "saw": {
+   "title": "VP - Account Executive (Digital & Payments)",
+   "company": "Fiserv",
+   "description": "These financial institutions are leveraging solutions from Fiserv to achieve best-of-breed solutions to better serve their consumers"
+  }
+ },
+ "oracle::NA Sales Representative - ERP Applications, CPG": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: CPG is a consumer packaged goods vertical, a private commercial segment not listed among Oracle's public-sector lines.",
+  "saw": {
+   "title": "NA Sales Representative - ERP Applications, CPG",
+   "company": "Oracle",
+   "description": "NA Sales Representative - ERP Applications, CPG"
+  }
+ },
+ "oracle::NA Sales Representative, Applications, Retail": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: The ad itself states the role requires B2B enterprise application sales experience in the Retail vertical, a private commercial segment.",
+  "saw": {
+   "title": "NA Sales Representative, Applications, Retail",
+   "company": "Oracle",
+   "description": "Minimum of 10 years B2B enterprise application sales in the Retail Vertical"
+  }
+ },
+ "oracle::Senior Inside Sales Executive - Oracle Health Mid-Market": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: Oracle Health Mid-Market targets commercial healthcare provider accounts with no public-sector language in the ad.",
+  "saw": {
+   "title": "Senior Inside Sales Executive - Oracle Health Mid-Market",
+   "company": "Oracle",
+   "description": "Senior Inside Sales Executive - Oracle Health Mid-Market"
+  }
+ },
+ "amazon-web-services::Fed ISV Partner Account Manager, FedTech": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "out of scope (federal or another country's government): Title and ad explicitly target U.S. Federal government end-customers across Civilian, Defense and National Security verticals with FedRAMP/IL compliance and US citizenship requirement.",
+  "saw": {
+   "title": "Fed ISV Partner Account Manager, FedTech",
+   "company": "Amazon Web Services (AWS)",
+   "description": "building mission-critical solutions for U.S. Federal customers \u2014 spanning Civilian, Defense and National Security verticals"
+  }
+ },
+ "amazon-web-services::Senior Account Executive, Healthcare Providers West, Worldwide Public Sector, AWS": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "B2B: Despite the Worldwide Public Sector org placement, the ad's own words name only private-sector buyers (health systems, academic medical centers, integrated delivery networks) and private industry events, with no state or local government health agency named.",
+  "saw": {
+   "title": "Senior Account Executive, Healthcare Providers West, Worldwide Public Sector, AWS",
+   "company": "Amazon Web Services (AWS)",
+   "description": "Develop and execute long-term account plans for named health systems, academic medical centers, and integrated delivery networks"
+  }
+ },
+ "skydio::View & Apply for DHS Enterprise Account Manager at San Mateo, California, United States": {
+  "in_scope": false,
+  "on": "2026-12-22",
+  "at": "2026-12-22T09:57:01-05:00",
+  "by": "agent:role-review-ci-2026-12-22",
+  "why": "out of scope (federal or another country's government): The title explicitly names DHS, the Department of Homeland Security, a federal agency, as the account focus, and Skydio's profile confirms federal border/security buyers exist.",
+  "saw": {
+   "title": "View & Apply for DHS Enterprise Account Manager at San Mateo, California, United States",
+   "company": "Skydio",
+   "description": "DHS Enterprise Account Manager"
+  }
  }
 }

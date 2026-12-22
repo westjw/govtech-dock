@@ -5180,7 +5180,7 @@
    "approx_count": 8,
    "companies": 7,
    "hiring": 4,
-   "open_roles": 106
+   "open_roles": 105
   },
   {
    "tag": "AAMVA 2026",
@@ -6218,7 +6218,7 @@
    "approx_count": null,
    "companies": 26,
    "hiring": 9,
-   "open_roles": 141
+   "open_roles": 140
   },
   {
    "tag": "NAHRO 2026",
@@ -6328,7 +6328,7 @@
    "approx_count": null,
    "companies": 146,
    "hiring": 36,
-   "open_roles": 182
+   "open_roles": 181
   },
   {
    "tag": "GMIS International 2026",
@@ -7935,7 +7935,7 @@
    "approx_count": null,
    "companies": 10,
    "hiring": 4,
-   "open_roles": 105
+   "open_roles": 104
   },
   {
    "tag": "ALA 2026",
@@ -8083,7 +8083,7 @@
    "approx_count": null,
    "companies": 74,
    "hiring": 18,
-   "open_roles": 46
+   "open_roles": 45
   },
   {
    "tag": "PWX 2026",
@@ -8149,7 +8149,7 @@
    "approx_count": null,
    "companies": 3,
    "hiring": 1,
-   "open_roles": 4
+   "open_roles": 3
   },
   {
    "tag": "AB Show 2026",
@@ -8817,7 +8817,7 @@
    "approx_count": null,
    "companies": 16,
    "hiring": 8,
-   "open_roles": 72
+   "open_roles": 71
   },
   {
    "tag": "ASTHO 2026",
@@ -8861,7 +8861,7 @@
    "approx_count": null,
    "companies": 5,
    "hiring": 2,
-   "open_roles": 8
+   "open_roles": 7
   },
   {
    "tag": "StormCon 2026",
@@ -9412,7 +9412,7 @@
    "approx_count": 174,
    "companies": 27,
    "hiring": 6,
-   "open_roles": 50
+   "open_roles": 49
   },
   {
    "tag": "APTA 2026",
@@ -9688,7 +9688,7 @@
    "approx_count": 20,
    "companies": 29,
    "hiring": 10,
-   "open_roles": 80
+   "open_roles": 79
   },
   {
    "tag": "NAYS 2026",
@@ -9720,15 +9720,15 @@
  "manual_postings": 213,
  "manual_already_fetched": 5,
  "totals": {
-  "postings": 2995,
-  "quota_carrying_postings": 761,
-  "openings": 2595,
-  "quota_carrying": 632,
-  "us": 1521,
+  "postings": 2994,
+  "quota_carrying_postings": 760,
+  "openings": 2594,
+  "quota_carrying": 631,
+  "us": 1520,
   "non_us": 412,
   "families": {
    "engineering": 469,
-   "gtm": 972,
+   "gtm": 971,
    "ops": 61,
    "cs": 181,
    "field": 236,
@@ -9743,7 +9743,7 @@
    "Public Safety": 486,
    "Public Works": 196,
    "Transit & Parking": 345,
-   "General Gov": 730,
+   "General Gov": 729,
    "Housing & Community Dev": 34,
    "Courts & Justice": 28,
    "Parks & Rec": 37,
@@ -9759,7 +9759,7 @@
    "ats": 424,
    "text": 528
   },
-  "jd_read_postings": 1625,
+  "jd_read_postings": 1624,
   "jd_unread_postings": 1370
  },
  "claim_at": null,
@@ -10869,7 +10869,7 @@
    "source": "IACP 2026; ICMA 2025; ICMA 2026; NLC City Summit 2026; IAFC FRI 2026; APTA 2026; ACA Congress 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; FDIC International 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 92,
+   "unread_waiting": 91,
    "unlisted": {
     "abroad": 15
    }
@@ -15406,7 +15406,7 @@
    "source": "APTA 2026; IACP 2026; ICMA 2025; NACo 2026; NRPA 2026; PWX 2026; ICMA 2026; AAAE 2026; NLC City Summit 2026; AWWA ACE 2026; IAAO 2026; NASCIO 2026; WEFTEC 2026; IAFC FRI 2026; APCO 2026; IAEM 2026; NCSL Legislative Summit 2026; URISA GIS-Pro 2026; NSGIC 2026; DISTRIBUTECH 2026; FDIC International 2026; FDIC International 2027; TRB 2027; DISTRIBUTECH 2027; APA Texas Chapter 2026; IEDC 2026; APA Planning 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4
+   "unread_waiting": 3
   },
   {
    "id": "samsara",
@@ -56124,18 +56124,18 @@
     "ULI Fall Meeting 2026"
    ],
    "conference": "ICMA 2025",
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
+   "open_roles": 3,
+   "open_postings": 3,
+   "quota_roles": 3,
+   "quota_postings": 3,
    "families": {
-    "gtm": 4
+    "gtm": 3
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 177,
+   "offtopic_dropped": 178,
    "federal_dropped": 25,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -56149,7 +56149,7 @@
    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; Healthcare IT Connect 2026; FTA 2026; ULI Fall Meeting 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8
+   "unread_waiting": 7
   },
   {
    "id": "ambient-ai",
@@ -63472,7 +63472,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-10-25",
-   "unread_waiting": 42,
+   "unread_waiting": 39,
    "unlisted": {
     "abroad": 28
    }
@@ -76837,6 +76837,9 @@
     "on": "2026-12-22"
    },
    "unread_waiting": 19,
+   "unlisted": {
+    "abroad": 14
+   },
    "phase_unlisted": 19
   },
   {
@@ -126491,6 +126494,9 @@
     "on": "2026-12-22"
    },
    "unread_waiting": 8,
+   "unlisted": {
+    "abroad": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -164768,7 +164774,7 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 158,
+   "unread_waiting": 156,
    "unlisted": {
     "abroad": 67
    }
@@ -248041,41 +248047,6 @@
    "opening_locations": 1
   },
   {
-   "id": "amazon-web-services::Senior Account Executive, Healthcare Providers West, Worldwide Public Sector, AWS::fe4bbb8a",
-   "opening_id": "amazon-web-services::Senior Account Executive, Healthcare Providers West, Worldwide Public Sector, AWS",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "Senior Account Executive, Healthcare Providers West, Worldwide Public Sector, AWS",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Seattle",
-    "state": "WA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "US, WA, Seattle; US, NV, Las Vegas; US, CA, Santa Monica; US, CO, Denver; US, UT, Salt Lake City; US, AZ, Glendale; US, CA, San Francisco; US, CA, San Diego",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-21",
-   "url": "https://www.amazon.jobs/en/jobs/10634661/senior-account-executive-healthcare-providers-west-worldwide-public-sector-aws",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-22",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "amazon-web-services::AWS Account Executive - State of Indiana, SLG/EDU::cc28bcb8",
    "opening_id": "amazon-web-services::AWS Account Executive - State of Indiana, SLG/EDU",
    "company": "Amazon Web Services (AWS)",
@@ -306598,5 +306569,9 @@
   "page read": 196,
   "blocked": 185,
   "unchecked": 122
+ },
+ "redrawn": {
+  "at": "2026-12-22T14:57:12Z",
+  "inputs": "0e893efbf83644abc69345a134333de8c21639c7853cfdab3d58e4a739666cd6"
  }
 }

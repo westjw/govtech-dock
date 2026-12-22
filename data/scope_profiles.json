@@ -29622,5 +29622,170 @@
   ],
   "read_on": "2026-12-21",
   "by": "agent:role-review-ci-2026-12-21"
+ },
+ "interloc-solutions": {
+  "does": "IT consulting and software focused on IBM Maximo enterprise asset management (EAM): implementation, cloud hosting, upgrades, and its own Mobile Informer mobile work-management app, sold to asset-intensive organizations such as transit agencies, airports, utilities, housing authorities, and manufacturers.",
+  "buyers_why": "Client references include public-sector and quasi-public entities (BART transit, NYCHA public housing authority, an airport authority) alongside private industry (Morgan Foods, a facilities/T4 vendor integration, oil & gas and nuclear power industry solutions). The pages market broadly 'across industries' with no dedicated state/local government or education business unit or line called out.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Interloc most likely sells Maximo consulting/mobility services across industries generally (utilities, transit, manufacturing, oil & gas) rather than to a dedicated government/education vertical; nothing on the pages indicates buyer-specific sales titles.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "transit",
+   "airport",
+   "housing authority",
+   "public safety"
+  ],
+  "non_gov_markers": [
+   "oil and gas",
+   "nuclear power",
+   "manufacturing",
+   "enterprise"
+  ],
+  "federal_markers": [
+   "DoDAF",
+   "NIST"
+  ],
+  "sources": [
+   {
+    "url": "https://www.interlocsolutions.com/",
+    "quote": "Partnering with Interloc ensured that our upgrade was a success \u2014 on time, on budget, and pain-free."
+   },
+   {
+    "url": "https://www.interlocsolutions.com/products/maximo-mobile-work-manager",
+    "quote": "Much like a delivery driver can record detailed transactional data via a mobile device, NYCHA maintenance and skilled trades staff are now able to do the same."
+   },
+   {
+    "url": "https://www.interlocsolutions.com/products/ibm-maximo",
+    "quote": "Interloc is well versed in Maximo\u2019s industry solutions and add-ons which are designed to give your enterprise a \u201csmarter\u201d competitive edge."
+   }
+  ],
+  "read_on": "2026-12-22",
+  "by": "agent:role-review-ci-2026-12-22"
+ },
+ "labrie-group": {
+  "does": "Manufactures refuse and recycling collection trucks (Labrie, Leach, Wittke brands) sold through a distributor network to waste hauling businesses and to municipalities, cities, towns and counties across North America.",
+  "buyers_why": "The company sells through independent distributors to a clientele explicitly described as ranging from small to large private waste hauling entrepreneurs and national waste management service providers, as well as hundreds of small towns, counties, and major municipalities and cities. Both private haulers and government bodies are named as real customer segments, with no indication one dominates.",
+  "generic_title_rule": "A generic title like Account Executive likely sells trucks/equipment through the distributor network to a mix of private waste haulers and municipal/government buyers; nothing in the titles would indicate which segment unless paired with explicit buyer or market words.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "municipal",
+   "municipality",
+   "city",
+   "county",
+   "town"
+  ],
+  "non_gov_markers": [
+   "private hauler",
+   "waste management service provider",
+   "distributor"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://labriegroup.com/about-us",
+    "quote": "ranges from small to large, private entrepreneurs in the waste hauling sector to national waste management service providers, and counts hundreds of small towns and counties"
+   },
+   {
+    "url": "https://labriegroup.com/",
+    "quote": "Servicing millions of citizens in cities & municipalities all over North America."
+   }
+  ],
+  "read_on": "2026-12-22",
+  "by": "agent:role-review-ci-2026-12-22"
+ },
+ "skidata": {
+  "does": "Sells parking access/revenue control systems and access control for venues (license plate recognition, ticketing, payment, mobility hubs) to a broad range of operators including airports, cities, municipalities, hospitals, universities, shopping centers, offices, hotels, ski resorts, and sports/entertainment venues.",
+  "buyers_why": "Pages explicitly list cities & municipalities and education among target segments, but equally emphasize airports, hospitality, healthcare, retail, office buildings, parking operators, and sports/entertainment venues like stadiums and ski resorts, with client quotes drawn mostly from private operators (malls, hotels, ski resorts, football clubs) rather than government bodies.",
+  "generic_title_rule": "A generic title like 'Account Executive' at SKIDATA most likely covers the full cross-segment parking/venue access portfolio (airports, cities, hospitality, retail, education, sports) rather than a government-specific seat, unless explicitly paired with 'Cities & Municipality' or public-sector language.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Cities & Municipality"
+  ],
+  "gov_markers": [
+   "Cities & Municipality",
+   "Education",
+   "park-and-ride",
+   "mobility hubs"
+  ],
+  "non_gov_markers": [
+   "Airports",
+   "Hospitality",
+   "Healthcare",
+   "Retail & Shopping Mall",
+   "Office",
+   "Parking Operator",
+   "sports & entertainment"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.skidata.com/solutions/mobility-parking",
+    "quote": "Our single-source parking and mobility solutions cater to a wide range of needs, including airports, cities, hotels, hospitals, educational buildings, shopping centers, and office buildings."
+   },
+   {
+    "url": "https://www.skidata.com/solutions/mobility-parking",
+    "quote": "Cities & Municipality : Transform car parks into mobility hubs for last-mile parking or park-and-ride."
+   },
+   {
+    "url": "https://www.skidata.com/home",
+    "quote": "We turn access solutions for people and vehicles into a warm welcome by adding true value for you and your business."
+   }
+  ],
+  "read_on": "2026-12-22",
+  "by": "agent:role-review-ci-2026-12-22"
+ },
+ "tecore": {
+  "does": "Designs and operates mobile core network, radio access network, and managed-access/cellular-interdiction hardware and software (iCore, CoreCell, Network in a Box, iNAC) sold to government and defense agencies, correctional and secure facilities, commercial mobile operators, and OEM partners.",
+  "buyers_why": "Tecore has a dedicated government/defense solutions line serving facility security, tactical, and test-range communications for defense, intelligence, and public safety agencies (state and federal facilities, correctional/secure facilities), but the same core network and RAN products are also sold commercially to mobile carriers and OEMs, and iNAC's industry support is credited to commercial carriers (AT&T, Verizon, T-Mobile). No breakdown of state/local-and-education vs federal vs commercial revenue is given.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a buyer segment on these pages; it could sell to commercial carriers/OEMs or to government/defense accounts depending on team assignment, since Tecore's site organizes by product line and a separate 'government team,' not by titled sales roles.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government and Defense Communications",
+   "Talk to our government team"
+  ],
+  "gov_markers": [
+   "government",
+   "state and federal facilities",
+   "secure facilities",
+   "public safety",
+   "defense"
+  ],
+  "non_gov_markers": [
+   "commercial mobile operators",
+   "AT&T, Verizon, T-Mobile",
+   "OEM market segments",
+   "carriers"
+  ],
+  "federal_markers": [
+   "Designed to secure state and federal facilities",
+   "National Security and Intelligence",
+   "Defense and Military",
+   "CONUS and OCONUS"
+  ],
+  "sources": [
+   {
+    "url": "https://tecore.com/",
+    "quote": "Designed to secure state and federal facilities"
+   },
+   {
+    "url": "https://tecore.com/",
+    "quote": "the top three U.S. commercial mobile operators (AT&T, Verizon, T-Mobile), and other carriers whose networks cover secured facilities"
+   },
+   {
+    "url": "https://tecore.com/market-solutions/government/",
+    "quote": "Government and defense organizations that depend on secure communications."
+   },
+   {
+    "url": "https://tecore.com/products/",
+    "quote": "meet critical public safety needs when backhaul connection to the Macro EPC is lost"
+   }
+  ],
+  "read_on": "2026-12-22",
+  "by": "agent:role-review-ci-2026-12-22"
  }
 }
