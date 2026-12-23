@@ -66,6 +66,9 @@ substring, a prefix, a slug or a host. A parent's name, an operating entity's
 name, the group's bare name where the record is one country's arm of it, a
 board that gives another website as its own, a board that names nobody: each
 is a refusal that says why, and a refusal is the owner's queue, not a wiring.
+(One unattended run goes past it, on the owner's word of 2026-12-21: the
+weekly discovery sweep applies the wiring door's rulings of 2026-11-29 too -
+discover_ats.WIRES_ON.)
 
 TWO TYPES ARE EXCEPTIONS, EACH BY THE OWNER'S RULING OF 2026-11-27 AND EACH
 ONLY ITS OWN.
@@ -722,7 +725,9 @@ WEBSITE_COUNTS = frozenset({
 # company's names (also_known_as, the alias proven() already reads). proven()
 # is untouched and still refuses every one of these: name_form() is asked
 # only by the wiring door, of a name proven() refused, and every pass is a
-# row two blind readers re-check before it is written.
+# row two blind readers re-check before it is written - except in the weekly
+# discovery sweep, which has no readers and wires one on his word of
+# 2026-12-21 (discover_ats.WIRES_ON).
 #
 # "ONLY IN FORM" IS THESE FIVE SHAPES AND NOTHING ELSE, each one name in
 # NAME_FORMS (delete a name and that shape is held again; empty the tuple and
