@@ -13133,33 +13133,6 @@
   "read_on": "2026-12-08",
   "by": "agent:role-review-ci-2026-12-08"
  },
- "emergency-reporting": {
-  "does": "Cloud-based records management software (fire and EMS incident reporting, NFIRS compliance, records management) for fire departments and EMS agencies, now part of ESO which serves health and public safety agencies.",
-  "buyers_why": "The page describes the product as serving first responders and the health and public safety spectrum, and the underlying product is fire/EMS records management, which is typically bought by municipal and county fire departments and EMS agencies (local government). The page itself gives little explicit buyer detail since it now redirects to ESO.",
-  "generic_title_rule": "A generic title like 'Account Executive' likely refers to a seat selling records management software to fire departments, EMS agencies, and other public safety organizations, which are predominantly local government entities.",
-  "buyers": "government-first",
-  "confidence": "medium",
-  "gov_line": [
-   "first responders",
-   "health and public safety"
-  ],
-  "gov_markers": [
-   "fire department",
-   "EMS agency",
-   "public safety",
-   "first responders"
-  ],
-  "non_gov_markers": [],
-  "federal_markers": [],
-  "sources": [
-   {
-    "url": "https://emergencyreporting.com/",
-    "quote": "Together, we continue to empower first responders with data and insights that drive quality and performance improvements across the entire health and public safety spectrum."
-   }
-  ],
-  "read_on": "2026-12-08",
-  "by": "agent:role-review-ci-2026-12-08"
- },
  "es-s": {
   "does": "Sells end-to-end election systems to government election jurisdictions: ballot scanners/tabulators, ballot marking devices, election management software, voter registration systems, and related services, sold to counties, states and local election officials across the US.",
   "buyers_why": "Pages describe sales exclusively to county, state and local election jurisdictions and officials (e.g., Catawba County, Cumberland County, State of Delaware, State of Utah, Marion County), with no mention of business or consumer customers.",
@@ -31046,46 +31019,6 @@
    },
    {
     "url": "https://www.partage.club/en-ca/home-page",
-    "quote": "Empower employees and members to share, save, and connect with a fully supported, turnkey sharing solution."
-   }
-  ],
-  "read_on": "2026-12-23",
-  "by": "agent:role-review-ci-2026-12-23"
- },
- "partake": {
-  "does": "Partake offers a community sharing/lending platform (app) letting citizens borrow and lend items locally, with turnkey white-label versions sold to cities/municipalities and to businesses/organizations for their employees or members.",
-  "buyers_why": "The homepage explicitly offers two distinct B2B2C products: 'Partake for Cities' for municipalities to empower citizen sharing, and 'Partake for Business & Organizations' for employee/member sharing, plus a consumer-facing citizen app. No evidence shows which segment dominates revenue or headcount.",
-  "generic_title_rule": "A generic title like 'Account Executive' is ambiguous here; it could sell the city/municipality platform (government buyer) or the business/organization platform (commercial buyer) absent a qualifier like 'Cities' or 'Public Sector'.",
-  "buyers": "mixed",
-  "confidence": "medium",
-  "gov_line": [
-   "Partake for Cities"
-  ],
-  "gov_markers": [
-   "Cities",
-   "Municipalities",
-   "City",
-   "Municipality",
-   "Public Sector"
-  ],
-  "non_gov_markers": [
-   "Business",
-   "Organization",
-   "Employee",
-   "Member"
-  ],
-  "federal_markers": [],
-  "sources": [
-   {
-    "url": "https://www.we-partake.com/en-us/home-page",
-    "quote": "Citizen Cities & Municipalities Business & Organization Build your own platform"
-   },
-   {
-    "url": "https://www.we-partake.com/en-us/home-page",
-    "quote": "Empower citizens to share, save, and connect with a fully supported, turnkey sharing solution for your community."
-   },
-   {
-    "url": "https://www.we-partake.com/en-us/home-page",
     "quote": "Empower employees and members to share, save, and connect with a fully supported, turnkey sharing solution."
    }
   ],

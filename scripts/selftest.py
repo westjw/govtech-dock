@@ -73382,9 +73382,9 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
         if roles.giant_drops("salesforce", title) or not roles.giant_keeps(title):
             errors += fail(f"a seller's title ({title!r}) is dropped at a listed giant")
     # "THOSE TEN AND NOBODY ELSE": an id that merely STARTS with a listed one is another company
-    # (four are on file), never lifted, never cut, never read whole at the door
-    lookalikes = ("oracle-utilities", "oracle-netsuite-for-government", "esri-canada", "axon-vibe",
-                  "dedrone-by-axon")
+    # (three are on file; oracle-netsuite-for-government was a product row, folded into oracle
+    # on 2026-12-23), never lifted, never cut, never read whole at the door
+    lookalikes = ("oracle-utilities", "esri-canada", "axon-vibe", "dedrone-by-axon")
     for cid in lookalikes:
         if cid not in on_file:
             errors += fail(f"{cid!r} is no longer on file: the look-alike pin tests nothing")
