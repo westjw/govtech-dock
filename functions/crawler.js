@@ -11,7 +11,9 @@
  *
  * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
  * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
- * page must say so; when the owner turns it on, re-word "How to recognise it"
+ * page must say so (bar the single test GET `bot_auth.py --try` sends on
+ * purpose); when the owner turns it on, re-word "How to recognise it", the
+ * browser paragraph's "not signed yet either" included, and this comment
  * (check_the_crawler_page_says_which_requests_are_signed pins both).
  */
 import { NAME, SITE, DOMAIN } from "./_brand.js";
@@ -91,7 +93,8 @@ says no is left alone.</li>
 (HTTP Message Signatures, RFC 9421) is set up: the Ed25519 key's public half is published in our
 <a href="${DIRECTORY}">key directory</a>, and a signed request carries <code>Signature-Agent: "${esc(SITE)}"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers. But requests are not signed until
-Cloudflare has verified the key. Until then an unsigned request with this User-Agent is ours.</p>
+Cloudflare has verified the key, apart from an occasional single test request we send on purpose to
+check it. Until then an unsigned request with this User-Agent is ours.</p>
 <p>Some pages only show their jobs once their JavaScript runs, and the crawler reads those in a
 headless browser. Those browser requests carry the same <code>${TOKEN}</code> User-Agent and
 are not signed yet either, so an unsigned request with this User-Agent can still be ours.</p>

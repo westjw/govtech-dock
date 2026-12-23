@@ -12017,8 +12017,11 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   and pacing are unchanged. The key, the key directory (`--sign-directory`) and
   its expiry watchdog stay exactly as they are - Cloudflare must still fetch
   the directory to verify us. The only values are `""` or the owner's dated
-  words (a `YYYY-MM-DD` date and "verified" or "approved"); `True`, `"yes"` and
-  the like leave signing off and fail
+  words in one form, `"YYYY-MM-DD owner: Cloudflare verified ..."` (or
+  approved), with no word that takes it back (not, never, no, yet, waiting,
+  pending, requested, n't ...); `True`, `"yes"`, a status note such as
+  `"2026-12-30 still waiting: Cloudflare has not verified the key"` and the
+  like leave signing off and fail
   `check_signing_waits_for_the_owners_cloudflare_switch`. `python3
   scripts/bot_auth.py --status` says whether signing is on and why.
   **Turning it on, only on his word that Cloudflare approved the form:**
@@ -12028,15 +12031,30 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   whatever the switch says - the crawler's User-Agent, robots.txt asked first
   (unsigned, as the crawler's is while off), the host's pace, no retry, no
   redirect followed - and prints only the status, whether `cf-mitigated` was
-  set and whether it went signed (exit 0 = 2xx with no `cf-mitigated`). (2) A
+  set and whether it went signed (exit 0 = 2xx with no `cf-mitigated`). Run
+  as a script the file makes itself the module `import bot_auth` finds, so
+  the hook ats installs sees --try's flag (until 2026-12-23's fix it loaded a
+  second copy and the GET went out unsigned, "sent signed: NO");
+  `check_bot_auth_try_sends_one_signed_get_whatever_the_switch` runs the real
+  command. If (1) prints `not tried: robots.txt ...`, crawltest.com's
+  robots.txt refuses that path: tell the owner, never step round it. (2) A
   `--try` of one Workday board (e.g. Badger Meter's or Mitel's) must pass too;
-  not while the Mac's Workday job runs (23:40, 07:10). (3) Set
+  --try refuses a Workday host while the Mac's Workday job holds its lock
+  (23:40, 07:10) or where the lock cannot be asked. (3) Set
   `CLOUDFLARE_VERIFIED` to his dated words, re-word /crawler's "How to
-  recognise it" back to "plain HTTP requests are signed"
-  (`check_the_crawler_page_says_which_requests_are_signed` pins the page to
-  the switch both ways), run the self-test, commit. (4) Then consider moving
-  the Workday read from the Mac (`workday_snapshot.py --push`, launchd) to
-  GitHub's refresh.yml, trying Workday from GitHub first.
+  recognise it" back to "plain HTTP requests are signed" (drop "are not
+  signed until Cloudflare has verified the key", the test-request aside, and
+  the browser paragraph's "either"), and the PAUSED comments (bot_auth.py's
+  docstring and switch, ats.py's hook comment, crawler.js's header, the key
+  directory function's and _gate.js's) -
+  `check_the_crawler_page_says_which_requests_are_signed` pins the page to
+  the switch both ways - run the self-test, commit. (4) Watch the next Mac
+  Workday run (23:40 or 07:10: the Cloudflare tenants' roles come back, no
+  429 with `cf-mitigated`) and the next read of a Gusto board; if signed
+  reads are challenged, put the switch back to `""` at once and tell the
+  owner. (5) Then consider moving the Workday read from the Mac
+  (`workday_snapshot.py --push`, launchd) to GitHub's refresh.yml, trying
+  Workday from GitHub first.
 
 - **`scripts/bot_auth.py`.** `install()` wraps requests' `HTTPAdapter.send`
   once (ats.py calls it on import), so `requests.get`, every Session and every

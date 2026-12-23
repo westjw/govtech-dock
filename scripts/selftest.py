@@ -129382,7 +129382,7 @@ def _wba_key():
 # bot_auth.CLOUDFLARE_VERIFIED is "" and nothing is signed. The checks that
 # exercise signing turn it on inside themselves, with words of the form the
 # owner's must take, and put it back.
-_WBA_ON = "2026-12-23 selftest: Cloudflare verified (a throwaway key, never the owner's)"
+_WBA_ON = "2026-12-23 owner: Cloudflare verified (selftest: a throwaway key made at run time)"
 
 
 def _wba_switch(value=_WBA_ON):
@@ -129870,7 +129870,8 @@ def check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log() -> int:
                     errors += fail("a signed request's headers carry the private key")
             with _wba_switch():
                 bot_auth.main(["--status"])
-            bot_auth.main(["--status"])                   # the switch off: says why, keyid and all
+            with _wba_switch(""):                         # the switch off, whatever is committed
+                bot_auth.main(["--status"])               # says why, keyid and all
     finally:
         bot_auth.use_key(keep)
         root.removeHandler(handler)
@@ -130171,13 +130172,20 @@ def check_signing_waits_for_the_owners_cloudflare_switch() -> int:
     src = (ROOT / "scripts" / "bot_auth.py").read_text()
     if not re.search(r'^CLOUDFLARE_VERIFIED = ("[^"\n]*")$', src, re.M):
         errors += fail("bot_auth.py does not set CLOUDFLARE_VERIFIED as one plain string at module level")
-    for bad in (True, 1, "yes", "on", "true", "verified", "2026-12-23", "approved soon", None, b"2026-12-23 verified"):
+    for bad in (True, 1, "yes", "on", "true", "verified", "2026-12-23", "approved soon", None, b"2026-12-23 verified",
+                # status notes that hold a date and the word (blind review, 2026-12-23)
+                "2026-12-30 still waiting: Cloudflare has not verified the key",
+                "2027-01-02 form not approved yet", "2027-01-02 owner: Cloudflare verified? not yet",
+                "2027-01-02 owner: Cloudflare approved - pending", "2027-01-02 unverified, approved never",
+                "2027-01-02 owner: Cloudflare hasn't verified it", "2027-01-02 changes requested, verified later",
+                "2027-01-02 owner: Cloudflare unverified", "Cloudflare verified 2027-01-02"):
         if bot_auth.switch_problem(bad) is None:
             errors += fail(f"switch_problem accepted {bad!r} as the owner's dated words")
         with _wba_switch(bad):
             if bot_auth.signing_on():
                 errors += fail(f"CLOUDFLARE_VERIFIED = {bad!r} turned signing on")
-    for good in ("", _WBA_ON, "2027-01-05 owner: Cloudflare approved the form"):
+    for good in ("", _WBA_ON, "2027-01-05 owner: Cloudflare approved the form",
+                 "2027-01-05 owner: Cloudflare verified the key"):
         if bot_auth.switch_problem(good) is not None:
             errors += fail(f"switch_problem refused {good!r}: {bot_auth.switch_problem(good)}")
     seen = []
@@ -130256,6 +130264,8 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
                 body, status, extra = b"User-agent: *\nDisallow: /private\n", 200, {}
             elif self.path == "/challenge":
                 body, status, extra = b"Just a moment...", 429, {"cf-mitigated": "challenge"}
+            elif self.path == "/cf200":
+                body, status, extra = b"Just a moment...", 200, {"cf-mitigated": "challenge"}
             elif self.path == "/moved":
                 body, status, extra = b"", 302, {"Location": "/jobs"}
             else:
@@ -130289,6 +130299,8 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
         with _wba_switch(""):
             for path, want_code, want_said in (("/jobs", 0, "HTTP 200; cf-mitigated: not set; sent signed: yes"),
                                                ("/challenge", 1, "HTTP 429; cf-mitigated: challenge; sent signed: yes"),
+                                               # a challenge answered 200 is still a challenge
+                                               ("/cf200", 1, "HTTP 200; cf-mitigated: challenge; sent signed: yes"),
                                                ("/moved", 1, "HTTP 302 (a redirect, not followed)")):
                 before = len(seen)
                 code, said = run(path)
@@ -130322,9 +130334,74 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
             requests.get(base + "/after", headers=ats.UA, timeout=10)
             if any(n.lower().startswith("signature") for p, h in seen[before:] for n in h):
                 errors += fail("a crawler request after --try was signed with the owner's switch off")
+            # --try's flag is this thread's alone: while it is up, another thread's request is bare
+            bot_auth._ONE.on = True
+            try:
+                before = len(seen)
+                t = threading.Thread(target=lambda: requests.get(base + "/other", headers=ats.UA, timeout=10))
+                t.start()
+                t.join(15)
+            finally:
+                bot_auth._ONE.on = False
+            if not any(p == "/other" for p, _ in seen[before:]):
+                errors += fail("the other thread's request never arrived: the thread-local check proves nothing")
+            elif any(n.lower().startswith("signature") for p, h in seen[before:] for n in h):
+                errors += fail("--try's flag signed another thread's request: _ONE is not thread-local")
+            # it keeps the host's pace: the crawler's gate is asked for the URL it sends
+            asked, keep_gate = [], ats._host_gate
+            ats._host_gate = lambda u: (asked.append(u), keep_gate(u))[1]
+            try:
+                run("/jobs")
+            finally:
+                ats._host_gate = keep_gate
+            if base + "/jobs" not in asked:
+                errors += fail(f"--try did not keep the host's pace (ats._host_gate asked for {asked})")
+            # never a Workday host while the Mac's Workday job reads, nor where its lock cannot be asked:
+            # refused before robots.txt or the page is asked (both stubbed: nothing leaves this machine)
+            keep_reading, keep_verdict = ats.workday_job_reading, robots.verdict
+            wd_asked = []
+            robots.verdict = lambda u, *a, **kw: (wd_asked.append(u), keep_verdict(base + "/private/x"))[1]
+
+            def locked():
+                raise PermissionError("no")
+            try:
+                for reading, want in ((lambda: True, "Workday read is running"), (locked, "cannot be asked")):
+                    ats.workday_job_reading = reading
+                    out = io.StringIO()
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                        code = bot_auth.main(["--try", "https://acme.wd5.myworkdayjobs.com/en-US/careers"])
+                    if code != 1 or want not in out.getvalue() or wd_asked:
+                        errors += fail(f"--try of a Workday board while the Mac's Workday job reads (or its lock "
+                                       f"cannot be asked) was not refused first: exit {code}, "
+                                       f"{out.getvalue()!r}, robots asked {wd_asked}")
+            finally:
+                ats.workday_job_reading, robots.verdict = keep_reading, keep_verdict
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             if bot_auth.try_signed(base + "/jobs", k=None) != 2:
                 errors += fail("--try with no key did not refuse (exit 2)")
+        # THE REAL COMMAND, as CLAUDE.md gives it: run as a script the file is __main__, and ats's
+        # `import bot_auth` once loaded a second copy whose hook never saw --try's flag, so the
+        # GET went out unsigned (blind review, 2026-12-23). A throwaway key in the environment,
+        # an empty HOME, no model key, the switch as committed.
+        with tempfile.TemporaryDirectory() as home:
+            env = {n: v for n, v in os.environ.items()
+                   if n not in ("ANTHROPIC_API_KEY", "WEB_BOT_AUTH_KEY", "PYTHONPATH")}
+            env.update(HOME=home, WEB_BOT_AUTH_KEY=_wba_pem(k), PYTHONDONTWRITEBYTECODE="1")
+            before = len(seen)
+            r = subprocess.run([sys.executable, str(ROOT / "scripts" / "bot_auth.py"), "--try", base + "/jobs"],
+                               capture_output=True, text=True, timeout=120, env=env, cwd=str(ROOT))
+            got = [h for p, h in seen[before:] if p == "/jobs"]
+            if r.returncode != 0 or "sent signed: yes" not in r.stdout:
+                errors += fail(f"`python3 scripts/bot_auth.py --try URL` did not send one signed GET: exit "
+                               f"{r.returncode}, {(r.stdout + r.stderr)[-300:]!r}")
+            if len(got) != 1:
+                errors += fail(f"`bot_auth.py --try` sent {len(got)} GETs of the page, not one")
+            else:
+                why = _wba_verify(k, got[0], auth)
+                if why:
+                    errors += fail(f"`bot_auth.py --try`'s GET was not signed for its host: {why}")
+            if r.stdout.count("sig1=") or "PRIVATE" in r.stdout + r.stderr:
+                errors += fail("`bot_auth.py --try` printed a signature or the key")
     finally:
         bot_auth.use_key(keep)
         robots._rules = keep_rules

@@ -68,8 +68,9 @@ Signature-Agent, Signature-Input or Signature at all; its User-Agent, robots.txt
 and pacing are unchanged. The key, the key directory (--sign-directory) and the
 directory's expiry watchdog stay as they are: Cloudflare must still be able to
 fetch the directory to verify us. When the owner says Cloudflare approved the
-key, it is set to his dated words (a date and "verified" or "approved"; any
-other value - True, "yes" - leaves signing off and fails the self-test) and
+key, it is set to his dated words ("YYYY-MM-DD owner: Cloudflare verified ..."
+or approved, and no not/never/yet/waiting/pending; any other value - True,
+"yes", a status note - leaves signing off and fails the self-test) and
 signing returns exactly as before. Before that, `--try URL` sends ONE signed
 GET whatever the switch says, to test a signed read on purpose (CLAUDE.md, Web
 Bot Auth, has the steps).
@@ -86,6 +87,13 @@ import sys
 import threading
 import time
 import urllib.parse
+
+# RUN AS A SCRIPT (`python3 scripts/bot_auth.py --try URL`) THIS FILE IS
+# __main__, and ats.py's `import bot_auth` would load a SECOND copy whose hook
+# reads its own _ONE and never sees --try's flag: the one GET went out unsigned
+# (blind review, 2026-12-23). So the script is the module `import bot_auth` finds.
+if __name__ == "__main__":
+    sys.modules.setdefault("bot_auth", sys.modules[__name__])
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import brand  # noqa: E402  the domain lives in data/brand.json
@@ -116,7 +124,7 @@ NEVER_SIGN = ("anthropic.com", "resend.com", "github.com", "githubusercontent.co
 CLOUDFLARE_VERIFIED = ""
 
 _LOCK = threading.Lock()
-_ONE = threading.local()                 # --try: this thread's one signed GET
+_ONE = threading.local()                 # --try: this thread's one signed GET (.on, and .k its key)
 _UNSET = object()
 _KEY = _UNSET                            # the loaded key, None (off), or _UNSET (not looked yet)
 _SAID_FAILED = False                     # the signing-failed line, said once a process
@@ -249,8 +257,10 @@ def _never(host: str) -> bool:
 
 def switch_problem(value) -> str | None:
     """What is wrong with a CLOUDFLARE_VERIFIED value (None = nothing): it is
-    "" (off), or a string carrying a date (YYYY-MM-DD) and the word verified or
-    approved - the owner's dated words. True, "yes" or "on" are not."""
+    "" (off), or the owner's dated words in one form - "YYYY-MM-DD owner:
+    Cloudflare verified ..." (or approved) - with no word that takes it back
+    (not, never, yet, waiting, pending ...). True, "yes" or "on" are not, and
+    neither is a status note that happens to hold a date and "verified"."""
     import re
     if value == "" and isinstance(value, str):
         return None
@@ -260,6 +270,14 @@ def switch_problem(value) -> str | None:
         return "it carries no date (YYYY-MM-DD)"
     if not re.search(r"\b(verified|approved)\b", value, re.I):
         return "it does not say verified or approved"
+    if not re.match(r"20\d\d-[01]\d-[0-3]\d owner: Cloudflare (verified|approved)\b", value):
+        return "it does not start \"YYYY-MM-DD owner: Cloudflare verified\" (or approved)"
+    # a status note is not his word: "2026-12-30 still waiting: Cloudflare has
+    # not verified the key" names a date and "verified" and must stay off
+    m = re.search(r"\b(not|never|no|yet|waiting|awaiting|pending|unverified|unapproved|"
+                  r"rejected|refused|denied|requested)\b|n't\b", value, re.I)
+    if m:
+        return f"it says {m.group(0)!r}: a status note, not the owner's word that Cloudflare verified the key"
     return None
 
 
@@ -301,7 +319,7 @@ def sign_prepared(request) -> None:
             h.pop(name, None)
     if not should_sign(request.url, h.get("User-Agent")):
         return
-    h.update(sign_request_headers(request.url))
+    h.update(sign_request_headers(request.url, k=getattr(_ONE, "k", _UNSET)))
 
 
 def _say_failed(exc: BaseException) -> None:
@@ -458,9 +476,10 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     """ONE signed GET of `url`, whatever the switch says: the crawler's own
     User-Agent, robots.txt asked first as the crawler asks it (that request
     is signed only if the switch is on), the host's pace kept, no retry and no
-    redirect followed. Prints the status and whether cf-mitigated was set -
-    never the key or a signature header's value. 0 = a 2xx with no
-    cf-mitigated; 1 = anything else; 2 = it could not be tried."""
+    redirect followed, and never a Workday host while the Mac's own Workday
+    job reads. Prints the status and whether cf-mitigated was set - never the
+    key or a signature header's value. 0 = a 2xx with no cf-mitigated; 1 =
+    anything else; 2 = it could not be tried."""
     out = sys.stdout if out is None else out
     k = key() if k is _UNSET else k
     if k is None:
@@ -469,10 +488,25 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     import requests
     import ats                                            # the User-Agent, the pace; installs the hook
     import robots
+    # the flag goes on the module whose hook is installed (the one ats imported),
+    # never only on this file's copy: see the top of the file
+    live = sys.modules.get("bot_auth") or sys.modules[__name__]
     ua = ats.UA["User-Agent"]
     if not _crawler_request(url, ua):
         print(f"not a page the crawler signs (http(s), not an API): {url}", file=sys.stderr)
         return 2
+    if ats._gate_key(url) == "workday":
+        # never in the middle of the Mac's own Workday read (23:40, 07:10): a
+        # lock that cannot be asked is taken as a read running, as the door does
+        try:
+            busy = ats.workday_job_reading()
+        except OSError as exc:
+            busy, why = True, f"its lock cannot be asked ({type(exc).__name__})"
+        else:
+            why = "the Mac's Workday read is running"
+        if busy:
+            print(f"not tried: {why}; try again once it has finished", file=out)
+            return 1
     v = robots.verdict(url)
     if not v.ok:
         print(f"not tried: {v.why}", file=out)
@@ -482,14 +516,14 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     except Exception as exc:                              # noqa: BLE001 - a gate that says not now
         print(f"not tried: the crawler's gate held it ({type(exc).__name__})", file=out)
         return 1
-    _ONE.on = True
+    live._ONE.on, live._ONE.k = True, k
     try:
         r = requests.get(url, headers=dict(ats.UA), timeout=ats.TIMEOUT, allow_redirects=False, stream=True)
     except requests.RequestException as exc:
         print(f"no answer: {type(exc).__name__}", file=out)
         return 1
     finally:
-        _ONE.on = False
+        live._ONE.on, live._ONE.k = False, _UNSET
     try:
         signed = all(n in r.request.headers for n in HEADERS)
         mitigated = r.headers.get("cf-mitigated")

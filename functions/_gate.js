@@ -100,7 +100,9 @@ export const BOARDS_OPEN = false;
  * THE CRAWLER'S TWO (Web Bot Auth, owner 2026-12-19): its page, /crawler,
  * which its User-Agent links, and its key directory, which Cloudflare and
  * any site read with no sign-in to check a signed request is ours
- * (scripts/bot_auth.py). Both public by nature; neither names the board. */
+ * (scripts/bot_auth.py; signing PAUSED since 2026-12-23 until Cloudflare
+ * verifies the key, bot_auth.CLOUDFLARE_VERIFIED - both stay open meanwhile).
+ * Both public by nature; neither names the board. */
 export const OPEN = new Set(["/admin/api/whoami", "/admin/api/login", "/api/whoami",
   "/signin", "/signin/email", "/signin/check", "/signin/code", "/signin/link", "/signin/out", "/signin/theme",
   "/signin/google", "/signin/google/callback",

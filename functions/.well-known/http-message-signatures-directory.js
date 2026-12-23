@@ -3,7 +3,9 @@
  * GET /.well-known/http-message-signatures-directory.
  *
  * The public half of the key our crawler signs its HTTP requests with
- * (scripts/bot_auth.py), as a JWK set, so Cloudflare - and any site - can
+ * (scripts/bot_auth.py; signing PAUSED since 2026-12-23 until Cloudflare
+ * verifies the key - bot_auth.CLOUDFLARE_VERIFIED - but this stays served,
+ * as Cloudflare must read it to verify us), as a JWK set, so Cloudflare - and any site - can
  * check that a request signed with keyid=<thumbprint> is ours. Cloudflare
  * reads it when the bot is registered and asks that the answer be signed
  * itself, once per key, for @authority sledjobs.com: that signature is
