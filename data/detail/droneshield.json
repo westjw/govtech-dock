@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-20",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-20",
    "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Appoints Non-Executive Director",
    "kind": "leadership",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
    "kind": "press",

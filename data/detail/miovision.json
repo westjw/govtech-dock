@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-22",
    "headline": "Building the Future of Intelligent Mobility",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Clearing the Road Before You Roll Out: The Fire Chief\u2019s Guide to Quicker Station Exits",
    "kind": "product",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-10",
    "headline": "Accelerating Traffic Analytics: The Technical Mechanics of Edge Processing with Miovision Scout Plus",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-10",
    "headline": "Understanding Turning Movement Counts: The Vital Signs of Urban Intersections",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-04",
    "headline": "How AI and Emergency Vehicle Preemption (EVP) Data Are Transforming Safety, Speed, and Operational Insights for First Responders",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-06-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Navigating a Changing Mobility Landscape: Why Verifiable Video Traffic Data is Essential for Modern Cities",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-05-20",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Introducing Miovision\u00ae Traffic Optimization",
    "kind": "product",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-05-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Traffic Management in Smart Cities: How It Works & Why It Matters",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-04-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Eliminating Bottlenecks: How Miovision & \u201cMateo\u201d Power the \u201cFreedom to Drive\u201d Initiative",
    "kind": "press",

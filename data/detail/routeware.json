@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Our Approach to AI in 2027: Practical Tools Built With Our Customers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/routeware-ai-in-2027/"
+  },
+  {
    "date": "2026-12-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Routeware 2026 in Review, How 100 Customer Visits Shaped Our Year",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/resources/news/motive-and-routeware-partner-to-bring-ai-powered-visual-proof-of-service-to-waste-and-public-works-fleets/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Routeware Puts AI to Work in Waste and Recycling, from the Back Office to the Curb",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/resources/news/routeware-puts-ai-to-work-in-waste-and-recycling-from-the-back-office-to-the-curb/"
   }
  ],
  "profile": {

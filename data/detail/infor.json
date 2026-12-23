@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "How distributors free up working capital with AI inventory optimization",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "2027 healthcare outlook: Six priorities for health system leaders",
    "kind": "press",
@@ -37,8 +37,17 @@
    "url": "https://www.infor.com/resources/four-ways-to-lower-the-risk-of-moving-to-the-cloud"
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "AI gets to work: Four trends shaping ERP outcomes in 2027 and beyond",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/infor-aws-trends-2027"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Why technology flexibility is becoming hospitality's competitive advantage",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Growing without limits through Internal Mobility",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Moving healthcare interoperability from connection to action",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/infor-hospitality-management-solution-hms-brochure"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Your most experienced employees are your AI advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/your-most-experienced-employees-are-your-ai-advantage"
   }
  ],
  "profile": {

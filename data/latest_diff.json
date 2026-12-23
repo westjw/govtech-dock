@@ -1,76 +1,629 @@
 {
-  "date": "2026-12-22",
-  "previous": "2026-12-21",
+  "date": "2026-12-23",
+  "previous": "2026-12-22",
   "changes": [
     {
-      "company": "Kaseware",
-      "id": "kaseware",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
+      "company": "Motorola Solutions",
+      "id": "motorola-solutions",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://motoro"
     },
     {
-      "company": "Journal Technologies",
-      "id": "journal-technologies",
+      "company": "ZOLL Medical",
+      "id": "zoll-medical",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://zoll.w"
+    },
+    {
+      "company": "Conduent",
+      "id": "conduent",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Senior Sales Business Development  only"
+    },
+    {
+      "company": "Xylem",
+      "id": "xylem",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://xylem."
+    },
+    {
+      "company": "Badger Meter",
+      "id": "badger-meter",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://badger"
+    },
+    {
+      "company": "Mueller Water Products",
+      "id": "mueller-water-products",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://muelle"
+    },
+    {
+      "company": "Klir",
+      "id": "klir",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Enterprise Account Executive - US"
+    },
+    {
+      "company": "VODA.ai",
+      "id": "voda-ai",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "PayIt",
+      "id": "payit",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
+      "company": "Cubic Transportation Systems",
+      "id": "cubic-transportation-systems",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://cubic."
+    },
+    {
+      "company": "Itron",
+      "id": "itron",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://itron."
+    },
+    {
+      "company": "Eproval",
+      "id": "eproval",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "eScribe",
+      "id": "escribe",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "MSAB",
+      "id": "msab",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Veritone",
+      "id": "veritone",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://verito"
+    },
+    {
+      "company": "Boston Dynamics",
+      "id": "boston-dynamics",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://boston"
+    },
+    {
+      "company": "Sentrycs",
+      "id": "sentrycs",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Modaxo",
+      "id": "modaxo",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://modaxo"
+    },
+    {
+      "company": "TransTrack Solutions Group",
+      "id": "transtrack-solutions-group",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://modaxo"
+    },
+    {
+      "company": "Blue Voice",
+      "id": "blue-voice",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Intellicene",
+      "id": "intellicene",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://volari"
+    },
+    {
+      "company": "Mitel",
+      "id": "mitel",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://mitel."
+    },
+    {
+      "company": "Palo Alto Networks",
+      "id": "palo-alto-networks",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://paloal"
+    },
+    {
+      "company": "PeerConnect",
+      "id": "peerconnect",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Proofpoint Inc",
+      "id": "proofpoint-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://proofp"
+    },
+    {
+      "company": "Saltus Technologies",
+      "id": "saltus-technologies",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "robots.txt on saltustechnologies.com ans"
+    },
+    {
+      "company": "Thomson Reuters",
+      "id": "thomson-reuters",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://thomso"
+    },
+    {
+      "company": "Trimble",
+      "id": "trimble",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://trimbl"
+    },
+    {
+      "company": "Workday",
+      "id": "workday",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://workda"
+    },
+    {
+      "company": "Lytx",
+      "id": "lytx",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://lytx.w"
+    },
+    {
+      "company": "Valmont Industries",
+      "id": "valmont-industries",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://valmon"
+    },
+    {
+      "company": "Tvilight",
+      "id": "tvilight",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "network error: robots.txt on tvilight.co"
+    },
+    {
+      "company": "AccessE11",
+      "id": "accesse11",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on accesse11.c"
+    },
+    {
+      "company": "American Fidelity",
+      "id": "american-fidelity",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://americ"
+    },
+    {
+      "company": "DTN",
+      "id": "dtn",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://dtn.wd"
+    },
+    {
+      "company": "WPS Parking Solutions",
+      "id": "wps-parking-solutions",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: robots.txt on www.wpspark"
+    },
+    {
+      "company": "Smart Parking",
+      "id": "smart-parking",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on www.smartpa"
+    },
+    {
+      "company": "WellSky",
+      "id": "wellsky",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://wellsk"
+    },
+    {
+      "company": "Bonterra",
+      "id": "bonterra",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://bonter"
+    },
+    {
+      "company": "Qualifacts",
+      "id": "qualifacts",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://qualif"
+    },
+    {
+      "company": "Streamline Healthcare Solutions",
+      "id": "streamline-healthcare-solutions",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://stream"
+    },
+    {
+      "company": "ModivCare",
+      "id": "modivcare",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://modivc"
+    },
+    {
+      "company": "Teledyne FLIR",
+      "id": "teledyne-flir",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://flir.w"
+    },
+    {
+      "company": "Thales",
+      "id": "thales",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://thales"
+    },
+    {
+      "company": "Highland Electric Fleets",
+      "id": "highland-electric-fleets",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Vanderlande",
+      "id": "vanderlande",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://vander"
+    },
+    {
+      "company": "Embross",
+      "id": "embross",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
       "company": "GE Vernova",
       "id": "ge-vernova",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "OpusXenta",
+      "id": "opusxenta",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on byond.cloud"
+    },
+    {
+      "company": "Labrie Group",
+      "id": "labrie-group",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Wastequip",
+      "id": "wastequip",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "For The Record (FTR)",
+      "id": "for-the-record",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Adtran",
+      "id": "adtran",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://adtran"
+    },
+    {
+      "company": "Boldyn Networks",
+      "id": "boldyn-networks",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://baicom"
+    },
+    {
+      "company": "OCLC",
+      "id": "oclc",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://oclc.w"
+    },
+    {
+      "company": "Moodle US",
+      "id": "moodle-us",
       "from": "Unknown",
       "to": "Sales (non-AE)",
       "note": "sales roles, none AE"
     },
     {
-      "company": "CourtSmart",
-      "id": "courtsmart",
+      "company": "SmartWorks",
+      "id": "smartworks",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://harris"
+    },
+    {
+      "company": "Nelnet Campus Commerce",
+      "id": "nelnet-campus-commerce",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://nelnet"
+    },
+    {
+      "company": "LearnWise AI",
+      "id": "learnwise-ai",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "Aquanuity, Inc.",
+      "id": "aquanuity-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Gravyty",
+      "id": "gravyty",
+      "from": "None found",
+      "to": "Yes",
+      "note": "Enterprise Account Executive (United States)"
+    },
+    {
+      "company": "Harris",
+      "id": "harris",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://harris"
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: robots.txt on altumint.co"
+    },
+    {
+      "company": "Blackbaud",
+      "id": "blackbaud",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://blackb"
+    },
+    {
+      "company": "Cloudera",
+      "id": "cloudera",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://cloude"
+    },
+    {
+      "company": "CrowdStrike",
+      "id": "crowdstrike",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://crowds"
+    },
+    {
+      "company": "ESET LLC",
+      "id": "eset-llc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://eset.w"
+    },
+    {
+      "company": "KYRIBA",
+      "id": "kyriba",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://kyriba"
+    },
+    {
+      "company": "Lumu Technologies",
+      "id": "lumu-technologies",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Convey",
-      "id": "convey",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive (US - Remote)"
+      "company": "Pluralsight",
+      "id": "pluralsight",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://plural"
     },
     {
-      "company": "FutureFit AI",
-      "id": "futurefit-ai",
+      "company": "REPAY",
+      "id": "repay",
       "from": "Yes",
-      "to": "None found",
-      "note": ""
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://repay."
     },
     {
-      "company": "Truv",
-      "id": "truv",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Solutions Architect only"
+      "company": "SailPoint",
+      "id": "sailpoint",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://sailpo"
     },
     {
-      "company": "Omnitronics, Inc.",
-      "id": "omnitronics-inc",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
+      "company": "Tricentis",
+      "id": "tricentis",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://tricen"
     },
     {
-      "company": "Pear Suite",
-      "id": "pear-suite",
+      "company": "verato",
+      "id": "verato",
       "from": "None found",
       "to": "Sales (non-AE)",
-      "note": "Customer Success Manager only"
+      "note": "Customer Success Manager, Growth P only"
     },
     {
-      "company": "Buzz Solutions",
-      "id": "buzz-solutions",
+      "company": "Diligent (BoardDocs)",
+      "id": "diligent",
       "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Customer Success Manager (Southeas only"
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://dilige"
+    },
+    {
+      "company": "GENESYS",
+      "id": "genesys",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://genesy"
+    },
+    {
+      "company": "Sharecare",
+      "id": "sharecare",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://sharec"
+    },
+    {
+      "company": "Syniverse",
+      "id": "syniverse",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://synive"
+    },
+    {
+      "company": "Divot Assets",
+      "id": "divot-assets",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Metrc",
+      "id": "metrc",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Tecore",
+      "id": "tecore",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "BlackBerry",
+      "id": "blackberry",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://bb.wd3"
+    },
+    {
+      "company": "MRI Software",
+      "id": "mri-software",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://mrisof"
+    },
+    {
+      "company": "AVEVA Software, LLC",
+      "id": "aveva-software-llc",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://aveva."
+    },
+    {
+      "company": "ETAP",
+      "id": "etap-operation-technology",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://aveva."
+    },
+    {
+      "company": "CARTO",
+      "id": "carto",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Abre",
+      "id": "abre",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "page too small - likely JS-rendered"
+    },
+    {
+      "company": "Branching Minds",
+      "id": "branching-minds",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Seesaw",
+      "id": "seesaw",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
     }
   ]
 }

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-22",
    "headline": "A fleet manager\u2019s guide to lowering total cost of ownership.",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "How can fleet metrics improve fleet efficiency?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Landscaping fleet telematics: What to track beyond GPS.",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-16",
    "headline": "Landscaping time tracking software: How to connect crew hours, job types, and fleet activity.",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "7 strategies to lower fleet operating costs and control spend in 2027.",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Trucks idle about 30% more in winter in northern states, while fuel economy falls.",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "Diesel prices are volatile. Your fuel spend controls shouldn\u2019t be.",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "How Prashant Jaiswal built Motive Ask AI to turn fleet data into instant answers.",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Lost or stolen fleet card? What to do next \u2014 and how to prevent unauthorized purchases.",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What 1,000 fleet and operations leaders expect from 2027.",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Prevent pedestrian collisions with AI-powered Pedestrian Warning.",
    "kind": "press",

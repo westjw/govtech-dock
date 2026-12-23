@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Multi-Location Labor Cost Reporting Without the Spreadsheet Merge",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Payroll Garnishments and Child Support: Who Sends the Payment and the Paperwork",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Every Growth Problem Is a Seat Problem",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Uniform and Tool Deductions From Pay: How to Avoid a Wage Violation",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Earned Wage Access RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Expense Management RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Employee Engagement RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "LMS RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
    "kind": "press",

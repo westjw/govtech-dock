@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "AI in 2026: What changed in model capability",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "How Tanium helps you stay prepared for Microsoft security updates",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Node.js CVE-2026-143945: How a JSON.parse Flaw Can Lead to Remote Code Execution, and How Tanium Helps",
    "kind": "press",

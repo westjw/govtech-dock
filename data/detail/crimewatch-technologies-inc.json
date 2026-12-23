@@ -82,6 +82,15 @@
    "url": "https://crimewatch.net/us/pa/york/york-county-regional-pd/42156/post/ycrpd-administrative-office-holiday-hours"
   },
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Holiday Closure & Safety Reminder",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/co/montezuma/cortez-pd/178700/post/holiday-closure-safety-reminder"
+  },
+  {
    "date": "2026-12-20",
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/grinch-custody-0"
-  },
-  {
-   "date": "2026-12-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "POLICE ACTIVITY DECEMBER 19, 2026!!!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-19-2026"
   }
  ],
  "profile": {
