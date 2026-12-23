@@ -1007,7 +1007,7 @@ WHO = {
     "logos": ("nightly", "The nightly parks a guessed logo here for a look."),
     "calendar": ("scrub", "The Sunday conference scrub reads new dates."),
     "sweeps": ("scrub", "The Sunday conference scrub reads floors."),
-    "floornames": ("you", "Held by the Sunday scrub until you rule."),
+    "floornames": ("you", "Held by the Sunday scrub; nothing here lands. Seen only hides a row."),
     "unclassified": ("agent", "Needs the family agent first."),
     "leads": ("agent", "Needs a reader for each careers page first."),
     "boards": ("you", "A warm door: a person reads each one."),

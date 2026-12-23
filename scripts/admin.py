@@ -2164,6 +2164,13 @@ def q_sweeps(companies, board) -> list:
 _FLOOR_FILE = re.compile(r"^exhibitors_[A-Za-z0-9_]+\.json$")
 
 
+# What a held floor name's row says on the desk. NOT the reads trail's sentence ("held
+# for a person"), which reads, beside "a name a reader took for a person is never
+# listed here", as though the name were a person's (review, 2026-12-22).
+FLOOR_HELD_SAYS = ("Both readers agreed, but at least one was not highly confident. Only high "
+                   "lands by your rule, so it is held for you: not on the board.")
+
+
 def q_floornames(companies, board) -> list:
     """Floor names the Sunday scrub HELD because both readers agreed - a company
     (vendor, supplier or agency) or not a company - but not at high confidence
@@ -2218,7 +2225,7 @@ def q_floornames(companies, board) -> list:
             out.append({"id": rid, "name": r["name"], "conference": d.get("conference") or r.get("event") or f,
                         "event": r.get("event") or d.get("event_tag"), "file": f, "floor_url": d.get("source_url"),
                         "agreed": r.get("held"), "readers": r.get("readers"), "confidence": r.get("confidence"),
-                        "says": medium_why, "by": r.get("by"), "on": r.get("on")})
+                        "says": FLOOR_HELD_SAYS, "by": r.get("by"), "on": r.get("on")})
     out.sort(key=lambda x: (str(x["conference"]), str(x["name"]).lower()))
     return out
 

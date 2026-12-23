@@ -1315,6 +1315,11 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 outcome = "held"
             # A HOLD KEEPS ITS CODES (lost_medium reads them): never a page's words
             codes = {h["code"]: 1 for h in rep["held"] if h["event"] == tag and _CODE.match(str(h["code"]))}
+            # A MEDIUM HOLD keep_medium WILL REFUSE (its source or dates out of the
+            # allow-list) is stamped medium_refused, which lost_medium does not match:
+            # else the tag, never kept, would skip every rest and be read each week
+            if "medium" in codes and not medium_entry((merged.get(tag) or {}).get("medium"), today):
+                codes["medium_refused"] = codes.pop("medium")
             sc.stamp(tries, STAGE, _tkey(tag), today, outcome, rest_days=rest, refused=refused, digest=dg,
                      counts=(codes or {"held": 1}) if outcome == "held" else None)
         if stamps:
@@ -1342,7 +1347,9 @@ def lost_medium(tag: str, e: dict, kept: dict) -> bool:
     """A tag whose last try was HELD - for a medium rating, or with no reason recorded
     (a stamp from before the codes were kept: the 2026-12-23 run held its medium dates
     nowhere) - and which has no entry in conference_dates_medium.json. Read again on the
-    next run, never rested as an unchanged page set, so the date reaches the desk."""
+    next run, never rested as an unchanged page set, so the date reaches the desk. A
+    hold stamped medium_refused (keep_medium would refuse its entry) is not lost: it
+    rests like any other hold, never re-read every week."""
     if e.get("outcome") != "held" or tag in kept:
         return False
     codes = e.get("counts") or {}

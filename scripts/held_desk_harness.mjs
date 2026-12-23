@@ -238,7 +238,8 @@ const chips = (n, cls) => n.querySelectorAll("span.chip").filter(c => !cls || c.
 const buttonsOf = n => n.querySelectorAll("button").map(b => b.textContent);
 const sent = (log, path) => log.filter(([p]) => p === path).map(([, b]) => b);
 
-const HELD_WHY = "both readers agreed, but not at high confidence: held for a person";
+const HELD_WHY = "Both readers agreed, but at least one was not highly confident. Only high "
+  + "lands by your rule, so it is held for you: not on the board.";
 const name = (over) => Object.assign({
   id: "exhibitors_Fix_Expo_2099.json|alder permit cloud", name: "Alder Permit Cloud",
   conference: "Fix Expo", event: "Fix Expo 2099", file: "exhibitors_Fix_Expo_2099.json",
@@ -294,6 +295,9 @@ await run("not_a_company", () => floorRow(name({ name: "Member Login", agreed: "
 await run("medium", () => dateRow(date({ medium: { side: "next", dates: "October 9-12, 2099", city: "Phoenix, AZ",
   source: "https://alpha-assoc.test/summit-2099", ratings: ["high", "medium"], code: "medium", why: MEDIUM_WHY,
   on: "2099-01-04" } })));
+await run("same_city", () => dateRow(date({ city: "Phoenix, AZ", medium: { side: "next", dates: "October 9-12, 2099",
+  city: "Phoenix, AZ", source: "https://alpha-assoc.test/summit-2099", ratings: ["high", "medium"], code: "medium",
+  why: MEDIUM_WHY, on: "2099-01-04" } })));
 await run("high", () => dateRow(date()));
 await run("landed_medium", () => dateRow(date({ confidence: "medium" })));
 await run("past", () => dateRow(date({ kind: "undated", dates: null, city: null, confidence: "unannounced",

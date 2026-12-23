@@ -808,13 +808,16 @@ const INTRO = {
     + 'flight to something that is over. Three kinds, hardest first — PASSED is arithmetic '
     + 'and cannot be a false positive; NOT FOUND means their own page no longer carries the '
     + 'date we hold, which is a flag and never a change; UNDATED is an event that has not '
-    + 'announced one. Nothing here reads a date off their page: measured, every page that '
-    + 'offered one offered a different event’s. A date can only arrive from you. '
+    + 'announced one. This tab never reads a date off their page itself: measured, every page '
+    + 'that offered one to a single quick read offered a different event’s. A date lands only '
+    + 'from you, or from the Sunday scrub when two readers ground it at high confidence. '
     + 'Rows marked FOUND AT MEDIUM CONFIDENCE come first: the Sunday scrub read those dates off '
     + 'the organiser’s own page and every check passed, but a reader rated them medium, and '
     + 'only high lands by your rule, so they are held here and are not on the site. Each says '
-    + 'what was found, where, and why it is held; type it into the box if you agree. The chip '
-    + 'on every row says how sure the date already on file is: high, or medium.',
+    + 'what was found, where, and why it is held. A NEXT EDITION found that way you may type '
+    + 'into the box if you agree (the box sets the dates only, never the city). A PAST EDITION '
+    + 'found that way is the edition its floor was read at, not a next date: never type it into '
+    + 'the box. The chip on every row says how sure the date already on file is: high, or medium.',
   floornames: 'Exhibitor names on a conference floor that the Sunday scrub held for you. '
     + 'Two readers read each name blind and agreed - it is a company (a vendor, a supplier or '
     + 'a government buyer), or it is not a company (the page’s own text) - but at least one '
@@ -5725,6 +5728,18 @@ RENDER.calendar = s => {
       ? 'past edition (its floor) found: ' + m.dates
       : 'next edition found: ' + m.dates + (m.city ? ' · ' + m.city : '')));
     if (m.why) e.appendChild(el('div', 'kv', m.why));
+    /* THE BOX BELOW SETS THE NEXT EDITION'S DATES, AND ONLY THE DATES (review,
+       2026-12-22): a past edition typed there would file the edition already
+       held as the conference's date and take the tag out of the scrub for good;
+       a next edition typed there keeps the city on file. */
+    if (m.side === 'past')
+      e.appendChild(el('div', 'kv', 'This is the edition its floor was read at, not a next date. '
+        + 'Do not type it into the box below: the box sets the next edition’s date, and this one '
+        + 'would be filed as the date and never looked for again. It lands only when a later Sunday '
+        + 'scrub rates it high.'));
+    else if (m.city && m.city !== s.city)
+      e.appendChild(el('div', 'kv', 'The box below sets the dates only: the city on file stays '
+        + (s.city || 'blank') + ', not ' + m.city + '.'));
     if (m.source) {
       const ms = el('a', 'kv');
       ms.href = m.source; ms.target = '_blank'; ms.rel = 'noopener';
