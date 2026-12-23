@@ -49,6 +49,16 @@ robots._rules = lambda base, fetch=None: _ROBOTS_RULES(base, fetch or (lambda ur
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
+# THE PAGE IS DRAWN ON THIS SUITE'S CLOCK. jobcard_harness.mjs runs the page
+# under node, which reads the system clock; a run that moves Python's (the
+# SHIFT_DAYS run that finds dated fixtures early) had the page and its check
+# on different days: on a shifted 2027-01-11 the page drew TRB 2027 (Jan
+# 10-14) as "Next up" and the check called it on today (2026-12-22). How far
+# time.time() sits from the system clock, to the second, goes to every node
+# run, which moves its own Date by as much. Unshifted it is 0.
+os.environ["SELFTEST_CLOCK_SHIFT_MS"] = str(
+    1000 * round(time.time() - time.clock_gettime(time.CLOCK_REALTIME)))
+
 # THE CRAWLER'S SIGNING KEY IS THE ONE OTHER SECRET A WORKFLOW MAY NAME
 # (Web Bot Auth, owner 2026-12-19): handed to each crawling step as exactly
 # this line, it signs requests and spends nothing. The checks that hold a
@@ -101387,6 +101397,54 @@ def check_the_front_page_counts_what_its_links_open() -> int:
         errors += fail(f"with nothing on today the show floor offers {lt} under "
                        f"{le and le.group(1)[:30]!r}; next up is "
                        f"{[c['tag'] for c, _ in nxt_only][:3]}")
+    # AN EVENT ALREADY UNDER WAY: the harness draws the floor on fixed days
+    # over conferences made for them. One that began yesterday is on today
+    # whether it ends today or runs on, one that ended yesterday is gone, and
+    # the same holds across a month's turn. Held to the answer written here
+    # and to the rule above, so neither the page nor this check can drift
+    # (TRB 2027, two days in on 2027-01-11; 2026-12-22).
+    underway = {
+        "2027-01-11": (["Runs On 2027", "Since Yesterday 2027", "Tomorrow 2027"],
+                       ["Tomorrow 2027", "Later 2027"]),
+        "2027-03-01": (["Turn 2027", "March 2027"], ["March 2027"]),
+    }
+    got_days = {u.get("day"): u for u in front.get("underway") or []}
+    if set(got_days) != set(underway):
+        errors += fail(f"the harness drew the under-way floor on {sorted(got_days)}; "
+                       f"this check holds {sorted(underway)}")
+    for day, (want_all, want_later) in underway.items():
+        u = got_days.get(day)
+        if not u:
+            continue
+        d0 = dt.date.fromisoformat(day)
+        ranged = [(c, _conf_range(c.get("dates"))) for c in u["conferences"]]
+        on_d = sorted(((c, r) for c, r in ranged if r and r[0] <= d0 <= r[1]),
+                      key=lambda x: -(x[0].get("companies") or 0))
+        nx_d = sorted(((c, r) for c, r in ranged if r and r[0] > d0), key=lambda x: x[1][0])
+        if [c["tag"] for c, _ in on_d + nx_d][:3] != want_all \
+                or [c["tag"] for c, _ in nx_d][:3] != want_later:
+            errors += fail(f"on {day} this check's own rule puts "
+                           f"{[c['tag'] for c, _ in on_d + nx_d][:3]} on the floor and "
+                           f"{[c['tag'] for c, _ in nx_d][:3]} next; the case says "
+                           f"{want_all} and {want_later}")
+        for key, want in (("home", want_all), ("later", want_later)):
+            sec = re.search(r'aria-labelledby="fp-floor-h".*?</section>', u.get(key) or "", re.S)
+            sec = sec.group(0) if sec else ""
+            tags = [html.unescape(t) for t in re.findall(r'data-tag="([^"]+)"', sec)]
+            lead = re.search(r'class="fp-when">(.*?)</span>', sec, re.S)
+            lead = lead.group(1) if lead else ""
+            on_now = {t for t in want if any(c["tag"] == t for c, _ in on_d)}
+            # the list under the lead marks each of its events that is on now
+            marked = {html.unescape(t) for t, s in re.findall(
+                r'<a href="\?e=[^"]*" data-tag="([^"]+)">.*?<span>(On now · )?', sec, re.S) if s}
+            if tags != want:
+                errors += fail(f"on {day} ({key}) the show floor offers {tags}; it should be {want}")
+            elif ("On now" in lead) != (want[0] in on_now):
+                errors += fail(f"on {day} ({key}) the show floor's lead says {lead[:40]!r} "
+                               f"about {want[0]}, which is {'' if want[0] in on_now else 'not '}on")
+            elif marked != on_now - {want[0]}:
+                errors += fail(f"on {day} ({key}) the list marks {sorted(marked)} On now; "
+                               f"on now under the lead is {sorted(on_now - {want[0]})}")
     # one role new this run: it leads, older roles top up one company each,
     # and the section is not called new
     few = front.get("few") or {}

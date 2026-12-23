@@ -16,6 +16,30 @@
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
+/* THE CLOCK THE TEST READS. selftest.py decides what is on today with
+   Python's clock and this draws the page with node's; a run that moved
+   Python's clock (SHIFT_DAYS, which finds dated fixtures before the calendar
+   does) left node's where it was, so on a shifted 2027-01-11 the page drew
+   TRB 2027 (Jan 10-14) as "Next up" while the test held it to "On now"
+   (2026-12-22). selftest passes how far its clock sits from the system's in
+   SELFTEST_CLOCK_SHIFT_MS, and every Date here and in the page reads that
+   clock. pinDay() moves it to one fixed day, for the cases today cannot show. */
+const RealDate = globalThis.Date;   // "Date" below is this file's own
+let clockShift = Number(process.env.SELFTEST_CLOCK_SHIFT_MS || 0) || 0;
+const clockNow = () => RealDate.now() + clockShift;
+const Date = new Proxy(RealDate, {
+  construct: (T, a, nt) => Reflect.construct(T, a.length ? a : [clockNow()], nt),
+  apply: () => new RealDate(clockNow()).toString(),
+  get: (T, k, r) => (k === "now" ? clockNow : Reflect.get(T, k, r)),
+});
+/* local noon of `iso`, so the day is that day in every zone the suite runs in;
+   returns the undo */
+const pinDay = (iso) => {
+  const keep = clockShift;
+  clockShift = new RealDate(`${iso}T12:00:00`).getTime() - RealDate.now();
+  return () => { clockShift = keep; };
+};
+
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const scripts = [...html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)]
   .filter(m => !/\bsrc=/.test(m[1] || "") && !/type=["']?application\/(ld\+)?json/.test(m[1] || ""))
@@ -359,6 +383,32 @@ try {
   front.later = variant(`const conferences = (__real.conferences || []).filter((r) => !isNow(r.dates));
     D = Object.assign({}, __real, { conferences }); LAST_VISIT = ""; home();
     return { tags: conferences.map((r) => r.tag) };`);
+  /* AN EVENT ALREADY UNDER WAY, on fixed days over conferences made for
+     them, so the day after an opening (and the day after one across a
+     month's turn) is checked whatever the calendar says. The real board met
+     it first on 2027-01-11, TRB 2027 being two days in (2026-12-22). */
+  const UNDERWAY = {
+    "2027-01-11": [
+      { tag: "Over Yesterday 2027", name: "Over Yesterday", dates: "January 8-10, 2027", companies: 500 },
+      { tag: "Since Yesterday 2027", name: "Since Yesterday", dates: "January 10-11, 2027", companies: 40 },
+      { tag: "Runs On 2027", name: "Runs On", dates: "January 10-14, 2027", companies: 90 },
+      { tag: "Later 2027", name: "Later", dates: "February 2-4, 2027", companies: 900 },
+      { tag: "Tomorrow 2027", name: "Tomorrow", dates: "January 12, 2027", companies: 700 }],
+    "2027-03-01": [
+      { tag: "Turn 2027", name: "Turn", dates: "February 28 - March 1, 2027", companies: 10 },
+      { tag: "February 2027", name: "February", dates: "February 26-28, 2027", companies: 300 },
+      { tag: "March 2027", name: "March", dates: "March 2-3, 2027", companies: 30 }],
+  };
+  front.underway = Object.entries(UNDERWAY).map(([day, conferences]) => {
+    const undo = pinDay(day);
+    try {
+      const all = variant(`D = Object.assign({}, __real, { conferences: ${JSON.stringify(conferences)} });
+        LAST_VISIT = ""; home();`);
+      const later = variant(`D = Object.assign({}, __real, { conferences:
+          ${JSON.stringify(conferences)}.filter((r) => !isNow(r.dates)) }); LAST_VISIT = ""; home();`);
+      return { day, conferences, home: all.home, later: later.home };
+    } finally { undo(); }
+  });
   front.unread = variant(`const top = __real.organizations.filter((o) => (o.open_roles || 0) > 0 && boardState(o) === "read")
       .sort((a, b) => b.open_roles - a.open_roles)[0];
     if (!top) return null;
