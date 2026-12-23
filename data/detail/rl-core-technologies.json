@@ -36,5 +36,46 @@
    "kind_rule": null,
    "url": "https://rlcore.ai/blogs/The-LLM-revolution-is-a-Computer-Science-revolution"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "RL Core Technologies sells RLTune, a reinforcement learning engine that continuously optimizes industrial process control in real time. The software learns directly from live plant data rather than requiring process models or digital twins, and writes optimized setpoints into existing control systems. It is built to integrate with SCADA, DCS and PLC systems already installed at a site, operating within operator-defined guardrails rather than replacing existing control infrastructure.",
+   "Applications named on the product page include chemical dosing and aeration optimization, battery charge and discharge optimization, reactor and distillation control, and yield and consistency optimization in food and beverage. The homepage lists industries it serves as industrial water, chemicals, oil and gas, water and wastewater, energy and microgrids, mining and minerals, data centers and process industries. Case studies describe deployments optimizing scrubber chemical dosing at a wastewater plant and coagulant dosing and backwashing at a drinking water plant."
+  ],
+  "quote": {
+   "text": "RLTune integrates with your existing control systems, learns from operational data and delivers optimized setpoints in real time.",
+   "url": "https://rlcore.ai"
+  },
+  "sources": [
+   {
+    "url": "https://rlcore.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://rlcore.ai/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://rlcore.ai/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://rlcore.ai/customers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://rlcore.ai",
+    "https://rlcore.ai/product"
+   ],
+   [
+    "https://rlcore.ai/product",
+    "https://rlcore.ai",
+    "https://rlcore.ai/customers"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
 }

@@ -1466,5 +1466,111 @@
   "why": "maker of physical visual timers sold to schools and homes (timetimer.com: 'Visual Timers For Time Management'), apps beside them; a hardware product, not a government tech vendor",
   "by": "agent:conf-scrub-2026-12-15",
   "on": "2026-12-15"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Champions Before and After School Programs",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "medium",
+  "readers": "supplier|supplier",
+  "held": "supplier",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Franklin Institute",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "medium",
+  "readers": "supplier|supplier",
+  "held": "supplier",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "LearnWell",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "low",
+  "readers": "vendor|vendor",
+  "held": "vendor",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "LightningSPED",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "low",
+  "readers": "vendor|vendor",
+  "held": "vendor",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Ro Health",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "medium",
+  "readers": "supplier|supplier",
+  "held": "supplier",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "SpanNova",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "the name and the words given with it cannot tell",
+  "confidence": "low",
+  "readers": "unsure|unsure",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Tech.E",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "medium",
+  "readers": "not_a_company|not_a_company",
+  "held": "not_a_company",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Tech.F",
+  "event": "CEC Convention 2027",
+  "verdict": "unsure",
+  "why": "both readers agreed, but not at high confidence: held for a person",
+  "confidence": "medium",
+  "readers": "not_a_company|not_a_company",
+  "held": "not_a_company",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Tobii Dynavox",
+  "event": "CEC Convention 2027",
+  "verdict": "vendor",
+  "why": "sells a technology product to government",
+  "confidence": "high",
+  "readers": "vendor|vendor",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
  }
 ]

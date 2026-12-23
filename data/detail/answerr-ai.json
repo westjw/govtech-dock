@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Best AI Fluency Assessment Tools for Employees (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-fluency-assessment-tools"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AI Maturity Assessment: 5 Levels and How to Score Your Organization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-maturity-assessment"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Skill Proficiency Levels: 5-Level Scale, Examples and Template",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/skill-proficiency-levels"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AI Assessment Tools: 6 Types for Hiring and Workforce (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-assessment-tools"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Measure AI Training Effectiveness: 5-Step Test Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-measure-ai-training-effectiveness"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AI Skills Gap Analysis Tools: 5 Platforms Compared for L&D",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-gap-analysis-tools"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AI Fluency Assessment vs Prompt Engineering Test: Which to Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-fluency-assessment-vs-prompt-engineering-test"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-training-for-employees"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Skills Mapping: Free Template, Example and 6 Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/skills-mapping"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Talent Assessment: Types, Tools and a 6-Step Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/talent-assessment"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Technical Skills Assessment: Types, Examples and How to Run One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/technical-skills-assessment"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Adverse Impact in Hiring: Definition, Four-Fifths Rule and Example",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/adverse-impact-in-hiring"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Answerr vs Vervoe (2026): AI skills assessment compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-vervoe-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Answerr vs Canditech (2026): AI skills assessment compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-canditech-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Answerr vs Workera (2026): AI skills assessment compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/answerr-vs-workera-ai-skills-assessment"
   }
  ],
  "profile": {

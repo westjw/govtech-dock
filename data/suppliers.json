@@ -94832,7 +94832,7 @@
   "year_founded": null,
   "sector": "K-12 Schools",
   "category": "Suppliers & Services",
-  "description": "Education services for hospitalized students - exhibited at NatCon 2026",
+  "description": "Education services for hospitalized students - exhibited at NatCon 2026, CEC Convention 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -94843,7 +94843,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NatCon 2026"
+  "source": "conference sweep: NatCon 2026; CEC Convention 2027"
  },
  {
   "id": "locumtenens-com",
@@ -145313,7 +145313,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NSBA 2026",
+  "description": "exhibited at NSBA 2026, CEC Convention 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -145324,7 +145324,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NSBA 2026"
+  "source": "conference sweep: NSBA 2026; CEC Convention 2027"
  },
  {
   "id": "chartwells-k12",
@@ -147543,7 +147543,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "association-of-state-floodplain-managers",
@@ -147563,7 +147564,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "b-f-construction-code-services-inc",
@@ -147583,7 +147585,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "big-dog-promo-inc",
@@ -147603,7 +147606,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "bonded-lightning-protection-systems",
@@ -147623,7 +147627,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "building-fire-code-academy",
@@ -147643,7 +147648,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "cast-iron-soil-pipe-institute",
@@ -147663,7 +147669,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "centrotherm-eco-systems",
@@ -147683,7 +147690,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "copperweld",
@@ -147703,7 +147711,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "denlar-fire-protection",
@@ -147723,7 +147732,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "e-plan-exam",
@@ -147743,7 +147753,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "ecs-limited",
@@ -147763,7 +147774,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "fire-safety-consultants-inc",
@@ -147783,7 +147795,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "firestop-contractors-international-association-fcia",
@@ -147803,7 +147816,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "gastite",
@@ -147823,7 +147837,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "global-fireproof-solutions",
@@ -147843,7 +147858,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "hoover-treated-wood-products",
@@ -147863,7 +147879,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "insulclip",
@@ -147883,7 +147900,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "international-association-of-electrical-inspectors",
@@ -147903,7 +147921,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "international-code-council",
@@ -147923,7 +147942,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "international-firestop-council",
@@ -147943,7 +147963,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "intertek",
@@ -147963,7 +147984,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "ipex-usa-llc",
@@ -147983,7 +148005,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "iplantables",
@@ -148003,7 +148026,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "jhw-plan-review-services-llc",
@@ -148023,7 +148047,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "lakeside-consultants",
@@ -148043,7 +148068,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "lightning-protection-institute",
@@ -148063,7 +148089,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "lintellift",
@@ -148083,7 +148110,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "lowe-s-home-centers-llc",
@@ -148103,7 +148131,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "maxitrol",
@@ -148123,7 +148152,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "municipal-inspection-partners",
@@ -148143,7 +148173,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "national-fire-sprinkler-association",
@@ -148163,7 +148194,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "national-gypsum-company",
@@ -148183,7 +148215,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "national-lightning-protection",
@@ -148203,7 +148236,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "national-ready-mixed-concrete-association",
@@ -148223,7 +148257,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "omega-flex-inc",
@@ -148243,7 +148278,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "pfs-teco-an-nfpa-global-solutions-company",
@@ -148263,7 +148299,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "pin-foundations-inc",
@@ -148283,7 +148320,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "resnet",
@@ -148303,7 +148341,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "schluter-systems",
@@ -148323,7 +148362,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "shums-coda-associates-inc",
@@ -148343,7 +148383,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "simpson-strong-tie",
@@ -148363,7 +148404,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "spri-inc",
@@ -148383,7 +148425,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "structural-building-components-association-sbca",
@@ -148403,7 +148446,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "tenmat-inc",
@@ -148423,7 +148467,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "tennessee-building-officials-association",
@@ -148443,7 +148488,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "true-north-compliance-services-inc",
@@ -148463,7 +148509,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "united-lightning-protection-association-ulpa",
@@ -148483,7 +148530,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "verisk-analytics-inc",
@@ -148503,7 +148551,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "visionary-integration-professionals-llc",
@@ -148523,7 +148572,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "wiced-women-in-code-enforcement-and-development",
@@ -148543,7 +148593,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "women-leaders-in-code-enforcement",
@@ -148563,7 +148614,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: ICC 2026"
  },
  {
   "id": "4m-building-solutions",
@@ -197162,7 +197214,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "taese",
@@ -197182,7 +197235,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "time-timer-llc",
@@ -197202,7 +197256,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "azavar-localgov",
@@ -197222,7 +197277,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GFOA 2026"
  },
  {
   "id": "csg",
@@ -197242,7 +197298,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GFOA 2026"
  },
  {
   "id": "fluxx-labs",
@@ -197262,7 +197319,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: GFOA 2026"
  },
  {
   "id": "adaptive-security",
@@ -197825,7 +197883,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "bct-design-group",
@@ -197845,7 +197904,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "fahey-schultz-burzych-rhodes",
@@ -197865,7 +197925,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "houseal-lavigne-associates",
@@ -197885,7 +197946,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "innes-land-strategies-group",
@@ -197905,7 +197967,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "international-sign-association",
@@ -197925,7 +197988,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "michigan-economic-development-corporation",
@@ -197946,7 +198010,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "reader: Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903)."
+  "not_a_supplier": "reader: Michigan's state economic development body (runs Redevelopment Ready Communities and grants); a public body that does not sell (booth 903).",
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "national-trust-for-historic-preservation",
@@ -197966,7 +198031,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "navfac",
@@ -197987,7 +198053,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "reader: Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422."
+  "not_a_supplier": "reader: Naval Facilities Engineering Systems Command, a US Navy (federal) command that buys; booth 422.",
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "reconnecting-communities-institute-rci",
@@ -198007,7 +198074,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "routledge",
@@ -198027,7 +198095,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "spicer-group-inc",
@@ -198047,7 +198116,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "toyota-mobility-foundation",
@@ -198067,7 +198137,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "university-of-florida-department-of-urban-and-regional-planning",
@@ -198087,7 +198158,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "yuasa-international",
@@ -198107,7 +198179,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: APA Planning 2026"
  },
  {
   "id": "columbia-so-university",

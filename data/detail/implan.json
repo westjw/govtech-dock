@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "The $11 Billion No-Show: Economic Impacts on Five States Due to Declining International Tourism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://implan.com/resources/blog/declining-international-tourism/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "card-date",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://implan.com/resources/blog/rising-childcare-costs/"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "U.S.-Canada Tariffs: When One State Gets Hit, Who Pays for It Everywhere Else?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://implan.com/resources/blog/us-canada-tariffs-forward-linkages-mrio/"
   }
  ],
  "profile": {

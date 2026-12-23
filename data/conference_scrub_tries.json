@@ -1,0 +1,447 @@
+{
+ "cards": {
+  "card:advan": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:ai-infrasolutios": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:airspace link": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:alocal solutions": {
+   "outcome": "thin",
+   "refused": [
+    {
+     "host": "alocal.ai",
+     "status": "thin"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:avalara": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:avela": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:bright harbor": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:canopy mapping co": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:cims cemetery": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:civicserve": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.civicserve.com",
+     "status": "robots"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:clariti & civcheck": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:cloudoffix": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:cloudwick technologies inc": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:dealroom.co": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:ecointeractive by sovra": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:euclidhl": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:findem": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:futurity it, inc": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:geo jobe": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:harm, inc": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:ivix": {
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:kruvex": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:link electronics": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:mcci innovations": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:open rewards": {
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:permitsight": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:revelio labs": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:rollie": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:sitehunt": {
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:situshawk": {
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "card:smarsh": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:sourcelink": {
+   "outcome": "unread",
+   "refused": [
+    {
+     "host": "www.joinsourcelink.com",
+     "status": "network"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "card:televic": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:tobii dynavox": {
+   "outcome": "no_website",
+   "tried": "2026-12-22"
+  },
+  "card:vibemap": {
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  }
+ },
+ "dates": {
+  "AACE 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "www.aace1.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "APA Arizona Chapter 2026": {
+   "digest": "347e0f2f84a34d6d",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Arkansas Chapter 2026": {
+   "digest": "45697a2f63990e14",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Colorado Chapter 2026": {
+   "digest": "fa44d89793578d12",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Louisiana Chapter 2026": {
+   "digest": "224ec08b666654af",
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "APA NYM 2026": {
+   "digest": "c2fd75021129cc73",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Nebraska Chapter 2026": {
+   "digest": "4bd5888740cc6f6a",
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "APA Nevada Chapter 2026": {
+   "digest": "07318d4926ceb004",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Oklahoma Chapter 2026": {
+   "digest": "e11c7bf4556b9242",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA Quad State Conference 2026": {
+   "digest": "6298a8dace604798",
+   "outcome": "held",
+   "tried": "2026-12-22"
+  },
+  "APA Tennessee Chapter 2026": {
+   "digest": "e6adf75e038ef581",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "APA West Virginia Chapter 2026": {
+   "digest": "0403fa711f14fd34",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "American Planning Association Ohio Chapter 2026": {
+   "digest": "4b7383d1321e97f3",
+   "outcome": "landed",
+   "tried": "2026-12-22"
+  },
+  "Georgia Planning Association 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "georgiaplanning.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "Joint Montana & Idaho Chapter Conference 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "mtplanners.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  }
+ },
+ "facts": {
+  "APHSA 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "aphsa.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "APTA 2026": {
+   "digest": "8dc466753d27e24c",
+   "outcome": "held",
+   "refused": [
+    {
+     "host": "apta.com",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "CoSN 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "cosn.org",
+     "status": "http_403"
+    },
+    {
+     "host": "cosn2026.eventscribe.net",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "EDUCAUSE 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "events.educause.edu",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "GMIS International 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "gmis.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "IAEM 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "iaemconference.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NACCHO 360 2026": {
+   "digest": "637c5448f5a37240",
+   "outcome": "nothing",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NACM 2026": {
+   "digest": "5e3758e75e4ebe8b",
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NACUBO 2026": {
+   "digest": "50b40f4076266b32",
+   "outcome": "held",
+   "refused": [
+    {
+     "host": "nacubo.org",
+     "status": "robots"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NACo 2026": {
+   "digest": "baeed811a1c08704",
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NAHRO 2026": {
+   "digest": "6de9fdfb3c40024e",
+   "outcome": "nothing",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NAPT Summit 2026": {
+   "digest": "0647007820084089",
+   "outcome": "nothing",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NASCIO 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "nascio.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NASPO 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "naspo.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NASWA 2025": {
+   "digest": "056a4d805171c1fe",
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NCSEA 2026": {
+   "digest": "28dd6bb4ba5d9ae5",
+   "outcome": "nothing",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NCSEA Policy Forum 2027": {
+   "digest": "f5ede8edbf3b5dc0",
+   "outcome": "nothing",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "NIGP 2026": {
+   "digest": "c81bf7aa5ca461e0",
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "PSHRA 2026": {
+   "digest": "1ca6cac4438e20c0",
+   "outcome": "held",
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  },
+  "PWX 2026": {
+   "outcome": "refused",
+   "refused": [
+    {
+     "host": "apwa.org",
+     "status": "http_403"
+    }
+   ],
+   "rest_until": "2027-01-19",
+   "tried": "2026-12-22"
+  }
+ },
+ "floors": {},
+ "last_run": {
+  "dry_run": false,
+  "on": "2026-12-22"
+ },
+ "note": "The weekly conference scrub's own bookkeeping (scripts/scrub_common.py): which conference or company each stage tried, when, with what outcome, which hosts refused our crawler, and until when it rests. Never page text, never a person's name."
+}

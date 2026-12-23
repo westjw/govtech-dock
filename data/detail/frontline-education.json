@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "When an Internal Hire Creates Another Vacancy: How K-12 HR Teams Can Prepare Sooner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.frontlineeducation.com/blog/teacher-hiring-process-internal-hire-vacancies/"
+  },
+  {
    "date": "2026-12-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Payroll Runs on a Schedule. Funding Changes Don\u2019t.",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "School SLPs Spend Over 5 Hours a Week on Paperwork. Here\u2019s Where AI Can Help.",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "The Real Cost of Slow IEP Translation",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How Rockwall ISD Raised Its Substitute Fill Rate Without Adding Budget",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Early Warning Indicators Can Flag At-Risk Students Quickly. Why Does Support Take Weeks?",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "5 Substitute Staffing Tips from Gwinnett County Public Schools for Stronger Fill Rates",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.frontlineeducation.com/blog/why-k-12-ap-teams-cant-catch-up-on-invoices/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "The Sub Shortage Got Better. So Why Doesn\u2019t It Feel Like It?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.frontlineeducation.com/blog/substitute-teacher-shortage-absence-coordination/"
   }
  ],
  "profile": {

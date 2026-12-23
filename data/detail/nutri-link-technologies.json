@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Seven years in Maine, three in Idaho: free and reduced at state level",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "The CurbSmart staff app holds a 4.9-star rating on the App Store",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Ten states ran Summer EBT applications on Nutri-Link",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-07-28",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Gwinnett County Public Schools names Nutri-Link an Above & Beyond Vendor",
    "kind": "leadership",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-07-20",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Our 2026 conference season: Jekyll Island, Grapevine and Charlotte",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2025-02-05",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Summer EBT deep dive: strategies for a strong application",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2024-11-12",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Food vendors are growing in the K-12 market with MyMealOrder",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2024-09-05",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Nutri-Link signs the TEC Student Data Privacy Alliance agreement",
    "kind": "contract",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2023-05-15",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "CurbSmart adds before and after school care, with billing through OnlineSchoolFees",
    "kind": "press",

@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.necsws.com/news/healthcare/international-neuromodulation-registry/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "NEC Software Solutions provides software and digital services to public service organisations, working with UK governments and agencies to design and deliver critical services at scale. Its offerings span local government, housing, healthcare and public safety, including geospatial intelligence and service design tools that help housing providers and protect residents. In healthcare, the company supplies screening platforms such as OptoMize, used by an NHS trust to manage diabetic eye screening appointments and reduce missed appointments.",
+   "The company also sells spend analytics and benchmarking tools through NEC AdviseInc, used by NHS Wales to support procurement decision-making."
+  ],
+  "quote": {
+   "text": "Working with UK governments and agencies, we combine software, cloud and service expertise to design and deliver critical services at scale.",
+   "url": "https://www.necsws.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.necsws.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.necsws.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.necsws.com/case-studies/healthcare/screening/optomize-booking-portal-nhs-east-cheshire/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.necsws.com/case-studies/healthcare/healthcare/unlocking-a-new-approach-to-value-based-procurement/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.necsws.com",
+    "https://www.necsws.com/case-studies/healthcare/screening/optomize-booking-portal-nhs-east-cheshire/"
+   ],
+   [
+    "https://www.necsws.com/case-studies/healthcare/healthcare/unlocking-a-new-approach-to-value-based-procurement/"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
 }

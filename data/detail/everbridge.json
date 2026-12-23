@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Incident management takes a giant leap with next-gen ServiceNow integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/xmatters-servicenow/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "What is DevOps observability and why is it critical for modern organizations?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/devops-observability-and-monitoring/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AIOps for DevOps: Enhancing collaboration and efficiency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/aiops-for-devops/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/metrics-that-matter-turning-business-continuity-data-into-c-suite-decisions/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Building resilience with crisis exercises and drills",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/building-resilience-with-crisis-exercises-and-drills/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "What is a PSIM platform, and how does it integrate access control and video surveillance systems?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/what-is-a-psim-platform-and-how-does-it-integrate-access-control-and-video-surveillance-systems/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "The security gap most mid-size companies don\u2019t see coming",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/the-security-gap-most-mid-size-companies-dont-see-coming/"
   }
  ],
  "profile": {

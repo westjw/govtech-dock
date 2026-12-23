@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-05-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "GovHost launches Cloud Mobile App to deliver real\u2011time field awareness for public safety teams",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2025-11-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "GovHost Acquires True North Software to Expand Public Safety Technology Portfolio",
    "kind": "funding",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "og:published",
+   "first_seen": "2026-12-22",
+   "headline": "Differentiated instruction in preschool: Supporting learners with diverse developmental needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everway.com/blog/differentiated-instruction-in-preschool/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "og:published",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everway.com/blog/kindergarten-transition-special-education/"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "Q&A: How Julius Baer is building confidence around neurodiversity at work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everway.com/blog/how-julius-baer-is-building-confidence-around-neurodiversity-at-work/"
   }
  ],
  "profile": {

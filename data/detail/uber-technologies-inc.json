@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Uber operates multisided platforms that match riders with independent drivers and connect people with other transportation options. The company also connects consumers with restaurants, grocers, and other merchants for delivery, and links shippers with carriers in freight.",
+   "Uber Eats offers food, grocery, and retail delivery to consumers ordering through the app or website. Uber Health provides healthcare organizations a dashboard to schedule rides for patients and caregivers, while Uber Freight matches carriers with shippers. Uber for Business gives organizations a dashboard to manage employee travel, meal programs, and ground transportation needs."
+  ],
+  "quote": {
+   "text": "Uber is committed to helping cities around the world make public transportation more accessible, equitable, and efficient.",
+   "url": "https://www.uber.com/us/en/about/uber-offerings/"
+  },
+  "sources": [
+   {
+    "url": "https://www.uber.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.uber.com/us/en/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.uber.com/us/en/about/uber-offerings/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.uber.com/us/en/about/how-does-uber-work/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.uber.com/us/en/about/uber-offerings/"
+   ],
+   [
+    "https://www.uber.com/us/en/about/uber-offerings/",
+    "https://www.uber.com/"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

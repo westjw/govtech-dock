@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Your Body Camera Line Is Discontinued. The Questions To Ask Before You Sign The Migration.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/body-camera-discontinued-questions-to-ask"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/are-police-dash-cameras-always-on"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Your Body Camera Vendor Evaluation, in 30 Days: From Shortlist to Council Decision",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/body-camera-vendor-evaluation"
   }
  ],
  "profile": {

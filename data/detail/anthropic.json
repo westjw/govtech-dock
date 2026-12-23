@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Piloting a speed limit on AI self-improvement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/policy"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Piloting a speed limit on AI self-improvement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
@@ -38,15 +56,6 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Policy principles for embedding independent evaluators in frontier AI companies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/policy"
-  },
-  {
-   "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Joint statement on transition to post-quantum cryptography",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Anthropic announces closing of initial public offering, including full exercise of underwriters\u2019 option to purchase additional shares, and closing of concurrent private placement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/ipo-close"
   }
  ],
  "profile": {

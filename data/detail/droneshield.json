@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Intelic and partners demonstrate breakthrough in mobile defence interoperability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.droneshield.com/media/news/intelic-and-partners-demonstrate-breakthrough-in-mobile-defence-interoperability"
+  },
+  {
    "date": "2026-12-20",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-20",
    "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
    "kind": "product",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Appoints Non-Executive Director",
    "kind": "leadership",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.droneshield.com/blog/ports-present-a-uniquely-rich-target-for-unauthorized-drones"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Counter Strikedrone Challenge: nog 3 systemen in de strijd",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.droneshield.com/media/news/jiatf-401-advances-domestic-shield-with-counter-uas-contract-awards-f8g6e"
   }
  ],
  "profile": {

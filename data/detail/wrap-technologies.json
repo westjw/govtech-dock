@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Wrap Technologies sells the BolaWrap 150, a belt-carried remote restraint tool intended to give officers an option before escalation to force. The device deploys a tether to encumber a person from a distance of roughly ten to twenty-five feet, relying on restraint rather than pain compliance. It uses a tether instead of electrical shock, strikes, or chemical irritants to help officers gain control when verbal communication alone is not enough.",
+   "Alongside the device, the company offers training and certification support, including WRAP Tactics for digital learning and certification management. It also offers WRAP Reality, an immersive virtual reality training platform for de-escalation and use-of-force decision-making."
+  ],
+  "quote": {
+   "text": "Advantage from a distance.",
+   "url": "https://www.wrap.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.wrap.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrap.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrap.com/products/bolawrap-150",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrap.com/products/wrap-reality",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wrap.com/products/bolawrap-150",
+    "https://www.wrap.com/"
+   ],
+   [
+    "https://www.wrap.com/",
+    "https://www.wrap.com/products/wrap-reality"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

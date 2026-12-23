@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Zagaran builds custom software including web apps, mobile apps, data pipelines, and cloud infrastructure for clients with mission-critical needs. Its work spans building web apps for consumers and the public as well as private internal tools for teams to automate processes. Case studies include a statewide housing portal replacing paper applications, a rental voucher program expansion, and vacancy and waiver management for a state housing agency.",
+   "The company was founded in 2013 by four friends from Harvard and began with academic research projects before expanding its client base. It describes its client base as having grown beyond Boston startups to include governments, academia, and Fortune 500 companies."
+  ],
+  "quote": {
+   "text": "If you can dream it, we can build it.",
+   "url": "https://zagaran.com/"
+  },
+  "sources": [
+   {
+    "url": "https://zagaran.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zagaran.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zagaran.com/"
+   ],
+   [
+    "https://zagaran.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

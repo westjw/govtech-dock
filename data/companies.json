@@ -304291,5 +304291,29 @@
       "ruled_by": "agent:writeup-retry-2026-12-11",
       "ruled_on": "2026-12-11"
     }
+  },
+  {
+    "id": "vibemap",
+    "name": "Vibemap",
+    "website": "https://vibemap.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Parks & Rec",
+    "category": "Destination Marketing & Tourism",
+    "description": "Platform with maps, event calendars, business listings, and digital passports for destination marketing organizations and business districts - exhibited at IEDC 2026",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: IEDC 2026",
+    "researched": true
   }
 ]

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "UniteGPS offers a Driver App built for Crosswalk K-12 routes, providing turn-by-turn voice directions and the next stop's arrival time. The app plans routes that fit school vehicles, avoiding low bridges and weight limits for buses and vans, and paces driving to each state's legal speed limits. Drivers sign in to accounts created by their district, and routes continue to work without cell signal since maps download automatically on first sign-in.",
+   "Each stop is announced by voice with its side of the street and marked served automatically, and drivers can skip a stop and add it back during a run. If a vehicle goes off route, the app recalculates a new route back to the remaining stops ahead rather than to a stop already passed. The product is used by school districts to build and run routes, track ridership, and respond to parent questions about whether a bus stopped."
+  ],
+  "quote": {
+   "text": "Great student transportation starts with great leaders. We build both.",
+   "url": "https://unitegps.com"
+  },
+  "sources": [
+   {
+    "url": "https://unitegps.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://unitegps.com"
+   ],
+   [
+    "https://unitegps.com"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

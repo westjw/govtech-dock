@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2025-05-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "The latest on Orbis Maps: Zooming in on the largest map database in the world",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tomtom.com/newsroom/blog/orbis-maps-the-largest-map-database-in-the-world"
+  },
+  {
+   "date": "2025-03-05",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "Making maps at scale with AI and machine learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tomtom.com/newsroom/blog/making-maps-at-scale-with-ai"
+  },
+  {
    "date": "2025-02-28",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -8,6 +26,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tomtom.com/newsroom/news/tomtom-joins-eu-ai-initiative"
+  },
+  {
+   "date": "2025-02-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "TomTom joins EU AI Champions Initiative to accelerate AI development in Europe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tomtom.com/newsroom/blog/tomtom-joins-eu-ai-initiative"
+  },
+  {
+   "date": "2025-02-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "Mapping road risks: How AI and data are revolutionizing traffic safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tomtom.com/newsroom/blog/how-ai-and-data-are-revolutionizing-traffic-safety"
   }
  ],
  "profile": {

@@ -64,7 +64,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - 2026 and 2027 Legislative Conference pages carry schedule and registration only (a Federal Agency Expo, no vendor or sponsor list). naco.org/page/corporate-prog | directory read 2026-10-16: not_found - Read 2026 (Feb 21-24) and 2027 Legislative Conference pages: schedule, housing, FAQ, Federal Agency Expo only; no sponsor or exhibitor section. Only NACo Annual",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "not_found_yet",
    "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.naco.org/event/2026-naco-annual-conference-exposition graded menu; https://www.naco.org/page/events"
   },
@@ -109,7 +109,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - Meetings page lists the 95th Winter Meeting (Jan 20-22, 2027) with no page. Sponsorship page sells 2026 Annual Meeting tiers and names no sponsor; 94th winter a | directory read 2026-10-16: not_found - Meetings page lists 95th Winter (Jan 2027) with no page; 95th-winter-meeting URL 404; 94th Annual and 94th Winter URLs redirect to attending-mayors lists; 90th ",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "not_found_yet",
    "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.usmayors.org/meetings/sponsorship-opportunities/ reads as the site's own pages"
   },
@@ -149,7 +149,7 @@
    "city": "Washington, DC",
    "discovery_notes": "directory read 2026-10-14: a list was seen at https://www.nga.org/about/ngapartners/ but refused - NGA meetings have no exhibitors; the page is the programme-wide partner list | directory read 2026-10-16: not_found - Read NGA meetings page and the 2026 Summer (Oklahoma City) and 2026 Winter meeting pages: press releases and session videos, no exhibitors or event sponsors. Go",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nga.org/about/meetings/"
   },
@@ -331,7 +331,7 @@
    "exhibitor_url_candidate": "https://www.nass.org/events/nass-2026-summer-conference",
    "exhibitor_url_candidate_note": "image: custom HTML; Summer 2026 'Event Sponsors' block (Gold to Fairburn Agate, In-Kind) is mostly logos: 20 logo links to company domains (bdo, gocivix, micros (read 2026-10-14)",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nass.org/events"
   },
@@ -352,7 +352,7 @@
    "dates_confidence": "high",
    "discovery_notes": "directory read 2026-10-14: not_found - Conference pages (Feb and Jul 2026) list speakers only. /corporate-affiliates names 31 '2026 NASED Corporate Affiliates' (Gold/Silver/Bronze; tiers include exhi | directory read 2026-10-16: not_found - Conferences page lists 2026 and 2027 dates only; the July 2026 Boston page lists speakers and an agenda PDF (binary, unreadable by the reader). No exhibitor or ",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "not_found_yet",
    "floor_check_note": "no link to an exhibitor list on https://www.nased.org/-conferences"
   },
@@ -1006,9 +1006,9 @@
    ],
    "tag_note": "rolled 2026-10-26 from 'TRB 2026' to 'TRB 2027' (owner's ruling): the organiser publishes only the 2027 edition's list; companies tagged 'TRB 2026' keep it - it stays issued as a prior tag.",
    "exhibitor_url_source": "the TRB 2027 edition's own exhibitor list (owner, 2026-10-26: roll TRB and sweep it)",
-   "floor_checked_on": "2026-12-15",
-   "floor_check": "floor_read",
-   "floor_check_note": "59 name(s) read from the address on file"
+   "floor_checked_on": "2026-12-22",
+   "floor_check": "unreadable",
+   "floor_check_note": "AtsError: network error: robots.txt on trb27.myexpoonline.com did not answer (ConnectionError)"
   },
   {
    "block": "Public works and infrastructure",
@@ -1801,7 +1801,7 @@
    "dates_source": "https://www.appa-net.org/eweb/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "floor_read",
    "floor_check_note": "52 name(s) read from the address on file"
   },
@@ -2140,7 +2140,7 @@
    "url": "https://www.aace1.org/page/2026AACEconference",
    "dates_source": "https://www.aace1.org/events/EventDetails.aspx?id=2046604&group=",
    "dates_confidence": "high",
-   "dates_note": "read 2026-12-03: could not read a next-edition date - www.aace1.org answered HTTP 403 on the conference page, the event page and the root; nothing read.",
+   "dates_note": "read 2026-12-22: could not read a next-edition date - www.aace1.org/page/2026AACEconference answered http_403 to our crawler; www.aace1.org/events/EventDetails.aspx answered http_403 to our crawler",
    "dates": "September 28 - October 1, 2026",
    "city": "Orlando, FL",
    "discovery_notes": "directory read 2026-10-14: unreadable - HTTP 403 for the 2026 conference page and for the site root; www.aace1.org blocks the crawler. | directory read 2026-10-16: unreadable - HTTP 403 on www.aace1.org/page/2026AACEconference, on aace1.org/page/2026AACEconference, on the aace1.org root and on /page/Exhibitors. The site blocks the iden",
@@ -2608,9 +2608,9 @@
    "tag_note": "rolled 2026-10-14 from 'CEC Convention 2026' to 'CEC Convention 2027' (owner's ruling): the organiser's live exhibitor list is the 2027 edition's. Companies already tagged 'CEC Convention 2026' keep it - it stays issued as a prior tag.",
    "dates_checked_on": "2026-10-15",
    "discovery_notes": "directory read 2026-10-16: exhibitor_url https://cecconvention.org/partner -> https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 (linked as View Floorplan from cecconvention.org/partner; the a2z page names 94 exhibitors (84 read by the crawler); /partner on file was refused)",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "floor_read",
-   "floor_check_note": "141 name(s) read from the address on file"
+   "floor_check_note": "150 name(s) read from the address on file"
   },
   {
    "block": "Higher education",
@@ -2954,7 +2954,7 @@
    "dates_source": "https://www.ncsea.org/ncsea-policy-forum/",
    "note": "added 2026-08-25. FOUND BY BEING WRONG ABOUT SOMETHING ELSE: a verifier checking why the NCSEA Leadership Symposium had no 2027 dates discovered NCSEA runs TWO annual conferences, and only the Policy Forum has announced its next edition. The Symposium row was correct to stay blank; this is the other conference, not a fix to it. Read verbatim off ncsea.org/ncsea-policy-forum/, where the 2027 entry sits ABOVE the 'Past Events' heading. Never swept - the exhibitor_url is NCSEA's year-round Corporate Partners roster, the same page the Symposium row uses, so sweeping it would re-import the same 15 partners rather than a Policy Forum floor.",
    "dates_checked_on": "2026-10-15",
-   "floor_checked_on": "2026-12-15",
+   "floor_checked_on": "2026-12-22",
    "floor_check": "floor_read",
    "floor_check_note": "60 name(s) read from the address on file"
   },
@@ -3288,9 +3288,9 @@
     "parent_national": "ASBO"
    },
    "dates_checked_on": "2026-09-11",
-   "floor_checked_on": "2026-12-03",
-   "floor_check": "floor_read",
-   "floor_check_note": "81 name(s) read from the address on file"
+   "floor_checked_on": "2026-12-22",
+   "floor_check": "not_a_floor",
+   "floor_check_note": "a reader ruled this page not a floor; today it reads 81 name(s) graded menu, not a list of companies - the ruling stands"
   },
   {
    "block": "Public safety",
@@ -3439,12 +3439,12 @@
     "geo": "New York",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
    "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.nyplanning.org/about/sponsors graded menu",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Annual conference page is the held Oct 15, 2026 edition; events calendar lists nothing for 2027."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -3522,9 +3522,9 @@
    },
    "exhibitor_url_candidate": "https://www.ohioplanning.org/aws/APAOH/pt/sp/conference_sponsors",
    "fetchability_note": "logos_alt: APA Ohio's own Statewide Planning Conference runs in odd years (next 2027, Cincinnati). In 2026 it hosted the multi-state Ohio-Kentucky-Indiana (OKI) Regional Planning Conference in Dayton, so I chose",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Conference home is the 2026 OKI edition; Past/Future and statewide pages state no 2027 dates."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -3550,7 +3550,7 @@
    "fetchability_note": "picture: GPA holds both a Spring and a Fall conference; I chose the 2026 Fall Conference (Augusta), whose page has 'A Special Thanks to our 2026 Sponsors!' as logos without alt text, all 16 opened and read. Th",
    "dates_checked_on": "2026-12-03",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Fall page says see you at the 2027 Spring Conference, location TBD, no dates; no Fall 2027 edition stated."
+   "dates_note": "read 2026-12-22: could not read a next-edition date - georgiaplanning.org/fall-conference/ answered http_403 to our crawler"
   },
   {
    "block": "Community development",
@@ -3684,12 +3684,12 @@
     "geo": "Arizona",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
    "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: http://arizona.planning.org/connect-apa-arizona/chapter-sponsorship/ reads as the site's own pages; http://ariz",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Conference pages read fine; only the Nov 4-5, 2026 Flagstaff edition and its on-demand recordings. No next date."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -3711,12 +3711,12 @@
     "geo": "Tennessee",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
    "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: http://tennessee.planning.org/conferences-and-meetings/sponsorship-opportunitites/ reads as the site's own page",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Fall Conference page covers only the 2026 Chattanooga edition; past-conferences page has no 2027 dates."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -3818,9 +3818,9 @@
    },
    "exhibitor_url_candidate": "https://colorado.planning.org/conferences-and-meetings/colorado-planning-conference/",
    "fetchability_note": "text: The 2026 conference page has a text section headed 'Thank you to our sponsors!' with Gold, Silver, Bronze, Awards, WiFi and Exhibitor tiers, each linking to the company's site. Logan Simpson and KLJ E",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Past and Future Conferences page lists '2027 - Colorado Springs, CO' with no dates."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found a later edition named on its pages without its days"
   },
   {
    "block": "Community development",
@@ -4032,7 +4032,7 @@
    "fetchability_note": "picture: The conference page's 'A big thank you to our Sponsors!' section is all logos without alt text, and I read every one. The first 15 names are MAP's sponsors and the last 11 come from APA Idaho's tier i",
    "dates_checked_on": "2026-12-03",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Conference page and chapter home show only the 2026 Dillon joint conference; no next edition stated."
+   "dates_note": "read 2026-12-22: could not read a next-edition date - mtplanners.org/conference/montana-association-of-planners-2026-annual-conf answered http_403 to our crawler"
   },
   {
    "block": "Community development",
@@ -4193,9 +4193,9 @@
    },
    "exhibitor_url_candidate": "https://nevada.planning.org/",
    "fetchability_note": "text: The home page section '2026 Nevada APA Conference Sponsors' lists Gold, Silver and Bronze sponsors as text. I dropped the item labels '– Mobile Workshop' and '– Awards' from two names. The conference",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Chapter conference and events calendar pages show only the 54th annual (Oct 22-23, 2026, Henderson). No next date."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -4217,9 +4217,9 @@
     "geo": "West Virginia",
     "parent_national": "APA"
    },
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Mountain State Land Use Summit page lists 2026 (May 5-7, Charleston) and earlier; no 2027 edition named."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -4267,9 +4267,9 @@
    },
    "exhibitor_url_candidate": "https://arkansas.planning.org/conferences-and-events/past-conferences/2026-arkansas-chapter-conference/",
    "fetchability_note": "picture: Site reachable after robots retries (prior org_unreachable was transient). The sponsors subpage only lists levels and prices; the real list is a 'Thank you to our conference sponsors' image on the 202",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Conferences and events page and past-conferences list read fine; no 2027 chapter conference named (only the national NPC27)."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",
@@ -4293,9 +4293,9 @@
    },
    "exhibitor_url_candidate": "https://apaok.civicvenue.com/sponsors",
    "fetchability_note": "text: The conference site, apaok.civicvenue.com, titles it 'American Planning Conference 2026 — Oklahoma In Focus' (Sun, Nov 8 – Tue, Nov 10, Hilton Garden Inn Bartlesville). Its sponsors page names every s",
-   "dates_checked_on": "2026-12-03",
+   "dates_checked_on": "2026-12-22",
    "next_edition": "2026",
-   "dates_note": "read 2026-12-03: no next edition announced on the organisation's site - Chapter pages and conference site show only the 2026 Bartlesville edition; no 2027 dates."
+   "dates_note": "read 2026-12-22: no next edition announced on the organisation's site - two readers found only the edition on file or earlier ones on its pages"
   },
   {
    "block": "Community development",

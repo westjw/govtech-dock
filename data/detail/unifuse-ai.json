@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Unifuse AI is an enterprise platform built for higher education that connects siloed campus systems and uses AI agents to work on recruitment, retention, and career outcomes. The platform connects to existing student information systems, learning management systems, CRMs, ERPs, and campus SaaS tools without requiring institutions to replace them. It keeps one live record per student that merges connected systems, campus policy, and staff notes so decisions reflect current information.",
+   "Agents built on this record monitor for defined signals, reason against institutional rules, and act by sending outreach or updating records in the systems staff already use. The solutions are organized around enrollment, student success, and career teams, each working from the same underlying student record instead of separate spreadsheets and systems. For career teams specifically, the platform is meant to track students from first semester through graduation and into their first role."
+  ],
+  "quote": {
+   "text": "One platform to run, connect, unify, and govern all your campus workflows.",
+   "url": "https://unifuse.ai"
+  },
+  "sources": [
+   {
+    "url": "https://unifuse.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://unifuse.ai/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://unifuse.ai"
+   ],
+   [
+    "https://unifuse.ai",
+    "https://unifuse.ai/solutions"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

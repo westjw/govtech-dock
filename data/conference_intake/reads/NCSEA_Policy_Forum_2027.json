@@ -424,5 +424,15 @@
   "why": "NCSEA webinar series page",
   "by": "agent:reader",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_NCSEA_Policy_Forum_2027.json",
+  "event": "NCSEA Policy Forum 2027",
+  "verdict": "not_a_company",
+  "confidence": "high",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22",
+  "name_sha": "a1260fe992b39a4b",
+  "why": "the page's own navigation or a heading, not an exhibitor"
  }
 ]

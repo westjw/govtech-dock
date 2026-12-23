@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Introduction to ESO Health Data Exchange",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eso.com/resources/introduction-to-eso-health-data-exchange/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/news/press-releases/new-research-finds-3-of-patients-drive-16-of-all-911-ems-responses/"
-  },
-  {
-   "date": "2026-06-24",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "ESO Launches Prehospital Intelligence\u2122 to Reduce Length of Stay and Strengthen EMS-Hospital Collaboration",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.eso.com/news/press-releases/eso-launches-prehospital-intelligence-to-reduce-length-of-stay-and-strengthen-ems-hospital-collaboration/"
   }
  ],
  "profile": {

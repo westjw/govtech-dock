@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Best Construction Software for Real-Time Project Visibility (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vitruvisoftware.com/blog/best-construction-software-for-real-time-project-visibility-2026"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Best Field Execution Software for Infrastructure Contractors (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vitruvisoftware.com/blog/best-field-execution-software-for-infrastructure-contractors-2026"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Best Construction Quality Control Software for Linear Infrastructure (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vitruvisoftware.com/blog/best-construction-quality-control-software-for-linear-infrastructure-2026"
+  },
+  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vitruvisoftware.com/blog/ai-for-construction-productivity"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Wet Utilities vs Dry Utilities: What's the Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vitruvisoftware.com/blog/wet-utilities-vs-dry-utilities"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Water Pipeline Construction: How These Projects Get Built and Managed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vitruvisoftware.com/blog/water-pipeline-construction"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How Field Supervisors Use Construction Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vitruvisoftware.com/blog/how-field-supervisors-use-construction-management-software"
   }
  ],
  "profile": {

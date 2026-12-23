@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "ICEYE in 2026: Moving fast, scaling further",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further?hsLang=en"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -25,7 +34,7 @@
    "headline": "The claims are coming: 5 decisions observed flood data lets you make sooner",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.iceye.com/blog/5-claims-decisions-with-observed-flood-data?hsLang=en"
+   "url": "https://www.iceye.com/blog/5-claims-decisions-with-observed-flood-data"
   },
   {
    "date": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/blog/hurricane-dorian-how-todays-tech-would-have-changed-everything"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Characterising illegal deforestation activity in the Amazon with high-resolution SAR",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.iceye.com/blog/characterising-illegal-deforestation-activity-in-the-amazon-with-high-resolution-sar"
   }
  ],
  "profile": {

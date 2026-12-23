@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "CLEAR Travel Tips: What Happens If You Miss a Flight?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/what-happens-if-you-miss-a-flight"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Building the Future of Travel at JFK, LGA and EWR",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-new-york-2026-recap-and-2027-outlook"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "The Destinations That Defined 2026",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Christmas Eve vs. Christmas Day: Which Is Better for Flying?",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "CLEAR Airport Guide: Boston Logan International Airport",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "CLEAR vs. TSA PreCheck\u00ae: What Are the Differences?",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "International Travelers Can Now Enroll in CLEAR+",
    "kind": "press",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Avoid PDX Security Wait Times with CLEAR+",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/how-to-get-the-most-out-of-your-clear-plus-membership"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "card-date",
-   "first_seen": "2026-12-19",
-   "headline": "The Best Places to Travel in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/the-best-places-to-travel-in-2026"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Flying With Older Adults: A Guide to Multigenerational Travel",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/flying-with-older-adults"
   }
  ],
  "profile": {

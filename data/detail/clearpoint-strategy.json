@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-02",
+   "date": "2026-12-22",
    "date_source": "near-h1",
+   "first_seen": "2026-12-22",
+   "headline": "What Should a City Publish About Its Performance, and What Should Stay Internal?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clearpointstrategy.com/blog/which-performance-measures-to-publish"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Best Hospital KPI Dashboard Software Compared: 7 Healthcare Performance Management Tools for Leadership Teams",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clearpointstrategy.com/blog/strategic-control-process"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "RAG Status: A Practical Guide for Project Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clearpointstrategy.com/blog/establish-rag-statuses-for-kpis"
   }
  ],
  "profile": {

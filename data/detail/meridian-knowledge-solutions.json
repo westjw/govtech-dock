@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Why FedRAMP 20x Class C Matters for Federal LMS Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/why-fedramp-20x-class-c-matters-for-federal-lms-security/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/the-operational-side-of-learning-revenue-for-associations/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Managing Credential Lifecycles at Scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/managing-credential-lifecycles-at-scale/"
   }
  ],
  "profile": {

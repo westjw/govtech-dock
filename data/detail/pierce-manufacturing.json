@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-22",
+   "headline": "Q&A: The State of the Fire Apparatus Industry Heading Into 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.piercemfg.com/pierce/blog/fire-apparatus-industry-trends-2027?hsLang=en-us"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "near-h1",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.piercemfg.com/pierce/blog/facilities-upgrade-series-paint"
-  },
-  {
-   "date": "2026-02-11",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Hershey Volunteer Fire Company: Customizing for a Community, Powered by Volunteers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.piercemfg.com/pierce/blog/blog/hershey-volunteer-fire-company-case-study?hsLang=en-us"
   }
  ],
  "profile": {

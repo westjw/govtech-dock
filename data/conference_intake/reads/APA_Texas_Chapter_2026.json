@@ -158,5 +158,17 @@
   "why": "fiscal/planning consultancy",
   "by": "agent:apa-floor-read-2026-10-28",
   "on": "2026-10-28"
+ },
+ {
+  "file": "exhibitors_APA_Texas_Chapter_2026.json",
+  "name": "blitz ai",
+  "event": "APA Texas Chapter 2026",
+  "verdict": "unsure",
+  "why": "the two readers disagreed: held for a person",
+  "confidence": "low",
+  "readers": "vendor|unsure",
+  "disputed": "vendor|unsure",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
  }
 ]

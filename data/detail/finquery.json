@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "ASC 842 Lease Accounting Explained with Examples, Journal Entries, and More",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://finquery.com/blog/asc-842-summary-new-lease-accounting-standards/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/accrued-expenses-liabilities-definition-example-journal-entry/"
-  },
-  {
-   "date": "2026-08-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Understanding Debt Modification vs. Extinguishment and the 10% Test in Accounting under US GAAP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://finquery.com/blog/debt-modification-vs-extinguishment-10-test-us-gaap/"
   }
  ],
  "profile": {

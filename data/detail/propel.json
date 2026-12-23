@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "index-text",
+   "first_seen": "2026-10-16",
+   "headline": "What\u2019s changing with Medicaid in Michigan?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-michigan/"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
@@ -20,21 +29,12 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How to get help paying for utilities (including heat) in New York",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.propel.app/blog/help-paying-for-utilities-in-new-york/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Holiday assistance programs that can help families this Christmas",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/holiday-assistance-programs-that-can-help-families-this-christmas/"
   },
   {
    "date": "2026-12-08",
@@ -47,7 +47,16 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Holiday assistance programs that can help families this Christmas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/holiday-assistance-programs-that-can-help-families-this-christmas/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Where to find free holiday food baskets",
    "kind": "press",
@@ -55,8 +64,8 @@
    "url": "https://www.propel.app/blog/where-to-find-free-holiday-food-baskets/"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "index-text",
+   "date": "2026-12-04",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Where to get a free or discounted Christmas tree",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Need help paying rent? Here are options that can help",
    "kind": "press",
@@ -82,8 +91,8 @@
    "url": "https://www.propel.app/blog/give-directly-cash-transfers/"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "index-text",
+   "date": "2026-11-16",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Ohio?",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Louisiana?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-louisiana/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "What\u2019s changing with Medicaid in Illinois?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-illinois/"
   }
  ],
  "profile": {

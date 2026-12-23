@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "What Is Intensive Case Management?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/what-is-intensive-case-management/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Client Scheduling Software: How to Choose the Right Tool for Human Services Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/client-scheduling-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Casebook vs Case Management Hub: An Honest Comparison for Human Services Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/casebook-vs-case-management-hub/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Web-Based Nonprofit Software: What You Need, What It Costs, and How to Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/web-based-nonprofit-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Secure Nonprofit Client Data: A Step-by-Step Guide for Human Services Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/how-to-secure-nonprofit-client-data/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Nonprofit Reporting Software: How to Choose the Right Tool for Funder, Financial, and Outcome Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/nonprofit-reporting-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Easiest Nonprofit Software: How to Choose Tools Your Team Will Actually Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/easiest-nonprofit-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Best Nonprofit Software: How to Choose the Right Tools for Your Mission",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/best-nonprofit-software/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Referral Tracking for Human Services: How to Close the Loop on Every Client Referral",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/referral-tracking-for-human-services-a-step-by-step-guide/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Social Work Client Goal Tracking: A Practical Guide to Setting, Measuring, and Reviewing Goals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/social-work-client-goal-tracking/"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
@@ -17,96 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/9-child-and-family-services-software-platforms-compared/"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "The Role of a Correctional Social Worker",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/the-role-of-a-correctional-social-worker/"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "What Is Targeted Case Management?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/what-is-targeted-case-management/"
-  },
-  {
-   "date": "2026-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Interdisciplinary Collaboration: Coordinating Human Service Delivery as a Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/interdisciplinary-collaboration-coordinating-human-service-delivery-as-a-team/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Social Impact Measurement: How to Track and Interpret Program Outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/social-impact-measurement-how-to-track-and-interpret-program-outcomes/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "What Strengths-Based Assessment Looks Like in Case Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/what-strengths-based-assessment-looks-like-in-case-management/"
-  },
-  {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "What Are Social Work Interventions? Types and Examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/what-are-social-work-interventions-types-and-examples/"
-  },
-  {
-   "date": "2026-12-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Understanding the CCWIS Final Rule",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/understanding-the-ccwis-final-rule/"
-  },
-  {
-   "date": "2026-12-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "How to Improve Your Case Management Workflow",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/how-to-improve-your-case-management-workflow/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Data Management and Collection for Nonprofit Organizations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/data-management-and-collection-for-nonprofit-organizations/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Nonprofit Case Management Software: The Key to Smarter, More Impactful Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/nonprofit-case-management-software-the-key-to-smarter-more-impactful-operations/"
   }
  ],
  "profile": {

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Resting Gardens is cemetery software for records, plots, and maps, letting families search a public page while staff keep the private book of the cemetery. The platform lets visitors discover and explore cemeteries, with specific cemeteries such as St. Edwards Cemetery and St. Paul Cemetery listed as searchable locations. Cemeteries not yet listed can be added to the platform so their records and maps can be put online.",
+   "Staff tools only return records for cemeteries an account can access, and cemetery data including plot, resident, and map data belongs to the cemetery itself."
+  ],
+  "quote": {
+   "text": "Make a cemetery understandable: who is buried where, and how to find them, without locking the records inside one office.",
+   "url": "https://www.restinggardens.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.restinggardens.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.restinggardens.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.restinggardens.com/about",
+    "https://www.restinggardens.com"
+   ],
+   [
+    "https://www.restinggardens.com/about"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

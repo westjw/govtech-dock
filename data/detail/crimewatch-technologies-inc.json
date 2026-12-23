@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "ALLEGED SERIAL SEXUAL PREDATOR EDWARD EISENHARD HELD FOR COURT IN FIVE BELOW CASE AS DA JOE KHAN ANNOUNCES NEW RAPE AND SEXUAL ASSAULT CHARGES",
+   "kind": "product",
+   "kind_rule": "ANNOUNCES NEW",
+   "url": "https://crimewatch.net/us/pa/bucks/da/29567/post/alleged-serial-sexual-predator-edward-eisenhard-held-court-five-below-case-da-joe-khan"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Congratulations Jack DaSilva on your Retirement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/pike/eastern-pike-regional-pd/118925/post/congratulations-jack-dasilva-your-retirement"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -55,6 +73,15 @@
    "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/public-service-announcement-scam-fraud-awareness"
   },
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "YCRPD ADMINISTRATIVE OFFICE HOLIDAY HOURS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/york/york-county-regional-pd/42156/post/ycrpd-administrative-office-holiday-hours"
+  },
+  {
    "date": "2026-12-20",
    "date_source": "json-ld",
    "first_seen": "2026-12-20",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-19-2026"
-  },
-  {
-   "date": "2026-12-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "Roadwork TODAY-Castle Shannon Boulevard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/allegheny/castle-shannon-pd/24171/post/roadwork-today-castle-shannon-boulevard"
-  },
-  {
-   "date": "2026-12-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Two teens arrested after fire set in vacant DeLand building, DFD quickly knocks down blaze without injuries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/two-teens-arrested-after-fire-set-vacant-deland-building-dfd-quickly-knocks-down-blaze"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "DeLand PD apprehend fleeing individual",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/deland-pd-apprehend-fleeing-individual"
   }
  ],
  "profile": {

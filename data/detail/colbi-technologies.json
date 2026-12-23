@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Proposition 2: What California School Districts Need to Know About Five-Year Facilities Master Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.colbitech.com/post/proposition-2-facilities-master-plan"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/e-procurement-for-public-agencies"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Part 14 of 15 Capital vs Operations Accounting for Schools: How to Escape the 5800 Services Code Trap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.colbitech.com/post/capital-vs-operating-expenses"
   }
  ],
  "profile": {

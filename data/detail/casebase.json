@@ -63,5 +63,31 @@
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/ai-in-probation"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CaseBase provides an AI assistant for probation, parole and community corrections officers that reduces time spent on paperwork. The tool records office visits and produces transcripts, case notes, and follow-up items for the next meeting with a client. It also drafts personalized case plans, checks interview responses against scoring guides, matches clients to programs, drafts reports like pre-sentence investigations, flags potential violations in monitoring data, and plans field visit routes.",
+   "The company names several county community supervision agencies as users of the platform. Specific agencies named include county probation and community corrections departments in Texas and Indiana."
+  ],
+  "quote": {
+   "text": "CaseBase helps probation, parole and community corrections officers spend less time on paperwork and more time with clients.",
+   "url": "https://www.casebase.co"
+  },
+  "sources": [
+   {
+    "url": "https://www.casebase.co",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.casebase.co"
+   ],
+   [
+    "https://www.casebase.co"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
 }

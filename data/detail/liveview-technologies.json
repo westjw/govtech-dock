@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "You Can't Get That at Home Depot: Why Data Center Construction Needs Specialized Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/you-cant-get-that-at-home-depot-why-data-center-construction-needs-specialized-security"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/food-processing-use-cases"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "What Peak-Season Strain Means for Protecting Goods in Motion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/what-peak-season-strain-means-for-protecting-goods-in-motion"
   },
   {
    "date": "2026-12-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/auto-tracking-spotlight-intelligent-targeting-active-deterrence"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Snipes Security That Sells and Deterred Crime",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/snipes-security-that-sells-and-deterred-crime"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "LVT Strengthens Seattle-Area Footprint, Hiring Technology Talent to Accelerate Product Innovations in Physical AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/press/lvt-strengthens-seattle-area-footprint"
   }
  ],
  "profile": {

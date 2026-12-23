@@ -596,8 +596,14 @@
   {
    "name": "Fluxx Labs",
    "website": "https://www.fluxx.io/",
-   "is_govtech": false,
-   "is_govtech_why": "nothing in the name either way"
+   "is_govtech": null,
+   "is_govtech_why": "nothing in the name either way",
+   "read": {
+    "verdict": "unsure",
+    "why": "the two readers disagreed: held for a person",
+    "by": "agent:conf-scrub-ci-2026-12-22",
+    "on": "2026-12-22"
+   }
   },
   {
    "name": "FMX",

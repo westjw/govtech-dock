@@ -718,5 +718,17 @@
   "why": "Foundation products manufacturer",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_ICC_2026.json",
+  "name": "Blitz AI",
+  "event": "ICC 2026",
+  "verdict": "unsure",
+  "why": "the two readers disagreed: held for a person",
+  "confidence": "low",
+  "readers": "vendor|unsure",
+  "disputed": "vendor|unsure",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
  }
 ]

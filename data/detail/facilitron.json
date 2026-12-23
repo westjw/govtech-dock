@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Choose Facility Management Software for Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.facilitron.com/resources/news/how-to-choose-facility-management-software"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.facilitron.com/resources/news/school-event-ticketing-system"
-  },
-  {
-   "date": "2026-08-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Before the Bell Rings: Four Ways to Set Your Facility Use Program Up for Success This School Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.facilitron.com/resources/news/back-to-school-checklist-2026"
   }
  ],
  "profile": {

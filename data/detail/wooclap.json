@@ -19,15 +19,6 @@
    "url": "https://www.wooclap.com/en/blog/top-interactive-presentation-tools/"
   },
   {
-   "date": "2026-12-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Personalized learning in education: how to reach every student",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/inclusion-and-personalization/"
-  },
-  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -44,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/inclusive-active-learning/"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-29",
-   "headline": "From expertise to teaching: helping specialists share what they know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/expertise-pedagogy/"
   },
   {
    "date": "2026-11-20",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/wooflash-digital-ecosystem/"
+  },
+  {
+   "date": "2026-10-30",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Digital Transformation in Higher Education",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/digital-transformation-in-higher-education/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "index-text",
+   "first_seen": "2026-10-05",
+   "headline": "What's new in Wooclap in october: a new way to read your polls, a cleaner screen, and attendance checks at any point in your session",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/new-in-wooclap-october-2026/"
   }
  ],
  "profile": {

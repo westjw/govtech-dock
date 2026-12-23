@@ -968,5 +968,17 @@
   "why": "bank",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_GFOA_2026.json",
+  "name": "Fluxx Labs",
+  "event": "GFOA 2026",
+  "verdict": "unsure",
+  "why": "the two readers disagreed: held for a person",
+  "confidence": "medium",
+  "readers": "vendor|supplier",
+  "disputed": "vendor|supplier",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
  }
 ]

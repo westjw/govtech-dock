@@ -1,8 +1,71 @@
 {
  "news": [
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "500 Hours Saved in Two Months: Atlas, AI, and Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergeatlas500hours"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "Zero Downtime, Zero Touch: Rebuilding Endpoint Operations Across a Health System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergeepmgmthealth"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "92% Fewer Aged Vulnerabilities: Patching at Speed and Scale with Tanium and ServiceNow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergeexpmagedvulns"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "The Flight Plan for Zero Blind Spots: How Air France-KLM Rewired Compliance in Real Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergeexpmflightplan"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "97% Compliance, Zero Failures: Tanium Atlas-Enabled Autonomous Patching and Continuous Remediation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergepatching"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "From SCCM to Tanium: Leading a Global Endpoint Modernization Without Disrupting Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergesccm"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-22",
+   "headline": "Threat Hunting with Tanium: Tracking Attacks at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/convergesecopsthreathunting"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "AI in 2026: What changed in model capability",
    "kind": "press",
@@ -11,7 +74,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How Tanium helps you stay prepared for Microsoft security updates",
    "kind": "press",
@@ -38,75 +101,12 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Node.js CVE-2026-143945: How a JSON.parse Flaw Can Lead to Remote Code Execution, and How Tanium Helps",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/nodejs-cve-2026-143945-json-parse-flaw"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "card-date",
-   "first_seen": "2026-12-19",
-   "headline": "Tanium Cloud Is Now Available on the Claude Marketplace",
-   "kind": "product",
-   "kind_rule": "Now Available",
-   "url": "https://www.tanium.com/press-releases/tanium-cloud-is-now-available-on-the-claude-marketplace"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "card-date",
-   "first_seen": "2026-12-19",
-   "headline": "Smoke Detectors Don't Put Out Fires. Sprinklers Do: Closing the Gap Between Finding Risk and Fixing It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/smoke-detectors-dont-put-out-fires-sprinklers-do"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "card-date",
-   "first_seen": "2026-12-11",
-   "headline": "Stop Racing the Patch. Start Managing Exposure.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/stop-racing-the-patch-start-managing-exposure"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "card-date",
-   "first_seen": "2026-12-11",
-   "headline": "Fighting AI with AI: What ARTEX Taught Us About Machine-Speed Attacks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/fighting-ai-with-ai-artex-machine-speed-attacks"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "card-date",
-   "first_seen": "2026-12-11",
-   "headline": "Real time, at real scale.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/sccm-real-time-at-scale"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "card-date",
-   "first_seen": "2026-12-10",
-   "headline": "NemesIIS (CVE-2026-142748): How It Works, What to Look For, and How Tanium Helps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/nemesiis-cve-2026-142748-find-every-exposed-iis-server"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Critical TeamViewer flaw (CVSS 10.0) allows remote code execution. Find and patch every instance.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/teamviewer-cve-2026-125690-find-and-patch-every-instance"
   }
  ],
  "profile": {

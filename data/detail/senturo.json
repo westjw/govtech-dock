@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-22",
+   "headline": "How to Track School Devices Across Google Admin, Intune, and Jamf",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.senturo.com/blog/how-to-track-school-devices-across-google-admin-intune-and-jamf"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/blog-automated-security-policies-school-devices"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-22",
-   "headline": "How to Set Up Device Geofencing and Automations in Senturo",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.senturo.com/blog/blog-device-geofencing-senturo"
   }
  ],
  "profile": {

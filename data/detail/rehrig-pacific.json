@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-22",
+   "headline": "Rethinking Bakery Tray Distribution Through Connected Packaging",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.rehrigpacific.com/about/news/rethinking-bakery-tray-distribution-through-connected-packaging"
+  },
+  {
    "date": "2026-08-21",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2025-11-25",
-   "date_source": "near-h1",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Breaking the Mold with the Flex Bin",
    "kind": "press",

@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Calsense provides irrigation central control and monitoring tools, including controllers, two-wire systems, software, and sensors that work together. The systems monitor water continuously, with controllers that communicate to manage flow, run pumps, detect breaks, and track usage at each station. The products also adjust automatically to daily weather and a site's water budget, with all data connecting back to one place for oversight.",
+   "Calsense serves organizations that manage parks, schools, cities, and other commercial spaces. The company describes its buyers as cities, schools, campuses, and communities who need to manage water. It names a city park, a school district, a university campus, and an HOA as the kinds of sites it works with, each with different landscapes, budgets, and rules."
+  ],
+  "quote": {
+   "text": "Use every drop of water well.",
+   "url": "https://calsense.com/about-us/company-overview/"
+  },
+  "sources": [
+   {
+    "url": "https://calsense.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://calsense.com/about-us/company-overview/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://calsense.com",
+    "https://calsense.com/about-us/company-overview/"
+   ],
+   [
+    "https://calsense.com",
+    "https://calsense.com/about-us/company-overview/"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

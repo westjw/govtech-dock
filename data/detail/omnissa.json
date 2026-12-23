@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "Wayland for Linux VDI is now GA in Omnissa Horizon 8",
    "kind": "press",
@@ -10,8 +10,8 @@
    "url": "https://www.omnissa.com/newsroom/blog/announcing-wayland-linux-vdi-ga/"
   },
   {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "AI agents and holiday work: survey reveals trust gaps",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-19",
    "headline": "Horizon Cloud updates: lower cost, tighter control",
    "kind": "product",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Post-quantum cryptography: Approach and guidance from Omnissa",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "Shorter peak-season lines start with better frontline IT",
    "kind": "press",

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Mission-Critical Objectives: Governing What Must Go Right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corporater.com/blog/mission-critical-objectives-governing-what-must-go-right/"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Building Resilience into the Way Organizations Operate",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-08-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How GPRC Helps Organizations Turn Governance into a Strategic Advantage",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-06-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI in Governance and Performance Management: From Hype to Practical...",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-03-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One view, One platform: Integrating GRC and Performance",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-02-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "GPRC for Sustainability & ESG",
    "kind": "press",
@@ -47,16 +56,16 @@
   },
   {
    "date": "2026-01-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "The Strategic Edge of Context in Governance, Performance, Risk and...",
+   "headline": "The Strategic Edge of Context in Governance, Performance, Risk and... Remon Houweling January 28, 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://corporater.com/blog/the-strategic-edge-of-context-in-governance-performance-risk-and-compliance/"
   },
   {
    "date": "2026-01-21",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Guest Blog GPRC for Operational Risk in Financial Services Michael Rasmussen January 21, 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://corporater.com/resources/enhancing-the-three-lines-model-with-business-integrated-grc-technology/"
-  },
-  {
-   "date": "2024-09-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "DORA and Operational Resilience Mapping",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corporater.com/resources/dora-and-operational-resilience-mapping/"
   }
  ],
  "profile": {

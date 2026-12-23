@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Migrate off of Paper and PDFs for Plan Review: A Guide for Local Governments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eplansoft.com/resources/how-to-migrate-off-paper-and-pdfs-for-plan-review"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eplansoft.com/resources/best-accela-alternatives-for-plan-review"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How AI Sheet Indexing Works for Plan Review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eplansoft.com/resources/how-ai-sheet-indexing-works-for-plan-review"
   }
  ],
  "profile": {

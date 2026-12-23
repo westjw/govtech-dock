@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Outfall Physical Condition Assessment: What to Check",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/outfall-physical-condition-assessment-what-to-check/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/automate-ms4-reporting-with-dashboards-and-annual-report-tools/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Common MS4 Reporting Mistakes in Inspections and Outreach",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/common-ms4-reporting-mistakes-in-inspections-and-outreach/"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "SCADA Historian: What It Keeps That SCADA Doesn't",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.primate-tech.com/resources/scada-historian"
+  },
+  {
    "date": "2026-06-25",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "6 Gas Pipeline Monitoring Warning Signals to Keep an Eye Out For",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-06-09",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Actually Happens in a Security Control Room During a Disruption",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-06-09",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why Incident Response Is Too Slow Inside Rail Operations Centers",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-05-29",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Are the Three Levels of Situational Awareness? A Control Room Guide",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-05-18",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How to Fix the Dangerous Visibility Gap in Your Utility Control Room",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-05-11",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Full Operational Intelligence vs Dashboards: Why Context Matters",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-04-22",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Are the 3 Main Components of SCADA?",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-04-20",
-   "date_source": "near-h1",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Future-Proof Control Room Solutions: What Lasts 10+ Years",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.primate-tech.com/resources/video-wall-vs-desktop-displays-for-modern-control-rooms"
-  },
-  {
-   "date": "2025-05-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Powering Reliability: Custom Dashboards for Electric Utility Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.primate-tech.com/resources/powering-reliability-custom-dashboards-for-electric-utility-operations"
   }
  ],
  "profile": {

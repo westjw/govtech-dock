@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Why content portability shouldn\u2019t dictate learning design",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/lms-content-portability/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "D2L earns five 2026 Brandon Hall Group\u2122 Excellence in EdTech Awards",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/bridge-lms-alternatives/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Defining the future of member learning: The final word from the industry\u2019s leading advisors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/defining-the-future-of-member-learning-the-final-word-from-the-industrys-leading-advisors/"
   }
  ],
  "profile": {

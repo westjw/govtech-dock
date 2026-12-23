@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Track student assignments in fewer clicks with the new Kiddom class experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/track-student-assignments"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kiddom.co/insights/exit-ticket-data-small-group-instruction"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Mountains move: where the phenomena live in a Kiddom OpenSciEd unit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/openscied-phenomena-lesson-design"
   }
  ],
  "profile": {

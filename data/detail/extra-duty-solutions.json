@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Amendment 3: How Florida Cities and Counties Can Recover Costs Across Every Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://extradutysolutions.com/insights/amendment-3-how-florida-cities-and-counties-can-recover-costs-across-every-department/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://extradutysolutions.com/news/extra-duty-solutions-launches-the-responder-platform/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Extra Duty Solutions And Off Duty Management Are Coming Together",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://extradutysolutions.com/news/extra-duty-solutions-and-off-duty-management-are-coming-together/"
   }
  ],
  "profile": {

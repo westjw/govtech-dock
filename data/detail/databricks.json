@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "AI for insurance underwriting, built on your own data",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "Multi-AI on Databricks: the 2026 models and how to choose",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "Production ML for the agentic era: 2026 in review",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Using Lakebase to make Lakebase more reliable",
    "kind": "press",
@@ -37,8 +37,8 @@
    "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
   },
   {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Accelerating Full-Text Search in the Lakehouse with Search Optimization",
    "kind": "press",
@@ -46,8 +46,8 @@
    "url": "https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization"
   },
   {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
    "kind": "press",

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Schedule Preventive Maintenance for Equipment Spread Across Multiple Jobsites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/schedule-preventive-maintenance-multiple-jobsites/"
+  },
+  {
    "date": "2026-12-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Daily Pre-Use Equipment Inspections: How to Standardize Them Across Every Jobsite",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "What Makes a DVIR App Easy for Drivers? How to Test One in Your Own Yard",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Multi-Location DOT Compliance: How to Keep Inspection Records Audit-Ready at Every Site",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "How to Track Mobile Mechanic Labor Hours and Costs by Work Order",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Best Fleetio Alternatives for Mid-Size and Enterprise Fleets",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "CVSA International Roadcheck 2027: Focus Areas and How to Prepare",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-29",
    "headline": "Construction Fleet Management Challenges and How to Fix Them",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Fleet Standardization Across Your Construction Jobsites",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Predictive Maintenance for Heavy Equipment: A Practical Guide",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "How to Reduce Equipment Downtime in Construction Fleets",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "The Heavy Equipment Maintenance Checklist for Construction Fleets",
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/heavy-equipment-maintenance-checklist/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "DOT Requirements for Non-CDL Vehicles (10,001 to 26,000 lbs)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/dot-requirements-non-cdl-vehicles/"
   }
  ],
  "profile": {

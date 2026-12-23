@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "FAA Form 5100-127: How Airports Can Prepare Accurate Revenue Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/faa-form-5100-127-how-airports-can-prepare-accurate-revenue-reports"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Airport Revenue Leakage and FAA Compliance: Why Timely Collections Matter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/airport-revenue-leakage-and-faa-compliance"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "The Complete Guide to Managing Airport Construction Projects From Planning to Closeout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/the-complete-guide-to-managing-airport-construction-projects-from-planning-to-closeout"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Standardizing Airport Capital Project Delivery Across Multiple Departments and Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/standardizing-airport-capital-project-delivery-across-multiple-departments-and-teams"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Managing Airport Budgets: Connecting Capital Planning, Funding, and Real-Time Financial Visibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/how-to-manage-airport-budgets-connect-capital-planning-and-real-time-financial-visibility"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How Airports Can Simplify FAA AIP Grant Management and Compliance Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/how-airports-can-simplify-faa-aip-grant-management-and-compliance-reporting"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How Airports Can Modernize Capital Improvement Program (CIP) Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tadera.com/blog/how-airports-can-modernize-capital-improvement-program-cip-management"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-23",
@@ -44,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tadera.com/blog/a-closer-look-at-the-refreshed-asc-experience"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Enhancing Airport Security Compliance with Integrated Credentialing Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/enhancing-airport-security-compliance-with-integrated-credentialing-systems"
-  },
-  {
-   "date": "2026-07-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Centralizing Data Across Airport Systems: Why Integration Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/centralizing-data-across-airport-systems-improve-efficiency-with-tadera"
-  },
-  {
-   "date": "2026-07-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Building Smarter Lease Management Systems for Airports",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/building-smarter-lease-management-systems-for-airports"
-  },
-  {
-   "date": "2026-07-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Integrating Airport Operations After Expansion or Major Capital Projects",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/airport-operations-integration-after-expansion-fixing-system-fragmentation-at-scale"
-  },
-  {
-   "date": "2026-07-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Financial Control and Secure Credentialing Build a Resilient Airport System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/airport-system-resilience-how-financial-control-and-secure-credentialing-strengthen-operations"
-  },
-  {
-   "date": "2026-03-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Role of Data Governance in Airport Operations Efficiency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tadera.com/blog/the-role-of-data-governance-in-airport-operations-efficiency-tadera"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "BatOnRoute en cifras 2026: 1,35 millones de viajes y 11 pa\u00edses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://batonroute.com/blog/batonroute-cifras-2026/"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://batonroute.com/blog/webinar-optimizar-centro-de-dia/"
-  },
-  {
-   "date": "2026-04-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "C\u00f3mo optimizar la movilidad en centros de d\u00eda y servicios asistenciales",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://batonroute.com/blog/como-optimizar-la-movilidad-en-centros-de-dia-y-servicios-asistenciales/"
   }
  ],
  "profile": {

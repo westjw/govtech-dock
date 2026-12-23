@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to Keep Hydrant Flushing and Valve Exercising on Schedule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/how-to-keep-hydrant-flushing-and-valve-exercising-on-schedule"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cloudpermit.com/blog/planning-for-tomorrow-starts-with-better-tools-today"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Why Permitting Capacity Matters for Housing Growth",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/why-permitting-capacity-matters-for-housing-growth"
   }
  ],
  "profile": {

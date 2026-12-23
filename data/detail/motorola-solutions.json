@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How to test a business continuity plan: A step-by-step guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.motorolasolutions.com/en_us/blog/business-continuity-plan-testing"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.motorolasolutions.com/en_us/blog/new-lightning-mobile-app-capabilities"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Different types of CCTV security cameras for businesses",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.motorolasolutions.com/en_us/blog/cctv-camera-types"
   }
  ],
  "profile": {

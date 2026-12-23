@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Kansas Court Dismisses Challenge to Wichita License Plate Readers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/kansas-court-dismisses-challenge-to-wichita-license-plate-readers"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Federal Court Dismisses Fourth Amendment Challenge to San Jose License Plate Readers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/federal-court-dismisses-fourth-amendment-challenge-to-san-jose-license-plate-readers"
+  },
+  {
    "date": "2026-12-21",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "As a Mom, a Penguin Onesie Defined a Historic Year in Public Safety",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Flock Built Leading Safety and Accountability Tools Into the Product",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-12-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Updating Flock\u2019s LPR and Video Audit Log Retention",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/flocks-solved-story-hub-showcases-thousands-of-crimes-solved-missing-people-found"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Retail Crime Is a Worker Safety Issue: What Security Teams Need to Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/retail-crime-is-a-worker-safety-issue-what-security-teams-need-to-know"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Drone as First Responder, LPR Cameras Give Officers Context When Every Second Counts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/flock-drone-as-first-responder-and-license-plate-reader-cameras-give-officers-context-when-every-second-counts"
   }
  ],
  "profile": {

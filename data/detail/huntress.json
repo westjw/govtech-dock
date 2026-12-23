@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "From a Fake Australian Retail Ad to a Russian Spy Ring: Tracking Cybercrime Across APAC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/declassified-apac-follow-the-money"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/deepfake-awareness-training-episode-generator"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Responding to Attackers Without Breaking Your CMMC Change Control Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/cmmc-change-control"
   }
  ],
  "profile": {

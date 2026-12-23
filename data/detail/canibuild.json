@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "AI in Government Planning: Insights from One Year of Canibuild \u00d7 LA County",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://canibuild.com/en-us/resources/insights/ai-in-government-planning-canibuild-la-county/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-12",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-08-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Construction Estimating Software: What It Is, How It Works, and How to Choose the Right One",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://canibuild.com/en-us/resources/insights/canibuild-x-builders-alliance-speeds-up-los-angeles-wildfire-rebuild/"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How Site Feasibility Software Adoption in 2025 Is Shaping the 2026 Construction Landscape",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://canibuild.com/en-us/resources/insights/site-feasibility-software-2026-construction-landscape/"
   }
  ],
  "profile": {

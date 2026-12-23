@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Moving up the gradient of autonomy: An update to the Sophos AI Threats Taxonomy",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://www.sophos.com/en-us/blog/moving-up-the-gradient-of-autonomy-an-update-to-the-sophos-ai-threats-taxonomy"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "card-date",
-   "first_seen": "2026-12-08",
-   "headline": "Agentic AI framework drives web application attack",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
-  },
-  {
-   "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Agentic AI framework drives web application attack",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.sophos.com/blog/agentic-ai-framework-drives-web-application-attack"
+   "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
   }
  ],
  "profile": {

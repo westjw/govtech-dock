@@ -93,7 +93,14 @@
   },
   {
    "name": "Blitz AI",
-   "website": null
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "the two readers disagreed: held for a person",
+    "by": "agent:conf-scrub-ci-2026-12-22",
+    "on": "2026-12-22"
+   },
+   "is_govtech": null
   },
   {
    "name": "Blitzz, Inc",

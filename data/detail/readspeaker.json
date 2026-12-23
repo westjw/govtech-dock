@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "http://readspeaker.com/blog/on-device-tts-edge-computing-efficiency/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ReadSpeaker makes text-to-speech software that reads websites, documents and course content aloud. For education, the company builds reading support into learning management systems, assessments and course materials. On the enterprise side it licenses engines, APIs and custom voices across industries including defense, transportation, healthcare and publishing.",
+   "webReader adds a listen button to websites so visitors can hear content read aloud with real-time highlighting. docReader does the same for published documents such as PDF, Word and PowerPoint files, including scanned documents via OCR."
+  ],
+  "quote": {
+   "text": "Assistive technology for some. Learning technology for all.",
+   "url": "http://readspeaker.com"
+  },
+  "sources": [
+   {
+    "url": "http://readspeaker.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://readspeaker.com/products/webreader/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://readspeaker.com/products/docreader/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://readspeaker.com/products/speechmaker-studio/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://readspeaker.com"
+   ],
+   [
+    "http://readspeaker.com/products/webreader/",
+    "http://readspeaker.com/products/docreader/"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
 }

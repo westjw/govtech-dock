@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "Corrections Staff Screening: The Arithmetic That Rations an X-Ray Scanner at the Staff Entrance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertydefense.com/resources/insights/corrections-staff-screening/"
+  },
+  {
    "date": "2026-12-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "What a Metal Detector Can\u2019t See: Non-Metallic Threat Detection at the Security Checkpoint",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://libertydefense.com/news/liberty-announces-closing-of-shares-for-debt/"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Liberty Defense Expands Aviation Footprint with New HEXWAVE\u2122 Award at Major International Airport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://libertydefense.com/news/liberty-defense-expands-aviation-footprint-with-new-hexwave-award-at-major-international-airport/"
   }
  ],
  "profile": {

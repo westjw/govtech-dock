@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "EuroVelo Usage Barometer: +1,9 % of bicycle traffic on the first eight months of 2026, what counters reveal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eco-counter.com/blog/eurovelo-usage-barometer-increase-bicycle-traffic-eight-months-2026"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eco-counter.com/blog/traffic-technology-eco-counter-support-greater-manchester-to-measure-and-communicate-success-for-its-active-travel-projects"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Spitzenzeiten dank Besucherprognosen vorhersehen (und \u00dcberlastung vermeiden)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://de.eco-counter.com/blog/besucherprognosen-vorhersehen"
   }
  ],
  "profile": {

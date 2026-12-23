@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-22",
+   "headline": "How Does Literacy Leap Help Children Learn to Read?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/how-literacy-leap-helps-children-learn-to-read"
+  },
+  {
    "date": "2026-12-15",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://decodablereads.com/blog/improve-childs-decoding-skills"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How Do I Teach Short and Long Vowel Sounds to My Child?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/teach-short-and-long-vowel-sounds"
   }
  ],
  "profile": {

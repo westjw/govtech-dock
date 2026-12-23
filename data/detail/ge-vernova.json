@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "GE Vernova Signs Agreement to Deploy SF6-Free Technology Across Poland\u2019s Power Grid",
    "kind": "contract",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-16",
    "headline": "GE Vernova doubles dividend and appoints CEO Scott Strazik chair of the board",
    "kind": "leadership",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "GE Vernova sets GUINNESS WORLD RECORDS\u2122 title for \u201cLongest Toy Circuit\u201d to Inspire the Next Generation of Innovators",
    "kind": "press",

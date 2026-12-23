@@ -430,5 +430,17 @@
   "why": "Cincinnati zoning code consultancy, 'Law + Planning + Design = Zoning' (thezoneco.com); booth 618.",
   "by": "agent:reader+skeptic",
   "on": "2026-12-16"
+ },
+ {
+  "file": "exhibitors_APA_Planning_2026.json",
+  "name": "Blitz AI",
+  "event": "APA Planning 2026",
+  "verdict": "unsure",
+  "why": "the two readers disagreed: held for a person",
+  "confidence": "low",
+  "readers": "vendor|unsure",
+  "disputed": "vendor|unsure",
+  "by": "agent:conf-scrub-ci-2026-12-22",
+  "on": "2026-12-22"
  }
 ]

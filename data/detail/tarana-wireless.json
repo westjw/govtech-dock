@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tarana sells a fixed wireless access platform called ngFWA, built from base nodes and remote nodes, aimed at delivering fiber-class performance over wireless links. The product line includes Base Nodes installed at towers and Remote Nodes installed at customer premises, with capacity up to 6.4 Gbps per sector. A typical deployment passes thousands of homes per site, with cloud-based provisioning for each radio.",
+   "The buyers are internet service providers and network operators building or upgrading broadband networks, including rural and municipal projects. Operators use the platform to extend fiber footprints, retire copper and DSL, relieve 5G spectrum pressure, and participate in government-funded broadband programs. Electric cooperatives and telephone cooperatives are named among the operators combining ngFWA with fiber to reach rural members."
+  ],
+  "quote": {
+   "text": "Only Tarana ngFWA provides network operators with the ability to deliver fiber-class performance at wireless economics.",
+   "url": "https://www.taranawireless.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.taranawireless.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.taranawireless.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.taranawireless.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.taranawireless.com/ngfwa/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.taranawireless.com",
+    "https://www.taranawireless.com/ngfwa/products/"
+   ],
+   [
+    "https://www.taranawireless.com/solutions/",
+    "https://www.taranawireless.com"
+   ]
+  ],
+  "written_on": "2026-12-22",
+  "by_kind": "site"
+ }
+}

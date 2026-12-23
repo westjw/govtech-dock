@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "En route charging: Keeping your electric vehicles powered on the go",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/en-route-charging-keeping-your-electric-vehicles-powered-on-the-go/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "Save on taxes: Bonus depreciation for business vehicle purchase",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/save-taxes-bonus-depreciation-small-business-vehicle-purchases/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-22",
+   "headline": "Winter eligible expenses for your HSA and FSA funds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/winter-eligible-expenses-for-your-hsa-and-fsa-funds/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "index-text",
    "first_seen": "2026-12-21",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/adding-limited-fsa-hsa-better/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "How to build a better B2B payment strategy for the new year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/its-time-to-rethink-your-b2b-payment-strategy/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "PCI Compliance explained: Here's everything you need to know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/history-pci-compliance/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "How Dallas 1 added EVs to its construction fleet and lowered fuel costs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/ev-adoption-how-a-construction-company-began-the-transition-to-a-mixed-energy-fleet/"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Permission to Celebrate: How looking at what went right in Semester 1 can fuel Semester 2 gains and boost teacher morale",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Comment approfondir la r\u00e9flexion des \u00e9l\u00e8ves gr\u00e2ce au Cycle d\u2019apprentissage",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "End of year classroom activities that make December meaningful",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "C\u00f3mo profundizar el pensamiento de los estudiantes con el Ciclo de Aprendizaje",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Purchase to Practice: How Districts Drive EdTech Adoption",
    "kind": "press",
