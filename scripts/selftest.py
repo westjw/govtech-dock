@@ -25384,14 +25384,20 @@ def check_the_private_backup_writes_only_outside_the_repo() -> int:
         icloud = w.tmp / "synced"
         icloud.mkdir()
         (w.tmp / "link-to-synced").symlink_to(icloud)
+        # THE STAND-IN FILE PROVIDER ANSWERS FOR THE FOLDER, as the real one
+        # does (an attribute on the folder itself), whatever path reaches it.
+        # synced_folder hands it resolved paths, and on a Mac the temp folder
+        # is /var/folders, which resolves to /private/var/folders: compared as
+        # written, the synced folder was never synced and these three failed
+        # on every Mac run while Linux CI passed (2026-12-22).
+        synced = lambda d: d.resolve() == icloud.resolve()
         for dest, why, provider in (
                 (ROOT / "sledjobs-private-backup-probe", "this checkout", None),
                 (ROOT / "data" / "backup-probe", "this checkout's data/", None),
                 (other / "deep" / "backup", "another git repository", None),
                 (worktree / "backup", "a git worktree (.git is a file)", None),
-                (icloud / "backup", "a folder a file provider syncs", lambda d: d == icloud),
-                (w.tmp / "link-to-synced" / "backup", "a symlink into a synced folder",
-                 lambda d: d == icloud.resolve()),
+                (icloud / "backup", "a folder a file provider syncs", synced),
+                (w.tmp / "link-to-synced" / "backup", "a symlink into a synced folder", synced),
                 (busy, "a folder holding somebody else's things", None)):
             before = _backup_tree(w.tmp)
             existed = os.path.lexists(dest)
