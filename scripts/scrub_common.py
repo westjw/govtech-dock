@@ -585,7 +585,8 @@ def stamp_run(doc: dict, today: dt.date, dry_run: bool) -> None:
 # a new file adds it here.
 WRITES = ("agent_proposals.json", "exhibitors_*.json", "conference_intake/reads/*.json",
           "conference_intake/govtech_candidates.json", "suppliers.json", "companies.json",
-          "conference_facts.json", "conferences.json", "conference_date_report.json", TRIES.name,
+          "conference_facts.json", "conferences.json", "conference_date_report.json",
+          "conference_dates_medium.json", TRIES.name,
           "llm_log.jsonl")
 
 

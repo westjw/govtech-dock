@@ -254,6 +254,8 @@ NEVER = {
     "problems": "A register of judgments a session wrote down, each a decision or an errand for a person. Nothing in it is ruled in a pile; dismiss a row once it is done.",
     "signedoff": "Each row points into another queue; it clears when that fact turns green.",
     "calendar": "A date is published only off the organisation's own page, typed by a person.",
+    "floornames": "Both readers agreed, but not at high confidence. Your rule is that only high "
+                  "lands. One look each; nothing here lands.",
     "scope": "Empty for good since federal went out of scope.",
     "logos": "Guessed logos: you look at each one.",
     "websites": "Each row is a finding in prose, and a dismissal is never re-asked.",
@@ -1005,6 +1007,7 @@ WHO = {
     "logos": ("nightly", "The nightly parks a guessed logo here for a look."),
     "calendar": ("scrub", "The Sunday conference scrub reads new dates."),
     "sweeps": ("scrub", "The Sunday conference scrub reads floors."),
+    "floornames": ("you", "Held by the Sunday scrub until you rule."),
     "unclassified": ("agent", "Needs the family agent first."),
     "leads": ("agent", "Needs a reader for each careers page first."),
     "boards": ("you", "A warm door: a person reads each one."),
@@ -1145,6 +1148,20 @@ def questions(check_launch: bool = True) -> dict:
     watch.append({"queue": "logos", "n": len(logos),
                   "text": (f"{len(logos)} guessed logo(s) parked for a look." if logos
                            else "Logos to check: none. The nightly parks a guessed logo here for a look.")})
+    # WHAT THE SUNDAY SCRUB HELD AT MEDIUM CONFIDENCE (the owner, 2026-12-22: "put
+    # something on admin board that flags it"). Live counts, drawn only when there is
+    # one: nothing here lands, each line opens its tab.
+    names = _safe_rows("floornames")
+    if names:
+        k = len({r.get("file") for r in names})
+        watch.append({"queue": "floornames", "n": len(names),
+                      "text": f"{len(names)} floor name(s) on {k} floor(s) held: both readers agreed, "
+                              f"not at high confidence."})
+    medium = [r for r in _safe_rows("calendar") if isinstance(r.get("medium"), dict)]
+    if medium:
+        watch.append({"queue": "calendar", "n": len(medium),
+                      "text": f"{len(medium)} conference date(s) found at medium confidence, held for you "
+                              f"(not on the site)."})
     return {"questions": out, "watch": watch, "launch": {k: v for k, v in ls.items() if k != "at"}}
 
 
@@ -1580,6 +1597,7 @@ QUEUE_WORDS = {
     "unclassified": ("unclassified roles", "unclassified"),
     "leads": ("warm leads", "leads"), "boardfound": ("boards we found", "found boards"),
     "calendar": ("conference dates", "dates"), "sweeps": ("conference floors", "floors"),
+    "floornames": ("held floor names", "held names"),
     "submissions": ("submissions", "submission"), "logos": ("logos to check", "logos"),
     "websites": ("missing websites",), "signedoff": ("open on approved pages", "approved pages"),
     "users": ("users",), "scope": ("scope review",),

@@ -332,6 +332,7 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
     ruled = set(cd.rulings())
     subjects = held_subjects()
     walled = resting_hosts(tries, today)
+    kept = cd.medium_held()
     held: dict = {}
     out = {"items": [], "tagged": 0, "waiting": 0, "resting": 0, "not_due": 0, "held": held, "no_url": 0}
     picked: set = set()
@@ -374,8 +375,10 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
         if rests(c, r["id"]):
             out["resting"] += 1
             continue
-        last = last_look(c, _entry(tries, r["id"]))
-        if last and (today - last).days < every(c, today):
+        e = _entry(tries, r["id"])
+        last = last_look(c, e)
+        # a medium date the last run held nowhere is read on this run, whatever the clock says
+        if last and (today - last).days < every(c, today) and not lost_medium(r["id"], e, kept):
             out["not_due"] += 1
             continue
         due.append((last or dt.date.min, c.get("conference") or "", {"row": c, "why": r["kind"]}))
@@ -973,7 +976,9 @@ def _lower(a: str, b: str) -> str:
 def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, today: dt.date, *,
           bad: list) -> dict:
     """THE MERGE, in code. {next: None | {state, dates, source, city, confidence} | {state:
-    unannounced, note}, code, held: None | {dates, source, confidence}, held_code}.
+    unannounced, note}, code, held: None | {dates, source, confidence}, held_code}, and
+    `medium` {side: next | past, dates, source, city?, ratings} when a date passed every
+    check but one reader rated it medium (held, DATES_MEDIUM): kept for the desk only.
 
     DATED lands only when ALL of these hold: the skeptic confirmed and both dates
     strings are identical; the string is the catalogue's form and runs forwards; both
@@ -1011,6 +1016,13 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
                 out["code"] = after_on_file(c, s, today)
             if not out["code"]:
                 out["code"] = _confidence(a["confidence"], b["confidence"])
+                if out["code"] == "medium":
+                    # A MEDIUM DATE HAS PASSED EVERY OTHER CHECK: kept for the owner's
+                    # desk (keep_medium), never handed to the door
+                    out["medium"] = {"side": "next", "dates": a["dates"].strip(),
+                                     "source": sc.untracked(_page(a["source"], pages)["url"]),
+                                     "city": _city(a, b, pages),
+                                     "ratings": sorted([a["confidence"], b["confidence"]])}
             if not out["code"]:
                 pg = _page(a["source"], pages)
                 out["next"] = {"state": "dated", "dates": a["dates"].strip(), "source": sc.untracked(pg["url"]),
@@ -1055,6 +1067,10 @@ def merge(c: dict, sibs: list, first: dict, second: dict | None, pages: list, to
                 out["held_code"] = "not_begun"
             if not out["held_code"]:
                 out["held_code"] = _confidence(ha["confidence"], hb["confidence"])
+                if out["held_code"] == "medium" and "medium" not in out:
+                    out["medium"] = {"side": "past", "dates": ha["dates"].strip(),
+                                     "source": sc.untracked(_page(ha["source"], pages)["url"]),
+                                     "ratings": sorted([ha["confidence"], hb["confidence"]])}
             if not out["held_code"]:
                 out["held"] = {"dates": ha["dates"].strip(), "source": sc.untracked(_page(ha["source"], pages)["url"]),
                                "confidence": _lower(ha["confidence"], hb["confidence"])}
@@ -1141,6 +1157,7 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
     tries = sc.read_tries()
     q = queue(today, tries, _cap(limit), also)
     rows = cd.load()
+    kept = cd.medium_held()
     rep.update(selected=len(q["items"]), tagged_rows=q["tagged"], waiting=q["waiting"], resting=q["resting"],
                not_due=q["not_due"], held_rows={k: len(v) for k, v in q["held"].items()}, no_url=q["no_url"])
     read_sys, skep_sys = reader_system(), skeptic_system()
@@ -1174,7 +1191,8 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             rep["read"] += 1
             dg = digest(pages)
             e = _entry(tries, tag)
-            if e.get("digest") == dg and e.get("outcome") in ("held", "nothing", "landed"):
+            if e.get("digest") == dg and e.get("outcome") in ("held", "nothing", "landed") \
+                    and not lost_medium(tag, e, kept):
                 # THE SAME PAGES AS LAST TIME: nothing new to read; it rests
                 rep["unchanged"] += 1
                 stamps[tag] = ("nothing", REST_DAYS, refused, dg, "")
@@ -1295,13 +1313,89 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
                 outcome = "landed"
             if any(h["event"] == tag and h["code"] == "door_refused" for h in rep["held"]):
                 outcome = "held"
-            sc.stamp(tries, STAGE, _tkey(tag), today, outcome, rest_days=rest, refused=refused, digest=dg)
+            # A HOLD KEEPS ITS CODES (lost_medium reads them): never a page's words
+            codes = {h["code"]: 1 for h in rep["held"] if h["event"] == tag and _CODE.match(str(h["code"]))}
+            sc.stamp(tries, STAGE, _tkey(tag), today, outcome, rest_days=rest, refused=refused, digest=dg,
+                     counts=(codes or {"held": 1}) if outcome == "held" else None)
         if stamps:
             try:
                 sc.write_tries(tries)
             except ValueError as exc:
                 rep["door_refused"] = rep["door_refused"] or f"the tries file was not written ({str(exc)[:120]})"
+        try:
+            keep_medium(merged, today)
+        except (OSError, ValueError) as exc:
+            rep["door_refused"] = rep["door_refused"] or f"the medium-held dates were not written ({str(exc)[:120]})"
     return rep
+
+
+# ------------------------------------------------------------------ held at medium
+
+MEDIUM_NOTE = ("Next-edition and past-edition dates the weekly conference scrub found and checked, held "
+               "because a reader rated them medium (scripts/scrub_dates.py, DATES_MEDIUM). None of these "
+               "is on the site; the admin desk's Conference dates tab shows them. Never page text.")
+MEDIUM_KEYS = ("side", "dates", "source", "city", "ratings", "code", "why", "on")
+_CODE = re.compile(r"^[a-z_]{1,30}$")
+
+
+def lost_medium(tag: str, e: dict, kept: dict) -> bool:
+    """A tag whose last try was HELD - for a medium rating, or with no reason recorded
+    (a stamp from before the codes were kept: the 2026-12-23 run held its medium dates
+    nowhere) - and which has no entry in conference_dates_medium.json. Read again on the
+    next run, never rested as an unchanged page set, so the date reaches the desk."""
+    if e.get("outcome") != "held" or tag in kept:
+        return False
+    codes = e.get("counts") or {}
+    return not codes or "medium" in codes
+
+
+def medium_entry(md, today: dt.date, was: dict | None = None) -> dict | None:
+    """One row of conference_dates_medium.json from a merge's `medium`, allow-listed
+    (the dates in the catalogue's form, the organiser's address, a "City, ST" city, two
+    ratings from the fixed list), else None."""
+    if not isinstance(md, dict) or md.get("side") not in ("next", "past"):
+        return None
+    dates, src = str(md.get("dates") or "").strip(), str(md.get("source") or "")
+    ratings = [r for r in md.get("ratings") or [] if r in CONFIDENCES]
+    if not span(dates) or not re.match(r"^https?://[^\s]{1,500}$", src) or len(ratings) != 2:
+        return None
+    e = {"side": md["side"], "dates": dates, "source": src, "ratings": sorted(ratings), "code": "medium",
+         "why": HELD["medium"], "on": today.isoformat()}
+    city = str(md.get("city") or "")
+    if md["side"] == "next" and city and acr.city_form(city):
+        e["city"] = city
+    if was and was.get("dates") == dates and _day(was.get("on")):
+        e["on"] = str(was["on"])[:10]          # held since the day it was first found
+    return {k: e[k] for k in MEDIUM_KEYS if k in e}
+
+
+def keep_medium(merged: dict, today: dt.date) -> None:
+    """data/conference_dates_medium.json after a live run: each tag merged this run set
+    (held at medium) or taken out (anything else); a tag not read this run - resting,
+    unchanged, not due, or its second reader silent - left as it is, so an entry
+    outlives the runs that rest it; a tag no longer in the catalogue dropped. Written whole through a temp file, and only when
+    it changed. A dry run never calls this."""
+    path = cd.DATA / cd.MEDIUM_FILE
+    was = cd.medium_held()
+    rows = {t: {k: e[k] for k in MEDIUM_KEYS if k in e} for t, e in was.items()}
+    for tag, m in merged.items():
+        if m.get("code") == "no_second_read":
+            continue                  # an unfinished read, asked again next run: proves nothing
+        e = medium_entry(m.get("medium"), today, was.get(tag)) if "medium" in _holds(m) else None
+        if e:
+            rows[tag] = e
+        else:
+            rows.pop(tag, None)
+    tags = {c.get("event_tag") for c in cd.load()}
+    rows = {t: rows[t] for t in sorted(rows) if t in tags}
+    if rows == was:
+        return
+    text = json.dumps({"note": MEDIUM_NOTE, "generated": today.isoformat(), "rows": rows}, indent=1,
+                      ensure_ascii=False) + "\n"
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(text)
+    json.loads(tmp.read_text())
+    tmp.replace(path)
 
 
 def _holds(m: dict) -> list:

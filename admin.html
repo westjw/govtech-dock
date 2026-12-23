@@ -809,7 +809,21 @@ const INTRO = {
     + 'and cannot be a false positive; NOT FOUND means their own page no longer carries the '
     + 'date we hold, which is a flag and never a change; UNDATED is an event that has not '
     + 'announced one. Nothing here reads a date off their page: measured, every page that '
-    + 'offered one offered a different event’s. A date can only arrive from you.',
+    + 'offered one offered a different event’s. A date can only arrive from you. '
+    + 'Rows marked FOUND AT MEDIUM CONFIDENCE come first: the Sunday scrub read those dates off '
+    + 'the organiser’s own page and every check passed, but a reader rated them medium, and '
+    + 'only high lands by your rule, so they are held here and are not on the site. Each says '
+    + 'what was found, where, and why it is held; type it into the box if you agree. The chip '
+    + 'on every row says how sure the date already on file is: high, or medium.',
+  floornames: 'Exhibitor names on a conference floor that the Sunday scrub held for you. '
+    + 'Two readers read each name blind and agreed - it is a company (a vendor, a supplier or '
+    + 'a government buyer), or it is not a company (the page’s own text) - but at least one '
+    + 'of them was not highly confident, and your rule is that only high lands. So each name '
+    + 'stays on its floor as unsure: not filed as a supplier, not dropped, not on the board. '
+    + 'Each row says what both readers agreed, how sure they were and why it is held. '
+    + '"Seen" only hides the row; it changes nothing on the floor. A name a person reads '
+    + 'and rules on its floor drops out by itself. A name a reader took for a person is '
+    + 'never listed here.',
   acquisitions: 'The board reads fine but its slug does not match the company name, which '
     + 'usually means the company was acquired and its careers page now redirects to the parent. '
     + 'Confirming wires it up; a parent-company board must never be recorded as the subsidiary’s.',
@@ -5589,6 +5603,36 @@ RENDER.sweeps = s => {
   return n;
 };
 
+/* FLOOR NAMES HELD AT MEDIUM (the owner, 2026-12-22: "show me them now and put
+   something on admin board that flags it"). Both readers agreed; one was not
+   highly confident; nothing lands. The one button hides the row, nothing more. */
+RENDER.floornames = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.name || s.id));
+  const meta = el('div', 'kv');
+  if (s.conference) meta.append(el('span', 'chip', s.conference));
+  meta.append(el('span', 'chip', s.agreed === 'not_a_company'
+    ? 'both readers: not a company'
+    : 'both readers: is a company (' + (s.agreed || '?') + ')'));
+  meta.append(el('span', 'chip warn', (s.confidence || 'below high') + ' confidence: held, not on the board'));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  e.appendChild(el('div', 'kv', s.says || 'held for you'));
+  if (s.readers) e.appendChild(el('div', 'kv', 'the two readers said: ' + s.readers.split('|').join(' and ')));
+  if (s.on) e.appendChild(el('div', 'kv', 'held on ' + s.on + (s.event ? ' · ' + s.event : '')));
+  if (s.floor_url) {
+    const a = el('a', 'kv');
+    a.href = s.floor_url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'open the floor it was read from →';
+    e.appendChild(a);
+  }
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('floornames', s.id, 'Seen: keep it held'));
+  n.appendChild(row);
+  return n;
+};
+
 RENDER.sources = s => {
   const n = el('div', 'item');
   n.appendChild(el('h3', null, s.name || s.id));
@@ -5655,18 +5699,53 @@ RENDER.calendar = s => {
                 not_found: 'Their own page no longer carries this date',
                 undated: 'No date on file at all'}[s.kind]
                || 'Needs a date decision';
+  /* HELD AT MEDIUM BY THE SUNDAY SCRUB (the owner, 2026-12-22: "admin page,
+     differentiating them from high confidence and saying the problem"). The
+     dates passed every check but one reader rated them medium: shown, never
+     landed. Typing them into the box below is the only way they land. */
+  if (s.medium) {
+    const mb = el('div', 'kv', 'Found at medium confidence: held for you, not on the site');
+    mb.style.fontWeight = '700';
+    n.appendChild(mb);
+    const mm = el('div', 'kv');
+    const rt = s.medium.ratings || [];
+    mm.append(el('span', 'chip warn', rt.length === 2 && rt[0] === rt[1]
+      ? 'both readers rated it ' + rt[0] : 'readers rated it ' + rt.join(' and ')));
+    n.appendChild(mm);
+  }
   const band = el('div', 'kv', head);
   band.style.fontWeight = '700';
   n.appendChild(band);
 
   const e = el('div', 'evi');
   e.appendChild(document.createTextNode(s.says || ''));
+  if (s.medium) {
+    const m = s.medium;
+    e.appendChild(el('div', 'kv', m.side === 'past'
+      ? 'past edition (its floor) found: ' + m.dates
+      : 'next edition found: ' + m.dates + (m.city ? ' · ' + m.city : '')));
+    if (m.why) e.appendChild(el('div', 'kv', m.why));
+    if (m.source) {
+      const ms = el('a', 'kv');
+      ms.href = m.source; ms.target = '_blank'; ms.rel = 'noopener';
+      ms.textContent = 'where it was found →';
+      e.appendChild(ms);
+    }
+  }
   const bits = [];
   if (s.dates) bits.push('on file: ' + s.dates);
   if (s.city) bits.push(s.city);
-  if (s.confidence) bits.push('confidence: ' + s.confidence);
   if (s.source) bits.push('source: ' + s.source);
-  if (bits.length) e.appendChild(el('div', 'kv', bits.join(' · ')));
+  if (bits.length || s.confidence) {
+    const kv = el('div', 'kv');
+    /* how sure the date ON FILE is, as a chip: medium apart from high on every
+       row, the ones landed at medium in earlier hand rounds included */
+    if (s.confidence === 'high' || s.confidence === 'medium')
+      kv.append(el('span', s.confidence === 'medium' ? 'chip warn' : 'chip', 'on file at ' + s.confidence));
+    else if (s.confidence) kv.append(el('span', 'chip', s.confidence));
+    if (bits.length) kv.append(document.createTextNode(bits.join(' · ')));
+    e.appendChild(kv);
+  }
   if (s.url) {
     const a = el('a', 'kv');
     a.href = s.url; a.target = '_blank'; a.rel = 'noopener';

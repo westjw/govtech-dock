@@ -118065,6 +118065,12 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
     lone = sf.merge(R("unsure", "low", person=True), R("vendor")) or {}
     if (lone.get("code"), lone.get("person"), lone.get("held")) != ("held_person", True, "not_a_company"):
         errors += fail(f"a lone person flag is not held as a person: {lone}")
+    # THE DOOR ROW CARRIES THE CODE (both readers' not_a_company at medium is held too)
+    rows = sf._verdicts({"k": sf.merge(R("not_a_company", "medium"), R("not_a_company"))},
+                        {"k": {"name": "Member Login", "pairs": [{"file": "exhibitors_X_2099.json", "name": "Member Login",
+                                                                   "event": "X 2099"}]}})
+    if [(r.get("verdict"), r.get("code"), r.get("held")) for r in rows] != [("unsure", "held_medium", "not_a_company")]:
+        errors += fail(f"the door row of a medium not_a_company agreement does not carry code held_medium: {rows}")
 
     # ---- the run: one floor, one name per row of the table, through the door
     names = {"Alder Permit Cloud": (("vendor", "high"), ("vendor", "high")),
@@ -118122,6 +118128,13 @@ def check_the_floor_stage_lands_only_what_two_blind_readers_agree_on() -> int:
             errors += fail("a name the second reader did not answer was given a verdict")
         if (rd.get("Dogwood Meters") or {}).get("disputed") != "vendor":
             errors += fail("the vendor/supplier dispute was not kept in the reading record")
+        # THE HOLD'S CODE RIDES TO THE TRAIL (the desk's held-names tab finds a medium
+        # hold by it, 2026-12-22), and a person's coded record never keeps it
+        fir = rd.get("Fir Data Works") or {}
+        if (fir.get("code"), fir.get("held"), fir.get("why")) != ("held_medium", "vendor", sf.HELD["held_medium"]):
+            errors += fail(f"a medium agreement's trail record does not keep its code, verdict and sentence: {fir}")
+        if any("code" in r for r in coded.values()):
+            errors += fail(f"a person's coded record kept a code field: {list(coded.values())}")
         for n, code in (("Alder Permit Cloud", sf.WHYS["tech_product"][1]),
                         ("Ivy Prose Systems", sf.HELD["unlisted"]), ("Juniper Mismatch", sf.HELD["unlisted"])):
             why = ((ex.get(n) or {}).get("read") or {}).get("why")
@@ -119143,7 +119156,7 @@ def _cs_flat(text) -> str:
 # it here, to ALLOWED, and to sc.WRITES, in the same change.
 _CS_SCRUB_WRITES = ("agent_proposals.json",
                     "companies.json", "suppliers.json", "conferences.json", "conference_date_report.json",
-                    "conference_facts.json",
+                    "conference_dates_medium.json", "conference_facts.json",
                     "conference_scrub_tries.json",
                     "board.json", "held_roles.json", "llm_log.jsonl", "admin_journal.jsonl",
                     "conference_intake/govtech_candidates.json", "exhibitors_*.json",
@@ -119455,7 +119468,8 @@ def _cs_workflow_problems(yml: str) -> list:
     m = re.search(r"ALLOWED='([^']+)'", sr)
     allowed = re.compile(m.group(1)) if m else None
     must = ["data/agent_proposals.json", "data/companies.json", "data/suppliers.json", "data/conferences.json",
-            "data/conference_date_report.json", "data/conference_scrub_tries.json", "data/board.json", "data/held_roles.json", "data/llm_log.jsonl",
+            "data/conference_date_report.json", "data/conference_dates_medium.json",
+            "data/conference_scrub_tries.json", "data/board.json", "data/held_roles.json", "data/llm_log.jsonl",
             "data/conference_facts.json",
             "data/admin_journal.jsonl", "data/exhibitors_GFOA_2027.json",
             "data/conference_intake/govtech_candidates.json", "data/conference_intake/reads/GFOA_2027.json",
@@ -123832,12 +123846,21 @@ def _sd_privacy_problems() -> list:
     who = f"Keynote: {_SD_PRIVATE[2]}, {_SD_PRIVATE[0]}, {_SD_PRIVATE[1]}, at the {_SD_PRIVATE[3]}"
     line = f"Join us {_SD_NEXT} in Phoenix, AZ for the Alpha Summit. {who}."
     rows = [_sd_row(), _sd_row("Kappa Forum 2098", "Kappa Forum", "https://kappa.test/"),
-            _sd_row("Lambda Expo 2098", "Lambda Expo", "https://lambda.test/")]
+            _sd_row("Lambda Expo 2098", "Lambda Expo", "https://lambda.test/"),
+            _sd_row("Mu Summit 2098", "Mu Summit", "https://mu.test/")]
+    mu = f"Join us March 3-5, 2099 in Phoenix, AZ for the Mu Summit. {who}"
     pages = dict(_sd_alpha(f"<h1>Alpha Summit 2099</h1><p>{line}</p>"), **{
         "https://kappa.test/": _sd_page("Kappa", f"<h1>Kappa Forum 2098</h1><p>Thank you. {who}.</p>"),
-        "https://lambda.test/": _sd_page("Lambda", f"<h1>Lambda Expo 2099</h1><p>March 3-5, 2099. {who}.</p>")})
+        "https://lambda.test/": _sd_page("Lambda", f"<h1>Lambda Expo 2099</h1><p>March 3-5, 2099. {who}.</p>"),
+        "https://mu.test/": _sd_page("Mu", f"<h1>Mu Summit 2099</h1><p>{mu}.</p>")})
 
     def read(user):
+        if "mu.test" in user:
+            # HELD AT MEDIUM (the owner's 12-22 answer): kept for the desk in
+            # conference_dates_medium.json, which must carry none of the page's words either
+            return _sd_ans(_sd_next(dates="March 3-5, 2099", dq=mu, eq="Mu Summit 2099", src="https://mu.test/",
+                                    conf="medium", city=f"Phoenix, {_SD_PRIVATE[2]} {_SD_PRIVATE[1]}", cq=mu),
+                           why=f"{who} said so")
         if "kappa.test" in user:
             return _sd_ans(_sd_next("unannounced", src="https://kappa.test/"),
                            why=f"{who} will announce the dates later")
@@ -123870,6 +123893,11 @@ def _sd_privacy_problems() -> list:
             out.append(f"an 'unannounced' row's public note is {note!r}, not the sentence this file wrote")
         if "conference_date_report.json" not in files:
             out.append("the report conference_dates.py --json writes is not among the files scanned (sc.WRITES)")
+        if "conference_dates_medium.json" not in files or "Mu Summit 2098" not in files["conference_dates_medium.json"]:
+            out.append("the medium-held dates file is not among the files scanned (sc.WRITES), or holds no row, "
+                       "so the scan proved nothing")
+        if got["Mu Summit 2098"].get("dates") != rows[3]["dates"]:
+            out.append("a date held at medium reached the public catalogue")
     return out
 
 
@@ -123924,6 +123952,500 @@ def check_the_dates_stage_writes_no_page_words_or_people() -> int:
     finally:
         sd.summary_lines = keep_lines
     errors += _scrub_real_unchanged(real, "the dates privacy check")
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# HELD AT MEDIUM, ON THE DESK (the owner, 2026-12-22). Floor names both readers agreed
+# on below high confidence: "show me them now and put something on admin board that
+# flags it". Next-edition dates one reader rated medium: "admin page, differentiating
+# them from high confidence and saying the problem". He did not say land them:
+# FLOOR_MEDIUM and DATES_MEDIUM stay "hold", and nothing here reaches the public site.
+
+def _fn_mutant(module, name: str, old: str, new: str):
+    """module.<name> rebuilt from its source with `old` replaced by `new` (once), in a
+    copy of the module's namespace: a mutant for one call, the module left as it is."""
+    import inspect
+    import textwrap
+    src = textwrap.dedent(inspect.getsource(getattr(module, name)))
+    if src.count(old) != 1:
+        raise AssertionError(f"{module.__name__}.{name} no longer says {old!r}: the mutant is stale")
+    ns = dict(vars(module))
+    exec(compile(src.replace(old, new), f"<mutant {name}>", "exec"), ns)
+    return ns[name]
+
+
+_FN_FILE = "exhibitors_Fix_Expo_2099.json"
+
+
+def _fn_fixture(tmp: pathlib.Path) -> None:
+    """A floor and its reads trail, one record of each kind the held-names tab must
+    tell apart, and one dismissal."""
+    import read_floor as rf
+    import scrub_floors as sf
+    by, on = "agent:scrub-floors", "2099-01-04"
+    med = sf.HELD["held_medium"]
+
+    def rec(name, code, held=None, readers="vendor|vendor", why=None, **kw):
+        r = {"file": _FN_FILE, "name": name, "event": "Fix Expo 2099", "verdict": "unsure",
+             "why": why if why is not None else sf.why_sentence(code), "confidence": "medium",
+             "readers": readers, "by": by, "on": on}
+        if code:
+            r["code"] = code
+        if held:
+            r["held"] = held
+        r.update(kw)
+        return r
+    recs = [rec("Alder Permit Cloud", "held_medium", "vendor"),
+            rec("Member Login", "held_medium", "not_a_company", readers="not_a_company|not_a_company"),
+            # written before the code was kept: found by its sentence, with the agreed verdict
+            rec("Birch Paving Co", None, "supplier", readers="supplier|supplier", why=med),
+            # a person, kept as a code by the door, and one that kept a name by hand
+            {"file": _FN_FILE, "event": "Fix Expo 2099", "verdict": "unsure", "confidence": "medium",
+             "held": "not_a_company", "by": by, "on": on, "name_sha": rf.name_sha("Hazel Quennbury"),
+             "why": rf.PERSON_HELD_WHY, "person": True},
+            rec("Holly Quennbury", "held_medium", "vendor", person=True),
+            rec("Cedar Thing", "cannot_tell", readers="unsure|unsure"),
+            rec("Dogwood Meters", "readers_split", readers="vendor|agency", disputed="vendor|agency"),
+            {"file": _FN_FILE, "name": "Elm Notes", "verdict": "unsure", "why": "unclear from the page",
+             "by": "agent:reader+skeptic", "on": "2026-10-10"},
+            rec("Fir Data Works", "held_medium", "vendor"),
+            rec("Ginkgo Answers", "held_medium", "agency", readers="agency|agency")]
+    floor = []
+    for r in recs:
+        if not r.get("name"):
+            continue
+        rd = {"verdict": "unsure", "why": r["why"], "by": r["by"], "on": r["on"]}
+        if r["name"] == "Fir Data Works":     # ruled since, by a person
+            rd = {"verdict": "vendor", "why": "sells permitting software", "by": "owner", "on": "2099-01-05"}
+        floor.append({"name": r["name"], "is_govtech": None, "read": rd})
+    (tmp / _FN_FILE).write_text(json.dumps({"event_tag": "Fix Expo 2099", "conference": "Fix Expo",
+                                            "found": True, "source_url": "https://fix-expo.test/exhibitors",
+                                            "exhibitors": floor}, indent=1))
+    (tmp / "conference_intake" / "reads").mkdir(parents=True, exist_ok=True)
+    (tmp / "conference_intake" / "reads" / "Fix_Expo_2099.json").write_text(json.dumps(recs, indent=1))
+    import conference_intake as ci
+    (tmp / "admin_dismissed.json").write_text(json.dumps({"floornames": {
+        f"{_FN_FILE}|{ci.norm('Ginkgo Answers')}": {"on": "2099-01-05", "by": "owner", "why": "Seen: keep it held"}}}))
+
+
+def _fn_problems(q) -> list:
+    """q (admin.q_floornames or a mutant) over the fixture: [] when exactly the three
+    medium holds come back, each with every field the desk draws, and nothing is written."""
+    import conference_intake as ci
+    import scrub_floors as sf
+    out = []
+    with _sandbox_admin({}) as tmp:
+        _fn_fixture(tmp)
+        before = _cs_bytes(tmp)
+        try:
+            rows = q([], {})
+        except Exception as exc:                  # noqa: BLE001 - a crash is the failure
+            return [f"q_floornames raised {type(exc).__name__}: {exc}"]
+        if _cs_changed(before, _cs_bytes(tmp)):
+            out.append(f"the held-names queue wrote {_cs_changed(before, _cs_bytes(tmp))}: it must write nothing")
+    got = [r.get("name") for r in rows]
+    want = ["Alder Permit Cloud", "Birch Paving Co", "Member Login"]
+    if got != want:
+        out.append(f"the held-names tab lists {got}, not {want} (the medium holds, both kinds, an old record by "
+                   f"its sentence; never a person, another hold, a hand unsure, a name ruled since or a dismissal)")
+    for r in rows:
+        need = {"id": f"{_FN_FILE}|{ci.norm(r.get('name'))}", "conference": "Fix Expo", "event": "Fix Expo 2099",
+                "file": _FN_FILE, "floor_url": "https://fix-expo.test/exhibitors", "confidence": "medium",
+                "says": sf.HELD["held_medium"], "by": "agent:scrub-floors", "on": "2099-01-04"}
+        bad = {k: r.get(k) for k, v in need.items() if r.get(k) != v}
+        if bad or not r.get("agreed") or len(str(r.get("readers") or "").split("|")) != 2:
+            out.append(f"{r.get('name')}: the row the desk draws is wrong or short: {bad or r}")
+    agreed = {r.get("name"): r.get("agreed") for r in rows}
+    if agreed.get("Member Login") != "not_a_company" or agreed.get("Alder Permit Cloud") != "vendor":
+        out.append(f"what both readers agreed is not carried: {agreed}")
+    return out
+
+
+def check_held_floor_names_reach_the_desk() -> int:
+    """admin.q_floornames, the "Floor names held for you" tab (the owner's 12-22 answer).
+
+    From the reads trail: a name both readers agreed on - a company or not a company -
+    below high confidence (code held_medium, or the held_medium sentence with the
+    agreed verdict on a record written before the code was kept), while its floor
+    entry still carries that unsure reading, and not dismissed. Never a person's
+    record (a code, or a name flagged a person), a cannot-tell, a split, an older hand
+    unsure, a name ruled since. It writes nothing. End to end, the floor stage's own
+    trail record of a medium agreement reaches the tab, and Waiting on you carries a
+    live line that opens it.
+
+    Mutants it catches: the person filter removed, the floor cross-check removed, the
+    dismissal ignored."""
+    import admin
+    import desk
+    import scrub_common as sc
+    import scrub_floors as sf
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _fn_problems(admin.q_floornames):
+        errors += fail(f"the held floor names: {p}")
+    for what, old, new in (
+            ("the person filter removed", 'if r.get("person") or r.get("name_sha") or not isinstance',
+             "if not isinstance"),
+            ("the floor cross-check removed",
+             'if read_now.get("verdict") != "unsure" or read_now.get("by") != r.get("by"):', "if False:"),
+            ("the dismissal ignored", "if rid in gone:", "if False:")):
+        try:
+            mutant = _fn_mutant(admin, "q_floornames", old, new)
+        except (AssertionError, OSError, TypeError) as exc:
+            errors += fail(f"the held-floor-names mutant {what!r} could not be built: {exc}")
+            continue
+        if not _fn_problems(mutant):
+            errors += fail(f"the held-floor-names check passes {what}")
+    # THE FLAG: a live line on Waiting on you (and the brief), with a button to the tab
+    with _sandbox_admin({}) as tmp:
+        _fn_fixture(tmp)
+        w = [x for x in desk.questions(check_launch=False)["watch"] if x.get("queue") == "floornames"]
+        if [(x.get("n"), x.get("text")) for x in w] != [
+                (3, "3 floor name(s) on 1 floor(s) held: both readers agreed, not at high confidence.")]:
+            errors += fail(f"Waiting on you does not flag the held floor names: {w}")
+    with _sandbox_admin({}):
+        if any(x.get("queue") == "floornames" for x in desk.questions(check_launch=False)["watch"]):
+            errors += fail("Waiting on you flags held floor names when there are none")
+    # END TO END: the floor stage's own record of a medium agreement reaches the tab
+    names = {"Fir Data Works": (("vendor", "high"), ("vendor", "medium")),
+             "Pine Signals": (("not_a_company", "medium"), ("not_a_company", "high")),
+             "Elm Analytics": (("supplier", "high"), ("vendor", "high")),
+             "Alder Permit Cloud": (("vendor", "high"), ("vendor", "high"))}
+    fname, doc = _sf_floor("Fixture Expo 2099", list(names))
+    with _scrub_world({fname: doc}, _sf_answer(lambda n, second: names[n][1 if second else 0])) as w:
+        sf.run(sc.Budget(5.0), w.tmp / "work", today=dt.date(2099, 1, 4))
+        got = sorted((r["name"], r["agreed"]) for r in admin.q_floornames([], {}))
+        if got != [("Fir Data Works", "vendor"), ("Pine Signals", "not_a_company")]:
+            errors += fail(f"after a floor run the held-names tab shows {got}, not the two medium agreements")
+    errors += _scrub_real_unchanged(real, "the held-floor-names check")
+    return errors
+
+
+def _md_row_ok(e: dict, side: str, dates: str, src: str) -> list:
+    import scrub_dates as sd
+    out = []
+    if not isinstance(e, dict) or set(e) - set(sd.MEDIUM_KEYS):
+        out.append(f"a kept entry carries keys outside the allow-list: {e}")
+        return out
+    want = {"side": side, "dates": dates, "source": src, "ratings": ["high", "medium"], "code": "medium",
+            "why": sd.HELD["medium"]}
+    bad = {k: e.get(k) for k, v in want.items() if e.get(k) != v}
+    if bad:
+        out.append(f"the kept entry is {e}, wrong in {bad}")
+    return out
+
+
+def _md_problems() -> list:
+    """A medium date through merge, a live run, the next runs and the desk's queue: []
+    when it is held (never to the door), kept, kept while resting, deleted once a high
+    read lands, and shown on its passed/undated row."""
+    import conference_dates as cd
+    import desk
+    import scrub_common as sc
+    import scrub_dates as sd
+    out = []
+    # ---- merge: high + medium is held, the date kept, nothing to the door
+    pages = [_sd_pg(f"Alpha Summit 2099\nJoin us {_SD_NEXT} in Phoenix, AZ for the Alpha Summit.\n{_sd_filler()}")]
+    m = sd.merge(_sd_row(), [], sd.side(_sd_ans(_sd_next(conf="medium"))),
+                 sd.side(_sd_ans(_sd_next(), verdict="confirmed")), pages, _SD_TODAY, bad=[])
+    if m["next"] is not None or sd.read_of("Alpha Summit 2098", m) is not None or m["code"] != "medium" \
+            or (m.get("medium") or {}).get("dates") != _SD_NEXT or m["medium"].get("side") != "next":
+        out.append(f"a high/medium next edition was not held with its date kept: next {m['next']}, "
+                   f"code {m['code']}, medium {m.get('medium')}")
+    row = _sd_row("Delta Expo 2099", "Delta Expo", "https://delta.test/", dates=None)
+    text = f"Delta Expo 2099\nHeld March 3-5, 2099 in Denver. Thank you!\n{_sd_filler()}"
+    held = {"dates": "March 3-5, 2099", "confidence": "high", "dates_quote": "Held March 3-5, 2099 in Denver",
+            "event_quote": "Delta Expo 2099", "source": "https://delta.test/"}
+    un = _sd_next("unannounced", src="https://delta.test/")
+    m = sd.merge(row, [], sd.side(_sd_ans(un, held=dict(held, confidence="medium"), why="only_this_edition")),
+                 sd.side(_sd_ans(un, held=held, why="only_this_edition", verdict="confirmed",
+                                 held_verdict="confirmed")),
+                 [_sd_pg(text, "https://delta.test/")], dt.date(2099, 6, 7), bad=[])
+    if m["held"] is not None or "held_dates" in (sd.read_of("Delta Expo 2099", m) or {}) \
+            or (m.get("medium") or {}).get("side") != "past" or m["medium"].get("dates") != "March 3-5, 2099":
+        out.append(f"a high/medium past edition was not held with its date kept: held {m['held']}, "
+                   f"medium {m.get('medium')}")
+    # ---- a run: dry writes nothing; live keeps it; the row stays passed and is shown
+    medium_read = {"on": True}
+
+    def read(user):
+        return _sd_ans(_sd_next(conf="medium" if medium_read["on"] else "high"))
+    pages = _sd_alpha()
+    with _sd_world([_sd_row()], pages, _sd_answer(read, lambda u: _sd_ans(_sd_next(), verdict="confirmed"))) as w:
+        path = w.tmp / cd.MEDIUM_FILE
+        _sd_run(w, dry=True)
+        if path.exists():
+            out.append("a dry run wrote the medium-held file")
+        rep = _sd_run(w)
+        got = _sd_rows(w)["Alpha Summit 2098"]
+        doc = json.loads(path.read_text()) if path.exists() else {}
+        kept = (doc.get("rows") or {}).get("Alpha Summit 2098")
+        if got.get("dates") == _SD_NEXT or rep["landed"]:
+            out.append(f"a medium date landed: {got.get('dates')!r}")
+        if set(doc) != {"note", "generated", "rows"} or doc.get("note") != sd.MEDIUM_NOTE or not kept:
+            out.append(f"a live run did not keep the medium date: {doc}")
+        else:
+            out += _md_row_ok(kept, "next", _SD_NEXT, _SD_URL)
+        e = sc.read_tries()["dates"].get("Alpha Summit 2098") or {}
+        if e.get("outcome") != "held" or "medium" not in (e.get("counts") or {}):
+            out.append(f"the tries stamp of a medium hold does not keep its code: {e}")
+        q = [r for r in cd.q_calendar(today=_SD_TODAY) if r["id"] == "Alpha Summit 2098"]
+        if [(r["kind"], (r.get("medium") or {}).get("dates")) for r in q] != [("passed", _SD_NEXT)]:
+            out.append(f"q_calendar does not show the medium date on its passed row: {q}")
+        # the desk's queue asks q_calendar about today; the fixture's dates are 2098-2099
+        q_cal = cd.q_calendar
+        try:
+            cd.q_calendar = lambda *a, **k: q_cal(today=_SD_TODAY)
+            flag = [x for x in desk.questions(check_launch=False)["watch"] if x.get("queue") == "calendar"]
+        finally:
+            cd.q_calendar = q_cal
+        if [(x.get("n"), x.get("text")) for x in flag] != [
+                (1, "1 conference date(s) found at medium confidence, held for you (not on the site).")]:
+            out.append(f"Waiting on you does not flag the medium date: {flag}")
+        week = _SD_TODAY + dt.timedelta(days=7)
+        sel = [it["row"]["event_tag"] for it in sd.queue(week, sc.read_tries(), 15)["items"]]
+        if sel != ["Alpha Summit 2098"]:
+            out.append(f"the scrub's queue no longer reads the medium-held row a week later: {sel}")
+        # the same pages a week later: unchanged, rested, and the entry KEPT
+        rep = _sd_run(w, today=week)
+        doc2 = json.loads(path.read_text()) if path.exists() else {}
+        if rep["unchanged"] != 1 or rep["calls"] or (doc2.get("rows") or {}).get("Alpha Summit 2098") != kept:
+            out.append(f"an unchanged-page run lost the medium entry (unchanged {rep['unchanged']}, calls "
+                       f"{rep['calls']}): {doc2}")
+        # the rest over, new pages, both readers high: it lands and the entry goes
+        medium_read["on"] = False
+        pages[_SD_URL] = pages[_SD_URL].replace("for the Alpha Summit.", "for the Alpha Summit. Register now.")
+        later = week + dt.timedelta(days=sd.REST_DAYS + 1)
+        rep = _sd_run(w, today=later)
+        doc3 = json.loads(path.read_text()) if path.exists() else {}
+        if _sd_rows(w)["Alpha Summit 2098"].get("dates") != _SD_NEXT or (doc3.get("rows") or {}):
+            out.append(f"a later high read did not land and take the medium entry out: "
+                       f"{_sd_rows(w)['Alpha Summit 2098'].get('dates')!r}, {doc3}")
+    # ---- q_calendar: shown only while the dates on file differ, never once ruled
+    rows = [_sd_row("Delta Expo 2099", "Delta Expo", "https://delta.test/", dates=None),
+            _sd_row("Eta Expo 2099", "Eta Expo", "https://eta.test/", dates=None, held_dates="March 3-5, 2099"),
+            _sd_row("Theta Expo 2099", "Theta Expo", "https://theta.test/", dates=None)]
+    with _sd_world(rows, {}, _sd_answer(lambda u: {})) as w:
+        e = {"side": "past", "dates": "March 3-5, 2099", "source": "https://x.test/", "ratings": ["high", "medium"],
+             "code": "medium", "why": sd.HELD["medium"], "on": "2099-01-04"}
+        (w.tmp / cd.MEDIUM_FILE).write_text(json.dumps({"rows": {t: dict(e, source=f"https://{t[:4].lower()}.test/")
+                                                                  for t in ("Delta Expo 2099", "Eta Expo 2099",
+                                                                            "Theta Expo 2099")}}))
+        (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
+            {"Theta Expo 2099": {"outcome": "unannounced", "on": "2099-01-01", "by": "owner"}}))
+        q = {r["id"]: r for r in cd.q_calendar(today=_SD_TODAY)}
+        if [(t, r["kind"], bool(r.get("medium"))) for t, r in q.items()] != \
+                [("Delta Expo 2099", "undated", True), ("Eta Expo 2099", "undated", False)]:
+            out.append(f"q_calendar shows {[(t, r['kind'], bool(r.get('medium'))) for t, r in q.items()]}: a medium "
+                       f"date on an undated row first, kind kept; none once on file; none once ruled")
+    return out
+
+
+def check_medium_dates_are_held_kept_and_shown() -> int:
+    """A next-edition (or past-edition) date both readers found and every check passed,
+    but one rated medium (DATES_MEDIUM = "hold"; the owner's 12-22 answer: "admin page,
+    differentiating them from high confidence and saying the problem").
+
+    merge holds it (nothing to the door) and keeps it as `medium`; a live run writes it
+    to data/conference_dates_medium.json with allow-listed keys only and stamps the
+    hold's code in the tries file; a dry run writes nothing; a run that rests the row
+    (the same pages) keeps the entry; a later high read lands and takes it out.
+    q_calendar shows it on its row, the kind kept (passed or undated) so the scrub keeps
+    reading it, first in the list, and never once the dates are on file or the tag is
+    ruled. Waiting on you carries a live line that opens the tab.
+
+    Mutants it catches: the delete-on-unread bug (every entry not merged this run
+    dropped), the kind changed (the scrub would stop reading the row)."""
+    import conference_dates as cd
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    if sd.DATES_MEDIUM != "hold":
+        errors += fail(f"DATES_MEDIUM is {sd.DATES_MEDIUM!r}: the owner has not said medium dates land")
+    for p in _md_problems():
+        errors += fail(f"the medium-held dates: {p}")
+    for mod, name, old, new, what in (
+            (sd, "keep_medium", "rows = {t: {k: e[k] for k in MEDIUM_KEYS if k in e} for t, e in was.items()}",
+             "rows = {}", "the delete-on-unread bug"),
+            (cd, "q_calendar", 'out[-1]["medium"] = dict(m)', 'out[-1]["medium"] = dict(m); out[-1]["kind"] = "medium"',
+             "the kind changed")):
+        keep = getattr(mod, name)
+        try:
+            mutant = _fn_mutant(mod, name, old, new)
+        except (AssertionError, OSError, TypeError) as exc:
+            errors += fail(f"the medium-dates mutant {what!r} could not be built: {exc}")
+            continue
+        try:
+            setattr(mod, name, mutant)
+            if not _md_problems():
+                errors += fail(f"the medium-dates check passes {what}")
+        finally:
+            setattr(mod, name, keep)
+    errors += _scrub_real_unchanged(real, "the medium-dates check")
+    return errors
+
+
+def _md_lost_problems() -> list:
+    """A medium date the 2026-12-23 run held NOWHERE (that run's code kept no entry and
+    stamped no code): [] when the next run reads the tag again instead of resting it,
+    whatever the clock, and keeps the date; and a hold for another reason still rests."""
+    import conference_dates as cd
+    import scrub_common as sc
+    import scrub_dates as sd
+    out = []
+    four = _SD_TODAY + dt.timedelta(days=4)
+    for what, counts, again in (("no reason recorded", None, True), ("held for medium", {"medium": 1}, True),
+                                ("held for another reason", {"differ": 1}, False)):
+        with _sd_world([_sd_row()], _sd_alpha(), _sd_answer(
+                lambda u: _sd_ans(_sd_next(conf="medium")), lambda u: _sd_ans(_sd_next(), verdict="confirmed"))) as w:
+            _sd_run(w)
+            # AS THE OLD CODE LEFT IT: a held stamp with its digest, and no entry kept
+            (w.tmp / cd.MEDIUM_FILE).unlink(missing_ok=True)
+            tries = sc.read_tries()
+            e = tries["dates"]["Alpha Summit 2098"]
+            e.pop("counts", None)
+            if counts:
+                e["counts"] = counts
+            sc.write_tries(tries)
+            rep = _sd_run(w, today=four)
+            kept = cd.medium_held().get("Alpha Summit 2098")
+            if again and (rep["selected"], rep["unchanged"], bool(rep["calls"]), bool(kept)) != (1, 0, True, True):
+                out.append(f"a tag {what} with no kept entry was not read again on the next run: selected "
+                           f"{rep['selected']}, unchanged {rep['unchanged']}, calls {rep['calls']}, kept {kept}")
+            if not again and (rep["selected"], rep["calls"], rep["not_due"]) != (0, 0, 1):
+                out.append(f"a tag {what} was read again before it was due: {rep['selected']} selected, "
+                           f"{rep['calls']} call(s)")
+            # AND ON THE CLOCK, WITH ITS PAGES UNCHANGED: read, not rested (or rested)
+            tries = sc.read_tries()
+            e = tries["dates"]["Alpha Summit 2098"]
+            (w.tmp / cd.MEDIUM_FILE).unlink(missing_ok=True)
+            e.pop("counts", None)
+            if counts:
+                e["counts"] = counts
+            e.update(outcome="held", tried=_SD_TODAY.isoformat())
+            e.pop("rest_until", None)
+            sc.write_tries(tries)
+            rep = _sd_run(w, today=_SD_TODAY + dt.timedelta(days=8))
+            if again and (rep["unchanged"], bool(rep["calls"])) != (0, True):
+                out.append(f"a tag {what}, its pages unchanged, was rested, not read: {rep['unchanged']} unchanged")
+            if not again and (rep["unchanged"], rep["calls"]) != (1, 0):
+                out.append(f"a tag {what}, its pages unchanged, was read again: {rep['calls']} call(s)")
+    return out
+
+
+def check_a_medium_date_held_nowhere_is_read_again() -> int:
+    """RECOVERY (2026-12-23): a live run pressed before this change held its medium
+    dates nowhere - no entry, no code on the stamp - and its digest would rest the tag
+    28 days on unchanged pages. A tag whose last stamp says held for medium, or held
+    with no reason recorded, and which has no entry in conference_dates_medium.json is
+    read on the next run, the clock and the unchanged-page rest aside; a hold for
+    another reason rests as before.
+
+    Mutant it catches: the recovery rule removed (lost_medium always False)."""
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _md_lost_problems():
+        errors += fail(f"the lost medium dates: {p}")
+    keep = sd.lost_medium
+    try:
+        sd.lost_medium = lambda *a, **k: False
+        if not _md_lost_problems():
+            errors += fail("the lost-medium check passes the recovery rule removed")
+    finally:
+        sd.lost_medium = keep
+    errors += _scrub_real_unchanged(real, "the lost-medium check")
+    return errors
+
+
+def check_nothing_public_reads_the_held_medium_items() -> int:
+    """THE DESK CHANGES NOTHING PUBLIC. conference_dates_medium.json is named only by
+    the stage that writes it (scrub_dates), the queue that shows it (conference_dates)
+    and the scrub's list of what it writes (scrub_common.WRITES): no build_*.py, no
+    export_*, no page of the site and no function reads it. The held floor names are
+    read only by admin.q_floornames, which writes nothing (check_held_floor_names_reach
+    _the_desk). And the 14 rows landed at medium in earlier hand rounds are left as
+    they are: this change publishes no confidence of its own."""
+    errors = 0
+    words = ("conference_dates_medium", "medium_held", "MEDIUM_FILE")
+    allowed = {"scripts/scrub_dates.py", "scripts/conference_dates.py", "scripts/scrub_common.py",
+               "scripts/selftest.py", ".github/workflows/conference-scrub.yml"}
+    for p in sorted([*ROOT.glob("scripts/*.py"), *ROOT.glob("scripts/*.mjs"), *ROOT.glob("*.html"),
+                     *ROOT.glob("functions/**/*.js"), *ROOT.glob(".github/workflows/*.yml")]):
+        rel = str(p.relative_to(ROOT))
+        if rel in allowed:
+            continue
+        text = p.read_text(errors="replace")
+        hit = [x for x in words if x in text]
+        if hit:
+            errors += fail(f"{rel} names {hit}: only the dates stage, its queue and the scrub's write list may")
+    build = [p for p in ROOT.glob("scripts/*.py") if p.name.startswith(("build_", "export_"))]
+    if not build:
+        errors += fail("no build_*.py or export_*.py found: the guard above proved nothing")
+    for p in build:
+        if "q_floornames" in p.read_text(errors="replace") or "floornames" in p.read_text(errors="replace"):
+            errors += fail(f"{p.name} reads the held floor names")
+    return errors
+
+
+def check_the_held_desk_draws_medium_apart_from_high() -> int:
+    """admin.html's own script, EXECUTED (scripts/held_desk_harness.mjs; the owner's
+    desk-first rule): the held floor names row, a Conference dates row held at medium
+    and one on file at high, and Waiting on you with both flag lines. The medium band
+    and its warn chip are on the medium row alone, the reason is printed, the chip on
+    file says high or medium, the one floor-name button only dismisses, and each flag
+    line's Open it goes to its tab."""
+    import shutil as _sh
+    errors = 0
+    if not _sh.which("node"):
+        note("node not installed; held_desk_harness.mjs was not executed this run")
+        return 0
+    r = subprocess.run(["node", str(ROOT / "scripts" / "held_desk_harness.mjs")], capture_output=True,
+                       text=True, timeout=120)
+    try:
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return fail(f"held_desk_harness.mjs printed no JSON: {r.stderr[:400]}")
+    for k, v in out.items():
+        if isinstance(v, dict) and v.get("threw"):
+            errors += fail(f"the held desk harness, {k}: {v['threw'][:400]}")
+    fl = out.get("floornames") or {}
+    for need in ("Alder Permit Cloud", "Fix Expo", "both readers: is a company (vendor)",
+                 "medium confidence: held, not on the board", "both readers agreed, but not at high confidence",
+                 "the two readers said: vendor and vendor", "open the floor it was read from"):
+        if need not in (fl.get("text") or ""):
+            errors += fail(f"the held floor name row does not say {need!r}: {fl.get('text')!r}")
+    if fl.get("warn") != ["medium confidence: held, not on the board"] or fl.get("buttons") != ["Seen: keep it held"]:
+        errors += fail(f"the held floor name row's warn chip or buttons are wrong: {fl}")
+    if fl.get("sent") != [{"queue": "floornames", "key": "exhibitors_Fix_Expo_2099.json|alder permit cloud",
+                           "why": "Seen: keep it held"}] or not fl.get("removed"):
+        errors += fail(f"the floor name's one button did not dismiss its row, and only that: {fl.get('sent')}")
+    nc = out.get("not_a_company") or {}
+    if "both readers: not a company" not in (nc.get("text") or ""):
+        errors += fail(f"a held not-a-company name does not say so: {nc.get('text')!r}")
+    md, hi = out.get("medium") or {}, out.get("high") or {}
+    for need in ("Found at medium confidence: held for you, not on the site", "readers rated it high and medium",
+                 "next edition found: October 9-12, 2099 · Phoenix, AZ", "a reader rated it medium",
+                 "where it was found", "on file at high"):
+        if need not in (md.get("text") or ""):
+            errors += fail(f"the medium-held dates row does not say {need!r}: {md.get('text')!r}")
+    if md.get("warn") != ["readers rated it high and medium"]:
+        errors += fail(f"the medium-held dates row's warn chips are {md.get('warn')}")
+    if "medium confidence" in (hi.get("text") or "").lower() or "Found at medium" in (hi.get("text") or "") \
+            or hi.get("warn") or "on file at high" not in (hi.get("text") or ""):
+        errors += fail(f"a row on file at high draws a medium mark, or no chip: {hi}")
+    lm = out.get("landed_medium") or {}
+    if lm.get("warn") != ["on file at medium"] or "Found at medium" in (lm.get("text") or ""):
+        errors += fail(f"a row already on file at medium is not marked apart from high: {lm}")
+    ps = out.get("past") or {}
+    if "past edition (its floor) found: March 3-5, 2099" not in (ps.get("text") or "") \
+            or ps.get("warn") != ["both readers rated it medium"]:
+        errors += fail(f"a past edition held at medium is not drawn as one: {ps.get('text')!r}")
+    wq = out.get("watch") or {}
+    if wq.get("opened") != ["floornames", "calendar"] or \
+            len([x for x in wq.get("lines") or [] if x.endswith("Open it")]) != 2:
+        errors += fail(f"Waiting on you's flag lines or their Open it are wrong: {wq}")
     return errors
 
 
@@ -130574,6 +131096,11 @@ def main() -> int:
     errors += check_the_dates_queue_skips_held_rows_and_keeps_its_clock()
     errors += check_the_dates_door_counts_every_refusal_and_keeps_a_held_row()
     errors += check_the_dates_stage_writes_no_page_words_or_people()
+    errors += check_held_floor_names_reach_the_desk()
+    errors += check_medium_dates_are_held_kept_and_shown()
+    errors += check_a_medium_date_held_nowhere_is_read_again()
+    errors += check_nothing_public_reads_the_held_medium_items()
+    errors += check_the_held_desk_draws_medium_apart_from_high()
     errors += check_the_dates_stage_lists_a_site_that_turns_it_away()
     errors += check_the_dates_stage_skips_a_row_too_long_and_reserves_its_hop()
     errors += check_the_scrub_runs_floors_cards_and_dates_end_to_end()

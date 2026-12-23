@@ -646,12 +646,14 @@ def _guard(merged: dict, by_key: dict) -> None:
 
 def _verdicts(merged: dict, by_key: dict) -> list[dict]:
     """What the door is handed: one row per (file, name) the BRIEF gave, the verdict
-    merged in code, the reason a sentence written here."""
+    merged in code, the reason a sentence written here and its code (the admin desk's
+    held-names tab finds a held_medium by it; a person's coded record never keeps it)."""
     out = []
     for k, m in merged.items():
         for p in by_key[k]["pairs"]:
             v = {"file": p["file"], "name": p["name"], "event": p.get("event"), "verdict": m["verdict"],
-                 "why": why_sentence(m["code"]), "confidence": m["confidence"], "readers": m["readers"]}
+                 "why": why_sentence(m["code"]), "code": m["code"], "confidence": m["confidence"],
+                 "readers": m["readers"]}
             for extra in ("disputed", "held"):
                 if m.get(extra):
                     v[extra] = m[extra]

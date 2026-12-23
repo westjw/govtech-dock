@@ -2161,6 +2161,68 @@ def q_sweeps(companies, board) -> list:
     return out
 
 
+_FLOOR_FILE = re.compile(r"^exhibitors_[A-Za-z0-9_]+\.json$")
+
+
+def q_floornames(companies, board) -> list:
+    """Floor names the Sunday scrub HELD because both readers agreed - a company
+    (vendor, supplier or agency) or not a company - but not at high confidence
+    (scrub_floors.FLOOR_MEDIUM = "hold"; the owner's 2026-12-22 answer: "show me
+    them now and put something on admin board that flags it"). Nothing here lands:
+    the name stays unsure on its floor, and a dismissal only hides the row.
+
+    Read from the reads trail (data/conference_intake/reads/*.json), the record
+    scrub_floors' door wrote: code "held_medium", or, for a record written before
+    the code was kept, the held_medium sentence with the agreed verdict beside it.
+    Never a person's record (kept as a code, name_sha, never turned back into a
+    name), and only while the floor's own entry still carries that same unsure
+    reading, so a name ruled since drops out. The two arguments are unused."""
+    import conference_intake as ci
+    import scrub_floors as sf
+    medium_why = sf.HELD["held_medium"]
+    gone = dismissed().get("floornames", {})
+    floors: dict = {}
+    out = []
+    for p in sorted((DATA / "conference_intake" / "reads").glob("*.json")):
+        try:
+            recs = json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        for r in recs if isinstance(recs, list) else []:
+            if not isinstance(r, dict) or r.get("verdict") != "unsure":
+                continue
+            if r.get("person") or r.get("name_sha") or not isinstance(r.get("name"), str):
+                continue
+            if not (r.get("code") == "held_medium"
+                    or (not r.get("code") and r.get("why") == medium_why and r.get("held"))):
+                continue
+            f = r.get("file")
+            if not (isinstance(f, str) and _FLOOR_FILE.match(f)):
+                continue
+            if f not in floors:
+                try:
+                    d = json.loads((DATA / f).read_text())
+                except (OSError, json.JSONDecodeError):
+                    d = {}
+                d = d if isinstance(d, dict) else {}
+                floors[f] = (d, {ci.norm(e.get("name")): e for e in d.get("exhibitors") or []
+                                 if isinstance(e, dict)})
+            d, names = floors[f]
+            k = ci.norm(r["name"])
+            read_now = (names.get(k) or {}).get("read") or {}
+            if read_now.get("verdict") != "unsure" or read_now.get("by") != r.get("by"):
+                continue
+            rid = f"{f}|{k}"
+            if rid in gone:
+                continue
+            out.append({"id": rid, "name": r["name"], "conference": d.get("conference") or r.get("event") or f,
+                        "event": r.get("event") or d.get("event_tag"), "file": f, "floor_url": d.get("source_url"),
+                        "agreed": r.get("held"), "readers": r.get("readers"), "confidence": r.get("confidence"),
+                        "says": medium_why, "by": r.get("by"), "on": r.get("on")})
+    out.sort(key=lambda x: (str(x["conference"]), str(x["name"]).lower()))
+    return out
+
+
 def _q_calendar(companies, board) -> list:
     """The conference-date queue, in the shape every other queue here takes.
 
@@ -4507,7 +4569,7 @@ def act_logo_refuse(body: dict) -> dict:
 QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
-          "calendar": _q_calendar, "sweeps": q_sweeps,
+          "calendar": _q_calendar, "sweeps": q_sweeps, "floornames": q_floornames,
           "signedoff": lambda companies, board: _page_belt().q_signedoff(companies, board),
           "scrub": lambda companies, board: _page_belt().q_scrub(companies, board),
           "suppliers": q_supplier_sites, "logos": q_logos}
@@ -4565,6 +4627,7 @@ LABEL = {"users": "Users", "profiles": "Write-ups to check", "proposals": "Agent
          "unclassified": "Unclassified roles", "acquisitions": "Acquisitions",
          "review": "Website review", "calendar": "Conference dates",
          "sweeps": "Conference floors",
+         "floornames": "Floor names held for you",
          "signedoff": "Open on approved pages",
          "scrub": "Scrub",
          "suppliers": "Supplier websites",

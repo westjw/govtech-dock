@@ -201,6 +201,22 @@ def confirm(c: dict) -> dict:
 
 
 RULED = DATA / "conference_date_rulings.json"
+# DATES THE WEEKLY SCRUB HELD AT MEDIUM CONFIDENCE (scrub_dates.DATES_MEDIUM = "hold"):
+# a fully checked date one reader rated medium, kept here for the admin desk and never
+# published. Written by scrub_dates.keep_medium alone; read by q_calendar. The owner,
+# 2026-12-22: "admin page, differentiating them from high confidence and saying the
+# problem". Looked up under DATA at each call, so a sandbox that moves DATA moves it.
+MEDIUM_FILE = "conference_dates_medium.json"
+
+
+def medium_held() -> dict:
+    """{tag: entry} of the dates the scrub held at medium; {} when there is none."""
+    try:
+        doc = json.loads((DATA / MEDIUM_FILE).read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    rows = doc.get("rows") if isinstance(doc, dict) else None
+    return {t: e for t, e in rows.items() if isinstance(e, dict)} if isinstance(rows, dict) else {}
 
 
 def rulings() -> dict:
@@ -246,6 +262,7 @@ def q_calendar(companies=None, board=None, today: dt.date | None = None) -> list
     except (OSError, json.JSONDecodeError, KeyError):
         pass                       # never confirmed yet; the other two still work
 
+    medium = medium_held()
     out = []
     for c in rows:
         tag = c.get("event_tag") or c["conference"]
@@ -283,7 +300,15 @@ def q_calendar(companies=None, board=None, today: dt.date | None = None) -> list
             "source": c.get("dates_source"),
             "confirmed_state": seen.get("state"),
         })
-    out.sort(key=lambda r: (r["rank"], r["conference"]))
+        # HELD AT MEDIUM BY THE SCRUB: the proposal rides on the row, whose kind stays
+        # passed or undated, so the scrub keeps reading it and a later high read lands
+        # it. Shown only while the dates on file are not already those dates.
+        m = medium.get(tag)
+        if m and out[-1]["kind"] in ("passed", "undated") and m.get("dates") and \
+                m["dates"] != (c.get("held_dates") if m.get("side") == "past" else c.get("dates")):
+            out[-1]["medium"] = dict(m)
+    # the medium-held rows first (the scrub re-sorts its own queue, scrub_dates.queue)
+    out.sort(key=lambda r: (0 if r.get("medium") else 1, r["rank"], r["conference"]))
     return out
 
 
