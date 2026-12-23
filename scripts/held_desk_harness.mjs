@@ -273,6 +273,22 @@ function dateRow(row) {
   return { text: n.textContent, warn: chips(n, "warn"), chips: chips(n) };
 }
 
+async function siteRow() {
+  const S = load(handlers);
+  const n = S.ctx.__get().RENDER.sitemedium({ id: "Gamma Assembly 2099", conference: "Gamma Assembly",
+    event: "Gamma Assembly 2099", dates: "May 2-5, 2099", city: "Reno, NV", source: "https://gamma.test/assembly",
+    checked: "2098-10-20", says: "On the public site at medium confidence: a reader rated this date medium." });
+  const list = S.doc.createElement("div");
+  S.doc.getElementById("view").appendChild(list);
+  list.appendChild(n);
+  const out = { text: n.textContent, warn: chips(n, "warn"), chips: chips(n), buttons: buttonsOf(n) };
+  n.querySelectorAll("button")[0].click(); await S.drain();
+  out.sent = sent(S.log, "/api/dismiss");
+  out.removed = !n.parentNode;
+  out.other_calls = S.log.map(([p]) => p).filter(p => p !== "/api/dismiss" && !p.startsWith("/api/queues"));
+  return out;
+}
+
 async function watch() {
   const S = load(handlers);
   const opened = [];
@@ -281,7 +297,8 @@ async function watch() {
   S.doc.getElementById("view").appendChild(host);
   S.ctx.dkQuestions(host, { questions: [], watch: [
     { queue: "floornames", n: 3, text: "3 floor name(s) on 1 floor(s) held: both readers agreed, not at high confidence." },
-    { queue: "calendar", n: 1, text: "1 conference date(s) found at medium confidence, held for you (not on the site)." }] });
+    { queue: "calendar", n: 1, text: "1 conference date(s) found at medium confidence, held for you (not on the site)." },
+    { queue: "sitemedium", n: 14, text: "14 conference date(s) on the public site at medium confidence: you said leave them up, flagged for a look." }] });
   host.querySelectorAll("button").filter(b => b.textContent === "Open it").forEach(b => b.click());
   await S.drain();
   return { lines: host.querySelectorAll("p").map(p => p.textContent), opened };
@@ -303,5 +320,6 @@ await run("landed_medium", () => dateRow(date({ confidence: "medium" })));
 await run("past", () => dateRow(date({ kind: "undated", dates: null, city: null, confidence: "unannounced",
   medium: { side: "past", dates: "March 3-5, 2099", source: "https://delta.test/", ratings: ["medium", "medium"],
             code: "medium", why: MEDIUM_WHY, on: "2099-01-04" } })));
+await run("sitemedium", siteRow);
 await run("watch", watch);
 console.log(JSON.stringify(out));

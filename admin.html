@@ -818,6 +818,11 @@ const INTRO = {
     + 'into the box if you agree (the box sets the dates only, never the city). A PAST EDITION '
     + 'found that way is the edition its floor was read at, not a next date: never type it into '
     + 'the box. The chip on every row says how sure the date already on file is: high, or medium.',
+  sitemedium: 'Conference dates that are ON THE PUBLIC SITE at medium confidence. They landed in '
+    + 'earlier hand rounds, before only high landed; you said leave them up and flag them here '
+    + '(2026-12-22). Each row gives the dates, the city and the page they came from. Nothing here '
+    + 'changes the site: "Seen" only hides the row. A row drops out by itself when a later Sunday '
+    + 'read confirms it at high, or when you set the date yourself in Conference dates.',
   floornames: 'Exhibitor names on a conference floor that the Sunday scrub held for you. '
     + 'Two readers read each name blind and agreed - it is a company (a vendor, a supplier or '
     + 'a government buyer), or it is not a company (the page’s own text) - but at least one '
@@ -5632,6 +5637,32 @@ RENDER.floornames = s => {
   n.appendChild(e);
   const row = el('div', 'row');
   row.appendChild(dismissBtn('floornames', s.id, 'Seen: keep it held'));
+  n.appendChild(row);
+  return n;
+};
+
+/* DATES ON THE SITE AT MEDIUM (the owner, 2026-12-22: "leave the 14 up, flag them
+   on admin"). Public already; nothing here edits them; the one button hides the row. */
+RENDER.sitemedium = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.conference || s.id));
+  const meta = el('div', 'kv');
+  if (s.dates) meta.append(el('span', 'chip', s.dates));
+  if (s.city) meta.append(el('span', 'chip', s.city));
+  meta.append(el('span', 'chip warn', 'on the site at medium confidence'));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  e.appendChild(el('div', 'kv', s.says || 'on the site at medium confidence'));
+  if (s.checked) e.appendChild(el('div', 'kv', 'last checked ' + s.checked + (s.event ? ' · ' + s.event : '')));
+  if (s.source) {
+    const a = el('a', 'kv');
+    a.href = s.source; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'open the page the date came from →';
+    e.appendChild(a);
+  }
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('sitemedium', s.id, 'Seen: leave it up'));
   n.appendChild(row);
   return n;
 };

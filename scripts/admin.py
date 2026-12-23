@@ -2230,6 +2230,37 @@ def q_floornames(companies, board) -> list:
     return out
 
 
+# What a public medium-confidence date's row says on the desk (the owner, 2026-12-22,
+# asked whether the 14 such rows should come down: "leave the 14 up, flag them on admin").
+SITE_MEDIUM_SAYS = ("On the public site at medium confidence: a reader rated this date medium when it "
+                    "landed in an earlier hand round, before only high landed. You said leave it up and "
+                    "flag it. A later Sunday read at high, or your own date in Conference dates, replaces it.")
+
+
+def q_sitemedium(companies, board) -> list:
+    """Conference dates ON THE PUBLIC SITE at medium confidence: data/conferences.json
+    rows whose dates_confidence is "medium", landed in hand rounds before the scrub
+    held medium (scrub_dates.DATES_MEDIUM). The owner, 2026-12-22: "leave the 14 up,
+    flag them on admin". So they stay public and are listed here, each with its dates,
+    city and the page they came from. Nothing here edits conferences.json; "Seen" only
+    hides the row. A row read again at high, or set by the owner, drops out by itself
+    (its confidence is no longer "medium"). The two arguments are unused."""
+    gone = dismissed().get("sitemedium", {})
+    out = []
+    for c in read("conferences.json", {}).get("conferences") or []:
+        if not isinstance(c, dict) or c.get("dates_confidence") != "medium":
+            continue
+        tag = c.get("event_tag") or c.get("conference")
+        if not isinstance(tag, str) or not tag or tag in gone:
+            continue
+        out.append({"id": tag, "conference": c.get("conference") or tag, "event": tag,
+                    "dates": c.get("dates"), "city": c.get("city"),
+                    "source": c.get("dates_source") or c.get("url"), "checked": c.get("dates_checked_on"),
+                    "says": SITE_MEDIUM_SAYS})
+    out.sort(key=lambda x: str(x["conference"]).lower())
+    return out
+
+
 def _q_calendar(companies, board) -> list:
     """The conference-date queue, in the shape every other queue here takes.
 
@@ -4576,7 +4607,7 @@ def act_logo_refuse(body: dict) -> dict:
 QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
-          "calendar": _q_calendar, "sweeps": q_sweeps, "floornames": q_floornames,
+          "calendar": _q_calendar, "sweeps": q_sweeps, "floornames": q_floornames, "sitemedium": q_sitemedium,
           "signedoff": lambda companies, board: _page_belt().q_signedoff(companies, board),
           "scrub": lambda companies, board: _page_belt().q_scrub(companies, board),
           "suppliers": q_supplier_sites, "logos": q_logos}
@@ -4635,6 +4666,7 @@ LABEL = {"users": "Users", "profiles": "Write-ups to check", "proposals": "Agent
          "review": "Website review", "calendar": "Conference dates",
          "sweeps": "Conference floors",
          "floornames": "Floor names held for you",
+         "sitemedium": "On the site at medium confidence",
          "signedoff": "Open on approved pages",
          "scrub": "Scrub",
          "suppliers": "Supplier websites",

@@ -256,6 +256,8 @@ NEVER = {
     "calendar": "A date is published only off the organisation's own page, typed by a person.",
     "floornames": "Both readers agreed, but not at high confidence. Your rule is that only high "
                   "lands. One look each; nothing here lands.",
+    "sitemedium": "Dates already public; you said leave them up and flag them. One look each; "
+                  "nothing here changes the site.",
     "scope": "Empty for good since federal went out of scope.",
     "logos": "Guessed logos: you look at each one.",
     "websites": "Each row is a finding in prose, and a dismissal is never re-asked.",
@@ -1008,6 +1010,7 @@ WHO = {
     "calendar": ("scrub", "The Sunday conference scrub reads new dates."),
     "sweeps": ("scrub", "The Sunday conference scrub reads floors."),
     "floornames": ("you", "Held by the Sunday scrub; nothing here lands. Seen only hides a row."),
+    "sitemedium": ("you", "Public at medium; you said leave them up. Seen only hides a row."),
     "unclassified": ("agent", "Needs the family agent first."),
     "leads": ("agent", "Needs a reader for each careers page first."),
     "boards": ("you", "A warm door: a person reads each one."),
@@ -1162,6 +1165,12 @@ def questions(check_launch: bool = True) -> dict:
         watch.append({"queue": "calendar", "n": len(medium),
                       "text": f"{len(medium)} conference date(s) found at medium confidence, held for you "
                               f"(not on the site)."})
+    # ON THE SITE AT MEDIUM (the owner, 2026-12-22: "leave the 14 up, flag them on admin")
+    onsite = _safe_rows("sitemedium")
+    if onsite:
+        watch.append({"queue": "sitemedium", "n": len(onsite),
+                      "text": f"{len(onsite)} conference date(s) on the public site at medium confidence: "
+                              f"you said leave them up, flagged for a look."})
     return {"questions": out, "watch": watch, "launch": {k: v for k, v in ls.items() if k != "at"}}
 
 
@@ -1598,6 +1607,7 @@ QUEUE_WORDS = {
     "leads": ("warm leads", "leads"), "boardfound": ("boards we found", "found boards"),
     "calendar": ("conference dates", "dates"), "sweeps": ("conference floors", "floors"),
     "floornames": ("held floor names", "held names"),
+    "sitemedium": ("dates on the site at medium", "medium dates"),
     "submissions": ("submissions", "submission"), "logos": ("logos to check", "logos"),
     "websites": ("missing websites",), "signedoff": ("open on approved pages", "approved pages"),
     "users": ("users",), "scope": ("scope review",),

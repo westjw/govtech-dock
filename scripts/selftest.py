@@ -124498,6 +124498,64 @@ def check_nothing_public_reads_the_held_medium_items() -> int:
     return errors
 
 
+def check_the_dates_on_the_site_at_medium_are_flagged() -> int:
+    """admin.q_sitemedium: every data/conferences.json row ON THE PUBLIC SITE at
+    dates_confidence "medium" (landed in hand rounds before the scrub held medium) is
+    listed on the desk - the owner, 2026-12-22: "leave the 14 up, flag them on admin" -
+    with its dates, city, source and the reason; a dismissed row is hidden; nothing is
+    written; the Waiting-on-you line counts them; and conferences.json is unchanged.
+    Mutants it catches: a queue that lists every row, one that ignores the dismissal."""
+    import textwrap
+    import admin
+    import desk
+    errors = 0
+    conf_path = admin.DATA / "conferences.json"
+    before = conf_path.read_bytes()
+    want = sorted(c.get("event_tag") or c.get("conference") for c in
+                  json.loads(before).get("conferences") or [] if isinstance(c, dict)
+                  and c.get("dates_confidence") == "medium")
+    keep = admin.dismissed
+
+    def run(q, gone):
+        admin.dismissed = lambda: {"sitemedium": {g: {} for g in gone}}
+        try:
+            return q(None, None)
+        finally:
+            admin.dismissed = keep
+    rows = run(admin.q_sitemedium, [])
+    if sorted(r["id"] for r in rows) != want:
+        errors += fail(f"the on-the-site-at-medium queue lists {sorted(r['id'] for r in rows)}, not the medium rows {want}")
+    for r in rows:
+        if not (r.get("dates") and r.get("says") == admin.SITE_MEDIUM_SAYS and r.get("conference")):
+            errors += fail(f"an on-the-site-at-medium row lacks its dates or reason: {r}")
+    if want and [r["id"] for r in run(admin.q_sitemedium, [want[0]])] != [r["id"] for r in rows if r["id"] != want[0]]:
+        errors += fail("a dismissed on-the-site-at-medium row is still listed")
+    if conf_path.read_bytes() != before:
+        errors += fail("the on-the-site-at-medium queue changed data/conferences.json")
+    # mutants
+    src = inspect.getsource(admin.q_sitemedium)
+    for label, old, new in (("a queue that lists every row", 'c.get("dates_confidence") != "medium"', "False"),
+                            ("a queue that ignores the dismissal", "or tag in gone", "")):
+        if src.count(old) != 1:
+            errors += fail(f"the mutant {label!r} no longer applies")
+            continue
+        ns = dict(vars(admin))
+        exec(compile(textwrap.dedent(src.replace(old, new)), "<mutant>", "exec"), ns)
+        got = run(ns["q_sitemedium"], [want[0]] if want else [])
+        if sorted(r["id"] for r in got) == sorted(x for x in want if x != (want[0] if want else None)):
+            errors += fail(f"the on-the-site-at-medium check passes {label}")
+    # the flag line on Waiting on you
+    keep_rows = desk._safe_rows
+    try:
+        desk._safe_rows = lambda q: [{"id": "X 2099"}] * 3 if q == "sitemedium" else []
+        w = [x for x in desk.questions(check_launch=False)["watch"] if x.get("queue") == "sitemedium"]
+    finally:
+        desk._safe_rows = keep_rows
+    if len(w) != 1 or w[0].get("n") != 3 or "on the public site at medium confidence" not in w[0].get("text", ""):
+        errors += fail(f"Waiting on you does not flag the dates on the site at medium: {w}")
+    return errors
+
+
 def check_the_held_desk_draws_medium_apart_from_high() -> int:
     """admin.html's own script, EXECUTED (scripts/held_desk_harness.mjs; the owner's
     desk-first rule): the held floor names row, a Conference dates row held at medium
@@ -124570,9 +124628,19 @@ def check_the_held_desk_draws_medium_apart_from_high() -> int:
     if "Do not type it into the box" in (md.get("text") or ""):
         errors += fail("a next edition held at medium is told not to go into the box")
     wq = out.get("watch") or {}
-    if wq.get("opened") != ["floornames", "calendar"] or \
-            len([x for x in wq.get("lines") or [] if x.endswith("Open it")]) != 2:
+    if wq.get("opened") != ["floornames", "calendar", "sitemedium"] or \
+            len([x for x in wq.get("lines") or [] if x.endswith("Open it")]) != 3:
         errors += fail(f"Waiting on you's flag lines or their Open it are wrong: {wq}")
+        # THE DATES ALREADY ON THE SITE AT MEDIUM (the owner, 2026-12-22: "leave the 14 up, flag them on admin")
+    sm = out.get("sitemedium") or {}
+    for need in ("Gamma Assembly", "May 2-5, 2099", "Reno, NV", "on the site at medium confidence",
+                 "open the page the date came from", "last checked 2098-10-20"):
+        if need not in (sm.get("text") or ""):
+            errors += fail(f"the on-the-site-at-medium row does not say {need!r}: {sm.get('text')!r}")
+    if sm.get("warn") != ["on the site at medium confidence"] or sm.get("buttons") != ["Seen: leave it up"] \
+            or sm.get("sent") != [{"queue": "sitemedium", "key": "Gamma Assembly 2099", "why": "Seen: leave it up"}] \
+            or not sm.get("removed") or sm.get("other_calls"):
+        errors += fail(f"the on-the-site-at-medium row's chip or its one button is wrong (it only hides the row): {sm}")
     return errors
 
 
@@ -131228,6 +131296,7 @@ def main() -> int:
     errors += check_a_medium_date_held_nowhere_is_read_again()
     errors += check_nothing_public_reads_the_held_medium_items()
     errors += check_the_held_desk_draws_medium_apart_from_high()
+    errors += check_the_dates_on_the_site_at_medium_are_flagged()
     errors += check_the_dates_stage_lists_a_site_that_turns_it_away()
     errors += check_the_dates_stage_skips_a_row_too_long_and_reserves_its_hop()
     errors += check_the_scrub_runs_floors_cards_and_dates_end_to_end()
