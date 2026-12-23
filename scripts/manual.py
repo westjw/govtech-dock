@@ -38,6 +38,7 @@ import html
 import json
 import pathlib
 import re
+import shlex
 import sys
 import urllib.parse
 
@@ -89,6 +90,12 @@ def companies() -> list[dict]:
 def board() -> dict:
     p = DATA / "board.json"
     return json.loads(p.read_text()) if p.exists() else {"organizations": []}
+
+
+def scope_rulings() -> dict:
+    """A person's rulings on whether a posting belongs on the board (scope_decisions.json)."""
+    p = DATA / "scope_decisions.json"
+    return json.loads(p.read_text()) if p.exists() else {}
 
 
 def linkedin_url(name: str) -> str:
@@ -178,26 +185,55 @@ def needs_check(org: dict, checks: dict) -> tuple[bool, str]:
     return False, f"checked {age} days ago"
 
 
-def held_captures(d: dict, orgs: dict, today: dt.date | None = None) -> list[dict]:
+def held_captures(d: dict, board: dict, today: dt.date | None = None, *,
+                  scope: dict | None = None, giants: dict | None = None) -> list[dict]:
     """The captures the build holds off the board until somebody re-checks them
-    (recheck_due), oldest first. A company whose structured feed the board reads in
-    full is left out: its captures never show whatever their date (the feed is the
-    employer's own word, build_board.read_in_full), and `none` clears them."""
-    def read_in_full(o):
-        return (o.get("ats") not in (None, "unknown", "html") and o.get("enumerable") is True
-                and not o.get("unreadable") and not o.get("roles_from_storage"))
-    rows = [p for p in d.get("postings", [])
-            if held_for_recheck(p, today) and not read_in_full(orgs.get(p.get("company_id")) or {})]
-    return sorted(rows, key=lambda p: (last_checked(p) or "", p.get("company") or "", p.get("title") or ""))
+    (recheck_due) AND would show once somebody sees them open, oldest first: each is
+    asked build_board.merge_manual's own questions as if re-checked today, so the
+    worklist and the desk's rescrub row never send a person to look at one that stays
+    off whatever its date (review, 2026-12-23: all 6 it listed that day were such):
+    a company read in full, one not on the board, a title that is no listing, a scope
+    ruling against it (SAP Concur's "SMB Premier", ruled B2B 10-27), a listed giant's
+    cut, or a role a crawled row already carries (its opening: CourtSmart's three and
+    TagMaster's two regional reps are on the board from the crawl). The hold
+    until read is not asked: one that would wait is still worth seeing open, and goes
+    to the daily review once it is. `board` is board.json (its organizations and
+    postings); `scope` and `giants` default to the files on disk."""
+    import contextlib
+    import io
+    import build_board as bb                     # noqa: E402  (imported here: it imports this)
+    today = today or dt.date.today()
+    if scope is None:
+        scope = scope_rulings()
+    if giants is None:
+        giants = roles.giant_boards(companies())
+    orgs = list(board.get("organizations") or [])
+    crawled = [r for r in board.get("postings") or [] if r.get("source") != "manual"]
+    # one opening (company::title) for each role the crawl carries; a posting it carries by
+    # id is one of them (build_board.posting_id begins with the opening)
+    openings = {r.get("opening_id") for r in crawled}
+    out = []
+    for p in d.get("postings", []):
+        if not held_for_recheck(p, today):
+            continue
+        rows: list = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            bb.merge_manual(rows, {"postings": [dict(p, checked_on=today.isoformat())]},
+                            orgs, scope, giants, today=today)
+        if rows and rows[0].get("opening_id") not in openings:
+            out.append(p)
+    return sorted(out, key=lambda p: (last_checked(p) or "", p.get("company") or "",
+                                      p.get("title") or ""))
 
 
 def cmd_worklist(a) -> int:
     d = load()
-    orgs = {o["id"]: o for o in board().get("organizations", [])}
+    b = board()
+    orgs = {o["id"]: o for o in b.get("organizations", [])}
     # FIRST, THE CAPTURES OFF THE BOARD UNTIL A PERSON LOOKS AGAIN (owner, 2026-12-23).
     # They were on the board, a person found them, and the build holds them because
     # nobody has confirmed them in RECHECK_DAYS: the cheapest work on this list.
-    held = held_captures(d, orgs)
+    held = held_captures(d, b)
     if held:
         print(f"{len(held)} hand capture(s) are off the board until re-checked "
               f"(last seen open more than {RECHECK_DAYS} days ago):\n")
@@ -205,9 +241,11 @@ def cmd_worklist(a) -> int:
             print(f"  {p.get('company')}: {p.get('title')}  (last seen open "
                   f"{last_checked(p) or 'never dated'})")
             print(f"    Open:      {p.get('url') or p.get('captured_from') or 'no address on file'}")
-            print(f"    Still open: python3 scripts/manual.py recheck {json.dumps(p['id'])} open "
+            # quoted for the shell, never JSON-escaped: an id holding an en dash printed as
+            # "\u2013" matched no capture when pasted (review, 2026-12-23)
+            print(f"    Still open: python3 scripts/manual.py recheck {shlex.quote(p['id'])} open "
                   f"--evidence \"...\"")
-            print(f"    Gone:       python3 scripts/manual.py recheck {json.dumps(p['id'])} closed "
+            print(f"    Gone:       python3 scripts/manual.py recheck {shlex.quote(p['id'])} closed "
                   f"--evidence \"...\"")
         if len(held) > a.limit:
             print(f"  ... and {len(held) - a.limit} more (python3 scripts/manual.py recheck --live "
@@ -362,7 +400,9 @@ def apply_recheck(d: dict, pid: str, result: str, *, how: str = "", evidence: st
                      down when its last open sighting is older than RECHECK_DAYS.
 
     A capture taken down leaves `postings` for `taken_down`, with the check that took
-    it down, so the reason stays on file and nothing is re-captured blind."""
+    it down, so the reason it went stays on file. (Nothing reads `taken_down` back: a
+    person who captures the role again has seen it open, and a desk merge leaves these
+    records under the id they were taken down from.)"""
     if result not in RESULTS:
         raise ValueError(f"result must be one of {', '.join(RESULTS)}, not {result!r}")
     today = today or dt.date.today()
@@ -406,6 +446,12 @@ def _norm(s: str) -> str:
     s = re.sub(r"[\u2010-\u2015\-]+", "-", s)
     s = re.sub(r"[^a-z0-9+#&/()-]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def _brand(name: str) -> str:
+    """The name a company's own pages print: "Aladtec (TCP Software)" is filed with its
+    parent in brackets, and no title or ad prints that whole (review, 2026-12-23)."""
+    return _norm(re.sub(r"\s*\([^)]*\)", " ", name or "")) or _norm(name)
 
 
 def _host(u: str | None) -> str:
@@ -481,7 +527,7 @@ def classify(p: dict, comp: dict | None, siblings: list, seen: dict) -> dict:
                 return {"result": "closed", "how": "posting address", "evidence": own,
                         "quote": _CLOSED_WORDS.search(r["text"]).group(0)}
             if t in _norm(r["text"]):
-                if foreign and _norm(name) not in _norm(r["text"]):
+                if foreign and _brand(name) not in _norm(r["text"]):
                     return {"result": "wrong-company", "how": "posting page", "evidence": own,
                             "quote": f"the ad does not name {name}"}
                 return {"result": "open", "how": "posting page", "evidence": own,
@@ -495,7 +541,7 @@ def classify(p: dict, comp: dict | None, siblings: list, seen: dict) -> dict:
                 "quote": f"could not be read: {r['why'] or r['status']}"}
     lines = _lines(r["text"])
     if t in lines:
-        if foreign and _norm(name) not in t:
+        if foreign and _brand(name) not in t:
             return {"result": "wrong-company", "how": "careers page", "evidence": src,
                     "quote": f"listed on another company's board; the title does not name {name}"}
         return {"result": "open", "how": "careers page", "evidence": src, "quote": p.get("title")}

@@ -5604,9 +5604,9 @@ def act_capture(body: dict) -> dict:
     # link; this matches it. A row with no link and no location keeps the
     # plain key, so nothing already on file changes id.
     signatures = {(p.get("company_id"), p.get("title"),
-                   (p.get("url") or "").strip(), (p.get("location") or "").strip())
+                   (p.get("url") or "").strip(), (p.get("location") or "").strip()): p
                   for p in man["postings"]}
-    added = 0
+    added = again = 0
     suspect = []
     for j in raw:
         title = (j.get("title") or "").strip()
@@ -5617,6 +5617,21 @@ def act_capture(body: dict) -> dict:
         loc = (j.get("location") or "").strip()
         url = (j.get("url") or body.get("page_url") or "").strip()
         if (cid, title, url, loc) in signatures:
+            on_file = signatures[(cid, title, url, loc)]
+            # A POSTING ALREADY ON FILE, SEEN OPEN AGAIN (review, 2026-12-23). The build
+            # holds a capture nobody has seen open in manual.RECHECK_DAYS, and the rescrub
+            # row sends a person here to look; re-capturing the page said "0 captured, N
+            # skipped as duplicate" and left every one held. A person reading it off the
+            # page they opened is the re-check: it is dated today, as `manual.py recheck
+            # <id> open` dates it, and shows on the next build.
+            if on_file is not None and (on_file.get("checked_on")
+                                        or on_file.get("first_seen")) != today:
+                on_file["checked_on"] = today
+                on_file["check"] = {"on": today, "result": "open",
+                                    "by": body.get("by") or "capture", "how": "desk capture",
+                                    **({"evidence": body.get("page_url")}
+                                       if body.get("page_url") else {})}
+                again += 1
             continue
         pid = f"{cid}::{title}"
         if pid in existing:
@@ -5625,7 +5640,7 @@ def act_capture(body: dict) -> dict:
             pid += "::" + hashlib.sha1(f"{url}|{loc}".encode()).hexdigest()[:8]
             if pid in existing:
                 continue
-        signatures.add((cid, title, url, loc))
+        signatures[(cid, title, url, loc)] = None   # captured just now: a repeat is no re-check
         terr = roles.territory(loc, title)
         # The extension's single-posting mode sends the JD body. ONLY THE TEXT
         # AROUND ITS PAY FIGURES IS KEPT (salary.faithful_excerpt): manual.json is in a public
@@ -5666,7 +5681,7 @@ def act_capture(body: dict) -> dict:
     # render look identical from here - so the caller says which, and only a
     # caller who says nothing leaves the null that means "look again".
     found = body.get("found")
-    if found is None and added:
+    if found is None and (added or again):
         found = True
     man["checks"][cid] = {"checked_on": today,
                           "by": body.get("by") or "capture",
@@ -5693,11 +5708,13 @@ def act_capture(body: dict) -> dict:
             f"anyway: {', '.join(repr(t) for t in suspect[:4])}"
             + (f" and {len(suspect) - 4} more" if len(suspect) > 4 else "")
             + ". Nothing was dropped; check them on the company card.")
-    return {"ok": True, "added": added, "company": c["name"],
+    return {"ok": True, "added": added, "seen_again": again, "company": c["name"],
             "suspect": suspect,
             "message": f"{added} posting(s) captured for {c['name']}{flag}"
-                       + (f", {len(raw) - added} skipped as duplicate or junk"
-                          if len(raw) - added else "")}
+                       + (f", {again} already on file seen open again (back on the board "
+                          f"on the next build)" if again else "")
+                       + (f", {len(raw) - added - again} skipped as duplicate or junk"
+                          if len(raw) - added - again else "")}
 
 
 def act_submit(body: dict) -> dict:
@@ -5915,18 +5932,23 @@ def q_rescrub(companies, board) -> list:
     capture checks were written before `found` was, and were never listed here.
     Its row says how many wait, and is dated by the oldest of them.
     """
-    import manual                                 # noqa: E402  (RECHECK_DAYS, held_for_recheck)
+    import manual                                 # noqa: E402  (RECHECK_DAYS, held_captures)
     man = read("manual.json", {})
     checks = man.get("checks") or {}
     byid = {c["id"]: c for c in companies}
     orgs = {o["id"]: o for o in board.get("organizations", [])}
     today = dt.date.today()
     held: dict = {}
-    for p in man.get("postings") or []:
-        if isinstance(p, dict) and manual.held_for_recheck(p, today):
-            on = str(manual.last_checked(p) or "")
-            n, oldest = held.get(p.get("company_id"), (0, on))
-            held[p.get("company_id")] = (n + 1, min(oldest, on))
+    # only the captures a re-check would put back (manual.held_captures asks the build's own
+    # questions): a row sending a person to one ruled out, or one a crawled row already
+    # carries, is work that changes nothing (review, 2026-12-23)
+    for p in manual.held_captures({"postings": [x for x in man.get("postings") or []
+                                                if isinstance(x, dict)]},
+                                  board, today, scope=read("scope_decisions.json", {}),
+                                  giants=roles.giant_boards(companies)):
+        on = str(manual.last_checked(p) or "")
+        n, oldest = held.get(p.get("company_id"), (0, on))
+        held[p.get("company_id")] = (n + 1, min(oldest, on))
     out = []
     for cid in list(checks) + [i for i in held if i not in checks]:
         chk = checks.get(cid)

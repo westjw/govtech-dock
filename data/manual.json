@@ -4495,12 +4495,12 @@
    "found_on": "2026-09-03",
    "last_seen_open": "2026-09-03",
    "on": "2026-12-23",
-   "result": "closed",
+   "result": "wrong-company",
    "by": "agent:data-fix-2026-12-23",
    "how": "careers page",
    "evidence": "https://tcpsoftware.com/careers",
-   "quote": "not listed; the page still lists 'Enterprise Growth Account Executive'",
-   "note": "TCP's board now lists 'Mid-Market Sales Manager (SLED)', which the board already shows under TCP Software (its own careers page)"
+   "quote": "listed on TCP Software's company-wide board as 'Mid-Market Sales Manager (SLED)'; the board carries it under TCP Software (its own careers page)",
+   "note": "relabelled on review (2026-12-23) from closed: the exact title is gone from the page, its '(SLED)' successor is TCP's, like the other 9 read as wrong-company"
   },
   {
    "id": "aladtec::Sales Development Representative",
@@ -5043,7 +5043,8 @@
    "by": "agent:data-fix-2026-12-23",
    "how": "careers page",
    "evidence": "https://www.hirenimble.com/careers",
-   "quote": "the ad's page still answers, but the careers page's 'Join us' list now names only 'Scaled Customer Success Manager' and 'Senior Contract Software Engineer (Data & Platform)'"
+   "quote": "the ad's page still answers, but the careers page's 'Join us' list now names only 'Scaled Customer Success Manager' and 'Senior Contract Software Engineer (Data & Platform)'",
+   "note": "a judgement call against the posting-address test: the ad's own page still answers 200 with the role, but the careers page's list no longer names it (two other roles only), so it reads as a page left up after the role closed"
   },
   {
    "id": "orlo::Digital Marketing Undergraduate Work Experience",

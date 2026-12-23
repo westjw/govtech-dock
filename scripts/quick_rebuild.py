@@ -569,9 +569,14 @@ def redraw() -> dict:
                  if i not in on_file and i not in passed}
 
     # a capture nobody re-checked in manual.RECHECK_DAYS is held, and one that waits to be
-    # read is noted as the crawl notes it (2026-12-23): the redraw asks what the crawl asks
+    # read is noted as the crawl notes it (2026-12-23): the redraw asks what the crawl asks,
+    # ON THE CRAWL'S NIGHT. A redraw run days later must not age a capture the crawl showed
+    # (the board would differ from the crawl's for no edit), and a re-check stamped since
+    # is newer than that night, so it shows (review, 2026-12-23: without it, two checks'
+    # 2026-12 fixtures began failing on the real calendar's 2027-01-01)
     manual_count, manual_dupes = bb.merge_manual(
         postings, man, orgs, scope, giants,
+        today=dt.date.fromisoformat(str(prev["generated"])[:10]),
         hold_of=lambda cid: bb.roles.hold_for(cid, profiles), read_in=read_in,
         held_rows=held_rows, note_day=prev["generated"])
     # a capture starts at the crawl's night, as the crawl starts it at tonight

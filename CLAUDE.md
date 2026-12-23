@@ -4314,7 +4314,16 @@ careers index, and most of Aladtec's titles had left TCP Software's page. So:
 - **The build holds a capture whose last check is older than RECHECK_DAYS**
   (`build_board.merge_manual`, `manual.recheck_due`): it leaves the board, stays
   in manual.json, and `manual.py worklist` lists it first; the desk's rescrub
-  queue (`admin.q_rescrub`) lists its company. A re-check puts it back.
+  queue (`admin.q_rescrub`) lists its company. A re-check puts it back, and so
+  does re-capturing the page at the desk (`act_capture` dates a posting already
+  on file as seen open today). Both lists name only a capture a re-check would
+  put back (`manual.held_captures` asks `merge_manual`'s own questions as if it
+  were re-checked): never one a scope ruling holds out, a crawled row already
+  carries (its opening), or whose company is read in full or not on the board.
+  The crawl ages captures by tonight; the redraw by its crawl's night (board.json
+  `generated`), so a redraw days later draws the crawl's board and the suite's
+  dated fixtures never ripen (`check_capture_fixtures_hold_on_a_later_calendar`
+  runs the capture checks 400 days on).
 - **A capture waits to be read like a crawled row.** Until 12-23 a capture was
   exempt from HOLD UNTIL READ ("a person looked at the page"); it is not: both
   builds hand `merge_manual` the crawl's `roles.hold_for` and reads, so a

@@ -21,6 +21,7 @@ import os
 
 import re
 import hashlib
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -19907,6 +19908,11 @@ def check_merge_repoints_competitor_edges() -> int:
     return errors
 
 
+# the day the merge fixtures' builds run: their captures are found 2026-12-01, inside
+# manual.RECHECK_DAYS of it, whatever the real calendar says
+_MERGE_FIXTURE_DAY = dt.date(2026, 12, 15)
+
+
 def check_merge_repoints_hand_captures() -> int:
     """A merge moves the dropped twin's hand captures to the survivor.
 
@@ -19996,8 +20002,11 @@ def check_merge_repoints_hand_captures() -> int:
         errors += fail(f"the merge does not say what it did with the captures: {r.get('message')!r}")
     rows: list = []
     with contextlib.redirect_stdout(io.StringIO()):
+        # on a day inside the fixtures' re-check window (their captures are dated 2026-12-01):
+        # on the real calendar's 2027-01-01 the re-check hold took every one off (review,
+        # 2026-12-23), and check_capture_fixtures_hold_on_a_later_calendar runs this then
         bb.merge_manual(rows, after, [{"id": "keep", "name": "Keep", "sector": "Public Safety",
-                                       "category": "Police"}])
+                                       "category": "Police"}], today=_MERGE_FIXTURE_DAY)
     if sorted(r["title"] for r in rows) != ["Account Executive", "Account Manager",
                                              "Sales Engineer", "Sales Engineer"]:
         errors += fail(f"the build draws {sorted(r['title'] for r in rows)} under the survivor; "
@@ -20090,7 +20099,8 @@ def _merge_keeps_a_ruled_out_capture_off(base: dict, schema: dict) -> int:
     rows: list = []
     with contextlib.redirect_stdout(io.StringIO()):
         bb.merge_manual(rows, after, [{"id": i, "name": n, "sector": "Public Safety",
-                                       "category": "Police"} for i, n in pairs[::2]], scope2)
+                                       "category": "Police"} for i, n in pairs[::2]], scope2,
+                        today=_MERGE_FIXTURE_DAY)
     if sorted((r["company_id"], r["title"]) for r in rows) != [("nearmap", gov)]:
         errors += fail(f"after the merges the build draws {sorted((r['company_id'], r['title']) for r in rows)}; "
                        f"the two captures ruled out of scope stay off under the survivor, the one "
@@ -20151,7 +20161,7 @@ def _merge_never_decides_the_survivors_own_roles(base: dict, schema: dict) -> in
     def drawn(m, s):
         rows: list = []
         with contextlib.redirect_stdout(io.StringIO()):
-            bb.merge_manual(rows, m, orgs, s)
+            bb.merge_manual(rows, m, orgs, s, today=_MERGE_FIXTURE_DAY)
         return sorted((r["company_id"], r["title"], r["location"]) for r in rows)
     with _alias_sandbox(files) as tmp:
         def disk():
@@ -54055,7 +54065,8 @@ def _capture_hold_cases(bb, manual, today) -> list:
                 "url": f"https://{cid}.example/careers", "location": "Austin, TX", **kw}
     old = cap("gov", "Support Engineer", first_seen=ago(manual.RECHECK_DAYS + 30))
     fresh = cap("gov", "Implementation Specialist", first_seen=ago(5))
-    rechecked = cap("gov", "Trainer", first_seen=ago(90), checked_on=ago(3))
+    rechecked = cap("gov", "Trainer", first_seen=ago(90), checked_on=ago(3),
+                    check={"on": ago(3), "result": "open", "by": "test", "evidence": "https://x.example"})
     edge = cap("gov", "Field Technician", first_seen=ago(manual.RECHECK_DAYS))
     mixed_staff = cap("mix", "Software Engineer", first_seen=ago(2))
     mixed_seller = cap("mix", "Account Executive", first_seen=ago(2))
@@ -54091,6 +54102,93 @@ def _capture_hold_cases(bb, manual, today) -> list:
     if notes and bb.note_waits(notes[0], orgs[1], {}, profiles, frozenset()):
         bad.append("a kept note of a capture still waits by itself: one taken down or held for "
                    "its re-check stays in the daily review")
+    # ...nor is it ever LET IN by itself: read in, the capture shows on the next build, and a
+    # let-in note of one would sit in the file's `let_in` for good (no crawl reads a capture's
+    # company as answered)
+    mix_note = next((x for x in notes if str(x.get("opening_id")).startswith("mix::")), None)
+    if mix_note is None or bb.note_let_in(mix_note, orgs[1], {}, profiles, {mix_note["opening_id"]}):
+        bad.append("a capture's note, read in, is let in by itself and stays in `let_in` for good")
+    # the re-check's bookkeeping is manual.json's, never a board row's
+    if any("check" in r or "checked_on" in r for r in rows):
+        bad.append("a published capture carries its re-check record (check, checked_on)")
+    return bad
+
+
+def _capture_listing_cases(today) -> list:
+    """Where a person learns a capture is held for its re-check, and what their re-check at
+    the desk does (review, 2026-12-23): manual.held_captures, `manual.py worklist`, the
+    desk's rescrub row and act_capture. The failures, as sentences."""
+    import admin
+    import build_board as bb
+    import manual
+    bad = []
+
+    def ago(n):
+        return (today - dt.timedelta(days=n)).isoformat()
+    wanted = "Support Engineer \u2013 East"
+    org = {"id": "gov", "name": "Gov Co", "sector": "General Gov", "category": "Suppliers & Services",
+           "ats": "html", "enumerable": False}
+
+    def cap(cid, title, n, **kw):
+        return {"id": f"{cid}::{title}", "company_id": cid, "company": "Gov Co", "title": title,
+                "url": f"https://acme.test/j/{n}", "location": "Austin, TX",
+                "sector": "General Gov", "category": "Suppliers & Services", **kw}
+    old = cap("gov", wanted, 1, first_seen=ago(manual.RECHECK_DAYS + 40))
+    ruled = cap("gov", "Account Executive, SMB", 2, first_seen=ago(manual.RECHECK_DAYS + 40))
+    carried = cap("gov", "Sales Engineer", 3, first_seen=ago(manual.RECHECK_DAYS + 40))
+    same_role = cap("gov", "Implementation Specialist", 6, first_seen=ago(manual.RECHECK_DAYS + 40))
+    fresh = cap("gov", "Trainer", 4, first_seen=ago(3))
+    elsewhere = cap("gone-co", "Account Manager", 5, first_seen=ago(manual.RECHECK_DAYS + 40))
+    man = {"checks": {}, "postings": [old, ruled, carried, same_role, fresh, elsewhere]}
+    # the crawl carries one capture's posting (its id) and another's role at another address
+    # (its opening)
+    crawled = [dict(bb.manual_row(carried), source="ats"),
+               dict(bb.manual_row(same_role), source="ats",
+                    id=bb.posting_id("gov", same_role["title"], "https://acme.test/r/99", "Remote"))]
+    board = {"organizations": [org], "postings": crawled}
+    scope = {f"gov::{ruled['title']}": {"in_scope": False, "on": ago(10), "by": "owner"}}
+    got = [p["title"] for p in manual.held_captures(man, board, today, scope=scope, giants={})]
+    if got != [wanted]:
+        bad.append(f"manual.held_captures lists {got}; only the old capture a re-check would put "
+                   f"back, never a fresh one, one ruled out, one a crawled row carries, or one "
+                   f"whose company is not on the board")
+    # the worklist prints it first, with commands a shell can run as printed
+    real = (manual.load, manual.board, manual.companies, manual.scope_rulings)
+    out = io.StringIO()
+    try:
+        manual.load, manual.board, manual.companies, manual.scope_rulings = \
+            (lambda: man), (lambda: board), (lambda: []), (lambda: scope)
+        with contextlib.redirect_stdout(out):
+            manual.cmd_worklist(types.SimpleNamespace(limit=8))
+    finally:
+        manual.load, manual.board, manual.companies, manual.scope_rulings = real
+    said = out.getvalue()
+    if f"recheck {shlex.quote(old['id'])} open" not in said or "\\u2013" in said \
+            or "1 hand capture(s) are off the board" not in said:
+        bad.append(f"manual.py worklist does not list the held capture with a command the shell "
+                   f"runs as printed: {said[:300]!r}")
+    # the desk's rescrub row, for the company of the one worth re-checking only
+    acme = dict(_ACME, id="gov", name="Gov Co", ats={"type": "html", "ref": "https://acme.test/careers"})
+    other = dict(acme, id="gone-co", name="Gone Co")
+    with _sandbox_admin({"companies.json": [acme, other], "manual.json": man,
+                         "scope_decisions.json": scope, "board.json": board}):
+        rows = admin.q_rescrub([acme, other], board)
+    held = {r["id"]: r.get("held_captures") for r in rows}
+    if held != {"gov": 1}:
+        bad.append(f"the desk's rescrub queue lists {held}; the company of the one held capture a "
+                   f"re-check would put back, counting that one")
+    # a person re-capturing the page at the desk has seen it open: dated today, back on the board
+    with _sandbox_admin({"companies.json": [acme], "manual.json": {"checks": {}, "postings": [old]}}) as tmp:
+        r = admin.act_capture({"company_id": "gov", "page_url": "https://acme.test/careers", "by": "owner",
+                               "jobs": [{"title": wanted, "url": old["url"], "location": old["location"]}]})
+        after = json.loads((tmp / "manual.json").read_text())
+    p = (after.get("postings") or [{}])[0]
+    if r.get("added") != 0 or r.get("seen_again") != 1 or len(after.get("postings") or []) != 1 \
+            or p.get("checked_on") != dt.date.today().isoformat() \
+            or (p.get("check") or {}).get("result") != "open":
+        bad.append(f"a held capture re-captured at the desk is not dated today as seen open "
+                   f"({r.get('message') or r.get('error')}; {p.get('checked_on')}, {p.get('check')}), "
+                   f"so it stays off the board and its rescrub row stays")
     return bad
 
 
@@ -54108,9 +54206,14 @@ def check_a_hand_capture_shows_only_while_a_recent_check_says_open() -> int:
     rule has a mutant that must be caught."""
     import build_board as bb
     import manual
+    import admin
     errors = 0
     today = dt.date(2026, 12, 23)
     for why in _capture_hold_cases(bb, manual, today):
+        errors += fail(why)
+    # where a person learns one is held, and the desk's re-capture: on the real calendar,
+    # as the worklist, the rescrub queue and act_capture read it
+    for why in _capture_listing_cases(dt.date.today()):
         errors += fail(why)
     # the re-check itself
     def doc():
@@ -54151,11 +54254,25 @@ def check_a_hand_capture_shows_only_while_a_recent_check_says_open() -> int:
             ("a capture's note kept by the crawl", bb, "note_waits",
              'or note.get("source") == "manual"', ""),
             ("a re-check that never ages", manual, "recheck_due",
-             "return age is None or age > RECHECK_DAYS", "return False")):
+             "return age is None or age > RECHECK_DAYS", "return False"),
+            ("a capture's note let in by itself", bb, "note_let_in",
+             'or note.get("source") == "manual"', ""),
+            ("a board row keeping the re-check record", bb, "manual_row",
+             ', "check", "checked_on")', ")"),
+            ("nothing listed as held", manual, "held_captures", "out.append(p)", "pass"),
+            ("the worklist leaving held captures out", manual, "cmd_worklist",
+             "held = held_captures(d, b)", "held = []"),
+            ("the rescrub queue leaving held captures out", admin, "q_rescrub",
+             "held[p.get(\"company_id\")] = (n + 1, min(oldest, on))", "pass"),
+            ("a re-check of a role the crawl carries listed", manual, "held_captures",
+             'rows[0].get("opening_id") not in openings', "True"),
+            ("a desk re-capture that never re-dates", admin, "act_capture",
+             'on_file["checked_on"] = today', "pass")):
         real = getattr(mod, name)
         try:
             setattr(mod, name, _fn_mutant(mod, name, old, new))
-            caught = bool(_capture_hold_cases(bb, manual, today))
+            caught = bool(_capture_hold_cases(bb, manual, today)
+                          or _capture_listing_cases(dt.date.today()))
         except AssertionError as exc:
             errors += fail(str(exc))
             continue
@@ -54173,12 +54290,92 @@ def check_a_hand_capture_shows_only_while_a_recent_check_says_open() -> int:
                            "down', so a three-month-old role nobody can read stays up")
     finally:
         manual.apply_recheck = real
+    # THE LIVE CLASSIFIER, off pages already read (no fetch): a capture read off its parent's
+    # company-wide board stays only if its title names the company, by the name its pages
+    # print ("Aladtec", never "Aladtec (TCP Software)", which no title can contain)
+    board_page = "https://parent.example/careers"
+    seen = {board_page: {"status": 200, "final": board_page, "why": "",
+                         "text": "Careers\nAladtec Account Executive\nPayroll Account Executive"}}
+    comp = {"name": "Aladtec (TCP Software)", "website": "https://www.aladtec.example"}
+    got = [manual.classify({"title": t, "url": board_page, "captured_from": board_page}, comp, [],
+                           seen)["result"]
+           for t in ("Aladtec Account Executive", "Payroll Account Executive")]
+    if got != ["open", "wrong-company"]:
+        errors += fail(f"manual.classify read a parent's board as {got}; a title naming the company "
+                       f"is its own, one that does not is the parent's")
     # and the record itself: every capture on file is dated, so none escapes the hold by
     # carrying no date (recheck_due does not age a dateless one)
     undated = [p.get("id") for p in manual.load().get("postings", []) if not manual.last_checked(p)]
     if undated:
         errors += fail(f"{len(undated)} capture(s) in data/manual.json carry no date, and the "
                        f"re-check hold cannot age them: {undated[:3]}")
+    return errors
+
+
+@contextlib.contextmanager
+def _calendar_moved(days: int):
+    """The real calendar, `days` on: datetime.date.today() and datetime.datetime.now() read
+    that much later in every module (they look `dt.date` up at the call), restored after."""
+    import datetime as _d
+    real_date, real_dt = _d.date, _d.datetime
+
+    class Later(real_date):
+        @classmethod
+        def today(cls):
+            t = real_date.today() + _d.timedelta(days=days)
+            return cls(t.year, t.month, t.day)
+
+    class LaterNow(real_dt):
+        @classmethod
+        def now(cls, tz=None):
+            t = real_dt.now(tz) + _d.timedelta(days=days)
+            return cls(t.year, t.month, t.day, t.hour, t.minute, t.second, t.microsecond, t.tzinfo)
+
+        @classmethod
+        def today(cls):
+            return cls.now()
+    _d.date, _d.datetime = Later, LaterNow
+    try:
+        yield
+    finally:
+        _d.date, _d.datetime = real_date, real_dt
+
+
+def check_capture_fixtures_hold_on_a_later_calendar() -> int:
+    """THE CAPTURE CHECKS PASS ON A LATER CALENDAR TOO (review, 2026-12-23). The re-check
+    hold (manual.RECHECK_DAYS) ages a capture by the build's `today`, and two checks whose
+    fixtures are dated 2026-12 built without one: check_merge_repoints_hand_captures'
+    build and the redraws in check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows
+    (quick_rebuild passed no `today`, so it aged captures by the real date). Both began
+    failing on the real 2027-01-01 and 2027-01-08, and CI with them. Each capture check is
+    run here with the calendar moved 400 days on; the redraw asking its crawl's night
+    (quick_rebuild: today = board.json's `generated`) is the fix, and a mutant without it
+    must be caught."""
+    import quick_rebuild as qr
+    names = ("check_merge_repoints_hand_captures",
+             "check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows",
+             "check_a_hand_capture_shows_only_while_a_recent_check_says_open",
+             "check_manual_merge_never_doubles_a_fetched_row",
+             "check_a_capture_answers_to_the_scope_rulings")
+    errors = 0
+    for name in names:
+        said = io.StringIO()
+        with _calendar_moved(400), contextlib.redirect_stdout(said):
+            bad = globals()[name]()
+        if bad:
+            errors += fail(f"{name} fails {bad} way(s) 400 days from today: a fixture dated today "
+                           f"is aged by the real calendar. {said.getvalue()[-600:]}")
+    real = qr.redraw
+    try:
+        qr.redraw = _fn_mutant(qr, "redraw",
+                               'today=dt.date.fromisoformat(str(prev["generated"])[:10]),', "")
+        with _calendar_moved(400), contextlib.redirect_stdout(io.StringIO()):
+            caught = check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows()
+    finally:
+        qr.redraw = real
+    if not caught:
+        errors += fail("the later-calendar check passes a redraw that ages captures by the real "
+                       "date rather than its crawl's night")
     return errors
 
 
@@ -131461,6 +131658,7 @@ def main() -> int:
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_a_hand_capture_shows_only_while_a_recent_check_says_open()
+    errors += check_capture_fixtures_hold_on_a_later_calendar()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()
     errors += check_rename_group_carries_the_tier()
