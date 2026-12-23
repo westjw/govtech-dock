@@ -568,7 +568,12 @@ def redraw() -> dict:
     gone_rows = {i: len(r) for i, r in crawled.items()
                  if i not in on_file and i not in passed}
 
-    manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope, giants)
+    # a capture nobody re-checked in manual.RECHECK_DAYS is held, and one that waits to be
+    # read is noted as the crawl notes it (2026-12-23): the redraw asks what the crawl asks
+    manual_count, manual_dupes = bb.merge_manual(
+        postings, man, orgs, scope, giants,
+        hold_of=lambda cid: bb.roles.hold_for(cid, profiles), read_in=read_in,
+        held_rows=held_rows, note_day=prev["generated"])
     # a capture starts at the crawl's night, as the crawl starts it at tonight
     bb.date_captures(postings, prev["generated"])
     bb.merge_hq(postings, bb.load_hq(), companies)

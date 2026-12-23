@@ -4949,8 +4949,8 @@ def act_merge(body: dict) -> dict:
 # or an opening id, and both begin with the company id (build_board.opening_id).
 # A merge files the twin's hand captures - and, where the survivor inherits its
 # board, its crawled rows - under the survivor's id, where a ruling keyed by the
-# drop's no longer matches: a capture ruled out of scope is exempt from HOLD UNTIL
-# READ, so it went straight back on the board. SAP Concur's "SMB Premier" and
+# drop's no longer matches: a capture ruled out of scope was exempt from HOLD UNTIL
+# READ (until 2026-12-23), so it went straight back on the board. SAP Concur's "SMB Premier" and
 # Nearmap's "Enterprise Account Executive, Insurance" are captures ruled out today.
 TWIN_RULINGS = (("scope_decisions.json", "scope ruling(s)"),
                 ("scope_reviews.json", "role read(s)"))
@@ -5907,36 +5907,58 @@ def q_rescrub(companies, board) -> list:
 
     Ordered oldest first, because the whole point is which one has drifted
     furthest from what the site actually says.
+
+    A COMPANY WITH A CAPTURE HELD FOR ITS RE-CHECK IS ON THIS LIST TOO (owner,
+    2026-12-23): the build takes a capture nobody has seen open in
+    manual.RECHECK_DAYS off the board (build_board.merge_manual), and this is
+    where a person learns it is waiting, whatever its company check says - most
+    capture checks were written before `found` was, and were never listed here.
+    Its row says how many wait, and is dated by the oldest of them.
     """
+    import manual                                 # noqa: E402  (RECHECK_DAYS, held_for_recheck)
     man = read("manual.json", {})
     checks = man.get("checks") or {}
     byid = {c["id"]: c for c in companies}
     orgs = {o["id"]: o for o in board.get("organizations", [])}
     today = dt.date.today()
+    held: dict = {}
+    for p in man.get("postings") or []:
+        if isinstance(p, dict) and manual.held_for_recheck(p, today):
+            on = str(manual.last_checked(p) or "")
+            n, oldest = held.get(p.get("company_id"), (0, on))
+            held[p.get("company_id")] = (n + 1, min(oldest, on))
     out = []
-    for cid, chk in checks.items():
-        if not isinstance(chk, dict) or chk.get("found") is not True:
+    for cid in list(checks) + [i for i in held if i not in checks]:
+        chk = checks.get(cid)
+        waiting, oldest = held.get(cid, (0, None))
+        if not waiting and (not isinstance(chk, dict) or chk.get("found") is not True):
             continue
+        chk = chk if isinstance(chk, dict) else {}
         c = byid.get(cid)
         if not c or is_dismissed("rescrub", cid):
             continue
         # A company whose board we can now READ has left this job behind.
         if (c.get("ats") or {}).get("type") in coverage.STRUCTURED:
             continue
+        seen = oldest if waiting else chk.get("checked_on")
         try:
-            age = (today - dt.date.fromisoformat(str(chk.get("checked_on")))).days
+            age = (today - dt.date.fromisoformat(str(seen))).days
         except (TypeError, ValueError):
             continue
-        if age < CAPTURE_FRESH_DAYS:
+        if age < CAPTURE_FRESH_DAYS and not waiting:
             continue
         o = orgs.get(cid) or {}
+        note = (f"you read this board {age} days ago and took "
+                f"{o.get('open_roles') or 0} role(s) off it")
+        if waiting:
+            note = (f"{waiting} capture(s) off the board until re-checked: nobody has seen "
+                    f"them open in {manual.RECHECK_DAYS} days (manual.py recheck)")
         out.append({"id": cid, "name": c.get("name"), "sector": c.get("sector"),
                     "website": (c.get("posts_at") or {}).get("url")
                                or (c.get("ats") or {}).get("ref")
                                or c.get("website"),
-                    "note": (f"you read this board {age} days ago and took "
-                             f"{o.get('open_roles') or 0} role(s) off it"),
-                    "last_seen": chk.get("checked_on"), "age": age,
+                    "note": note, "held_captures": waiting or None,
+                    "last_seen": seen, "age": age,
                     "by": chk.get("by")})
     out.sort(key=lambda r: r["last_seen"] or "")
     return out

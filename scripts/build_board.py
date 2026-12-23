@@ -53,6 +53,7 @@ import salary         # noqa: E402
 import tags           # noqa: E402
 import group_names    # noqa: E402
 import hq_employers   # noqa: E402
+import manual         # noqa: E402  (a hand capture's re-check: RECHECK_DAYS, recheck_due)
 from conference_sectors import CROSSWALK as CONF_SECTORS  # noqa: E402
 
 # READ ONCE, not per company. 2,044 records would otherwise re-parse
@@ -1359,7 +1360,9 @@ def manual_row(mp: dict) -> dict:
     `jd_read` marker; derived() has already taken the two facts worth keeping
     off them."""
     row = {**mp, "source": "manual", **derived(mp)}
-    for k in ("jd", "jd_text", "pay_text", "jd_read"):
+    # ...and the re-check's own record (`check`: who looked, the evidence, the quote) and
+    # its date, manual.json's bookkeeping for the build's hold, not a fact of the role
+    for k in ("jd", "jd_text", "pay_text", "jd_read", "check", "checked_on"):
         row.pop(k, None)
     row["title"] = ats.plain(mp.get("title") or "")
     row["opening_id"] = opening_id(mp["company_id"], row["title"])
@@ -2173,8 +2176,11 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict, sled_only: bool,
       2. sled_only (Anthropic, OpenAI): only a title that places the role in the public
          sector (SLED_ROLE, not NOT_OUR_GOV) stays, every family; the rest "offtopic".
       3. HOLD UNTIL READ (owner, 2026-11-30 "hide until read"; 2026-12-08 every family):
-         `hold` is the company's roles.hold_for(); None exempts the posting (a hand
-         capture: a person looked at the page). A role a reader read in (`read_in`, the
+         `hold` is the company's roles.hold_for(); None exempts the posting (a caller
+         that holds nothing). A hand capture is held as a crawled row is (owner,
+         2026-12-23; merge_manual): a person who copied a title off a page did not read
+         the role as SLED, and at a mixed company a non-seller shows only once read
+         (2026-12-08). A role a reader read in (`read_in`, the
          opening ids of build_board.read_in_ids) or whose title places it in the public
          sector shows. Otherwise a SELLER waits at a held company (hold.sellers), a role
          that is NOT a seller's waits unless its company is government-first and not a
@@ -2233,8 +2239,11 @@ def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in, giant
     cut for good, roles.giant_drops, and never waits; nor does a listed giant's posting
     filed under another company, roles.giants_posting over `giants`, the giant_boards).
     The crawl asks it of the notes of a board that did not answer, the redraw of every
-    note it kept."""
-    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
+    note it kept. A HAND CAPTURE'S NOTE (source "manual") is never kept: merge_manual
+    writes it afresh off manual.json on every build, so a capture taken down or held
+    for its re-check leaves the wait with it (2026-12-23)."""
+    if (not c or not note.get("opening_id") or note.get("source") == "manual"
+            or roles.giants_posting(c["id"], note.get("url"), giants)):
         return False
     title = note.get("title") or ""
     # a note IS a role that waited: on a profile file that will not read, it keeps waiting
@@ -2251,8 +2260,11 @@ def note_let_in(note: dict, c: dict | None, scope: dict, profiles, read_in, gian
     crawl reads that board. The row that crawl draws is dated the night it first shows on
     the board (the board and the snapshots, never the note: 2026-12-08), so the next digest
     mails it once; the note's date stands only if the role waits again. (A listed giant's
-    posting filed under another company is never let in there: roles.giants_posting.)"""
-    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
+    posting filed under another company is never let in there: roles.giants_posting. Nor
+    is a hand capture's note: merge_manual shows the capture itself the night it is let
+    in, and writes its note afresh while it waits.)"""
+    if (not c or not note.get("opening_id") or note.get("source") == "manual"
+            or roles.giants_posting(c["id"], note.get("url"), giants)):
         return False
     title = note.get("title") or ""
     # a note IS a role that waited: on a profile file that will not read, it keeps waiting
@@ -2410,8 +2422,27 @@ def read_in_full(orgs: list[dict]) -> set:
 
 def merge_manual(postings: list[dict], man: dict | None,
                  orgs: list[dict] | None = None,
-                 scope: dict | None = None, giants: dict | None = None) -> tuple[int, int]:
+                 scope: dict | None = None, giants: dict | None = None, *,
+                 today: dt.date | None = None, hold_of=None, read_in=frozenset(),
+                 held_rows: list | None = None, note_day: str | None = None) -> tuple[int, int]:
     """Append manual.json's captures to `postings`. Returns (added, already_fetched).
+
+    A CAPTURE NOBODY HAS RE-CHECKED IN A MONTH IS HELD (owner, 2026-12-23: "Re-check
+    each one and take down the closed ones"). "An automated run never deletes them"
+    had become "they stay up forever": 104 of the 113 captures on the board on 12-23
+    were found 2026-09-02..09-08, and Labrie's, Nedap's and AMCS's links were dead. A
+    capture whose last open sighting (manual.recheck_due: its re-check, else the day
+    it was captured; a date that will not read counts as old) is older than
+    manual.RECHECK_DAYS on `today` is left off and counted; it stays in manual.json,
+    `manual.py worklist` lists it, and `manual.py recheck` puts it back the day
+    somebody sees it open.
+
+    A CAPTURE WAITS TO BE READ AS A CRAWLED ROW WAITS (owner, 2026-12-23, the
+    2026-12-08 rule). `hold_of(company id)` is the crawl's roles.hold_for and
+    `read_in` the openings it reads as read in: out_of_scope saying "unread" leaves a
+    capture off and appends its note to `held_rows` (dated `note_day`), so the nightly role
+    review reads it like any role, and a reading in lets it back. With no `hold_of`
+    nothing is held (a caller that asks only the scope rulings).
 
     A CAPTURE AT A COMPANY READ IN FULL TONIGHT IS LEFT OFF. A capture exists
     because no fetcher could read the company; once its feed is read, the
@@ -2453,6 +2484,9 @@ def merge_manual(postings: list[dict], man: dict | None,
     any still left are counted and said.
     """
     manual_count = manual_dupes = retired = scoped = cut = elsewhere = unfiled = 0
+    stale = waiting = 0
+    today = today or dt.date.today()
+    note_day = note_day or today.isoformat()
     sled = {o["id"] for o in orgs or [] if o.get("sled_only")}
     filed = {o["id"]: o for o in orgs or []}
     seen_ids = {p["id"] for p in postings}
@@ -2486,15 +2520,26 @@ def merge_manual(postings: list[dict], man: dict | None,
         # crawled row is asked with its company's (DebtBook is Monetary now).
         if roles.not_a_listing(mp.get("title") or "", o.get("name"), mp.get("company")):
             continue
+        # NOT SEEN OPEN IN A MONTH: off the board until somebody re-checks it
+        if manual.recheck_due(mp, today):
+            stale += 1
+            continue
         row = manual_row(mp)
         row["company"] = o.get("name") or row.get("company")
         row["sector"], row["category"] = o.get("sector"), o.get("category")
         row["also"] = o.get("also") or None
         file_roles([row])
-        # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
-        # captured it, which is a reading of its own.)
-        if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],
-                                              scope, row.get("company_id") in sled):
+        # HOLD UNTIL READ, as for a crawled row (2026-12-23; it was exempt until then,
+        # "a person looked at the page", and a person copying titles off a mixed
+        # company's page reads none of them as SLED). Asked in the crawl's order: a
+        # ruling, federal and sled_only first; the giants' cuts below; then the wait.
+        why = None
+        if scope is not None or hold_of is not None:
+            why = out_of_scope(row["title"], row["id"], row["opening_id"], scope or {},
+                               row.get("company_id") in sled,
+                               hold_of(row["company_id"]) if hold_of is not None else None,
+                               read_in)
+        if why and why != "unread":
             scoped += 1
             continue
         # A CAPTURE AT A LISTED GIANT IS KEPT SELLERS ONLY TOO: the cut follows
@@ -2508,6 +2553,16 @@ def merge_manual(postings: list[dict], man: dict | None,
         # (roles.giants_posting over `giants`, the giant_boards): its own read carries it
         if roles.giants_posting(row.get("company_id"), row.get("url"), giants):
             elsewhere += 1
+            continue
+        if why == "unread":
+            waiting += 1
+            if held_rows is not None:
+                note = held_note(o, row["id"], row["opening_id"], row["title"],
+                                 mp.get("location") or "", row.get("url"), note_day,
+                                 row.get("is_us"))
+                # a capture's note, written afresh every build (never kept: note_waits)
+                note["source"] = "manual"
+                held_rows.append(note)
             continue
         # ONE ID, ONE ROW, across both sources. A captured posting is kept
         # because the fetcher could not read the company; when the fetcher
@@ -2529,6 +2584,13 @@ def merge_manual(postings: list[dict], man: dict | None,
     if unfiled:
         print(f"  {unfiled} captured posting(s) left off: their company is not on this "
               f"board (merged away, removed, or not drawn tonight)")
+    if stale:
+        print(f"  {stale} captured posting(s) held: nobody has seen them open in "
+              f"{manual.RECHECK_DAYS} days (manual.py worklist lists them; manual.py "
+              f"recheck puts one back)")
+    if waiting:
+        print(f"  {waiting} captured posting(s) wait to be read, as a crawled role at "
+              f"their company would (data/held_roles.json)")
     if scoped:
         print(f"  {scoped} captured posting(s) left off: out of scope (federal, "
               f"sled_only, or a scope ruling)")
@@ -3888,11 +3950,18 @@ def main() -> int:
         }))
 
     # Merge hand-checked findings. These come from companies the fetchers cannot
-    # read at all, so an automated run must never delete them: absence from this
-    # run means the fetcher still cannot see the company, not that the role closed.
-    # Only `manual.py none` closes a manual posting. The hand-check date rides on
-    # each org already: org_record() read it from `man` through run_context().
-    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope, giants_boards)
+    # read at all, so an automated run never deletes them: absence from this run
+    # means the fetcher still cannot see the company, not that the role closed.
+    # `manual.py none` and `manual.py recheck` close a manual posting. But a capture
+    # is not shown forever on one sighting (owner, 2026-12-23): one nobody has
+    # re-checked in manual.RECHECK_DAYS is held off the board until somebody does,
+    # and one that waits to be read is noted for the daily review like a crawled
+    # role. The hand-check date rides on each org already: org_record() read it from
+    # `man` through run_context().
+    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope, giants_boards,
+                                              today=dt.date.fromisoformat(today),
+                                              hold_of=hold_of, read_in=read_in,
+                                              held_rows=held_rows, note_day=today)
     date_captures(postings, today)
     # Jobs employers posted on SLED HQ (scripts/hq_jobs.py read the feed).
     hq_count, hq_dropped = merge_hq(postings, load_hq(), companies)

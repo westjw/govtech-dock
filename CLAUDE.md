@@ -2444,8 +2444,8 @@ rulings on those counts:
   a profile landing later cannot hide a role somebody already read and nothing is written
   down twice); until then it waits. `out_of_scope(..., hold, read_in)` says `"unread"` for
   it and the callers count it with the off-topic ones, as they do the `sled_only` drops
-  (the crawl loop and `quick_rebuild`'s redraw and takeover; a hand capture is exempt, a
-  person looked at the page). Until 2026-12-08 only sellers waited and a held company's
+  (the crawl loop and `quick_rebuild`'s redraw and takeover; a hand capture was exempt
+  until 2026-12-23 and since then waits like a crawled row, "Captured postings" below). Until 2026-12-08 only sellers waited and a held company's
   engineers showed unread; since then EVERY FAMILY waits until its company or its title
   places it in SLED (the next note, "Every SLED role, not only sellers"). `NOT_OUR_GOV`
   keeps `\bIndia\b` and `(?<!New )\bMexico\b` so Indiana, Indianapolis and New Mexico are
@@ -2524,7 +2524,7 @@ rulings on those counts:
   (one function the crawl, the redraw and the takeover all call):
   1. Unchanged: a person's ruling wins both ways; `FEDERAL_ROLE` drops first on every
      company; `sled_only` (Anthropic, OpenAI) keeps only titles that place the role, every
-     family; a hand capture is exempt; the giants' read-time cut keeps sellers only (a
+     family; a hand capture waits like a crawled row (since 2026-12-23); the giants' read-time cut keeps sellers only (a
      giant's non-seller that the hold would call `"unread"` is handed to `giant_cut`, so the
      cut's nightly count is what it was and nothing of it is noted); a reader's read-in
      (`read_in_ids`) shows a role.
@@ -2816,7 +2816,9 @@ rulings on those counts:
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;
-  `check_a_capture_answers_to_the_scope_rulings`.
+  `check_a_capture_answers_to_the_scope_rulings`. Since 2026-12-23 they pass
+  the company's hold too (a capture waits to be read like a crawled row), and
+  a capture nobody re-checked in 30 days is held (see "Captured postings").
 
 ### Two questions off one set of pages: the `buyer` kind, added 2026-09-12
 
@@ -4291,6 +4293,40 @@ Two rules the harvester learned the hard way, both worth keeping:
 
 Captured postings live in `data/manual.json` and an automated run never deletes
 them — absence from a refresh means the fetcher still cannot see that company.
+**But one sighting does not keep a capture on the board forever (owner,
+2026-12-23: "Re-check each one and take down the closed ones").** On 12-23 the
+board carried 113 captures, 104 of them found 2026-09-02..09-08 and never looked
+at again; Labrie's and Nedap's links answered 404, AMCS's redirected to its
+careers index, and most of Aladtec's titles had left TCP Software's page. So:
+
+- **Each capture carries the day a person last saw it open** (`checked_on`, else
+  `first_seen`; `manual.last_checked`). `python3 scripts/manual.py recheck <id>
+  open|closed|cannot-tell|wrong-company --evidence URL` records a check
+  (`check`: on, result, how, evidence, quote, by). Open moves `checked_on` to
+  today; closed and wrong-company take the posting down; cannot-tell takes it
+  down once its last open sighting is older than `manual.RECHECK_DAYS` (30) - a
+  three-month-old role nobody can confirm is not shown as open. A posting taken
+  down moves to `taken_down` with the check that took it, so the reason stays on
+  file. `recheck --live [--company id]` reads every capture through the crawler
+  (`ats._page`: its User-Agent, robots.txt at every hop, its pacing, no cache,
+  nothing retried) and proposes a result; `--write` applies it, `--file` applies
+  a reviewed list, and a person overrules any of it by hand.
+- **The build holds a capture whose last check is older than RECHECK_DAYS**
+  (`build_board.merge_manual`, `manual.recheck_due`): it leaves the board, stays
+  in manual.json, and `manual.py worklist` lists it first; the desk's rescrub
+  queue (`admin.q_rescrub`) lists its company. A re-check puts it back.
+- **A capture waits to be read like a crawled row.** Until 12-23 a capture was
+  exempt from HOLD UNTIL READ ("a person looked at the page"); it is not: both
+  builds hand `merge_manual` the crawl's `roles.hold_for` and reads, so a
+  non-seller at a mixed company shows only once read as SLED (12-08), and a
+  waiting capture leaves a note in `data/held_roles.json` (source "manual",
+  written afresh each build and never kept by `note_waits`, so a capture taken
+  down leaves the wait with it).
+- **A capture off another company's board** (a parent's company-wide list:
+  TCP Software's for Aladtec, Nedap's group vacancies for Nedap Identification
+  Systems) stays only where its own page names the brand in the title or ad.
+
+`check_a_hand_capture_shows_only_while_a_recent_check_says_open` pins all of it.
 
 ## Submissions
 

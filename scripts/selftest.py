@@ -19922,7 +19922,7 @@ def check_merge_repoints_hand_captures() -> int:
 
     A CAPTURE RULED OUT OF SCOPE STAYS OFF (review, 2026-12-15). A scope
     ruling and a role read are keyed by a posting or opening id, which begins
-    with the company id, and a capture is exempt from HOLD UNTIL READ: moved
+    with the company id, and a capture was exempt from HOLD UNTIL READ: moved
     under the survivor's id with its ruling left under the drop's, a capture
     ruled out went straight back on the board. On fixtures shaped like SAP
     Concur's (ruled out by opening id) and Nearmap's (by posting id), each
@@ -34750,7 +34750,8 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     ruled on it and it still waits there (build_board.note_waits); the review reads the
     sellers that wait, and reads one again when its first read was UNCLEAR a fortnight ago
     or had no quote; the callers of out_of_scope pass the company's hold; a hand capture is
-    exempt; and the files that are drawn are registered as generated.
+    held as a crawled row is, the builds handing merge_manual the hold (2026-12-23, it was
+    exempt until then); and the files that are drawn are registered as generated.
     """
     import tempfile
     import build_board as bb
@@ -34902,7 +34903,9 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         finally:
             bb.DATA = keep
     # the places that ask out_of_scope pass the company's hold and the reads, and a hand capture
-    # is exempt
+    # is held as a crawled row is: both builds hand merge_manual the hold, the reads and the
+    # list of notes (owner, 2026-12-23; check_a_hand_capture_shows_only_while_a_recent_check_says_open
+    # drives it)
     for path, pins in (("build_board.py", ('out_of_scope(title, rid, oid, scope, sled_only, hold_of(c["id"]), read_in)',)),
                        ("quick_rebuild.py", ("out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)",
                                              "hold = bb.roles.hold_for(cid, profiles)"))):
@@ -34912,8 +34915,17 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
                 errors += fail(f"{path} no longer passes the company's hold to out_of_scope ({pin!r})")
     import inspect
     msrc = inspect.getsource(bb.merge_manual)
-    if "held_ids" in msrc or "hold_for" in msrc or "read_in_ids" in msrc or "scope_profiles" in msrc:
-        errors += fail("merge_manual asks the hold about a hand capture; a person's capture is exempt")
+    if "held_ids" in msrc or "read_in_ids" in msrc or "scope_profiles" in msrc:
+        errors += fail("merge_manual reads the profiles or the reads itself; the builds hand it "
+                       "the hold they hold every other row to, so a capture and a crawled row "
+                       "cannot be held by two readings of the file")
+    for path, pin in (("build_board.py", "hold_of=hold_of, read_in=read_in, held_rows=held_rows"),
+                      ("quick_rebuild.py", "hold_of=lambda cid: bb.roles.hold_for(cid, profiles), "
+                                           "read_in=read_in, held_rows=held_rows")):
+        flat = re.sub(r"\s+", " ", (ROOT / "scripts" / path).read_text())
+        if pin not in flat:
+            errors += fail(f"{path} no longer hands merge_manual the company's hold ({pin!r}), so a "
+                           f"hand capture at a mixed company shows unread (owner, 2026-12-23)")
     # the crawl's note-keeping, pinned in its own source: a board that did not answer keeps its notes,
     # answered means what boards_read means (fetch_err, not the rewritten err), a company ruled out
     # keeps none, a note keeps its date, and the notes are written where board.json is
@@ -35077,7 +35089,8 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
         if bb.out_of_scope(title, "s::" + title + "::r", "s::" + title, {}, True, hold["none"]) != want:
             errors += fail(f"sled_only no longer keeps its own word for {title!r} (every family, unchanged)")
     if bb.out_of_scope(eng, oid + "::r", oid, {}, False) is not None:
-        errors += fail("a posting with no hold (a hand capture) waits; a person's capture is exempt")
+        errors += fail("a posting asked with no hold waits; out_of_scope holds only what its "
+                       "caller hands it a hold for (both builds hand a hand capture its company's)")
     # the giant cut is where it was: a giant's non-seller is cut, counted as the cut counts it,
     # and never noted (the crawl turns its "unread" back to the cut)
     if not roles.giant_drops("oracle", eng) or roles.giant_drops("oracle", ae):
@@ -35307,8 +35320,9 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     seller shows, the rest wait, one note per opening under its earliest date); the review
     rules the analyst in and its REDRAW draws nothing new (it cannot draw a row it never
     stored) and moves the note to `let_in`; after that night's digest a person CAPTURES a
-    waiting posting at a page no fetcher reads in full, and the redraw draws it under the
-    crawl's night, and captures one more nobody redraws; crawl 12-10 (a reader reads the
+    waiting posting at a page no fetcher reads in full, which waits with it (a capture waits
+    like a crawled row since 2026-12-23), and captures a reader read in, which the redraw
+    draws under the crawl's night, and captures one more nobody redraws; crawl 12-10 (a reader reads the
     product manager in, the company is profiled government-first) draws every let-in row
     dated 12-10, both postings of a two-city opening alike, each with the night it first
     waited, re-dates the redrawn capture 12-10 (no snapshot held it), and a role that was on
@@ -35405,13 +35419,18 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
         #    more on 12-09, and nobody redraws
         caps = [capture(fe, "2026-12-09"), capture(ft, "2026-12-10"), capture(fs, "2026-12-08")]
         (tmp / "manual.json").write_text(json.dumps({"postings": caps, "checks": {}}))
+        # the captures of roles nobody else lists are read in (a capture waits to be read like a
+        # crawled row since 2026-12-23); the waiting Field Engineer's is not, and waits with it
+        reads = {bb.opening_id(pid, r["title"]): {"verdict": "SLED", "quote": "for county courts",
+                                                  "on": "2026-12-09"} for r in (ft, fs, sa)}
+        (tmp / "scope_reviews.json").write_text(json.dumps(reads))
         rc3, text3 = _redraw_quietly(["--write"])
         shown3, _, _, board3, _ = state(tmp)
         (tmp / "manual.json").write_text(json.dumps({"postings": caps + [capture(sa, "2026-12-09")], "checks": {}}))
         # 4. a reader reads the product manager in, the company is profiled government-first,
         #    and crawl 12-10 reads both boards; a redraw after it changes no posting
-        (tmp / "scope_reviews.json").write_text(json.dumps(
-            {pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-10"}}))
+        (tmp / "scope_reviews.json").write_text(json.dumps(dict(
+            reads, **{pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-10"}})))
         (tmp / "scope_profiles.json").write_text(json.dumps({cid: {"buyers": "government-first"}}))
         with _crawl_day("2026-12-10"):
             _offline_crawl(source)
@@ -35454,21 +35473,19 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
                        f"wait for let_in with its note")
     cap3 = {p["title"]: (p.get("found_on"), p.get("waited_since")) for p in board3["postings"]
             if p.get("source") == "manual"}
-    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-10",
-                                             "Field Supervisor": "2026-12-09"}) \
-            or cap3 != {"Field Engineer": ("2026-12-09", "2026-11-24"), "Field Technician": ("2026-12-10", None),
-                        "Field Supervisor": ("2026-12-08", None)}:
+    if rc3 != 0 or shown3 != dict(shown1, **{"Field Technician": "2026-12-10", "Field Supervisor": "2026-12-09"}) \
+            or cap3 != {"Field Technician": ("2026-12-10", None), "Field Supervisor": ("2026-12-08", None)}:
         errors += fail(f"three captures, one of a waiting posting, redrawn (rc {rc3}), show as {shown3} (found_on, "
                        f"waited_since: {cap3}): a redraw dates what it draws first by the night of the crawl it "
                        f"redraws (12-09), as that crawl dates its rows, never by a waiting note's date and never "
                        f"before the day a person found it (the Field Technician, found 12-10, is 12-10; the Field "
                        f"Supervisor, found 12-08 before that crawl, is the crawl's 12-09), which it keeps as "
-                       f"found_on, beside the night the board first read the waiting one (its note's, 11-24)")
+                       f"found_on; the capture of the waiting Field Engineer waits with it, unread")
     want4 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
              "Customer Success Manager": "2026-11-05", "Customer Success Manager @ Denver, CO": "2026-11-07",
              "Data Analyst": "2026-12-10", "Product Manager": "2026-12-10",
              "Implementation Specialist": "2026-12-10", "Implementation Specialist @ Denver, CO": "2026-12-10",
-             "Support Engineer @ Denver, CO": "2026-12-10", "Field Engineer": "2026-12-10",
+             "Support Engineer @ Denver, CO": "2026-12-10",
              "Solutions Architect": "2026-12-10", "Field Technician": "2026-12-10", "Field Supervisor": "2026-12-10"}
     if shown4 != want4 or waits4 != {"Field Engineer": "2026-11-24"} or let4:
         errors += fail(f"crawl 12-10 shows {shown4} (waits {waits4}, lets in {let4}); a role let in is dated "
@@ -35479,14 +35496,14 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     waited = {name(p): p.get("waited_since") for p in board4["postings"] if p.get("waited_since")}
     want_w = {"Data Analyst": "2026-11-20", "Product Manager": "2026-11-21",
               "Implementation Specialist": "2026-11-22", "Implementation Specialist @ Denver, CO": "2026-11-22",
-              "Support Engineer @ Denver, CO": "2026-11-23", "Field Engineer": "2026-11-24",
+              "Support Engineer @ Denver, CO": "2026-11-23",
               "Customer Success Manager @ Denver, CO": "2026-11-05"}
     if waited != want_w:
         errors += fail(f"crawl 12-10 carries waited_since {waited}; each let-in row should carry the night its "
                        f"opening first waited ({want_w}: the Denver posting of a two-city opening too, and the "
                        f"opening's earlier night where one posting showed earlier), and no other row")
     found = {p["title"]: p.get("found_on") for p in board4["postings"] if p.get("source") == "manual"}
-    if found != {"Field Engineer": "2026-12-09", "Solutions Architect": "2026-12-09", "Field Technician": "2026-12-10",
+    if found != {"Solutions Architect": "2026-12-09", "Field Technician": "2026-12-10",
                  "Field Supervisor": "2026-12-08"}:
         errors += fail(f"the captures carry found_on {found}; each keeps the day a person found it, which the "
                        f"role page prints as 'found by hand on', whatever night the board first listed it")
@@ -35495,7 +35512,7 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
         errors += fail(f"a redraw (rc {rc5}) right after crawl 12-10 changes postings {diff or 'by count'}: a "
                        f"row's dates never move once drawn, first_seen, waited_since and found_on alike")
     # every cadence's next digest carries each newly shown opening exactly once, and nothing old
-    new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer", "Field Engineer",
+    new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer",
            "Solutions Architect", "Field Technician", "Field Supervisor"}
     for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
         sub, times, places = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, \
@@ -54000,7 +54017,7 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
     body = code[code.find("\ndef main("):]
     merge = code[code.find("\ndef merge_manual("):]
     merge = merge[:merge.find("\ndef ", 1)]
-    if "merge_manual(postings, man, orgs, scope, giants_boards)" not in body:
+    if "merge_manual(postings, man, orgs, scope, giants_boards," not in body:
         errors += fail("build_board.main() no longer merges manual.json through "
                        "merge_manual(), so nothing guarantees it skips a manual "
                        "row whose id the fetcher already carries")
@@ -54008,8 +54025,8 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
     # giants' boards: without them a capture of a giant's non-selling role
     # (Axon's board, filed under Prepared) lands on a redraw though the crawl
     # holds it. Pinned 2026-12-08 after a merge nearly dropped the argument.
-    redraw = _code_only(ROOT / "scripts" / "quick_rebuild.py")
-    if "bb.merge_manual(postings, man, orgs, scope, giants)" not in redraw:
+    redraw = re.sub(r"\s+", " ", _code_only(ROOT / "scripts" / "quick_rebuild.py"))
+    if "bb.merge_manual( postings, man, orgs, scope, giants," not in redraw:
         errors += fail("quick_rebuild no longer merges manual.json through "
                        "merge_manual() with the giants' boards, so a redraw can "
                        "let in a captured role the crawl holds")
@@ -54017,6 +54034,151 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
             or 'if row["id"] in seen_ids:' not in merge or "manual_dupes += 1" not in merge:
         errors += fail("build_board.merge_manual() no longer skips a manual row "
                        "whose id the fetcher already carries")
+    return errors
+
+
+def _capture_hold_cases(bb, manual, today) -> list:
+    """What merge_manual does with each kind of hand capture on `today`: the failures, as
+    sentences (check_a_hand_capture_shows_only_while_a_recent_check_says_open)."""
+    import roles
+    bad = []
+
+    def ago(n):
+        return (today - dt.timedelta(days=n)).isoformat()
+    orgs = [{"id": i, "name": n, "sector": "Public Safety", "category": "911 & Dispatch"}
+            for i, n in (("gov", "Gov Co"), ("mix", "Mix Co"), ("biz", "Biz Co"))]
+    profiles = {"gov": {"buyers": "government-first"}, "mix": {"buyers": "mixed"},
+                "biz": {"buyers": "business-first"}}
+
+    def cap(cid, title, **kw):
+        return {"id": f"{cid}::{title}", "company_id": cid, "company": cid, "title": title,
+                "url": f"https://{cid}.example/careers", "location": "Austin, TX", **kw}
+    old = cap("gov", "Support Engineer", first_seen=ago(manual.RECHECK_DAYS + 30))
+    fresh = cap("gov", "Implementation Specialist", first_seen=ago(5))
+    rechecked = cap("gov", "Trainer", first_seen=ago(90), checked_on=ago(3))
+    edge = cap("gov", "Field Technician", first_seen=ago(manual.RECHECK_DAYS))
+    mixed_staff = cap("mix", "Software Engineer", first_seen=ago(2))
+    mixed_seller = cap("mix", "Account Executive", first_seen=ago(2))
+    biz_staff = cap("biz", "Data Analyst", first_seen=ago(2))
+    read = cap("mix", "Product Manager", first_seen=ago(2))
+    man = {"postings": [old, fresh, rechecked, edge, mixed_staff, mixed_seller, biz_staff, read]}
+    rows, notes = [], []
+    bb.merge_manual(rows, man, orgs, {}, {}, today=today,
+                    hold_of=lambda cid: roles.hold_for(cid, profiles),
+                    read_in={bb.opening_id("mix", "Product Manager")}, held_rows=notes)
+    shown = {r["title"] for r in rows}
+    waits = {n["title"] for n in notes}
+    if "Support Engineer" in shown:
+        bad.append(f"a capture nobody has seen open in {manual.RECHECK_DAYS + 30} days is on the board")
+    for t, why in (("Implementation Specialist", "a capture found 5 days ago"),
+                   ("Trainer", "an old capture re-checked open 3 days ago"),
+                   ("Field Technician", f"a capture exactly {manual.RECHECK_DAYS} days old"),
+                   ("Product Manager", "a mixed company's capture a reader read in")):
+        if t not in shown:
+            bad.append(f"{why} is not on the board")
+    for t, why in (("Software Engineer", "a mixed company's non-seller"),
+                   ("Account Executive", "a mixed company's seller"),
+                   ("Data Analyst", "a business-first company's non-seller")):
+        if t in shown:
+            bad.append(f"{why}, captured by hand and never read, shows")
+        elif t not in waits:
+            bad.append(f"{why} is held but left no note, so the daily review never reads it")
+    if waits & {"Support Engineer", "Implementation Specialist", "Trainer", "Product Manager"}:
+        bad.append(f"a capture that is not waiting to be read was noted: {sorted(waits)}")
+    if any(n.get("source") != "manual" for n in notes):
+        bad.append("a capture's note does not say it is a capture's, so a crawl keeps it after "
+                   "the capture is taken down")
+    if notes and bb.note_waits(notes[0], orgs[1], {}, profiles, frozenset()):
+        bad.append("a kept note of a capture still waits by itself: one taken down or held for "
+                   "its re-check stays in the daily review")
+    return bad
+
+
+def check_a_hand_capture_shows_only_while_a_recent_check_says_open() -> int:
+    """THE OWNER, 2026-12-23: "Re-check each one and take down the closed ones." The
+    board carried 113 hand captures, 104 found 2026-09-02..09-08 and never looked at
+    again; Labrie's and Nedap's links answered 404 and AMCS's redirected to its careers
+    index. So: a capture whose last open sighting (manual.last_checked: its re-check,
+    else the day it was captured) is older than manual.RECHECK_DAYS is held off the
+    board until `manual.py recheck` sees it open; one found or re-checked inside that
+    shows; and a capture at a mixed or business-first company waits to be read like a
+    crawled row there (the 2026-12-08 rule), with a note the daily review reads, which
+    no crawl keeps once the capture goes. manual.apply_recheck remembers each check and
+    takes down what is closed, another company's, or this old and cannot be read. Each
+    rule has a mutant that must be caught."""
+    import build_board as bb
+    import manual
+    errors = 0
+    today = dt.date(2026, 12, 23)
+    for why in _capture_hold_cases(bb, manual, today):
+        errors += fail(why)
+    # the re-check itself
+    def doc():
+        return {"checks": {}, "postings": [
+            {"id": "a::Open", "company_id": "a", "title": "Open", "first_seen": "2026-09-02"},
+            {"id": "a::Gone", "company_id": "a", "title": "Gone", "first_seen": "2026-12-20"},
+            {"id": "a::Old", "company_id": "a", "title": "Old", "first_seen": "2026-09-02"},
+            {"id": "a::New", "company_id": "a", "title": "New", "first_seen": "2026-12-20"},
+            {"id": "a::Theirs", "company_id": "a", "title": "Theirs", "first_seen": "2026-12-20"}]}
+    d = doc()
+    said = [manual.apply_recheck(d, pid, res, evidence="https://a.example/careers", by="test",
+                                 today=today)
+            for pid, res in (("a::Open", "open"), ("a::Gone", "closed"), ("a::Old", "cannot-tell"),
+                             ("a::New", "cannot-tell"), ("a::Theirs", "wrong-company"),
+                             ("a::Nobody", "open"))]
+    if said != ["kept", "taken down", "taken down", "recorded", "taken down", "no such posting"]:
+        errors += fail(f"manual.apply_recheck said {said}")
+    left = {p["id"]: p for p in d["postings"]}
+    if set(left) != {"a::Open", "a::New"}:
+        errors += fail(f"after the re-check manual.json keeps {sorted(left)}")
+    if left.get("a::Open", {}).get("checked_on") != "2026-12-23" or \
+            (left.get("a::Open", {}).get("check") or {}).get("result") != "open":
+        errors += fail("a capture seen open is not dated today with its check, so the build "
+                       "holds it again tomorrow")
+    if "checked_on" in left.get("a::New", {}) or (left.get("a::New", {}).get("check") or {}).get("result") != "cannot-tell":
+        errors += fail("a cannot-tell on a fresh capture moved its last-seen-open date or was not remembered")
+    gone = {g["id"]: g for g in d.get("taken_down", [])}
+    if set(gone) != {"a::Gone", "a::Old", "a::Theirs"} or any(
+            not (g.get("on") and g.get("result") and g.get("by") and g.get("evidence")) for g in gone.values()):
+        errors += fail(f"a capture taken down is not remembered with its check: {d.get('taken_down')}")
+    # mutants: each rule, broken, must be caught
+    import roles
+    for label, mod, name, old, new in (
+            ("no re-check hold", bb, "merge_manual", "if manual.recheck_due(mp, today):", "if False:"),
+            ("captures exempt from the hold", bb, "merge_manual",
+             "hold_of(row[\"company_id\"]) if hold_of is not None else None", "None"),
+            ("a held capture left unnoted", bb, "merge_manual", "held_rows.append(note)", "pass"),
+            ("a capture's note kept by the crawl", bb, "note_waits",
+             'or note.get("source") == "manual"', ""),
+            ("a re-check that never ages", manual, "recheck_due",
+             "return age is None or age > RECHECK_DAYS", "return False")):
+        real = getattr(mod, name)
+        try:
+            setattr(mod, name, _fn_mutant(mod, name, old, new))
+            caught = bool(_capture_hold_cases(bb, manual, today))
+        except AssertionError as exc:
+            errors += fail(str(exc))
+            continue
+        finally:
+            setattr(mod, name, real)
+        if not caught:
+            errors += fail(f"the capture-hold check passes the mutant {label!r}")
+    real = manual.apply_recheck
+    try:
+        manual.apply_recheck = _fn_mutant(manual, "apply_recheck", 'if result == "cannot-tell" and not recheck_due(p, today):',
+                                          'if result == "cannot-tell":')
+        # a cannot-tell never takes down: the real re-check takes down a::Old (above)
+        if manual.apply_recheck(doc(), "a::Old", "cannot-tell", today=today) == "taken down":
+            errors += fail("the re-check check passes the mutant 'a cannot-tell never takes "
+                           "down', so a three-month-old role nobody can read stays up")
+    finally:
+        manual.apply_recheck = real
+    # and the record itself: every capture on file is dated, so none escapes the hold by
+    # carrying no date (recheck_due does not age a dateless one)
+    undated = [p.get("id") for p in manual.load().get("postings", []) if not manual.last_checked(p)]
+    if undated:
+        errors += fail(f"{len(undated)} capture(s) in data/manual.json carry no date, and the "
+                       f"re-check hold cannot age them: {undated[:3]}")
     return errors
 
 
@@ -123978,7 +124140,9 @@ def _fn_mutant(module, name: str, old: str, new: str):
     ns = dict(vars(module))
     exec(compile(src.replace(old, new), f"<mutant {name}>", "exec"), ns)
     f = ns[name]
-    return types.FunctionType(f.__code__, vars(module), name, f.__defaults__, f.__closure__)
+    g = types.FunctionType(f.__code__, vars(module), name, f.__defaults__, f.__closure__)
+    g.__kwdefaults__ = f.__kwdefaults__          # keyword-only defaults ride apart
+    return g
 
 
 _FN_FILE = "exhibitors_Fix_Expo_2099.json"
@@ -131296,6 +131460,7 @@ def main() -> int:
                 f"ats.card_fields({lines!r}) = {(title, loc, pay)!r}, "
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
+    errors += check_a_hand_capture_shows_only_while_a_recent_check_says_open()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()
     errors += check_rename_group_carries_the_tier()
