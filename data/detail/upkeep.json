@@ -19,15 +19,6 @@
    "url": "https://www.upkeep.com/blog/predictive-maintenance-challenges/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Preventive Maintenance Software for Manufacturing Plants",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.upkeep.com/blog/preventive-maintenance-software/"
-  },
-  {
    "date": "2026-11-11",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.upkeep.com/blog/what-is-eam-software/"
+  },
+  {
+   "date": "2026-10-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-26",
+   "headline": "What Are the Four Pillars of a Safety Management System?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.upkeep.com/blog/four-pillars-of-a-safety-management-system/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Driving your long haul vehicle efficiently in urban areas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/driving-your-long-haul-vehicle-efficiently-in-urban-areas/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "What are the 5 best truck stops in America?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/5-must-see-truck-stops-to-visit-across-the-u-s/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "index-text",
    "first_seen": "2026-12-22",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/what-is-a-dependent-care-fsa/"
-  },
-  {
-   "date": "2026-12-10",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "Fuel prices are up 43%: What the WEX CEO told Bloomberg about how fleets are adapting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/fuel-prices-are-up-43-what-the-wex-ceo-told-bloomberg-about-how-fleets-are-adapting/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Why adding an FSA makes an HSA even better",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/adding-limited-fsa-hsa-better/"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Experience Is Worth More When It's Shared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blumira.com/blog/community-of-practice-backup-session-1"
+  },
+  {
    "date": "2026-12-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Blumira - Your year in security",
    "kind": "press",
@@ -10,8 +19,8 @@
    "url": "https://www.blumira.com/blog/blumira-your-year-in-security"
   },
   {
-   "date": "2026-12-16",
-   "date_source": "index-text",
+   "date": "2026-12-09",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "NemesIIS and IIS2Bleed: Blumira Sees Active Exploitation of IIS Servers",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Small Business Myth: Nobody is too small to be hacked",
    "kind": "press",
@@ -28,8 +37,8 @@
    "url": "https://www.blumira.com/blog/the-small-business-myth-nobody-is-too-small-to-be-hacked"
   },
   {
-   "date": "2026-12-09",
-   "date_source": "index-text",
+   "date": "2026-12-03",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "November 2026 Release Notes",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Speed Over Distance: Rethinking Impossible Travel",
    "kind": "press",
@@ -46,8 +55,8 @@
    "url": "https://www.blumira.com/blog/rethinking-impossible-travel-alerts-blumira"
   },
   {
-   "date": "2026-11-12",
-   "date_source": "index-text",
+   "date": "2026-11-03",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "October 2026 Release Notes",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "September 2026 Release Notes",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ConnectWise Cloud Backup (SkyKick) compromise: disable this app in every Microsoft 365 tenant you manage",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "By the time ClickFix hits your sign-in logs, the stealer is done. Look here instead.",
    "kind": "press",
@@ -82,8 +91,8 @@
    "url": "https://www.blumira.com/blog/clickfix-finger-attack"
   },
   {
-   "date": "2026-10-15",
-   "date_source": "index-text",
+   "date": "2026-09-24",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ON-DEMAND: Meet Hearth, the Command Center That Knows Your Whole Stack",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blumira.com/blog/service-accounts-guidelines"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "[ON-DEMAND] Blumira Managed: Turning Case Alerts Into Resolutions While You Sleep",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blumira.com/blog/blumira-managed-resolutions-while-you-sleep"
   }
  ],
  "profile": {

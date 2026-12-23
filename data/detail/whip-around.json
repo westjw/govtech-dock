@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "How Long Should a Pre-Trip Inspection Take?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://whiparound.com/blog/how-long-should-a-pre-trip-inspection-take/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://whiparound.com/blog/how-to-reduce-equipment-downtime/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "The Heavy Equipment Maintenance Checklist for Construction Fleets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://whiparound.com/blog/heavy-equipment-maintenance-checklist/"
   }
  ],
  "profile": {

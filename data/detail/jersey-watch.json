@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Sports Club CRM: Managing Players, Rosters, and Family Communication",
    "kind": "press",
@@ -35,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jerseywatch.com/blog/guide-to-youth-sports-background-checks"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "Getting Started with Jersey Watch: Sports League Management Software Setup Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/getting-started-on-jersey-watch"
   },
   {
    "date": "2026-11-18",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jerseywatch.com/blog/start-a-cheerleading-team"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "index-text",
+   "first_seen": "2026-11-12",
+   "headline": "Youth Sports Refund Policy: What to Include and Enforce",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/youth-sports-refund-policy"
   }
  ],
  "profile": {

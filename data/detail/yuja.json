@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "The Teachers\u2019 Institute Chooses YuJa Lumina to Streamline Content Accessibility Workflows December 23, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Chooses",
+   "url": "https://www.yuja.com/blog/news/the-teachers-institute-yuja-lumina/"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "index-text",
    "first_seen": "2026-12-20",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/western-piedmont-community-college-yuja-panorama/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "Upper Iowa University Adopts YuJa Verity to Facilitate Scalable Assessment Integrity December 7, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/upper-iowa-university-yuja-verity/"
   }
  ],
  "profile": {

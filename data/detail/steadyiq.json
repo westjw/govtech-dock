@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "Following Our True North into 2027: Reflections on Purpose from the SteadyIQ Team",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://steadyiq.com/resources/following-our-true-north-into-2027-reflections-on-purpose-from-the-steadyiq-team"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",

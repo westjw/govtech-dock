@@ -10,6 +10,24 @@
    "url": "https://www.agiloft.com/posts/what-a-us-open-championship-taught-us-about-enterprise-agility"
   },
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Clause Libraries Explained: Standardizing Contracts for Faster Approvals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/how-to-streamline-contract-management-with-a-clause-library"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Selecting and Scaling a Contract Management Solution For Your Enterprise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.agiloft.com/posts/contract-management-for-enterprises"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "near-h1",
    "first_seen": "2026-12-21",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://agiloft.com/news/positioned-as-a-leader-in-clm-platforms-report-by-independent-research-firm"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-12",
-   "headline": "Agiloft Named \u201cContract Management Platform of the Year\u201d by LegalTech Breakthrough",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://agiloft.com/news/named-contract-management-platform-of-the-year-by-legaltech-breakthrough"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-13",
-   "headline": "Agiloft Names Nick Bowles SVP, EMEA, to Lead Next Phase of Regional Growth",
-   "kind": "leadership",
-   "kind_rule": "Names",
-   "url": "https://agiloft.com/news/nick-bowles-named-svp-emea"
   }
  ],
  "profile": {

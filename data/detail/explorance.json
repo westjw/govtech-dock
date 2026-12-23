@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Student Response Rates and Engagement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://explorance.com/blog/how-to-improve-nss-response-rates"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://explorance.com/news/creating-a-more-flexible-connected-course-evaluation-process-at-csudh-with-explorance-blue"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Transforming Manual Course Evaluations at Prism Career Institute with Explorance Blue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://explorance.com/news/transforming-manual-course-evaluations-at-prism-career-institute-with-explorance-blue"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Access Program Myths, Debunked",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bibliu.com/blog/access-program-myths-debunked"
+  },
+  {
    "date": "2026-09-22",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://bibliu.com/blog/eliminate-dual-credit-textbook-chaos-before-the-semester-begins"
-  },
-  {
-   "date": "2025-07-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Market Consolidation in Higher Ed & the Future of Institutional Choice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bibliu.com/blog/market-consolidation-in-higher-ed"
   }
  ],
  "profile": {

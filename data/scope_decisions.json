@@ -11650,5 +11650,17 @@
    "company": "Skydio",
    "description": "DHS Enterprise Account Manager"
   }
+ },
+ "skydio::View & Apply for Army Enterprise Account Manager at San Mateo, California, United States": {
+  "in_scope": false,
+  "on": "2026-12-23",
+  "at": "2026-12-23T15:36:11-05:00",
+  "by": "agent:role-review-ci-2026-12-23",
+  "why": "out of scope (federal or another country's government): The role explicitly targets the US Army, a federal military branch, with no mention of state or local public-sector buyers.",
+  "saw": {
+   "title": "View & Apply for Army Enterprise Account Manager at San Mateo, California, United States",
+   "company": "Skydio",
+   "description": "As an Enterprise Account Manager (EAM) supporting the US Army at Skydio, you will be responsible for driving strategic growth and long-term adoption of Skydio solutions across Army organizations"
+  }
  }
 }

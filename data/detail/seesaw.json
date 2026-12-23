@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "feed",
+   "first_seen": "2026-12-23",
+   "headline": "Hands-On Learning. Visible Thinking. One Connected Classroom.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://seesaw.com/blog/missouri-school-district/"
+  },
+  {
    "date": "2026-12-20",
    "date_source": "feed",
    "first_seen": "2026-12-20",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://seesaw.com/blog/learning-together-in-iceland/"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "DfE Inclusion Strategy 2026: what school leaders need to know this September",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://seesaw.com/blog/dfe-inclusion-strategy-2026/"
   }
  ],
  "profile": {

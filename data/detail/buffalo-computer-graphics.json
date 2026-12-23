@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "In-House vs. Outsourced Emergency Management Support: Which Is Right for You?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/inhouse-outsourced-emergency-management-support"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/driving-interagency-coordination-crisis"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Combining Power BI and ArcGIS Online for Emergency Management Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/power-bi-arcgis-online-emergency-management"
   }
  ],
  "profile": {

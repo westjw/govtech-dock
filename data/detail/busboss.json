@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "How to Evaluate School Routing Software for Real-World Demands",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/how-to-evaluate-school-routing-software-for-real-world-demands"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-school-routing-platforms-for-it-led-districts"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Best School Bus Risk Management Platforms for Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-bus-risk-management-platforms-for-districts"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-23",
+   "headline": "Chat with LLMC at AHA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/connect-with-us-at-aha-2027/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "feed",
+   "first_seen": "2026-12-23",
+   "headline": "Join LLMC at the AALS Annual Meeting in New York",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://llmc.com/join-llmc-at-the-aals-annual-meeting-in-new-york/"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "feed",
    "first_seen": "2026-12-19",
@@ -22,7 +40,7 @@
    "date": "2026-10-05",
    "date_source": "feed",
    "first_seen": "2026-12-19",
-   "headline": "JoinLLMC at WLA 2026",
+   "headline": "Join LLMC at WLA 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://llmc.com/joinllmc-at-wla-2026/"

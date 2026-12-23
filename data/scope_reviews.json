@@ -715,10 +715,10 @@
  },
  "ookla::Sales Director - ANZA": {
   "verdict": "UNCLEAR",
-  "why": "FEDERAL not shown by the role's own words, so unclear: The role is explicitly territorial to ANZA (Australia/New Zealand), selling to telecom operators, regulators and government agencies in that region; this is foreign government/business sales, out of scope for a US SLED board regardless of the mixed buyer base.",
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role is explicitly territorial to ANZA (Australia/New Zealand), selling to telecom operators, ISPs, regulators and government agencies in that foreign region, which is out of scope for a US SLED board.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "ookla::Sales Director - Enterprise": {
   "verdict": "B2B",
@@ -2171,17 +2171,17 @@
  },
  "senstar::Regional Sales Manager - Northwestern US": {
   "verdict": "UNCLEAR",
-  "why": "The ad is a generic regional sales manager description with no mention of specific verticals, buyers, or public-sector customers; Senstar is held-until-read and this role does not name any buyers.",
+  "why": "Generic regional sales manager ad with no mention of specific verticals or buyer types; Senstar is held-until-read and this does not name public-sector buyers.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "senstar::Regional Sales Manager - Southwestern US": {
   "verdict": "UNCLEAR",
-  "why": "The ad is a generic regional sales manager description with no mention of specific verticals, buyers, or public-sector customers; Senstar is held-until-read and this role does not name any buyers.",
+  "why": "Generic regional sales manager ad with no mention of specific verticals or buyer types; Senstar is held-until-read and this does not name public-sector buyers.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "bidgely::Sales Director": {
   "verdict": "MIXED",
@@ -3333,10 +3333,10 @@
  },
  "inveris-training-solutions::Sales Account Executive - U.S. Northeast": {
   "verdict": "UNCLEAR",
-  "why": "Regional AE title with no market segment named; the ad does not specify whether this territory is Public Safety, Defense, or Commercial.",
+  "why": "Regional AE title with no named market segment (Public Safety, Defense, or Commercial), so the buyer mix for this territory is not established.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "monday-com::Account Executive Mid-Market": {
   "verdict": "B2B",
@@ -3417,10 +3417,10 @@
  },
  "vetro::Strategic Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "The ad describes generic account management for 'network operators' without naming public-sector or government accounts specifically, so at this held-until-read company it stays unclear.",
+  "why": "The ad describes generic account management for 'network operators' without naming public-sector or government accounts, so at this held-until-read mixed-buyer company it remains unclear.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "yuja::Account Executive": {
   "verdict": "SLED",
@@ -5475,10 +5475,10 @@
  },
  "droneshield::Inside Sales Representative": {
   "verdict": "UNCLEAR",
-  "why": "The ad places the role at the Sydney HQ working with international regional sales teams (Asia-Pac, LATAM, Europe, Middle East), and names military organisations, government agencies, airports and law enforcement broadly without identifying US state/local buyers.",
+  "why": "Role is based at Sydney HQ working with international regional sales teams and names military, government, airports and law enforcement broadly without any US state/local or education buyer specified; held-until-read company requires a quote naming SLED buyers which this ad lacks.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "droneshield::Regional Sales Manager \u2013 West Coast": {
   "verdict": "MIXED",
@@ -5874,10 +5874,10 @@
  },
  "haivision::Sr. Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Page content is only site navigation/menu listing multiple industries (Government, Public Safety, Broadcast, Defense, Finance, Energy) with no role-specific ad text to settle the buyer segment.",
+  "why": "The posting page is only site navigation listing multiple industries served (government, public safety, broadcast, defense, etc.) with no role-specific ad text identifying the buyer segment for this seat; company is held until read.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "halcyon::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
@@ -6007,10 +6007,10 @@
  },
  "jaggaer::Enterprise Account Executive (Remote)": {
   "verdict": "UNCLEAR",
-  "why": "No vertical, sector, or public-sector language is named; the ad only mentions 'large enterprise organizations' with no quote tying it to SLED buyers, so at this held-until-read company it stays unclear.",
+  "why": "No ad text or posting page content is available beyond the generic title, which per the company's profile is not tied to any vertical by default at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "jamf::Account Executive | HCLS | New Logo": {
   "verdict": "B2B",
@@ -6392,10 +6392,10 @@
  },
  "rhombus-systems::Channel Account Manager - East": {
   "verdict": "UNCLEAR",
-  "why": "The ad only describes managing reseller partners and never names the end buyers or sectors sold into, so it does not settle whether this is SLED-facing at a mixed-buyer company.",
+  "why": "The ad describes managing reseller partners without naming end-customer sectors, so it does not establish SLED or MIXED at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "rhombus-systems::Enterprise Account Executive - HQ": {
   "verdict": "B2B",
@@ -7190,17 +7190,17 @@
  },
  "atlassian::Enterprise sales solutions and Atlassian's future": {
   "verdict": "UNCLEAR",
-  "why": "This is not a job opening but a redirected careers-blog page with generic product navigation; there is no role or buyer to judge and the company is held until read.",
+  "why": "This is a generic careers-culture/product navigation page, not a job posting, and contains no mention of buyers, government or otherwise; the company is held until read and this gives nothing to call SLED or MIXED.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "atlassian::Scaling to enterprise: how you can impact our approach to enterprise sales": {
   "verdict": "UNCLEAR",
-  "why": "This is not a job opening but a redirected careers-blog page with generic product navigation; there is no role or buyer to judge and the company is held until read.",
+  "why": "This is a generic product/navigation page, not a job opening, with no text about who buys or any government or public-sector angle, so it remains unresolved at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "badger-meter::Account Manager- Private Water": {
   "verdict": "B2B",
@@ -8520,10 +8520,10 @@
  },
  "eagleview::Sr. Strategic Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "The ad emphasizes Property Insurance experience preferred and complex enterprise accounts without naming government, state/local, or public sector buyers specifically for this seat.",
+  "why": "No ad text or posting page is available, and the generic title does not name government, state/local, or public sector buyers as required at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-09",
-  "by": "agent:role-review-ci-2026-12-09"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "intrado-life-safety::Sales Account Executive": {
   "verdict": "UNCLEAR",
@@ -12776,10 +12776,10 @@
  },
  "boomi::Enterprise Account Executive - Tennessee": {
   "verdict": "UNCLEAR",
-  "why": "A generic Enterprise Account Executive role with no public-sector, SLED, or education markers; per Boomi's profile this reads as commercial enterprise sales by default, and it is held until read without a qualifying quote.",
+  "why": "A generic Enterprise Account Executive role with no mention of public sector, SLED, or higher education; per Boomi's profile this defaults to commercial enterprise sales and stays held until read.",
   "quote": null,
-  "on": "2026-12-08",
-  "by": "agent:role-review-ci-2026-12-08"
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
  },
  "cellebrite::Account Executive": {
   "verdict": "B2B",
@@ -20884,6 +20884,1555 @@
   "quote": null,
   "on": "2026-12-22",
   "by": "agent:role-review-ci-2026-12-22",
+  "ad_sha": ""
+ },
+ "everbridge::Territory Manager, State & Local Government - East": {
+  "verdict": "SLED",
+  "why": "The title and ad explicitly name State & Local Government accounts as the mission, which is a direct quote tying this role to public sector buyers despite the company being held until read.",
+  "quote": "sell the full suite of Everbridge critical event management solutions to State & Local Government (SLG) accounts",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "centralsquare-technologies::Public Safety Account Executive - Remote": {
+  "verdict": "SLED",
+  "why": "The title and ad's reference to 'public sector industry' confirm this role sells CentralSquare's public safety software, which per the company profile goes exclusively to cities, counties, sheriffs and 911 centers.",
+  "quote": "Maintains a thorough understanding of the public sector industry including trends, business practices, financial measurements and performance indicators, and key competitors.",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "filevine::Mid-Market Account Executive (Time and Billing) \u203a": {
+  "verdict": "UNCLEAR",
+  "why": "The posting is generic site navigation with no role-specific words naming government, prosecutors, public defenders or state/municipal buyers; this is a held-until-read company so an unclear role does not show.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "filevine::Mid-Market Account Executive - Inside Sales \u203a": {
+  "verdict": "UNCLEAR",
+  "why": "This posting is the same generic site boilerplate with no role-specific language tying the AE role itself to government buyers, so at this held-until-read company it stays unclear.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "filevine::Mid-Market Account Executive \u203a": {
+  "verdict": "UNCLEAR",
+  "why": "The ad text is generic site navigation without any indication this specific AE role targets government, prosecutors, public defenders or municipalities rather than law firms.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "fiserv::Sales Executive": {
+  "verdict": "UNCLEAR",
+  "why": "This role targets banks and credit unions for card issuer solutions, a financial-institution seat with no government mention, but held-until-read requires a SLED/MIXED quote to post, and there is none here.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "fiserv::Sales Executive, Gaming": {
+  "verdict": "UNCLEAR",
+  "why": "Sells to casinos, sportsbooks and iGaming operators, a private commercial vertical with no government buyer language, so no SLED/MIXED quote exists to post it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "fiserv::Sales Executive- Hotel, Leisure, and Travel": {
+  "verdict": "UNCLEAR",
+  "why": "Targets hotel, leisure and travel industry clients, a private commercial vertical with no government buyer language present.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "fiserv::Sales Representative ( BC)- Nashville, TN": {
+  "verdict": "UNCLEAR",
+  "why": "This is a Clover merchant-facing Business Consultant role connecting SMBs to point-of-sale technology, with no government buyer language in the ad.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "gitlab::New Business Account Executive - East": {
+  "verdict": "UNCLEAR",
+  "why": "Generic new-business AE role targeting high-growth companies with no mention of government, state/local, or education buyers; GitLab is held until read and this has no SLED quote.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "gitlab::New Business Account Executive - West": {
+  "verdict": "UNCLEAR",
+  "why": "Generic new-business AE role targeting high-growth companies with no mention of government, state/local, or education buyers; GitLab is held until read and this has no SLED quote.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "gitlab::Strategic Account Executive - Texas": {
+  "verdict": "UNCLEAR",
+  "why": "Enterprise account executive role with no words naming state/local government or education buyers, just generic enterprise and industry language; held until read with no qualifying quote.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "gravyty::Enterprise Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "Company is held until read and sells to a mixed audience of public and private institutions and nonprofits; a generic title with no ad text cannot establish public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "klir::Enterprise Account Executive - US": {
+  "verdict": "SLED",
+  "why": "Klir's profile is government-first (water/wastewater utilities), and the role explicitly targets high-value water utilities with GMs/AGMs and procurement navigation, consistent with municipal water authorities.",
+  "quote": "you will own a named set of high-value water utilities across the United States",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "klir::Mid-Market Account Executive - US": {
+  "verdict": "SLED",
+  "why": "The ad explicitly states the buyers are public-sector teams, confirming the role sells to small and mid-sized government-run utilities.",
+  "quote": "Buyers: public-sector teams that are often buying SaaS for the first time.",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "merative::Commercial Account Executive, Employer": {
+  "verdict": "UNCLEAR",
+  "why": "Title explicitly names 'Employer' as the buyer segment, which the profile marks as a non-gov/private buyer line, but there is no ad text to confirm; held-until-read company requires a quote naming SLED buyers which is absent here.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "moodle-us::Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No profile exists yet for Moodle US, and with no ad text available, a generic 'Account Manager' title alone does not establish whether buyers are SLED, business, or mixed.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "oracle::Applications Sales Representative | Healthcare AI \u2013 RCM & HOI": {
+  "verdict": "UNCLEAR",
+  "why": "This is Oracle Health's healthcare RCM/clinical AI sales role aimed at large healthcare organizations, a commercial vertical with no state-and-local or public-sector language.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "oracle::Oracle Health - Applications Sales Representative IV": {
+  "verdict": "UNCLEAR",
+  "why": "This Oracle Health role sells Fusion ERP and clinical/revenue cycle solutions to existing healthcare customers and prospects, a commercial healthcare vertical with no public-sector marker.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "skydio::View & Apply for Army Enterprise Account Manager at San Mateo, California, United States": {
+  "verdict": "FEDERAL",
+  "why": "The role explicitly targets the US Army, a federal military branch, with no mention of state or local public-sector buyers.",
+  "quote": "As an Enterprise Account Manager (EAM) supporting the US Army at Skydio, you will be responsible for driving strategic growth and long-term adoption of Skydio solutions across Army organizations",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "talkdesk::Enterprise Account Executive, Public Sector": {
+  "verdict": "MIXED",
+  "why": "Title and ad explicitly target public sector selling, naming federal, state, and local government agencies and higher education as the accounts covered, meeting the quote bar for a held-until-read company.",
+  "quote": "closing opportunities across federal, state, and local government agencies",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "turnitin::Account Executive - Secondary Ed. Eastern or Central Timezone (USA Remote)": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role targets the K12 EdTech landscape and explicitly mentions aligning 'district and institutional challenges' with Turnitin's suite, and K-12 districts are predominantly public school buyers.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "workiva::Senior Partner Sales Executive - Financial Services": {
+  "verdict": "UNCLEAR",
+  "why": "Title specifies Financial Services, which aligns with Workiva's business-first corporate buyer base per the profile, but there is no explicit government or SLED language in the title to confirm either way; held until read company requires a quote for SLED/MIXED which is absent.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "zscaler::Account Executive - Enterprise, Chicago": {
+  "verdict": "UNCLEAR",
+  "why": "Title says Enterprise with no SLED marker and no public-sector language in the ad; held until read, this stays unclear.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "zscaler::Account Executive - Healthcare - NJ/NY": {
+  "verdict": "UNCLEAR",
+  "why": "Healthcare vertical role with no SLED marker or public-sector buyer language in the ad; private health systems are the likely buyer but not confirmed.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "zscaler::Account Executive - Healthcare - New England": {
+  "verdict": "UNCLEAR",
+  "why": "Healthcare vertical role with no SLED marker or public-sector buyer language in the ad.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "zscaler::Specialist Account Executive - AI Security": {
+  "verdict": "UNCLEAR",
+  "why": "Targets enterprise accounts and CISOs with no SLED or public-sector marker named in the ad.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23"
+ },
+ "xylem::Business Development Manager (Ultra-Pure/Deionized Water)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers; title suggests industrial ultra-pure water, not stated as SLED.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Sales Engineer \u2013 Treatment Aquatics": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title references aquatics/treatment but names no public or private buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supplier Master Data Team Lead": {
+  "verdict": "UNCLEAR",
+  "why": "Internal data role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supplier Master Data Senior Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal data role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::AR Collections Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::AR Collections Senior Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::AR Disputes Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Account Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Application Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Assembler": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Business Development Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment despite generic title rule.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Credit Management & Customer Master Data Senior Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance/data role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Data Modeling Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Digital Sales Engineer / Market Development Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Director, Manufacturing": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Director, Product Management, Industrial Treatment Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "Title names an industrial product line but does not itself name private buyers (e.g., a sector or customer type), so it falls short of B2B's requirement to name private buyers for this job.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Elite Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Expert Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Service Engineer IV": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::GET / PGET - Power Electronics Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Operations Director": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Project Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Quality Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only title and location.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Application Engineer - Aftermarket": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, only a generic aftermarket title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Driver Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Center Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Specialist, Business Development, WSS East": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers; title gives no indication of municipal or industrial focus.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Engineer Application": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supplier Master Data Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate role with no buyer-facing words.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Production Planner": {
+  "verdict": "UNCLEAR",
+  "why": "Internal operations role with no buyer-facing words.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Repair Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers, title alone is generic.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Materials Support 1": {
+  "verdict": "UNCLEAR",
+  "why": "Internal operations role with no buyer-facing words.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Mechanical Design Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Buyer (Branch & Site Support)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; a procurement/buyer role with no stated customer base.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supply Planner": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal supply chain role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Head of Irrigation and Large Projects CA": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; irrigation/large projects title does not name a specific buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Inside Sales Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available, and Inside Sales is listed as a non-gov marker generic title with no ad to clarify.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Engineer - Application": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; application engineer title does not name a buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Supervisor": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; service role with no named customer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Marketing Operations Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal marketing operations role names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Sales Engineer, AW": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; AW (Applied Water) commercial/industrial line marker present but no explicit buyer named in role text.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Shop Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; shop technician title does not name a buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Mechanical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; engineering title does not name a buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Center Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; service center role names no specific customer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Elite/Lead Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title and place alone do not name any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Service Center Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title and place alone do not name any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::SAP Security & Compliance Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::SAP S/4 HANA Service Management Systems Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT systems role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Analyst Source to Pay (S2P) Systems \u2013 Coupa": {
+  "verdict": "UNCLEAR",
+  "why": "Internal procurement systems role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supply Planning Manager, Treatment US": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; Treatment can be municipal or industrial and is not settled by the title alone.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Market Development Manager, Automation & Digital Services": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Accounts Executive-1": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Tecnico Commerciale - Water Services & Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment despite sales-type title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Traveling Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Customer Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Mechanical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr Analyst, Finance": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text names any buyer; generic finance title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Applications Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available to tie the role to any specific buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Electronics Hardware Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic engineering title with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Manufacturing Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic manufacturing role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Manager - Should Cost Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal engineering/cost role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Sales Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic sales engineer title with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Project Manager, Manufacturing Transformation": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal manufacturing transformation role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Director of Sales": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic sales title with no named buyer, and it is a sales role regardless.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Business Development Manager, Vertical Expansion": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic business development title with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Job Posting Title Project Manager, Manufacturing Transformation": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal manufacturing transformation role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Materials Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; generic materials management role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Product Manager Data Lake and Data Science": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available; internal data/product role with no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sales Rep. - Clean Water Treatment": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title; Treatment can be municipal or industrial and title alone does not name buyers.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr Manufacturing Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Technical Support Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Elite/Lead Field Service Technician \u2013 Overnight Operations": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Lead Field Service Technician \u2013 Overnight Operations": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Account Development Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Director of Manufacturing/Yellow Springs, OH": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Product Owner": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Continuous Improvement Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Continuous Improvement Manager, Europe": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text names any buyer; title only describes an internal process role.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Driver Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Electro-Mechanical Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Executive Account Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Generic account title with no ad text naming municipal, utility, or commercial buyers.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Service Technician / Mechanics": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Electrical & Controls Design Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Service Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Product Owner, Intelligent Control Product Experience": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Monitoring & Controls Regional Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Product Owner, Drive Control Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Field Service Tech": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::SERVICE ELECTRICAL ENGINEER": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no words naming any buyer or customer type.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Accounting Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; title and place only.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::AR Disputes Senior Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; title and place only.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Corporate Governance Paralegal": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate/legal role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Key Accounts Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; generic sales title with no municipal or utility marker.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Project Manager \u2013 Industrial Projects": {
+  "verdict": "UNCLEAR",
+  "why": "Title says Industrial Projects but no ad text to confirm buyer; no municipal/utility marker present.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Import and Export Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; internal trade compliance role.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Technical Sales Engineer/Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; generic sales title per rule defaults to unclear.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::ADS Application Engineering Supervisor": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Global Product Manager, Chemicals & Storage Systems": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; product management role with no market named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Product Sales Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; generic sales support title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Production Supervisor": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; manufacturing role with no market named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Proposals & Tendering Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Customer Support Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text names any buyer, only a generic title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Production Planner": {
+  "verdict": "UNCLEAR",
+  "why": "Internal production role with no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Proposal Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text names any buyer or market segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Industrial Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Title says Industrial, which is a non-gov marker, but no ad text confirms scope.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Center Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic title with no market or buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::senior field service tech": {
+  "verdict": "UNCLEAR",
+  "why": "Generic field service title with no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Application Engineer III": {
+  "verdict": "UNCLEAR",
+  "why": "Generic engineering title with no buyer or market named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Area Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Generic title with no market or buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Purchasing Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate procurement role with no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Service Manager - Water Treatment": {
+  "verdict": "UNCLEAR",
+  "why": "Water Treatment can be municipal or industrial and no ad text specifies which.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Aftermarket Account Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Aftermarket can be municipal or industrial and no ad text specifies which.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Forward Deployed Full Stack Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text names any buyer or product line.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Account Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Export Customer Service Representative": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::IoT Design Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Outside Sales Rep": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Project Manager, Data Center": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text, but title names Data Center which is a non-gov market marker; no SLED words present to call it otherwise, so it waits as unclear.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Senior Application Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Supply Chain Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Plant Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Site Estimating Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Sr. Strategic Marketing Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "xylem::Salgsingeni\u00f8r VA": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content names any buyer; title alone does not settle it.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Project Manager - Manufacturing Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Staff Salesforce MuleSoft IDP Developer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title is an internal IT role naming no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Administrative Support": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Coordinator of Patient Administration - White Plains, NY": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title suggests clinical/patient administration but names no specific buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Director, Product Management, EMS Patient Charting Solutions": {
+  "verdict": "SLED",
+  "why": "The title itself names EMS patient charting as the product line this director owns, tying the role directly to EMS agencies rather than being a generic corporate title.",
+  "quote": "Director, Product Management, EMS Patient Charting Solutions",
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::IT Applications Manager (Integration)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; internal IT role naming no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::New Product Planning Manager - Cardiac Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; Cardiac Solutions could be CMS clinical line, but title alone doesn't confirm buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Oracle Fusion Supply Chain SME": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; internal supply chain role naming no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Regional Manager - Jacksonville FL": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer or product line.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Senior Materials & Production Planner": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; internal manufacturing role naming no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Professional Relations Director - West Coast": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Customer Care - Product Technical Support Specialist - Pittsburgh Hybrid / Remote Other Locations": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text; title names no buyer or product line.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Patient Services Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond a bare title; no named buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Senior Manager, Global IT Infrastructure": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Director, Clinical Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Coordinator of Patient Administration - San Antonio": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, likely LifeVest patient administration but no ad text to confirm buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Coordinator of Patient Administration - Richmond, VA": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, no ad text naming buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Director, Global Planning and SIOP": {
+  "verdict": "UNCLEAR",
+  "why": "Internal supply chain planning role, no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Group Leader": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, likely manufacturing, no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Senior Oracle Fusion Supply Chain Management SME": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT/ERP role, no buyer named.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Associate Director, Customer Success": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, no named buyer or product line.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Specialist (Field-Based Role in Chicago, IL or Minneapolis, MN)": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, likely clinical/LifeVest role but no ad text to confirm buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Specialist (Field-Based Role in Orlando, FL)": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, no ad text naming buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Support Representative - Amarillo / Lubbock": {
+  "verdict": "UNCLEAR",
+  "why": "Bare title only, no ad text naming buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Director, North America Distribution and Logistics": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer; only a bare corporate logistics title.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Pricing Administrator ll": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available, bare title with no indication of buyer or unit.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Business Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available, bare title with no indication of buyer or unit.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Specialist (Field-Based Role in Columbus, OH)": {
+  "verdict": "UNCLEAR",
+  "why": "Clinical Specialist titles could be CMS/LifeVest clinical roles or EMS-related; no ad text to confirm buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Specialist (Field-Based Role in Phoenix, AZ)": {
+  "verdict": "UNCLEAR",
+  "why": "Clinical Specialist titles could be CMS/LifeVest clinical roles or EMS-related; no ad text to confirm buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Manager, Security Architecture": {
+  "verdict": "UNCLEAR",
+  "why": "Bare corporate IT security title with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Corporate Collection Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Bare corporate finance title with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Service Material Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available, bare title with no indication of buyer or unit.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Associate Partner Marketing Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Bare corporate marketing title with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Director, Corporate Events": {
+  "verdict": "UNCLEAR",
+  "why": "Bare corporate events title with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Clinical Support Representative - Jacksonville": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available to tell whether this clinical support role serves EMS/public safety or clinical/hospital customers.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Senior Human Resources Business Partner-Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Internal HR role supporting a sales team; no ad text names any buyer segment.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Senior Clinical Research Associate": {
+  "verdict": "UNCLEAR",
+  "why": "Only a bare title and location, no words naming any buyer or population served.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Associate General Counsel": {
+  "verdict": "UNCLEAR",
+  "why": "Only a bare title and location, no words naming any buyer or sector.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
+  "ad_sha": ""
+ },
+ "zoll-medical::Manager, Manufacturing Debug & Repair": {
+  "verdict": "UNCLEAR",
+  "why": "Only a bare title and location, no words naming any buyer or product line.",
+  "quote": null,
+  "on": "2026-12-23",
+  "by": "agent:role-review-ci-2026-12-23",
   "ad_sha": ""
  }
 }

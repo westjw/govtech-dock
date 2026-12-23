@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "The USE IT Act: How to verify federal office utilization data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/use-it-act-and-how-to-verify-federal-office-utilization-data/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Eptura Delivers New Era of Operational Intelligence in High-Growth Archibus Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/news/archibus-facility-ai-innovations-december-2026/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/how-to-choose-space-planning-software/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Create maintenance failure codes that reveal recurring issues across sites",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/failure-codes/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "How to choose operational lease administration software for today\u2019s CRE challenges",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/choosing-operational-lease-administration-software-for-cre-challenges/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Priority Outfall Screening Schedule and Dry-Weather Checks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/priority-outfall-screening-schedule-and-dry-weather-checks/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/ms4-reporting-requirements-for-annual-reports-and-compliance/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-11",
-   "headline": "Automate MS4 Reporting with Dashboards and Annual Report Tools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/automate-ms4-reporting-with-dashboards-and-annual-report-tools/"
   }
  ],
  "profile": {

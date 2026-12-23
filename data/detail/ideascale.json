@@ -55,6 +55,51 @@
    "url": "https://ideascale.com/blog/what-bad-bunny-taught-us-about-divergent-thinking/"
   },
   {
+   "date": "2026-02-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "What Filmmaking Teaches Us About Innovation Discipline",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ideascale.com/blog/what-filmmaking-teaches-us-about-innovation-discipline/"
+  },
+  {
+   "date": "2026-01-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "What the Star Search Reboot Reveals About Innovation Gatekeeping",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ideascale.com/blog/what-the-star-search-reboot-reveals-about-innovation-gatekeeping/"
+  },
+  {
+   "date": "2025-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Vibe-Coded Apps Are the New Domain Names",
+   "kind": "leadership",
+   "kind_rule": "Names",
+   "url": "https://ideascale.com/blog/vibe-coded-apps-are-the-new-domain-names/"
+  },
+  {
+   "date": "2025-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "The Nebraska Principle: Why Transformative Ideas Die in Committee Rooms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ideascale.com/blog/the-nebraska-principle/"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Great Scott! The Myth of the Eureka Moment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ideascale.com/blog/the-myth-of-the-eureka-moment/"
+  },
+  {
    "date": "2025-09-04",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -62,51 +107,6 @@
    "kind": "contract",
    "kind_rule": "Awards IdeaScale $6M Contract",
    "url": "https://ideascale.com/blog/nih-awards-ideascale-6m-contract-to-close-the-research-gap/"
-  },
-  {
-   "date": "2025-08-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "IdeaScale MCP is Live",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ideascale.com/blog/ideascale-mcp-is-live/"
-  },
-  {
-   "date": "2025-08-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Building the Infrastructure for Breakthroughs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ideascale.com/blog/building-the-infrastructure-for-breakthroughs/"
-  },
-  {
-   "date": "2025-08-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Driving Organizational Alignment Through MCP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ideascale.com/blog/driving-organizational-alignment-through-mcp/"
-  },
-  {
-   "date": "2025-08-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "AI-Powered Innovation for Government\u2014Deployed Within Your FedRAMP Boundary",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ideascale.com/blog/ai-powered-innovation-for-government/"
-  },
-  {
-   "date": "2025-04-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How IdeaScale Helps Federal Agencies Comply with New OMB Guidance on Public Participation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ideascale.com/blog/ideascale-helps-federal-agencies-comply-with-omb-guidance/"
   }
  ],
  "profile": {

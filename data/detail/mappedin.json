@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "What is digital signage software?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mappedin.com/resources/blog/digital-signage-software/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mappedin.com/resources/blog/patient-experience/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Southwest General introduces interactive digital wayfinding to improve patient and visitor experience",
-   "kind": "product",
-   "kind_rule": "introduces",
-   "url": "https://www.mappedin.com/resources/news/southwest-general-introduces-interactive-digital-wayfinding/"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Senior living finance metrics defined: RevPOR, PPD and HPPD",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/senior-living-finance-metrics-revpor-ppd-hppd/"
+  },
+  {
    "date": "2026-12-21",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Dental service organization structure: the finance view",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Payer profitability: which contracts lose money in primary care",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/professional-services-cash-flow-challenges/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "card-date",
-   "first_seen": "2026-12-03",
-   "headline": "Senior living accounting: does billed revenue match census each month?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/senior-living-accounting-census-billed-revenue-reconciliation/"
   }
  ]
 }

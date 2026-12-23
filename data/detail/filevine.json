@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "U.S. Commodity Futures Trading Commission Selects Filevine\u2019s AI, LOIS, to Modernize Its Legal Operations and Become the Hub of Case Management",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.filevine.com/news/us-commodity-futures-trading-commission-selects-filevine-ai-to-modernize-its-legal-operations-and-become-the-hub-of-case-management/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-20",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-07-13",
-   "date_source": "near-h1",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Filevine Partners with Codes Health to Bring AI-Native Medical Record Retrieval to Legal Teams",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.filevine.com/news/filevine-launches-lois-console-ai-that-runs-the-firm/"
-  },
-  {
-   "date": "2026-01-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Filevine Announces LOIS for Word as it Acquires Pincites",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://www.filevine.com/news/filevine-announces-lois-for-word-as-it-acquires-pincites/"
   }
  ],
  "profile": {

@@ -1,76 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-12-08",
+   "date": "2026-12-23",
    "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "The 1099 Threshold Just Jumped to $2,000: What Booster Club and PTO Treasurers Need to Know",
+   "first_seen": "2026-12-23",
+   "headline": "The Band Treasurer\u2019s Guide to a Five-Minute Financial Report",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.boosterhub.com/blog/the-1099-threshold-just-jumped-to-2-000-what-booster-club-and-pto-treasurers-need-to-know"
+   "url": "https://www.boosterhub.com/blog/marching-band-treasurer-financial-reporting"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Palm Springs Unified Streamlines SCO Registration and Equips Its Clubs with BoosterHub's DistrictHub",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boosterhub.com/blog/palm-springs-unified-streamlines-sco-registration-and-equips-its-clubs-with-boosterhubs-districthub"
-  },
-  {
-   "date": "2025-09-05",
+   "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
-   "headline": "Dual Perspectives: When BoosterHub Employee Meets Real-World Booster Volunteer",
+   "headline": "What changes when a software employee becomes a booster volunteer?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boosterhub.com/blog/dual-perspectives-when-boosterhub-employee-meets-real-world-booster-volunteer"
   },
   {
-   "date": "2025-08-04",
+   "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
-   "headline": "How Liberty P.A.T.S. Booster Club Transformed Their Operations with BoosterHub",
+   "headline": "How did Liberty P.A.T.S. organize a multi-program club?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boosterhub.com/blog/how-liberty-p-a-t-s-booster-club-transformed-their-operations-with-boosterhub"
   },
   {
-   "date": "2025-08-04",
+   "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
-   "headline": "How CABBA Doubled It's Impact: 100% Year-Over-Year Growth For Collegiate Booster Club Through Digital Transformation",
+   "headline": "How did Clark Atlanta\u2019s athletic boosters expand their reach?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boosterhub.com/blog/how-caaba-doubled-its-impact-100-year-over-year-growth-for-collegiate-booster-club-through-digital-transformation"
   },
   {
-   "date": "2025-08-04",
+   "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
-   "headline": "Small Steps to Massive Growth: How Enloe Athletic Booster Club Used BoosterHub's MVP Package to Raise $150K in 90 Days",
+   "headline": "How did Enloe\u2019s athletic boosters raise $150,000 in 90 days?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boosterhub.com/blog/small-steps-to-massive-growth-how-enloe-athletic-booster-club-used-boosterhubs-mvp-package-to-raise-150k-in-90-days"
   },
   {
-   "date": "2025-05-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Building a Better System: How One Robotics Program Engineered a 111% Fundraising Increase",
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "How can a club welcome new volunteers?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.boosterhub.com/blog/building-a-better-system-how-one-robotics-program-engineered-a-111-fundraising-increase"
+   "url": "https://www.boosterhub.com/blog/welcome-to-the-booster-club-tips-on-engaging-new-members"
   },
   {
-   "date": "2024-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Broadneck Music Booster Club Cuts Admin Time by 75% with All-in-One Platform",
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "How do you choose a team fundraiser?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.boosterhub.com/blog/broadneck-music-boosters-cuts-admin-time-by-75-with-all-in-one-platform"
+   "url": "https://www.boosterhub.com/blog/we-are-looking-for-a-team-fundraiser"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "Why do schools use one athletic booster club for multiple sports?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/why-do-some-schools-have-an-athletic-booster-club-vs-clubs-for-each-sport"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "How can alumni support a booster fundraising campaign?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/booster-club-alumni-are-a-gold-mine-for-fundraising"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "How can a club increase fundraising without adding events?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/how-can-i-raise-more-money-for-my-booster-club"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "How can marching band boosters simplify accounting?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/marching-band-accounting-how-can-i-make-it-easier"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "How to Keep the Books for a Band Booster Club",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boosterhub.com/blog/how-to-keep-the-books-band-booster-club"
   }
  ],
  "profile": {

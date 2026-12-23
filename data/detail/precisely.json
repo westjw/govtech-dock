@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "What I Expect from Enterprise AI in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.precisely.com/news/what-i-expect-from-enterprise-ai-in-2027/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-19",

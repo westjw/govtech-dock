@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Univerus 2026 in Review: Built to Empower",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.univerus.com/post/univerus-2026-in-review-built-to-empower"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.univerus.com/post/univerus-acquires-edusuite-for-microsoft-dynamics-365-business-central-from-rux-software"
-  },
-  {
-   "date": "2026-02-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Common Challenges Local Governments Face and the Role of Modern Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.univerus.com/post/common-challenges-local-governments-face-and-the-role-of-modern-software"
   }
  ],
  "profile": {

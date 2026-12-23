@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-11-15",
+   "headline": "What changes should I report to Medicaid at renewal?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/what-to-report-to-medicaid-at-renewal/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "index-text",
    "first_seen": "2026-10-16",
@@ -19,17 +28,8 @@
    "url": "https://www.propel.app/blog/whats-changing-medicaid/"
   },
   {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-11-15",
-   "headline": "What changes should I report to Medicaid at renewal?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/what-to-report-to-medicaid-at-renewal/"
-  },
-  {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "How to get help paying for utilities (including heat) in New York",
    "kind": "press",
@@ -46,8 +46,8 @@
    "url": "https://www.propel.app/blog/summer-2024-energy-assistance/"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date": "2026-12-08",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Holiday assistance programs that can help families this Christmas",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Where to find free holiday food baskets",
    "kind": "press",
@@ -64,8 +64,8 @@
    "url": "https://www.propel.app/blog/where-to-find-free-holiday-food-baskets/"
   },
   {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date": "2026-12-07",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Where to get a free or discounted Christmas tree",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Need help paying rent? Here are options that can help",
    "kind": "press",

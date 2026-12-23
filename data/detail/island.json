@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-21",
    "headline": "Island Extends Its Third Liquidity Program to Employees, Backed by Cyberstarts and Archer Capital Group",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Winter Weather Preparedness: Navigating Emerging Risks with Smarter Communication and Incident Management -->",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.regroup.com/blog/winter-weather-preparedness-navigating-emerging-risks-with-smarter-communication-and-incident-management/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.regroup.com/blog/from-code-blue-to-plain-language-how-hospitals-are-modernizing-emergency-alerting/"
-  },
-  {
-   "date": "2026-07-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Inside Customer Onboarding for Mass Notification Systems: Regroup\u2019s 6-Step Go-Live Process -->",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.regroup.com/blog/inside-customer-onboarding-for-mass-notification-systems-regroups-6-step-go-live-process/"
   }
  ],
  "profile": {

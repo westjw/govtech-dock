@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-09",
+   "date": "2026-12-22",
    "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Someone stole your transponder. Now what?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://prepass.com/blog/someone-stole-your-transponder-now-what/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "PrePass CTO Chas Wurster Appointed to Help Shape ATRI\u2019s Trucking Industry Research Priorities",
    "kind": "leadership",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://prepass.com/blog/truck-driver-pre-employment-screening/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Build a stronger fleet safety program by turning data into action.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://prepass.com/blog/build-a-stronger-fleet-safety-program/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "The workforce trend to watch in 2027: redesigning the work itself.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eightfold.ai/blog/redesigning-work-workforce-trend-2027/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -94,19 +103,10 @@
    "date": "2026-10-13",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Eightfold AI New CEO",
-   "kind": "leadership",
-   "kind_rule": "New CEO",
-   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-welcomes-joe-korngiebel-as-ceo-to-lead-its-next-chapter-of-growth/"
-  },
-  {
-   "date": "2026-08-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Eightfold AI Named \u201cAgentic AI HR Solution of the Year\u201d in 2026 HR Tech Breakthrough Awards Program",
+   "headline": "Eightfold AI Growth Leadership",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-named-agentic-ai-hr-solution-of-the-year-in-2026-hr-tech-breakthrough-awards-program/"
+   "url": "https://eightfold.ai/company/press/press-releases/eightfold-ai-welcomes-joe-korngiebel-as-ceo-to-lead-its-next-chapter-of-growth/"
   }
  ],
  "profile": {

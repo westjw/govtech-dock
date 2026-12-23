@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Make yourself small before the holidays",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/make-yourself-small-before-the-holidays"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Two days to domain admin: An ARTEX experiment",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/press/press-releases/2026/12/sophos-brings-appliance-integrity-monitoring-aim-to-linux-appliance-manufacturers"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Agentic AI framework drives web application attack",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
   }
  ],
  "profile": {

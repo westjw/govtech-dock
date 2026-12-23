@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-23",
+   "headline": "Rick Oppedisano on the Building PA Podcast: Permitting as an Economic Driver",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://deltabravo.ai/news/rick-oppedisano-building-pa-podcast"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "card-date",
    "first_seen": "2026-12-19",

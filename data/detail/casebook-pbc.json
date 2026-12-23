@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Nonprofit Case Management Software: Practical Questions to Ask.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/nonprofit-case-management-software-buyers-guide/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -17,6 +26,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/client-scheduling-software/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Case Management Software for Nonprofit Agencies: A Practical Buyer\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/case-management-software-for-nonprofit-agencies/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Best Software for Social Service Agencies: A 2026 Buyer\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/best-software-for-social-service-agencies/"
   },
   {
    "date": "2026-12-21",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/referral-tracking-for-human-services-a-step-by-step-guide/"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "Social Work Client Goal Tracking: A Practical Guide to Setting, Measuring, and Reviewing Goals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/social-work-client-goal-tracking/"
-  },
-  {
-   "date": "2026-12-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "Casebook\u2019s Impact on Foster Care Services: How Child Welfare Case Management Software Simplifies Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/casebooks-impact-on-foster-care-services/"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Comparing Case Management Software for Child and Family Services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/9-child-and-family-services-software-platforms-compared/"
   }
  ],
  "profile": {

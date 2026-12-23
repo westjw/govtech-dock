@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Case Management vs. CRM: Why Human Services Organizations Need Something Different",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://caseworthy.com/articles/case-management-vs-crm-why-human-services-organizations-need-something-different/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://caseworthy.com/news/caseworthy-expands-strategic-microsoft-collaboration-to-accelerate-customer-data-access-and-platform-innovation/"
-  },
-  {
-   "date": "2025-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "CaseWorthy, Inc. Unifies Flagship Applications Into ClientTrack by CaseWorthy\u2014Combining Trusted Technology for Human Services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://caseworthy.com/news/caseworthy-inc-unifies-flagship-applications-into-clienttrack-by-caseworthy-combining-trusted-technology-for-human-services/"
   }
  ],
  "profile": {

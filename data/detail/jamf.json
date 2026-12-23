@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Telegram Android Voice-Call Vulnerability: Could Answering a Call Lead to Device Compromise?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/telegram-android-voice-call-vulnerability/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/jamf-ai-assistant-apple-device-management-security/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Legislation limits screen time. But is \u201ctime\u201d the best measure?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/screen-time-legislation-for-schools/"
   }
  ],
  "profile": {

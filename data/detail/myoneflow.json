@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "How the ED and DOL Interagency Agreement Works for Adult",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/how-the-ed-and-dol-interagency-agreement-works-for-adult-education-programs"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -10,8 +19,8 @@
    "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
   },
   {
-   "date": "2026-12-15",
-   "date_source": "index-text",
+   "date": "2026-12-16",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WIOA in 2027: What Workforce Boards Should Watch This Year",
    "kind": "press",
@@ -26,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/new-data-what-state-workforce-cios-are-prioritizing-in-2027"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-11-26",
@@ -64,15 +82,6 @@
    "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
-  },
-  {
    "date": "2026-10-30",
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/a-braided-funding-guide-for-workforce-organizations"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What the NASWA Conference Revealed About the Future of",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/naswa2026-workforce-outcomes-tracking"
   }
  ],
  "profile": {

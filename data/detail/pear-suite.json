@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "The Delay on Community Engagement Consequences Doesn\u2019t Mean the Work Stops",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pearsuite.com/post/the-delay-on-community-engagement-consequences-doesnt-mean-the-work-stops/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pearsuite.com/post/case-study-health-net-and-pear-suite-team-up-to-empower-over-1000-community-health-workers/"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "California Community Health Workers and Doulas Can Spend More Time Helping Medi-Cal Members, Thanks to Health Net\u2019s $900,000 Grant to Pear Suite",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pearsuite.com/post/california-community-health-workers-and-doulas-can-spend-more-time-helping-medi-cal-members-thanks-to-health-nets-900000-grant-to-pear-suite/"
   }
  ],
  "profile": {

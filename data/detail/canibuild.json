@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI in Government Planning: Insights from One Year of Canibuild \u00d7 LA County",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-08-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Construction Estimating Software: What It Is, How It Works, and How to Choose the Right One",
    "kind": "press",

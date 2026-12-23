@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-23",
+   "headline": "From AI Adoption to Evidence of Learning: Lessons from the DEC Global Summit 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/ai-adoption-evidence-learning-lessons-dec-global-summit-2026"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "near-h1",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/learning-agency-recognition-sovereignty-gdn-2026-recap"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-16",
-   "headline": "Student Data Consent in Higher Education: What Your LMS Should Tell Students",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/student-data-consent-higher-education-what-your-lms-should-tell-students"
   }
  ],
  "profile": {

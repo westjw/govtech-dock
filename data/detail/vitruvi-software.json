@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Vitruvi in 2026: Top Highlights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vitruvisoftware.com/blog/vitruvi-in-2026-top-highlights"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vitruvisoftware.com/blog/transmission-lines-vs-distribution-lines"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "AI for Construction Productivity: Where Efficiency Gaps Start and How to Close Them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vitruvisoftware.com/blog/ai-for-construction-productivity"
   }
  ],
  "profile": {
