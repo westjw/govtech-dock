@@ -29114,29 +29114,6 @@
   "read_on": "2026-12-17",
   "by": "agent:role-review-ci-2026-12-17"
  },
- "mcneilus": {
-  "does": "This site is actually for McNeilus Steel, Inc., a metal distributor selling hot roll bars, cold finish bars, tube & pipe, flooring & grating and other steel/non-ferrous metal products to general industrial and fabrication customers, delivered via its own truck fleet. It is not the refuse-truck/collection-vehicle manufacturer described in the task brief.",
-  "buyers_why": "The pages describe a steel distribution business serving 'valued customers' needing steel and non-ferrous metal products, with no mention of government, municipal, public-sector, or fleet/refuse-vehicle customers anywhere on the provided pages.",
-  "generic_title_rule": "A generic title like 'Account Executive' here would most plausibly refer to a sales role selling steel products (bars, tube, pipe, flooring) to industrial/commercial fabrication and manufacturing customers, not to government buyers.",
-  "buyers": "business-first",
-  "confidence": "medium",
-  "gov_line": [],
-  "gov_markers": [],
-  "non_gov_markers": [],
-  "federal_markers": [],
-  "sources": [
-   {
-    "url": "https://mcneilus.com/",
-    "quote": "Serving our valued customers for more than 75 years."
-   },
-   {
-    "url": "https://mcneilus.com/products/",
-    "quote": "We strive to provide our valued customers with the quality products they need, when they need them."
-   }
-  ],
-  "read_on": "2026-12-17",
-  "by": "agent:role-review-ci-2026-12-17"
- },
  "quicklaunch": {
   "does": "Sells an AI-powered identity and access management, identity lifecycle governance, and iPaaS integration platform built exclusively for higher education institutions, serving universities, community colleges, and HBCUs across students, faculty, staff, contractors and alumni.",
   "buyers_why": "The pages state the platform is 'built only for higher education,' listing 200+ institutions, with customer quotes from university CIOs and IT directors at public and private universities, community colleges and HBCUs. Public higher ed counts as SLED; no business or consumer market is mentioned anywhere.",

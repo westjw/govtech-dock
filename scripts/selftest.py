@@ -57649,6 +57649,12 @@ def check_merged_names_stay_merged() -> int:
             d = json.loads(line)
         except json.JSONDecodeError:
             continue
+        # ONLY companies.json DELETES A COMPANY. Other decision files are keyed by
+        # company id too, and dropping a key there is not a merge: scope_profiles.json
+        # losing a profile read off the wrong website (McNeilus Steel's, 2026-12-23)
+        # was reported here as McNeilus "deleted and live again".
+        if d.get("file") not in (None, "companies.json"):
+            continue
         for cid, ch in (d.get("changes") or {}).items():
             if not isinstance(ch, dict):
                 continue

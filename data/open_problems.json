@@ -761,10 +761,10 @@
     "area": "companies",
     "topic": "websites",
     "kind": "pile",
-    "count": 18,
-    "subject": "18 companies are left from the wrong-website pile: own sites too thin to write from, and three a person must judge",
-    "says": "Of the 47 in co-website-wrong-or-gone-2026-12-22, 30 were settled on 2026-12-23. These were not. 15 are on their own website, but it is a splash, sign-in, country-chooser or navigation-only page: Biddingo, Care Predictor, Collins Aerospace, CPC, Gale, Home To Home, Ivy Computer, Juganu, MSA Safety, myfilmfriend, National Testing Network, NISC, Premium Parking, QUALO, and Oxygen Forensics, whose homepage reaches the crawler as an image. CARFAX's site is its consumer site and no police page was found. Elucd's site now reads like a content farm, which may not be the company. AM Quartex's site (amdigital.co.uk) refused the crawler (403).",
-    "next": "For the 15, point the write-up round at a deeper page of the same site (an about or product page) instead of changing the website. A person decides the other three: find CARFAX's government page, confirm or rule out elucd.com, and open amdigital.co.uk in a browser. Two more need a person's call: Leidos's screening business now belongs to Analogic, which is not on file, and McNeilus's own site is not known. Both are off the board until then.",
+    "count": 24,
+    "subject": "24 companies are left from the wrong-website pile: own sites too thin to write from, four a person must judge, five off for want of a site",
+    "says": "Not settled on 2026-12-23 from co-website-wrong-or-gone-2026-12-22. 15 are on their own site, but it is a splash, sign-in, chooser or navigation-only page (Oxygen Forensics' reaches the crawler as an image). CARFAX's site is its consumer site; no police page was found. Elucd's site reads like a content farm. Leidos's screening business now belongs to Analogic, not on file (record off). Vendor Registry was taken off as closed, but its page says 'Discover our SOVRA solutions', so it may be a SOVRA brand. Five are off for want of a confirmed site, with little tried: Alpha Vision and Black Spirit had no other address tried; uptale.io is a language chooser that names Uptale but shows no product; avuedigital.com gave an SSL error and alcherax.ai timed out.",
+    "next": "For the 15, point the write-up round at a deeper page of the same site instead of changing the website. A person decides four: CARFAX's government page; elucd.com in or out; add Analogic or leave Leidos's record off; Vendor Registry closed (stays off) or a SOVRA brand (merge into sovra). For the five, run scripts/find_websites.py or open uptale.io, avuedigital.com and alcherax.ai in a browser; a confirmed site lifts the ruling.",
     "evidence": [
       "data/website_review.json",
       "data/companies.json"
@@ -787,7 +787,53 @@
       "qualo",
       "carfax",
       "elucd",
-      "am-quartex"
+      "leidos-security-detection-automation",
+      "vendor-registry",
+      "alchera-x",
+      "avue-technologies",
+      "alpha-vision",
+      "black-spirit-software-solutions-llc",
+      "uptale-usa-inc"
+    ],
+    "filed_by": "agent:data-fix-2026-12-23",
+    "filed_on": "2026-12-23",
+    "status": "open"
+  },
+  {
+    "id": "co-nuvei-website-flagged-spam-2026-12-23",
+    "area": "companies",
+    "topic": "websites",
+    "kind": "one",
+    "subject": "Nuvei publishes with no website because the weekly link check calls nuvei.com spam",
+    "says": "data/link_health.json has nuvei.com as kind 'spam' (status 200, title 'Nuvei | The infrastructure for every payment, everywhere'), so build_board does not publish it. It is Nuvei's own site: a payment processor that serves gaming merchants among many others, so gambling words are on the page for a real reason. Nuvei stays on the board as a business-first company with a government line; its roles wait until read as SLED.",
+    "next": "A person confirms nuvei.com is Nuvei's own site, and the link check gets a way to clear a confirmed vendor's site that sells to gaming merchants, without weakening the spam rule for hijacked sites.",
+    "evidence": [
+      "data/link_health.json",
+      "scripts/link_check.py",
+      "data/scope_profiles.json"
+    ],
+    "subject_ids": [
+      "nuvei"
+    ],
+    "filed_by": "agent:data-fix-2026-12-23",
+    "filed_on": "2026-12-23",
+    "status": "open"
+  },
+  {
+    "id": "co-old-site-news-after-website-fix-2026-12-23",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "After a website is corrected, news read from the old site stays on the company page",
+    "says": "Nothing checks a news item's host against the website now on file. In a scratch copy, putting Code Four's 8 codefour.com items back while its website was codefour.us, build_board.news_for_board returned all 8, and check_a_company_page_never_shows_another_companys_newsroom and check_news_record_names_its_company_without_the_cache both passed. Each website fix this round (60 items at 6 companies) had to strip the old site's items by hand.",
+    "next": "Drop, at build time, any item whose host fails news.own_domain for the website on file, and add a selftest check that bites on the Code Four mutant.",
+    "evidence": [
+      "scripts/build_board.py",
+      "scripts/news.py",
+      "data/news.json"
+    ],
+    "subject_ids": [
+      "code-four"
     ],
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",

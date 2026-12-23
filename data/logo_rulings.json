@@ -118,5 +118,15 @@
   "why": "Leidos's icon; the business now belongs to Analogic and the record is off the board",
   "by": "agent:data-fix-2026-12-23",
   "at": "2026-12-23T15:46:47-05:00"
+ },
+ "b89cfe74d59a4bf865d532148c25e38c87def0952e53fa10ee553d0ddbd604c0": {
+  "company": "threefold-ai",
+  "ruling": "refuse",
+  "file": "threefold-ai.png",
+  "via": null,
+  "url": null,
+  "why": "off threefold.com, a real-estate company of the same name; the record was merged into threefold, whose site is threefold.ai",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T16:08:01-05:00"
  }
 }

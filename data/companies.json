@@ -37616,7 +37616,10 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "also_known_as": [
+      "Status Solutions Network"
+    ]
   },
   {
     "id": "debristech",
@@ -81787,8 +81790,7 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "unwired 2026-12-23: the html board 'https://www.codefour.com/careers' is the Code Four creative agency (codefour.com)'s, not Code Four's - not an acquisition: the careers page on file, codefour.com/careers, belongs to a Huntington Beach creative agency and fabrication shop of the same name (codefour.com read 2026-12-23), not to the AI police report company, whose site is codefour.us",
-    "board_owner": "the Code Four creative agency (codefour.com)"
+    "ats_note": "unwired 2026-12-23: the careers page on file, https://www.codefour.com/careers, belongs to a creative agency and fabrication shop of the same name (codefour.com, read 2026-12-23), not to this company, whose site is codefour.us; no board of its own is on file yet"
   },
   {
     "id": "computer-information-systems-inc",
@@ -90300,11 +90302,6 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    },
-    "out_of_scope": {
-      "on": "2026-12-23",
-      "by": "agent:data-fix-2026-12-23 under the owner's rules: SLED companies only, B2B-only is out; nothing publishes without a confirmed website",
-      "why": "business-first: Nuvei is a payment processor whose own site markets to ecommerce, travel, gaming, finance and crypto merchants, with public sector as one segment among many; the link checker flagged nuvei.com as spam, so it published with no website; its open roles are merchant-side business development and underwriting in Mexico, Colombia, Cyprus and Bulgaria"
     }
   },
   {
@@ -95936,38 +95933,6 @@
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
     "competitors_none_found": false
-  },
-  {
-    "id": "status-solutions-network",
-    "name": "Status Solutions Network",
-    "website": "https://statusnetwork.app",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "Mass notification and situational awareness software - exhibited at NACo 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://statusnetwork.app/careers/open-positions"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "page scan found no listings",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "NACo 2026",
-    "researched": false,
-    "competitors": [],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true,
-    "out_of_scope": {
-      "on": "2026-12-23",
-      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
-      "why": "wrong website: statusnetwork.app (read 2026-12-23) is Status Network, a podcast sponsorship and networking platform, not the mass-notification company this record describes; no other site for the company is on file"
-    }
   },
   {
     "id": "strategic-mapping",
@@ -188945,15 +188910,15 @@
   {
     "id": "mcneilus",
     "name": "McNeilus",
-    "website": "https://www.mcneilus.com",
+    "website": "https://mcneilusgarbagetrucks.com/",
     "location": "Dodge Center, MN",
     "year_founded": 1990,
     "sector": "Public Works",
     "category": "Waste & Recycling",
     "description": "Refuse truck bodies and electric collection vehicles for municipal fleets",
     "ats": {
-      "type": "html",
-      "ref": "https://www.mcneilus.com/jobs"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -188989,16 +188954,7 @@
     ],
     "competitors_checked_on": "2026-10-20",
     "competitors_none_found": false,
-    "buyer": "These pages say only that valued customers buy steel and non-ferrous metal products, and they name no government, industry or company as a buyer.",
-    "sells_to_gov": "unclear",
-    "buyer_source": null,
-    "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages describe steel and non-ferrous metal products in detail but name no buyer beyond valued customers, so they do not settle whether a government is among them.",
-    "out_of_scope": {
-      "on": "2026-12-23",
-      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
-      "why": "wrong website: mcneilus.com (read 2026-12-23) is McNeilus Steel, Inc., a steel distributor and processor, not the refuse-truck-body maker this record describes; its careers page on file is the steel company's; no other site for the company is on file"
-    }
+    "ats_note": "unwired 2026-12-23: the careers page on file, https://www.mcneilus.com/jobs, is McNeilus Steel's (a steel distributor of the same name, mcneilus.com read 2026-12-23), not McNeilus Refuse's; its own site is mcneilusgarbagetrucks.com"
   },
   {
     "id": "labrie-group",
@@ -205289,12 +205245,8 @@
     ],
     "competitors": [
       {
-        "id": "am-quartex",
-        "why": "Libraries, archives and museums buying a cloud digital collections platform"
-      },
-      {
         "id": "am",
-        "why": "Public and academic libraries buying a digital collections publishing platform"
+        "why": "Libraries, archives and museums buying a cloud digital collections platform"
       },
       {
         "id": "tind",
@@ -205333,16 +205285,12 @@
         "why": "Academic and research libraries buying a library management system"
       },
       {
-        "id": "am-quartex",
+        "id": "am",
         "why": "University special collections buying a digital collections and archive platform"
       },
       {
         "id": "recollect",
         "why": "Archives and libraries buying a digital collections management platform"
-      },
-      {
-        "id": "am",
-        "why": "Academic libraries buying a digital collections publishing platform"
       },
       {
         "id": "liblime",
@@ -244971,7 +244919,10 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-21: careers.amdigital.co.uk links to the board; the board names \"AM\"; 2 postings read"
+    "ats_note": "wired 2026-11-21: careers.amdigital.co.uk links to the board; the board names \"AM\"; 2 postings read",
+    "also_known_as": [
+      "AM Quartex"
+    ]
   },
   {
     "id": "book-systems",
@@ -248692,113 +248643,6 @@
         {
           "url": "https://altumint.com/about/",
           "sha": "de3753f87cf258f8",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-01",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-pagetext-2026-12-01",
-      "ruled_on": "2026-12-01"
-    }
-  },
-  {
-    "id": "am-quartex",
-    "name": "AM Quartex",
-    "website": "https://www.amdigital.co.uk/am-quartex",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Libraries",
-    "description": "Sells AM Quartex, a cloud-hosted digital collections and digital asset management platform, to libraries, archives, museums and university special collections - exhibited at PLA 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://careers.amdigital.co.uk/"
-    },
-    "hiring": {
-      "status": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]",
-      "roles": [
-        {
-          "title": "AE-type role (page scan)",
-          "location": "",
-          "url": "https://careers.amdigital.co.uk/",
-          "synthetic": true
-        }
-      ],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "conference sweep: PLA 2026",
-    "researched": true,
-    "competitors": [
-      {
-        "id": "recollect",
-        "why": "Libraries, archives and museums buying a cloud digital collections management and discovery platform"
-      },
-      {
-        "id": "tind",
-        "why": "University libraries buying a digital archive / repository system for special collections"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "AM Quartex is a digital asset management and website creation system that lets organisations showcase their digital archives and expand access to important digital assets. The platform is cloud-based and fully hosted, and is positioned as easy to configure without specialist IT knowledge. It includes features for access and discovery such as transcription and search tools, as well as digital asset management features like metadata and access controls.",
-        "AM Quartex is marketed separately to universities and colleges, academic libraries, and to galleries, museums and archives. Case studies describe the platform being adopted by university libraries and public libraries for their collections and institutional repositories. A public library is also named among the customers using the platform to share local history collections with their community."
-      ],
-      "quote": {
-        "text": "Celebrate and share unique primary sources from your digital archives in AM Quartex, a secure, accessible and feature-rich digital asset management (DAM) and website creation system in one.",
-        "url": "https://www.amdigital.co.uk/am-quartex"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.amdigital.co.uk/am-quartex",
-          "quote": "Celebrate and share unique primary sources from your digital archives in AM Quartex, a secure, accessible and feature-rich digital asset management (DAM) and website creation system in one."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.amdigital.co.uk/am-quartex",
-          "quote": "Simple to configure and use, no specialist IT knowledge is required. The platform is cloud-based and fully hosted, providing a robust and scalable solution to digital stewardship and presentation."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.amdigital.co.uk/am-quartex",
-          "quote": "Enhance engagement and discovery with OCR, HTR and audio transcription, full-site search, digital exhibits, and interactive timelines."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.amdigital.co.uk/am-quartex",
-          "quote": "AM Quartex for universities and colleges"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.amdigital.co.uk/insights/case-studies",
-          "quote": "The University of Portland consolidated its digital assets and Scholarly Institutional Repository into a single, unified platform using AM Quartex, addressing inefficiencies and improving user experience."
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://www.amdigital.co.uk/insights/case-studies",
-          "quote": "Burlington Public Library: Raising awareness of local history collections"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.amdigital.co.uk/am-quartex",
-          "sha": "7261bf8562236cdd",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.amdigital.co.uk/insights/case-studies",
-          "sha": "e5d9888c6007716c",
           "fetched_on": null
         }
       ],

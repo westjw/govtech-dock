@@ -72456,54 +72456,6 @@
   "unread_on": null,
   "website": "https://mcmtechnology.com"
  },
- "mcneilus": {
-  "about": [
-   {
-    "chars": 1718,
-    "sha": "12c9b1cab605d3dd",
-    "url": "https://www.mcneilus.com"
-   },
-   {
-    "chars": 2029,
-    "sha": "6485f581e09239c7",
-    "url": "https://mcneilus.com/products/"
-   },
-   {
-    "chars": 2631,
-    "sha": "2cb8fd067bb0fe38",
-    "url": "https://mcneilus.com/products/hot-roll-bars/"
-   },
-   {
-    "chars": 3163,
-    "sha": "1f15f53ec36a0b4e",
-    "url": "https://mcneilus.com/products/cold-finish-bars/"
-   },
-   {
-    "chars": 4381,
-    "sha": "a01a2d3e96a18402",
-    "url": "https://mcneilus.com/products/tube-pipe/"
-   },
-   {
-    "chars": 11614,
-    "sha": "2397113fb6de5516",
-    "url": "https://mcneilus.com/products/sheet/"
-   },
-   {
-    "chars": 17788,
-    "sha": "5a7aacf23e6d5f8f",
-    "url": "https://mcneilus.com/products/plate/"
-   }
-  ],
-  "fetched_on": "2026-09-03",
-  "news": [],
-  "news_probe_note": "stopped at https://mcneilus.com/sitemap_index.xml: network error: HTTPSConnectionPool(host='mcneilus.com', port=443): Read timed out. (read timeout=20)",
-  "news_probe_v": 2,
-  "news_probed_on": "2026-12-19",
-  "no_news_page": true,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://www.mcneilus.com"
- },
  "md-ally": {
   "about": [
    {
