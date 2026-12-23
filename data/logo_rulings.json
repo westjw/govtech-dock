@@ -1,0 +1,122 @@
+{
+ "2d029e867a4b9963f5066c68430086c444d2046d53be043bae09fa7b6b37dad6": {
+  "company": "ambient-ai",
+  "ruling": "refuse",
+  "file": "ambient-ai.png",
+  "via": null,
+  "url": null,
+  "why": "off ambientai.com, an unrelated AI news blog; the company's site is ambient.ai",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:42-05:00"
+ },
+ "70196485aae82301366998952e087ee3f75de96d5ca6260405df6f829169594a": {
+  "company": "code-four",
+  "ruling": "refuse",
+  "file": "code-four.png",
+  "via": null,
+  "url": null,
+  "why": "off codefour.com, a creative agency of the same name; the company's site is codefour.us",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:43-05:00"
+ },
+ "6913d6b6efa2182deff276015dd57ca54e79c8af94a25a4bb69462df4a85409f": {
+  "company": "critical-response-group-inc",
+  "ruling": "refuse",
+  "file": "critical-response-group-inc.png",
+  "via": null,
+  "url": null,
+  "why": "off critical-response.de, a German self-defense trainer; the company's site is crgplans.com",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:43-05:00"
+ },
+ "4fb7ec39d7541fdd09500d3feda1b4d45b0cd7ba9f2d038f7bb1a93d59d567da": {
+  "company": "dragonforce",
+  "ruling": "refuse",
+  "file": "dragonforce.png",
+  "via": null,
+  "url": null,
+  "why": "off dragonforce.com, the band's site; the company is Drakontas (drakontas.com)",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:44-05:00"
+ },
+ "ec8b9c7c94a0aac8436bc930f5ba6f982715106a6a971f432f8f93422e86dd10": {
+  "company": "grab",
+  "ruling": "refuse",
+  "file": "grab.png",
+  "via": null,
+  "url": null,
+  "why": "grab.com's favicon (the Southeast Asian superapp); this company is Servy (servy.us)",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:44-05:00"
+ },
+ "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66": {
+  "company": "alpha-vision",
+  "ruling": "refuse",
+  "file": "alpha-vision.svg",
+  "via": "blind-path",
+  "url": "https://alphavision.co/favicon.svg",
+  "why": "off alphavision.co, a site that names no crime-prevention product; company off the board until its website is confirmed",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:45-05:00"
+ },
+ "5735e25b55a4c83cd0915a7630f27985026166989b98be6b5919cc0a19a8aeba": {
+  "company": "black-spirit-software-solutions-llc",
+  "ruling": "refuse",
+  "file": "black-spirit-software-solutions-llc.jpg",
+  "via": null,
+  "url": null,
+  "why": "off blackspirit.io, a French design studio; company off the board",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:45-05:00"
+ },
+ "aa9e8288bd055a70080a15fe76fc417fd928173ef9185a500b9d0ad4cb85f742": {
+  "company": "uptale-usa-inc",
+  "ruling": "refuse",
+  "file": "uptale-usa-inc.png",
+  "via": "markup-logo",
+  "url": "https://uptale.com/wp-content/themes/uptale/gfx/uptale-logo.png",
+  "why": "off uptale.com, a Dutch video producer; company off the board",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:46-05:00"
+ },
+ "dbb5f11e8aea04484b510243bfb18244ccb7c3d8845c3b0ce0243e11a5834433": {
+  "company": "mcneilus",
+  "ruling": "refuse",
+  "file": "mcneilus.png",
+  "via": null,
+  "url": null,
+  "why": "off mcneilus.com, McNeilus Steel; company off the board",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:46-05:00"
+ },
+ "c737d81b08584603b5fa625b7d96e36722b7f2cd779f20b4ed2f30394837c6fd": {
+  "company": "whoosh",
+  "ruling": "refuse",
+  "file": "whoosh.png",
+  "via": null,
+  "url": null,
+  "why": "off whoosh.com, a screen-cleaner brand; company off the board since 2026-10-20",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:46-05:00"
+ },
+ "a180fb3ff52552b1d9c05e87a13a79f3a584ab7516918d561554209f82052bd8": {
+  "company": "roadbotics",
+  "ruling": "refuse",
+  "file": "roadbotics.png",
+  "via": null,
+  "url": null,
+  "why": "Michelin Mobility Intelligence's icon; RoadBotics is closed and off the board",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:47-05:00"
+ },
+ "282cdfb0a21f35754eee4b3b2815f5a251c97c598e6a2a07f6e1a18926e56900": {
+  "company": "leidos-security-detection-automation",
+  "ruling": "refuse",
+  "file": "leidos-security-detection-automation.png",
+  "via": null,
+  "url": null,
+  "why": "Leidos's icon; the business now belongs to Analogic and the record is off the board",
+  "by": "agent:data-fix-2026-12-23",
+  "at": "2026-12-23T15:46:47-05:00"
+ }
+}

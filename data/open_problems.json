@@ -209,13 +209,16 @@
     "next": "Open both in the Duplicates tab; merge if they are the same organisation (keep the one with the board), or label the second as a distinct entity.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "subject_ids": [
       "mygovernmentonline",
       "mygovernmentonline-scpdc"
     ],
-    "work_in": "duplicates"
+    "work_in": "duplicates",
+    "resolved_on": "2026-12-23",
+    "resolved_by": "agent:data-fix-2026-12-23",
+    "resolved_why": "merged 2026-12-23: MyGovernmentOnline(MGO)-SCPDC folded into MyGovernmentOnline (the same MGO platform licensed by SCPDC), keeping the record with location, founding year and more competitors"
   },
   {
     "id": "co-supplier-twins",
@@ -747,7 +750,47 @@
     ],
     "filed_by": "agent:writeup-2026-12-22",
     "filed_on": "2026-12-22",
-    "status": "open",
-    "count": 47
+    "status": "resolved",
+    "count": 47,
+    "resolved_on": "2026-12-23",
+    "resolved_by": "agent:data-fix-2026-12-23",
+    "resolved_why": "2026-12-23 (owner: 'the wrong websites and the duplicate companies'): 30 of 47 settled. 8 merged into a listed parent or twin (AccuFund into i3 Verticals, Emergency Reporting into ESO, ResourceX into Tyler, Matterhorn into Catalis, Dossier into AMCS, AgileAssets into Trimble, IPVideo into Motorola Solutions, GCR into TADERA) and Threefold AI into Threefold. 9 taken off the board (RoadBotics and Vendor Registry closed; Alchera X, Avue, Alpha Vision, Black Spirit, Status Solutions and Uptale have no confirmed site; Leidos's screening business is Analogic's); Whoosh and Kaizen Labs were already off. 9 given their proven website (Ambient.ai, CatapultEMS, Code Four, Coreforce, CRG, Drakontas for DragonForce, JustPark for ParkHub, STraffic, Indra). Grab's grab.com news and logo were stripped. 18 left: co-website-splash-or-unsettled-2026-12-23"
+  },
+  {
+    "id": "co-website-splash-or-unsettled-2026-12-23",
+    "area": "companies",
+    "topic": "websites",
+    "kind": "pile",
+    "count": 18,
+    "subject": "18 companies are left from the wrong-website pile: own sites too thin to write from, and three a person must judge",
+    "says": "Of the 47 in co-website-wrong-or-gone-2026-12-22, 30 were settled on 2026-12-23. These were not. 15 are on their own website, but it is a splash, sign-in, country-chooser or navigation-only page: Biddingo, Care Predictor, Collins Aerospace, CPC, Gale, Home To Home, Ivy Computer, Juganu, MSA Safety, myfilmfriend, National Testing Network, NISC, Premium Parking, QUALO, and Oxygen Forensics, whose homepage reaches the crawler as an image. CARFAX's site is its consumer site and no police page was found. Elucd's site now reads like a content farm, which may not be the company. AM Quartex's site (amdigital.co.uk) refused the crawler (403).",
+    "next": "For the 15, point the write-up round at a deeper page of the same site (an about or product page) instead of changing the website. A person decides the other three: find CARFAX's government page, confirm or rule out elucd.com, and open amdigital.co.uk in a browser. Two more need a person's call: Leidos's screening business now belongs to Analogic, which is not on file, and McNeilus's own site is not known. Both are off the board until then.",
+    "evidence": [
+      "data/website_review.json",
+      "data/companies.json"
+    ],
+    "subject_ids": [
+      "biddingo",
+      "care-predictor",
+      "collins-aerospace-an-rtx-business",
+      "combined-public-communications",
+      "gale",
+      "home-to-home",
+      "ivy-computer",
+      "juganu",
+      "msa-safety",
+      "myfilmfriend",
+      "national-testing-network",
+      "nisc",
+      "oxygen-forensics",
+      "premium-parking",
+      "qualo",
+      "carfax",
+      "elucd",
+      "am-quartex"
+    ],
+    "filed_by": "agent:data-fix-2026-12-23",
+    "filed_on": "2026-12-23",
+    "status": "open"
   }
 ]

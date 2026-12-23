@@ -665,7 +665,7 @@
     },
     "competitors": [
       {
-        "id": "emergency-reporting",
+        "id": "eso",
         "why": "Fire departments buying cloud fire/EMS records management"
       },
       {
@@ -1899,7 +1899,17 @@
     "buyer_checked_on": "2026-09-11",
     "scope_note": "The homepage industry menu lists public-safety and public-sector verticals (Law Enforcement, Fire & EMS, Corrections, Education) side by side with plainly commercial ones (Manufacturing, Mining, Retail, Hospitality, Oil & Gas, Stadiums, Transportation & Logistics), and separately U.S. Federal Government and Military. Our 'Police' category is well supported by their own site, but it captures only part of the business: this is a dual public-safety/enterprise vendor, not a police-only one.",
     "also_known_as": [
-      "Motorola Solutions: Assist - Public Safety AI"
+      "Motorola Solutions: Assist - Public Safety AI",
+      "IPVideo (HALO Smart Sensor)"
+    ],
+    "also": [
+      {
+        "sector": "K-12 Schools",
+        "category": "School Safety",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
     ]
   },
   {
@@ -3478,7 +3488,17 @@
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
     "also_known_as": [
-      "ESO Solutions"
+      "ESO Solutions",
+      "Emergency Reporting"
+    ],
+    "also": [
+      {
+        "sector": "Public Safety",
+        "category": "Fire",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
     ]
   },
   {
@@ -5848,7 +5868,19 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "Dossier Systems"
+    ],
+    "also": [
+      {
+        "sector": "Transit & Parking",
+        "category": "Fleet & Operations",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
+    ]
   },
   {
     "id": "amp",
@@ -8201,12 +8233,8 @@
         "why": "Both sell smartphone/windshield-camera AI pavement condition assessment subscriptions to municipalities"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement condition surveys with a management portal to municipal street departments"
-      },
-      {
         "id": "citylogix",
-        "why": "Both sell AI pavement condition assessment and asset data to city public works"
+        "why": "Both sell pavement condition surveys with a management portal to municipal street departments"
       },
       {
         "id": "cyvl",
@@ -8227,7 +8255,12 @@
     "sells_to_gov": "unclear",
     "buyer_source": null,
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The single page is a discontinuation notice that refers to customers and a partnership only in general terms, so it settles nothing about who buys and names no purchaser of any kind."
+    "scope_note": "The single page is a discontinuation notice that refers to customers and a partnership only in general terms, so it settles nothing about who buys and names no purchaser of any kind.",
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "closed: roadbotics.com now lands on Michelin Mobility Intelligence's Road Assessments page (read 2026-12-23), which says the product is 'To Be Discontinued In 2025'"
+    }
   },
   {
     "id": "quarterhill",
@@ -8628,10 +8661,6 @@
       {
         "id": "citylogix",
         "why": "Both sell vehicle-mounted road/sidewalk/asset scanning plus asset management delivery to municipalities"
-      },
-      {
-        "id": "streetscan",
-        "why": "Both sell mobile pavement condition surveys and street asset inventories to municipal public works"
       },
       {
         "id": "deepwalk",
@@ -12952,6 +12981,13 @@
       {
         "sector": "Courts & Justice",
         "category": "Courts & Case Management"
+      },
+      {
+        "sector": "General Gov",
+        "category": "Strategy & Performance",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
       }
     ],
     "buyer": "Many departments: general government / finance (ERP, cashiering, budgeting), courts and justice (eCourts, digital court recording), police / 911 (CAD, mobile, RMS, jail management), clerks and recorders (land records), state licensing agencies, and schools (My Ride K-12 bus tracking). Public sector only.",
@@ -13087,7 +13123,8 @@
       "ruled_on": "2026-11-10"
     },
     "also_known_as": [
-      "EMERGENCY NETWORKING"
+      "EMERGENCY NETWORKING",
+      "ResourceX"
     ],
     "ats_note": "wired 2026-11-23: tylertech.com/careers/job-listings embeds the board; the board names \"Tyler Technologies\"; 129 postings read"
   },
@@ -13644,7 +13681,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "CoProcure"
+    ]
   },
   {
     "id": "govspend",
@@ -14578,7 +14618,10 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "also_known_as": [
+      "UKG Telestaff"
+    ]
   },
   {
     "id": "govinvest",
@@ -21158,10 +21201,6 @@
         "why": "Both sell street-level condition and asset inventory data to city public works departments"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement condition and street asset survey data to municipalities"
-      },
-      {
         "id": "cyclomedia",
         "why": "Both sell AI analytics on vehicle-captured street imagery to local government public works and code teams"
       },
@@ -21483,7 +21522,10 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "also_known_as": [
+      "Threefold AI"
+    ]
   },
   {
     "id": "partage",
@@ -21608,9 +21650,22 @@
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
     },
-    "competitors": [],
+    "competitors": [
+      {
+        "id": "ohpynez",
+        "why": "City communications office buying a community engagement/polling platform"
+      }
+    ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "notes": [
+      {
+        "text": "Website verified 2026-08-25 by an independent check that was asked to reject it. Page says: \"The turnkey sharing infrastructure for your city.\" Fetched https://www.we-partake.com (HTTP 200, resolves to /en-us/home-page) and the city page https://www.we-partake.com/en-us/city-solution/why-partake. Homepage title \"Home | Partake\", tagline \"The app for sharing everyday items\" / \"Live more than you own\"; the site has a dedicated \"City solution\" section (Why Partake for Cities, What we offer, Pricing, Impact report, Book a demo) whose headline is the quote above, describing \"flexible licensing\" that gives residents free app access so \"cities don't need to build an app or manage operations\", bundled with citizen licenses, ambassador programs and impact dashboards. This is Partake's own primary domain (the French-language twin partage.club serves the same pages); no parent domain is involved and the domain is live, not parked. IMPORTANT CAVEAT the board should record: the description \"digital community engagement platform for cities\" is inaccurate as written \u2014 Partake is a peer-to-peer item-sharing app that municipalities license for residents, not a public-consultation/civic-engagement platform in the sense of PublicInput, Go Vocal or OpenGov. I searched for a separate civic-engagement vendor named Partake and found none, so the URL matches the company; only the description needs cor"
+      }
+    ],
+    "also_known_as": [
+      "Partake"
+    ]
   },
   {
     "id": "line-mobility",
@@ -25196,7 +25251,7 @@
         "why": "Municipal finance buying financials and utility billing"
       },
       {
-        "id": "accufund",
+        "id": "i3-verticals",
         "why": "Municipalities buying fund accounting software"
       },
       {
@@ -25405,7 +25460,19 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "Matterhorn (Court Innovations)"
+    ],
+    "also": [
+      {
+        "sector": "Courts & Justice",
+        "category": "Courts & Case Management",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
+    ]
   },
   {
     "id": "debtbook",
@@ -25982,7 +26049,7 @@
         "why": "City/county finance office buying an ERP for finance, budgeting and payroll"
       },
       {
-        "id": "accufund",
+        "id": "i3-verticals",
         "why": "Municipal or district finance office buying fund accounting software"
       },
       {
@@ -26180,7 +26247,7 @@
         "why": "Local governments buying public-sector ERP financials"
       },
       {
-        "id": "accufund",
+        "id": "i3-verticals",
         "why": "Municipal finance buying fund accounting software"
       },
       {
@@ -26891,7 +26958,8 @@
     "source": "ICMA 2025; ICMA 2026; NLC City Summit 2026",
     "researched": true,
     "also_known_as": [
-      "SDL"
+      "SDL",
+      "Spatial Data Logic"
     ],
     "profile": {
       "paragraphs": [
@@ -26999,6 +27067,13 @@
       {
         "sector": "Housing & Community Dev",
         "category": "Planning & Economic Development"
+      },
+      {
+        "sector": "General Gov",
+        "category": "Citizen Services",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
       }
     ],
     "competitors": [
@@ -31571,12 +31646,20 @@
     "source": "IACP 2026; GFOA 2026; NACM 2026; APCO 2026; ASBO School Business 2026",
     "researched": true,
     "also_known_as": [
-      "i3 Verticals Education (PaySchools)"
+      "i3 Verticals Education (PaySchools)",
+      "AccuFund"
     ],
     "also": [
       {
         "sector": "K-12 Schools",
         "category": "Operations & SIS"
+      },
+      {
+        "sector": "General Gov",
+        "category": "Finance & ERP",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
       }
     ],
     "competitors": [
@@ -33628,7 +33711,8 @@
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
     "also_known_as": [
-      "MGO MyGovernmentOnline"
+      "MGO MyGovernmentOnline",
+      "MyGovernmentOnline(MGO)-SCPDC"
     ],
     "profile": {
       "paragraphs": [
@@ -36099,7 +36183,10 @@
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "also_known_as": [
+      "TOOTRiS Child Care Solutions"
+    ]
   },
   {
     "id": "stage-cares",
@@ -37125,66 +37212,6 @@
     }
   },
   {
-    "id": "matterhorn",
-    "name": "Matterhorn (Court Innovations)",
-    "website": "https://getmatterhorn.com",
-    "location": "Ann Arbor, MI",
-    "year_founded": 2014,
-    "sector": "Courts & Justice",
-    "category": "Courts & Case Management",
-    "description": "Online dispute resolution for courts: traffic, small claims, family - UMich Law spinout - exhibited at NAYS 2026",
-    "ats": {
-      "type": "paylocity",
-      "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-    },
-    "hiring": {
-      "status": "Yes",
-      "note": "Account Executive",
-      "roles": [
-        {
-          "title": "Account Executive",
-          "location": "",
-          "url": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-        },
-        {
-          "title": "Account Executive (Tax & CAMA)",
-          "location": "",
-          "url": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-        },
-        {
-          "title": "Account Executive II",
-          "location": "",
-          "url": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-        },
-        {
-          "title": "Senior Account Executive II",
-          "location": "",
-          "url": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-        },
-        {
-          "title": "Account Executive",
-          "location": "",
-          "url": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
-        }
-      ],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "direct add; NAYS 2026",
-    "researched": true,
-    "buyer": "Courts \u2014 municipal, district, county and state trial courts. The live court list names Pinal County Superior Court (AZ), the Delaware Justice of the Peace Court, Miami-Dade's Eleventh Judicial Circuit traffic court, Coweta County State Court (GA), a dozen Michigan district courts, Suffolk County Traffic and Parking Violations Agency (NY), Maumee and Wayne County municipal courts (OH), Hamilton County General Sessions (TN) and Farmers Branch Municipal Court (TX).",
-    "sells_to_gov": "yes",
-    "buyer_source": "https://courtinnovations.com",
-    "buyer_checked_on": "2026-09-11",
-    "scope_note": "Heads-up on the URL in our record: https://getmatterhorn.com now 301-redirects to https://catalisgov.com/matterhorn-LP \u2014 Matterhorn has been absorbed into Catalis, which describes itself as \"modernizing governments across North America.\" The Catalis landing page names no customers at all; the actual named court list lives on courtinnovations.com, which is where I read the answer. Every buyer named on either site is a court or a public agency, so sells_outside_government is \"no\". Our \"Courts & Case Management\" category is correct, and these are state and local courts, not federal.",
-    "sled_only": false,
-    "sled_only_why": "scope pass 2026-09-11: their own site names no non-government buyer. Courts \u2014 municipal, district, county and state trial courts. The live court list names Pinal County Superior Court (AZ), the Delaware Justice of the Peace Court, Miami-Dade's Eleve",
-    "competitors": [],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
-  },
-  {
     "id": "justicetext",
     "name": "JusticeText",
     "website": "https://justicetext.com",
@@ -38120,7 +38147,9 @@
     "source": "direct add",
     "researched": true,
     "also_known_as": [
-      "FASTER Asset Solutions"
+      "FASTER Asset Solutions",
+      "FASTER by Transit Technologies",
+      "FASTER"
     ],
     "also": [
       {
@@ -39976,7 +40005,10 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-retry-2026-12-09",
       "ruled_on": "2026-12-08"
-    }
+    },
+    "also_known_as": [
+      "VUEWorks\u00ae, An AtkinsR\u00e9alis Technology"
+    ]
   },
   {
     "id": "infotech",
@@ -40856,12 +40888,8 @@
         "why": "Both sell smartphone-camera AI pavement condition assessment subscriptions to municipalities"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement condition surveys with management software to municipal street departments"
-      },
-      {
         "id": "citylogix",
-        "why": "Both sell AI road condition and asset assessment platforms to municipal public works"
+        "why": "Both sell pavement condition surveys with management software to municipal street departments"
       },
       {
         "id": "cyvl",
@@ -41587,10 +41615,6 @@
     },
     "competitors": [
       {
-        "id": "streetscan",
-        "why": "Both sell vehicle-mounted pavement/sidewalk/sign condition surveys plus the management software to municipalities"
-      },
-      {
         "id": "cyvl",
         "why": "Both sell vehicle-mounted scanning producing pavement condition and street asset inventories to city public works departments"
       },
@@ -41608,7 +41632,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "StreetScan"
+    ]
   },
   {
     "id": "frost-solutions",
@@ -41839,16 +41866,12 @@
         "why": "Both sell pavement management systems with condition databases and budget scenarios to cities, counties and DOTs"
       },
       {
-        "id": "agileassets",
+        "id": "trimble",
         "why": "Both sell pavement/asset management software to road-owning agencies"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement management software to municipal street departments"
-      },
-      {
         "id": "citylogix",
-        "why": "Both sell pavement/asset management platforms to cities and counties"
+        "why": "Both sell pavement management software to municipal street departments"
       }
     ],
     "competitors_checked_on": "2026-10-20",
@@ -41892,12 +41915,8 @@
         "why": "Both sell AI road condition assessment and asset platform subscriptions to municipalities"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement condition surveys with management software to municipal public works"
-      },
-      {
         "id": "citylogix",
-        "why": "Both sell AI pavement/asset condition platforms to municipal street departments"
+        "why": "Both sell pavement condition surveys with management software to municipal public works"
       },
       {
         "id": "cyvl",
@@ -55494,10 +55513,6 @@
       {
         "id": "pavilion",
         "why": "Agency buyers buying a cooperative contract search marketplace"
-      },
-      {
-        "id": "coprocure",
-        "why": "Cities and counties buying a cooperative contract search tool"
       }
     ],
     "competitors_checked_on": "2026-10-22",
@@ -58036,7 +58051,11 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "guard1",
+      "Guard1 By Timekeeping Systems"
+    ]
   },
   {
     "id": "justice-systems-by-long",
@@ -66661,7 +66680,7 @@
   {
     "id": "straffic-america",
     "name": "STraffic America",
-    "website": "https://straffic.com",
+    "website": "https://go-straffic.com/",
     "location": "Vienna, VA",
     "year_founded": 2019,
     "sector": "Transit & Parking",
@@ -78126,7 +78145,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "no confirmed website: alphavision.co serves a page with no text but the title 'Alpha Vision' (read 2026-12-23), and the 2026-12-22 write-up round read it as someone else's site; nothing on it names a crime-prevention product. Re-check before publishing"
+    }
   },
   {
     "id": "amazon-web-services",
@@ -78960,7 +78984,7 @@
   {
     "id": "ambient-ai",
     "name": "Ambient.ai",
-    "website": "https://www.ambientai.com",
+    "website": "https://www.ambient.ai/",
     "location": null,
     "year_founded": 2017,
     "sector": "Public Safety",
@@ -80084,7 +80108,12 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "IACP 2026",
-    "researched": false
+    "researched": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "wrong website: blackspirit.io (read 2026-12-23) is BLCKSPRT DSGN, a French graphic design and web studio, not a public safety software company; no other site for the company is on file"
+    }
   },
   {
     "id": "bltn",
@@ -81726,15 +81755,15 @@
   {
     "id": "code-four",
     "name": "Code Four",
-    "website": "https://www.codefour.com",
-    "location": "Huntington Beach, CA",
-    "year_founded": 2007,
+    "website": "https://www.codefour.us/",
+    "location": null,
+    "year_founded": null,
     "sector": "Public Safety",
     "category": "Suppliers & Services",
     "description": "AI police report writing and investigation software - exhibited at IACP 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.codefour.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Sales (non-AE)",
@@ -81757,7 +81786,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-12-23: the html board 'https://www.codefour.com/careers' is the Code Four creative agency (codefour.com)'s, not Code Four's - not an acquisition: the careers page on file, codefour.com/careers, belongs to a Huntington Beach creative agency and fabrication shop of the same name (codefour.com read 2026-12-23), not to the AI police report company, whose site is codefour.us",
+    "board_owner": "the Code Four creative agency (codefour.com)"
   },
   {
     "id": "computer-information-systems-inc",
@@ -81915,7 +81946,7 @@
   {
     "id": "coreforce",
     "name": "Coreforce",
-    "website": "https://www.coreforce.com",
+    "website": "https://www.coreforcetech.com/",
     "location": null,
     "year_founded": null,
     "sector": "Public Safety",
@@ -82090,7 +82121,7 @@
           "url": "https://www.govtech.com/public-safety/residents-connect-to-oklahoma-city-online-crime-reporting",
           "verified_on": "2026-12-01"
         },
-        "id": "lexisnexis-risk-solutions-government"
+        "id": "lexisnexis-risk-solutions"
       }
     ],
     "competitors_method": "web",
@@ -82245,7 +82276,7 @@
   {
     "id": "critical-response-group-inc",
     "name": "Critical Response Group. Inc.",
-    "website": "https://critical-response.de/eng",
+    "website": "https://www.crgplans.com/",
     "location": null,
     "year_founded": null,
     "sector": "Public Safety",
@@ -82882,8 +82913,8 @@
   },
   {
     "id": "dragonforce",
-    "name": "DragonForce",
-    "website": "https://dragonforce.com",
+    "name": "Drakontas",
+    "website": "https://drakontas.com/",
     "location": null,
     "year_founded": null,
     "sector": "Public Safety",
@@ -82910,7 +82941,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "DragonForce"
+    ]
   },
   {
     "id": "dwarpaal-inc",
@@ -84314,141 +84348,6 @@
     "competitors_none_found": false
   },
   {
-    "id": "faster-by-transit-technologies",
-    "name": "FASTER",
-    "website": "https://fasterasset.com/",
-    "location": null,
-    "year_founded": null,
-    "sector": "Public Works",
-    "category": "Suppliers & Services",
-    "description": "Fleet maintenance management software - exhibited at PWX 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "PWX 2026",
-    "researched": false,
-    "also_known_as": [
-      "FASTER by Transit Technologies"
-    ],
-    "profile": {
-      "paragraphs": [
-        "FASTER sells fleet management and asset maintenance software for organizations that keep vehicles and equipment running. Its customers manage university fleets, transit agencies, city vehicles, and utility trucks.",
-        "The software automates preventive maintenance scheduling, tracks parts in real time, and moves work orders through the shop. Maintenance and labor tracking are organized around the work order process flow. Asset management runs from acquisition planning through disposal. Reporting covers total cost of ownership, downtime, and utilization by vehicle, department, or fleet.",
-        "The company says more than 400 organizations manage over one million assets on it across North America. Those customers include city governments, universities, utilities, public works departments, and private fleet operators in construction, energy, and logistics. FASTER dates the software back more than forty years. It is part of Transit Technologies. The company describes itself as US based, with product, engineering, and support teams in the United States."
-      ],
-      "quote": {
-        "text": "FASTER is a U.S.-based company, with U.S.-based product, engineering, and support teams.",
-        "url": "https://fasterasset.com/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://fasterasset.com/about",
-          "quote": "FASTER is an all-in-one fleet management and asset maintenance platform built to simplify operations"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://fasterasset.com/",
-          "quote": "Whether you manage a university fleet, transit agency, city vehicles, or utility trucks, your environment is unique."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://fasterasset.com/about",
-          "quote": "Stay ahead of costly repairs with automated PM scheduling, real-time parts tracking, and streamlined work orders."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://fasterasset.com/solutions/full-service-fleet-maintenance",
-          "quote": "FASTER provides comprehensive maintenance and labor tracking based on work order process flow."
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://fasterasset.com/solutions/top-ranked-fleets",
-          "quote": "FASTER provides comprehensive fleet asset management from initial acquisition planning through disposal."
-        },
-        {
-          "p": 1,
-          "s": 3,
-          "url": "https://fasterasset.com/about",
-          "quote": "Track total cost of ownership (TCO), downtime, and utilization by vehicle, department, or fleet"
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://fasterasset.com/about",
-          "quote": "more than 400 organizations managing over one million assets across North America."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://fasterasset.com/about",
-          "quote": "Our customers include city governments, universities, utilities, public works departments, and private fleet operators in construction, energy, and logistics."
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://fasterasset.com/about",
-          "quote": "For over 40 years, FASTER Fleet Management Software has helped organizations run safer, smarter, and more efficiently."
-        },
-        {
-          "p": 2,
-          "s": 3,
-          "url": "https://fasterasset.com/about",
-          "quote": "As part of Transit Technologies, FASTER is backed by a growing ecosystem of transportation and mobility solutions"
-        },
-        {
-          "p": 2,
-          "s": 4,
-          "url": "https://fasterasset.com/",
-          "quote": "FASTER is a U.S.-based company, with U.S.-based product, engineering, and support teams."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://fasterasset.com/",
-          "sha": "2d06cfd02c82956f",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://fasterasset.com/about",
-          "sha": "3432efc7e1c86456",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://fasterasset.com/solutions/top-ranked-fleets",
-          "sha": "c5c7cf64f9289349",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://fasterasset.com/solutions/full-service-fleet-maintenance",
-          "sha": "f0b55020820c6810",
-          "fetched_on": "2026-09-03"
-        }
-      ],
-      "written_on": "2026-09-08",
-      "by": "agent:descriptions-07",
-      "ruled_by": "owner",
-      "ruled_on": "2026-09-08"
-    },
-    "competitors": [],
-    "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
-  },
-  {
     "id": "fleetwatch-by-s-a-systems-inc",
     "name": "FLEETWATCH by S & A Systems, Inc.",
     "website": "https://fleetwatch.com",
@@ -85731,99 +85630,6 @@
     "competitors_none_found": false
   },
   {
-    "id": "guard1-by-timekeeping-systems",
-    "name": "Guard1 By Timekeeping Systems",
-    "website": "https://www.guard1.com/",
-    "location": null,
-    "year_founded": null,
-    "sector": "Public Safety",
-    "category": "Suppliers & Services",
-    "description": "Inmate check and officer accountability tracking system - exhibited at NSA 2026, NatCon 2026, Michigan Sheriffs Association 2026, ACA Congress 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.guard1.com/about/careers/"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "page scan found no listings",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "NSA 2026; NatCon 2026; Michigan Sheriffs Association 2026; ACA Congress 2026",
-    "researched": false,
-    "also_known_as": [
-      "guard1"
-    ],
-    "competitors": [],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true,
-    "profile": {
-      "paragraphs": [
-        "Guard1 is a proof of presence platform offered with four modules that work with correctional agencies, behavioral healthcare facilities, and security teams. One module, The PIPE, is a wand system that requires touching the tip of The PIPE to a metal memory button on the wall to document that rounds were completed by staff. Other modules cover electronic safety checks via mobile devices, staff and visitor duress wearables that transmit real-time location, and individual and asset tracking wristbands and beacon tags.",
-        "The Correctional Safety Check System, The PIPE, lets officers start a tour with an officer identifier button, perform the tour, record observations, and download data for reporting. A separate Mobile RFID Inmate Tracking System is built for line staff at adult correctional facilities to electronically log rounds and offender activity, including special watch checks, headcounts, movement, meal pass, and med pass."
-      ],
-      "quote": {
-        "text": "Guard1 and The PIPE have been the guard tour gold standard since 1990, serving over 100,000 customers.",
-        "url": "https://www.guard1.com/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.guard1.com/",
-          "quote": "Guard1 is a proof of presence platform that works with correctional agencies, behavioral healthcare facilities, and security teams to provide electronic proof of presence and maximize safety through four modules:"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.guard1.com/",
-          "quote": "THE PIPE is an easy to learn and use wand system that requires touching the tip of The PIPE to a metal memory button on the wall to document that rounds were completed by staff."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.guard1.com/",
-          "quote": "Staff and visitors alike wear duress devices that transmit a signal once per second, providing a real- time location."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.guard1.com/solutions/correctional-safety-check-system/",
-          "quote": "Start tour by using officer identifier button."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.guard1.com/solutions/mobile-rfid-inmate-tracking-system/",
-          "quote": "G uard 1 Mobile: Adult Offender Edition is a mobile RFID inmate tracking system that is built for line staff at adult correctional facilities to electronically log their rounds and offender activity."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.guard1.com/",
-          "sha": "0bc304fbb7f39ba3",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.guard1.com/solutions/correctional-safety-check-system/",
-          "sha": "9fe32ee44d0424d6",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.guard1.com/solutions/mobile-rfid-inmate-tracking-system/",
-          "sha": "3ea261d19ff0df09",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-02",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-171-2026-12-02",
-      "ruled_on": "2026-12-02"
-    }
-  },
-  {
     "id": "hello-heart",
     "name": "Hello Heart",
     "website": "https://www.helloheart.com",
@@ -86250,7 +86056,7 @@
         "why": "Building department buying digital code-compliance and plan review tools"
       },
       {
-        "id": "mygovernmentonline-scpdc",
+        "id": "mygovernmentonline",
         "why": "Building/permitting department buying digital permitting software"
       }
     ],
@@ -86361,10 +86167,6 @@
       {
         "id": "lexisnexis-risk-solutions",
         "why": "Police investigators buying identity and investigative data search"
-      },
-      {
-        "id": "lexisnexis-risk-solutions-government",
-        "why": "Agencies buying investigative identity data and analytics"
       },
       {
         "id": "thomson-reuters",
@@ -86652,7 +86454,7 @@
   {
     "id": "indra-group",
     "name": "Indra Group",
-    "website": "https://www.indragroup.com/es",
+    "website": "https://www.indragroup.com/en",
     "location": "Madrid, Spain",
     "year_founded": 1993,
     "sector": "Transit & Parking",
@@ -86823,7 +86625,7 @@
     },
     "competitors": [
       {
-        "id": "oracle-netsuite-for-government",
+        "id": "oracle",
         "why": "Finance/IT buying a government ERP system"
       },
       {
@@ -86952,7 +86754,7 @@
         "why": "Both sell infrastructure/roadway management software to public works asset owners tracking condition and work on the same networks."
       },
       {
-        "id": "vueworks-an-atkinsr-alis-technology",
+        "id": "vueworks",
         "why": "Both sell an enterprise infrastructure asset management platform to the public works department that owns the asset register."
       },
       {
@@ -88608,105 +88410,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
-  },
-  {
-    "id": "lexisnexis-risk-solutions-government",
-    "name": "LexisNexis Risk Solutions Government",
-    "website": "https://risk.lexisnexis.com/government",
-    "location": null,
-    "year_founded": null,
-    "sector": "Public Safety",
-    "category": "Suppliers & Services",
-    "description": "Investigative data and analytics for government - exhibited at IACP 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "IACP 2026",
-    "researched": false,
-    "competitors": [
-      {
-        "id": "thomson-reuters",
-        "why": "Police investigative units buying a people/records search data platform (CLEAR vs Accurint)"
-      },
-      {
-        "id": "idi",
-        "why": "Law enforcement investigators buying an identity and records data platform"
-      },
-      {
-        "id": "whooster-inc",
-        "why": "Law enforcement agencies buying investigative data search subscriptions"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "LexisNexis Risk Solutions provides government agencies with technology, artificial intelligence, identity intelligence, and analytics intended to support faster workflows and informed decisions. Its government solutions span business risk assessment, criminal investigations and analysis, data quality management, fraud detection and prevention, identity assessment and assurance, payment processing, and vital records solutions. The company also offers products such as Accurint for Government, Accurint for Law Enforcement, Accurint Virtual Crime Center, and Community Crime Map, accessed through product sign-in portals.",
-        "These offerings are positioned to help agencies detect fraud, modernize citizen services, safeguard sensitive data, and support public trust and transparency. The company states its solutions are used across federal, state and local government to protect identities, safeguard resources and deliver services."
-      ],
-      "quote": {
-        "text": "We provide agencies with access to critical information, advanced analytics and linking technology to make data-driven decisions.",
-        "url": "https://risk.lexisnexis.com/en-us/government/solutions"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://risk.lexisnexis.com/government",
-          "quote": "LexisNexis\u00ae Risk Solutions combines advanced technology, artificial intelligence (AI), identity intelligence, and analytics to help federal, state, and local governments support faster workflows and make informed, defensible decisions at scale, helping agencies address mission needs and better serve constituents."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://risk.lexisnexis.com/en-us/government/solutions",
-          "quote": "Business Risk Assessment"
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://risk.lexisnexis.com/government",
-          "quote": "Accurint\u00ae TraX\u2122 Accurint\u00ae Virtual Crime Center Accurint\u00ae for Government Accurint\u00ae for Law Enforcement Community Crime Map Law Enforcement Carrier Lookup"
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://risk.lexisnexis.com/government",
-          "quote": "Detect and Disrupt Fraud & Emerging Threats"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://risk.lexisnexis.com/government",
-          "quote": "Our solutions are used across federal, state and local government to help agencies protect identities, safeguard resources and deliver innovative, trusted services."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://risk.lexisnexis.com/government",
-          "sha": "34defee8e96b78c8",
-          "fetched_on": null
-        },
-        {
-          "url": "https://risk.lexisnexis.com/en-us/government/solutions",
-          "sha": "d2c0bc5e66e1578b",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-02",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-171-2026-12-02",
-      "ruled_on": "2026-12-02"
-    }
+    "also_known_as": [
+      "LexisNexis Risk Solutions Government"
+    ]
   },
   {
     "id": "lexisnexis-vitalchek",
@@ -89618,95 +89325,6 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false
-  },
-  {
-    "id": "mygovernmentonline-scpdc",
-    "name": "MyGovernmentOnline(MGO)-SCPDC",
-    "website": "https://landing.mgoconnect.org/",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "Permitting, licensing and inspections software - exhibited at NACo 2026, APA Planning 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "NACo 2026; APA Planning 2026",
-    "researched": false,
-    "also": [
-      {
-        "sector": "Housing & Community Dev",
-        "category": "Planning & Economic Development"
-      }
-    ],
-    "competitors": [
-      {
-        "id": "icc-innovation",
-        "why": "Building/permitting department buying digital permitting and code software"
-      },
-      {
-        "id": "infor",
-        "why": "Community development buying permitting and licensing software (filed in Permitting)"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "MyGovernmentOnline offers a suite of software covering permitting, code enforcement, and public works for local government. The product line includes online permitting, planning and zoning, code enforcement, public works, and asset management tools. The company describes this as a unified set of permitting, planning, licensing, code enforcement, and asset management tools for local government, available at no upfront cost.",
-        "The page also lists related categories such as business licensing software, municipal government software, and community development software among its offerings."
-      ],
-      "quote": {
-        "text": "Unified permitting, planning, licensing, code enforcement, and EAM public works software for local government",
-        "url": "https://landing.mgoconnect.org/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://landing.mgoconnect.org/",
-          "quote": "MyGovernmentOnline (MGO) \u2014 Permitting, Code Enforcement & Public Works"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://landing.mgoconnect.org/",
-          "quote": "Online Permitting System"
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://landing.mgoconnect.org/",
-          "quote": "Unified permitting, planning, licensing, code enforcement, and EAM public works software for local government\u2014trusted nationwide with no upfront cost."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://landing.mgoconnect.org/",
-          "quote": "business licensing software, municipal government software, local government software, community development software."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://landing.mgoconnect.org/",
-          "sha": "b68ea98710da6347",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-03",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-3-2026-12-03",
-      "ruled_on": "2026-12-03"
-    }
   },
   {
     "id": "netchex",
@@ -90682,6 +90300,11 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
+    },
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rules: SLED companies only, B2B-only is out; nothing publishes without a confirmed website",
+      "why": "business-first: Nuvei is a payment processor whose own site markets to ecommerce, travel, gaming, finance and crypto merchants, with public sector as one segment among many; the link checker flagged nuvei.com as spam, so it published with no website; its open roles are merchant-side business development and underwriting in Mexico, Colombia, Cyprus and Bulgaria"
     }
   },
   {
@@ -90833,7 +90456,7 @@
     ],
     "competitors": [
       {
-        "id": "partake",
+        "id": "partage",
         "why": "City communications office buying a digital community engagement platform"
       },
       {
@@ -91904,7 +91527,8 @@
     "researched": false,
     "also_known_as": [
       "Oracle Corporation",
-      "Oracle America, Inc."
+      "Oracle America, Inc.",
+      "Oracle NetSuite for Government"
     ],
     "also": [
       {
@@ -91997,85 +91621,6 @@
         {
           "url": "https://www.oracle.com/government/state-local/",
           "sha": "fa64ef6003205dcd",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-02",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-171-2026-12-02",
-      "ruled_on": "2026-12-02"
-    }
-  },
-  {
-    "id": "oracle-netsuite-for-government",
-    "name": "Oracle NetSuite for Government",
-    "website": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "Cloud ERP software for government - exhibited at ICMA 2025",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.oracle.com/careers/"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "HTTP 403 for https://www.oracle.com/care",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
-    "researched": false,
-    "competitors": [
-      {
-        "id": "infor",
-        "why": "Finance/IT buying a government ERP system"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "Oracle NetSuite for Government is a cloud ERP solution built on NetSuite designed for state and local governments moving to the cloud for improved security and modernized infrastructure. The platform covers core fund accounting with a general ledger, accounts receivable, accounts payable, cash management, and real-time financial reporting designed for government use. It also includes requisitions and procurement tools for tracking purchase orders and encumbrances, planning and budgeting capabilities, human resource and payroll management, and utility billing functionality.",
-        "A built-in reporting and dashboard solution gives role-based metrics, KPIs, and analytics to help local governments gain operational and financial insights across departments."
-      ],
-      "quote": {
-        "text": "Oracle NetSuite for Government provides a comprehensive solution built on NetSuite, the world\u2019s #1 cloud ERP.",
-        "url": "https://www.oracle.com/government/state-local/netsuite-for-government/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-          "quote": "Oracle NetSuite for Government provides a comprehensive solution built on NetSuite, the world\u2019s #1 cloud ERP."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-          "quote": "Consolidate all processes in one system that complies with Governmental Accounting Standards Board principles and is designed specifically for government use."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-          "quote": "Track the procure-to-pay process, including encumbrances, requisitions, and budget reporting, in real time."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-          "quote": "NetSuite for Government\u2019s reporting and dashboard solution provides built-in, real-time reporting, searches, key performance indicators (KPIs), and dashboards."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
-          "sha": "1b0fe5cc8e87838c",
           "fetched_on": null
         }
       ],
@@ -92336,143 +91881,6 @@
       "ruled_by": "agent:writeup-retry-2026-12-09",
       "ruled_on": "2026-12-08"
     }
-  },
-  {
-    "id": "partake",
-    "name": "Partake",
-    "website": "https://www.we-partake.com",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "Digital community engagement platform for cities - exhibited at ICMA 2025, NLC City Summit 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.we-partake.com/en-us/about/career"
-    },
-    "hiring": {
-      "status": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]",
-      "roles": [
-        {
-          "title": "AE-type role (page scan)",
-          "location": "",
-          "url": "https://www.we-partake.com/en-us/about/career",
-          "synthetic": true
-        }
-      ],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NLC City Summit 2026",
-    "researched": false,
-    "notes": [
-      {
-        "text": "Website verified 2026-08-25 by an independent check that was asked to reject it. Page says: \"The turnkey sharing infrastructure for your city.\" Fetched https://www.we-partake.com (HTTP 200, resolves to /en-us/home-page) and the city page https://www.we-partake.com/en-us/city-solution/why-partake. Homepage title \"Home | Partake\", tagline \"The app for sharing everyday items\" / \"Live more than you own\"; the site has a dedicated \"City solution\" section (Why Partake for Cities, What we offer, Pricing, Impact report, Book a demo) whose headline is the quote above, describing \"flexible licensing\" that gives residents free app access so \"cities don't need to build an app or manage operations\", bundled with citizen licenses, ambassador programs and impact dashboards. This is Partake's own primary domain (the French-language twin partage.club serves the same pages); no parent domain is involved and the domain is live, not parked. IMPORTANT CAVEAT the board should record: the description \"digital community engagement platform for cities\" is inaccurate as written \u2014 Partake is a peer-to-peer item-sharing app that municipalities license for residents, not a public-consultation/civic-engagement platform in the sense of PublicInput, Go Vocal or OpenGov. I searched for a separate civic-engagement vendor named Partake and found none, so the URL matches the company; only the description needs cor"
-      }
-    ],
-    "profile": {
-      "paragraphs": [
-        "Partake sells a sharing platform built around an app that lets people borrow and lend household goods within a local area. The company describes the product as a turnkey solution that gives members access to what their community already owns. Onboarding is described as creating a profile for free and finding a local hub, with searching, requesting and returning items as the steps that follow.",
-        "The homepage sets out four paths: citizen, cities and municipalities, business and organization, and building a platform of your own. For cities and municipalities, the offer is a fully supported, turnkey sharing solution aimed at letting citizens share, save and connect. A parallel offer for business and organizations covers employees and members on the same supported, turnkey basis.",
-        "A separate platform offer lets an organization deploy a sharing ecosystem tailored to its industry, with the infrastructure, safety framework and expertise supplied by the company. The stated mission is to make sharing the obvious choice so that every community can unlock its collective abundance. The frequently asked questions page lists question headings, including what happens if an item is damaged or broken."
-      ],
-      "quote": {
-        "text": "The app for sharing everyday items.",
-        "url": "https://www.we-partake.com"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.we-partake.com",
-          "quote": "The app for sharing everyday items."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.we-partake.com",
-          "quote": "Whether you're looking to borrow or get involved, Partake is the turnkey solution to access the power of your community."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.we-partake.com",
-          "quote": "Create your profile for free and discover your local hub."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.we-partake.com",
-          "quote": "Citizen Cities & Municipalities Business & Organization Build your own platform"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.we-partake.com",
-          "quote": "Empower citizens to share, save, and connect with a fully supported, turnkey sharing solution for your community."
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://www.we-partake.com",
-          "quote": "Empower employees and members to share, save, and connect with a fully supported, turnkey sharing solution."
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://www.we-partake.com",
-          "quote": "Launch a customized sharing platform powered by our technology. We provide the infrastructure, safety framework, and expertise so you can deploy a sharing ecosystem tailored to your industry."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://www.we-partake.com/en-us/about/our-mission",
-          "quote": "Make sharing the obvious choice* so every community can unlock its collective abundance."
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://www.we-partake.com/en-us/about/frequently-asked-questions",
-          "quote": "What happens if an item is damaged or broken?"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.we-partake.com",
-          "sha": "b3a50345128d03d2",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.we-partake.com/en-us/about/our-mission",
-          "sha": "608526f94056eb6d",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.we-partake.com/en-us/about/frequently-asked-questions",
-          "sha": "6eddf6eb889b4f73",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.we-partake.com/about/our-mission",
-          "sha": "608526f94056eb6d",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-09-13",
-      "by": "agent:write-profiles",
-      "ruled_by": "agent:claude",
-      "ruled_on": "2026-09-13"
-    },
-    "competitors": [
-      {
-        "id": "ohpynez",
-        "why": "City communications office buying a community engagement/polling platform"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
   },
   {
     "id": "patch-retention",
@@ -95046,7 +94454,7 @@
         "why": "Both sell infrastructure management software to the public works asset owner recording roadway condition and maintenance work."
       },
       {
-        "id": "vueworks-an-atkinsr-alis-technology",
+        "id": "vueworks",
         "why": "Both sell a GIS-linked asset management system of record to the agency that owns the road network inventory."
       },
       {
@@ -95780,7 +95188,7 @@
     },
     "competitors": [
       {
-        "id": "ukg-telestaff",
+        "id": "ukg",
         "why": "Public safety agencies buying shift scheduling and workforce software"
       },
       {
@@ -96554,7 +95962,12 @@
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "wrong website: statusnetwork.app (read 2026-12-23) is Status Network, a podcast sponsorship and networking platform, not the mass-notification company this record describes; no other site for the company is on file"
+    }
   },
   {
     "id": "strategic-mapping",
@@ -96928,33 +96341,6 @@
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
     "competitors_none_found": false
-  },
-  {
-    "id": "tootris-child-care-solutions",
-    "name": "TOOTRiS Child Care Solutions",
-    "website": "https://tootris.com/",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "Child care benefits and booking platform - exhibited at NACo 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "NACo 2026",
-    "researched": false,
-    "competitors": [],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
   },
   {
     "id": "tso-mobile",
@@ -97393,12 +96779,8 @@
     },
     "competitors": [
       {
-        "id": "lexisnexis-risk-solutions-government",
-        "why": "Police investigative units buying a people/records search data platform"
-      },
-      {
         "id": "lexisnexis-risk-solutions",
-        "why": "Law enforcement buying investigative search and data analytics subscriptions"
+        "why": "Police investigative units buying a people/records search data platform"
       },
       {
         "id": "idi",
@@ -97470,38 +96852,6 @@
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
     }
-  },
-  {
-    "id": "threefold-ai",
-    "name": "Threefold AI",
-    "website": "https://threefold.com",
-    "location": null,
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Suppliers & Services",
-    "description": "AI resident service platform for local government - exhibited at ICMA 2025",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "ICMA 2025",
-    "researched": false,
-    "competitors": [
-      {
-        "id": "salesforce",
-        "why": "City buying a CRM/case platform to handle resident service requests"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
   },
   {
     "id": "trackvia",
@@ -97785,43 +97135,19 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
-  },
-  {
-    "id": "ukg-telestaff",
-    "name": "UKG Telestaff",
-    "website": "https://www.ukg.com/products/ukg-telestaff",
-    "location": null,
-    "year_founded": null,
-    "sector": "Public Safety",
-    "category": "Suppliers & Services",
-    "description": "Public safety scheduling and workforce software - exhibited at IACP 2026, IAFC FRI 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://apply.ukg.com/careers"
     },
-    "hiring": {
-      "status": "Unknown",
-      "note": "page scan found no listings",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "IACP 2026; IAFC FRI 2026",
-    "researched": false,
-    "competitors": [
-      {
-        "id": "schedule-express-by-safecities",
-        "why": "Public safety agencies buying scheduling and overtime software"
-      },
-      {
-        "id": "vcs-hr-jobs4blue",
-        "why": "Police departments buying shift scheduling software (POSS)"
-      }
+    "also_known_as": [
+      "AgileAssets (Trimble)"
     ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "also": [
+      {
+        "sector": "Public Works",
+        "category": "Streets",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
+    ]
   },
   {
     "id": "uber-technologies-inc",
@@ -97952,7 +97278,12 @@
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "wrong website: uptale.com (read 2026-12-23) is a Dutch video director-producer's portfolio, not the immersive VR training company; no other site for the company is on file"
+    }
   },
   {
     "id": "v-armed",
@@ -98082,7 +97413,7 @@
         "why": "Police departments buying off-duty/extra-duty detail management software"
       },
       {
-        "id": "ukg-telestaff",
+        "id": "ukg",
         "why": "Public safety agencies buying shift scheduling software"
       },
       {
@@ -98239,110 +97570,6 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
-  },
-  {
-    "id": "vueworks-an-atkinsr-alis-technology",
-    "name": "VUEWorks\u00ae, An AtkinsR\u00e9alis Technology",
-    "website": "https://www.vueworks.com/",
-    "location": null,
-    "year_founded": null,
-    "sector": "Public Works",
-    "category": "Suppliers & Services",
-    "description": "GIS-centric enterprise asset management software - exhibited at PWX 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "PWX 2026",
-    "researched": false,
-    "competitors": [
-      {
-        "id": "infrahub",
-        "why": "Both sell an enterprise infrastructure asset management platform to the public works department keeping the asset register."
-      },
-      {
-        "id": "roadway-management-technologies",
-        "why": "Both sell GIS-based asset and roadway management to the agency tracking infrastructure condition and work orders."
-      }
-    ],
-    "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "VUEWorks is a web-enabled, GIS-integrated asset management solution built to track asset conditions, reduce failures, and manage budgets across infrastructure such as pipes, pavement, buildings, and equipment. The platform supports the full asset lifecycle, including capital budget forecasting, work order management, condition tracking, and labor and inventory management. It includes a complete asset registry covering horizontal, vertical, and fleet assets along with native Esri GIS integration.",
-        "AtkinsR\u00e9alis also provides implementation services, including discovery, configuration, data migration, training, and go-live support for VUEWorks deployments. The transportation solution supports DOT workflows and regulatory requirements while enabling field crews to access data through mobile tools."
-      ],
-      "quote": {
-        "text": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control.",
-        "url": "https://www.vueworks.com/solutions/vueworks-overview"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.vueworks.com/solutions/vueworks-overview",
-          "quote": "VUEWorks\u00ae is the web-enabled, GIS-integrated asset management solution that puts you in control."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.vueworks.com/solutions/vueworks-overview",
-          "quote": "Forecast capital budget needs, Create and manage capital projects, Analyze different tactics using \u201cwhat-if\u201d scenarios"
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.vueworks.com/solutions/vueworks-overview",
-          "quote": "Complete Asset Registry: Manage horizontal (pipes, roads), vertical (buildings, facilities), and fleet assets in one place."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.vueworks.com/solutions/implementation-services",
-          "quote": "We start by listening, working with you to understand your specific goals, workflows, and data requirements."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.vueworks.com/solutions/vueworks-transportation",
-          "quote": "Designed with transportation in mind, it supports DOT workflows and regulatory requirements, ensuring compliance and efficiency."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.vueworks.com/home",
-          "sha": "246c890284702f08",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.vueworks.com/solutions/vueworks-overview",
-          "sha": "b5e0bae24dd47d65",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.vueworks.com/solutions/implementation-services",
-          "sha": "7fccad4b1ac254d7",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.vueworks.com/solutions/vueworks-transportation",
-          "sha": "d6313f72e591e638",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-11",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-retry-2026-12-11",
-      "ruled_on": "2026-12-11"
     }
   },
   {
@@ -99007,12 +98234,8 @@
         "why": "Law enforcement buying investigative data search platforms (CLEAR)"
       },
       {
-        "id": "lexisnexis-risk-solutions-government",
-        "why": "Law enforcement buying investigative data and analytics subscriptions"
-      },
-      {
         "id": "lexisnexis-risk-solutions",
-        "why": "Law enforcement buying investigative search platforms"
+        "why": "Law enforcement buying investigative data and analytics subscriptions"
       },
       {
         "id": "idi",
@@ -105720,7 +104943,20 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "GCR, Inc.",
+      "GCR"
+    ],
+    "also": [
+      {
+        "sector": "Airports & Aviation",
+        "category": "Terminal & Passenger Experience",
+        "by": "agent:data-fix-2026-12-23",
+        "on": "2026-12-23",
+        "from_main": true
+      }
+    ]
   },
   {
     "id": "the-weather-company",
@@ -111008,7 +110244,7 @@
     },
     "competitors": [
       {
-        "id": "dossier-systems",
+        "id": "amcs-group",
         "why": "City, county, or transit fleet division buying fleet maintenance software"
       },
       {
@@ -111169,59 +110405,8 @@
         "why": "City, county and transit fleet managers buying fleet management software"
       },
       {
-        "id": "dossier-systems",
+        "id": "amcs-group",
         "why": "Government and transit fleets buying fleet maintenance management software"
-      },
-      {
-        "id": "whip-around",
-        "why": "Municipal fleets buying vehicle maintenance and inspection software"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
-  },
-  {
-    "id": "dossier-systems",
-    "name": "Dossier Systems",
-    "website": "https://www.dossiersystemsinc.com",
-    "location": "Burlington, NJ",
-    "year_founded": 1979,
-    "sector": "Transit & Parking",
-    "category": "Fleet & Operations",
-    "description": "Fleet maintenance management software for transit and government fleets",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.dossiersystemsinc.com/careers"
-    },
-    "hiring": {
-      "status": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]",
-      "roles": [
-        {
-          "title": "AE-type role (page scan)",
-          "location": "",
-          "url": "https://www.dossiersystemsinc.com/careers",
-          "synthetic": true
-        }
-      ],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "buyer": "Both government fleets (transit, school/charter bus, emergency services, public works, per AMCS's own solutions page) and private fleets (waste/recycling, trucking); a featured case study is a private waste hauler (Athens Services), so the primary side is unclear",
-    "sells_to_gov": "yes",
-    "acquisition_note": "Acquired by AMCS in 2021",
-    "acquisitions_checked_on": "2026-09-10",
-    "competitors": [
-      {
-        "id": "rta-fleet-management",
-        "why": "Transit and government fleets buying fleet maintenance software"
-      },
-      {
-        "id": "chevin-fleet-solutions",
-        "why": "Public sector fleets buying fleet management software"
       },
       {
         "id": "whip-around",
@@ -111775,7 +110960,7 @@
         "why": "Municipal fleet division buying fleet maintenance software"
       },
       {
-        "id": "dossier-systems",
+        "id": "amcs-group",
         "why": "Government fleet division buying fleet maintenance software"
       },
       {
@@ -122535,7 +121720,7 @@
         "why": "Small and rural governments buying citizen-facing software"
       },
       {
-        "id": "spatial-data-logic",
+        "id": "sdl",
         "why": "Local governments buying a municipal management platform"
       }
     ],
@@ -122609,118 +121794,6 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
-  },
-  {
-    "id": "spatial-data-logic",
-    "name": "Spatial Data Logic",
-    "website": "https://www.spatialdatalogic.com",
-    "location": "Somerset, NJ",
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Citizen Services",
-    "description": "Municipal management platform with resident portals for NJ-area local government",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.spatialdatalogic.com/about/careers"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "page scan found no listings",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "id": "iworq-systems",
-        "why": "Small municipalities buying permits, code enforcement and request software"
-      },
-      {
-        "id": "gworks",
-        "why": "Small local governments buying citizen-facing municipal software"
-      },
-      {
-        "id": "gogov",
-        "why": "Small and mid-size governments buying citizen requests and code enforcement"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "SDL sells software for local government departments, and the site names SDL Desktop, SDL Connect, and GovSites as its products. Department pages cover request management, code enforcement, building permitting, community development, permits and licenses, land use, and government websites. Listed capabilities include digital applications, mobile inspections, workflows, citizen portals, plan reviews, and configurable forms.",
-        "The site describes the buyers as local governments, claiming over 260 local government clients and 26+ years of expertise. Named clients on that page include Township of Howell, City of New Brunswick, Broome County, and Town of Webb.",
-        "Support is described as in-house and US-based, with training and updates from a customer success team. The site says the solution can be fully implemented in as little as six weeks. A separate platform is described as letting residents connect directly with the department."
-      ],
-      "quote": {
-        "text": "SDL worked with us on a pricing structure we could afford and made it possible for us to modernize our small town technologies.",
-        "url": "https://www.spatialdatalogic.com"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Our products are designed to meet diverse local government needs. Create digital processes, enhance interdepartmental connectivity, and deliver meaningful outcomes for employees and the communities they serve."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Learn how our software can streamline tasks for any department."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Digital applications, mobile inspections, and workflows."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Trust our 26+ years of expertise. With over 260 local government clients, we know what it takes to support your community effectively."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Join the growing list of local governments that trust SDL to meet their unique needs."
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Get fast, effective help from our in-house US-based support team, plus ongoing training and updates from our customer success team."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Deploy our tested and proven solution, which can be fully implemented in as little as six weeks."
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://www.spatialdatalogic.com",
-          "quote": "Engage your community with a dedicated platform that enables residents to connect directly with you."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.spatialdatalogic.com",
-          "sha": "2fdc6775e11ff2ac",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-11-10",
-      "by": "agent:write-profiles",
-      "ruled_by": "agent:writeup-review",
-      "ruled_on": "2026-11-10"
     }
   },
   {
@@ -122851,7 +121924,7 @@
         "why": "Small cities buying cloud citizen request and permit apps"
       },
       {
-        "id": "spatial-data-logic",
+        "id": "sdl",
         "why": "Local governments buying a municipal platform with resident portals"
       }
     ],
@@ -123127,7 +122200,7 @@
         "why": "Agencies buying online forms and workflow automation for applications"
       },
       {
-        "id": "spatial-data-logic",
+        "id": "sdl",
         "why": "Local governments buying resident portals for municipal applications"
       },
       {
@@ -123828,7 +122901,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "no confirmed website: avuetech.com served an empty page to the crawler (read 2026-12-23) and the 2026-12-22 write-up round read it as parked; no other site for the company is on file. Re-check before publishing"
+    }
   },
   {
     "id": "acendre",
@@ -130890,46 +129968,6 @@
     "competitors_none_found": false
   },
   {
-    "id": "agileassets",
-    "name": "AgileAssets (Trimble)",
-    "website": "https://assetlifecycle.trimble.com",
-    "location": "Austin, TX",
-    "year_founded": 1985,
-    "sector": "Public Works",
-    "category": "Streets",
-    "description": "Pavement, maintenance and asset lifecycle management for state DOTs",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "id": "deighton-associates",
-        "why": "Both sell enterprise pavement and infrastructure asset lifecycle management software to state DOTs"
-      },
-      {
-        "id": "streetsaver",
-        "why": "Both sell pavement management systems (condition database plus budget scenarios) to road agencies; StreetSaver targets cities/counties/MPOs"
-      },
-      {
-        "id": "streetscan",
-        "why": "Both sell pavement management software to road agencies; StreetScan bundles it with its own condition survey"
-      }
-    ],
-    "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
-  },
-  {
     "id": "deighton-associates",
     "name": "Deighton Associates",
     "website": "https://www.deighton.com",
@@ -131065,7 +130103,7 @@
     },
     "competitors": [
       {
-        "id": "agileassets",
+        "id": "trimble",
         "why": "Both sell enterprise pavement and infrastructure asset lifecycle management software to state DOTs"
       },
       {
@@ -131073,60 +130111,8 @@
         "why": "Both sell pavement management systems with deterioration modelling and budget scenarios to cities and counties"
       },
       {
-        "id": "streetscan",
-        "why": "Both sell pavement management software to municipal street departments, StreetScan bundled with its own survey"
-      }
-    ],
-    "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
-  },
-  {
-    "id": "streetscan",
-    "name": "StreetScan",
-    "website": "https://www.streetscan.com",
-    "location": "Woburn, MA",
-    "year_founded": 2016,
-    "sector": "Public Works",
-    "category": "Streets",
-    "description": "Mobile pavement condition scanning and management software for municipalities",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
         "id": "citylogix",
-        "why": "Both sell vehicle-mounted pavement condition scanning plus management software to municipalities (same lineage, same buyer)"
-      },
-      {
-        "id": "cyvl",
-        "why": "Both sell mobile pavement condition surveys and street asset inventories to city public works"
-      },
-      {
-        "id": "roadbotics",
-        "why": "Both sell AI pavement condition assessment with a management portal to municipal street departments"
-      },
-      {
-        "id": "vialytics",
-        "why": "Both sell AI road condition assessment and management software to municipalities"
-      },
-      {
-        "id": "placemetry",
-        "why": "Both sell street-imagery pavement condition and asset analysis to public works"
-      },
-      {
-        "id": "edgital",
-        "why": "Both sell AI pavement condition and asset management platforms to road-owning agencies"
+        "why": "Both sell pavement management software to municipal street departments, StreetScan bundled with its own survey"
       }
     ],
     "competitors_checked_on": "2026-10-20",
@@ -135993,10 +134979,6 @@
         "why": "School administrators buying behavior referral and discipline management software"
       },
       {
-        "id": "simpldiscipline",
-        "why": "School administrators buying behavior referral and discipline management software"
-      },
-      {
         "id": "panorama-education",
         "why": "District student services buying behavior tracking and analytics software"
       }
@@ -137271,10 +136253,6 @@
       {
         "id": "simpledu",
         "why": "School administrators buying a student dismissal management tool"
-      },
-      {
-        "id": "simpldiscipline",
-        "why": "School administrators buying a dismissal tool (simpldismissal)"
       },
       {
         "id": "navigate360",
@@ -145429,8 +144407,8 @@
   },
   {
     "id": "parkhub",
-    "name": "ParkHub",
-    "website": "https://parkhub.com",
+    "name": "JustPark",
+    "website": "https://www.justpark.com/us",
     "location": "Dallas, Texas",
     "year_founded": 2010,
     "sector": "Airports & Aviation",
@@ -145467,7 +144445,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "ParkHub"
+    ]
   },
   {
     "id": "airgarage",
@@ -151054,7 +150035,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "closed to new business: vendorregistry.com (read 2026-12-23) says 'We're no longer accepting new purchasers on our platform' and 'We're no longer accepting new vendors', and sends purchasers to SOVRA and vendors to Bidnet Direct"
+    }
   },
   {
     "id": "demandstar",
@@ -151558,147 +150544,6 @@
       {
         "id": "biddingo",
         "why": "Canadian public buyers buying an e-tendering portal"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
-  },
-  {
-    "id": "coprocure",
-    "name": "CoProcure",
-    "website": "https://coprocure.us",
-    "location": "San Francisco, CA",
-    "year_founded": 2019,
-    "sector": "General Gov",
-    "category": "Procurement & Payments",
-    "description": "Cooperative contract search helping cities and counties buy off existing contracts",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.withpavilion.com/about/careers"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "HTTP 405 for https://www.withpavilion.co",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "profile": {
-      "paragraphs": [
-        "CoProcure runs Pavilion, which gives public agency buyers cooperative contracts and quick quotes from vendors that meet their compliance needs. It is free for public agencies, paid for by suppliers who buy premium features to grow their public sector business.",
-        "Buyers search a database of cooperatives, state contracts and their own agency's contracts in one place. The company puts that at 300,000 vendors on more than 100,000 contracts from cooperatives, states and local agencies. An agency's compliance requirements are embedded in every search, which is meant to prevent costly mistakes. A smart intake tool routes every request to the best purchasing method based on the need and the agency's policies. A browser extension shows, on any vendor's website, whether that vendor is on a contract the agency can use.",
-        "The site says Pavilion connects vendors with buyers from more than 3,500 public agencies who are ready to purchase. On the vendor side, leads come from buyers who are ready to purchase before an RFP gets started. The company states there is no federal coverage, because Pavilion is built for local and education agencies. The founder says the company began from how hard it is to balance compliance requirements with departments that just want to get their work done."
-      ],
-      "quote": {
-        "text": "Cooperative procurement allows you to use a competitively solicited contract from another cooperative or agency",
-        "url": "https://coprocure.us/about/public-entities"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://coprocure.us",
-          "quote": "Cooperative contracts and quick quotes from vendors that meet your compliance needs"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://coprocure.us/about/public-entities",
-          "quote": "Suppliers pay for premium features that help them grow their public sector business."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://coprocure.us/about/public-entities",
-          "quote": "Search the nation\u2019s largest database of cooperatives, state contracts, and your own agency's contracts in one place."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://coprocure.us/about/public-entities",
-          "quote": "Search across 300,000 vendors on 100,000+ contracts from cooperatives, states, and local agencies"
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://coprocure.us",
-          "quote": "Your agency's compliance requirements are embedded in every search, preventing costly mistakes and unnecessary back-and-forth."
-        },
-        {
-          "p": 1,
-          "s": 3,
-          "url": "https://coprocure.us",
-          "quote": "Our smart intake tool automatically routes every request to the best purchasing method based on the need and your specific policies."
-        },
-        {
-          "p": 1,
-          "s": 4,
-          "url": "https://coprocure.us/about/public-entities",
-          "quote": "When you visit any vendor's website, it instantly shows whether they're on a contract you can use"
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://coprocure.us",
-          "quote": "Pavilion connects vendors with buyers from 3,500+ public agencies who are ready to purchase"
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://coprocure.us/about/vendors",
-          "quote": "Leads come directly from buyers who are ready to purchase, before an RFP ever gets started."
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://coprocure.us/about/vendors",
-          "quote": "No federal coverage: Pavilion is built for local and education agencies"
-        },
-        {
-          "p": 2,
-          "s": 3,
-          "url": "https://coprocure.us/about/public-entities",
-          "quote": "I started Pavilion because I know firsthand how challenging it can be to balance compliance requirements with the reality of serving departments who just want to get their work done."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://coprocure.us",
-          "sha": "be6b58dac725c02a",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://coprocure.us/about/public-entities",
-          "sha": "d36699fb60febec4",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://coprocure.us/about/vendors",
-          "sha": "d082f4069921688e",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://coprocure.us/about/resources",
-          "sha": "6cada1cef45a71dd",
-          "fetched_on": "2026-09-03"
-        }
-      ],
-      "written_on": "2026-09-08",
-      "by": "agent:descriptions-05",
-      "ruled_by": "owner",
-      "ruled_on": "2026-09-08"
-    },
-    "competitors": [
-      {
-        "id": "pavilion",
-        "why": "Cities and counties buying cooperative contract search"
-      },
-      {
-        "id": "civic-marketplace",
-        "why": "Agency buyers buying cooperative purchasing contract access"
       }
     ],
     "competitors_checked_on": "2026-10-22",
@@ -156445,7 +155290,7 @@
         "why": "District security buying cloud video surveillance"
       },
       {
-        "id": "ipvideo",
+        "id": "motorola-solutions",
         "why": "District security buying school safety sensors"
       }
     ],
@@ -158062,7 +156907,7 @@
   {
     "id": "catapult-ems",
     "name": "Catapult EMS",
-    "website": "https://catapultems.com",
+    "website": "https://www.catapultemergencymanagement.com/",
     "location": "Fresno, CA",
     "year_founded": null,
     "sector": "K-12 Schools",
@@ -158227,7 +157072,7 @@
         "why": "District facilities buying vape detection sensors"
       },
       {
-        "id": "ipvideo",
+        "id": "motorola-solutions",
         "why": "District buying vape and aggression detection sensors"
       }
     ],
@@ -158259,7 +157104,7 @@
     "source": "competitor sweep",
     "competitors": [
       {
-        "id": "ipvideo",
+        "id": "motorola-solutions",
         "why": "District facilities/safety buys vape detection sensors for school bathrooms (HALO Smart Sensor)"
       },
       {
@@ -158340,48 +157185,6 @@
     }
   },
   {
-    "id": "ipvideo",
-    "name": "IPVideo (HALO Smart Sensor)",
-    "website": "https://ipvideocorp.com",
-    "location": "Bay Shore, NY",
-    "year_founded": 1996,
-    "sector": "K-12 Schools",
-    "category": "School Safety",
-    "description": "Multi-sensor vape, gunshot and aggression detection for schools",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "id": "soter-technologies",
-        "why": "District facilities buying vape and bullying sensors for bathrooms"
-      },
-      {
-        "id": "zeptive",
-        "why": "District facilities buying vape detection sensors"
-      },
-      {
-        "id": "rhombus-systems",
-        "why": "District security buying school safety sensors"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "ats_note": "unwired 2026-11-29: the html board 'https://www.motorolasolutions.com/en_us/about/careers.html' is Motorola Solutions's, not IPVideo (HALO Smart Sensor)'s - motorolasolutions.com menu: Video security > Product lines: Avigilon, Pelco, IPVideo, Silent Sentinel, CAPE | pelco.com HALO page: \"MOTOROLA SOLUTIONS\" trademark notice",
-    "board_owner": "Motorola Solutions"
-  },
-  {
     "id": "leidos-security-detection-automation",
     "name": "Leidos Security Detection & Automation",
     "website": "https://leidos.com",
@@ -158415,7 +157218,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "acquired by Analogic: Leidos's own security-detection page (leidos.com/markets/aviation/security-detection) now lands on analogic.com/aviation-critical-infrastructure (read 2026-12-23), which sells the former Leidos lines (ClearScan, ProPassage, Pro:Vision); Analogic is not on file, and leidos.com's news is Leidos's, not this business's. A person decides whether to add Analogic"
+    }
   },
   {
     "id": "astrophysics-inc",
@@ -163850,58 +162658,6 @@
     }
   },
   {
-    "id": "emergency-reporting",
-    "name": "Emergency Reporting",
-    "website": "https://www.emergencyreporting.com",
-    "location": "Bellingham, Washington",
-    "year_founded": 2003,
-    "sector": "Public Safety",
-    "category": "Fire",
-    "description": "Cloud fire and EMS records management for departments of all sizes",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.emergencyreporting.com/careers"
-    },
-    "hiring": {
-      "status": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]",
-      "roles": [
-        {
-          "title": "AE-type role (page scan)",
-          "location": "",
-          "url": "https://www.emergencyreporting.com/careers",
-          "synthetic": true
-        }
-      ],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "buyer": "Emergency Reporting is now part of ESO and its own site only says it serves 'first responders' across 'the entire health and public safety spectrum,' while ESO's site organizes its buyers into four segments - Fire, EMS, Hospital and Government - and names South Snohomish County Fire Rescue on the fire page.",
-    "sells_to_gov": "yes",
-    "buyer_source": "https://emergencyreporting.com/",
-    "buyer_checked_on": "2026-09-11",
-    "scope_note": "DATA ISSUE: emergencyreporting.com is now a transition page - no products, no customers, no solutions nav - that states Emergency Reporting is part of ESO and directs visitors to ESO.com and an ESO demo form. The board should probably fold this record into ESO or mark it acquired. Sells_to_gov is yes on the strength of ESO's Fire and Government segments plus the one named fire customer, South Snohomish County Fire Rescue, a public regional fire authority. Sells_outside_government is 'cannot tell' deliberately: Emergency Reporting's own pages name no buyer at all, and the only hospital named on",
-    "competitors": [
-      {
-        "id": "responserack",
-        "why": "Fire departments buying fire records management and NFIRS reporting"
-      },
-      {
-        "id": "first-due",
-        "why": "Fire departments buying cloud fire/EMS RMS"
-      },
-      {
-        "id": "station-boss",
-        "why": "Fire and EMS departments buying reporting/station management software"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
-  },
-  {
     "id": "intterra",
     "name": "Intterra",
     "website": "https://www.intterra.io",
@@ -164117,7 +162873,7 @@
         "why": "Fire departments buying scheduling and RMS software"
       },
       {
-        "id": "emergency-reporting",
+        "id": "eso",
         "why": "Fire and EMS departments buying reporting software"
       },
       {
@@ -164236,7 +162992,7 @@
     },
     "competitors": [
       {
-        "id": "emergency-reporting",
+        "id": "eso",
         "why": "Fire departments buying fire records management software"
       },
       {
@@ -164860,7 +163616,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "no confirmed website: alcherax.com served an empty page to the crawler (read 2026-12-23) and the 2026-12-22 write-up round read it as parked; no other site for the company is on file. Re-check before publishing"
+    }
   },
   {
     "id": "insight-robotics",
@@ -174870,7 +173631,7 @@
         "why": "Airport operator buying airport operations data platform"
       },
       {
-        "id": "gcr",
+        "id": "tadera",
         "why": "Airport authority buying operations and commercial/lease management software"
       },
       {
@@ -175869,43 +174630,6 @@
     "competitors_none_found": false
   },
   {
-    "id": "gcr",
-    "name": "GCR (Woolpert)",
-    "website": "https://www.gcrincorporated.com",
-    "location": "New Orleans, Louisiana",
-    "year_founded": 1979,
-    "sector": "Airports & Aviation",
-    "category": "Terminal & Passenger Experience",
-    "description": "Airport IQ operations, property and lease management software for airports",
-    "ats": {
-      "type": "paylocity",
-      "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/2debcfe0-b190-4b27-9573-3800c3c0e003/Civix"
-    },
-    "hiring": {
-      "status": "None found",
-      "note": "",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "ats_note": "unwired 2026-09-02: the Paylocity tenant is 'Civix', which is not this company's name - a parent's board or a former name. Queued in Boards we found for a person to rule.",
-    "competitors": [
-      {
-        "id": "airit",
-        "why": "Airport finance/properties office buying revenue and resource management systems"
-      },
-      {
-        "id": "tav-technologies",
-        "why": "Airport authority buying operations and commercial IT platforms"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
-  },
-  {
     "id": "airit",
     "name": "AirIT (Air-Transport IT Services)",
     "website": "https://www.airit.com",
@@ -175954,7 +174678,7 @@
         "why": "Airport authority buying operations, passenger and commercial/revenue IT platforms"
       },
       {
-        "id": "gcr",
+        "id": "tadera",
         "why": "Airport finance/properties office buying property, lease and revenue management software"
       }
     ],
@@ -190269,7 +188993,12 @@
     "sells_to_gov": "unclear",
     "buyer_source": null,
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages describe steel and non-ferrous metal products in detail but name no buyer beyond valued customers, so they do not settle whether a government is among them."
+    "scope_note": "The pages describe steel and non-ferrous metal products in detail but name no buyer beyond valued customers, so they do not settle whether a government is among them.",
+    "out_of_scope": {
+      "on": "2026-12-23",
+      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
+      "why": "wrong website: mcneilus.com (read 2026-12-23) is McNeilus Steel, Inc., a steel distributor and processor, not the refuse-truck-body maker this record describes; its careers page on file is the steel company's; no other site for the company is on file"
+    }
   },
   {
     "id": "labrie-group",
@@ -193238,43 +191967,6 @@
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": true
-  },
-  {
-    "id": "resourcex",
-    "name": "ResourceX",
-    "website": "https://resourcex.net",
-    "location": "Denver, CO",
-    "year_founded": null,
-    "sector": "General Gov",
-    "category": "Strategy & Performance",
-    "description": "Priority-based budgeting and program cost analytics for local government",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.tylertech.com/careers"
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "page scan found no listings",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "why": "Cloud budgeting and planning platform built for state and local governments, listed as a top ResourceX competitor in the government budgeting category.",
-        "source": {
-          "url": "https://www.rfp.wiki/erp/cloud-erp-us-local-government/government-budgeting-and-planning-software/resourcex/alternatives-and-competitors",
-          "verified_on": "2026-12-04"
-        },
-        "id": "opengov"
-      }
-    ],
-    "competitors_method": "web",
-    "competitors_checked_on": "2026-12-04",
-    "competitors_none_found": false
   },
   {
     "id": "elucd",
@@ -196546,66 +195238,6 @@
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": true
-  },
-  {
-    "id": "accufund",
-    "name": "AccuFund",
-    "website": "https://accufund.com",
-    "location": "Needham, Massachusetts",
-    "year_founded": 2001,
-    "sector": "General Gov",
-    "category": "Finance & ERP",
-    "description": "Fund accounting software for municipalities, districts and nonprofits",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "id": "sage",
-        "why": "Special districts and towns buying fund accounting software; Intacct fund accounting is a direct substitute"
-      },
-      {
-        "id": "caselle",
-        "why": "Small and mid-size cities buying fund accounting and financial software"
-      },
-      {
-        "id": "fundview",
-        "why": "City finance departments buying fund accounting software"
-      },
-      {
-        "id": "aclarian",
-        "why": "Local government finance buying cloud financial/fund accounting suite"
-      },
-      {
-        "id": "bs-a-software",
-        "why": "Municipal finance departments replacing their financials/fund accounting system"
-      },
-      {
-        "id": "software-solutions-inc",
-        "why": "Local governments buying public-sector financial and fund accounting ERP"
-      },
-      {
-        "id": "govsense",
-        "why": "Cities and counties buying cloud finance/accounting ERP"
-      },
-      {
-        "id": "tyler-technologies",
-        "why": "Municipal finance RFPs for ERP and fund accounting"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
   },
   {
     "id": "tax-management-associates",
@@ -204796,10 +203428,6 @@
       {
         "id": "simpledu",
         "why": "School administrators buying behavior referral and discipline management software"
-      },
-      {
-        "id": "simpldiscipline",
-        "why": "School administrators buying behavior and discipline management software"
       },
       {
         "id": "schoolmint",
@@ -219019,10 +217647,6 @@
         "why": "University buying student data integration and admissions fraud detection"
       },
       {
-        "id": "amsimpkins-associates",
-        "why": "University buying real-time data integration and applicant fraud detection"
-      },
-      {
         "id": "constituo-software",
         "why": "University buying an integration platform connecting campus systems"
       },
@@ -222368,7 +220992,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "simpldiscipline"
+    ]
   },
   {
     "id": "vimo",
@@ -225880,7 +224507,7 @@
         "why": "Local governments buying ERP financials and utility billing"
       },
       {
-        "id": "accufund",
+        "id": "i3-verticals",
         "why": "Municipalities buying fund accounting software"
       },
       {
@@ -226315,7 +224942,7 @@
     },
     "competitors": [
       {
-        "id": "agileassets",
+        "id": "trimble",
         "why": "Both sell road maintenance work-order and asset management systems to road agencies \u2014 DCS to county highway departments, AgileAssets to state DOT maintenance divisions"
       }
     ],
@@ -230125,10 +228752,6 @@
       },
       {
         "id": "a-m-simpkins-and-associates",
-        "why": "University IT buying a campus data integration platform (AMSA Connect)"
-      },
-      {
-        "id": "amsimpkins-associates",
         "why": "University IT buying a campus data integration platform (AMSA Connect)"
       }
     ],
@@ -247064,7 +245687,10 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "also_known_as": [
+      "AMSimpkins & Associates"
+    ]
   },
   {
     "id": "colaj",
@@ -249702,15 +248328,6 @@
         },
         "awaiting": "Mimecast",
         "website": "https://www.mimecast.com"
-      },
-      {
-        "why": "Email security and phishing protection with a dedicated education and government offer and US school district customers; named as an Abnormal alternative on a peer-review site.",
-        "source": {
-          "url": "https://www.peerspot.com/products/abnormal-security-alternatives-and-competitors",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "IRONSCALES",
-        "website": "https://ironscales.com"
       }
     ],
     "competitors_method": "web",
@@ -250182,106 +248799,6 @@
         {
           "url": "https://www.amdigital.co.uk/insights/case-studies",
           "sha": "e5d9888c6007716c",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-01",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-pagetext-2026-12-01",
-      "ruled_on": "2026-12-01"
-    }
-  },
-  {
-    "id": "amsimpkins-associates",
-    "name": "AMSimpkins & Associates",
-    "website": "https://amsa-highered.com/",
-    "location": null,
-    "year_founded": null,
-    "sector": "Higher Education",
-    "category": "IT & Administration",
-    "description": "Sells AMSA Connect, a real-time data integration platform, and S.A.F.E., an applicant identity and fraud detection product, as SaaS to colleges and universities - exhibited at EDUCAUSE 2026",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true,
-    "competitors": [
-      {
-        "id": "n2n-services",
-        "why": "University admissions/IT buying campus data integration plus applicant fraud detection"
-      },
-      {
-        "id": "constituo-software",
-        "why": "University IT buying an integration platform connecting SIS and campus systems"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "AMSimpkins & Associates offers AMSA Connect, a data integration management platform for colleges and universities. The company also provides S.A.F.E., a platform built to detect and prevent fraudulent student applications and protect the integrity of admissions processes. Its integration team works with systems including Ellucian Colleague, Ellucian Banner, Oracle's PeopleSoft, Workday, and Salesforce.",
-        "The homepage positions the company around tackling fraudulent applications and integrating data platforms for higher education institutions. It offers full cycle protection across admissions, enrollment, and financial aid processes from applicant fraud, along with real-time applicant data verification. The company also aims to eliminate data silos between campus departments by giving access to data in real time."
-      ],
-      "quote": {
-        "text": "AMSA\u2019s team specializes in real time system agnostic data integration, and applicant fraud detection for colleges and universities.",
-        "url": "https://amsa-highered.com/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://amsa-highered.com/about-us/",
-          "quote": "AMSA Connect, our data integration management platform, offers enhanced visibility and control over integration data and operations."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://amsa-highered.com/about-us/",
-          "quote": "our S.A.F.E. (Student Application Fraudulent Examination) platform provides Colleges and Universities with a robust solution to detect and prevent fraudulent student applications, ensuring the integrity of their admissions processes."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://amsa-highered.com/about-us/",
-          "quote": "AMSA\u2019s integration team excels in\u00a0 Ellucian Colleague, Ellucian Banner, Oracle\u2019s PeopleSoft, Workday, Salesforce, and more."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://amsa-highered.com/",
-          "quote": "Tackle Fraudulent Applications and Seamlessly Integrate Your Data Platforms."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://amsa-highered.com/",
-          "quote": "Full Cycle Protection of your Admissions, Enrollment and Financial Aid process from student applicant fraud"
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://amsa-highered.com/",
-          "quote": "Eliminate Data Silos"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://amsa-highered.com/",
-          "sha": "bba18526b18f28cb",
-          "fetched_on": null
-        },
-        {
-          "url": "https://amsa-highered.com/about-us/",
-          "sha": "e1148e0080b74cd3",
           "fetched_on": null
         }
       ],
@@ -252805,15 +251322,6 @@
         },
         "awaiting": "BeyondTrust",
         "website": "https://www.beyondtrust.com"
-      },
-      {
-        "why": "KeeperPAM and Keeper's enterprise password and secrets vault are weighed against Secret Server by the same agency and university IT buyers, and Keeper sells a government platform to state and local agencies.",
-        "source": {
-          "url": "https://www.peerspot.com/products/comparisons/delinea-secret-server_vs_keeper-enterprise-password-manager",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Keeper Security",
-        "website": "https://www.keepersecurity.com"
       }
     ],
     "competitors_method": "web",
@@ -258973,15 +257481,6 @@
         },
         "awaiting": "Egnyte",
         "website": "https://www.egnyte.com"
-      },
-      {
-        "why": "Self-hosted file sharing and remote file server access product that installs over existing infrastructure and is sold to government agencies, the same job MyWorkDrive is bought for.",
-        "source": {
-          "url": "https://slashdot.org/software/comparison/FileCloud-vs-MyWorkDrive/",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "FileCloud",
-        "website": "https://www.filecloud.com"
       }
     ],
     "competitors_method": "web",
@@ -261608,7 +260107,7 @@
     "researched": true,
     "competitors": [
       {
-        "id": "accufund",
+        "id": "i3-verticals",
         "why": "Districts and municipalities buying fund accounting software"
       },
       {
@@ -262174,108 +260673,6 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
-  },
-  {
-    "id": "simpldiscipline",
-    "name": "simpldiscipline",
-    "website": "https://www.simpledu.com",
-    "location": null,
-    "year_founded": null,
-    "sector": "K-12 Schools",
-    "category": "Operations & SIS",
-    "description": "simpledu sells simpldiscipline, a behavior referral and discipline management system, and simpldismissal, a dismissal tool, to K-12 schools and districts - exhibited at CoSN 2026",
-    "ats": {
-      "type": "html",
-      "ref": "https://www.simpledu.com/careers/"
-    },
-    "hiring": {
-      "status": "None found",
-      "note": "",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "vendor_type": "GovTech Product",
-    "source": "conference sweep: CoSN 2026",
-    "researched": true,
-    "competitors": [
-      {
-        "id": "minga",
-        "why": "School administrators buying behavior management and discipline tracking software"
-      },
-      {
-        "id": "schoolmint",
-        "why": "School administrators buying behavior management software"
-      },
-      {
-        "id": "panorama-education",
-        "why": "District student services buying behavior tracking and analytics software"
-      },
-      {
-        "id": "pikmykid",
-        "why": "Schools buying student dismissal management software"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "simpldiscipline is a behavior referral and discipline management system built to make discipline reporting, management, and oversight easier for schools. simpldismissal streamlines afternoon dismissal, letting students be dismissed from an interactive dismissal board directly from their classroom. School staff describe simpldiscipline as reducing data validation errors and easing administrative work for teachers and administrators.",
-        "simpledu builds dismissal and discipline systems designed for automatic rostering, Single Sign-On access, and interoperability that reduces workloads for schools, districts, and states. The company supports schools across fourteen states, and its flagship product simpldiscipline serves over half of school districts in South Carolina."
-      ],
-      "quote": {
-        "text": "Making school dismissal simple .",
-        "url": "https://www.simpledu.com"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.simpledu.com",
-          "quote": "simpldiscipline is an innovative behavior referral and discipline management system purpose built to make discipline reporting, management, and oversight easier for schools."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.simpledu.com",
-          "quote": "simpldismissal streamlines afternoon dismissal for schools. Students are dismissed from an interactive dismissal board, direct from their classroom, increasing accountability, safety, and simplifying operations."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.simpledu.com",
-          "quote": "We went from hundreds of data validation errors\u2026 to six, maybe seven. The integration was simple, the program is simple, and their team is always a phone call away."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.simpledu.com/company/",
-          "quote": "building dismissal and discipline systems designed for automatic rostering that adapts to each school\u2019s unique setup, seamless Single Sign-On access, true interoperability that reduces workloads, and flexible solutions that scale to meet school, district, and state requirements"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.simpledu.com/company/",
-          "quote": "Today, simpledu supports schools across 14 states and counting. Our flagship product, simpldiscipline, now serves over 50% of school districts in South Carolina"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.simpledu.com",
-          "sha": "82d8ae8974999f02",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.simpledu.com/company/",
-          "sha": "93584c7f6e94a671",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-12-11",
-      "by": "claude-sonnet-5:write-profiles",
-      "ruled_by": "agent:writeup-retry-2026-12-11",
-      "ruled_on": "2026-12-11"
     }
   },
   {
@@ -281768,15 +280165,6 @@
           "verified_on": "2026-12-01"
         },
         "id": "dragos"
-      },
-      {
-        "why": "Forescout sells device discovery and segmentation across IT, OT and IoT to state and local buyers through state contracts, and Gartner scored it just behind the top CPS platforms.",
-        "source": {
-          "url": "https://www.bankinfosecurity.com/claroty-nozomi-armis-top-cyber-physical-security-rankings-a-27632",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Forescout",
-        "website": "https://www.forescout.com"
       }
     ],
     "competitors_method": "web",
@@ -287194,15 +285582,6 @@
         },
         "awaiting": "Workato",
         "website": "https://www.workato.com"
-      },
-      {
-        "why": "Harmony iPaaS marketed to universities (Indiana University, Rutgers, University of Pittsburgh shown as customers) and sold to government through Carahsoft; review sites list it as a direct Boomi alternative for hybrid and API-heavy integration.",
-        "source": {
-          "url": "https://www.peerspot.com/products/boomi-ipaas-alternatives-and-competitors",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Jitterbit",
-        "website": "https://www.jitterbit.com"
       }
     ],
     "competitors_method": "web",
@@ -287620,15 +285999,6 @@
         },
         "awaiting": "New Relic",
         "website": "https://newrelic.com"
-      },
-      {
-        "why": "Grafana Labs sells observability cloud services to state, local and education organizations through a FedRAMP High offering and is a named principal competitor of Dynatrace.",
-        "source": {
-          "url": "https://www.stratrix.com/companies/dynatrace/competitors",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Grafana Labs",
-        "website": "https://grafana.com"
       }
     ],
     "competitors_method": "web",
@@ -288123,15 +286493,6 @@
         "website": "https://www.infosecinstitute.com/"
       },
       {
-        "why": "SANS Security Awareness is certified on the same Texas state list and competes for the same annual government and school staff training.",
-        "source": {
-          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "SANS Institute",
-        "website": "https://www.sans.org/"
-      },
-      {
         "why": "Huntress sells managed security awareness training to K-12 and local government and is on the same Texas state-certified list.",
         "source": {
           "url": "http://www.txcc.texas.gov/services/certified-training-programs",
@@ -288252,15 +286613,6 @@
         },
         "awaiting": "SolarWinds",
         "website": "https://www.solarwinds.com"
-      },
-      {
-        "why": "PRTG Network Monitor is a direct on-premises network monitoring alternative used by school districts and colleges for the same device and traffic troubleshooting job.",
-        "source": {
-          "url": "https://slashdot.org/software/comparison/PathSolutions-TotalView-vs-PRTG-Network-Monitor/",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Paessler PRTG",
-        "website": "https://www.paessler.com"
       }
     ],
     "competitors_method": "web",
@@ -288374,15 +286726,6 @@
         },
         "awaiting": "Black Kite",
         "website": "https://blackkite.com"
-      },
-      {
-        "why": "Sells vendor risk and security-rating software to a county government and universities and is offered on OMNIA and Internet2 vehicles; Forrester evaluates it in the same ratings market.",
-        "source": {
-          "url": "https://www.bankinfosecurity.com/bitsight-securityscorecard-panorays-lead-risk-ratings-tech-a-25326",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "UpGuard",
-        "website": "https://www.upguard.com"
       }
     ],
     "competitors_method": "web",
@@ -288492,15 +286835,6 @@
         },
         "awaiting": "Cisco",
         "website": "https://www.cisco.com"
-      },
-      {
-        "why": "RingCentral sells cloud phone, video and contact center to city, county and state agencies and is the usual shortlist rival to Zoom Phone and Zoom Meetings.",
-        "source": {
-          "url": "https://en.wikipedia.org/wiki/RingCentral",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "RingCentral",
-        "website": "https://www.ringcentral.com"
       }
     ],
     "competitors_method": "web",
@@ -288927,24 +287261,6 @@
         },
         "awaiting": "Cisco",
         "website": "https://www.cisco.com"
-      },
-      {
-        "why": "Fortinet FortiGate and its SASE offering are named as the top alternative to Zscaler Internet Access, and Fortinet markets directly to state and local governments and school districts.",
-        "source": {
-          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "Fortinet",
-        "website": "https://www.fortinet.com"
-      },
-      {
-        "why": "iboss sells a cloud secure web gateway and zero trust platform to state and local agencies and K-12 districts and is named as a top alternative to Zscaler Internet Access.",
-        "source": {
-          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
-          "verified_on": "2026-12-01"
-        },
-        "awaiting": "iboss",
-        "website": "https://www.iboss.com"
       }
     ],
     "competitors_method": "web",
@@ -291128,7 +289444,7 @@
           "url": "https://www.nelp.org/publication/id-verification/",
           "verified_on": "2026-12-01"
         },
-        "id": "lexisnexis-risk-solutions-government"
+        "id": "lexisnexis-risk-solutions"
       },
       {
         "why": "ID.me sold identity verification to 27 state agencies, the same buyers and job as Experian's state identity proofing (Illinois ILogin), per the same policy brief.",

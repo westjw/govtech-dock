@@ -22434,5 +22434,21 @@
   "on": "2026-12-23",
   "by": "agent:role-review-ci-2026-12-23",
   "ad_sha": ""
+ },
+ "eso::Regional Account Executive EMS/Fire \u2013 (East)": {
+  "verdict": "SLED",
+  "why": "Agree. The link is ESO's East posting (gh_jid 4748803005). Its ad, in this chunk under ESO, sells new logos to Fire/EMS agencies and departments.",
+  "quote": "new business sales within the Fire/EMS market ... tailored to prospective agencies or departments",
+  "on": "2026-11-19",
+  "by": "agent:scope-review-2026-11-19",
+  "merged_from": "emergency-reporting::Regional Account Executive EMS/Fire \u2013 (East)"
+ },
+ "eso::Regional Account Executive EMS/Fire \u2013 (West)": {
+  "verdict": "SLED",
+  "why": "Agree. The link is ESO's West posting (gh_jid 4748797005). Its ad, in this chunk under ESO, sells new logos to Fire/EMS agencies and departments.",
+  "quote": "new business sales within the Fire/EMS market ... tailored to prospective agencies or departments",
+  "on": "2026-11-19",
+  "by": "agent:scope-review-2026-11-19",
+  "merged_from": "emergency-reporting::Regional Account Executive EMS/Fire \u2013 (West)"
  }
 }

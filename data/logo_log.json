@@ -717,10 +717,6 @@
   "ok": true,
   "note": "https://www.tek84.com/wp-content/uploads/2018/09/fav.png"
  },
- "code-four": {
-  "ok": true,
-  "note": "https://images.squarespace-cdn.com/content/v1/5fb2e305bfab1b3e442508f6/1607039018495-V68DOGAQCLTBZYYML4AR/favicon.ico?fo"
- },
  "liberty-defense": {
   "ok": true,
   "note": "https://libertydefense.com/wp-content/themes/liberty-defense-v3/assets/img/icons/favicon-196x196.png"
@@ -3073,10 +3069,6 @@
   "via": "blind-path",
   "url": "https://alphavision.co/favicon.svg"
  },
- "ambient-ai": {
-  "ok": true,
-  "note": "https://www.ambientai.com/wp-content/uploads/2026/08/ambient-ai-favicon.png"
- },
  "anaplan": {
   "ok": true,
   "note": "https://www.anaplan.com/content/dam/anaplan/wp-content/uploads/sites/41/2021/10/cropped-anaplan_favicon1-192x192.png"
@@ -3137,10 +3129,6 @@
   "ok": true,
   "note": "https://www.creatio.com/themes/custom/creatio/favicon.ico"
  },
- "critical-response-group-inc": {
-  "ok": true,
-  "note": "https://critical-response.de/wp-content/uploads/2024/12/cr_logo_i_411.png"
- },
  "datamark-technologies": {
   "ok": true,
   "note": "https://datamarkgis.com/wp-content/uploads/2024/05/dm-tech-site-icon-300x300.png"
@@ -3152,10 +3140,6 @@
  "deleteme": {
   "ok": true,
   "note": "https://framerusercontent.com/images/y5MVyALbWa49Sq1LFPCyMe6QQ.png"
- },
- "dragonforce": {
-  "ok": true,
-  "note": "https://dragonforce.com/wp-content/uploads/2019/07/cropped-DF-Logo-EPM-512-192x192.png"
  },
  "dwarpaal-inc": {
   "ok": true,
@@ -5968,10 +5952,6 @@
  "airit": {
   "ok": false,
   "note": "blocked to non-browser clients (403)"
- },
- "grab": {
-  "ok": true,
-  "note": "https://www.grab.com/favicon.ico"
  },
  "aira": {
   "ok": true,

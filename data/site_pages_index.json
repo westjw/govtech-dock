@@ -5518,29 +5518,6 @@
   "unread_on": null,
   "website": "https://aws.amazon.com"
  },
- "ambient-ai": {
-  "about": [
-   {
-    "chars": 9834,
-    "sha": "71c6abdd06725c07",
-    "url": "https://www.ambientai.com"
-   }
-  ],
-  "fetched_on": "2026-12-23",
-  "news": [
-   {
-    "unread": null,
-    "url": "https://www.ambientai.com/blog/"
-   }
-  ],
-  "news_probe_method": "sitemap",
-  "news_probe_note": "newsroom https://www.ambientai.com/blog/ (sitemap, 10 article link(s), feed no)",
-  "news_probed_on": "2026-12-19",
-  "no_news_page": false,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://www.ambientai.com"
- },
  "amcs-group": {
   "about": [
    {
@@ -19404,24 +19381,6 @@
   "unread_on": null,
   "website": "https://www.catalisgov.com"
  },
- "catapult-ems": {
-  "about": [
-   {
-    "chars": 1761,
-    "sha": "c349916cf976876e",
-    "url": "https://catapultems.com"
-   }
-  ],
-  "fetched_on": "2026-09-03",
-  "news": [],
-  "news_probe_note": "/newsroom: redirected to a page that is no newsroom (/Error/NotFound); /news: redirected to a page that is no newsroom (/Error/NotFound); /press: redirected to a page that is no newsroom (/Error/NotFo",
-  "news_probe_v": 2,
-  "news_probed_on": "2026-12-19",
-  "no_news_page": true,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://catapultems.com"
- },
  "causeway-one-network": {
   "about": [],
   "fetched_on": "2026-09-03",
@@ -24083,57 +24042,6 @@
   "unread_on": null,
   "website": "https://www.cobblestonesoftware.com"
  },
- "code-four": {
-  "about": [
-   {
-    "chars": 1483,
-    "sha": "83cb7619e4bab453",
-    "url": "https://www.codefour.com"
-   },
-   {
-    "chars": 2199,
-    "sha": "533acb17ac3cda6a",
-    "url": "https://www.codefour.com/about"
-   }
-  ],
-  "fetched_on": "2026-12-23",
-  "news": [
-   {
-    "chars": 2842,
-    "sha": "4d560e184f82e713",
-    "url": "https://www.codefour.com/news"
-   },
-   {
-    "chars": 4471,
-    "sha": "36907fd1e43b8ed0",
-    "url": "https://www.codefour.com/news/staples-center"
-   },
-   {
-    "chars": 5742,
-    "sha": "4a1cafdd24e63a96",
-    "url": "https://www.codefour.com/news/2021-the-great-pacific-airshow"
-   },
-   {
-    "chars": 3231,
-    "sha": "4dfbafe87c0fbcf8",
-    "url": "https://www.codefour.com/news/code-four-helps-businesses-get-backtobusiness"
-   },
-   {
-    "chars": 3770,
-    "sha": "6990270902530428",
-    "url": "https://www.codefour.com/news/code-four-helps-give-back-2020"
-   },
-   {
-    "chars": 3038,
-    "sha": "0a4a666023b27f65",
-    "url": "https://www.codefour.com/news/covidcompliant-sports"
-   }
-  ],
-  "no_news_page": false,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://www.codefour.com"
- },
  "codecomply-ai": {
   "about": [
    {
@@ -27027,24 +26935,6 @@
   "unread_on": null,
   "website": "https://www.coresolutionsinc.com"
  },
- "coreforce": {
-  "about": [
-   {
-    "chars": 7775,
-    "sha": "1e2b2a4965aaebc0",
-    "url": "https://www.coreforce.com"
-   }
-  ],
-  "fetched_on": "2026-09-03",
-  "news": [],
-  "news_probe_note": "/newsroom: HTTP 404 for https://www.coreforce.com/newsroom; /news: HTTP 404 for https://www.coreforce.com/news; /press: HTTP 404 for https://www.coreforce.com/press; /press-releases: HTTP 404 for http",
-  "news_probe_v": 2,
-  "news_probed_on": "2026-12-19",
-  "no_news_page": true,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://www.coreforce.com"
- },
  "coreview": {
   "about": [
    {
@@ -28403,24 +28293,6 @@
   "unread": null,
   "unread_on": null,
   "website": "https://crisisgo.com"
- },
- "critical-response-group-inc": {
-  "about": [
-   {
-    "chars": 8696,
-    "sha": "5eae16112224baa6",
-    "url": "https://critical-response.de/eng"
-   }
-  ],
-  "fetched_on": "2026-09-03",
-  "news": [],
-  "news_probe_note": "/newsroom: HTTP 404 for https://critical-response.de/de_de/newsroom/; /news: HTTP 404 for https://critical-response.de/de_de/news/; /press: HTTP 404 for https://critical-response.de/de_de/press/; /pre",
-  "news_probe_v": 2,
-  "news_probed_on": "2026-12-19",
-  "no_news_page": true,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://critical-response.de/eng"
  },
  "crowdbrite-solutions": {
   "about": [
@@ -33968,27 +33840,6 @@
   "unread": null,
   "unread_on": null,
   "website": "http://doxy.me"
- },
- "dragonforce": {
-  "about": [
-   {
-    "chars": 933,
-    "sha": "8007952bd7bedf57",
-    "url": "https://dragonforce.com"
-   }
-  ],
-  "fetched_on": "2026-12-23",
-  "news": [
-   {
-    "chars": 4598,
-    "sha": "0077eb54c780c95b",
-    "url": "https://dragonforce.com/news/"
-   }
-  ],
-  "no_news_page": false,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://dragonforce.com"
  },
  "dragos": {
   "about": [
@@ -51128,67 +50979,6 @@
   "unread": null,
   "unread_on": null,
   "website": "https://www.gpsinsight.com"
- },
- "grab": {
-  "about": [
-   {
-    "chars": 16085,
-    "sha": "d949fa18a4888d42",
-    "url": "https://www.grab.com"
-   },
-   {
-    "chars": 7060,
-    "sha": "a5f39580f9775340",
-    "url": "https://www.grab.com/sg/about/"
-   },
-   {
-    "chars": 6559,
-    "sha": "44e82fff83963bf9",
-    "url": "https://www.grab.com/sg/about/grab-for-good-fund/"
-   },
-   {
-    "chars": 3064,
-    "sha": "75ba9cbb25860d77",
-    "url": "https://grabacademyportal.grab.com/about-us/"
-   }
-  ],
-  "fetched_on": "2026-12-23",
-  "news": [
-   {
-    "chars": 12713,
-    "sha": "3611b3820f8cc4fd",
-    "url": "https://www.grab.com/sg/press/"
-   },
-   {
-    "chars": 16373,
-    "sha": "698c576675f06550",
-    "url": "https://www.grab.com/sg/press/others/grab-launches-first-artificial-intelligence-centre-of-excellence-with-support-from-digital-industry-singapore/"
-   },
-   {
-    "chars": 15554,
-    "sha": "9757fcce601f2446",
-    "url": "https://www.grab.com/sg/press/others/opening-remarks-by-grabs-group-managing-director-of-operations-mr-yee-wee-tang-at-press-conference-on-release-of-recommendations-by-platform-workers-trilateral-group/"
-   },
-   {
-    "chars": 16419,
-    "sha": "650bfda43acad001",
-    "url": "https://www.grab.com/sg/press/others/grab-commits-s4-million-yearly-to-upgraded-grabbenefits-2-0-partner-welfare-programme-in-singapore/"
-   },
-   {
-    "chars": 14853,
-    "sha": "99d38c1e7c7743c8",
-    "url": "https://www.grab.com/sg/press/others/grab-rsas-and-ndca-launch-grabacademy-ridesafe-2026-new-safety-course-designed-for-delivery-riders/"
-   },
-   {
-    "chars": 6681,
-    "sha": "ecb572349132d399",
-    "url": "https://www.grab.com/sg/blog/driver/"
-   }
-  ],
-  "no_news_page": false,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://www.servy.us"
  },
  "granicus": {
   "about": [
@@ -85368,67 +85158,6 @@
   "unread_on": "2026-09-03",
   "website": "https://www.parkassist.com"
  },
- "parkhub": {
-  "about": [
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/reservations"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/on-demand"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/passes"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/insights"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/reach"
-   },
-   {
-    "chars": 3646,
-    "sha": "de7d5b1a51fe60ec",
-    "url": "https://parkhub.com/uk/business/solutions/corporate"
-   }
-  ],
-  "fetched_on": "2026-12-23",
-  "news": [
-   {
-    "chars": 3284,
-    "sha": "9f7118c2fa811b3e",
-    "url": "https://parkhub.com/uk/business/solutions/insights"
-   },
-   {
-    "chars": 3284,
-    "sha": "9f7118c2fa811b3e",
-    "url": "https://parkhub.com/uk/business/blog"
-   },
-   {
-    "chars": 3284,
-    "sha": "9f7118c2fa811b3e",
-    "url": "https://parkhub.com/business/blog/"
-   }
-  ],
-  "no_news_page": false,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://parkhub.com"
- },
  "parkify": {
   "about": [
    {
@@ -107483,24 +107212,6 @@
   "unread": null,
   "unread_on": null,
   "website": "https://stqry.com"
- },
- "straffic-america": {
-  "about": [
-   {
-    "chars": 1509,
-    "sha": "286e72d88d871757",
-    "url": "https://straffic.com"
-   }
-  ],
-  "fetched_on": "2026-09-03",
-  "news": [],
-  "news_probe_note": "/newsroom: HTTP 404 for https://straffic.com/newsroom; /news: HTTP 404 for https://straffic.com/news; /press: HTTP 404 for https://straffic.com/press; /press-releases: HTTP 404 for https://straffic.co",
-  "news_probe_v": 2,
-  "news_probed_on": "2026-12-19",
-  "no_news_page": true,
-  "unread": null,
-  "unread_on": null,
-  "website": "https://straffic.com"
  },
  "strategic-mapping": {
   "about": [
