@@ -11989,7 +11989,7 @@ fail every workflow's self-test from then until the next nightly, the
 nightly's own included. `check_an_ats_change_waits_for_the_crawl` holds every
 wait above, the takeover and the companies left off, across two redraws.
 
-## Web Bot Auth: the crawler signs its requests (owner, 2026-12-19)
+## Web Bot Auth: the crawler can sign its requests (owner, 2026-12-19; PAUSED 2026-12-23)
 
 "set up the Cloudflare verified bot for Gusto". Gusto's boards (and, until it
 moved to its API, Rippling's) answer our crawler with Cloudflare's challenge
@@ -12000,6 +12000,44 @@ signed (RFC 9421) with an Ed25519 key whose public half we publish.
 or challenge rule moves with it, and the User-Agent keeps its product token
 `govtech-dock` (it now links https://sledjobs.com/crawler).
 
+- **SIGNING IS PAUSED until Cloudflare verifies the key** (owner, 2026-12-23,
+  his answer: "Pause signing until verified (Recommended)" - "Add an on/off
+  switch and leave signing off until Cloudflare approves the form. The crawler
+  still names itself on every request, as it did for months before 20 Dec.").
+  Why, measured 2026-12-23 from the owner's Mac: Workday's job sites
+  (`*.myworkdayjobs.com`, behind Cloudflare) answered every SIGNED request with
+  Cloudflare's challenge (HTTP 429, `cf-mitigated: challenge`) - a bot claiming
+  an identity Cloudflare cannot yet check - and the SAME request UNSIGNED (same
+  User-Agent, same machine, same minute) read fine (Badger Meter 27 roles,
+  Mitel 44). From its first signed run (2026-12-20 23:56) the Mac's Workday job
+  read only the tenants not behind Cloudflare: 53 companies lost their roles.
+  **The switch is `bot_auth.CLOUDFLARE_VERIFIED`**, a module-level string, `""`
+  today: `should_sign()` says no to every request, so the crawler sends no
+  `Signature-Agent`/`Signature-Input`/`Signature` at all; User-Agent, robots.txt
+  and pacing are unchanged. The key, the key directory (`--sign-directory`) and
+  its expiry watchdog stay exactly as they are - Cloudflare must still fetch
+  the directory to verify us. The only values are `""` or the owner's dated
+  words (a `YYYY-MM-DD` date and "verified" or "approved"); `True`, `"yes"` and
+  the like leave signing off and fail
+  `check_signing_waits_for_the_owners_cloudflare_switch`. `python3
+  scripts/bot_auth.py --status` says whether signing is on and why.
+  **Turning it on, only on his word that Cloudflare approved the form:**
+  (1) on the owner's Mac (the key is there), `python3 scripts/bot_auth.py --try
+  https://crawltest.com/cdn-cgi/web-bot-auth` must print `HTTP 200` (401
+  "unknown public key" = not registered yet). `--try URL` sends ONE GET signed
+  whatever the switch says - the crawler's User-Agent, robots.txt asked first
+  (unsigned, as the crawler's is while off), the host's pace, no retry, no
+  redirect followed - and prints only the status, whether `cf-mitigated` was
+  set and whether it went signed (exit 0 = 2xx with no `cf-mitigated`). (2) A
+  `--try` of one Workday board (e.g. Badger Meter's or Mitel's) must pass too;
+  not while the Mac's Workday job runs (23:40, 07:10). (3) Set
+  `CLOUDFLARE_VERIFIED` to his dated words, re-word /crawler's "How to
+  recognise it" back to "plain HTTP requests are signed"
+  (`check_the_crawler_page_says_which_requests_are_signed` pins the page to
+  the switch both ways), run the self-test, commit. (4) Then consider moving
+  the Workday read from the Mac (`workday_snapshot.py --push`, launchd) to
+  GitHub's refresh.yml, trying Workday from GitHub first.
+
 - **`scripts/bot_auth.py`.** `install()` wraps requests' `HTTPAdapter.send`
   once (ats.py calls it on import), so `requests.get`, every Session and every
   redirect hop - each signed again for its own host - carry
@@ -12008,7 +12046,8 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   "signature-agent"`, created, expires +300 s, keyid = the JWK thumbprint,
   alg, a 64-byte nonce, `tag="web-bot-auth"`) and `Signature`. Only requests
   with the crawler's User-Agent; never an API (`NEVER_SIGN`: the model, mail,
-  GitHub, Cloudflare). The headless browser (render_fetch, render_floor,
+  GitHub, Cloudflare) - and, since 2026-12-23, only while the owner's switch is
+  on (above). The headless browser (render_fetch, render_floor,
   discover_js, find_site_boards, page_reader) is NOT signed, and /crawler says
   so (never claim an unsigned govtech-dock request is not ours). A signing
   error sends the request bare and prints one fixed line (its type only). Logo checks for claimants (logos.py, its own

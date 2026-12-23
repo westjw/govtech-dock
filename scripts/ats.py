@@ -125,8 +125,10 @@ import brand  # noqa: E402  the domain lives in data/brand.json
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
                     f"+{brand.SITE}/crawler)"}
 
-# WEB BOT AUTH (owner, 2026-12-19): every request carrying UA is SIGNED, so a
-# site behind Cloudflare that lets verified bots through can tell it is us.
+# WEB BOT AUTH (owner, 2026-12-19): a request carrying UA can be SIGNED, so a
+# site behind Cloudflare that lets verified bots through can tell it is us -
+# PAUSED since 2026-12-23 until Cloudflare verifies the key (the owner's switch,
+# bot_auth.CLOUDFLARE_VERIFIED, is "": nothing is signed).
 # One hook, installed here because every crawler fetch imports this module:
 # requests' HTTPAdapter.send, which requests.get, every Session and every
 # redirect hop pass through. No key (WEB_BOT_AUTH_KEY, or the owner's file)

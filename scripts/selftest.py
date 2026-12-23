@@ -129378,6 +129378,29 @@ def _wba_key():
     return Ed25519PrivateKey.generate()
 
 
+# THE OWNER'S SWITCH (2026-12-23, "Pause signing until verified"):
+# bot_auth.CLOUDFLARE_VERIFIED is "" and nothing is signed. The checks that
+# exercise signing turn it on inside themselves, with words of the form the
+# owner's must take, and put it back.
+_WBA_ON = "2026-12-23 selftest: Cloudflare verified (a throwaway key, never the owner's)"
+
+
+def _wba_switch(value=_WBA_ON):
+    """bot_auth.CLOUDFLARE_VERIFIED set to `value` for a with-block, then put back."""
+    import contextlib
+    import bot_auth
+
+    @contextlib.contextmanager
+    def held():
+        keep = bot_auth.CLOUDFLARE_VERIFIED
+        bot_auth.CLOUDFLARE_VERIFIED = value
+        try:
+            yield
+        finally:
+            bot_auth.CLOUDFLARE_VERIFIED = keep
+    return held()
+
+
 def _wba_pem(k) -> str:
     from cryptography.hazmat.primitives import serialization
     return k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
@@ -129536,6 +129559,8 @@ def check_web_bot_auth_signs_every_crawler_request_and_nothing_else() -> int:
     bot_auth.use_key(k)
     keep_cache = ats.HTTP_CACHE
     ats.HTTP_CACHE = False
+    switch = _wba_switch()
+    switch.__enter__()                                    # signing on, as once Cloudflare verifies us
     try:
         def last(path):
             for port, p, hdrs in reversed(seen):
@@ -129609,6 +129634,7 @@ def check_web_bot_auth_signs_every_crawler_request_and_nothing_else() -> int:
         if why:
             errors += fail(f"a hop to another host re-signed with the first host's authority: {why}")
     finally:
+        switch.__exit__(None, None, None)
         bot_auth.use_key(keep)
         ats.HTTP_CACHE = keep_cache
         for s in (a_srv, b_srv):
@@ -129664,12 +129690,13 @@ def check_web_bot_auth_is_off_without_a_key_or_cryptography() -> int:
         finally:
             sys.modules.pop("cryptography", None)
             sys.modules.update(keep_mods)
-    # through the hook, signing off: the request goes out bare, and nothing raises
+    # through the hook, no key (the owner's switch on): the request goes out bare, and nothing raises
     keep = bot_auth._KEY
     bot_auth.use_key(None)
     try:
         req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
-        bot_auth.sign_prepared(req)
+        with _wba_switch():
+            bot_auth.sign_prepared(req)
         if any(n.lower().startswith("signature") for n in req.headers):
             errors += fail("a request was signed with signing off")
     except Exception as exc:                              # noqa: BLE001
@@ -129841,7 +129868,9 @@ def check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log() -> int:
                 bot_auth.sign_prepared(req)
                 if any(s in str(dict(req.headers)) for s in secrets_):
                     errors += fail("a signed request's headers carry the private key")
-            bot_auth.main(["--status"])
+            with _wba_switch():
+                bot_auth.main(["--status"])
+            bot_auth.main(["--status"])                   # the switch off: says why, keyid and all
     finally:
         bot_auth.use_key(keep)
         root.removeHandler(handler)
@@ -129851,6 +129880,8 @@ def check_the_web_bot_auth_key_never_reaches_the_repo_or_a_log() -> int:
         errors += fail("signing printed or logged the private key")
     if "signing ON" not in said:
         errors += fail(f"bot_auth --status did not say signing is on with a key: {said[-200:]!r}")
+    if "signing OFF: CLOUDFLARE_VERIFIED is" not in said:
+        errors += fail(f"bot_auth --status with the switch off did not say signing is off and why: {said[-200:]!r}")
     return errors
 
 
@@ -130023,7 +130054,7 @@ def check_a_signing_failure_costs_no_request_and_leaks_nothing() -> int:
     bot_auth.use_key(Broken())
     bot_auth._SAID_FAILED = False
     try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out), _wba_switch():
             for i in range(2):
                 try:
                     r = requests.get(f"http://127.0.0.1:{srv.server_address[1]}/p{i}", headers=ats.UA, timeout=10)
@@ -130100,7 +130131,8 @@ def check_the_self_test_never_signs_with_a_key_on_disk() -> int:
                 errors += fail("the self-test's signing is not off: bot_auth.key() found a key on disk "
                                "(scripts/selftest.py must call bot_auth.use_key(None) at import)")
             req = requests.Request("GET", "https://careers.example.com/", headers=dict(ats.UA)).prepare()
-            bot_auth.sign_prepared(req)
+            with _wba_switch():                       # the owner's switch on: only the key-off holds
+                bot_auth.sign_prepared(req)
             if any(n.lower().startswith("signature") for n in req.headers):
                 errors += fail("a crawler request in the self-test was signed with a key found on disk")
         finally:
@@ -130113,21 +130145,225 @@ def check_the_self_test_never_signs_with_a_key_on_disk() -> int:
     return errors
 
 
+def check_signing_waits_for_the_owners_cloudflare_switch() -> int:
+    """The owner's switch (2026-12-23, "Pause signing until verified"):
+    Workday's Cloudflare answered every SIGNED request with a challenge while
+    our key was unverified, and the same request unsigned read fine. With
+    bot_auth.CLOUDFLARE_VERIFIED == "" a crawler request through the installed
+    adapter, to a real local server, carries NO Signature-Agent,
+    Signature-Input or Signature, even with a key loaded; should_sign says no
+    to every request. The only values are "" or the owner's dated words (a
+    date and verified/approved): True, "yes", "on" or undated words are
+    refused by switch_problem, leave signing off, and fail here as the
+    committed value. Mutants it catches: should_sign ignoring the switch, the
+    switch defaulting on, signing_on taking any truthy value."""
+    import http.server
+    import requests
+    import requests.adapters
+    import bot_auth
+    errors = 0
+    v = bot_auth.CLOUDFLARE_VERIFIED
+    if not isinstance(v, str) or bot_auth.switch_problem(v) is not None:
+        errors += fail(f"bot_auth.CLOUDFLARE_VERIFIED is {v!r}: only \"\" or the owner's dated words "
+                       f"(a date and 'verified' or 'approved') - {bot_auth.switch_problem(v)}")
+    if v != "":
+        note(f"bot_auth.CLOUDFLARE_VERIFIED is on: {v!r}")
+    src = (ROOT / "scripts" / "bot_auth.py").read_text()
+    if not re.search(r'^CLOUDFLARE_VERIFIED = ("[^"\n]*")$', src, re.M):
+        errors += fail("bot_auth.py does not set CLOUDFLARE_VERIFIED as one plain string at module level")
+    for bad in (True, 1, "yes", "on", "true", "verified", "2026-12-23", "approved soon", None, b"2026-12-23 verified"):
+        if bot_auth.switch_problem(bad) is None:
+            errors += fail(f"switch_problem accepted {bad!r} as the owner's dated words")
+        with _wba_switch(bad):
+            if bot_auth.signing_on():
+                errors += fail(f"CLOUDFLARE_VERIFIED = {bad!r} turned signing on")
+    for good in ("", _WBA_ON, "2027-01-05 owner: Cloudflare approved the form"):
+        if bot_auth.switch_problem(good) is not None:
+            errors += fail(f"switch_problem refused {good!r}: {bot_auth.switch_problem(good)}")
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append(dict(self.headers))
+            self.send_response(200)
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, args=(0.01,), daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/jobs"
+    keep = bot_auth._KEY
+    k = _wba_key()
+    bot_auth.use_key(k)
+    try:
+        if not getattr(requests.adapters.HTTPAdapter.send, "_bot_auth", False):
+            errors += fail("importing ats did not install the signing hook: this check proves nothing")
+        with _wba_switch(""):
+            if bot_auth.signing_on():
+                errors += fail("CLOUDFLARE_VERIFIED = \"\" turned signing on")
+            for u in (url, "https://acme.wd5.myworkdayjobs.com/en-US/careers", "https://jobs.gusto.com/boards/x"):
+                if bot_auth.should_sign(u, ats.UA["User-Agent"]):
+                    errors += fail(f"should_sign said yes to {u} with the owner's switch off")
+            requests.get(url, headers=ats.UA, timeout=10)
+            req = requests.Request("GET", "https://acme.wd5.myworkdayjobs.com/x", headers=dict(ats.UA)).prepare()
+            bot_auth.sign_prepared(req)
+            if any(n.lower().startswith("signature") for n in req.headers):
+                errors += fail("sign_prepared signed a Workday request with the owner's switch off")
+        if len(seen) != 1 or any(n.lower().startswith("signature") for n in seen[0]):
+            errors += fail(f"a crawler request with the owner's switch off reached the server signed: "
+                           f"{[sorted(h) for h in seen]}")
+        elif seen[0].get("User-Agent") != ats.UA["User-Agent"]:
+            errors += fail(f"the switch off changed the crawler's User-Agent: {seen[0].get('User-Agent')!r}")
+        # and the same request, the switch on, IS signed: the switch is what holds it
+        with _wba_switch():
+            requests.get(url, headers=ats.UA, timeout=10)
+        why = _wba_verify(k, seen[-1], f"127.0.0.1:{srv.server_address[1]}") if len(seen) == 2 else "not sent"
+        if why:
+            errors += fail(f"the same request with the owner's switch on was not signed: {why}")
+    finally:
+        bot_auth.use_key(keep)
+        srv.shutdown()
+        srv.server_close()
+    return errors
+
+
+def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
+    """`python3 scripts/bot_auth.py --try URL` (owner, 2026-12-23: test a
+    signed read on purpose once Cloudflare approves the key, before the switch
+    goes on): with CLOUDFLARE_VERIFIED "" it sends exactly ONE GET of URL,
+    signed for that host, with the crawler's own User-Agent, after asking
+    robots.txt (which goes out unsigned, as the crawler's does); no retry and
+    no redirect followed. It prints the status and whether cf-mitigated was
+    set - never a signature header's value - and exits 0 only for a 2xx with
+    no cf-mitigated. A Cloudflare challenge (429, cf-mitigated: challenge) is
+    1, sent once. A path robots.txt refuses is not sent at all. Afterwards
+    a crawler request is unsigned again: --try never turns the switch on."""
+    import contextlib
+    import http.server
+    import io
+    import requests
+    import bot_auth
+    errors = 0
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append((self.path, dict(self.headers)))
+            if self.path == "/robots.txt":
+                body, status, extra = b"User-agent: *\nDisallow: /private\n", 200, {}
+            elif self.path == "/challenge":
+                body, status, extra = b"Just a moment...", 429, {"cf-mitigated": "challenge"}
+            elif self.path == "/moved":
+                body, status, extra = b"", 302, {"Location": "/jobs"}
+            else:
+                body, status, extra = b"ok", 200, {}
+            self.send_response(status)
+            for n, val in extra.items():
+                self.send_header(n, val)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, args=(0.01,), daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    auth = f"127.0.0.1:{srv.server_address[1]}"
+    keep, keep_rules = bot_auth._KEY, robots._rules
+    k = _wba_key()
+    bot_auth.use_key(k)
+    # robots.txt asked for real, of the local server alone (the suite's stub answers 404 for every host)
+    robots._rules = _ROBOTS_RULES
+    robots._CACHE.pop(base, None)
+
+    def run(path):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = bot_auth.main(["--try", base + path])
+        return code, out.getvalue()
+    try:
+        with _wba_switch(""):
+            for path, want_code, want_said in (("/jobs", 0, "HTTP 200; cf-mitigated: not set; sent signed: yes"),
+                                               ("/challenge", 1, "HTTP 429; cf-mitigated: challenge; sent signed: yes"),
+                                               ("/moved", 1, "HTTP 302 (a redirect, not followed)")):
+                before = len(seen)
+                code, said = run(path)
+                got = [(p, h) for p, h in seen[before:] if p != "/robots.txt"]
+                if code != want_code or want_said not in said:
+                    errors += fail(f"--try {path}: exit {code}, said {said!r}; want {want_code} and {want_said!r}")
+                if len(got) != 1 or got[0][0] != path:
+                    errors += fail(f"--try {path} sent {[p for p, _ in got]}, not one GET of {path}")
+                    continue
+                why = _wba_verify(k, got[0][1], auth)
+                if why:
+                    errors += fail(f"--try {path}'s GET was not signed for its host: {why}")
+                if got[0][1].get("User-Agent") != ats.UA["User-Agent"]:
+                    errors += fail(f"--try {path} did not send the crawler's own User-Agent")
+                sig = got[0][1].get("Signature") or ""
+                if (sig and sig[6:30] in said) or "sig1=" in said or "keyid=" in said:
+                    errors += fail(f"--try {path} printed a signature header's value: {said!r}")
+            robots_asks = [h for p, h in seen if p == "/robots.txt"]
+            if not robots_asks:
+                errors += fail("--try never asked robots.txt")
+            elif any(n.lower().startswith("signature") for h in robots_asks for n in h):
+                errors += fail("--try's robots.txt request was signed with the owner's switch off")
+            before = len(seen)
+            code, said = run("/private/x")
+            if code != 1 or any(p == "/private/x" for p, _ in seen[before:]) or "not tried" not in said:
+                errors += fail(f"--try of a path robots.txt refuses was sent, or not said: exit {code}, {said!r}")
+            # afterwards, and on another thread, nothing is signed: --try is one GET, not the switch
+            if bot_auth.signing_on() or getattr(bot_auth._ONE, "on", False):
+                errors += fail("--try left signing on")
+            before = len(seen)
+            requests.get(base + "/after", headers=ats.UA, timeout=10)
+            if any(n.lower().startswith("signature") for p, h in seen[before:] for n in h):
+                errors += fail("a crawler request after --try was signed with the owner's switch off")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            if bot_auth.try_signed(base + "/jobs", k=None) != 2:
+                errors += fail("--try with no key did not refuse (exit 2)")
+    finally:
+        bot_auth.use_key(keep)
+        robots._rules = keep_rules
+        robots._CACHE.pop(base, None)
+        srv.shutdown()
+        srv.server_close()
+    return errors
+
+
 def check_the_crawler_page_says_which_requests_are_signed() -> int:
-    """/crawler tells a site operator the truth: the crawler's plain HTTP
-    requests are signed, the headless browser's are not (render_fetch,
-    render_floor, discover_js, find_site_boards and page_reader send the same
-    govtech-dock User-Agent from Playwright, which bot_auth's hook never sees).
-    So it never tells an operator that an unsigned govtech-dock request may
-    not be ours: one who believed it would block our own browser reads."""
+    """/crawler tells a site operator the truth. While the owner's switch is
+    off (bot_auth.CLOUDFLARE_VERIFIED "", 2026-12-23: "Pause signing until
+    verified"): signing is set up and the key directory published, but no
+    request is signed until Cloudflare has verified the key, and an unsigned
+    request with this User-Agent is ours - never that the plain HTTP requests
+    are signed. Once he turns it on, the page must say the plain HTTP requests
+    are signed (and no longer that they wait for Cloudflare). Either way the
+    headless browser's are not (render_fetch, render_floor, discover_js,
+    find_site_boards and page_reader send the same govtech-dock User-Agent
+    from Playwright, which bot_auth's hook never sees), so it never tells an
+    operator that an unsigned govtech-dock request may not be ours: one who
+    believed it would block our own reads."""
+    import bot_auth
     errors = 0
     page = (ROOT / "functions" / "crawler.js").read_text()
     flat = re.sub(r"\s+", " ", page)
     if re.search(r"may not be ours|is not ours|not from us|an impostor", flat, re.I):
         errors += fail("/crawler says an unsigned govtech-dock request may not be ours, but the headless "
                        "browser's requests are unsigned and ours")
-    if "plain HTTP requests are signed" not in flat:
-        errors += fail("/crawler does not say it is the plain HTTP requests that are signed")
+    paused = ("requests are not signed until Cloudflare has verified the key" in flat
+              and "an unsigned request with this User-Agent is ours" in flat)
+    if not bot_auth.signing_on():
+        if not paused or "plain HTTP requests are signed" in flat or "key directory" not in flat:
+            errors += fail("/crawler does not say signing is set up (the key directory) but requests are not "
+                           "signed until Cloudflare has verified the key, and an unsigned request with this "
+                           "User-Agent is ours - the owner's switch, bot_auth.CLOUDFLARE_VERIFIED, is off")
+    elif paused or "plain HTTP requests are signed" not in flat:
+        errors += fail("the owner's switch is on (bot_auth.CLOUDFLARE_VERIFIED) but /crawler does not say the "
+                       "plain HTTP requests are signed: re-word \"How to recognise it\"")
     if "headless browser" not in flat or "are not signed yet" not in flat or "can still be ours" not in flat:
         errors += fail("/crawler does not say the headless browser's requests are not signed and are still ours")
     # and the browser really is unsigned, with our User-Agent: if that changes, so must the page
@@ -131213,6 +131449,8 @@ def main() -> int:
     errors += check_a_signing_failure_costs_no_request_and_leaks_nothing()
     errors += check_the_self_test_never_signs_with_a_key_on_disk()
     errors += check_the_crawler_page_says_which_requests_are_signed()
+    errors += check_signing_waits_for_the_owners_cloudflare_switch()
+    errors += check_bot_auth_try_sends_one_signed_get_whatever_the_switch()
     errors += check_a_floor_is_read_before_it_is_filed()
     errors += check_the_card_door_lands_only_what_it_saw()
     errors += check_a_date_read_is_confirmed_against_its_own_page()

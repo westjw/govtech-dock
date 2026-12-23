@@ -8,6 +8,11 @@
  * the public repository's issues.
  *
  * UA below must be scripts/ats.py's UA exactly (selftest checks).
+ *
+ * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
+ * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
+ * page must say so; when the owner turns it on, re-word "How to recognise it"
+ * (check_the_crawler_page_says_which_requests_are_signed pins both).
  */
 import { NAME, SITE, DOMAIN } from "./_brand.js";
 import { THEME_CSS, esc, themeOf } from "./_card.js";
@@ -82,13 +87,14 @@ says no is left alone.</li>
 <h2>How to recognise it</h2>
 <p>Its User-Agent is exactly:</p>
 <pre>${esc(UA)}</pre>
-<p>Its plain HTTP requests are signed with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
-(HTTP Message Signatures, RFC 9421): each carries <code>Signature-Agent: "${esc(SITE)}"</code>,
-<code>Signature-Input</code> and <code>Signature</code> headers made with an Ed25519 key whose public half is
-published in our <a href="${DIRECTORY}">key directory</a>.</p>
+<p>Signing with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
+(HTTP Message Signatures, RFC 9421) is set up: the Ed25519 key's public half is published in our
+<a href="${DIRECTORY}">key directory</a>, and a signed request carries <code>Signature-Agent: "${esc(SITE)}"</code>,
+<code>Signature-Input</code> and <code>Signature</code> headers. But requests are not signed until
+Cloudflare has verified the key. Until then an unsigned request with this User-Agent is ours.</p>
 <p>Some pages only show their jobs once their JavaScript runs, and the crawler reads those in a
-headless browser. Those browser requests carry the same <code>${TOKEN}</code> User-Agent but
-are not signed yet, so an unsigned request with this User-Agent can still be ours.</p>
+headless browser. Those browser requests carry the same <code>${TOKEN}</code> User-Agent and
+are not signed yet either, so an unsigned request with this User-Agent can still be ours.</p>
 
 <h2>How to opt out</h2>
 <p>Add this to your site's <code>robots.txt</code> and the crawler will stop reading it:</p>

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""WEB BOT AUTH: every crawler request says, with a signature, that it is us
-(owner, 2026-12-19: "set up the Cloudflare verified bot for Gusto").
+"""WEB BOT AUTH: a crawler request can say, with a signature, that it is us
+(owner, 2026-12-19: "set up the Cloudflare verified bot for Gusto"). PAUSED
+since 2026-12-23 until Cloudflare verifies the key: CLOUDFLARE_VERIFIED, below.
 
 Some sites answer our crawler with Cloudflare's challenge (Gusto's boards, a
 403 with cf-mitigated: challenge). Cloudflare lets a site wave through bots it
@@ -50,6 +51,28 @@ watchdog raises it every night (an issue assigned to the owner) and a self-test
 run by a person or by selftest.yml fails; a crawling workflow's pre-flight
 self-test only notes it, so a deadline weeks away never stops a crawl. A
 directory that has expired, or does not verify, fails every self-test.
+
+SIGNING IS PAUSED UNTIL CLOUDFLARE VERIFIES THE KEY (owner, 2026-12-23:
+"Pause signing until verified (Recommended)" - "Add an on/off switch and leave
+signing off until Cloudflare approves the form. The crawler still names itself
+on every request, as it did for months before 20 Dec."). Measured 2026-12-23
+from the owner's Mac: Workday's job sites (*.myworkdayjobs.com, behind
+Cloudflare) answered every SIGNED request with Cloudflare's challenge (HTTP 429,
+cf-mitigated: challenge) - a bot claiming an identity Cloudflare cannot yet
+check - while the SAME request UNSIGNED, same User-Agent, same machine, same
+minute, read fine (Badger Meter 27 roles, Mitel 44). From the first signed run
+(2026-12-20) the Mac's Workday job read only the tenants not behind Cloudflare.
+So CLOUDFLARE_VERIFIED below is the owner's switch: "" (today) and nothing is
+signed - should_sign() says no to every request and the crawler sends no
+Signature-Agent, Signature-Input or Signature at all; its User-Agent, robots.txt
+and pacing are unchanged. The key, the key directory (--sign-directory) and the
+directory's expiry watchdog stay as they are: Cloudflare must still be able to
+fetch the directory to verify us. When the owner says Cloudflare approved the
+key, it is set to his dated words (a date and "verified" or "approved"; any
+other value - True, "yes" - leaves signing off and fails the self-test) and
+signing returns exactly as before. Before that, `--try URL` sends ONE signed
+GET whatever the switch says, to test a signed read on purpose (CLAUDE.md, Web
+Bot Auth, has the steps).
 """
 from __future__ import annotations
 
@@ -87,7 +110,13 @@ DIRECTORY_TAG = "http-message-signatures-directory"
 NEVER_SIGN = ("anthropic.com", "resend.com", "github.com", "githubusercontent.com",
               "api.cloudflare.com", "cloudflareaccess.com")
 
+# THE OWNER'S SWITCH (2026-12-23, "Pause signing until verified"): "" = no
+# request is signed. Set it only to the owner's own dated words that Cloudflare
+# verified the key, e.g. "2027-01-05 owner: Cloudflare approved the form".
+CLOUDFLARE_VERIFIED = ""
+
 _LOCK = threading.Lock()
+_ONE = threading.local()                 # --try: this thread's one signed GET
 _UNSET = object()
 _KEY = _UNSET                            # the loaded key, None (off), or _UNSET (not looked yet)
 _SAID_FAILED = False                     # the signing-failed line, said once a process
@@ -218,7 +247,30 @@ def _never(host: str) -> bool:
     return any(host == h or host.endswith("." + h) for h in NEVER_SIGN)
 
 
-def should_sign(url: str, user_agent) -> bool:
+def switch_problem(value) -> str | None:
+    """What is wrong with a CLOUDFLARE_VERIFIED value (None = nothing): it is
+    "" (off), or a string carrying a date (YYYY-MM-DD) and the word verified or
+    approved - the owner's dated words. True, "yes" or "on" are not."""
+    import re
+    if value == "" and isinstance(value, str):
+        return None
+    if not isinstance(value, str):
+        return f"it is a {type(value).__name__}, not \"\" or the owner's dated words"
+    if not re.search(r"\b20\d\d-[01]\d-[0-3]\d\b", value):
+        return "it carries no date (YYYY-MM-DD)"
+    if not re.search(r"\b(verified|approved)\b", value, re.I):
+        return "it does not say verified or approved"
+    return None
+
+
+def signing_on() -> bool:
+    """The owner's switch: on only for his dated words; "" or anything that is
+    not his dated words is off."""
+    v = CLOUDFLARE_VERIFIED
+    return isinstance(v, str) and v != "" and switch_problem(v) is None
+
+
+def _crawler_request(url: str, user_agent) -> bool:
     """Only the crawler's own requests: its User-Agent, an http(s) address, and
     not an API we call."""
     if isinstance(user_agent, bytes):
@@ -229,6 +281,14 @@ def should_sign(url: str, user_agent) -> bool:
     if parts.scheme.lower() not in ("http", "https") or not parts.hostname:
         return False
     return not _never(parts.hostname)
+
+
+def should_sign(url: str, user_agent) -> bool:
+    """Whether to sign this request: the owner's switch is on (or --try is
+    sending its one signed GET on this thread), and it is the crawler's own."""
+    if not (signing_on() or getattr(_ONE, "on", False)):
+        return False
+    return _crawler_request(url, user_agent)
 
 
 def sign_prepared(request) -> None:
@@ -379,12 +439,78 @@ def expires_soon(d: dict, *, now: float | None = None) -> bool:
     return days_left(d, now=now) < DIRECTORY_WARN_DAYS
 
 
+def status_line(k) -> str:
+    """Whether requests are signed, and why: the owner's switch, then the key."""
+    v = CLOUDFLARE_VERIFIED
+    if not signing_on():
+        why = ("CLOUDFLARE_VERIFIED is \"\": paused until Cloudflare verifies the key (owner, 2026-12-23)"
+               if v == "" and isinstance(v, str) else
+               f"CLOUDFLARE_VERIFIED is not \"\" or the owner's dated words ({switch_problem(v)})")
+        have = (f"key loaded, keyid {keyid(k)}; --try URL still sends one signed GET" if k is not None
+                else "no key")
+        return f"signing OFF: {why}; {have}"
+    if k is None:
+        return f"signing off (no key); CLOUDFLARE_VERIFIED: {v!r}"
+    return f"signing ON, keyid {keyid(k)}; CLOUDFLARE_VERIFIED: {v!r}"
+
+
+def try_signed(url: str, *, k=_UNSET, out=None) -> int:
+    """ONE signed GET of `url`, whatever the switch says: the crawler's own
+    User-Agent, robots.txt asked first as the crawler asks it (that request
+    is signed only if the switch is on), the host's pace kept, no retry and no
+    redirect followed. Prints the status and whether cf-mitigated was set -
+    never the key or a signature header's value. 0 = a 2xx with no
+    cf-mitigated; 1 = anything else; 2 = it could not be tried."""
+    out = sys.stdout if out is None else out
+    k = key() if k is _UNSET else k
+    if k is None:
+        print(f"no key: set {KEY_ENV} or put it at ~/{KEY_FILE}", file=sys.stderr)
+        return 2
+    import requests
+    import ats                                            # the User-Agent, the pace; installs the hook
+    import robots
+    ua = ats.UA["User-Agent"]
+    if not _crawler_request(url, ua):
+        print(f"not a page the crawler signs (http(s), not an API): {url}", file=sys.stderr)
+        return 2
+    v = robots.verdict(url)
+    if not v.ok:
+        print(f"not tried: {v.why}", file=out)
+        return 1
+    try:
+        ats._host_gate(url)                               # the host's pace, as the crawler keeps it
+    except Exception as exc:                              # noqa: BLE001 - a gate that says not now
+        print(f"not tried: the crawler's gate held it ({type(exc).__name__})", file=out)
+        return 1
+    _ONE.on = True
+    try:
+        r = requests.get(url, headers=dict(ats.UA), timeout=ats.TIMEOUT, allow_redirects=False, stream=True)
+    except requests.RequestException as exc:
+        print(f"no answer: {type(exc).__name__}", file=out)
+        return 1
+    finally:
+        _ONE.on = False
+    try:
+        signed = all(n in r.request.headers for n in HEADERS)
+        mitigated = r.headers.get("cf-mitigated")
+    finally:
+        r.close()
+    where = " (a redirect, not followed)" if 300 <= r.status_code < 400 else ""
+    print(f"HTTP {r.status_code}{where}; cf-mitigated: {mitigated if mitigated else 'not set'}; "
+          f"sent signed: {'yes' if signed else 'NO (signing failed)'}", file=out)
+    return 0 if signed and 200 <= r.status_code < 300 and not mitigated else 1
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--sign-directory", action="store_true",
                     help=f"sign the key directory for a year and write {DIRECTORY_FILE.relative_to(ROOT)}")
-    ap.add_argument("--status", action="store_true", help="say whether signing is on, and the key's id")
+    ap.add_argument("--status", action="store_true",
+                    help="say whether signing is on and why (the owner's switch), and the key's id")
+    ap.add_argument("--try", dest="try_url", metavar="URL",
+                    help="send ONE signed GET of URL whatever the switch says (robots.txt asked first, no "
+                         "retry, no redirect followed); print its status and whether cf-mitigated was set")
     a = ap.parse_args(argv)
     if _crypto() is None:
         print("the cryptography package is not installed (pip install -r requirements.txt)", file=sys.stderr)
@@ -403,7 +529,9 @@ def main(argv=None) -> int:
         print(f"wrote {DIRECTORY_FILE.relative_to(ROOT)}: keyid {d['keyid']}, good until "
               f"{dt.datetime.fromtimestamp(d['expires'], dt.timezone.utc):%Y-%m-%d}")
         return 0
-    print(f"signing {'ON, keyid ' + keyid(k) if k is not None else 'off (no key)'}")
+    if a.try_url:
+        return try_signed(a.try_url, k=k)
+    print(status_line(k))
     return 0
 
 
