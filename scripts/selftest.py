@@ -20767,7 +20767,10 @@ def check_conference_counts_reach_both_events() -> int:
                        "shows matches neither")
     # and the builder must SHIP the list for the filter to have anything to read
     bb = (ROOT / "scripts" / "build_board.py").read_text()
-    if '"conferences": _event_tags(c.get("source"), ctx.get("issued_tags")),' not in bb:
+    # the list it ships is shown_tags': the catalogue's vocabulary, then the tags that
+    # trace to a floor on file (owner, 2026-12-23; check_a_tag_shows_only_where_a_floor_lists_it)
+    if '"conferences": shown_tags(c, ctx),' not in bb \
+            or 'tags = _event_tags(c.get("source"), ctx.get("issued_tags"))' not in bb:
         errors += fail("build_board no longer ships `conferences` on an org, read "
                        "against the catalogue's vocabulary. The filter reads a field "
                        "that is not there and every multi-event company falls out")
@@ -120579,6 +120582,237 @@ def _cs_box_board() -> dict:
                                                "Someday Expo 2100", "Rolled Expo 2099"]}]}
 
 
+def _trace_fixture(tmp: pathlib.Path) -> tuple[list, list]:
+    """A sandbox of floors for check_a_tag_shows_only_where_a_floor_lists_it: (catalogue,
+    companies). Alpha 2099 has a staged floor, a reader's verdicts and one line linked to
+    another site; Beta 2099 a hand-staged floor; Out 2099 a floor and `sled: false`;
+    Ghost 2099 no floor at all."""
+    (tmp / "conference_intake" / "staged").mkdir(parents=True)
+    (tmp / "conference_intake" / "reads").mkdir(parents=True)
+    (tmp / "exhibitors_Alpha_2099.json").write_text(json.dumps({
+        "event_tag": "Alpha 2099", "found": True, "exhibitors": [
+            {"name": "Traced Co, Inc."}, {"name": "IamResponding by Rapidbeacon"},
+            {"name": "Forerunnerx Industries"}, {"name": "Honeywell; Splitco Systems; Fiplex"},
+            {"name": "Linkedco Analytics", "website": "https://another.example"},
+            {"name": "Webby Line", "website": "https://www.webco.example/expo"}]}))
+    (tmp / "conference_intake" / "reads" / "Alpha_2099.json").write_text(json.dumps([
+        {"file": "exhibitors_Alpha_2099.json", "name": "Read Co", "verdict": "supplier", "why": "x", "by": "agent:r", "on": "2099-01-01"},
+        {"file": "exhibitors_Alpha_2099.json", "name": "Menu Co", "verdict": "not_a_company", "why": "x", "by": "agent:r", "on": "2099-01-01"}]))
+    (tmp / "conference_intake" / "staged" / "beta.json").write_text(json.dumps({
+        "conference": "Beta 2099", "exhibitors": [{"name": "Staged Co"}]}))
+    (tmp / "exhibitors_Out_2099.json").write_text(json.dumps({
+        "event_tag": "Out 2099", "found": True, "exhibitors": [{"name": "Traced Co"}]}))
+    cat = [{"event_tag": "Alpha 2099", "conference": "Alpha", "dates": "May 4-6, 2099"},
+           {"event_tag": "Beta 2099", "conference": "Beta", "dates": "June 4-6, 2099"},
+           {"event_tag": "Ghost 2099", "conference": "Ghost", "dates": "July 4-6, 2099"},
+           {"event_tag": "Out 2099", "conference": "Out", "dates": "August 4-6, 2099", "sled": False}]
+    companies = [
+        {"id": "traced-co", "name": "Traced Co", "website": "https://traced.example",
+         "source": "conference sweep: Alpha 2099; Ghost 2099; Out 2099",
+         "description": "Permits - exhibited at Alpha 2099, Ghost 2099, Out 2099"},
+        {"id": "read-co", "name": "Read Co", "source": "Alpha 2099", "description": "Fleet - exhibited at Alpha 2099"},
+        {"id": "menu-co", "name": "Menu Co", "source": "Alpha 2099", "description": "Menus - exhibited at Alpha 2099"},
+        {"id": "rapidbeacon", "name": "Rapidbeacon", "source": "Alpha 2099"},
+        {"id": "forerunnerx", "name": "Forerunnerx", "source": "Alpha 2099"},
+        {"id": "splitco", "name": "Splitco Systems", "source": "Alpha 2099"},
+        {"id": "linkedco", "name": "Linkedco", "website": "https://linkedco.example", "source": "Alpha 2099"},
+        {"id": "webco", "name": "Webco Platform", "website": "https://webco.example", "source": "Alpha 2099"},
+        {"id": "staged-co", "name": "Staged Co", "source": "Beta 2099; Ghost 2099",
+         "description": "Records - exhibited at Beta 2099, Ghost 2099"},
+        {"id": "ghost-co", "name": "Ghost Co", "source": "Ghost 2099", "description": "Ghosts - exhibited at Ghost 2099"}]
+    return cat, companies
+
+
+# what a correct rule shows on each fixture company (check_a_tag_shows_only_where_a_floor_lists_it)
+_TRACE_WANT = {"traced-co": ["Alpha 2099"], "read-co": ["Alpha 2099"], "menu-co": [],
+               "rapidbeacon": ["Alpha 2099"], "forerunnerx": [], "splitco": ["Alpha 2099"],
+               "linkedco": [], "webco": ["Alpha 2099"], "staged-co": ["Beta 2099"], "ghost-co": []}
+
+
+def _trace_rule_problems(tmp: pathlib.Path) -> list:
+    """Everything wrong with the hold rule on the fixture, through the code as it is."""
+    import build_board
+    import build_site as bs
+    import conference_trace as ct
+    out = []
+    cat, companies = _trace_fixture(tmp)
+    before = json.loads(json.dumps(companies))
+    floors = ct.floors_on_file(tmp)
+    ctx = {"issued_tags": build_board.issued_tags(cat), "floors": floors, "out_of_scope": ct.out_of_scope(cat)}
+    shown = {c["id"]: build_board.shown_tags(c, ctx) for c in companies}
+    for cid, want in _TRACE_WANT.items():
+        if shown.get(cid) != want:
+            out.append(f"{cid} shows {shown.get(cid)}, not {want}")
+    # A HELD TAG IS STILL IN THE DATA, and counted
+    if companies != before:
+        out.append("drawing the tags changed a company record")
+    rep = ct.report(companies, cat, floors)
+    want_held = {"Ghost 2099": 3, "Alpha 2099": 3, "Out 2099": 1}
+    got_held = {r["tag"]: r["count"] for r in rep["by_tag"]}
+    if got_held != want_held or rep["held"] != 7 or rep["tag_instances"] != 13:
+        out.append(f"the report holds {got_held} of {rep['tag_instances']} tags, not {want_held} of 13")
+    if rep["box_empties_ids"] != ["forerunnerx", "ghost-co", "linkedco", "menu-co"]:
+        out.append(f"the companies whose box empties are {rep['box_empties_ids']}")
+    if {r["tag"]: r["why"] for r in rep["by_tag"]} != {"Ghost 2099": "no_floor", "Alpha 2099": "not_on_floor",
+                                                       "Out 2099": "out_of_scope"}:
+        out.append(f"the reasons are {[(r['tag'], r['why']) for r in rep['by_tag']]}")
+    # THE BOX, THE CARD, THE STORY AND THE TAB AGREE
+    orgs = [{"id": c["id"], "name": c["name"], "conferences": shown[c["id"]], "open_roles": 0} for c in companies]
+    rows = build_board.conference_rows(cat, orgs, companies, floors)
+    counts = {r["tag"]: r["companies"] for r in rows}
+    for tag in ("Alpha 2099", "Beta 2099", "Ghost 2099"):
+        n = sum(tag in o["conferences"] for o in orgs)
+        if counts.get(tag) != n:
+            out.append(f"the tab counts {counts.get(tag)} at {tag}; {n} company pages show it")
+    if "Out 2099" in counts:
+        out.append("an event ruled out of scope reached the tab")
+    board = {"conferences": rows, "generated": "2099-01-01"}
+    for o in orgs:
+        box = bs.co_conferences(o, board)
+        links = sorted(re.findall(r'href="/e/([^"]+)\.html"', box))
+        if links != sorted(bs._slugify(t) for t in o["conferences"]):
+            out.append(f"{o['id']}'s box links {links}, its record shows {o['conferences']}")
+    for c in companies:
+        d = build_board._shown_description(c, ctx) or ""
+        m = re.search(r"exhibited at ([^;.\n]+)", d)
+        said = [e.strip() for e in m.group(1).split(",")] if m else []
+        if said != shown[c["id"]] and c.get("description"):
+            out.append(f"{c['id']}'s description says exhibited at {said}; its box shows {shown[c['id']]}")
+    if build_board._shown_description(companies[-1], ctx) != "Ghosts":
+        out.append(f"a description whose every tag is held keeps a tail: {build_board._shown_description(companies[-1], ctx)!r}")
+    return out
+
+
+def check_a_tag_shows_only_where_a_floor_lists_it() -> int:
+    """A conference tag shows on a company only where a floor on file lists it.
+
+    The owner, 2026-12-23: "Hold the untraceable tags until each one is traced to an
+    exhibitor list". About 640 of the 2,993 tags on companies came from no floor the repo
+    keeps (IACP 2026, ICMA 2025, NSA 2026, AAAE 2026, tagged 2026-08-18 before the floor
+    door) or from a floor that does not list the company (NACo 2026 after its reader
+    dropped 68 menu names, NIGP, ICMA 2026, APTA). conference_trace says which trace;
+    build_board ships only those (`conferences`, the Conferences tab's counts, and the
+    "exhibited at" tail of a description), so the box, the card's count, the story and
+    the tab cannot disagree. On a fixture of floors: a name, a floor line naming several,
+    a reader's verdict, a hand-staged floor, the company's own website and "X by <the
+    company>" trace; a reader's not_a_company, another organisation's name
+    ("Forerunnerx Industries"), a line the floor links to another site, a tag with no
+    floor and an event ruled out of scope do not. A held tag stays in the record and is
+    counted. Then four mutants, each of which must be caught: a trace that says yes to
+    everything, shown_tags shipping every tag, the tab counting held tags, and the
+    description keeping its whole tail. And build_board reads tags through the rule in
+    all three places it ships them."""
+    import build_board
+    import conference_trace as ct
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-trace-"))
+    keep = (ct.traces, build_board.shown_tags, ct.held_why, ct.shown_description)
+    try:
+        for p in _trace_rule_problems(tmp):
+            errors += fail(f"the tag hold rule: {p}")
+        mutants = [
+            ("a trace that says yes to everything", lambda: setattr(ct, "traces", lambda c, t, f: "name")),
+            ("shown_tags shipping every tag", lambda: setattr(
+                build_board, "shown_tags", lambda c, ctx: build_board._event_tags(c.get("source"), ctx.get("issued_tags")))),
+            ("the tab counting held tags", lambda: setattr(ct, "held_why", lambda c, t, f, o: None)),
+            ("the description keeping its whole tail", lambda: setattr(ct, "shown_description", lambda d, c, f, o: d)),
+        ]
+        for label, apply in mutants:
+            shutil.rmtree(tmp, ignore_errors=True)
+            tmp.mkdir()
+            apply()
+            try:
+                caught = _trace_rule_problems(tmp)
+            except Exception as exc:                                    # noqa: BLE001
+                caught = [f"raised {type(exc).__name__}"]
+            finally:
+                ct.traces, build_board.shown_tags, ct.held_why, ct.shown_description = keep
+            if not caught:
+                errors += fail(f"the tag hold check did not catch {label}")
+        # the builder ships through the rule, in each of its three places
+        bb = (ROOT / "scripts" / "build_board.py").read_text()
+        for line in ('"conferences": shown_tags(c, ctx),', '"description": _shown_description(c, ctx),',
+                     "if conference_trace.held_why(c, tag, floors, oos):",
+                     '"floors": conference_trace.floors_on_file(),'):
+            if line not in bb:
+                errors += fail(f"build_board no longer reads tags through the hold rule: {line!r} is gone")
+    finally:
+        ct.traces, build_board.shown_tags, ct.held_why, ct.shown_description = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_rolled_rows_city_is_its_own_editions_or_none() -> int:
+    """`city_for`: the city of the edition on file, set off the organiser's page or cleared.
+
+    The 12-23 review: rows whose dates rolled to the 2027 edition before the door took a
+    new edition's city kept the 2026 edition's (5 of 5 readable samples wrong; IMLA's
+    October 2027 sat in Salt Lake City, its page says Denver). apply_conference_reads
+    takes a read whose `city_for` is the dates on file: its city replaces the one on
+    file with the page it was read off, and a read with no city clears it with a note.
+    Refused and counted: a city_for for other dates, no source, a clear the second reader
+    did not confirm under --require-check, a city not "City, ST" under --unattended (which
+    never turns into a clear). A held row and a new edition's rule are untouched."""
+    import apply_conference_reads as acr
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-cityfor-"))
+    saved = acr.DATA
+    try:
+        acr.DATA = tmp
+        base = {"dates_confidence": "high", "dates_source": "https://o.test/d", "url": "https://o.test/"}
+        rows = [{**base, "event_tag": "Set 2098", "conference": "Set", "dates": "May 1-3, 2099", "city": "Old, OR"},
+                {**base, "event_tag": "Clear 2098", "conference": "Clear", "dates": "May 1-3, 2099", "city": "Old, OR"},
+                {**base, "event_tag": "Other 2098", "conference": "Other", "dates": "May 1-3, 2099", "city": "Old, OR"},
+                {**base, "event_tag": "Held 2098", "conference": "Held", "dates": "May 1-3, 2099", "city": "Old, OR",
+                 "dates_note": "Held for owner: a sibling event"},
+                {**base, "event_tag": "Form 2098", "conference": "Form", "dates": "May 1-3, 2099", "city": "Old, OR"},
+                {**base, "event_tag": "Nosrc 2098", "conference": "Nosrc", "dates": "May 1-3, 2099", "city": "Old, OR",
+                 "dates_source": None}]
+        reads = [{"tag": "Set 2098", "city_for": "May 1-3, 2099", "city": "Denver, CO", "city_source": "https://o.test/c"},
+                 {"tag": "Clear 2098", "city_for": "May 1-3, 2099", "city_source": "https://o.test/c"},
+                 {"tag": "Other 2098", "city_for": "May 2-4, 2098", "city": "Denver, CO", "city_source": "https://o.test/c"},
+                 {"tag": "Held 2098", "city_for": "May 1-3, 2099", "city": "Denver, CO", "city_source": "https://o.test/c"},
+                 {"tag": "Form 2098", "city_for": "May 1-3, 2099", "city": "Denver, Colorado, a fine city",
+                  "city_source": "https://o.test/c"},
+                 {"tag": "Nosrc 2098", "city_for": "May 1-3, 2099", "city": "Denver, CO"}]
+
+        def run(extra=()):
+            (tmp / "conferences.json").write_text(json.dumps({"conferences": rows}))
+            (tmp / "reads.json").write_text(json.dumps(reads))
+            argv = sys.argv
+            sys.argv = ["apply_conference_reads.py", "--in", str(tmp / "reads.json"), "--write",
+                        "--report", str(tmp / "rep.json"), "--today", "2099-01-01", *extra]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    acr.main()
+            finally:
+                sys.argv = argv
+            got = {c["event_tag"]: c for c in json.loads((tmp / "conferences.json").read_text())["conferences"]}
+            return got, json.loads((tmp / "rep.json").read_text())
+        got, rep = run()
+        s, c, o, h, f, n = (got[t] for t in ("Set 2098", "Clear 2098", "Other 2098", "Held 2098", "Form 2098", "Nosrc 2098"))
+        if s.get("city") != "Denver, CO" or s.get("city_source") != "https://o.test/c" or s.get("dates") != "May 1-3, 2099":
+            errors += fail(f"a city the page states for the edition on file did not land: {s.get('city')!r}")
+        if c.get("city") is not None or "does not state" not in (c.get("city_note") or ""):
+            errors += fail(f"a page that states no city left the last edition's: {c.get('city')!r}")
+        if o.get("city") != "Old, OR" or h.get("city") != "Old, OR" or n.get("city") != "Old, OR":
+            errors += fail("a city for other dates, on a held row, or with no source moved the row")
+        if f.get("city") != "Denver, Colorado, a fine city":
+            errors += fail("a hand read's city in another form was refused (only --unattended asks the form)")
+        why = sorted(r["why"] for r in rep["refusals"])
+        if why != ["city_for_other_edition", "held_for_owner", "no_source"]:
+            errors += fail(f"the door's refusals were {why}")
+        got, rep = run(("--unattended",))
+        if got["Form 2098"].get("city") != "Old, OR":
+            errors += fail("under --unattended a refused city turned into a clear, or landed")
+        got, rep = run(("--require-check",))
+        if got["Clear 2098"].get("city") != "Old, OR" or got["Set 2098"].get("city") != "Old, OR":
+            errors += fail("under --require-check a city or a clear landed with no second reader")
+    finally:
+        acr.DATA = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
 def check_the_conferences_box_check_fails_a_missing_or_misplaced_event() -> int:
     """`show_conferences_box.py --expect FILE`: every event a run tagged, in its
     company's Conferences box, under the group its dates say - or exit 1.
@@ -131948,6 +132182,8 @@ def main() -> int:
     errors += check_the_scrub_due_check_reads_the_tree_not_git()
     errors += check_the_scrub_keeps_companies_json_in_mains_format()
     errors += check_the_conferences_box_check_fails_a_missing_or_misplaced_event()
+    errors += check_a_tag_shows_only_where_a_floor_lists_it()
+    errors += check_a_rolled_rows_city_is_its_own_editions_or_none()
     errors += check_the_desk_publisher_pauses_for_every_data_workflow()
     errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()
     errors += check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted()

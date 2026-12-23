@@ -22,6 +22,12 @@ the box, or from the company's board record, or from the catalogue, exits 1
 and the workflow commits nothing the run landed. A company not on the board
 yet (one the crawl has not drawn) is said, not failed: it has no page to
 carry a box.
+
+A TAG HELD UNTIL A FLOOR LISTS IT (owner, 2026-12-23) is said, not failed: the
+board shows a tag only where a floor on file lists the company
+(conference_trace), and a held tag is rightly in no box. Held is asked of
+conference_trace against companies.json and the floors on file, never read
+off the board, so a box that loses a traced tag still fails.
 """
 from __future__ import annotations
 
@@ -35,6 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as bs                                         # noqa: E402
+import conference_trace                                         # noqa: E402
 
 GROUPS = ("On now", "Going to", "Date not announced", "Went to")
 
@@ -89,6 +96,24 @@ def box_groups(o: dict, board: dict) -> dict:
     return out
 
 
+def _held_asker():
+    """held_why(company id, tag): why conference_trace holds that tag on that company
+    (a key of conference_trace.WHY), or None when it shows or the company is not on file."""
+    def read(name, default):
+        try:
+            return json.loads((DATA / name).read_text())
+        except (OSError, ValueError):
+            return default
+    by_id = {c.get("id"): c for c in read("companies.json", []) if isinstance(c, dict)}
+    cat = (read("conferences.json", {}) or {}).get("conferences") or []
+    floors, oos = conference_trace.floors_on_file(DATA), conference_trace.out_of_scope(cat)
+
+    def held_why(cid: str, tag: str):
+        c = by_id.get(cid)
+        return conference_trace.held_why(c, tag, floors, oos) if c else None
+    return held_why
+
+
 def expect(path: str) -> int:
     """Every event in `path` in its company's box, in the right group. 0 or 1."""
     try:
@@ -102,7 +127,8 @@ def expect(path: str) -> int:
         return 1
     board = json.loads((DATA / "board.json").read_text())
     orgs = {o.get("id"): o for o in board.get("organizations") or []}
-    bad = ok = 0
+    held_why = _held_asker()
+    bad = ok = held = 0
     for r in rows:
         cid, tag = str(r["id"]), str(r["event"])
         o = orgs.get(cid)
@@ -113,6 +139,12 @@ def expect(path: str) -> int:
         if group is None:
             print(f"FAIL {cid}: {tag} was tagged this run and the board's catalogue does not carry it")
             bad += 1
+            continue
+        why = held_why(cid, tag)
+        if why and tag not in (o.get("conferences") or []):
+            print(f"  HELD {cid}: {tag} - {conference_trace.WHY.get(why, why)}; held until a floor "
+                  f"on file lists it: noted, not failed")
+            held += 1
             continue
         if tag not in (o.get("conferences") or []):
             print(f"FAIL {cid}: {tag} was tagged this run and is not on its board record")
@@ -128,7 +160,8 @@ def expect(path: str) -> int:
             continue
         ok += 1
     print(f"Conferences box: {ok} tagged event(s) in the right group"
-          + (f", {bad} NOT" if bad else "") + f" (of {len(rows)} tagged this run)")
+          + (f", {bad} NOT" if bad else "") + (f", {held} held for tracing" if held else "")
+          + f" (of {len(rows)} tagged this run)")
     return 1 if bad else 0
 
 

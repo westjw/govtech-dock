@@ -54,6 +54,7 @@ import tags           # noqa: E402
 import group_names    # noqa: E402
 import hq_employers   # noqa: E402
 import manual         # noqa: E402  (a hand capture's re-check: RECHECK_DAYS, recheck_due)
+import conference_trace  # noqa: E402
 from conference_sectors import CROSSWALK as CONF_SECTORS  # noqa: E402
 
 # READ ONCE, not per company. 2,044 records would otherwise re-parse
@@ -1221,6 +1222,24 @@ def _event_tags(source: str | None, issued: set | None = None) -> list:
     return out
 
 
+def shown_tags(c: dict, ctx: dict) -> list:
+    """The company's conference tags that SHOW: issued by the catalogue
+    (_event_tags) and traced to a floor on file that lists the company
+    (conference_trace.traces), the event not ruled out of scope. A tag that
+    does not trace is HELD: it stays in companies.json, counted and listed by
+    `python3 scripts/conference_trace.py`, and shows the day a floor that lists
+    the company is staged (owner, 2026-12-23). A ctx with no floors (a caller
+    that never built one) shows nothing it cannot trace."""
+    tags = _event_tags(c.get("source"), ctx.get("issued_tags"))
+    return conference_trace.split(c, tags, ctx.get("floors") or {}, ctx.get("out_of_scope") or set())[0]
+
+
+def _shown_description(c: dict, ctx: dict):
+    """The record's description with its "exhibited at" list cut to the tags that show."""
+    return conference_trace.shown_description(c.get("description"), c, ctx.get("floors") or {},
+                                              ctx.get("out_of_scope") or set())
+
+
 def issued_tags(cat: list) -> set:
     """Every tag the catalogue ever issued: current event_tag and prior_tags."""
     out = set()
@@ -1514,7 +1533,7 @@ def load_conference_facts() -> dict:
     return out
 
 
-def conference_rows(cat: list, orgs: list, companies: list) -> list:
+def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None = None) -> list:
     """The Conferences tab's rows, derived from the catalogue and the map.
 
     LIFTED OUT OF main() SO THERE IS STILL ONLY ONE WRITER. These rows depend
@@ -1533,6 +1552,12 @@ def conference_rows(cat: list, orgs: list, companies: list) -> list:
     facts = load_conference_facts()
     if cat:
         issued = issued_tags(cat)
+        # A COMPANY COUNTS AT A CONFERENCE ONLY WHERE ITS TAG TRACES to a floor
+        # on file (owner, 2026-12-23), the rule shown_tags gives its page, so the
+        # tab's count and the company's box cannot disagree. `floors` None reads
+        # the floors on file.
+        floors = conference_trace.floors_on_file() if floors is None else floors
+        oos = conference_trace.out_of_scope(cat)
         open_by_co = {o["id"]: o.get("open_roles", 0) for o in orgs}
         by_tag = collections.defaultdict(list)
         for c in companies:
@@ -1549,6 +1574,8 @@ def conference_rows(cat: list, orgs: list, companies: list) -> list:
             # they exhibited at, and the Conferences tab understated itself
             # by that much while looking precise.
             for tag in _event_tags(src, issued):
+                if conference_trace.held_why(c, tag, floors, oos):
+                    continue                    # held until a floor on file lists it
                 by_tag[tag].append(c["id"])
         for row in cat:
             tag = (row.get("event_tag") or "").strip()
@@ -1755,6 +1782,12 @@ def run_context(companies: list, manual: dict | None) -> dict:
             # the catalogue's tag vocabulary: a source label outside it is
             # provenance, never an event on the company's page (_event_tags)
             "issued_tags": issued_tags(load_catalogue()),
+            # THE FLOORS ON FILE, and the tags of events ruled out of scope: a tag
+            # shows on a company only when a floor the repo keeps lists it (owner,
+            # 2026-12-23: "hold the untraceable tags until each one is traced to an
+            # exhibitor list"). conference_trace says how; nothing is deleted.
+            "floors": conference_trace.floors_on_file(),
+            "out_of_scope": conference_trace.out_of_scope(load_catalogue()),
             "discovery": _read_discovery_log(),
             "checks": (manual or {}).get("checks", {}),
             "hidden_links": hidden_links(),
@@ -1796,7 +1829,10 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
         # in companies.json, or every organization would carry them
         "category": c["category"], "also": placements.also_pairs(c.get("also")),
         "location": c.get("location"),
-        "year_founded": c.get("year_founded"), "description": c.get("description"),
+        "year_founded": c.get("year_founded"),
+        # the "exhibited at" tail names only the tags that show (shown_tags): a
+        # held tag stays in the record, never on the page, the story or a card
+        "description": _shown_description(c, ctx),
         "website": None if c.get("website") in ctx.get("hidden_links", ()) else c.get("website"),
         "board_url": None if board_url(c) in ctx.get("hidden_links", ()) else board_url(c),
         # THEIR OWN LINKEDIN, read off their own careers page by
@@ -1866,8 +1902,11 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
         # nothing. `conferences` is the list; `conference` stays as the
         # first for every reader that expects one, so nothing that reads
         # it breaks while the list is adopted.
-        "conferences": _event_tags(c.get("source"), ctx.get("issued_tags")),
-        "conference": (_event_tags(c.get("source"), ctx.get("issued_tags")) or [None])[0],
+        # ONLY THE TAGS THAT TRACE TO A FLOOR ON FILE (owner, 2026-12-23): the
+        # box, the card's "on N exhibitor lists", the story and the tab all read
+        # this list, so a tag no floor lists is held on every one of them at once.
+        "conferences": shown_tags(c, ctx),
+        "conference": (shown_tags(c, ctx) or [None])[0],
         # Filled in by count_openings() once every posting exists. Counting
         # here counted rows, missed the manual merge below, and rescanned
         # the whole posting list once per company.

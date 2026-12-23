@@ -215,7 +215,8 @@
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 14 company names visible",
    "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "36 name(s) read from the address on file"
+   "floor_check_note": "36 name(s) read from the address on file",
+   "city_source": "https://fall.smartcitiesconnect.org/"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -371,14 +372,15 @@
    "event_tag": "IMLA 2026",
    "url": "https://imla.org/annual-conference/",
    "dates": "October 14-18, 2027",
-   "city": "Salt Lake City, UT",
+   "city": "Denver, CO",
    "next_edition": "2026",
    "dates_source": "https://imla.org/annual-conference/",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "53 name(s) read from the address on file"
+   "floor_check_note": "53 name(s) read from the address on file",
+   "city_source": "https://imla.org/annual-conference/"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -424,14 +426,15 @@
    },
    "url": "https://3cma.org/64/Annual-Conference",
    "dates": "September 8-10, 2027",
-   "city": "Denver, CO",
+   "city": "New Orleans, LA",
    "next_edition": "2026",
    "dates_source": "https://3cma.org/64/Annual-Conference",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "32 name(s) read from the address on file"
+   "floor_check_note": "32 name(s) read from the address on file",
+   "city_source": "https://3cma.org/64/Annual-Conference"
   },
   {
    "block": "Clerk, records, elections, legal",
@@ -510,7 +513,7 @@
    "event_tag": "NAST 2026",
    "url": "https://nast.org/2026annualconference/",
    "dates": "September 19-22, 2027",
-   "city": "Detroit, MI",
+   "city": "Indianapolis, IN",
    "next_edition": "2026",
    "dates_source": "https://nast.org/conference-overview/",
    "dates_confidence": "high",
@@ -520,7 +523,8 @@
    "exhibitor_url_candidate_note": "image: custom HTML; 2026 Annual (Detroit, Sept 27-30) page: 'Conference Sponsors - thank our 2026 Annual Conference sponsors' then 39 logo images only, no names (read 2026-10-16)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://nast.org/sponsorships/ graded menu"
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://nast.org/sponsorships/ graded menu",
+   "city_source": "https://nast.org/conference-overview/"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -764,7 +768,8 @@
    "dates_checked_on": "2026-10-15",
    "floor_checked_on": "2026-12-03",
    "floor_check": "floor_read",
-   "floor_check_note": "15 name(s) read from the address on file"
+   "floor_check_note": "15 name(s) read from the address on file",
+   "city_source": "https://conference.primacentral.org/2027/"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -1145,7 +1150,7 @@
    "event_tag": "StormCon 2026",
    "url": "https://www.stormcon.com/",
    "dates": "August 24-26, 2027",
-   "city": "Minneapolis, MN",
+   "city": "Reno, NV",
    "next_edition": "2026",
    "dates_source": "https://www.stormcon.com/2027",
    "dates_confidence": "high",
@@ -1154,7 +1159,8 @@
    "exhibitor_url_candidate_note": "js-walled: MapYourShow; stormcon.com/2026 '2026 Exhibitor List' links this MYS gallery; it answered but its text is only template placeholders. The /2026/sponsors p (read 2026-10-14)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.stormcon.com/2027/exhibit graded menu; https://scon27.mapyourshow.com/8_0/explore/exhibitor-gallery"
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.stormcon.com/2027/exhibit graded menu; https://scon27.mapyourshow.com/8_0/explore/exhibitor-gallery",
+   "city_source": "https://www.stormcon.com/2027"
   },
   {
    "block": "Public works and infrastructure",
@@ -1195,11 +1201,12 @@
    "event_tag": "WEFTEC 2026",
    "url": "https://www.weftec.org/",
    "dates": "September 25-29, 2027",
-   "city": "New Orleans, LA",
+   "city": "Chicago, IL",
    "next_edition": "2026",
    "dates_source": "https://www.weftec.org/",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "city_source": "https://www.weftec.org/"
   },
   {
    "block": "Public works and infrastructure",
@@ -1216,11 +1223,12 @@
    "event_tag": "SWANA WASTECON 2025",
    "url": "https://swana.org/events/rcon2026",
    "dates": "September 21-24, 2027",
-   "city": "St. Louis, MO",
+   "city": "Portland, OR",
    "next_edition": "2026",
    "dates_source": "https://swana.org/events/rcon/rcon2026",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "city_source": "https://swana.org/events/rcon/rcon2026"
   },
   {
    "block": "Public works and infrastructure",
@@ -1419,7 +1427,7 @@
    "event_tag": "ACI-NA 2026",
    "url": "https://airportscouncil.org/conference/2026-annual-conference-and-exhibition/",
    "dates": "October 4-7, 2027",
-   "city": "Philadelphia, PA",
+   "city": "New Orleans, LA",
    "next_edition": "2026",
    "dates_source": "https://airportscouncil.org/education/conferences/future-aci-na-events/",
    "dates_confidence": "high",
@@ -1429,7 +1437,8 @@
    "discovery_notes": "directory read 2026-10-16: also https://airportscouncil.org/conference/2026-annual-conference-and-exhibition/ - image: custom HTML; The 2026 page's 'Thank you to our Sponsors' block has 44 logo links (Jacobs, HNTB, WSP...) with no text. The goeshow exhibit_map and maps.go (read 2026-10-16)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://airportscouncil.org/education/sponsorship/ reads as the site's own pages; https://s2.goeshow.com/acina/"
+   "floor_check_note": "3 exhibitor-looking link(s) on the event page, none a list of companies today: https://airportscouncil.org/education/sponsorship/ reads as the site's own pages; https://s2.goeshow.com/acina/",
+   "city_source": "https://airportscouncil.org/education/conferences/future-aci-na-events/"
   },
   {
    "block": "Transportation",
@@ -1442,7 +1451,7 @@
    "event_tag": "AAPA 2026",
    "url": "https://www.ports.org",
    "dates": "September 27-29, 2027",
-   "city": "New Orleans, LA",
+   "city": "Orlando, FL",
    "next_edition": "2026",
    "dates_source": "https://www.ports.org/browsebytopic.aspx?ItemNumber=21533&navItemNumber=20810",
    "dates_confidence": "high",
@@ -1452,7 +1461,8 @@
    "discovery_notes": "directory read 2026-10-16: also https://storage.googleapis.com/greg-production-paperclip-attachments/file_uploads/files/000/015/733/original/AC_FloorPlan_091726.png?1789686427 - image: custom HTML; The getregistered Exhibit Hall page ('floor is sold out') links only a PNG floor plan dated 9/17. The sponsors page has 47 logo links and no (read 2026-10-16)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: http://www.ports.org/advocating/content.cfm?itemnumber=&navItemNumber=20805 did not answer; https://aapa.getreg"
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: http://www.ports.org/advocating/content.cfm?itemnumber=&navItemNumber=20805 did not answer; https://aapa.getreg",
+   "city_source": "https://www.ports.org/browsebytopic.aspx?ItemNumber=21533&navItemNumber=20810"
   },
   {
    "block": "Transportation",
@@ -1473,14 +1483,15 @@
    ],
    "url": "https://www.aamva.org/events-education/conferences-meetings/conferences/annual-international-conference-(aic)",
    "dates": "September 28-30, 2027",
-   "city": "Providence, RI",
+   "city": "Omaha, NE",
    "next_edition": "2026",
    "dates_source": "https://www.aamva.org/events-education/conferences-meetings/conferences/conferences/aics/2027-annual-international-conference",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.aamva.org/events-education/marketing-at-aamva-events reads as the site's own pages"
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.aamva.org/events-education/marketing-at-aamva-events reads as the site's own pages",
+   "city_source": "https://www.aamva.org/events-education/conferences-meetings/conferences/conferences/aics/2027-annual-international-conference"
   },
   {
    "block": "Public safety",
@@ -2073,14 +2084,15 @@
    "event_tag": "NASWA 2025",
    "url": "https://www.naswa.org/conferences/save-the-date-naswa-conferences",
    "dates": "September 15-16, 2027",
-   "city": "Milwaukee, WI",
+   "city": "Atlanta, GA",
    "next_edition": "2026",
    "dates_source": "https://www.naswa.org/conferences/save-the-date-naswa-conferences",
    "dates_confidence": "high",
    "dates_checked_on": "2026-10-10",
    "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "41 name(s) read from the address on file"
+   "floor_check_note": "41 name(s) read from the address on file",
+   "city_source": "https://www.naswa.org/conferences/save-the-date-naswa-conferences"
   },
   {
    "block": "Health and human services",
@@ -2222,7 +2234,7 @@
    "event_tag": "NCSHA 2026",
    "url": "https://www.ncsha.org/events/",
    "dates": "September 18-21, 2027",
-   "city": "Detroit, MI",
+   "city": "Austin, TX",
    "next_edition": "2026",
    "dates_source": "https://www.ncsha.org/events/future-events/",
    "dates_confidence": "high",
@@ -2231,7 +2243,8 @@
    "exhibitor_url_candidate_note": "image: Cvent; ncsha.org/event/2026-annual-conference-showplace and cvent.me/q2MY2N both resolve here; Diamond to Bronze sponsor tiers are logos only, 20 l (read 2026-10-14)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.ncsha.org/events/partner-with-us/ reads as the site's own pages"
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://www.ncsha.org/events/partner-with-us/ reads as the site's own pages",
+   "city_source": "https://www.ncsha.org/events/future-events/"
   },
   {
    "block": "Community development",
@@ -2266,7 +2279,7 @@
    "event_tag": "NRPA 2026",
    "url": "https://conference.nrpa.org/",
    "dates": "September 28-30, 2027",
-   "city": "Philadelphia, PA",
+   "city": "Houston, TX",
    "next_edition": "2026",
    "dates_source": "https://conference.nrpa.org/about/",
    "dates_confidence": "high",
@@ -2274,7 +2287,8 @@
    "exhibitor_url_source": "read 2026-10-14, confirmed by a second reader: 539 company names visible",
    "floor_checked_on": "2026-12-15",
    "floor_check": "floor_read",
-   "floor_check_note": "539 name(s) read from the address on file"
+   "floor_check_note": "539 name(s) read from the address on file",
+   "city_source": "https://conference.nrpa.org/about/"
   },
   {
    "block": "Parks, recreation, libraries",
@@ -2537,11 +2551,12 @@
    "event_tag": "NAPT Summit 2026",
    "url": "https://www.napt.org/conference",
    "dates": "October 7-10, 2027",
-   "city": "Louisville, KY",
+   "city": "Myrtle Beach, SC",
    "next_edition": "2026",
    "dates_source": "https://www.napt.org/conference",
    "dates_confidence": "high",
-   "dates_checked_on": "2026-10-10"
+   "dates_checked_on": "2026-10-10",
+   "city_source": "https://www.napt.org/conference"
   },
   {
    "block": "K-12 education",
@@ -2578,13 +2593,15 @@
    "url": "https://www.nasro.org/conference/future-nasro-conferences/",
    "dates_source": "https://nasro.org/2027-national-conference/",
    "dates_confidence": "high",
-   "city": "Nashville, TN",
+   "city": null,
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 8 company names visible",
    "dates": "July 4-9, 2027",
    "dates_checked_on": "2026-10-20",
    "floor_checked_on": "2026-12-16",
    "floor_check": "needs_person",
-   "floor_check_note": "read 2026-12-16: the sponsors page answers 404; the 2026 floor plan (erc.expogenie.io/erc/conf26) asks for a sign-in behind a CAPTCHA, which we do not pass."
+   "floor_check_note": "read 2026-12-16: the sponsors page answers 404; the 2026 floor plan (erc.expogenie.io/erc/conf26) asks for a sign-in behind a CAPTCHA, which we do not pass.",
+   "city_source": "https://nasro.org/2027-national-conference/",
+   "city_note": "read 2026-12-23: the organiser's page does not state where the July 4-9, 2027 edition is held"
   },
   {
    "block": "K-12 education",
@@ -2812,7 +2829,7 @@
    "fetchability": "image",
    "event_tag": "NAMPI 2026",
    "dates": "August 22-25, 2027",
-   "city": "Portland, OR",
+   "city": "Louisville, KY",
    "dates_confidence": "high",
    "dates_source": "https://nampi2026.vfairs.com/",
    "note": "added 2026-08-25 at the owner's request. Run by National Association for Medicaid Program Integrity. These dates are PAST as of the date added - they are the edition being mined for exhibitors, not the next one. The next edition still needs finding.",
@@ -2823,7 +2840,8 @@
    "exhibitor_url_candidate_note": "image: vFairs; vFairs event site's '2026 Sponsors' page prints headings 'NAMPI 2026 Annual Conference Sponsors' but no names; sponsors are logos with 30 'W (read 2026-10-14)",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_found_yet",
-   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://nampi.net/nampi-2023-annual-conference-sponsors graded menu; https://nampi.net/nampi-2021-sponsors read"
+   "floor_check_note": "2 exhibitor-looking link(s) on the event page, none a list of companies today: https://nampi.net/nampi-2023-annual-conference-sponsors graded menu; https://nampi.net/nampi-2021-sponsors read",
+   "city_source": "https://nampi2026.vfairs.com/"
   },
   {
    "block": "Finance, procurement, HR, IT",
@@ -2880,7 +2898,7 @@
    "fetchability": "js-walled",
    "event_tag": "Healthcare IT Connect 2026",
    "dates": "March 29 - April 1, 2027",
-   "city": "New Orleans, LA",
+   "city": "National Harbor, MD",
    "dates_confidence": "high",
    "dates_source": "https://app.healthcareitconnect.com/event/2027-state-hit-connect-summit",
    "note": "added 2026-08-25 at the owner's request. These dates are PAST as of the date added - they are the edition being mined for exhibitors, not the next one. The next edition still needs finding.",
@@ -2891,7 +2909,8 @@
    "exhibitor_url_candidate_note": "js-walled: Swapcard; 'Community Sponsors' link goes to the 2026 Summit event portal's exhibitors page on app.healthcareitconnect.com, a white-labelled Swapcard s (read 2026-10-14)",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
-   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://register.healthcareitconnect.com/2027statehit/registrations/Industry/Vendor/General graded menu"
+   "floor_check_note": "1 exhibitor-looking link(s) on the event page, none a list of companies today: https://register.healthcareitconnect.com/2027statehit/registrations/Industry/Vendor/General graded menu",
+   "city_source": "https://app.healthcareitconnect.com/event/2027-state-hit-connect-summit"
   },
   {
    "block": "Health and human services",
@@ -2903,7 +2922,7 @@
    "fetchability": null,
    "event_tag": "NAMD 2025",
    "dates": "October 21-23, 2026",
-   "city": "National Harbor, MD",
+   "city": null,
    "dates_confidence": "high",
    "dates_source": "https://medicaiddirectors.org/events/",
    "note": "added 2026-08-25 at the owner's request. Run by National Association of Medicaid Directors. Exhibitors on file were mined from the November 19-21, 2025 edition in National Harbor, MD; the dates and city above now describe the NEXT edition, verified 2026-08-25. event_tag still names the mined edition, which is what ties a company to where it was found.",
@@ -2913,7 +2932,9 @@
    "dates_checked_on": "2026-10-15",
    "floor_checked_on": "2026-12-03",
    "floor_check": "not_found_yet",
-   "floor_check_note": "no link to an exhibitor list on https://medicaiddirectors.org/events/"
+   "floor_check_note": "no link to an exhibitor list on https://medicaiddirectors.org/events/",
+   "city_source": "https://medicaiddirectors.org/events/",
+   "city_note": "read 2026-12-23: the organiser's page does not state where the October 21-23, 2026 edition is held"
   },
   {
    "block": "Health and human services",
@@ -2994,7 +3015,7 @@
    "event_tag": "New York Conference of Mayors 2027",
    "url": "http://www.nycom.org",
    "dates": "September 13-17, 2027",
-   "city": "Saratoga Springs, NY",
+   "city": "Verona, NY",
    "dates_source": "https://www.nycom.org/training/conferences-training/fall-training-school",
    "dates_confidence": "high",
    "discovery_notes": "State chapter event promoted from data/state_events.json on 2026-09-02. Organisation name confirmed as 'New York State Conference of Mayors and Municipal Officials' by https://www.nlc.org/membership/state-municipal-leagues/. Directory: 34 names, good (21% carry a corporate marker, 6% name a site section). Event name read from the page as 'Vendor Opportunities - New York Conference of Mayors'. | directory read 2026-10-16: not_found - The Fall Training School Sponsors and Exhibitors page (article 1056) for Sept 13-17, 2027 says only 'Please check back to register as a vendor'. The Fall Traini",
@@ -3006,7 +3027,8 @@
    "dates_checked_on": "2026-10-10",
    "floor_checked_on": "2026-12-15",
    "floor_check": "not_a_floor",
-   "floor_check_note": "a reader ruled this page not a floor; today it reads 33 name(s) graded menu, not a list of companies - the ruling stands"
+   "floor_check_note": "a reader ruled this page not a floor; today it reads 33 name(s) graded menu, not a list of companies - the ruling stands",
+   "city_source": "https://www.nycom.org/training/conferences-training/fall-training-school"
   },
   {
    "block": "Executive / administration",

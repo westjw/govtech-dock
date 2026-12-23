@@ -10077,6 +10077,44 @@ page that highlights what they have gone to and are going to".
   the app's own function through jobcard_harness and the static port on one
   fixture: 8 of 8 breakages caught.
 
+## Held conference tags, and the city of the edition on file (owner, 2026-12-23)
+
+The owner: "The 2027 conference cities and the untraceable tags. Hold the untraceable
+tags until each one is traced to an exhibitor list."
+
+- **A tag shows only where a floor on file lists the company** (`scripts/conference_trace.py`).
+  The floors on file are data/exhibitors_*.json, data/conference_intake/staged/*.json and a
+  reader's verdict in data/conference_intake/reads/ (never not_a_company). Listed means: the
+  name or an also_known_as as intake's `norm` reads it (or with the spaces out; a line naming
+  several is read part by part), the company's own website linked from the floor, a floor
+  line that starts with the whole name and goes on with no organisation word ("Forerunner
+  Industries" is not Forerunner) or ends "by <the company>", or a research candidate filed off
+  that floor with the company's website. A tag of a `sled: false` event (TechConnect) is held
+  whatever its floor says. There is no person's ruling for conference tags in the repo.
+- **build_board reads every tag through it**: `shown_tags` is the org's `conferences` (the
+  Conferences box, the card's "on N exhibitor lists", the desk's on-board counts),
+  `conference_rows` counts only traced tags, and `_shown_description` cuts the "exhibited at"
+  tail of the shipped description to the tags that show (the story's "We first saw them
+  exhibiting at" and the static About read it). One rule, so they cannot disagree.
+- **Nothing is deleted.** A held tag stays in companies.json's `source` and description;
+  `python3 scripts/conference_trace.py` counts them by conference (`--list TAG`, `--json`),
+  and the open problem `conf-tags-held-untraced` carries the pile. The day a floor that lists
+  the company is staged (the scrub's floor recheck, a browser read, a reader) the tag traces
+  and shows on the next redraw. On 2026-12-23: 648 of 2,993 held on 520 companies, 244 whose
+  box empties (IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA
+  2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 11, 43 more across 29 others).
+- **`show_conferences_box --expect`** says a held tag ("HELD ... noted, not failed"), asked of
+  conference_trace against companies.json, never read off the board.
+- **The city of the edition on file** (`apply_conference_reads`, a read's `city_for`): rows
+  whose dates rolled to 2027 before a new edition's city was taken kept the 2026 edition's
+  city. A read whose `city_for` is the row's dates on file sets the city its page states, with
+  `city_source`; a read with no city clears it with a `city_note` (the page does not say where
+  that edition is held). 20 such rows were found by walking the file's history (the city last
+  changed while the dates named another year); 2026-12-23: 16 corrected, 2 confirmed, 2
+  cleared (NASRO 2026, NAMD 2025).
+- Checks: `check_a_tag_shows_only_where_a_floor_lists_it` (four mutants) and
+  `check_a_rolled_rows_city_is_its_own_editions_or_none`.
+
 ## Wave 0 of the 2026-10-28 review: what Sunday's scrub would have broken
 
 Owner, 2026-10-28: "go, start wave 0", after a 72-finding system review (63

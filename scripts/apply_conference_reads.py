@@ -64,6 +64,18 @@ until the owner says the rules apply to everyone (his question G1.4):
                    has begun; a city only as "City, ST" (city_form).
                    `--today` is the day these are judged against.
 
+THE CITY OF THE EDITION ON FILE (2026-12-23). A row whose dates rolled to the next
+edition before a new edition's city was taken off the read (the rule above) kept the
+city of the edition that ended: IMLA's October 2027 sat in Salt Lake City while its own
+page says Denver. A read may carry `city_for`, the dates string ON FILE that its city
+belongs to, with `city_source` (or `dates_source`), the page it was read off. When
+`city_for` is the row's dates exactly, the read's `city` replaces the city on file; a
+read with no `city` CLEARS it (the page does not say where that edition is held) and the
+row's `city_note` says so, rather than leaving the old edition's city beside it. A
+`city_for` naming other dates, or with no source, is refused and counted. Under
+--require-check a clear needs `date_check` to say city "unstated"; under --unattended a
+city is "City, ST" as everywhere. A city the door refused never turns into a clear.
+
 --report FILE writes the counts and each refused tag with a short reason code,
 so the caller can drop what was refused and compare the totals with what it
 handed over. It holds tags and codes, never a page's words.
@@ -257,7 +269,8 @@ def main(argv: list | None = None) -> int:
             refused.append({"tag": tag[:120], "why": why})
             what.append(line)
 
-        dates_side = bool(r.get("dates") or conf or r.get("held_dates") or r.get("city"))
+        dates_side = bool(r.get("dates") or conf or r.get("held_dates") or r.get("city")
+                          or r.get("city_for"))
         if dates_side and held_for_owner(c):
             # NOTHING A READ SAYS MOVES A ROW A PERSON IS HOLDING. Its dates,
             # note and city wait for the ruling; a directory read still lands.
@@ -400,12 +413,41 @@ def main(argv: list | None = None) -> int:
                 what.append(f"held_dates={r['held_dates']!r}")
 
         city = r.get("city")
+        city_refused = False
         if city and a.require_check and not _checked(r, "city", city):
             say_no("not_checked", "city REFUSED - no second reader gave the same city")
-            city = None
+            city, city_refused = None, True
         elif city and a.unattended and not city_form(city):
             say_no("city_form", 'city REFUSED - not written "City, ST" with a state or province code')
-            city = None
+            city, city_refused = None, True
+        if r.get("city_for") is not None and not new_edition and not city_refused:
+            # THE CITY OF THE EDITION ON FILE (see the docstring): set when the page
+            # states it, cleared when it does not, never left as the last edition's
+            src = r.get("city_source") or r.get("dates_source")
+            if str(r["city_for"]).strip() != str(c.get("dates") or "").strip():
+                say_no("city_for_other_edition", "city REFUSED - the read's city is for other "
+                                                 "dates than the edition on file")
+            elif not src:
+                say_no("no_source", "city REFUSED - no source url")
+            elif city:
+                if c.get("city") != city:
+                    was_city = c.get("city")
+                    c["city"] = city
+                    placed += 1
+                    what.append(f"city={city!r} (the edition on file's; was {was_city!r})")
+                c["city_source"] = src
+                c.pop("city_note", None)
+            elif a.require_check and not _checked(r, "city", "unstated"):
+                say_no("not_checked", "city clear REFUSED - no second reader said the page states none")
+            else:
+                if c.get("city"):
+                    what.append(f"city cleared (was {c['city']!r}): the page does not state it")
+                    placed += 1
+                c["city"] = None
+                c["city_source"] = src
+                c["city_note"] = (f"read {today}: the organiser's page does not state where the "
+                                  f"{c.get('dates')} edition is held")
+            city = None                      # spent: the rules below are for a new edition
         if new_edition:
             # A NEW EDITION IS SOMEWHERE ELSE. The city on file is where the
             # edition that ended was held; kept beside next year's dates it
