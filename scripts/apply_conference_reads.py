@@ -70,9 +70,11 @@ city of the edition that ended: IMLA's October 2027 sat in Salt Lake City while 
 page says Denver. A read may carry `city_for`, the dates string ON FILE that its city
 belongs to, with `city_source` (or `dates_source`), the page it was read off. When
 `city_for` is the row's dates exactly, the read's `city` replaces the city on file; a
-read with no `city` CLEARS it (the page does not say where that edition is held) and the
-row's `city_note` says so, rather than leaving the old edition's city beside it. A
-`city_for` naming other dates, or with no source, is refused and counted. Under
+read that says `city_unstated: true` CLEARS it (the page does not say where that edition
+is held) and the row's `city_note` says so, rather than leaving the old edition's city
+beside it. A read with neither is refused (no_city): a missing city is a read that found
+none, never proof the page states none. A `city_for` naming other dates, or with no
+source, is refused and counted. Under
 --require-check a clear needs `date_check` to say city "unstated"; under --unattended a
 city is "City, ST" as everywhere. A city the door refused never turns into a clear.
 
@@ -437,6 +439,13 @@ def main(argv: list | None = None) -> int:
                     what.append(f"city={city!r} (the edition on file's; was {was_city!r})")
                 c["city_source"] = src
                 c.pop("city_note", None)
+            elif r.get("city_unstated") is not True:
+                # A CLEAR IS SAID, NEVER INFERRED. A read that simply carries no
+                # `city` is a read that did not find one, not a page that states
+                # none: NASRO's 2027 page says Nashville, and a read without the
+                # city cleared it (12-23 review). Only `city_unstated: true` clears.
+                say_no("no_city", "city REFUSED - no city, and the read does not say "
+                                  "(city_unstated) the page states none")
             elif a.require_check and not _checked(r, "city", "unstated"):
                 say_no("not_checked", "city clear REFUSED - no second reader said the page states none")
             else:

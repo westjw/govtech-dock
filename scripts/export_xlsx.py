@@ -17,6 +17,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+import conference_trace
 import placements
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -42,11 +43,16 @@ LISTS = "Lists"
 LAST_ROW = 1048576            # Excel's last row
 
 
-def row_values(comp: dict) -> list:
+def row_values(comp: dict, trace: tuple | None = None) -> list:
     """One spreadsheet row. Optional fields render blank rather than crashing
     the run: this exporter once killed a 41-minute refresh over a missing
     year_founded, taking the day's uncommitted data with it. Only the fields
-    selftest's validate() actually guarantees may be indexed directly."""
+    selftest's validate() actually guarantees may be indexed directly.
+
+    `trace` is (floors, out_of_scope) from conference_trace: the description's
+    "exhibited at" list is cut to the tags that show, as the board ships it.
+    A tag no floor on file lists is held (owner, 2026-12-23) and the workbook
+    refresh.yml commits to the public repo must not name it either."""
     h = comp["hiring"]
     hire_text = h["status"] + (f" - {h['note']}" if h.get("note") else "")
     # EVERY OTHER GROUP IT IS FILED UNDER (placements.filings): the company
@@ -54,8 +60,11 @@ def row_values(comp: dict) -> list:
     # workbook says it is on other shelves too
     also = "; ".join(f"{f['sector']} / {f['category']}"
                      for f in placements.filings(comp)[1:])
+    desc = comp.get("description", "")
+    if trace is not None:
+        desc = conference_trace.shown_description(desc, comp, *trace)
     return [comp["name"], comp.get("location", ""), comp.get("year_founded"),
-            comp["category"], comp.get("description", ""), hire_text, also]
+            comp["category"], desc, hire_text, also]
 
 
 def main() -> None:
@@ -65,6 +74,11 @@ def main() -> None:
     stamp = dt.date.fromisoformat(meta["last_run"]).strftime("%-m/%-d/%y") \
         if meta.get("last_run") else "never"
     headers = HEADERS[:5] + [f"Hiring AEs? ({stamp})"] + HEADERS[6:]
+    try:
+        cat = json.load(open(DATA / "conferences.json")).get("conferences") or []
+    except (OSError, ValueError):
+        cat = []
+    trace = (conference_trace.floors_on_file(DATA), conference_trace.out_of_scope(cat))
 
     OUT.mkdir(exist_ok=True)
     wb = openpyxl.Workbook()
@@ -88,7 +102,7 @@ def main() -> None:
         rows.sort(key=lambda c: sec["categories"].index(c["category"]))  # stable: keeps file order within category
         r = 2
         for comp in rows:
-            values = row_values(comp)
+            values = row_values(comp, trace)
             h = comp["hiring"]
             for c, v in enumerate(values, start=1):
                 cell = ws.cell(row=r, column=c, value=v)

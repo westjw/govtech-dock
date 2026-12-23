@@ -843,14 +843,14 @@
     "id": "conf-tags-held-untraced",
     "area": "conferences",
     "topic": "floors",
-    "subject": "648 conference tags held until a floor on file lists the company",
-    "says": "648 of the 2,993 conference tags on companies trace to no floor on file, on 520 companies (244 whose Conferences box empties). They are held: off the box, the card count, the story and the tab, still in companies.json. 424 have no floor on file at all, 199 sit on a floor that does not list the company, 25 are TechConnect 2026 (ruled out of scope). By conference: IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA 2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 11, and 43 more across 29 others. Most date to f2a8c74b (2026-08-18), before the floor door existed.",
-    "next": "Trace each held tag to an exhibitor list: stage the edition's floor (floor_recheck, a browser read, a reader) and the tag shows on the next redraw with no other step. IACP 2026, NSA 2026 and Broadband Nation 2026 have no list yet; ICMA 2025 and AAAE 2026 are past editions, so only their own year's list traces them. Run python3 scripts/conference_trace.py for the live counts and --list TAG for the companies.",
+    "subject": "640 conference tags held until a floor on file lists the company",
+    "says": "640 of the 2,993 conference tags on companies trace to no floor on file, on 515 companies (240 whose Conferences box empties). They are held: off the box, the card count, the story, the tab and the workbook, still in companies.json. 424 have no floor on file at all, 191 sit on a floor that does not list the company, 25 are TechConnect 2026 (ruled out of scope). By conference: IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA 2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 10, and 36 more across 25 others. Most date to f2a8c74b (2026-08-18), before the floor door existed. 13 of them have a near match on the floor on file: see conf-tags-near-match-hand-check.",
+    "next": "Trace each held tag to an exhibitor list: stage the floor of the tagged edition itself (floor_recheck, a browser read, a reader) and the tag shows on the next redraw with no other step. The list must be that edition's own: a row like IACP 2026 now carries October 2027 dates under the tag IACP 2026, so a 2027 floor staged against it would trace 2026 tags it never listed. IACP 2026, NSA 2026 and Broadband Nation 2026 have no list yet; ICMA 2025 and AAAE 2026 are past editions. python3 scripts/conference_trace.py gives the live counts, --list TAG the companies.",
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
     "status": "open",
     "kind": "pile",
-    "count": 648,
+    "count": 640,
     "evidence": [
       "scripts/conference_trace.py",
       "data/conferences.json"
@@ -865,35 +865,79 @@
       "NIGP 2026",
       "TechConnect 2026",
       "APTA 2026",
-      "Illinois Chapter of APCO 2026",
       "AB Show 2026",
       "Broadband Nation 2026",
+      "Illinois Chapter of APCO 2026",
       "APCO 2026",
       "ASBO School Business 2026",
       "FDIC International 2026",
-      "IAFC FRI 2026",
       "ICC 2026",
       "IIMC 2026",
-      "ITS America 2026",
       "APA Planning 2026",
       "APA Texas Chapter 2026",
-      "CEC Convention 2027",
       "CoSN 2026",
       "DISTRIBUTECH 2026",
       "DISTRIBUTECH 2027",
-      "FDIC International 2027",
       "IAEM 2026",
+      "IAFC FRI 2026",
+      "ITS America 2026",
       "MESC 2026",
       "Michigan Sheriffs Association 2026",
-      "NAHRO 2026",
       "NAMPI 2026",
       "NASWA 2025",
       "NLC City Summit 2026",
       "NRPA 2026",
       "NSGIC 2026",
       "NatCon 2026",
-      "Smart Cities Connect 2026",
-      "TRB 2027"
+      "Smart Cities Connect 2026"
+    ]
+  },
+  {
+    "id": "conf-tags-near-match-hand-check",
+    "area": "conferences",
+    "topic": "floors",
+    "subject": "13 held conference tags whose floor on file has a near match",
+    "says": "13 held tags sit on a floor on file that carries a line close to the company's name but not one the trace takes: a misspelling on the floor (Innovacer Inc. for innovaccer, Portqage Cybertech, Comon Sense AI, PolyMorphic, Alivia Analyics, HIEBA System Solution) or a short name the trace reads only on the company's own website (Garage on withgarage.com, Blitz AI for Blitz on blitzpermits.ai, 911 Tech - DORWorks.com, Forerunner Industries). The matcher is not loosened for them: a close spelling is as often another company.",
+    "next": "A person holds each floor line against the company (python3 scripts/conference_trace.py --near lists tag, company and line) and rules yes or no. The trace reads no hand ruling yet, so a yes needs one built for it (a recorded ruling conference_trace reads, by tag and company); a misspelling is never added to the company's also_known_as, which the board ships and other matchers read. A no leaves the tag held.",
+    "filed_by": "agent:data-fix-2026-12-23",
+    "filed_on": "2026-12-23",
+    "status": "open",
+    "kind": "pile",
+    "count": 13,
+    "evidence": [
+      "scripts/conference_trace.py"
+    ],
+    "subject_ids": [
+      "APA Planning 2026",
+      "APA Texas Chapter 2026",
+      "APCO 2026",
+      "FDIC International 2026",
+      "IAEM 2026",
+      "IAFC FRI 2026",
+      "ICC 2026",
+      "ICMA 2026",
+      "IIMC 2026",
+      "MESC 2026",
+      "NAMPI 2026",
+      "Smart Cities Connect 2026"
+    ]
+  },
+  {
+    "id": "conf-aci-na-2027-dates-disagree-with-source",
+    "area": "conferences",
+    "topic": "dates",
+    "subject": "ACI-NA 2026's row holds October 4-7, 2027; its own dates source lists October 4-6, 2027",
+    "says": "The row ACI-NA 2026 holds October 4-7, 2027 at high confidence. Its dates_source, ACI-NA's future events table, reads \"October 4 - 6, 2027 / Annual Conference & Exhibition / New Orleans, LA\" (read 2026-12-23 through read_page). The city was corrected to New Orleans on 2026-12-23; the dates were not changed.",
+    "next": "A dates read of the future-events page (and the 2027 conference page once it exists) through apply_conference_reads settles the end date; the table lists date, event, location, so check the row order before landing it.",
+    "filed_by": "agent:data-fix-2026-12-23",
+    "filed_on": "2026-12-23",
+    "status": "open",
+    "evidence": [
+      "https://airportscouncil.org/education/conferences/future-aci-na-events/",
+      "data/conferences.json"
+    ],
+    "subject_ids": [
+      "ACI-NA 2026"
     ]
   }
 ]

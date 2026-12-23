@@ -4,6 +4,7 @@
     python3 scripts/conference_trace.py              # the held tags, counted by conference
     python3 scripts/conference_trace.py --list TAG   # the companies held under one tag
     python3 scripts/conference_trace.py --json FILE  # the whole report, ids and counts (no names)
+    python3 scripts/conference_trace.py --near       # held tags whose floor has a near match: hand check
 
 THE OWNER, 2026-12-23: "Hold the untraceable tags until each one is traced to an
 exhibitor list." A tag on a company (its `source`, as build_board._event_tags reads
@@ -34,10 +35,21 @@ and a company is LISTED on one when, in this order:
     not another company's ("Vaisala Xweather", "Bullard Thermal Imaging"), or ENDS
     "by <the company>" ("IamResponding by RapidSOS"). Only for a name of two words or
     seven letters, never past an organisation word ("Forerunner Industries" is held for
-    Forerunner), and never when the floor links that line to another site;
+    Forerunner), and never when the floor links that line to another site. A one-word
+    name of five or six letters reads that way only where the company's own website is
+    that name ("Xovis Germany GmbH" on xovis.com, "Altitude by Geotab" on geotab.com),
+    or that name and the words after it on the line ("BRINC Drones" on brincdrones.com,
+    "Kanso Software" on kansosoftware.com): "Garage - the marketplace for..." stays held
+    for Garage on withgarage.com, and any name under five letters always does;
   - a research candidate filed off that floor (conference_intake/govtech_candidates,
     remaining_candidates, pass1_govtech: `source_event` is the tag) whose name is on
     the floor and whose website is the company's: the card door's own trail.
+
+NEAR MATCHES ARE LISTED, NEVER TRACED (`near`). A held tag whose floor carries a line
+spelled within a letter or two of the company's name ("Innovacer Inc" for innovaccer,
+"Portqage CyberTech") or starting with a short name the rule above does not take is put
+in the report's `near_matches` for a person to check against the floor. The matcher is
+not loosened for them: a close spelling is as often another company.
 
 A TAG OF AN EVENT RULED OUT OF SCOPE (`sled: false` on its row, TechConnect) is held
 whatever its floor says: the tab already leaves the event out.
@@ -76,6 +88,14 @@ technology tech services service consulting consultants partners labs laboratori
 enterprises enterprise products manufacturing associates foundation association institute
 council society agency authority university college school district county city state
 department""".split())
+# a one-word name shorter than MIN_PREFIX_LETTERS reads inside a floor line only on its
+# own website's evidence (own_label), and never under OWN_LABEL_MIN letters
+MIN_PREFIX_LETTERS = 7
+OWN_LABEL_MIN = 5
+# a near match (report only): the share of letters two names have in common
+NEAR_RATIO = 0.86
+# second-level labels a registrable name sits under (x.co.uk is "x")
+_SLD = frozenset("co com org net gov ac edu ltd plc".split())
 # why a tag is held, in the report's words
 WHY = {"no_floor": "no floor on file for this tag",
        "not_on_floor": "the floor on file does not list the company",
@@ -103,6 +123,18 @@ def host(url) -> str:
     return h[4:] if h.startswith("www.") else h
 
 
+def own_label(website) -> str:
+    """The company's own name in its website's host: xovis for www.xovis.com, diffit for
+    web.diffit.me, kansosoftware for www.kansosoftware.com."""
+    labels = [x for x in host(website).split(".") if x]
+    if len(labels) < 2:
+        return ""
+    labels = labels[:-1]
+    if len(labels) >= 2 and labels[-1] in _SLD:
+        labels = labels[:-1]
+    return re.sub(r"[^a-z0-9]", "", labels[-1])
+
+
 def _parts(name) -> list:
     """A floor line and, when it names several, each of them."""
     s = str(name or "")
@@ -111,7 +143,8 @@ def _parts(name) -> list:
 
 
 def _floor() -> dict:
-    return {"names": set(), "compact": set(), "lines": [], "hosts": set(), "files": [], "cands": []}
+    return {"names": set(), "compact": set(), "lines": [], "hosts": set(), "files": [], "cands": [],
+            "raw": []}
 
 
 def _add(fl: dict, name, website) -> None:
@@ -124,6 +157,7 @@ def _add(fl: dict, name, website) -> None:
         p = _plain(part)
         if p:
             fl["lines"].append((p, h))
+            fl["raw"].append((str(part).strip(), k, p, h))
     if h:
         fl["hosts"].add(h)
 
@@ -202,20 +236,36 @@ def _named_on(fl: dict, keys: set) -> bool:
     return any(k and (k in fl["names"] or k.replace(" ", "") in fl["compact"]) for k in keys)
 
 
-def _within(fl: dict, plains: set, h: str) -> bool:
-    """A floor line that starts with the company's whole name, or ends "by" it."""
+def _short(p: str) -> bool:
+    """A one-word name too short to read inside a floor line on its own."""
+    return len(p.split()) < 2 and len(p.replace(" ", "")) < MIN_PREFIX_LETTERS
+
+
+def _within(fl: dict, plains: set, h: str, label: str = "") -> bool:
+    """A floor line that starts with the company's whole name, or ends "by" it. A short
+    one-word name (_short) only where `label`, its own website's name (own_label), is
+    the name or the name and the words after it on that line."""
     for p in plains:
-        if not p or (len(p.split()) < 2 and len(p.replace(" ", "")) < 7):
+        if not p:
+            continue
+        short = _short(p)
+        if short and (len(p) < OWN_LABEL_MIN or not label):
             continue
         for line, lh in fl["lines"]:
             if lh and h and lh != h:
                 continue                     # the floor links this line to another site
             if line.startswith(p + " "):
-                nxt = line[len(p) + 1:].split()[0]
-                if nxt not in ORG_WORDS:
+                rest = line[len(p) + 1:].split()
+                if rest[0] in ORG_WORDS:
+                    continue
+                if not short:
+                    return True
+                if label == p.replace(" ", "") or any(
+                        label == (p + "".join(rest[:i])).replace(" ", "") for i in range(1, len(rest) + 1)):
                     return True
             elif line.endswith(" by " + p):
-                return True
+                if not short or label == p.replace(" ", ""):
+                    return True
     return False
 
 
@@ -231,12 +281,52 @@ def traces(c: dict, tag: str, floors: dict) -> str | None:
         return "name"
     if h and h in fl["hosts"]:
         return "website"
-    if _within(fl, {_plain(n) for n in names if n}, h):
+    if _within(fl, {_plain(n) for n in names if n}, h, own_label(c.get("website"))):
         return "named_within"
     for k, ch in fl["cands"]:
         if h and ch == h and k and _named_on(fl, {k}):
             return "candidate"
     return None
+
+
+def near(c: dict, fl: dict, limit: int = 3) -> list:
+    """Floor lines a person should hold against a held company (report only, never a
+    trace): spelled within NEAR_RATIO of its name, or starting with (or ending "by") a
+    name the trace's length rule does not take. [(the floor line, how), ...]"""
+    import difflib
+    names = [c.get("name")] + list(c.get("also_known_as") or [])
+    keys = {k.replace(" ", "") for k in (_norm(n) for n in names if n) if len(k.replace(" ", "")) >= 4}
+    plains = {p for p in (_plain(n) for n in names if n) if p}
+    out, seen = [], set()
+    for raw, k, line, _lh in fl.get("raw") or []:
+        if raw in seen:
+            continue
+        how = None
+        for p in plains:
+            if line.startswith(p + " ") or line.endswith(" by " + p):
+                how = "starts with the name" if line.startswith(p + " ") else "ends by the name"
+                break
+        if not how and k:
+            words = k.split()
+            # the whole line, and its first one to three words ("Innovacer Inc")
+            heads = {"".join(words[:i]) for i in range(1, min(3, len(words)) + 1)} | {k.replace(" ", "")}
+            for key in keys:
+                for hd in heads:
+                    if abs(len(hd) - len(key)) > 2:
+                        continue
+                    sm = difflib.SequenceMatcher(None, key, hd)
+                    if sm.real_quick_ratio() >= NEAR_RATIO and sm.quick_ratio() >= NEAR_RATIO \
+                            and sm.ratio() >= NEAR_RATIO:
+                        how = "close spelling"
+                        break
+                if how:
+                    break
+        if how:
+            seen.add(raw)
+            out.append((raw, how))
+            if len(out) >= limit:
+                break
+    return out
 
 
 def held_why(c: dict, tag: str, floors: dict, oos: set) -> str | None:
@@ -289,6 +379,7 @@ def report(companies: list, cat: list, floors: dict | None = None) -> dict:
     tagged = held_cos = 0
     instances = 0
     emptied = []
+    nears = []
     for c in companies:
         tags = build_board._event_tags(c.get("source"), issued)
         if not tags:
@@ -306,17 +397,25 @@ def report(companies: list, cat: list, floors: dict | None = None) -> dict:
                                         "companies": []})
             row["count"] += 1
             row["companies"].append(c["id"])
+            if why == "not_on_floor":
+                for line, how in near(c, floors.get(t) or {}):
+                    nears.append({"tag": t, "id": c["id"], "floor_line": line, "how": how})
     rows = sorted(by_tag.values(), key=lambda r: (-r["count"], r["tag"]))
     return {"tag_instances": instances, "companies_tagged": tagged,
             "held": sum(r["count"] for r in rows), "companies_with_a_held_tag": held_cos,
             "held_by_why": dict(collections.Counter(r["why"] for r in rows for _ in r["companies"])),
-            "box_empties": len(emptied), "box_empties_ids": sorted(emptied), "by_tag": rows}
+            "box_empties": len(emptied), "box_empties_ids": sorted(emptied), "by_tag": rows,
+            "near_matches": nears,
+            "near_match_tags": len({(n["tag"], n["id"]) for n in nears})}
 
 
 def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--list", metavar="TAG", help="the company ids held under one tag")
-    ap.add_argument("--json", metavar="FILE", help="write the report (ids and counts, no names) to FILE")
+    ap.add_argument("--json", metavar="FILE", help="write the report (ids, counts and the near-match "
+                                                    "floor lines, no people's names) to FILE")
+    ap.add_argument("--near", action="store_true", help="the held tags whose floor has a near match: "
+                                                         "for a person to check against the floor")
     a = ap.parse_args(argv)
     import admin
     companies = admin.read_companies()
@@ -338,6 +437,11 @@ def main(argv: list | None = None) -> int:
         print(f"  {n:4} {WHY[why]}")
     for r in rep["by_tag"]:
         print(f"  {r['count']:4}  {r['tag'][:44]:44} {r['why']}")
+    print(f"  {rep['near_match_tags']} held tag(s) whose floor has a near match - hand check "
+          f"(--near lists them)")
+    if a.near:
+        for n in rep["near_matches"]:
+            print(f"  {n['tag'][:34]:34} {n['id'][:30]:30} {n['how']:22} {n['floor_line'][:70]}")
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(rep, indent=1) + "\n")
         print(f"  wrote {a.json}")

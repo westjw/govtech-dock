@@ -2593,15 +2593,14 @@
    "url": "https://www.nasro.org/conference/future-nasro-conferences/",
    "dates_source": "https://nasro.org/2027-national-conference/",
    "dates_confidence": "high",
-   "city": null,
+   "city": "Nashville, TN",
    "exhibitor_url_source": "read 2026-09-11, confirmed by a second reader: 8 company names visible",
    "dates": "July 4-9, 2027",
    "dates_checked_on": "2026-10-20",
    "floor_checked_on": "2026-12-16",
    "floor_check": "needs_person",
    "floor_check_note": "read 2026-12-16: the sponsors page answers 404; the 2026 floor plan (erc.expogenie.io/erc/conf26) asks for a sign-in behind a CAPTCHA, which we do not pass.",
-   "city_source": "https://nasro.org/2027-national-conference/",
-   "city_note": "read 2026-12-23: the organiser's page does not state where the July 4-9, 2027 edition is held"
+   "city_source": "https://nasro.org/2027-national-conference/"
   },
   {
    "block": "K-12 education",

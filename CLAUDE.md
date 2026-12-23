@@ -10089,31 +10089,46 @@ tags until each one is traced to an exhibitor list."
   several is read part by part), the company's own website linked from the floor, a floor
   line that starts with the whole name and goes on with no organisation word ("Forerunner
   Industries" is not Forerunner) or ends "by <the company>", or a research candidate filed off
-  that floor with the company's website. A tag of a `sled: false` event (TechConnect) is held
+  that floor with the company's website. A one-word name under seven letters reads inside a
+  line only where its own website's name (`own_label`) is the name, or the name and the words
+  after it on that line ("Xovis Germany GmbH" on xovis.com, "BRINC Drones" on brincdrones.com,
+  "Altitude by Geotab"), and never under five letters ("Garage - the marketplace" stays held
+  for withgarage.com). A near match (a misspelling on the floor, "Innovacer Inc."; a short
+  name the rule does not take) is listed for a person (`--near`, the report's
+  `near_matches`, open problem `conf-tags-near-match-hand-check`), never traced. A tag of a `sled: false` event (TechConnect) is held
   whatever its floor says. There is no person's ruling for conference tags in the repo.
 - **build_board reads every tag through it**: `shown_tags` is the org's `conferences` (the
   Conferences box, the card's "on N exhibitor lists", the desk's on-board counts),
   `conference_rows` counts only traced tags, and `_shown_description` cuts the "exhibited at"
   tail of the shipped description to the tags that show (the story's "We first saw them
   exhibiting at" and the static About read it). One rule, so they cannot disagree.
+  export_xlsx cuts the workbook's Description the same way (refresh.yml commits it to the
+  public repo). The org's raw `source` still ships in board.json; no page renders it.
 - **Nothing is deleted.** A held tag stays in companies.json's `source` and description;
   `python3 scripts/conference_trace.py` counts them by conference (`--list TAG`, `--json`),
   and the open problem `conf-tags-held-untraced` carries the pile. The day a floor that lists
   the company is staged (the scrub's floor recheck, a browser read, a reader) the tag traces
-  and shows on the next redraw. On 2026-12-23: 648 of 2,993 held on 520 companies, 244 whose
-  box empties (IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA
-  2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 11, 43 more across 29 others).
+  and shows on the next redraw. The floor must be the TAGGED edition's own: a rolled row (IACP
+  2026 with October 2027 dates) keeps its old tag, and a 2027 list staged under it would trace
+  2026 tags it never listed. On 2026-12-23: 640 of 2,993 held on 515 companies, 240 whose box
+  empties (IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA 2026 38,
+  NIGP 2026 38, TechConnect 2026 25, APTA 2026 10, 36 more across 25 others); 13 of them have
+  a near match on their floor for a person to check.
 - **`show_conferences_box --expect`** says a held tag ("HELD ... noted, not failed"), asked of
   conference_trace against companies.json, never read off the board.
 - **The city of the edition on file** (`apply_conference_reads`, a read's `city_for`): rows
   whose dates rolled to 2027 before a new edition's city was taken kept the 2026 edition's
   city. A read whose `city_for` is the row's dates on file sets the city its page states, with
-  `city_source`; a read with no city clears it with a `city_note` (the page does not say where
-  that edition is held). 20 such rows were found by walking the file's history (the city last
-  changed while the dates named another year); 2026-12-23: 16 corrected, 2 confirmed, 2
-  cleared (NASRO 2026, NAMD 2025).
-- Checks: `check_a_tag_shows_only_where_a_floor_lists_it` (four mutants) and
-  `check_a_rolled_rows_city_is_its_own_editions_or_none`.
+  `city_source`; only a read saying `city_unstated: true` clears it, with a `city_note` (the
+  page does not say where that edition is held). A read with neither is refused (`no_city`):
+  a read that found no city is not a page that states none (NASRO's 2027 page says Nashville,
+  and the first run cleared it). 20 such rows were found by walking the file's history (the
+  city last changed while the dates named another year); 2026-12-23: 16 corrected, 3
+  confirmed (Smart Cities Connect, PRIMA, NASRO), 1 cleared (NAMD 2025). ACI-NA 2026's end date
+  disagrees with its source (open problem `conf-aci-na-2027-dates-disagree-with-source`).
+- Checks: `check_a_tag_shows_only_where_a_floor_lists_it` (seven mutants, including the
+  one-word length guard), `check_a_rolled_rows_city_is_its_own_editions_or_none`, and
+  `check_the_spreadsheet_says_where_else_a_company_is_filed` (the workbook's tail).
 
 ## Wave 0 of the 2026-10-28 review: what Sunday's scrub would have broken
 
