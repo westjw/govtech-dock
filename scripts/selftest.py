@@ -66729,7 +66729,15 @@ def check_watchdog_sees_a_board_behind_mains_data() -> int:
     (it installs nothing) and is red by design after every news sweep, so the watchdog
     asks GitHub for dates: a commit to a file people edit, after the board's last commit,
     still undrawn DRAWN_GRACE later. Inside the grace it is the ordinary wait for tonight's
-    crawl and says nothing."""
+    crawl and says nothing.
+
+    THE GRACE IS PINNED IN HOURS (blind review, 2026-12-24). Every fixture below is
+    measured from the constant, so the constant set to 300 hours passed them all and
+    the fault would never have spoken. A data commit 31 hours undrawn is a fault and one
+    29 hours undrawn is not, whatever the constant says. And it is a floor: replayed
+    over main for 25 November to 24 December it fired on no day, so the half day
+    between a hand commit and the next redraw has a row in the open-problems register,
+    which this check holds open until something guards it."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import watchdog
     errors = 0
@@ -66766,6 +66774,33 @@ def check_watchdog_sees_a_board_behind_mains_data() -> int:
         got = watchdog.undrawn_faults(env=env, fetch=gh(history), now=now)
         if [h for _, _, h in got] != want:
             errors += fail(f"the watchdog on {name}: {got}, wanted hard flags {want}")
+    # in hours, not in terms of the constant: one crawl cycle and its lateness
+    for hours, want in ((31, [True]), (29, [])):
+        got = watchdog.undrawn_faults(env=env, now=now, fetch=gh(
+            {"data/board.json": [commit(hours + 6)], "data/companies.json": [commit(hours)]}))
+        if [h for _, _, h in got] != want:
+            errors += fail(f"a data commit {hours} hours old that no board has drawn gives {got}, wanted "
+                           f"hard flags {want}: the grace is one crawl cycle (30 hours; the nightly "
+                           f"committed between 12:29Z and 02:56Z from 9 to 23 December), and a longer "
+                           f"one never speaks")
+    if watchdog.DRAWN_GRACE != dt.timedelta(hours=30):
+        errors += fail(f"watchdog.DRAWN_GRACE is {watchdog.DRAWN_GRACE}, not 30 hours: change it only with "
+                       f"a replay over main's history that says why (it fired on no day in 30 at 30 hours)")
+    # the gap this fault does not cover stays on the owner's desk until something does
+    register = json.loads((DATA / "open_problems.json").read_text())
+    row = next((r for r in register if r.get("id") == "co-hand-data-commit-not-on-site-until-next-redraw"), None)
+    if row is None:
+        errors += fail("the open-problems register has no row for the hours between a hand data commit "
+                       "and the next redraw (co-hand-data-commit-not-on-site-until-next-redraw): the "
+                       "watchdog's fault does not cover them and nothing else does")
+    elif row.get("status") == "open" and not all(w in row.get("next", "") for w in ("(1)", "(2)", "(3)")):
+        errors += fail("the register row for the unguarded half day no longer names the three ways to "
+                       "close it")
+    comment = inspect.getsource(watchdog)
+    comment = comment[comment.find("# THE BOARD IS BEHIND MAIN'S DATA"):comment.find("def undrawn_faults(")]
+    if "NEVER FIRED ON REPLAY" not in comment or "co-hand-data-commit-not-on-site-until-next-redraw" not in comment:
+        errors += fail("watchdog.py no longer says that the board-behind-main fault has never fired on "
+                       "replay, or where the gap it leaves is filed: a floor that reads as a guard")
     said = watchdog.undrawn_faults(env=env, now=now, fetch=gh(
         {"data/board.json": [commit(grace + 10)], "data/companies.json": [commit(grace + 5)],
          "data/manual.json": [commit(grace + 7), commit(grace + 6)], "data/claims.json": [commit(1)]}))

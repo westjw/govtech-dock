@@ -9798,7 +9798,11 @@ fires.
   sweep. It is a floor: the half day before the next crawl is not a fault, so
   A HAND DATA COMMIT STILL ENDS WITH `quick_rebuild.py --write` (on 12-24 the
   site ran 12 hours behind ten input commits: 26 removed companies and 98
-  taken-down captures still showed).
+  taken-down captures still showed). Replayed over main for 25 Nov to 24 Dec
+  the fault fired on no day, so that gap is guarded by this rule alone; the
+  ways to close it are register row
+  `co-hand-data-commit-not-on-site-until-next-redraw`. The 30 hours is pinned
+  by the check (31 is a fault, 29 is not).
   `check_watchdog_sees_a_red_selftest_on_main`,
   `check_watchdog_sees_a_board_behind_mains_data`.
 - **A whole vendor going dark is a watchdog fault (2026-12-24).** All 12 iCIMS

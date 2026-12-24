@@ -1100,5 +1100,22 @@
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
     "status": "open"
+  },
+  {
+    "id": "co-hand-data-commit-not-on-site-until-next-redraw",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "A data fix committed by hand is not on the site until the next crawl or redraw, and nothing checks the hours between",
+    "says": "data/board.json is a drawn file: only the nightly crawl and a redraw (the role review, the conference scrub, the desk's publish) write it. A commit to companies.json, manual.json, conferences.json or the scope files between them does not reach the site until one runs. On 2026-12-24 at 08:00Z the site was 12 hours behind ten such commits: 26 companies merged away or removed still showed (18 postings), 98 hand captures taken down still listed, ten corrected websites were the wrong ones. The watchdog's new fault for this (undrawn_faults, 30 hours) is a floor only: replayed over main at 15:00Z for 25 November to 24 December it fired on no day, that morning included (oldest undrawn commit 17 hours).",
+    "next": "Pick one. (1) The site build ships a board redrawn in memory (build_site calling quick_rebuild.redraw), so every deploy is drawn from the files it was built from; the build must then load the crawler's modules, and the published board can differ from data/board.json in the repo. (2) A redraw step inside a job that already holds the data group (the news sweep runs four times a day), which cuts the gap to about six hours and makes that job commit the board. (3) Keep only the written rule: a hand data commit ends with quick_rebuild.py --write (in CLAUDE.md now; it depends on every session doing it). A redraw workflow triggered by each push was judged unsafe: it would cancel, and be cancelled by, the jobs queued in the same group.",
+    "evidence": [
+      "scripts/watchdog.py",
+      "scripts/quick_rebuild.py",
+      "scripts/build_site.py"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
   }
 ]

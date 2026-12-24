@@ -481,6 +481,17 @@ DRAWN_INPUTS = ("data/companies.json", "data/manual.json", "data/conferences.jso
 # Replayed over main at 15:00Z for 25 November to 24 December, the oldest undrawn commit
 # was 17.5 hours old (24 December, the day above) and no healthy day came near 30. Past
 # 30, a night's crawl did not commit and the edit is still not on the site.
+#
+# IT HAS NEVER FIRED ON REPLAY, AND THAT IS ITS LIMIT, SAID PLAINLY (blind review,
+# 2026-12-24). Over those thirty days it raised nothing: not on the morning described
+# above, and not on 12-13 or 12-14, when no crawl ran, because the role review, the scrub
+# or the desk redrew the board inside the grace. So it guards one case only, a board no
+# job has drawn for more than a day, and the hours between a hand commit and the next
+# redraw are guarded by nothing but the written rule (a hand data commit ends with
+# `quick_rebuild.py --write`). The cures for that are a decision, filed as
+# co-hand-data-commit-not-on-site-until-next-redraw in the open-problems register.
+# The value is pinned by the check (31 hours is a fault, 29 is not): moved to a week it
+# would say nothing, ever, and still look like a guard.
 DRAWN_GRACE = dt.timedelta(hours=30)
 
 
