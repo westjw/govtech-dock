@@ -31890,5 +31890,169 @@
   ],
   "read_on": "2026-12-23",
   "by": "agent:role-review-ci-2026-12-23"
+ },
+ "accesso-technology-group": {
+  "does": "Sells ticketing, point-of-sale, guest experience, and data/intelligence software to theme and water parks, zoos and aquariums, tours and attractions, live entertainment venues, fairs and festivals, and resorts and casinos.",
+  "buyers_why": "The page describes verticals like theme parks, zoos, aquariums, tours, live entertainment venues, fairs/festivals, and resorts/casinos, which are overwhelmingly privately or commercially operated attractions, not government agencies. No mention of cities, counties, states, K-12, universities, public safety, utilities, or transit appears on this page.",
+  "generic_title_rule": "A generic title like Account Executive at accesso most likely refers to sales covering attractions and entertainment venue clients (theme parks, zoos, resorts) rather than any government-specific seat, since the page shows no state/local government or education buyer segment.",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Theme & Water Parks",
+   "Zoos & Aquariums",
+   "Resorts & Casinos",
+   "Live Entertainment & Venues",
+   "Fairs & Festivals"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://accesso.com/",
+    "quote": "Theme & Water Parks Zoos & Aquariums Tours & Experiences Live Entertainment & Venues Live Entertainment & Venues Overview Fairs & Festivals Resorts & Casinos Point of Sale"
+   }
+  ],
+  "read_on": "2026-12-24",
+  "by": "agent:role-review-ci-2026-12-24"
+ },
+ "cloudpermit": {
+  "does": "Cloud-based permitting, licensing, code enforcement, planning, and public works asset management software sold to municipalities, counties, and other local governments across North America.",
+  "buyers_why": "The pages state Cloudpermit serves more than 1,450 local governments, with customer quotes from city administrators, building officials, and inspectors at cities and counties. All product features (permitting, licensing, public works, inspections) target municipal departments, with no mention of commercial or federal customers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Cloudpermit almost certainly refers to a seat selling to city, county, or other local government and community development customers, since the entire customer base described is municipal governments.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "local governments",
+   "municipalities"
+  ],
+  "gov_markers": [
+   "municipal",
+   "local government",
+   "city",
+   "county",
+   "community development",
+   "public works",
+   "code enforcement",
+   "building official",
+   "planning"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://cloudpermit.com/",
+    "quote": "Streamline community development, improve public works asset management, and deliver better public service with technology designed for municipalities."
+   },
+   {
+    "url": "https://cloudpermit.com/customers",
+    "quote": "Cloudpermit is proud to serve more than 1,450 local governments across North America with modern community development and public works software."
+   }
+  ],
+  "read_on": "2026-12-24",
+  "by": "agent:role-review-ci-2026-12-24"
+ },
+ "code-four": {
+  "does": "Sells AI-powered report writing and investigation software to police departments and sheriff's offices, turning body-worn camera footage, transcripts, RMS/JMS records, phone dumps, and call logs into source-linked draft reports and searchable case intelligence.",
+  "buyers_why": "The pages name only police departments, sheriff's offices, a school district police department, and highway patrol as customers, with testimonials from chiefs, sheriffs, and officers at over 200 named local and county law enforcement agencies across the US. No commercial or federal buyers are mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Code Four almost certainly means a state/local government and education seat, since the company's entire customer base shown is municipal and county police departments and sheriff's offices.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Live in 200+ departments in the United States"
+  ],
+  "gov_markers": [
+   "police department",
+   "sheriff's office",
+   "county",
+   "school district police department",
+   "highway patrol",
+   "campus police",
+   "township police"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.codefour.us/",
+    "quote": "Live in 200+ departments in the United States"
+   },
+   {
+    "url": "https://www.codefour.us/",
+    "quote": "Departments across the United States From four-officer towns to county sheriffs, campus police and highway patrol."
+   },
+   {
+    "url": "https://www.codefour.us/solutions/ai-investigation-software-police",
+    "quote": "AI investigation software for police AI investigation software for police departments."
+   }
+  ],
+  "read_on": "2026-12-24",
+  "by": "agent:role-review-ci-2026-12-24"
+ },
+ "creatio": {
+  "does": "Sells a no-code CRM and workflow/process automation platform (sales, marketing, service, plus AI agents) targeted broadly at industries like insurance, banking, and financial services, sold to private enterprises.",
+  "buyers_why": "The homepage showcases agentic sales/marketing/service platform use cases with commercial scenarios (fleet telematics deals, espresso machine warranty claims, insurance underwriting). The insurance industry page lists commercial customers like Ringler Associates, Blue Cross Saskatchewan, Heritage Insurance, and MetLife Columbia. No page references US state/local government, education, or public-sector buyers; our own notes mention ICMA 2025 exhibition but the pages themselves show no SLED-specific content.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Creatio most likely refers to a commercial/enterprise sales role selling CRM and automation software across industries (insurance, banking, etc.), with no indication of a government or public-sector specific focus from these pages.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "insurance",
+   "banking",
+   "financial services",
+   "enterprise",
+   "customer",
+   "agents' productivity"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.creatio.com/industries/insurance",
+    "quote": "Ringler Associates is using Creatio's no-code capabilities to manage a number of business critical applications"
+   },
+   {
+    "url": "https://www.creatio.com/industries/insurance",
+    "quote": "MetLife Columbia streamlines lead management processes with the help of Creatio's no-code capabilities"
+   },
+   {
+    "url": "https://www.creatio.com/",
+    "quote": "AI CRM and workflow platform for marketing, sales, and service \u2013 with no limits on AI agents, workflows, or scale."
+   }
+  ],
+  "read_on": "2026-12-24",
+  "by": "agent:role-review-ci-2026-12-24"
+ },
+ "mcneilus": {
+  "does": "Manufactures refuse and recycling collection truck bodies (front loaders, side loaders, rear loaders) and replacement parts, sold through dealers to waste hauling fleets, including municipal public works/sanitation departments and private waste companies contracted to municipalities.",
+  "buyers_why": "The pages show a mix: a featured case study is a private hauler (Florida Waste Solutions) fulfilling a county government collection contract, suggesting end customers include both municipal fleets and private waste companies. The pages never state a buyer breakdown or sales channel distinction between government and commercial fleets.",
+  "generic_title_rule": "A generic title like 'Account Executive' at McNeilus most likely refers to a dealer/territory sales role selling trucks and parts to waste hauling fleet operators (municipal or private), not a government-specific seat, since the pages do not distinguish gov vs commercial sales roles.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "municipal fleet",
+   "county contract",
+   "public works",
+   "sanitation department"
+  ],
+  "non_gov_markers": [
+   "private hauler",
+   "waste company",
+   "commercial fleet"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://mcneilusgarbagetrucks.com/",
+    "quote": "FLORIDA WASTE SOLUTIONS INVESTS IN NEW MCNEILUS REFUSE AND RECYCLING COLLECTION FLEET TO SUPPORT 10-YEAR HIGHLANDS COUNTY CONTRACT"
+   },
+   {
+    "url": "https://mcneilusgarbagetrucks.com/about-us?hsLang=en",
+    "quote": "McNeilus trucks and their operators are out there every day, working hard to help build the fabric of communities across North America."
+   }
+  ],
+  "read_on": "2026-12-24",
+  "by": "agent:role-review-ci-2026-12-24"
  }
 }

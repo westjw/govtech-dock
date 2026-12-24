@@ -11662,5 +11662,29 @@
    "company": "Skydio",
    "description": "As an Enterprise Account Manager (EAM) supporting the US Army at Skydio, you will be responsible for driving strategic growth and long-term adoption of Skydio solutions across Army organizations"
   }
+ },
+ "amazon-web-services::Sr. Enterprise Sales Leader, FSI Insurance, AWS": {
+  "in_scope": false,
+  "on": "2026-12-24",
+  "at": "2026-12-24T09:41:09-05:00",
+  "by": "agent:role-review-ci-2026-12-24",
+  "why": "B2B: The role's territory is explicitly private insurance carriers in the FSI Insurance vertical, with no state or local government buyers named.",
+  "saw": {
+   "title": "Sr. Enterprise Sales Leader, FSI Insurance, AWS",
+   "company": "Amazon Web Services (AWS)",
+   "description": "Your district: some of the largest insurance carriers in North America."
+  }
+ },
+ "paynearme::Account Executive (Banks/Credit Unions)": {
+  "in_scope": false,
+  "on": "2026-12-24",
+  "at": "2026-12-24T09:41:09-05:00",
+  "by": "agent:role-review-ci-2026-12-24",
+  "why": "B2B: The role's own text names its target buyers explicitly as banks, credit unions and financial institutions, which are private-sector entities, not SLED buyers.",
+  "saw": {
+   "title": "Account Executive (Banks/Credit Unions)",
+   "company": "PayNearMe",
+   "description": "Drive new business by targeting banks, credit unions, and financial institutions less than $30B in assets."
+  }
  }
 }
