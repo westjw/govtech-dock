@@ -32,7 +32,9 @@ FOUR FINDINGS, and only the first two hide a link:
             and a for-sale page there hides the link like one over https.
 
 build_board reads link_health.json and does not publish a link flagged spam or
-for_sale (the record is untouched; a person fixes it from the admin). Paced
+for_sale (the record is untouched; a person fixes it from the admin), unless the
+owner cleared that spam flag in data/link_rulings.json for the page as it was
+(the same title and final host; see cleared()). Paced
 per host through ats._get, identified, live (no HTTP cache - a cached 304
 hides the redirect that is the whole finding).
 """
@@ -240,15 +242,53 @@ def check(companies: list, get=fetch, workers: int = 8) -> dict:
     return out
 
 
-def hidden(health: dict | None) -> set:
+RULINGS = DATA / "link_rulings.json"
+
+
+def rulings() -> dict:
+    """The owner's rulings on flagged links, keyed by the url ({} if none)."""
+    try:
+        d = json.loads(RULINGS.read_text())
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def cleared(r: dict, rul: dict) -> bool:
+    """Whether the owner has ruled this spam flag wrong, for the page as it is.
+
+    A VENDOR THAT SERVES GAMING MERCHANTS SAYS GAMBLING WORDS FOR A REAL
+    REASON. nuvei.com is Nuvei's own site - a payment processor whose pages
+    name casinos and sportsbooks among its merchants - and the spam rule hid
+    it, so Nuvei published with no website (2026-12-23); the owner confirmed
+    it is theirs. A clearance names the page it was given on: the same title
+    and the same final host, exactly. A hijacked domain changes what it
+    serves, and the flag comes back the day it does. Only the owner clears,
+    only a spam flag (never for_sale), and never a title that names an
+    unmistakable gambling word (STRONG)."""
+    x = rul.get(r.get("url")) if isinstance(rul, dict) else None
+    if not isinstance(x, dict) or r.get("kind") != "spam" or x.get("clears") != "spam":
+        return False
+    if x.get("by") != "owner" or STRONG.search(r.get("title") or ""):
+        return False
+    def host(u):
+        return (up.urlsplit(u or "").hostname or "").lower()
+    return bool(x.get("title")) and r.get("title") == x.get("title") \
+        and bool(host(x.get("final"))) and host(r.get("final")) == host(x.get("final"))
+
+
+def hidden(health: dict | None, rul: dict | None = None) -> set:
     """The urls build_board must not publish: flagged spam or for_sale, by
-    the link itself or by the same address over plain http."""
+    the link itself or by the same address over plain http - unless the owner
+    cleared that very spam flag (cleared())."""
+    rul = rulings() if rul is None else rul
     bad = set()
     for rows in ((health or {}).get("links") or {}).values():
         for r in rows:
             # an https link that does not answer, on a domain that over plain
             # http is for sale, is not theirs either (platinumtr.com, 10-08)
-            if r.get("kind") in HIDE or (r.get("plain_http") or {}).get("kind") in HIDE:
+            if (r.get("kind") in HIDE and not cleared(r, rul)) \
+                    or (r.get("plain_http") or {}).get("kind") in HIDE:
                 bad.add(r.get("url"))
     return bad
 
@@ -278,12 +318,14 @@ def main(argv: list | None = None) -> int:
                 whys[r["why"]] = whys.get(r["why"], 0) + 1
     if whys:
         print("  no answer: " + ", ".join(f"{n} {w}" for w, n in sorted(whys.items(), key=lambda x: -x[1])))
+    rul = rulings()
     for kind in ("spam", "for_sale"):
         for cid, rows in sorted(flagged.items()):
             for r in rows:
                 if r["kind"] == kind or (r.get("plain_http") or {}).get("kind") == kind:
                     t = r["title"] or (r.get("plain_http") or {}).get("title") or ""
-                    print(f"  {kind.upper():9} {cid}: {r['field']} {r['url']} -> {t[:70]!r}")
+                    ok = " (cleared by the owner, published)" if cleared(r, rul) else ""
+                    print(f"  {kind.upper():9} {cid}: {r['field']} {r['url']} -> {t[:70]!r}{ok}")
     if a.write and not a.id:
         OUT.write_text(json.dumps({
             "note": "What every link the board publishes led to when last checked "

@@ -761,10 +761,10 @@
     "area": "companies",
     "topic": "websites",
     "kind": "pile",
-    "count": 24,
-    "subject": "24 companies are left from the wrong-website pile: own sites too thin to write from, four a person must judge, five off for want of a site",
-    "says": "Not settled on 2026-12-23 from co-website-wrong-or-gone-2026-12-22. 15 are on their own site, but it is a splash, sign-in, chooser or navigation-only page (Oxygen Forensics' reaches the crawler as an image). CARFAX's site is its consumer site; no police page was found. Elucd's site reads like a content farm. Leidos's screening business now belongs to Analogic, not on file (record off). Vendor Registry was taken off as closed, but its page says 'Discover our SOVRA solutions', so it may be a SOVRA brand. Five are off for want of a confirmed site, with little tried: Alpha Vision and Black Spirit had no other address tried; uptale.io is a language chooser that names Uptale but shows no product; avuedigital.com gave an SSL error and alcherax.ai timed out.",
-    "next": "For the 15, point the write-up round at a deeper page of the same site instead of changing the website. A person decides four: CARFAX's government page; elucd.com in or out; add Analogic or leave Leidos's record off; Vendor Registry closed (stays off) or a SOVRA brand (merge into sovra). For the five, run scripts/find_websites.py or open uptale.io, avuedigital.com and alcherax.ai in a browser; a confirmed site lifts the ruling.",
+    "count": 23,
+    "subject": "23 companies are left from the wrong-website pile: own sites too thin to write from, three a person must judge, five off for want of a site",
+    "says": "Not settled on 2026-12-23 from co-website-wrong-or-gone-2026-12-22. 15 are on their own site, but it is a splash, sign-in, chooser or navigation-only page (Oxygen Forensics' reaches the crawler as an image). CARFAX's site is its consumer site; no police page was found. Elucd's site reads like a content farm. Leidos's screening business now belongs to Analogic, not on file (record off). Five are off for want of a confirmed site, with little tried: Alpha Vision and Black Spirit had no other address tried; uptale.io is a language chooser that names Uptale but shows no product; avuedigital.com gave an SSL error and alcherax.ai timed out. Vendor Registry is settled: the owner ruled on 2026-12-23 ('fold Vendor Registry into SOVRA') and it was merged into sovra.",
+    "next": "For the 15, point the write-up round at a deeper page of the same site instead of changing the website. A person decides three: CARFAX's government page; elucd.com in or out; add Analogic or leave Leidos's record off. For the five, run scripts/find_websites.py or open uptale.io, avuedigital.com and alcherax.ai in a browser; a confirmed site lifts the ruling.",
     "evidence": [
       "data/website_review.json",
       "data/companies.json"
@@ -788,7 +788,6 @@
       "carfax",
       "elucd",
       "leidos-security-detection-automation",
-      "vendor-registry",
       "alchera-x",
       "avue-technologies",
       "alpha-vision",
@@ -817,7 +816,10 @@
     ],
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-23",
+    "resolved_by": "owner",
+    "resolved_why": "owner 2026-12-23: 'nuvei.com is theirs'. data/link_rulings.json clears the spam flag for the page as read (same title, same final host); link_check.cleared lets only the owner clear only a spam flag, never a STRONG gambling title, and the flag returns the day the page changes. check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw holds it."
   },
   {
     "id": "co-old-site-news-after-website-fix-2026-12-23",

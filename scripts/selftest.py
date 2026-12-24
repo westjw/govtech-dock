@@ -96689,6 +96689,55 @@ def check_sled_hq_jobs_reach_the_board() -> int:
         errors += fail("refresh.yml does not read SLED HQ's feed, with its secret, before the board is built")
     return errors
 
+def check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw() -> int:
+    """A spam flag the owner ruled wrong publishes the link, for that page only.
+
+    nuvei.com is Nuvei's own site, a payment processor serving gaming
+    merchants, so gambling words are on it for a real reason; link_check
+    called it spam and Nuvei published with no website. The owner confirmed
+    it (2026-12-23) and data/link_rulings.json clears it. The clearance must
+    not become a way round the spam rule: it holds only while the page has
+    the title and final host it was cleared on, only for a spam flag, only by
+    the owner, never for a title naming an unmistakable gambling word, and
+    never for a for-sale page or one over plain http.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import link_check as L
+    errors = 0
+    url, final, title = "https://www.pay.example", "https://www.pay.example/", "Pay | Payments for every merchant"
+    row = {"field": "website", "kind": "spam", "status": 200, "url": url, "final": final, "title": title}
+    rul = {url: {"company": "zz-pay", "clears": "spam", "final": final, "title": title,
+                 "why": "owner: theirs", "by": "owner", "on": "2026-12-23"}}
+    def hid(r, ru):
+        return url in L.hidden({"links": {"zz-pay": [r]}}, ru)
+    if hid(row, {}) is not True:
+        errors += fail("a spam flag with no ruling is published")
+    if hid(row, rul):
+        errors += fail("the owner's clearance of a spam flag does not publish the link")
+    for why, r, ru in (
+            ("the page's title changed", {**row, "title": "Pay | Online casino bonus"}, rul),
+            ("the page now lands on another host", {**row, "final": "https://bonus.example/"}, rul),
+            ("an agent, not the owner, cleared it", row, {url: {**rul[url], "by": "agent:x"}}),
+            ("the title names a casino", {**row, "title": "Casino Pay"},
+             {url: {**rul[url], "title": "Casino Pay"}}),
+            ("a for-sale page", {**row, "kind": "for_sale"}, {url: {**rul[url], "clears": "for_sale"}}),
+            ("plain http is for sale", {**row, "plain_http": {"kind": "for_sale"}}, rul),
+            ("the ruling clears for_sale, not spam", row, {url: {**rul[url], "clears": "for_sale"}})):
+        if not hid(r, ru):
+            errors += fail(f"a cleared spam flag still publishes when {why}")
+    # THE COMMITTED RULINGS: each the owner's, each a spam clearance with the
+    # page it was given on and a reason, each on a link the check has flagged
+    try:
+        committed = json.loads((ROOT / "data" / "link_rulings.json").read_text())
+    except FileNotFoundError:
+        committed = {}
+    for u, x in committed.items():
+        if not isinstance(x, dict) or x.get("by") != "owner" or x.get("clears") != "spam" \
+                or not all(x.get(k) for k in ("company", "final", "title", "why", "on")):
+            errors += fail(f"data/link_rulings.json: {u} is not an owner's spam clearance with its page and reason: {x}")
+    return errors
+
+
 def check_every_published_link_is_rechecked() -> int:
     """A link the board publishes is re-asked, and a casino is never published.
 
@@ -132165,6 +132214,7 @@ def main() -> int:
     errors += check_the_sign_in_secrets_are_made_and_shown_once()
     errors += check_the_claim_moves_to_hq_on_one_switch()
     errors += check_every_published_link_is_rechecked()
+    errors += check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw()
     errors += check_a_pruned_row_cannot_leak_into_the_archive()
     errors += check_a_pruned_row_lands_in_its_months_file()
     errors += check_every_archived_row_reads_back_in_order()

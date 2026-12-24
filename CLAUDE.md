@@ -9533,6 +9533,19 @@ says "slot" seven times (time slots), Trimble "spin" ten times (a spinner).
   the markup is not enough: legacymark.com loads a GoDaddy script.
 - Mutation-tested 13 of 13. Read the flagged list before trusting it.
 
+**The owner can clear a spam flag that is wrong (2026-12-23).** nuvei.com is
+Nuvei's own site: a payment processor serving gaming merchants, so gambling
+words are on it for a real reason, and it published with no website. He said
+"nuvei.com is theirs".
+- `data/link_rulings.json`, keyed by url: `{company, clears: "spam", final,
+  title, why, by: "owner", on}`, written through `admin.save_decisions`.
+- `link_check.cleared` honours it only while the flagged row has the same
+  title and the same final host: a hijacked domain changes its page and the
+  flag comes back that day. Only `by: "owner"`, only spam (never for_sale or
+  a plain-http finding), never a title with a STRONG gambling word.
+- `check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw` holds each
+  of those.
+
 **"No answer" says which silence (2026-10-08).** The 10-07 run listed 61
 websites with no status and no reason. Re-asked, 23 answered over plain http,
 and the rest were five different failures: domains gone from DNS, expired

@@ -31462,16 +31462,15 @@
         "why": "Local governments buying bid posting and supplier notification"
       },
       {
-        "id": "vendor-registry",
-        "why": "Governments buying vendor management and bid distribution"
-      },
-      {
         "id": "beacon-bid",
         "why": "Agencies buying e-procurement solicitation and evaluation"
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "Vendor Registry"
+    ]
   },
   {
     "id": "avila",
@@ -149840,7 +149839,7 @@
         "why": "Public agencies buying hosted eProcurement and supplier registration"
       },
       {
-        "id": "vendor-registry",
+        "id": "sovra",
         "why": "Small/mid governments buying vendor management and bid distribution"
       },
       {
@@ -149900,7 +149899,7 @@
         "why": "Agencies buying eProcurement bid management"
       },
       {
-        "id": "vendor-registry",
+        "id": "sovra",
         "why": "Small and mid-size governments buying vendor management and bid distribution"
       },
       {
@@ -149968,71 +149967,6 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
-  },
-  {
-    "id": "vendor-registry",
-    "name": "Vendor Registry",
-    "website": "https://vendorregistry.com",
-    "location": "Knoxville, TN",
-    "year_founded": 2013,
-    "sector": "General Gov",
-    "category": "Procurement & Payments",
-    "description": "Vendor management and bid distribution for small and mid-size governments",
-    "ats": {
-      "type": "unknown",
-      "ref": null
-    },
-    "hiring": {
-      "status": "Unknown",
-      "note": "no ATS on file",
-      "roles": [],
-      "checked": "2026-12-23"
-    },
-    "govtech": true,
-    "researched": false,
-    "vendor_type": "GovTech Product",
-    "source": "competitor sweep",
-    "competitors": [
-      {
-        "id": "demandstar",
-        "why": "Local governments buying bid posting and supplier notification"
-      },
-      {
-        "id": "ionwave-technologies",
-        "why": "Cities, counties and schools buying eBidding and vendor management"
-      },
-      {
-        "id": "sovra",
-        "why": "Agencies buying bid distribution and procurement platform"
-      },
-      {
-        "id": "bid-locker",
-        "why": "Local agencies buying electronic bid submission"
-      },
-      {
-        "id": "beacon-bid",
-        "why": "Agencies buying solicitation posting and supplier bid discovery"
-      },
-      {
-        "id": "ebid-systems",
-        "why": "Public agencies buying eProcurement and supplier registration"
-      },
-      {
-        "id": "planetbids",
-        "why": "Public agencies buying bid and vendor management"
-      },
-      {
-        "id": "bids-tenders",
-        "why": "Agencies buying bid management and supplier portal"
-      }
-    ],
-    "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "out_of_scope": {
-      "on": "2026-12-23",
-      "by": "agent:data-fix-2026-12-23 under the owner's rule: nothing publishes without a confirmed website (2026-10-04)",
-      "why": "closed to new business: vendorregistry.com (read 2026-12-23) says 'We're no longer accepting new purchasers on our platform' and 'We're no longer accepting new vendors', and sends purchasers to SOVRA and vendors to Bidnet Direct"
     }
   },
   {
@@ -150162,10 +150096,6 @@
       {
         "id": "mdf-commerce",
         "why": "Public buyers buying bid notification platforms"
-      },
-      {
-        "id": "vendor-registry",
-        "why": "Small and mid-size governments buying bid distribution"
       },
       {
         "id": "beacon-bid",
@@ -150531,7 +150461,7 @@
         "why": "Local agencies buying electronic bid submission"
       },
       {
-        "id": "vendor-registry",
+        "id": "sovra",
         "why": "Small and mid-size governments buying vendor registration and bid distribution"
       },
       {
