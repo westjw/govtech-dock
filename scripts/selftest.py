@@ -130592,7 +130592,13 @@ def check_the_watch_sweep_rereads_a_probed_feed() -> int:
     2026-12-19). Such a page links fewer than three articles by definition, so
     re-reading the page alone finds nothing new; the committed entry names
     the feed, and revisit_news - from the committed index alone, as news.yml
-    runs it with no bodies - reads it again, so a new item is found."""
+    runs it with no bodies - reads it again, so a new item is found.
+
+    AND A FEED THAT DID NOT ANSWER SAYS SO (blind review, 2026-12-24: the mark
+    could be dropped and every check stayed green). What was read of it before
+    is kept, marked `failed` with the reason, so news.extract does not count
+    those items as a read of the site today (read_on); the mark goes when the
+    feed answers again."""
     import fetch_profiles as fp
     import news
     errors = 0
@@ -130619,6 +130625,29 @@ def check_the_watch_sweep_rereads_a_probed_feed() -> int:
         again = fp.index_entry(rec, entry)
         if again.get("feeds") != [feed]:
             errors += fail(f"a watch sweep's index entry forgot the feed: {again.get('feeds')!r}")
+        # the site stops answering: the page and the feed both refuse (the body is on disk here)
+        today = dt.date.today().isoformat()
+        if news.extract(_np_company(), rec, today).get("read_on") != today:
+            errors += fail("news.extract: a newsroom and feed read today are not a read of today")
+        was = (st["web"][f"{_NP_A}/newsroom"], st["web"][feed])
+        st["web"][f"{_NP_A}/newsroom"] = st["web"][feed] = (403, "")
+        robots._CACHE.clear()
+        silent = fp.revisit_news(_np_company(), rec, entry)
+        kept = (silent.get("feed") or [{}])[0]
+        if len(kept.get("items") or []) != len(rec["feed"][0]["items"]) or "403" not in str(kept.get("failed")):
+            errors += fail(f"a feed that refused must keep what was read of it before, marked `failed` "
+                           f"with the reason: failed={kept.get('failed')!r}, {len(kept.get('items') or [])} items")
+        got = news.extract(_np_company(), silent, today)
+        if got.get("read_on") is not None or not got["items"]:
+            errors += fail(f"news.extract counted a feed carried forward from before as a read of the "
+                           f"site today (read_on {got.get('read_on')!r}, {len(got['items'])} items)")
+        st["web"][f"{_NP_A}/newsroom"], st["web"][feed] = was
+        robots._CACHE.clear()
+        back = fp.revisit_news(_np_company(), silent, fp.index_entry(silent, entry))
+        if any("failed" in f for f in back.get("feed") or [{"failed": 1}]) \
+                or news.extract(_np_company(), back, today).get("read_on") != today:
+            errors += fail(f"a feed that answers again must lose its `failed` mark and count as a read: "
+                           f"{[f.get('failed') for f in back.get('feed') or []]}")
     errors += len(st["leaked"])
     return errors
 
