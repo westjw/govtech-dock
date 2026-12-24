@@ -24967,6 +24967,103 @@ def check_discovery_probes_the_oldest_first() -> int:
     return errors
 
 
+def check_discovery_counts_failures_in_a_row() -> int:
+    """A site that fails every Sunday stops being asked every Sunday, and the desk lists it.
+
+    discovery_log.json kept only the latest attempt, so a wall that had stood
+    since August looked like a bad day and was re-probed weekly: read back
+    over the log's 37 committed versions (2026-08-19..12-20), 128 of the 163
+    boardless companies marked retry_soon had failed five or more attempts in
+    a row and the 12-20 run spent 97 of 300 probes on blocked or unreachable
+    sites. The entry now counts failures in a row; from STREAK_SLOW the
+    company waits RETRY_DAYS, and the Blocked boards tab lists the longest
+    streak first with the count in the line it prints. A retry the wiring
+    door asked for is not a failure, a run never counts its own checkpoint,
+    and a clean read starts the count again.
+    """
+    import datetime as dt
+    import admin as _admin
+    import discover_ats as da
+    errors = 0
+    today = dt.date.today()
+
+    def ago(days: int) -> str:
+        return (today - dt.timedelta(days=days)).isoformat()
+    wall = {"id": "zz-wall", "found": None, "retry_soon": True, "note": "blocked at the door (HTTP 403)"}
+    e = None
+    for n, days in enumerate((28, 21, 14, 7), 1):
+        e = da.log_entry(wall, ago(days), e)
+        if e.get("failed_runs") != n or e.get("failing_since") != ago(28):
+            errors += fail(f"failure {n} in a row reads failed_runs={e.get('failed_runs')} since "
+                           f"{e.get('failing_since')}, not {n} since {ago(28)}")
+    if da.STREAK_SLOW != 4 or da.stale(e):
+        errors += fail(f"a company that failed {da.STREAK_SLOW} runs in a row is due again after 7 days; it "
+                       f"waits {da.RETRY_DAYS} like any finished answer")
+    if not da.stale(dict(e, on=ago(da.RETRY_DAYS))):
+        errors += fail(f"a company on the slow cycle is never asked again; it is due after {da.RETRY_DAYS} days")
+    third = dict(e, failed_runs=3)
+    if not da.stale(third):
+        errors += fail("three failures in a row already stopped the weekly retry; a bad fortnight is not a wall")
+    same_day = da.log_entry(wall, e["on"], e)
+    if same_day.get("failed_runs") != 4:
+        errors += fail(f"a second run on the same day counted the failure twice: {same_day}")
+    ok = da.log_entry({"id": "zz-wall", "found": None, "note": "no board found"}, ago(0), e)
+    if "failed_runs" in ok or "failing_since" in ok:
+        errors += fail(f"a site that read cleanly kept its failure streak: {ok}")
+    door = da.log_entry({"id": "zz-wall", "found": None, "retry_soon": True,
+                         "note": "a greenhouse board named on a page read, for the wiring door's two checks"},
+                        ago(0), e)
+    if "failed_runs" in door:
+        errors += fail("a retry the wiring door asked for was counted as a failed probe")
+    for words in ("could not fetch the site (ConnectionError)", "gave up after 60s", "probe crashed: KeyError"):
+        if not da.failed({"retry_soon": True, "note": words}):
+            errors += fail(f"{words!r} is not read as a failure of the day")
+    legacy = {"on": ago(7), "found": False, "retry_soon": True, "note": "could not fetch the site (SSLError)"}
+    nxt = da.log_entry(wall, ago(0), legacy)
+    if (nxt.get("failed_runs"), nxt.get("failing_since")) != (2, ago(7)):
+        errors += fail(f"an entry written before streaks were counted, itself a failure, must count as "
+                       f"one: got {nxt}")
+    for kept in ("weak", "careers_link_to"):
+        got = da.log_entry({"id": "x", "found": None, "note": "n", kept: "v"}, ago(0), None)
+        if not got.get(kept):
+            errors += fail(f"log_entry dropped {kept!r}, which the log has always kept")
+    src = _code_only(ROOT / "scripts" / "discover_ats.py")
+    if src.count('log[r["id"]] = log_entry(r, today, log_before.get(r["id"]))') != 2 \
+            or "log_before = dict(log)" not in src:
+        errors += fail("discover_ats.main does not write both its checkpoint and its final log through "
+                       "log_entry against the log as it stood before the run")
+
+    def co(cid):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.example", "description": "",
+                "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": None}}
+    log = {"zz-bad-day": {"on": ago(3), "found": False, "retry_soon": True, "failed_runs": 1,
+                          "failing_since": ago(3), "note": "blocked at the door (HTTP 403)"},
+           "zz-old-wall": {"on": ago(2), "found": False, "retry_soon": True, "failed_runs": 9,
+                           "failing_since": ago(60), "note": "could not fetch the site (ConnectionError)"},
+           "zz-legacy": {"on": ago(20), "found": False, "retry_soon": True,
+                         "note": "blocked at the door (HTTP 403)"},
+           "zz-new-wall": {"on": ago(1), "found": False, "retry_soon": True, "failed_runs": 4,
+                           "failing_since": ago(22), "note": "gave up after 60s"}}
+    with _sandbox_admin({"companies.json": [co(c) for c in log],
+                         "manual.json": {"checks": {}, "postings": []},
+                         "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}):
+        rows = _admin.q_blocked(_admin.read_companies(), {"organizations": []})
+    order = [r["id"] for r in rows]
+    if order != ["zz-old-wall", "zz-new-wall", "zz-legacy", "zz-bad-day"]:
+        errors += fail(f"Blocked boards lists {order}: the longest failure streak first, then the oldest probe")
+    by = {r["id"]: r for r in rows}
+    said = (by.get("zz-old-wall") or {}).get("probe_note") or ""
+    if "failed 9 weekly probes in a row" not in said or ago(60) not in said or f"{da.RETRY_DAYS} days" not in said \
+            or "could not fetch the site" not in said:
+        errors += fail(f"a long-blocked row does not say its reason, its streak and its new cycle: {said!r}")
+    if "in a row" in ((by.get("zz-bad-day") or {}).get("probe_note") or ""):
+        errors += fail("a company blocked once is described as a standing wall")
+    return errors
+
+
+
 def check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge() -> int:
     """Without the web, keep/drop on existing edges is all that can land.
 
@@ -132753,6 +132850,7 @@ def main() -> int:
     errors += check_two_rulings_never_share_a_journal_id()
     errors += check_a_shortlist_is_reachable_by_the_company_it_is_about()
     errors += check_discovery_probes_the_oldest_first()
+    errors += check_discovery_counts_failures_in_a_row()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
     errors += check_the_gate_shows_the_exceptions_and_rules_on_nothing()

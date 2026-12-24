@@ -10807,6 +10807,21 @@ The same shape appeared the same day in build_board: 47 boards "network error"
 in one build, and Civica, Career TEAM and BibliU all read perfectly minutes
 later.
 
+**The log counts failures in a row (2026-12-24).** It kept only the latest
+attempt, so a standing wall was re-probed weekly like a bad day: over the log's
+37 committed versions, 128 of 163 retry_soon companies had failed five or more
+attempts running, and the 12-20 run spent 97 of 300 probes on them.
+- `discover_ats.log_entry` writes every entry: `failed_runs` and
+  `failing_since` on a failure (`failed`: retry_soon and the note says blocked,
+  could not fetch, gave up or crashed), counted against the log as it stood
+  before the run. A clean read, or a retry the wiring door asked for, starts
+  the count again.
+- From `STREAK_SLOW` (4) `stale` waits `RETRY_DAYS`, and `q_blocked` lists the
+  longest streak first with the count in the note the tab prints: the worklist
+  for a hand board sweep.
+- `check_discovery_counts_failures_in_a_row` (four mutants). The count starts
+  from 12-24; history was not back-filled.
+
 ## Two scheduled sweeps that had stopped, and the bound each needed (found 2026-09-26)
 
 **news.yml was cancelled at its 90-minute timeout on 55 of 58 runs between

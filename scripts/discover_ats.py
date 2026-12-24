@@ -271,6 +271,59 @@ def probe_order(c: dict, log: dict) -> tuple:
     return (on, SECTOR_ORDER.get(c.get("sector"), 9))
 
 
+# THE SAME WALL, EVERY SUNDAY. A blocked or unreachable site is asked again in
+# RETRY_SOON_DAYS, which is right for a bad day and wrong for a standing
+# answer: the log kept only the latest attempt, so the sweep could not tell
+# them apart. Read back over the 37 committed versions of discovery_log.json
+# (2026-08-19..12-20), 128 of the 163 boardless companies marked retry_soon
+# had failed five or more attempts in a row, 97 eight or more, and the 12-20
+# run spent 97 of its 300 probes on sites that were blocked or unreachable.
+# So an entry counts its failures in a row (`failed_runs`, with
+# `failing_since`), and from STREAK_SLOW the company waits RETRY_DAYS like any
+# finished answer and is listed, longest streak first, in the desk's Blocked
+# boards tab: a worklist for a hand board sweep, never a verdict on the company.
+STREAK_SLOW = 4
+# What a failure says in its note: the site turned the probe away, did not
+# answer, ran out the company's time, or crashed the probe. (admin.py's
+# BLOCKED_MARKERS reads the same words.) A retry the wiring door asked for is
+# not one: nothing failed, a question is waiting.
+FAILURE_WORDS = ("blocked at", "could not fetch", "gave up after", "probe crashed")
+
+
+def failed(entry: dict | None) -> bool:
+    """This result, or log entry, is a failure of the day: asked again soon
+    because the site was blocked or unreachable."""
+    e = entry or {}
+    return bool(e.get("retry_soon")) and any(w in str(e.get("note") or "") for w in FAILURE_WORDS)
+
+
+def log_entry(r: dict, today: str, before: dict | None) -> dict:
+    """What discovery_log.json keeps of one probe. `before` is the company's
+    entry as the log stood BEFORE this run (a run checkpoints as it goes, and
+    must not count its own earlier write as last week's failure). A failure
+    after a failure counts one more; anything else starts clean. An entry
+    from before 2026-12-24 that reads as a failure counts as one."""
+    e = {"on": today, "found": bool(r.get("found")), "note": r["note"]}
+    if r.get("retry_soon"):
+        e["retry_soon"] = True
+    if r.get("weak"):
+        e["weak"] = True
+    if r.get("careers_link_to"):
+        e["careers_link_to"] = r["careers_link_to"]
+    if failed(r):
+        was = before if isinstance(before, dict) else {}
+        try:
+            n = int(was.get("failed_runs") or 0)
+        except (TypeError, ValueError):
+            n = 0
+        if not n and failed(was):
+            n = 1
+        again_today = was.get("on") == today and n
+        e["failed_runs"] = n if again_today else n + 1
+        e["failing_since"] = (was.get("failing_since") or was.get("on") or today) if n else today
+    return e
+
+
 def stale(entry: dict | None) -> bool:
     if not entry:
         return True
@@ -278,7 +331,12 @@ def stale(entry: dict | None) -> bool:
         age = (dt.date.today() - dt.date.fromisoformat(entry["on"])).days
     except (KeyError, ValueError):
         return True
-    return age >= (RETRY_SOON_DAYS if entry.get("retry_soon") else RETRY_DAYS)
+    try:
+        streak = int(entry.get("failed_runs") or 0)
+    except (TypeError, ValueError):
+        streak = 0
+    soon = entry.get("retry_soon") and streak < STREAK_SLOW
+    return age >= (RETRY_SOON_DAYS if soon else RETRY_DAYS)
 
 
 # Discovery probes do not need the fetcher's patience. At 20 seconds a request
@@ -1720,6 +1778,8 @@ def main() -> int:
 
     print(f"probing {len(todo)} companies with {a.workers} workers...", flush=True)
     today = dt.date.today().isoformat()
+    # the log as it stood before this run: what a failure streak counts from
+    log_before = dict(log)
     results = []
     by_id_all = {c["id"]: c for c in companies}
 
@@ -1727,14 +1787,7 @@ def main() -> int:
         """Write what we have. Without this a long sweep that is interrupted, or
         that someone has to stop, loses every probe it completed."""
         for r in results:
-            log[r["id"]] = {"on": today, "found": bool(r.get("found")),
-                            "note": r["note"]}
-            if r.get("retry_soon"):
-                log[r["id"]]["retry_soon"] = True
-            if r.get("weak"):
-                log[r["id"]]["weak"] = True
-            if r.get("careers_link_to"):
-                log[r["id"]]["careers_link_to"] = r["careers_link_to"]
+            log[r["id"]] = log_entry(r, today, log_before.get(r["id"]))
             if a.write and r.get("found"):
                 by_id_all[r["id"]]["ats"] = r["found"]
         LOG.write_text(json.dumps(log, indent=1) + "\n")
@@ -1959,13 +2012,13 @@ def main() -> int:
               f"and requeued in {RETRY_SOON_DAYS} days.")
 
     for r in results:
-        log[r["id"]] = {"on": today, "found": bool(r.get("found")), "note": r["note"]}
-        if r.get("retry_soon"):
-            log[r["id"]]["retry_soon"] = True
-        if r.get("weak"):
-            log[r["id"]]["weak"] = True
-        if r.get("careers_link_to"):
-            log[r["id"]]["careers_link_to"] = r["careers_link_to"]
+        log[r["id"]] = log_entry(r, today, log_before.get(r["id"]))
+    slowed = sum(1 for r in results if (log[r["id"]].get("failed_runs") or 0) >= STREAK_SLOW)
+    if slowed:
+        # counts only: the workflow's log is public
+        print(f"{slowed} of those have now failed {STREAK_SLOW} or more runs in a row: asked again "
+              f"in {RETRY_DAYS} days, not {RETRY_SOON_DAYS}, and listed longest first in the "
+              f"desk's Blocked boards tab.")
 
     if not a.write:
         print("\ndry run. re-run with --write to record the discoveries.")

@@ -664,7 +664,17 @@ def _probe(cid: str, log: dict | None = None) -> dict:
     state = ("blocked" if e.get("retry_soon")
              or any(mk in note for mk in BLOCKED_MARKERS)
              else "none-found")
-    return {"state": state, "note": note, "on": e.get("on")}
+    # HOW MANY RUNS IN A ROW IT HAS FAILED (discover_ats.log_entry): what the
+    # Blocked boards tab sorts by, and why the sweep stopped asking weekly
+    try:
+        streak = int(e.get("failed_runs") or 0)
+    except (TypeError, ValueError):
+        streak = 0
+    # an entry from before the count was kept, itself a failure, is one
+    if not streak and discover_ats.failed(e):
+        streak = 1
+    return {"state": state, "note": note, "on": e.get("on"),
+            "streak": streak, "since": e.get("failing_since")}
 
 
 # A company somebody just worked by hand should not be back at the top of the
@@ -910,6 +920,7 @@ def _board_rows(companies, board):
                "events": _events(c.get("description")),
                "probe": pr["state"], "probe_note": pr["note"],
                "probed_on": pr["on"],
+               "streak": pr.get("streak") or 0, "failing_since": pr.get("since"),
                "tier": o.get("tier") or 3}
 
 
@@ -942,12 +953,25 @@ def q_blocked(companies, board) -> list:
     """Blocked or unreachable when probed: a retry pile, not a worklist.
 
     A 403 or a timeout is not evidence of anything except that the fetcher
-    was turned away. These re-probe themselves after seven days; the button
-    here is for retrying one NOW, when you think the block was transient or
-    you just fixed the website field.
+    was turned away. These re-probe themselves after seven days (45 once a
+    company has failed four runs in a row; those sort first and say so); the
+    button here is for retrying one NOW, when you think the block was
+    transient or you just fixed the website field.
     """
     out = [r for r in _board_rows(companies, board) if r["probe"] == "blocked"]
-    out.sort(key=lambda r: (r["probed_on"] or "", r["name"]))
+    # THE LONGEST WALL FIRST, AND THE ROW SAYS SO. 128 boardless companies had
+    # failed five or more weekly probes in a row by 2026-12-20 and were asked
+    # again every Sunday with nothing to tell them from a site having a bad
+    # day. From discover_ats.STREAK_SLOW failures in a row the sweep asks every
+    # RETRY_DAYS, and the note (the line the tab prints) carries the count: these
+    # are the ones a hand board sweep or a browser should take.
+    for r in out:
+        if r["streak"] >= discover_ats.STREAK_SLOW:
+            r["probe_note"] = (f"{r['probe_note'] or 'blocked or unreachable'} - failed {r['streak']} "
+                               f"weekly probes in a row"
+                               + (f" since {r['failing_since']}" if r.get("failing_since") else "")
+                               + f", so it is now asked every {discover_ats.RETRY_DAYS} days")
+    out.sort(key=lambda r: (-r["streak"], r["probed_on"] or "", r["name"]))
     return out
 
 
