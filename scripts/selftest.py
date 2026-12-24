@@ -5842,6 +5842,31 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
         errors += fail(f"add_company --write did not leave companies.json in the format it was read in "
                        f"(indent 2, ASCII): a one-company pull request would rewrite every line (rc {rc})")
 
+    # AND ONLY IF THE RECORDS COME BACK EQUAL (a mutant that wrote without
+    # comparing survived the blind review). The format step rewrites the whole
+    # file after the journal has recorded the write: a serialiser that changed
+    # one value would put a record on disk the journal never saw.
+    import merge_data
+    box = pathlib.Path(tempfile.mkdtemp(prefix="gtd-keep-format-"))
+    keep_dumps = merge_data.dumps_like
+    try:
+        f = box / "companies.json"
+        like = _json.dumps(gran, indent=2, ensure_ascii=True) + "\n"
+        as_written = _json.dumps(gran + accent, indent=1)
+        f.write_text(as_written)
+        merge_data.dumps_like = lambda records, like_: _json.dumps(records[:-1], indent=2) + "\n"
+        odd = add_company.keep_file_format(f, like)
+        if not odd or "would not come back the same" not in odd or f.read_text() != as_written:
+            errors += fail(f"keep_file_format rewrote companies.json from a serialiser that lost a record "
+                           f"(said {odd!r}): the file must stay as the journalled write left it")
+        merge_data.dumps_like = keep_dumps
+        if add_company.keep_file_format(f, like) or f.read_text() != _json.dumps(gran + accent, indent=2,
+                                                                                ensure_ascii=True) + "\n":
+            errors += fail("keep_file_format did not put an equal file back in the committed format")
+    finally:
+        merge_data.dumps_like = keep_dumps
+        shutil.rmtree(box, ignore_errors=True)
+
     # WHOSE ADDRESS IT IS: equal registrable hosts, never a substring. On
     # 2026-12-24's file bi.com read as Masabi, rts.com as 33alerts.com,
     # box.com as PlotBox and way.com as Everway.
@@ -97681,6 +97706,49 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
                    get=stub, workers=1)["zz-dead"][0]
     if (dead.get("sibling") or {}).get("kind") != "unread":
         errors += fail(f"a twin that was asked and did not answer leaves no mark on the row: {dead}")
+    # ONE REQUEST AT A WALL (blind review, 2026-12-24: a mutant that asked the
+    # twin of every unread link survived). A 403 is a server that is there, and
+    # so is one that hangs up: neither is about to be called gone, so neither
+    # gets a second request at its other spelling, every week
+    pages.update({
+        "https://www.wall.example": (403, "https://www.wall.example", "<title>Just a moment...</title>"
+                                     "<h1>Checking your browser before you reach Riverbend Steel</h1>", ""),
+        "https://www.busy.example": (503, "https://www.busy.example", "", ""),
+        "https://www.hangup.example": (None, "https://www.hangup.example", "", "connection dropped"),
+        "https://www.slow.example": (None, "https://www.slow.example", "", "timed out"),
+        "https://moved.example": (200, "https://buyer.example/", "<title>Riverbend Steel Fabricators | "
+                                  "Structural steel since 1961</title><h1>Riverbend Steel Fabricators</h1>"),
+        "https://casino.example": (200, "https://casino.example/", "<title>Casino slots online</title>"
+                                   "<h1>Riverbend Steel Fabricators jackpot sportsbook betting spins</h1>")})
+    walls = [{"id": "zz-wall", "name": "Wall Ledger Systems", "website": "https://www.wall.example"},
+             {"id": "zz-busy", "name": "Busy Ledger Systems", "website": "https://www.busy.example"},
+             {"id": "zz-hangup", "name": "Hangup Ledger Systems", "website": "https://www.hangup.example"},
+             {"id": "zz-slow", "name": "Slow Ledger Systems", "website": "https://www.slow.example"},
+             {"id": "zz-moved", "name": "Moved Ledger Systems", "website": "https://moved.example"},
+             {"id": "zz-casino", "name": "Casino Ledger Systems", "website": "https://casino.example"}]
+    del asked[:]
+    wall_names: dict = {}
+    got_w = L.check(walls, get=stub, workers=1, names=wall_names)
+    for cid, url in (("zz-wall", "https://www.wall.example"), ("zz-busy", "https://www.busy.example")):
+        if [u for u in asked if "wall.example" in u or "busy.example" in u].count(url) != 1 \
+                or url.replace("www.", "") in asked or got_w[cid][0].get("sibling"):
+            errors += fail(f"{url} answered HTTP {got_w[cid][0].get('status')} and was asked "
+                           f"{[u for u in asked if url.split('.')[1] in u]}: a site that turns the check away "
+                           f"gets exactly one request")
+    if "https://hangup.example" in asked or got_w["zz-hangup"][0].get("sibling"):
+        errors += fail("the twin was asked of a site that hung up: a dropped connection is a refusal "
+                       "(state()), never a domain about to be called gone")
+    if "https://slow.example" not in asked or (got_w["zz-slow"][0].get("sibling") or {}).get("url") != "https://slow.example":
+        errors += fail("the twin was not asked of a site that timed out: a silence other than a hang-up "
+                       "is what the other spelling is for")
+    # THE NAME TEST IS FOR PAGES THAT ANSWERED OK. A challenge page is titled
+    # "Just a moment", a moved link carries its buyer's title and a hijacked one
+    # a casino's: each has its own finding, and none is "never names the company"
+    if wall_names:
+        errors += fail(f"the name test ran on links that did not answer ok ({sorted(wall_names)}): the "
+                       f"suspicion pile would fill with challenge pages and redirects")
+    if [k for k in ("zz-wall", "zz-moved", "zz-casino") if got_w[k][0].get("kind") == "ok"]:
+        errors += fail("fixture: the wall, the moved link and the casino page must not read ok")
 
     # DOES THE PAGE NAME THE COMPANY: a suspicion, off the title and h1 in hand
     if set(names) != {"zz-fine"} or names["zz-fine"].get("kind") != "never_names" \
@@ -97848,6 +97916,18 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
             or reg4[0].get("resolved_by") or op.problems_with(reg4[0]):
         errors += fail(f"a pile that emptied and filled again on one day is {reg4}: its own row of that day, "
                        f"open again, and nothing left on it that says resolved ({said})")
+    # A ROW THAT BREAKS THE REGISTER'S RULES STOPS THE WRITE (a mutant that
+    # never asked survived the blind review): the desk shows this file, and the
+    # register's own --check runs in every workflow's self-test
+    reg6: list = []
+    try:
+        L.keep_register({"gone": [dict(r, why="x" * 950) for r in pile_of(1)]}, day(0), register=reg6,
+                        dismissed=set())
+        errors += fail("keep_register kept a row whose `says` runs past the register's limit: its rules "
+                       "(open_problems.problems_with) are not asked before the write")
+    except SystemExit as exc:
+        if "breaks the register's rules" not in str(exc):
+            errors += fail(f"keep_register stopped on a bad row without saying why: {exc}")
     # AND NOTHING IS RESOLVED FOR WANT OF A HISTORY: carried from a file with no
     # since/checks every row is at two checks, both counted piles are empty, and
     # the rows for 50 and 124 websites were marked resolved (the real files)

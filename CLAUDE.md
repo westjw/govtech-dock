@@ -9582,7 +9582,8 @@ published websites gave no answer in all eight weekly files to 12-23.
 - `piles` lists published websites gone or refused `PILE_CHECKS` (3) checks
   running, never added together (12-23: 50 gone, 124 refused; all 40 dropped
   connections began the same week). `sibling` is the www / no-www twin, asked
-  before a domain is called gone.
+  before a domain is called gone: only of a link with no answer at all, never
+  of a 403/429/5xx or a dropped connection (one request at a wall).
 - `names`: websites whose title and h1 never name the company, any alias,
   brand, parent or its own address label (`name_suspicion`; no request, no
   model). A suspicion only: a same-name stranger passes it, and an alias a
@@ -9601,7 +9602,10 @@ published websites gave no answer in all eight weekly files to 12-23.
   from such a file every row reads two checks and both piles come out empty.
   `--piles` prints them; `--recount` rebuilt the history from the weekly files
   in git.
-- `check_the_link_check_remembers_and_files_its_piles` (seven mutants).
+- `check_the_link_check_remembers_and_files_its_piles`. A new behaviour gets
+  a case there: the blind review of 12-24 broke three it did not hold (the
+  twin asked at every wall, the name test on pages that did not answer ok,
+  the register's rules never asked) and all three passed.
 
 ## Jobs posted on SLED HQ reach the board through a feed (2026-10-05)
 

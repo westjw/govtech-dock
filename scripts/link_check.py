@@ -281,7 +281,12 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         # on file: www.sspco.com has no address and sspco.com answers. One
         # more request, for a link that gave no answer at all; evidence for
         # the record, like plain_http - the published link stays unread.
-        twin = sibling_of(url) if status is None else None
+        # NEVER OF A SITE THAT ANSWERED OR HUNG UP. A 403, a 429 or a 5xx is
+        # a server that is there, and so is a dropped connection (state():
+        # all 40 on 2026-12-23 began the same week, a wall hanging up on this
+        # network): no domain is about to be called gone, and a second
+        # request at every wall, every week, is what gets a crawler refused.
+        twin = sibling_of(url) if status is None and res["why"] != "connection dropped" else None
         if twin:
             s3, f3, b3, _w = (tuple(get(twin)) + ("",))[:4]
             # written either way: a pile row can only say "the other
