@@ -88188,6 +88188,138 @@ def check_intake_writes_only_issued_tags() -> int:
     return errors
 
 
+def check_a_floor_line_read_as_someone_else_tags_no_board_company() -> int:
+    """A floor line a reader called a supplier or an agency does not tag the
+    board company that happens to answer to its name.
+
+    NAYS 2026 lists "Matterhorn": its logo links to the association's own
+    insurance page, and the floor's reader filed it `supplier`, "not the
+    board's Court Innovations Matterhorn (court ODR); insurer" (2026-12-16).
+    Intake tags a record on file by name or alias alone, so the tag went onto
+    that company anyway, was carried to Catalis by the 2026-12-23 merge (which
+    took the alias "Matterhorn (Court Innovations)"), dropped with the merged
+    record, and put back on 2026-12-24 by a restoration that asked only
+    whether the name was on the floor. Held here: the door does not tag a
+    board company off a line a reader called anything but a vendor (unless the
+    floor links the company's own website), says so, and no tag on file rests
+    on such a line.
+    """
+    import conference_intake as ci
+    errors = 0
+    board = {"id": "zz-court", "name": "Zz Court Systems", "website": "https://www.zz-court.example",
+             "also_known_as": ["Matterhorn (Zz Court Innovations)"]}
+    cases = (
+        ("a line the reader called a supplier", "company", board,
+         {"name": "Matterhorn", "website": None, "read": {"verdict": "supplier"}}, True),
+        ("a line the reader called an agency", "company", board,
+         {"name": "Matterhorn", "read": {"verdict": "agency"}}, True),
+        ("a line the reader called a vendor", "company", board,
+         {"name": "Matterhorn", "read": {"verdict": "vendor"}}, False),
+        ("a line nobody read", "company", board, {"name": "Matterhorn", "is_govtech": None}, False),
+        ("a line the name rule alone called not govtech", "company", board,
+         {"name": "Matterhorn", "is_govtech": False}, False),
+        ("a supplier's line that links the company's own website", "company", board,
+         {"name": "Matterhorn", "website": "https://zz-court.example/booth", "read": {"verdict": "supplier"}}, False),
+        ("a supplier's line that links another site", "company", board,
+         {"name": "Matterhorn", "website": "https://insurer.example", "read": {"verdict": "supplier"}}, True),
+        ("a supplier on file, read a supplier", "supplier", {"id": "zz-paving", "name": "Zz Paving"},
+         {"name": "Zz Paving", "read": {"verdict": "supplier"}}, False),
+    )
+    for what, kind, row, ex, want in cases:
+        if ci.read_as_another(kind, row, ex) is not want:
+            errors += fail(f"read_as_another on {what} is {not want}, wanted {want}")
+
+    # THE DOOR, driven: the board company is not tagged, and a person is told
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-read-as-another-"))
+    keep = (ci.DATA, ci.STAGE, ci.admin.read_companies, ci.admin.validate, ci.admin.save_companies,
+            ci.admin.write_atomic, sys.argv)
+    try:
+        tag = "Zz Floor 2026"
+        comps = [dict(board, source="direct add", description="Court case software"),
+                 {"id": "zz-linked", "name": "Zz Linked", "website": "https://zz-linked.example",
+                  "source": "direct add", "description": "Permits"},
+                 {"id": "zz-plain", "name": "Zz Plain", "website": "https://zz-plain.example",
+                  "source": "direct add", "description": "Budgets"}]
+        (tmp / "conferences.json").write_text(json.dumps({"conferences": [{"event_tag": tag, "conference": "Zz Floor"}]}))
+        (tmp / "suppliers.json").write_text(json.dumps([{"id": "zz-paving", "name": "Zz Paving", "website": None}]))
+        (tmp / "schema.json").write_text((ROOT / "data" / "schema.json").read_text())
+        staged = tmp / "exhibitors_Zz_Floor_2026.json"
+        staged.write_text(json.dumps({"event_tag": tag, "found": True, "quality": "read", "exhibitors": [
+            {"name": "Matterhorn", "website": None, "is_govtech": False, "read": {"verdict": "supplier"}},
+            {"name": "Zz Linked", "website": "https://www.zz-linked.example/", "is_govtech": False,
+             "read": {"verdict": "supplier"}},
+            {"name": "Zz Plain", "website": None, "is_govtech": True, "read": {"verdict": "vendor"}},
+            {"name": "Zz Paving", "website": None, "is_govtech": False, "read": {"verdict": "supplier"}}]}))
+        report = tmp / "report.json"
+        ci.DATA, ci.STAGE = tmp, tmp / "conference_intake"
+        ci.admin.read_companies = lambda: comps
+        ci.admin.validate = lambda companies: None
+        ci.admin.save_companies = lambda *a, **k: None
+        ci.admin.write_atomic = lambda name, obj: (tmp / name).write_text(json.dumps(obj))
+        sys.argv = ["conference_intake.py", str(staged), "--event-tag", tag, "--no-hq-export",
+                    "--report-json", str(report)]
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            rc = ci.main()
+        by = {c["id"]: c for c in comps}
+        if rc or tag in by["zz-court"]["source"] or tag in by["zz-court"]["description"]:
+            errors += fail(f"a floor line its reader called a supplier tagged the board company that carries "
+                           f"its name as an alias: {by['zz-court']['source']!r} (exit {rc})")
+        for cid in ("zz-linked", "zz-plain"):
+            if tag not in by[cid]["source"] or tag not in by[cid]["description"]:
+                errors += fail(f"{cid} was not tagged: a line that links the company's own website, or that "
+                               f"a reader called a vendor, is the company")
+        paving = json.loads((tmp / "suppliers.json").read_text())[0]
+        if tag not in (paving.get("description") or ""):
+            errors += fail("a supplier on file whose line was read a supplier was not tagged as before")
+        got = json.loads(report.read_text())
+        if got.get("read_as_another") != 1 or got.get("tagged") != 3 \
+                or any(t.get("id") == "zz-court" for t in got.get("tagged_ids") or []):
+            errors += fail(f"the report does not count the line apart from the tagged: {got}")
+        if "for a person: a reader called Matterhorn" not in said.getvalue():
+            errors += fail("the door held the tag back and told nobody which line it was")
+    except Exception as exc:                            # noqa: BLE001
+        errors += fail(f"intake would not run in a sandbox: {type(exc).__name__}: {exc}")
+    finally:
+        (ci.DATA, ci.STAGE, ci.admin.read_companies, ci.admin.validate, ci.admin.save_companies,
+         ci.admin.write_atomic, sys.argv) = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # AND NO TAG ON FILE RESTS ON SUCH A LINE (every floor the repo keeps)
+    companies = json.loads((ROOT / "data" / "companies.json").read_text())
+    by_name: dict = {}
+    for c in companies:
+        for n in [c.get("name")] + list(c.get("also_known_as") or []):
+            if isinstance(n, str) and ci.norm(n):
+                by_name[ci.norm(n)] = c
+    floors = sorted((ROOT / "data").glob("exhibitors_*.json")) \
+        + sorted((ROOT / "data" / "conference_intake" / "staged").glob("*.json"))
+    resting = []
+    for p in floors:
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        tag = str(d.get("event_tag") or "").strip() if isinstance(d, dict) else ""
+        rows = [e for e in (d.get("exhibitors") or []) if isinstance(e, dict)
+                and isinstance(e.get("name"), str)] if tag else []
+        named: dict = {}
+        for e in rows:
+            c = by_name.get(ci.norm(e["name"]))
+            if c:
+                named.setdefault(c["id"], []).append(ci.read_as_another("company", c, e))
+        for cid, verdicts in named.items():
+            c = next(x for x in companies if x["id"] == cid)
+            on = [t.strip() for t in str(c.get("source") or "").split(":")[-1].split(";")]
+            if all(verdicts) and tag in on:
+                resting.append(f"{cid} / {tag} ({p.name})")
+    if resting:
+        errors += fail(f"{len(resting)} conference tag(s) on file rest only on a floor line its reader said is "
+                       f"someone else: {', '.join(resting[:5])}. Take the tag off the company through the "
+                       f"journal, or have the line read again")
+    return errors
+
+
 def check_extension_holds_and_refuses() -> int:
     """The service worker, executed, with a fake chrome and a fake admin.
 
@@ -132747,6 +132879,7 @@ def main() -> int:
     errors += check_sweep_keeps_its_own_work()
     errors += check_extension_holds_and_refuses()
     errors += check_intake_writes_only_issued_tags()
+    errors += check_a_floor_line_read_as_someone_else_tags_no_board_company()
     errors += check_a_menu_is_not_a_directory()
     errors += check_a_table_that_says_it_is_the_floor_is_read()
     errors += check_a_site_builders_credit_is_not_an_exhibitor()

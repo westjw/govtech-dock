@@ -25287,7 +25287,7 @@
     "year_founded": 2018,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "PE-backed govtech rollup: courts, land records, tax/CAMA, licensing, and citizen payments - exhibited at APPA Probation 2026, IAAO 2026, NASWA 2025, 3CMA 2026, ICMA 2026, PWX 2026, NAYS 2026",
+    "description": "PE-backed govtech rollup: courts, land records, tax/CAMA, licensing, and citizen payments - exhibited at APPA Probation 2026, IAAO 2026, NASWA 2025, 3CMA 2026, ICMA 2026, PWX 2026",
     "ats": {
       "type": "paylocity",
       "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/959ba0e3-c5ad-4abc-b549-d28be9607007/CATALIS"
@@ -25326,7 +25326,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "ICMA 2025; NACo 2026; PWX 2026; APPA Probation 2026; IAAO 2026; NASWA 2025; 3CMA 2026; ICMA 2026; NAYS 2026",
+    "source": "ICMA 2025; NACo 2026; PWX 2026; APPA Probation 2026; IAAO 2026; NASWA 2025; 3CMA 2026; ICMA 2026",
     "researched": true,
     "profile": {
       "paragraphs": [

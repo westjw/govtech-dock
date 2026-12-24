@@ -1231,6 +1231,14 @@ code, which is the pattern that file exists to break.
   the survivor's `source` (`_merge_source`, 2026-12-24): the 12-23 merges lost
   17 tags on 11 survivors, because a survivor with any source kept only its
   own. `check_a_merge_keeps_the_dropped_records_conference_tags` (two mutants).
+  Eight of the 17 were put back from floors on file; a ninth, NAYS 2026 on
+  Catalis, was put back and withdrawn the same day: the floor's only line was
+  "Matterhorn", which its reader had filed as the association's insurer. A
+  name on a floor is not the reader's word: intake does not tag a board
+  company off a line a reader called a supplier or an agency
+  (`conference_intake.read_as_another`), and
+  `check_a_floor_line_read_as_someone_else_tags_no_board_company` holds the
+  door and every tag on file (four mutants).
 - **Evidence before the write.** Pasting a URL shows the page title, whether it
   is parked, whether it identifies the company, which ATS is behind it and
   whether the slug matches — then a person decides. A slug mismatch says so in
