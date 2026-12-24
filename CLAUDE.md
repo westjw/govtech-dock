@@ -2626,7 +2626,8 @@ rulings on those counts:
   `unreadable` where a stored role stands in, so on 2026-12-22 Gainwell's failed read (323
   postings -> 1 stored role shown, 230 under its best of the week, limit 165) passed as
   "within limits". The crawl keeps the wire error as `read_failed` on that organization (a
-  key only where there is one, a CRAWL_FIELD a redraw carries, popped by `sanitize`)
+  key only where there is one, a CRAWL_FIELD a redraw carries, popped by `sanitize`; also
+  kept for a careers page that went dark, `build_board.page_went_dark`)
   and `sanity_check` counts `unreadable or read_failed`. Not `roles_from_storage` alone: a
   board that answered empty with a role on file did not fail.
   `check_the_gate_sees_a_failed_read_under_a_stored_role`.
@@ -9815,8 +9816,8 @@ fires.
   `check_watchdog_sees_a_vendor_gone_dark`.
 - **An empty answer is asked again before it is a zero (2026-12-24).** A board
   that listed postings last night and answers an empty 200 was published as
-  "no openings" the same night with no note (Branching Minds 12-23, Optibus
-  12-22, MSAB three times). `build_board.second_asks` asks it once more at the
+  "no openings" the same night with no note (Branching Minds' Workable board,
+  12-23). `build_board.second_asks` asks it once more at the
   END of the fetch pass, through `read_board` (same host gates, robots.txt as
   ever): empty twice publishes the zero, an error on the second ask stays an
   error. The same pass re-asks boards a robots.txt 5xx kept out, after
@@ -9827,6 +9828,20 @@ fires.
   One more request per board, counted in the run log. Not for hand captures,
   page-reader rows or stored roles (`listed_last_night`).
   `check_an_empty_answer_is_asked_again_before_it_is_a_zero`.
+  A CAREERS PAGE IS NOT CURED BY ASKING AGAIN, SO ITS NIGHT IS KEPT AS A READ
+  THAT FAILED. A page (type html) that fails or reads empty is `enumerable`
+  False, never `unreadable`, and that swallowed pages that listed postings
+  the night before: 11 times on the boards of 12-16 to 12-23 (40 postings:
+  MSAB's "page too small" three times, Optibus's empty read, VirTra's nine
+  roles behind an HTTP 403 from 12-21), none on record as a failed read. An
+  error is an answer and is never asked twice; an empty page answers the same
+  minutes later. `build_board.page_went_dark` keeps `read_failed` on that
+  organization the night it stops (the error, or "listed N posting(s) on
+  <night>, none tonight") and the nights after while the read still errors;
+  never for a page that never listed, or one a render, the page reader or a
+  stored role stands in for. The site gate's unread leg and
+  `unreadable_since` read it, the run log names each page, and the public
+  page still says its roles cannot be read automatically.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out

@@ -66398,10 +66398,12 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
         errors += fail("org_record keeps an unreadable_since on a company whose board read: the page "
                        "would say it has not read since a night it has read after")
     src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
-    if '"unreadable_since": unreadable_since(err or read_failed(fetch_err, from_storage)' not in src \
-            or "prev_orgs.get(c[\"id\"]), prev_night, today)" not in src:
+    if '"unreadable_since": unreadable_since(err or failed_read,' not in src \
+            or "prev_orgs.get(c[\"id\"]), prev_night, today)" not in src \
+            or "failed_read = read_failed(fetch_err, from_storage) or page_went_dark(" not in src:
         errors += fail("build_board.main() no longer dates a failed read from last night's board "
-                       "(unreadable_since(err or read_failed(...), prev_orgs.get(id), prev_night, today))")
+                       "(unreadable_since(err or failed_read, prev_orgs.get(id), prev_night, today), "
+                       "failed_read being read_failed(...) or page_went_dark(...))")
 
     # ---- the watchdog's half ------------------------------------------------------------
     def org(i, kind, since=None, **more):
@@ -70144,7 +70146,8 @@ def check_the_gate_sees_a_failed_read_under_a_stored_role() -> int:
         errors += fail("org_record writes a read_failed key on a company whose read did not fail: "
                        "a key only where there is one, or every organization grows a null")
     src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
-    if '"read_failed": read_failed(fetch_err, from_storage)' not in src:
+    if "failed_read = read_failed(fetch_err, from_storage) or page_went_dark(" not in src \
+            or '"read_failed": failed_read,' not in src:
         errors += fail("build_board.main() no longer hands org_record the wire answer "
                        "(fetch_err, taken before the stored-role promotion clears err) as read_failed")
     pub = build_site.sanitize({"organizations": [dict(o)], "postings": []})[0]
@@ -70263,9 +70266,18 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
     Branching Minds' Workable board answered an empty list on 2026-12-23 with its Account
     Executive role open every night from 11-21 and again on 12-24: the board published
     "Yes -> None found" with no could-not-read note, because the vendor answered 200.
-    Optibus (12-22) and MSAB (12-17, 12-20, 12-23) did the same. And www.comeet.co's
-    robots.txt answered one 504 on 12-23, which robots.py holds for an hour, so seven
-    companies' boards were out for the whole forty-minute pass (twelve on 12-12).
+    And www.comeet.co's robots.txt answered one 504 on 12-23, which robots.py holds for
+    an hour, so seven companies' boards were out for the whole forty-minute pass (twelve
+    on 12-12).
+
+    A CAREERS PAGE IS NOT CURED BY ASKING AGAIN (blind review, 2026-12-24): MSAB's three
+    nights were ERRORS ("page too small - likely JS-rendered"), which are never asked
+    twice, and Optibus's empty page answers the same minutes later. Eleven times on the
+    boards of 12-16 to 12-23 a careers page went from listed postings to none (40
+    postings; VirTra's nine behind an HTTP 403 from 12-21) with no failed read on record.
+    build_board.page_went_dark keeps that night as a read that failed (`read_failed`,
+    which the site gate and unreadable_since read), and the nights after while the read
+    still errors; never for a page that never listed, or one something else stands in for.
 
     build_board.second_asks asks both kinds once more at the end of the fetch pass,
     through read_board (the same host gates, robots.txt asked as ever): the zero is
@@ -70299,6 +70311,8 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
         "refused": (co("refused"), [], "robots.txt asks crawlers not to read jobs.invalid", True, False),
         "gone": (co("gone"), [], "HTTP 404 for https://jobs.invalid/gone", True, False),
         "fine": (co("fine"), [{"title": "Account Executive"}], None, True, False),
+        # a careers page that listed postings last night and ERRORS tonight (MSAB)
+        "page-small": (co("page-small", "html"), [], "page too small - likely JS-rendered", True, True),
         "no-board": ({"id": "no-board", "name": "NO-BOARD", "ats": {"type": "unknown", "ref": None}},
                      [], None, True, False),
     }
@@ -70310,14 +70324,17 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
         "walled-b": ([], wall),
     }
     prev = {"postings": [{"company_id": i, "source": "ats"} for i in
-                         ("came-back", "really-empty", "then-failed", "stored", "follower", "fine", "no-board")]
+                         ("came-back", "really-empty", "then-failed", "stored", "follower", "fine", "no-board",
+                          "page-small", "page-small")]
             + [{"company_id": "hand-only", "source": "manual"},
                {"company_id": "never-listed", "source": "ats", "read_by": "page-reader"}],
             "organizations": [{"id": "stored", "roles_from_storage": True}, {"id": "came-back"}]}
     had = bb.listed_last_night(prev)
-    if had != {"came-back", "really-empty", "then-failed", "follower", "fine", "no-board"}:
+    if set(had) != {"came-back", "really-empty", "then-failed", "follower", "fine", "no-board", "page-small"}:
         errors += fail(f"listed_last_night counts a hand capture, a page-reader row or a stored role as "
                        f"a board that listed postings (those answer empty every night): {sorted(had)}")
+    if had.get("page-small") != 2 or had.get("fine") != 1:
+        errors += fail(f"listed_last_night does not count each board's postings: {had}")
     asked, forgot = [], []
 
     def ask(c):
@@ -70346,7 +70363,8 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
     if forgot != ["www.comeet.invalid"]:
         errors += fail(f"the robots.txt answers forgotten were {forgot}: the one host that answered 5xx, "
                        f"once, and never a host that said Disallow")
-    for cid in ("refused", "gone", "fine", "never-listed", "hand-only", "stored", "follower", "no-board"):
+    for cid in ("refused", "gone", "fine", "never-listed", "hand-only", "stored", "follower", "no-board",
+                "page-small"):
         if after[cid] is not first[cid]:
             errors += fail(f"the second ask changed {cid!r}, which it must not ask")
     want = {"empties": 3, "answered": ["CAME-BACK"], "failed": ["THEN-FAILED"], "still_empty": ["REALLY-EMPTY"],
@@ -70415,14 +70433,73 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
     if long_host not in "\n".join(bb.second_ask_lines(got_long)):
         errors += fail("the run summary does not name the long host whose robots.txt answered 5xx")
 
+    # ---- a careers page that listed postings last night and reads nothing tonight -------
+    page = co("page-small", "html")
+    night = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    small = "page too small - likely JS-rendered"
+    cases = [
+        ("a page that listed 2 postings last night and errors tonight (MSAB)",
+         (page, small, False, 2, {"enumerable": True}, night), small),
+        ("a page that listed 2 and read empty on both asks (Optibus)",
+         (page, None, False, 2, {"enumerable": True}, night), f"listed 2 posting(s) on {night}, none tonight"),
+        ("a page the render pre-pass, the page reader or a stored role stands in for",
+         (page, small, True, 2, {"enumerable": True}, night), None),
+        ("a page that never listed anything and errors (the page-only pile)",
+         (page, small, False, 0, {"enumerable": False}, night), None),
+        ("a page new to the board that errors", (page, small, False, 0, None, night), None),
+        ("a page still erroring the night after it went dark (VirTra's 403)",
+         (page, "HTTP 403 for https://page.invalid/careers", False, 0,
+          {"enumerable": False, "read_failed": "HTTP 403 for https://page.invalid/careers"}, night),
+         "HTTP 403 for https://page.invalid/careers"),
+        ("a page that answers again and lists nothing we can read, the night after",
+         (page, None, False, 0, {"enumerable": False, "read_failed": small}, night), None),
+        ("a board's feed that errors (it is marked unreadable, not this)",
+         (co("feed", "greenhouse"), "HTTP 502 for https://api.invalid/feed", False, 3, {}, night), None),
+    ]
+    for label, args, want_mark in cases:
+        mark = bb.page_went_dark(*args)
+        if mark != want_mark:
+            errors += fail(f"page_went_dark for {label}: {mark!r}, not {want_mark!r}")
+    long_err = "HTTP 403 for https://page.invalid/careers/openings/all-departments/all-locations"
+    if len(bb.page_went_dark(page, long_err, False, 1, None, night) or "") > 60:
+        errors += fail("page_went_dark keeps more than 60 characters of a wire error")
+    # the organization carries it with no stored role and no `unreadable`, and the
+    # site gate's lost-to-unread-boards leg and the first failing night both read it
+    c_page = {"id": "zz-page", "name": "Page Co", "website": "https://page.invalid", "sector": "General Gov",
+              "category": "HR & Workforce", "ats": {"type": "html", "ref": "https://page.invalid/careers"}}
+    o = bb.org_record(c_page, [c_page], bb.run_context([c_page], None),
+                      dict(bb.NO_CRAWL, enumerable=False, read_failed=small, unreadable_since=night))
+    if o.get("read_failed") != small or o.get("unreadable") or o.get("unreadable_since") != night \
+            or o.get("roles_from_storage"):
+        errors += fail(f"org_record does not carry a careers page's failed read and its first night: "
+                       f"{ {k: o.get(k) for k in ('read_failed', 'unreadable', 'unreadable_since')} }")
+    if bb.unreadable_since(small, {"enumerable": True}, night, dt.date.today().isoformat()) \
+            != dt.date.today().isoformat():
+        errors += fail("a careers page that went dark tonight is not dated tonight")
+    import build_site
+    if build_site.rescope_absorbs({"organizations": [dict(o, ats="html")]}) == []:
+        errors += fail("a careers page kept as a read that failed is not among the boards a rescope "
+                       "lists as unread")
+
     # the crawl does it, at the end of its fetch pass and through read_board
     src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
-    call = src.find("second_asks(fetched, listed_last_night(prev_board), owns,")
-    if call < 0 or "read_board, each=ex.map)" not in src[call:call + 200] \
+    call = src.find("second_asks(fetched, had, owns, read_board, each=ex.map)")
+    if call < 0 or "had = listed_last_night(prev_board)" not in src[:call] \
             or not (src.find("ex.map(read_board, companies)") < call < src.find("render_started = ")):
         errors += fail("build_board.main() no longer asks again at the end of the fetch pass "
-                       "(second_asks(fetched, listed_last_night(prev_board), owns, read_board, ...) "
-                       "after the pass, before the render pre-pass)")
+                       "(had = listed_last_night(prev_board); second_asks(fetched, had, owns, read_board, "
+                       "...) after the pass, before the render pre-pass)")
+    mark_at = src.find("failed_read = read_failed(fetch_err, from_storage) or page_went_dark(")
+    if mark_at < 0 or "c, fetch_err, bool(jobs) or bool(page_read) or shared, had.get(c[\"id\"], 0)," \
+            not in src[mark_at:mark_at + 300] \
+            or "prev_orgs.get(c[\"id\"]), prev_night)" not in src[mark_at:mark_at + 300] \
+            or '"read_failed": failed_read,' not in src[mark_at:] \
+            or "pages_dark.append(" not in src[mark_at:mark_at + 500] \
+            or "for nm in sorted(pages_dark)" not in src[mark_at:]:
+        errors += fail("build_board.main() no longer keeps a careers page that listed postings last night "
+                       "and reads nothing tonight as a read that failed (page_went_dark, from the wire "
+                       "error, what stands in, last night's count and last night's record), or no longer "
+                       "names those pages in the run summary")
 
     # robots.ask_again forgets a 5xx and nothing else
     keep = dict(robots._CACHE)

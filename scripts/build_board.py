@@ -1713,11 +1713,57 @@ NO_CRAWL = dict.fromkeys(CRAWL_FIELDS)
 
 def read_failed(fetch_err, from_storage: bool) -> str | None:
     """The wire error of a read that failed at a company shown with stored
-    roles, or None. Only there: everywhere else a failed read is already on
-    the record as `unreadable` (or, for a careers page, as enumerable False).
+    roles, or None. A board whose failed read shows nothing is already on the
+    record as `unreadable`; a careers page that stopped reading is
+    page_went_dark()'s, and the two share the `read_failed` key.
     A board that ANSWERED with an empty list and has a role on file is not a
     failed read (seven companies show stored roles every night that way)."""
     return str(fetch_err)[:60] if (from_storage and fetch_err) else None
+
+
+def page_went_dark(c: dict, fetch_err, shown: bool, listed: int,
+                   was: dict | None, prev_night: str | None) -> str | None:
+    """What to keep as `read_failed` for a CAREERS PAGE (type html) that
+    listed postings on last night's board and reads nothing tonight, or None.
+
+    WHY (blind review, 2026-12-24). A careers page that fails, or reads empty,
+    is never marked unreadable: it becomes `enumerable` False, the state of
+    the careers pages our reader cannot list (607 of the 881 on the 12-23
+    board), and that is right for a page that never listed anything. But the
+    same state swallowed a page that DID list postings the night before. On
+    the eight nightly boards of 2026-12-16
+    to 12-23, eleven times a careers page went from listed postings to none
+    (40 postings): MSAB three times ("page too small - likely JS-rendered",
+    its two roles back the next night each time), WPS Parking twice (a
+    network error on its robots.txt), Optibus once (an empty read, back the
+    next night), VirTra's nine roles from 12-21 behind an HTTP 403 that still
+    stands. Nothing recorded a failed read for any of them: the site gate's
+    lost-to-unread-boards leg did not count them and the run log named none.
+    Asking again does not cure these (second_asks re-asks an EMPTY answer,
+    and a small or script-drawn page answers the same minutes later; an error
+    is an answer and is never asked twice), so the night is kept as a read
+    that failed and never as a company with no openings.
+
+    `listed`: the postings the page itself listed on last night's board
+    (listed_last_night). `shown`: something stands in tonight (rows from the
+    render pre-pass, the page reader or a stored role; the page reader's
+    "none posted"; a shared board) - then nothing went dark.
+      - the night it stops: the wire error, or "listed N posting(s) on
+        <night>, none tonight" for an answer that was empty twice;
+      - the nights after, only while the read still ERRORS and last night's
+        board carried the mark (VirTra's 403): a page that answers and lists
+        nothing we can read is the page-only pile again, with no mark.
+    The mark is a read that failed (the gate and unreadable_since read it);
+    the page itself keeps saying its roles cannot be read automatically, and
+    the public copy never carries the error (build_site.sanitize)."""
+    if (c.get("ats") or {}).get("type") != "html" or shown:
+        return None
+    if listed:
+        return (str(fetch_err)[:60] if fetch_err else
+                f"listed {listed} posting(s) on {prev_night or 'the last board'}, none tonight")
+    if fetch_err and was and was.get("read_failed"):
+        return str(fetch_err)[:60]
+    return None
 
 
 def unreadable_since(failed, was: dict | None, prev_night: str | None, today: str) -> str | None:
@@ -1745,16 +1791,22 @@ def unreadable_since(failed, was: dict | None, prev_night: str | None, today: st
     return today
 
 
-def listed_last_night(prev_board: dict) -> set:
-    """The companies whose BOARD listed a posting on the last board: a row a
-    fetcher read (source "ats"), not a hand capture, an HQ job, a role the
-    page reader read off a careers page (its plain read is empty every night)
-    or a stored role standing in for a board that will not list. An empty
-    answer from one of these tonight is asked again (second_asks)."""
+def listed_last_night(prev_board: dict) -> dict:
+    """{company id: postings} for the companies whose BOARD listed a posting
+    on the last board: a row a fetcher read (source "ats"), not a hand
+    capture, an HQ job, a role the page reader read off a careers page (its
+    plain read is empty every night) or a stored role standing in for a board
+    that will not list. An empty answer from one of these tonight is asked
+    again (second_asks), and a careers page among them that reads nothing is
+    kept as a read that failed (page_went_dark)."""
     stored = {o.get("id") for o in prev_board.get("organizations") or []
               if o.get("roles_from_storage")}
-    return {p.get("company_id") for p in prev_board.get("postings") or []
-            if p.get("source") == "ats" and not p.get("read_by")} - stored - {None}
+    out: dict = {}
+    for p in prev_board.get("postings") or []:
+        cid = p.get("company_id")
+        if p.get("source") == "ats" and not p.get("read_by") and cid is not None and cid not in stored:
+            out[cid] = out.get(cid, 0) + 1
+    return out
 
 
 # a robots.txt 5xx as read_board keeps it: robots.verdict's whole sentence,
@@ -1773,11 +1825,17 @@ def second_asks(fetched: list, had: set, owns, ask, each=map, forget=None) -> di
     same night with no "could not read" note, and one bad answer is enough:
     Branching Minds' Workable board answered empty on 2026-12-23 with its
     Account Executive role open every night from 11-21 and again on 12-24
-    ("Yes -> None found", off the board and out of search for a day); Optibus
-    did on 12-22 and MSAB on 12-17, 12-20 and 12-23. The zero is published
-    only if the second answer is empty too. A second answer that is an error
-    is kept as the error: we asked twice and could not confirm a zero, and a
-    board that will not read is never a company with no jobs.
+    ("Yes -> None found", off the board and out of search for a day). The
+    zero is published only if the second answer is empty too. A second answer
+    that is an error is kept as the error: we asked twice and could not
+    confirm a zero, and a board that will not read is never a company with no
+    jobs.
+    THIS CURES A BOARD'S FEED, NOT A CAREERS PAGE. A page (type html) that
+    read empty is asked again like any other, but a small or script-drawn
+    page answers the same minutes later (Optibus, 12-22), and one that
+    ERRORED is not asked here at all: an error is an answer (MSAB's "page too
+    small" on 12-17, 12-20 and 12-23). Those nights are kept as a read that
+    failed instead (page_went_dark), never asked a third time.
 
     2. A BOARD KEPT OUT BY A robots.txt THAT ANSWERED 5xx. A 5xx is not a
     retry (read_board) and is held for an hour (robots.TTL_SERVER), which is
@@ -1830,8 +1888,8 @@ def second_ask_lines(got: dict) -> list[str]:
         lines.append(f"  {got['empties']} board(s) that listed postings last night answered with an "
                      f"empty list and were asked once more: {len(got['answered'])} listed postings "
                      f"the second time, {len(got['failed'])} failed (kept as could-not-read, not "
-                     f"published as a zero), {len(got['still_empty'])} still empty (published as no "
-                     f"openings)")
+                     f"published as a zero), {len(got['still_empty'])} still empty (a board's feed is "
+                     f"published as no openings; a careers page is kept as a read that failed)")
         for label, key in (("listed the second time", "answered"), ("failed the second time", "failed"),
                            ("empty twice", "still_empty")):
             if got[key]:
@@ -2178,7 +2236,8 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # limits", because its lost-to-unread-boards leg counts marked boards only.
     # The wire error is kept for that leg (build_site.sanity_check) and the
     # desk, never on the public copy (build_site.sanitize pops it). A key only
-    # where there is one.
+    # where there is one. The same key holds a careers page that listed
+    # postings last night and reads nothing tonight (page_went_dark()).
     if crawl.get("read_failed"):
         o["read_failed"] = crawl["read_failed"]
     # THE FIRST NIGHT IN A ROW THEIR BOARD WOULD NOT READ (unreadable_since()),
@@ -3775,6 +3834,9 @@ def main() -> int:
     render_skipped = 0
     promoted = 0
     promoted_names: list[str] = []
+    # careers pages that listed postings last night and read nothing tonight
+    # (page_went_dark), named in the run summary
+    pages_dark: list[str] = []
 
     # Fetch in parallel. Sequentially, 362 boards plus renders took 71 minutes,
     # which does not fit a daily job. Most of that is waiting on sockets, so
@@ -3856,6 +3918,8 @@ def main() -> int:
     prev_board = json.loads(prev_path.read_text()) if prev_path.exists() else {}
     prev_orgs = {o.get("id"): o for o in prev_board.get("organizations") or []}
     prev_night = str(prev_board.get("generated") or "")[:10] or None
+    # {company id: postings its board listed on that board} (listed_last_night)
+    had = listed_last_night(prev_board)
 
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
@@ -3869,8 +3933,7 @@ def main() -> int:
         # THE SECOND ASK, at the end of the pass and through the same door
         # (second_asks): an empty answer from a board that listed postings
         # last night, and a board a robots.txt 5xx kept out.
-        asked_twice = second_asks(fetched, listed_last_night(prev_board), owns,
-                                  read_board, each=ex.map)
+        asked_twice = second_asks(fetched, had, owns, read_board, each=ex.map)
     for line in second_ask_lines(asked_twice):
         print(line, flush=True)
 
@@ -4275,13 +4338,23 @@ def main() -> int:
             if isinstance(j.get("_ef_card"), str):
                 cards[rid] = j["_ef_card"]
 
+        # A READ THAT FAILED AND LEFT NO `unreadable` MARK: under a stored
+        # role (read_failed), or at a careers page that listed postings last
+        # night and reads nothing tonight (page_went_dark). `jobs` is still
+        # every row this company was read with, before the title filters.
+        failed_read = read_failed(fetch_err, from_storage) or page_went_dark(
+            c, fetch_err, bool(jobs) or bool(page_read) or shared, had.get(c["id"], 0),
+            prev_orgs.get(c["id"]), prev_night)
+        if failed_read and not from_storage:
+            pages_dark.append(f"{c['name']} ({failed_read})")
+
         # THE ORGANIZATION, built by org_record() - the one builder a redraw
         # shares. Only `crawl` comes from this run's fetch; see CRAWL_FIELDS.
         orgs.append(org_record(c, companies, ctx, {
             "unreadable": err,
             "roles_from_storage": from_storage or None,
-            "read_failed": read_failed(fetch_err, from_storage),
-            "unreadable_since": unreadable_since(err or read_failed(fetch_err, from_storage),
+            "read_failed": failed_read,
+            "unreadable_since": unreadable_since(err or failed_read,
                                                  prev_orgs.get(c["id"]), prev_night, today),
             "enumerable": enumerable,
             "page_read": page_read,
@@ -4426,6 +4499,14 @@ def main() -> int:
               f"from a stored role, not enumeration - their board would not "
               f"list, but refresh had already read the role:")
         for nm in sorted(promoted_names):
+            print(f"     {nm}")
+    if pages_dark:
+        # NAMED: these are careers pages that listed postings on last night's
+        # board and read nothing tonight (or have errored every night since
+        # they stopped). Not companies with no openings, and not asked twice.
+        print(f"  {len(pages_dark)} careers page(s) that listed postings read nothing "
+              f"tonight and are kept as a read that failed, not as no openings:")
+        for nm in sorted(pages_dark):
             print(f"     {nm}")
     if render_skipped:
         print(f"  {render_skipped} board(s) NOT TRIED - the render budget "

@@ -694,6 +694,9 @@ def sanity_check(board: dict) -> list[str]:
     # is the wire error build_board keeps for exactly that case. Not
     # roles_from_storage alone: a board that answers empty every night with a
     # role on file did not fail (the loss is best-of-week minus now either way).
+    # The same key marks a careers page that listed postings last night and
+    # reads nothing tonight (build_board.page_went_dark): never `unreadable`,
+    # so until 2026-12-24 VirTra's nine roles went behind an HTTP 403 uncounted.
     unreadable_ids = {o["id"] for o in board.get("organizations", [])
                       if o.get("unreadable") or o.get("read_failed")}
     if unreadable_ids and prev_n:
