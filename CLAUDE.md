@@ -3502,6 +3502,15 @@ same test the sweep and the intake use.
   companies. Only `good` is taken, only when the year in its link is the
   edition's (the year its dates describe or its tag carries); `mixed` is named
   for a person and a list for another year is never taken.
+- **A rolled row stages nothing unless the link or address names the TAG's
+  year** (`rolled_from`, 2026-12-24). A floor is filed under the tag and no
+  script rolls a tag, so on a row tagged 2026 whose dates are 2027's (115 of
+  179 rows) a "2027 Exhibitors" link, or an address on file that names no year
+  (31 rows), was staged under the 2026 tag by both paths. It now reads
+  `needs_person`, and a year-less address is not fetched. Rolling the tag (a
+  new tag for the new edition) is the owner's call: `conf-recheck-next-edition-page`.
+  The address on file of an edition that has BEGUN is held to the same proof as a
+  found link (the 3CMA case, 12-15): naming no year of the edition, it is not read.
 - **What it records on the row:** `floor_checked_on`, `floor_check` and
   `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
   address is filed with its source), `not_found_yet` (the pages we could read
@@ -3647,7 +3656,11 @@ Built in round 2 (2026-12-17), the floor stage only:
   outputs (`changed`, `landed`) and commit message are written BEFORE each stage as
   if it landed (a live run: changed=true, landed=true, "stopped inside the floors
   stage") and again after it with what it did, along with the list of events it
-  tagged (`tagged.json` in the work folder). After intake, data/companies.json is put
+  tagged (`tagged.json` in the work folder). The commit message, the summary and
+  the 5% sample count only the tags the data GAINED (`tags_gained`, `gained_in`);
+  `tagged.json` keeps every on-file match too (`for_the_box`), for the box check
+  alone: the 12-22 run's commit said 163 tags on 142 companies over a diff of one
+  company, and his sample drew 8 unchanged old tags of 9. After intake, data/companies.json is put
   back in main's format (indent 2, ASCII, a trailing newline:
   `merge_data.dumps_like`, the parsed records asserted unchanged), since
   admin.write_atomic's indent 1 made 570,000-line diffs on 12-03, 12-15 and 12-16.
@@ -3801,6 +3814,24 @@ Built in round 4 (2026-12-17), the dates stage:
   dates or process problem in data/open_problems.json (CJJ 2026), or a row whose
   dates_note says "Held for owner" anywhere in it (CJJ's says it after a "read ... -"
   prefix): those are counted and named in the summary, never read.
+- **Dates still ahead** (2026-12-24): the stage ends with at most 5 rows
+  (`AHEAD_CAP`) whose edition starts within 120 days and whose dates nobody has
+  looked at for 60, nearest first (27 due on 12-27; until then a dated-ahead row was
+  never re-read: 104 of 127 unlooked-at for 60 days). NO MODEL, no dollar: code asks
+  whether the row's own pages still carry the dates on file
+  (`conference_dates.seen_in`). It never changes a date. "Not on its page" - only
+  when every page read whole - is filed as the report's "not found", the flag the
+  desk's Conference dates queue already shows; a page that did not read or was cut
+  is "unread" and rests 28 days. Its stamps sit under `ahead:<tag>` in the tries
+  file, never the row's own key (whose rest and digest belong to the next-edition
+  read due once the dates pass). A dry run looks and writes nothing. It runs LAST
+  (`check_ahead`), after the door and the stamps: inside the paid loop, a fault in
+  it threw away two paid reads in the sandbox; one row's fault is now that row's
+  ("error", rested 28 days). `seen_in` reads the page's own forms too (ordinals,
+  "Feb.10-13,2027", "10-13 February 2027", numbers MONTH FIRST, ISO); `parsed()`
+  still reads the catalogue's one form. The flag says what "Date on file is right"
+  does today (`OK_HOLDS`: the conference leaves the dates and facts reads for good);
+  what it should mean is his: `conf-date-ok-ruling-holds-for-good`.
 - **The pages** are `read_page.read` through the honest crawler: the row's url, its
   dates_source when that is another page, and at most two links on the ORGANISER'S
   registered domain (the row url's) whose words or address name a later year or say
@@ -4041,8 +4072,11 @@ Built in round 5 (2026-12-17), the facts stage:
     quote's words, an amount made of its quote's sums and nothing else, a head
     count's words in its quote - in the stage and at the strict door;
   - the facts stage never reads, and its strict door never lands, a conference a
-    person holds (`conference_facts.held_by_person`: a ruled tag, an open
-    conferences problem's subject, a "Held for owner" row), counted in the summary;
+    person holds (`conference_facts.held_by_person`: a ruled tag, the subject of an
+    open dates, process or facts problem, a "Held for owner" row), counted in the
+    summary. Only those topics (`HOLD_TOPICS`, the dates stage's own plus facts,
+    2026-12-24): the first rule was "whatever its topic", and one floors pile filed
+    12-23 with 34 subjects turned 1 hold into 20 (APTA, NACo, NIGP, NLC and more);
   - a floor name carrying a phone number is never harvested (`privacy.phone_in`, the
     role reviewer's patterns) nor filed by intake; a gate check reads every name
     field of the files the scrub writes (0 of 36,210 on 2026-12-17);

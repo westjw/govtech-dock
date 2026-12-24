@@ -414,11 +414,23 @@ def catalogue() -> list:
 # CONFERENCES A PERSON HOLDS (whole-scrub review, 2026-12-17), which the scrub's facts
 # stage never reads and its strict door never lands: a tag the owner ruled on
 # (conference_date_rulings.json: MESC 2026 "ended"), the subject of an OPEN conferences
-# problem in the register, whatever its topic (CJJ 2026: whether its tag follows the
-# 2027 Annual Conference is his to say, and filing that event's prices under CJJ 2026
-# would answer it in public), and a row whose dates_note says "Held for owner". The
-# dates stage holds the same rows (scrub_dates.hold_of); a hand read is not asked.
+# problem in the register WHOSE TOPIC IS THIS STAGE'S (CJJ 2026: whether its tag follows
+# the 2027 Annual Conference is his to say, and filing that event's prices under CJJ
+# 2026 would answer it in public), and a row whose dates_note says "Held for owner". A
+# hand read is not asked.
+#
+# WHICH TOPICS (engines audit, 2026-12-24). The first rule was "whatever its topic",
+# written when the register's only conference row with subjects was CJJ's. On
+# 2026-12-23 a pile about held conference TAGS was filed (conf-tags-held-untraced,
+# topic floors, 34 subjects), and one filing turned 1 hold into 20: APTA, CoSN, IAEM,
+# NACo, NIGP, NLC City Summit, NRPA, NSA, NatCon, Smart Cities Connect and ten more,
+# some of the largest floors on the board, would have had no booth costs or deadlines
+# read until someone resolved a row about something else. So the hold is the dates
+# stage's own (scrub_dates.held_subjects: an edition or a process question, which
+# decides whose event the facts are) plus this stage's topic, and nothing else: a
+# floors, descriptions or duplicates problem says nothing about what an exhibitor pays.
 RULED = "conference_date_rulings.json"
+HOLD_TOPICS = ("dates", "process", "facts")
 
 
 def held_by_person(rows: list | None = None) -> dict:
@@ -430,7 +442,8 @@ def held_by_person(rows: list | None = None) -> dict:
     for t in (ruled if isinstance(ruled, dict) else {}):
         out[str(t)] = "ruled"
     for r in op.load(op.FILE):
-        if isinstance(r, dict) and r.get("area") == "conferences" and r.get("status") == "open":
+        if isinstance(r, dict) and r.get("area") == "conferences" and r.get("status") == "open" \
+                and r.get("topic") in HOLD_TOPICS:
             for t in r.get("subject_ids") or []:
                 out.setdefault(str(t), "open_problem")
     for c in rows if rows is not None else catalogue():

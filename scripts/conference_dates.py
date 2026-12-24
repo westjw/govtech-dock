@@ -162,11 +162,108 @@ def confirm(c: dict) -> dict:
         # and recording it as a change would be a fact about our fetcher
         # published as a fact about their conference.
         return {"conference": c["conference"], "state": "unreadable", "why": why}
+    got = seen_in(text, held)
+    if got:
+        return {"conference": c["conference"], "state": "confirmed",
+                "held": held.isoformat(), **got}
+    return {"conference": c["conference"], "state": "not found",
+            "held": held.isoformat(), "url": url,
+            "other_dates_on_the_page": dates_in(text),
+            "note": NOT_FOUND_NOTE}
+
+
+NOT_FOUND_NOTE = ("the page does not carry our date. It may have been "
+                  "redesigned, or the date may be in an image. This is a "
+                  "flag for a person, not a change.")
+
+
+def dates_in(text: str, most: int = 4) -> list:
+    """The first few date-shaped strings in a page's words, sorted: what a
+    "not found" shows a person beside the date we hold. Only what _DATE
+    matches (a month, days, a year), never the words around it."""
+    return sorted({m.group(0) for m in _DATE.finditer(text or "")})[:most]
+
+
+# HOW A PAGE WRITES A DATE, which is wider than how the catalogue does (blind
+# review of the weekly scrub's dates-ahead slice, 2026-12-24). _DATE is the
+# catalogue's own form, "March 2-5, 2099", and seen_in asked only that of the
+# organiser's page, so a page reading "Join us March 2nd-5th, 2099" was "not
+# found" for the very date it states, and so were "10-13 February 2027",
+# "Feb.10-13,2027" and "2/10/2027". 13 of the 84 answers on file were "not
+# found" (15%), most with no other date seen on the page at all, and from
+# 2026-12-27 the scrub files that answer as a desk flag every week, on the
+# nearest conferences. So the PAGE side is read in the forms pages use:
+#
+#   an ordinal on a day                    March 2nd-5th, 2099
+#   a month closed up to its day and year  Feb.10-13,2027
+#   the day before its month               10-13 February 2027, 10th of February 2027
+#   numbers, read MONTH FIRST              2/10/2027 (this is a catalogue of
+#                                          American conferences; read day first,
+#                                          "10/2/2027" would confirm February 10
+#                                          on a page that says October 2)
+#   the ISO form                           2027-02-10
+#
+# The catalogue side is untouched: parsed() and _DATE still read one form, so
+# nothing new can be WRITTEN as a date. These only widen "is it still there".
+_TH = r"(?:st|nd|rd|th)?"
+_GAP = r"(?:\.\s*|\s+)"                    # "Feb. 10", "Feb.10", "Feb 10"; never "Feb10"
+_PAGE_MD = re.compile(
+    rf"\b({_MON}){_GAP}(\d{{1,2}}){_TH}(?!\d)(?:\s*(?:[-\u2013\u2014]|to|through|thru)\s*"
+    rf"(?:(?:{_MON}){_GAP})?\d{{1,2}}{_TH}(?!\d))?(?:\s*,\s*|\s+)(20\d\d)(?!\d)", re.I)
+_PAGE_DM = re.compile(
+    rf"(?<![\d/.,\-\u2013\u2014])(\d{{1,2}}){_TH}(?:\s*(?:[-\u2013\u2014]|to)\s*\d{{1,2}}{_TH})?"
+    rf"\s+(?:of\s+)?({_MON})\b\.?,?\s+(20\d\d)(?!\d)", re.I)
+_PAGE_NUM = re.compile(r"(?<![\d/.-])(\d{1,2})/(\d{1,2})/(20\d\d)(?![\d/])")
+_PAGE_ISO = re.compile(r"(?<![\d-])(20\d\d)-(\d{2})-(\d{2})(?![\d-])")
+# A DAY-FIRST MATCH IS NOT ONE when its day belongs to what stands before it:
+# the month ("February 5 March 9": the 5 is February's) or the first day of a
+# range ("10 to 13 February": the 13 is where it ends, and a held date is where
+# an edition STARTS).
+_NOT_A_START = re.compile(
+    rf"(?:\b(?:{_MON})\.?\s*|\d{_TH}\s*(?:[-\u2013\u2014]|to|and|&)\s*)$", re.I)
+
+
+def _day(y, m, d) -> dt.date | None:
+    try:
+        return dt.date(int(y), int(m), int(d))
+    except (TypeError, ValueError):
+        return None
+
+
+def _starts_here(text: str, at: int) -> bool:
+    return not _NOT_A_START.search(text[max(0, at - 16):at])
+
+
+def _page_forms(text: str):
+    """(date, the words matched, how or None) for every date a page states in
+    a form _DATE does not read. See _PAGE_MD."""
+    for m in _PAGE_MD.finditer(text):
+        yield _day(m.group(3), _MONTH_N.get(m.group(1).lower()[:3]), m.group(2)), m.group(0), None
+    for m in _PAGE_DM.finditer(text):
+        if _starts_here(text, m.start()):
+            yield _day(m.group(3), _MONTH_N.get(m.group(2).lower()[:3]), m.group(1)), m.group(0), None
+    for m in _PAGE_NUM.finditer(text):
+        yield _day(m.group(3), m.group(1), m.group(2)), m.group(0), "written as numbers, read month first"
+    for m in _PAGE_ISO.finditer(text):
+        yield _day(m.group(1), m.group(2), m.group(3)), m.group(0), None
+
+
+def seen_in(text: str, held: dt.date) -> dict | None:
+    """Do a page's words (its tags already off) carry the date `held`?
+    {"saw": ...} and, for the weaker match, {"how": ...}; None when they do not.
+
+    The text half of confirm(), apart from its fetch, so the weekly scrub's
+    dates stage can ask the same question of pages its own crawler read
+    (scrub_dates.still_there, 2026-12-24) and the two never drift.
+    """
+    text = text or ""
     for m in _DATE.finditer(text):
         d = parsed(m.group(0))
         if d == held:
-            return {"conference": c["conference"], "state": "confirmed",
-                    "held": held.isoformat(), "saw": m.group(0)}
+            return {"saw": m.group(0)}
+    for d, saw, how in _page_forms(text):
+        if d == held:
+            return {"saw": saw, **({"how": how} if how else {})}
     # THE YEAR IS OFTEN NOT BESIDE THE MONTH, and requiring it there called
     # nine of fourteen events "not found" that had not moved at all. ARMA
     # writes "ARMA InfoCon 2026 October 25-28" - year first, then the range -
@@ -181,23 +278,29 @@ def confirm(c: dict) -> dict:
     # AND THE MONTH IS OFTEN SHORT. IAAO lists "2027 – Aug. 30-Sept. 2" under
     # Future IAAO Conferences; a full month name only called that page "not
     # found" for a date it states. "Aug", "Aug." and September's "Sept" count.
+    #
+    # ...AND IN THE PAGE'S OWN FORMS (2026-12-24, see _PAGE_MD): the day may
+    # carry an ordinal ("March 2nd"), the month may be closed up to it
+    # ("Feb.10"), or the day may come first ("10-13 February"), which counts
+    # only where that day starts what it stands in (_starts_here).
     mon = held.strftime("%B")
     names = sorted({mon, mon[:3]} | ({"Sept"} if held.month == 9 else set()),
                    key=len, reverse=True)
+    if str(held.year) not in text:
+        return None
+    how = "month and start day, with the year elsewhere on the page"
     loose = re.compile(
-        rf"\b(?:{'|'.join(names)})\.?\s+0?{held.day}\b", re.I)
-    if loose.search(text) and str(held.year) in text:
-        return {"conference": c["conference"], "state": "confirmed",
-                "held": held.isoformat(),
-                "saw": loose.search(text).group(0) + f" (+{held.year} on the page)",
-                "how": "month and start day, with the year elsewhere on the page"}
-    seen = sorted({m.group(0) for m in _DATE.finditer(text)})[:4]
-    return {"conference": c["conference"], "state": "not found",
-            "held": held.isoformat(), "url": url,
-            "other_dates_on_the_page": seen,
-            "note": "the page does not carry our date. It may have been "
-                    "redesigned, or the date may be in an image. This is a "
-                    "flag for a person, not a change."}
+        rf"\b(?:{'|'.join(names)}){_GAP}0?{held.day}{_TH}\b", re.I)
+    m = loose.search(text)
+    if m:
+        return {"saw": m.group(0) + f" (+{held.year} on the page)", "how": how}
+    first = re.compile(
+        rf"(?<![\d/.,\-\u2013\u2014])0?{held.day}{_TH}(?:\s*(?:[-\u2013\u2014]|to)\s*\d{{1,2}}{_TH})?"
+        rf"\s+(?:of\s+)?(?:{'|'.join(names)})\b", re.I)
+    for m in first.finditer(text):
+        if _starts_here(text, m.start()):
+            return {"saw": m.group(0) + f" (+{held.year} on the page)", "how": how}
+    return None
 
 
 RULED = DATA / "conference_date_rulings.json"
@@ -217,6 +320,26 @@ def medium_held() -> dict:
         return {}
     rows = doc.get("rows") if isinstance(doc, dict) else None
     return {t: e for t, e in rows.items() if isinstance(e, dict)} if isinstance(rows, dict) else {}
+
+
+# WHAT "DATE ON FILE IS RIGHT" DOES, said on the flag it answers (blind review of the
+# weekly scrub's dates-ahead slice, 2026-12-24). A ruled tag drops out of q_calendar,
+# of the scrub's dates stage (scrub_dates.hold_of) and of its facts stage
+# (conference_facts.held_by_person), whatever the ruling was: right for "ended", but
+# "ok" is the desk's one answer to a "not found" that is only noise, and the same
+# rule then keeps the conference out of the dates and facts reads for good. Tried in
+# the sandbox: a page reading "March 2nd-5th" was flagged, ruled "ok", and 70 days
+# later, its date ten days past, the row was in no queue, never to be rolled to its
+# next edition. From 2026-12-27 the scrub files such flags unattended, every week.
+# What an "ok" ruling should mean is the owner's to say (register row
+# conf-date-ok-ruling-holds-for-good); until he does, the flag says what the button
+# does today, and that a flag which is only noise can be left alone: it is replaced
+# when the scrub next finds the date on the page, and is not shown once the date has
+# passed or changed.
+OK_HOLDS = ("If the date on file is right you can leave this flag: it goes when the weekly scrub next "
+            "finds the date on the page, or when the date passes. 'Date on file is right' does more than "
+            "clear it: it takes the conference out of the weekly scrub's date and exhibitor-facts reads "
+            "for good, so its next edition's dates would never be looked for.")
 
 
 def rulings() -> dict:
@@ -288,7 +411,7 @@ def q_calendar(companies=None, board=None, today: dt.date | None = None) -> list
             out.append({"kind": "not_found", "rank": 1,
                         "says": "their own page no longer carries this date"
                                 + (f"; it does carry {', '.join(other[:3])}"
-                                   if other else ""),
+                                   if other else "") + ". " + OK_HOLDS,
                         "other_dates": other})
         else:
             continue
@@ -392,7 +515,11 @@ def apply_rulings(rows: list | None = None) -> dict:
     return {"changed": changed, "skipped": skipped, "rows": rows}
 
 
-def main(argv: list | None = None) -> int:
+def main(argv: list | None = None, *, confirmed: list | None = None) -> int:
+    """`confirmed`: confirm()-shaped answers another caller already has (the
+    weekly scrub's dates stage, which asked seen_in of pages its own crawler
+    read), filed with --json exactly as a --confirm --limit run's would be:
+    each replaces the answer on file for its conference, the rest are kept."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--confirm", action="store_true",
                     help="also re-read each event page (slow, one fetch each)")
@@ -474,6 +601,8 @@ def main(argv: list | None = None) -> int:
               "several\n    events on one site and picking which date is THE "
               "date is judgement.")
         report["confirmed"] = got
+    elif confirmed:
+        report["confirmed"] = [r for r in confirmed if isinstance(r, dict) and r.get("conference")]
 
     if a.json:
         out = DATA / "conference_date_report.json"

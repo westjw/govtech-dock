@@ -34,6 +34,15 @@ WHAT IT DOES, the local task's Stage B in code:
     not changed since it was last read. Never a ruled tag (q_calendar drops them), a
     subject of an open dates or process problem in data/open_problems.json (CJJ 2026),
     or a row whose dates_note says "Held for owner": those are counted, never read.
+  - THE DATES STILL AHEAD, a small slice and the LAST thing the stage does, after the
+    rows above are landed and stamped (2026-12-24): at most AHEAD_CAP rows whose
+    edition starts within AHEAD_DAYS and whose dates nobody has looked at for
+    AHEAD_EVERY days, nearest first. NO MODEL: code asks whether the row's own pages
+    still carry the dates on file (conference_dates.seen_in, the test conference_dates'
+    hand check uses). It never changes a date: "not on its page" is a flag in the
+    desk's Conference dates queue (the report's confirmations) for a person, said only
+    when EVERY page of the row read whole. A fault in it is one row's, and costs
+    nothing above it (check_ahead). See AHEAD_DAYS.
   - THE PAGES through read_page.read() (the honest crawler: robots.txt at every hop,
     our crawler's name, never a PDF, a document, a calendar file or an image): the
     row's url; its dates_source when that is another page; and up to EXTRA_LINKS links
@@ -69,7 +78,8 @@ WHAT IT DOES, the local task's Stage B in code:
     sentence this file writes.
 
 This file never rules a row itself and never writes a data file but through the door
-named above and the tries file.
+named above, the tries file, and conference_dates' own report writer (the dates-ahead
+slice's "still on its page" / "not on its page", which code found and no model said).
 """
 from __future__ import annotations
 
@@ -114,6 +124,35 @@ OLDER_DAYS = 14                # older editions and undated rows: every two week
 REST_DAYS = sc.REST_DAYS       # a site that turned us away, an unchanged page set
 REFUSALS = ("robots", "http_401", "http_403", "http_429")
 HOPS = 1                       # links followed a row: one, never a second (his 12-16 ruling)
+
+# THE DATES STILL AHEAD (engines audit, 2026-12-24). The queue above takes only rows
+# that have PASSED or have no dates, so a conference whose dates are ahead was never
+# read again until it was over: on 2026-12-24, 104 of the 127 dated-ahead rows had not
+# been looked at for over 60 days (most since 10-15), conference_dates' hand check of
+# "is our date still on their page" was in no workflow, and the 12-23 review found by hand a row whose end date its own
+# organiser's table contradicted (ACI-NA 2027). A conference that moves, or is called
+# off, stayed wrong on the board until after it had happened.
+#
+# So a SMALL slice, after the rows above: the nearest editions first, the ones a
+# seller is about to book. CONFIRM-ONLY, AND NO MODEL: code asks whether the row's own
+# pages still carry the dates on file (conference_dates.seen_in: the date, or its month
+# and first day with the year elsewhere on the page). It costs fetches and no dollar,
+# so the stage's share and the run's cap are what they were. Nothing it finds changes
+# a date: "not on its page" is filed as the "not found" flag the desk's Conference
+# dates queue already shows (conference_dates.q_calendar), for a person, and only when
+# every page of the row read whole (a page that did not read, or was cut, is "we
+# learned nothing", never "the date is gone").
+AHEAD_DAYS = 120               # an edition that starts within this many days
+AHEAD_EVERY = 60               # ... whose dates nobody has looked at for this many
+AHEAD_CAP = 5                  # rows a run: 27 were due on 2026-12-27, about six weeks a pass
+AHEAD_PREFIX = "ahead:"        # its tries-file keys, apart from the row's own (see _akey)
+AHEAD_OTHER = 4                # other dates on the page shown beside a "not on its page"
+AHEAD_STATES = ("on_page", "not_on_page", "unread")
+# the two ways a dates-ahead row is "unread" that are not a page's own status (UNREAD)
+AHEAD_UNREAD = {
+    "cut": "longer than a page is read here, so the date may sit below the cut",
+    "error": "this check raised an error: a fault in our code, not their page",
+}
 
 # THE OWNER'S CALL, NOT YET MADE (G2.2): next-edition dates both readers find but one
 # rates "medium". "hold" until he says otherwise; "land" is the only other value.
@@ -181,6 +220,8 @@ HELD = {
     "still_ahead": "the dates on file are still ahead",
     "second_hop": "the reader asked to follow a second link: never followed",
     "door_refused": "the door refused it",
+    "date_not_on_page": "its dates are still ahead and its own page no longer carries them: flagged in the "
+                        "desk's Conference dates queue, nothing changed",
 }
 # A PAGE THAT DID NOT READ, by code
 UNREAD = {
@@ -386,7 +427,106 @@ def queue(today: dt.date, tries: dict, cap: int, also=()) -> dict:
     out["items"] += [x[2] for x in due]
     out["waiting"] = len(out["items"])
     out["items"] = out["items"][:cap]
+    # THE DATES STILL AHEAD: its own small list, never one of the rows above, and
+    # none at all when the stage is switched off (a limit of 0)
+    ahead = ahead_due(today, tries, rows, ruled, subjects, walled, picked)
+    out["ahead_waiting"] = len(ahead)
+    out["ahead"] = ahead[:min(AHEAD_CAP, cap)]
     return out
+
+
+def _akey(tag: str) -> str:
+    """The tries-file key of a row's dates-ahead check: its own, beside the row's.
+    The row's own key belongs to the next-edition read it is due once its dates have
+    passed, whose rest and digest a stamp written here would overwrite (a date confirmed
+    a week before the show would rest the row for the weeks just after it, when its next
+    edition is asked weekly)."""
+    k = AHEAD_PREFIX + _tkey(tag)
+    if len(k) <= 120 and sc._KEY.match(k):
+        return k
+    return AHEAD_PREFIX + "#" + hashlib.sha256(str(tag or "").encode("utf-8")).hexdigest()[:12]
+
+
+def ahead_due(today: dt.date, tries: dict, rows: list, ruled: set, subjects: set, walled: set,
+              picked=()) -> list:
+    """The catalogue rows whose dates are still ahead and due a look, nearest first:
+    the edition starts in 1 to AHEAD_DAYS days, and nobody has looked at its dates for
+    AHEAD_EVERY days (the row's own stamp, its note's day, the stage's last try or this
+    check's last answer). Never a row a person holds (hold_of), one with no address, one resting
+    after it did not read, or one on a site that is resting after turning us away."""
+    out = []
+    for c in rows:
+        tag = c.get("event_tag")
+        start = cd.parsed(c.get("dates") or "")
+        if not tag or tag in picked or not start or not 0 < (start - today).days <= AHEAD_DAYS:
+            continue
+        if hold_of(c, ruled, subjects) or not str(c.get("url") or "").startswith("http"):
+            continue
+        key = _akey(tag)
+        if sc.resting(tries, STAGE, key, today) or _hkey(c.get("url")) in walled:
+            continue
+        # a look is a day somebody READ its dates: this check's own try counts only when
+        # it answered (a try that did not read learned nothing, and comes back after its rest)
+        mine = (tries.get(STAGE) or {}).get(key) or {}
+        looks = [d for d in (last_look(c, _entry(tries, tag)),
+                             _day(mine.get("tried")) if mine.get("outcome") in ("read", "held") else None) if d]
+        if looks and (today - max(looks)).days < AHEAD_EVERY:
+            continue
+        out.append(((start - today).days, c.get("conference") or "", c))
+    out.sort(key=lambda x: (x[0], x[1]))
+    return [x[2] for x in out]
+
+
+def still_there(c: dict, f: "Fetcher") -> dict:
+    """Do the row's own pages still carry the dates on file? {state, held, refused
+    [(host, status)], status, other}: no model, the pages through this run's Fetcher
+    (the row's url and its dates_source, nothing followed).
+
+      on_page       a page that read carries the dates (conference_dates.seen_in)
+      not_on_page   EVERY page read, whole, and none carries them: `other` is up to
+                    AHEAD_OTHER date-shaped strings the pages do carry, for a person
+      unread        a page did not read or was cut at PAGE_CAP: we learned nothing,
+                    which is never "the date is gone" (a fact about our fetch
+                    published as a fact about their conference)"""
+    held = cd.parsed(c.get("dates") or "")
+    urls = [c.get("url")]
+    src = str(c.get("dates_source") or "")
+    if src.startswith("http") and _plain(src) != _plain(c.get("url")):
+        urls.append(src)
+    got = [f.get(u) for u in urls]
+    pages = [g for g in got if g["status"] == "ok"]
+    bad = [g for g in got if g["status"] != "ok"]
+    out = {"state": "unread", "held": held.isoformat() if held else "", "other": [],
+           "refused": [(sc.host_of(g.get("asked") or g["url"]), g["status"]) for g in bad if g["status"] in REFUSALS],
+           "status": bad[0]["status"] if bad else ""}
+    if not held:
+        return out
+    text = " ".join(f"{p.get('title') or ''} {p.get('text') or ''}" for p in pages)
+    if pages and cd.seen_in(text, held):
+        out["state"] = "on_page"
+    elif pages and not bad and all_whole(pages):
+        out["state"] = "not_on_page"
+        out["other"] = [d for d in (" ".join(x.split()) for x in cd.dates_in(text, AHEAD_OTHER))
+                        if len(d) <= 60 and cd._DATE.fullmatch(d) and not sc.screen_problem(d)]
+    elif not bad:
+        out["status"] = "cut"
+    return out
+
+
+def ahead_entry(c: dict, got: dict, today: dt.date) -> dict | None:
+    """One confirmation for conference_dates' report, in confirm()'s own shape, from a
+    still_there answer: the catalogue's name and address, the date we hold, dates the
+    page's own text matched and a sentence written here. None for "unread" (the answer
+    on file, if any, is left as it is: we learned nothing)."""
+    if got.get("state") == "on_page":
+        return {"conference": c["conference"], "state": "confirmed", "held": got["held"],
+                "how": "the weekly scrub found the date on the organiser's page",
+                "checked": today.isoformat()}
+    if got.get("state") == "not_on_page":
+        return {"conference": c["conference"], "state": "not found", "held": got["held"],
+                "url": c.get("url"), "other_dates_on_the_page": list(got.get("other") or []),
+                "note": cd.NOT_FOUND_NOTE, "checked": today.isoformat()}
+    return None
 
 
 def siblings(c: dict, rows: list) -> list:
@@ -1111,7 +1251,11 @@ def _report(dry: bool) -> dict:
             "unchanged": 0, "resting": 0, "not_due": 0, "held_rows": {}, "no_url": 0,
             "landed": [], "would_land": [], "held": [], "unreadable": [], "refused_hosts": [],
             "door": {}, "door_refused": "", "alarm": "", "stopped": "", "failed": "", "spent": 0.0,
-            "did_land": False, "tagged": []}
+            "did_land": False, "tagged": [],
+            # the dates still ahead (no model): what was due and picked, and each row's answer
+            # ("errors": rows this check itself raised on, each also counted in "unread")
+            "ahead": {"selected": 0, "waiting": 0, "on_page": [], "not_on_page": [], "unread": [], "filed": 0,
+                      "not_filed": "", "errors": []}}
 
 
 @contextlib.contextmanager
@@ -1331,7 +1475,89 @@ def run(budget: sc.Budget, work: pathlib.Path, *, dry_run: bool = False, today: 
             keep_medium(merged, today)
         except (OSError, ValueError) as exc:
             rep["door_refused"] = rep["door_refused"] or f"the medium-held dates were not written ({str(exc)[:120]})"
+    # THE DATES STILL AHEAD, LAST: after the door, the stamps and the medium-held dates,
+    # so nothing it does can cost a read above that was paid for (see check_ahead). No
+    # model, no dollar. A run that has stopped (its minutes, its cap, a model that stopped
+    # answering) does not begin it; the stage's own share running out does not stop it,
+    # since it asks nothing.
+    try:
+        check_ahead(rep, q, f, budget, deadline, tries, work, today, write)
+    except Exception as exc:                                # noqa: BLE001 - said; everything above is kept
+        rep["ahead"]["not_filed"] = (f"the dates-ahead check raised {type(exc).__name__} and stopped: a fault in "
+                                     f"this code, and nothing the stage landed above was lost")
+    rep["stopped"] = budget.stopped or budget.stage_stopped.get(STAGE, "")
     return rep
+
+
+def check_ahead(rep: dict, q: dict, f: Fetcher, budget: sc.Budget, deadline: float, tries: dict,
+                work: pathlib.Path, today: dt.date, write: bool) -> None:
+    """THE DATES STILL AHEAD (see AHEAD_DAYS), for run(): each picked row's own pages
+    asked whether they still carry the dates on file, the answers put on rep["ahead"],
+    and, live, stamped under their own tries keys and filed for the desk.
+
+    WHERE IT RUNS, AND WHAT A FAULT IN IT MAY COST (blind review, 2026-12-24). The first
+    draft ran inside run()'s loop of paid reads, BEFORE the door and the stamps, and
+    caught only TimeUp. A fault in it (tried: still_there made to raise, one passed row
+    and two rows ahead in the sandbox) raised out of run() after 2 model calls were
+    logged: the passed row's new dates never landed, nothing was stamped, and the same
+    row was queued again the next day; and with no stamp the slice would have picked
+    the same nearest row on every run until its date passed. These pages have never
+    been through the unattended run. So it runs LAST, and one row's fault is that row's
+    alone: counted as a row that did not read ("error"), named in the summary, rested
+    REST_DAYS like any other, and the next row is asked."""
+    ah = rep["ahead"]
+    ah.update(selected=len(q["ahead"]), waiting=q["ahead_waiting"])
+    ahead: dict = {}                     # tag -> (row, still_there's answer)
+    with sc.fetches(deadline, []):
+        for c in q["ahead"]:
+            if budget.stopped:
+                break
+            tag = c["event_tag"]
+            try:
+                got = still_there(c, f)
+            except sc.TimeUp:
+                budget.stopped = budget.stopped or "the run's minutes were up between two pages"
+                break
+            except Exception as exc:                        # noqa: BLE001 - said, rested, the next row asked
+                got = {"state": "unread", "held": "", "other": [], "refused": [], "status": "error"}
+                ah["errors"].append({"event": tag, "error": type(exc).__name__})
+            ahead[tag] = (c, got)
+            host = sc.host_of(c.get("url"))
+            # a host that turned this check away is the run's to know: the facts stage,
+            # next, does not ask it again (conference_scrub.turned_away)
+            rep["refused_hosts"] += [{"host": h, "status": s_} for h, s_ in got["refused"]
+                                     if {"host": h, "status": s_} not in rep["refused_hosts"]]
+            if got["state"] == "unread":
+                ah["unread"].append({"event": tag, "host": host, "status": got["status"] or "network"})
+            else:
+                ah[got["state"]].append({"event": tag, "host": host})
+    if not write or not ahead:
+        return
+    # UNDER THEIR OWN KEYS (_akey): "read" (still on its page) and "held" (not on it:
+    # flagged for a person) are asked again in AHEAD_EVERY days by the day tried; a row
+    # that did not read rests REST_DAYS, its refusals kept
+    for tag, (c, got) in ahead.items():
+        if got["state"] == "unread":
+            sc.stamp(tries, STAGE, _akey(tag), today, "refused" if got["refused"] else "unread",
+                     rest_days=REST_DAYS, refused=got["refused"])
+        else:
+            sc.stamp(tries, STAGE, _akey(tag), today, "read" if got["state"] == "on_page" else "held",
+                     counts={"date_on_page" if got["state"] == "on_page" else "date_not_on_page": 1})
+    try:
+        sc.write_tries(tries)
+    except ValueError as exc:
+        rep["door_refused"] = rep["door_refused"] or f"the tries file was not written ({str(exc)[:120]})"
+    # ...and what code found goes to the report the desk's Conference dates queue
+    # reads, through conference_dates' own writer: a "not found" is a flag there,
+    # never an edit, and a "confirmed" clears an older flag about the same date
+    fresh = [e for e in (ahead_entry(c, got, today) for c, got in ahead.values()) if e]
+    if fresh:
+        try:
+            with _quiet(work, "dates_report.txt"):
+                cd.main(["--json", "--today", today.isoformat()], confirmed=fresh)
+            ah["filed"] = len(fresh)
+        except Exception as exc:                            # noqa: BLE001 - said; the stamps above are kept
+            ah["not_filed"] = f"the report was not written ({type(exc).__name__})"
 
 
 # ------------------------------------------------------------------ held at medium
@@ -1514,6 +1740,21 @@ def reach(deadline: float, *, today: dt.date | None = None, limit: int | None = 
                 one = {"host": sc.host_of(g.get("asked") or g["url"]), "status": g["status"]}
                 if one not in rep["refused"]:
                     rep["refused"].append(one)
+        # the dates still ahead: the same pages a live run would ask, no more
+        for c in ([] if rep["stopped"] else q["ahead"]):
+            try:
+                got = still_there(c, f)
+            except sc.TimeUp:
+                rep["stopped"] = "the reach check's minutes were up between two pages"
+                break
+            except Exception:                               # noqa: BLE001 - this check's fault, not the reach's
+                rep["rows"] += 1
+                continue
+            rep["rows"] += 1
+            rep["read"] += got["state"] != "unread"
+            for h, s_ in got["refused"]:
+                if {"host": h, "status": s_} not in rep["refused"]:
+                    rep["refused"].append({"host": h, "status": s_})
     rep["fetched"] = len(log)
     rep["hosts"] = sc.hosts(log)
     return rep
@@ -1565,6 +1806,31 @@ def summary_lines(rep: dict) -> list[str]:
                     ("no_url", "row(s) with no address to read")):
         if rep.get(k):
             out.append(f"  {rep[k]} {what}")
+    ah = rep.get("ahead") or {}
+    if ah.get("selected"):
+        done = len(ah["on_page"]) + len(ah["not_on_page"]) + len(ah["unread"])
+        out.append(f"  dates still ahead, re-checked on the organiser's page with no model: {done} row(s) of "
+                   f"{ah['waiting']} due (an edition inside {AHEAD_DAYS} days, not looked at for {AHEAD_EVERY}): "
+                   f"{len(ah['on_page'])} still on its page, {len(ah['not_on_page'])} not on it, "
+                   f"{len(ah['unread'])} did not read")
+        for h in ah["not_on_page"][:20]:
+            out.append(f"    held for you: {h['event']} on {h['host'] or 'its site'} - {HELD['date_not_on_page']}")
+        if ah["not_on_page"]:
+            # what the desk's answer to such a flag does today (conference_dates.OK_HOLDS)
+            out.append("    on the desk: " + cd.OK_HOLDS)
+        if ah["unread"]:
+            out.append("    did not read (each rests " + f"{REST_DAYS} days): "
+                       + ", ".join(f"{u['event']} on {u['host']} "
+                                   f"({AHEAD_UNREAD.get(u['status']) or UNREAD.get(u['status'], u['status'])})"
+                                   for u in ah["unread"][:20]))
+        if ah.get("errors"):
+            out.append(f"    {len(ah['errors'])} of those raised an error in this check itself (a fault in our "
+                       "code, not their page; nothing else in the stage was lost): "
+                       + ", ".join(f"{e['event']} ({e['error']})" for e in ah["errors"][:20]))
+        if rep.get("dry_run") and (ah["on_page"] or ah["not_on_page"]):
+            out.append("    (a dry run files no flag and stamps nothing)")
+        if ah.get("not_filed"):
+            out.append("    " + ah["not_filed"])
     if rep.get("door_refused"):
         out.append("  " + rep["door_refused"])
     if rep.get("stopped"):
@@ -1587,6 +1853,8 @@ def main(argv: list | None = None) -> int:
           f"{q['not_due']} not due on the clock, held by a person: {held}; worst case "
           f"${each * len(q['items']):.2f} against this stage's share of ${b.shares[STAGE]:.2f} "
           f"(of a ${b.max_usd:.2f} run)")
+    print(f"dates still ahead: {len(q['ahead'])} to re-check this run of {q['ahead_waiting']} due (an edition "
+          f"inside {AHEAD_DAYS} days, not looked at for {AHEAD_EVERY}); no model, $0.00")
     print("  nothing was asked, fetched or written. The stage runs only inside the weekly scrub.")
     return 0
 

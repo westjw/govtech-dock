@@ -23,17 +23,18 @@
     "id": "conf-facts-coverage",
     "area": "conferences",
     "topic": "facts",
-    "subject": "Exhibitor facts exist for 27 of 179 conferences",
-    "says": "Booth costs, deadlines, audience and the exhibit-contact links ('For exhibitors' on a conference page) are on file for 27 of the 179 conferences. 39 of the 59 flagship conferences have none.",
-    "next": "Run the facts reader (scripts/conference_facts.py) over the flagships first, then the rest. Each fact needs a verbatim quote from the organiser's own page, so a conference with no public prospectus stays blank.",
+    "subject": "Exhibitor facts exist for 37 of 179 conferences; the weekly reader is refused by the flagships",
+    "says": "Booth costs, deadlines, audience and the exhibit-contact links are on file for 37 of the 179 conferences (30 of the 59 flagships). All 37 were read by sessions on the owner's Mac. The weekly scrub's facts stage on GitHub Actions tried 20 conferences on 2026-12-22 and landed none: 7 were held, 5 had nothing to read, and 8 flagships were refused outright (APHSA, CoSN, EDUCAUSE, GMIS, IAEM, NASCIO, NASPO and APWA's PWX: each organiser answers GitHub's servers with a 403). Each rests 28 days and is then refused again.",
+    "next": "OWNER: eight flagship organisers (NASCIO, NASPO, EDUCAUSE and five more) block GitHub's servers. Should their exhibitor facts be read from your Mac instead, or left until the verified-bot application is approved? The other 100-odd waiting conferences are read 20 a week by the scrub either way.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
     "status": "open",
     "kind": "pile",
-    "count": 152,
+    "count": 142,
     "evidence": [
       "data/conference_facts.json",
-      "scripts/conference_facts.py"
+      "data/conference_scrub_tries.json",
+      "scripts/scrub_facts.py"
     ]
   },
   {
@@ -65,16 +66,18 @@
     "id": "conf-floor-recheck-backlog",
     "area": "conferences",
     "topic": "floors",
-    "subject": "58 conference floors are due a re-read",
-    "says": "Exhibitor lists are posted late, so each floor is re-read on a clock set by days to the event (every 7, 30 or 90 days). On 2026-12-03 the plan has 58 due, 60 waiting, 2 that need a browser, 7 undated and 2 never checked. One run reads at most 30, and the weekly scrub is not currently running.",
-    "next": "Run scripts/floor_recheck.py by hand until the due count is under 30, and read the browser ones in a real browser. The scheduled run only helps once its permission prompt is cleared (see the scrub row).",
+    "subject": "25 exhibitor lists need a real browser, and no scheduled job has one",
+    "says": "The backlog of 58 due floors is gone: the weekly scrub on GitHub Actions re-reads what its crawler can, and for 2026-12-27 the plan has 0 due (48 come due on 2027-01-03, at most 30 a run). What is left is the 25 conferences whose exhibitor list only a real browser can read (a script-built page or an image): 2 are due now (AASA 2026, DISTRIBUTECH 2027) and 23 later. No scheduled job has a browser, so these 25 are never re-read. 21 of the 23 are rows whose tag is a year behind their dates.",
+    "next": "OWNER: the 25 exhibitor lists that need a real browser - read them by hand from your Mac when they come due, or leave them as they are? Until you say, floor_recheck.py lists them as 'need a browser' each week and fetches none of them.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
     "status": "open",
     "kind": "pile",
-    "count": 58,
+    "count": 25,
     "evidence": [
-      "scripts/floor_recheck.py"
+      "scripts/floor_recheck.py",
+      "scripts/conference_scrub.py",
+      "data/conferences.json"
     ],
     "work_in": "sweeps"
   },
@@ -83,8 +86,8 @@
     "area": "conferences",
     "topic": "floors",
     "subject": "The state and national registries list 1224 events; the conference list holds 179",
-    "says": "data/state_events.json lists 387 state chapter events and data/national_events.json lists 837 national events. The weekly scrub reads only the 179 conferences on the conference list, so the dates, floors, facts and exhibitors of the rest are not kept current.",
-    "next": "Decide how far the scrub should reach: only events with a findable exhibitor list, or the whole registry. The owner said scope ALL on 2026-10-09.",
+    "says": "data/state_events.json lists 387 state chapter events and data/national_events.json lists 837 national events. The weekly scrub reads only the 179 conferences on the conference list, and no workflow reads either registry, so the dates, floors, facts and exhibitors of the rest are not kept current.",
+    "next": "OWNER: the 1,224 staged chapter and national events are not read by the weekly scrub. Bring them in (it needs a higher weekly cap than $5), or leave them staged? You said scope ALL on 2026-10-09; nothing reads them until you say how.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
     "status": "open",
@@ -1007,5 +1010,43 @@
     "evidence": [
       "scripts/merge_supplier_twins.py"
     ]
+  },
+  {
+    "id": "conf-scrub-parked-piles",
+    "area": "conferences",
+    "topic": "process",
+    "kind": "pile",
+    "count": 231,
+    "subject": "The weekly scrub parks three piles that no job picks up: 155 cards, 56 exhibitor links, 20 companies with no website",
+    "says": "Three things the scrub finds and then leaves, counted on 2026-12-24. 155 researched company cards from earlier rounds pass every check and wait in Agent proposals; the scrub never lands the owner's held pile. 56 conferences carry a candidate exhibitor link a re-check found and nobody ruled on (50 of them have no exhibitor address at all; 36 are a script-built page, an image or a PDF). 20 exhibitor names the card stage could not research are filed 'no website' in the tries file and are never searched for.",
+    "next": "OWNER: 155 researched company cards from earlier rounds pass every check and wait for you. Land them in one batch, or review a sample first? The 56 links and 20 names have no queue of their own yet; say whether they should get one on the desk.",
+    "evidence": [
+      "scripts/scrub_cards.py",
+      "scripts/promote_cards.py",
+      "data/conferences.json",
+      "data/conference_scrub_tries.json"
+    ],
+    "work_in": "proposals",
+    "filed_by": "agent:engines-conferences-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "conf-date-ok-ruling-holds-for-good",
+    "area": "conferences",
+    "topic": "dates",
+    "kind": "one",
+    "subject": "'Date on file is right' takes a conference out of the weekly date and facts reads for good",
+    "says": "From 2026-12-27 the weekly scrub re-checks up to 5 conferences a week whose dates are inside 120 days, and flags one on the Conference dates tab when its own page, read whole, does not show the date on file. Some flags will be noise (a date in an image; 13 of the 84 answers on file on 2026-12-24 were 'not found'). The tab's answer to a noise flag is 'Date on file is right', and that ruling has always meant 'never ask about this conference again': the row leaves the tab, the scrub never looks for its next edition's dates once this one passes, and never reads its exhibitor facts. No such ruling is on file yet. The flag and the run summary now say so, and that a noise flag can be left: it goes when the date is found on the page or passes.",
+    "next": "OWNER: should 'Date on file is right' answer only the date it was pressed on, so the conference is read again once that date passes or changes? Today it holds the conference out of the weekly date and facts reads for good. Until you say, the button is unchanged and the flag carries the warning.",
+    "evidence": [
+      "scripts/conference_dates.py",
+      "scripts/scrub_dates.py",
+      "scripts/conference_facts.py",
+      "data/conference_date_report.json"
+    ],
+    "filed_by": "agent:engines-conferences-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
   }
 ]

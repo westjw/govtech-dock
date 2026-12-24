@@ -45,6 +45,15 @@ WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
     quality. Only a page graded `good` is taken, and only when the year its link
     shows is the edition's. A `mixed` one is not taken: it is named in the note
     for a person. A list for another year is not taken either.
+  - A ROLLED row (its tag names a year behind its dates: `ICMA 2026` with 2027's
+    dates) stages nothing unless the address on file, or the found link, names
+    the TAG's year: a floor is filed under the tag, and no script rolls a tag,
+    so anything else would file next year's exhibitors under last year's show.
+    It reads `needs_person`, and an address that names no year is not fetched.
+  - An edition that has BEGUN is held to the same proof by both paths: a found
+    link, or the address on file, that names no year of the edition is not
+    read (`needs_person`), since a sponsors page rolls over in place to the
+    next edition after the show (3CMA, 2026-12-15).
   - What a check records on the row is `floor_checked_on`, `floor_check` and
     `floor_check_note` - and `floor_check` is one of:
         floor_read       the address on file answered with names (staged)
@@ -218,11 +227,37 @@ def _text(url: str) -> str | None:
 
 def _years(c: dict, start: dt.date) -> set:
     """The editions a list may honestly belong to for this row: the year its
-    dates describe, and the year its tag carries (a row tagged `ICMA 2026` whose
-    dates are 2027's carries both)."""
+    dates describe, and the year its tag carries. On a ROLLED row (rolled_from)
+    the tag's year alone: what is staged is filed under the tag."""
+    old = rolled_from(c, start)
+    if old:
+        return {old}
     ys = {str(start.year)}
     ys.update(re.findall(r"\b(20\d\d)\b", str(c.get("event_tag") or "")))
     return ys
+
+
+def rolled_from(c: dict, start: dt.date | None) -> str | None:
+    """The tag's year, when the row's dates have moved on to a later edition than
+    its tag names (`ICMA 2026` whose dates are 2027's); None on any other row.
+
+    A STAGED FLOOR IS FILED UNDER THE TAG, and nothing rolls a tag: no script
+    writes prior_tags or issues a new event_tag when the dates engine lands next
+    year's dates. So on such a row a list read today is as likely the coming
+    edition's as the tag's, and until 2026-12-24 both were staged under the old
+    tag: _years took the dates' year AND the tag's, so a "2027 Exhibitors" link
+    on a row tagged 2026 was `floor_found`, and an address on file was re-swept
+    with no edition test at all (engines audit, 2026-12-24: a made-up row tagged
+    2026 with dates in 2027 staged 20 names under the 2026 tag by each path; on
+    the catalogue 115 of 179 rows were rolled, carrying about 2,200 company
+    tags, 54 of them with no address on file and 31 with one that names no
+    year). A company exhibiting only in 2027 would have read "went to, 2026".
+    The register's stopgap (a second reader checks the edition) does not exist
+    in the unattended scrub, so the check itself refuses: see check()."""
+    if start is None:
+        return None
+    ys = [int(y) for y in re.findall(r"\b(20\d\d)\b", str(c.get("event_tag") or ""))]
+    return str(max(ys)) if ys and max(ys) < start.year else None
 
 
 def _other_year(text: str, url: str, years: set) -> str | None:
@@ -357,6 +392,10 @@ def check(c: dict, today: dt.date) -> dict:
     start = cd.parsed(c.get("dates") or "") or today
     ended = start < today
     held = c.get("exhibitor_url")
+    # A ROLLED ROW (rolled_from): the tag's edition is over and the dates are the
+    # next one's. Nothing is staged on it unless the address, or the link's words,
+    # name the TAG's year; anything else is a person's, and is not fetched.
+    old = rolled_from(c, start)
 
     if held:
         ed = ended_edition(c, start, today)
@@ -418,13 +457,16 @@ def check(c: dict, today: dt.date) -> dict:
         if grade == "good" and other:
             person = person or f"{href} is a list of {len(names)} names but its link says {other}, not this edition ({'/'.join(sorted(years))})"
             continue
-        if grade == "good" and ended and not _shows_year(text, href, years):
+        if grade == "good" and (ended or old) and not _shows_year(text, href, years):
             # AN EDITION THAT HAS ENDED: a list whose link names no year may be
             # this year's list rolled over in place to the next edition, and
             # filing it under the edition that was held would credit next
-            # year's exhibitors with this year's show.
+            # year's exhibitors with this year's show. A ROLLED ROW's tag names
+            # an edition that has ended, whatever its dates now say.
             person = person or (f"{href} is a list of {len(names)} names but nothing in its link "
-                                f"says which year; this edition ended {start.isoformat()}")
+                                f"says which year; "
+                                + (f"the row is tagged {old} and its dates are {start.year}'s" if old
+                                   else f"this edition ended {start.isoformat()}"))
             continue
         if grade == "good":
             st = sweep.sweep({**c, "exhibitor_url": href})

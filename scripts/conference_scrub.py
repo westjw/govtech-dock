@@ -148,18 +148,33 @@ COMMIT_TITLE = "Weekly conference scrub"
 
 
 def _stage_floors(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
-    """The floor stage, with the floors the recheck staged this run read first."""
+    """The floor stage, with the floors the recheck staged this run read first.
+
+    TWO LISTS, AND ONLY ONE OF THEM IS NEWS (engines audit, 2026-12-24). Intake's
+    tagged_ids names every board company a filed floor lists, the ones that carried the
+    event's tag already among them, and the commit message, the summary and the owner's
+    5% sample counted that whole list as this run's tags: the 12-22 live run's commit
+    said "163 tag(s) on 142 compan(y/ies)" over a companies.json diff of one new company,
+    and his sample drew 8 unchanged old tags and 1 date row of 173 items, so the 11 real
+    changes were barely read. `tagged` is now what the data GAINED in this stage
+    (tags_gained, companies.json before and after, as the card stage counts its own);
+    the on-file list stays as `box`, for the box check alone, which must still read
+    every one (his 10-28 box rule) and for the dates stage's "tagged this run" rows."""
+    path = DATA / "companies.json"
+    like = path.read_text() if path.exists() else None
     rep = sf.run(budget, st.work, dry_run=st.dry_run, staged_now=recheck.get("staged") or [],
                  today=st.today, runner=runner, names_cap=st.limits["floors"])
-    tagged = []
+    box = []
     for row in rep.get("intake") or []:
         if row.get("status") != "filed":
             continue
         for t in row.get("tagged_ids") or []:
             one = {"id": t.get("id"), "event": row.get("event")}
-            if t.get("kind") == "company" and t.get("id") and one not in tagged:
-                tagged.append(one)
-    rep["tagged"] = tagged
+            if t.get("kind") == "company" and t.get("id") and one not in box:
+                box.append(one)
+    now = path.read_text() if path.exists() else None
+    rep["box"] = box
+    rep["tagged"] = [] if st.dry_run else tags_gained(like, now)
     rep["did_land"] = bool(not st.dry_run and (sum((rep.get("landed") or {}).values())
                                                or any(r.get("status") == "filed" for r in rep.get("intake") or [])))
     # what the week's stamp asks of every stage (unstamped): how many items waited, and
@@ -211,6 +226,32 @@ def _stage_cards(budget: sc.Budget, st, recheck: dict, runner=None) -> dict:
     # that did not read needed no call, and is not counted as waiting
     rep["asked"] = rep.get("calls", 0)
     return rep
+
+
+def for_the_box(rep: dict) -> list:
+    """Every {id, event} the box check must read after this run (the work folder's
+    tagged.json): each stage's on-file matches (`box`: a board company a filed floor
+    lists, tagged before or now) and the tags the data gained (`tagged`), each once, in
+    the stages' order. The whole list, never the gained ones alone: a company whose tag
+    is old still has to be in its event's box. The commit message, the summary and the
+    sample count `tagged` only (gained_in)."""
+    out: list = []
+    for s in (rep.get("stages") or {}).values():
+        for t in [*((s or {}).get("box") or []), *((s or {}).get("tagged") or [])]:
+            if isinstance(t, dict) and t not in out:
+                out.append(t)
+    return out
+
+
+def gained_in(rep: dict) -> list:
+    """The tags the data gained this run, every stage's, each once: what the commit
+    message and the summary count as this run's tags."""
+    out: list = []
+    for s in (rep.get("stages") or {}).values():
+        for t in (s or {}).get("tagged") or []:
+            if isinstance(t, dict) and t not in out:
+                out.append(t)
+    return out
 
 
 def this_runs_tags(st) -> list:
@@ -866,9 +907,11 @@ def commit_message(st, rep: dict, inside: str = "") -> str:
     dates = len(((rep.get("stages") or {}).get("dates") or {}).get("landed") or [])
     # F FACTS: the conferences whose exhibitor facts landed this run
     facts = len(((rep.get("stages") or {}).get("facts") or {}).get("landed") or [])
-    tagged = [t for s in (rep.get("stages") or {}).values() for t in ((s or {}).get("tagged") or [])]
+    # THE TAGS THE DATA GAINED, never the on-file matches the box check also reads (the
+    # 12-22 run's message said 163 tags on 142 companies over a diff of one company)
+    tagged = gained_in(rep)
     read = sum((fl.get("landed") or {}).values()) + sum((fl.get("held") or {}).values())
-    return (f"{COMMIT_TITLE} {day}: {read} floor name(s) read, {len(tagged)} tag(s) on "
+    return (f"{COMMIT_TITLE} {day}: {read} floor name(s) read, {len(tagged)} new tag(s) on "
             f"{len({t['id'] for t in tagged})} compan(y/ies), {cards} card(s), {facts} facts, {dates} date row(s), "
             f"${usd:.2f}"
             + (f"; stopped inside the {inside} stage, whose reads, tags and spend are not counted here"
@@ -908,8 +951,13 @@ def summary(st, rep: dict, recheck_rep: dict | None) -> str:
             lines += {"floors": sf.summary_lines, "cards": scards.summary_lines,
                       "dates": sdates.summary_lines, "facts": sfacts.summary_lines}[s](srep)
             if srep.get("tagged"):
-                lines.append(f"  {len(srep['tagged'])} event tag(s) filed on {len({t['id'] for t in srep['tagged']})} "
-                             f"board compan(y/ies); the box check reads them")
+                lines.append(f"  {len(srep['tagged'])} new event tag(s) filed on "
+                             f"{len({t['id'] for t in srep['tagged']})} board compan(y/ies); the box check reads them")
+            old = [t for t in srep.get("box") or [] if t not in (srep.get("tagged") or [])]
+            if old:
+                lines.append(f"  {len(old)} more on {len({t['id'] for t in old})} board compan(y/ies) were on file "
+                             f"already (the floor lists them again): nothing changed, and the box check reads "
+                             f"them too")
     stages = rep.get("stages") or {}
     landed = [f"{x['event']}: {x['name']} ({x['verdict']})"
               for x in ((stages.get("floors") or {}).get("landed_names") or [])]
@@ -971,8 +1019,7 @@ def run(st, *, runner=None) -> dict:
         # whose commit is the spend log alone (its second self-test would test nothing)
         rep["changed"] = not st.dry_run and (bool(recheck_rep.get("wrote")) or digests() != before)
         rep["landed"] = any((s or {}).get("did_land") for s in rep["stages"].values())
-        tagged = [t for s in rep["stages"].values() for t in ((s or {}).get("tagged") or [])]
-        _write_whole(tagged_file, json.dumps(tagged, indent=1) + "\n")
+        _write_whole(tagged_file, json.dumps(for_the_box(rep), indent=1) + "\n")
         outputs(st, rep)
 
     # BEFORE ANY STAGE: what the recheck step wrote is already a change (a live run's
@@ -1106,6 +1153,8 @@ def limits(st) -> int:
         print(f"dates             : {len(q['items'])} row(s) to read this run of {q['waiting']} due; "
               f"{q['resting']} resting, {q['not_due']} not due on the clock; never read, a person holds them: "
               + (", ".join(f"{len(v)} {k}" for k, v in sorted(q["held"].items())) or "none"))
+        print(f"dates still ahead : {len(q['ahead'])} row(s) to re-check this run of {q['ahead_waiting']} due "
+              f"(no model, no dollar: is the date on file still on the organiser's page)")
     except (OSError, ValueError, KeyError) as exc:
         print(f"dates             : unreadable ({type(exc).__name__})")
     try:
