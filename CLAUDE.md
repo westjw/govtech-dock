@@ -2481,7 +2481,13 @@ rulings on those counts:
   in shows from the next crawl (a redraw cannot bring back a row it never stored: the same
   rule as turning `sled_only` off). `plan` refuses a SLED or MIXED with no quote at a held
   company (so one role is not offered every night for ever), and each brief item says
-  whether its company is `held` and what a waiting role was `earlier_read` as. A title that
+  whether it is `held` and what a waiting role was `earlier_read` as. Since 2026-12-24 an
+  opening that WAITS is `held` in the brief even at a company that is not (a seller at a
+  government-first company waiting on its own profile's private or federal marker): the
+  reader's block says "HELD UNTIL READ: YES" on that opening, `ground` makes its quoteless
+  SLED or MIXED UNCLEAR, and `plan` (`waiting=`, the notes' opening ids, from `apply` and the
+  nightly's `_finish`) refuses one, as at a held company
+  (`check_a_government_first_profiles_private_lines_wait`). A title that
   says PubSec or SLTT places a role as SLED does; WWPS alone does not (AWS's Worldwide Public
   Sector org also holds federal and nonprofit seats). The crawl reads the board's own country
   hint for a note as for a row (`build_board.us_of`), a note keeps its first-seen date (and

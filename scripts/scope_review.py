@@ -416,10 +416,17 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
           profiles: dict | None = None, waiting=None, held=frozenset(), want: dict | None = None) -> dict:
     """The openings to read and what a reader needs: `want` ({opening_id: [postings]}) or,
     by default, the sellers pending; review_roles passes staff_pending for the roles that
-    are not sellers' (2026-12-11)."""
+    are not sellers' (2026-12-11).
+
+    An item is `held` when its company is held until read OR the opening itself waits
+    (`waiting`, data/held_roles.json): since 2026-12-08 a seller at a government-first
+    company waits when its title carries one of that profile's private or federal markers,
+    and such a role shows only on a read with its own words (build_board.read_in_ids), so
+    the brief must not tell the reader it is not held (review of 2026-12-08)."""
     cos = {c["id"]: c for c in companies}
+    waiting = frozenset(waiting or ())
     if want is None:
-        want = pending(board, scope, reviews, frozenset(waiting or ()))
+        want = pending(board, scope, reviews, waiting)
     # (no feed is asked for the ad of a role read off a page: it has none, and the
     # company's careers page is not a board that answers with one)
     fed = {k: rs for k, rs in want.items() if rs[0].get("read_by") != "page-reader"}
@@ -432,7 +439,7 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
                       "company_description": c.get("description"), "sector": c.get("sector"),
                       "places": sorted({p_.get("location") or "" for p_ in rs})[:4],
                       "url": p.get("url"), "first_seen": p.get("first_seen"),
-                      "held": p["company_id"] in held,
+                      "held": p["company_id"] in held or k in waiting,
                       "earlier_read": ({"verdict": reviews[k].get("verdict"), "why": reviews[k].get("why"),
                                         "on": reviews[k].get("on"),
                                         # the ad it was read with (a role that is not a seller's,
@@ -540,11 +547,18 @@ def store_profiles(profiles, write: bool, by: str) -> int:
 
 
 def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset(),
-         staff: dict | None = None) -> tuple[list, list]:
+         staff: dict | None = None, waiting=frozenset()) -> tuple[list, list]:
     """(accepted, refused) - each accepted row says what it will do. `staff` (staff_set) adds
     the roles that are not sellers' at a mixed company to what a verdict may be about
     (2026-12-11); without it a verdict on one is refused, as before. Such a row is marked
-    `staff`: its B2B or FEDERAL verdict is a read, never a ruling (apply)."""
+    `staff`: its B2B or FEDERAL verdict is a read, never a ruling (apply).
+
+    A SLED or MIXED with no quote is refused at a held company AND for any opening that
+    waits (`waiting`, the opening ids of data/held_roles.json): a waiting role shows only on
+    a quoted read (build_board.read_in_ids), so a quoteless one would mark it read and leave
+    it waiting (review of 2026-12-08: the sellers waiting on their own profile's marker at
+    government-first companies)."""
+    waiting = frozenset(waiting or ())
     sellers = review_set(board)
     on_board = {**(staff or {}), **sellers}
     ok, bad, seen = [], [], set()
@@ -567,9 +581,12 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset
             bad.append((k, "no reason given")); continue
         if verdict in OFF and not quote:
             bad.append((k, f"{verdict} with no quote: a role comes off only on words a reader can show")); continue
-        if verdict in ("SLED", "MIXED") and not quote and k.split("::")[0] in held:
-            bad.append((k, f"{verdict} with no quote at a company held until read: give the role's own words "
-                           f"that place it in the public sector, or say UNCLEAR")); continue
+        if verdict in ("SLED", "MIXED") and not quote and (k.split("::")[0] in held or k in waiting):
+            bad.append((k, f"{verdict} with no quote "
+                           + ("at a company held until read" if k.split("::")[0] in held
+                              else "for an opening that waits to be read")
+                           + ": give the role's own words that place it in the public sector, or say UNCLEAR"))
+            continue
         ok.append({"opening_id": k, "verdict": verdict, "why": why, "quote": quote,
                    "title": on_board[k][0]["title"], "company": on_board[k][0].get("company"),
                    # the ad a role that is not a seller's was read with (review_roles.ad_digest)
@@ -591,7 +608,7 @@ def apply(verdicts: list, write: bool, by: str) -> int:
         scope = read_json("scope_decisions.json", {})
         reviews = read_json(REVIEWS, {})
         ok, bad = plan(verdicts, board, scope, reviews, bb.held_ids(),
-                       staff=staff_set(board, read_json(PROFILES, {})))
+                       staff=staff_set(board, read_json(PROFILES, {})), waiting=waiting)
         # A RULING OUT IS A SELLER'S (the owner's 2026-10-27 ruling is about sales roles). A
         # role that is not a seller's read B2B or FEDERAL is recorded below with its quote and
         # ad digest and NO ruling: it keeps waiting, and is read again only for a changed ad

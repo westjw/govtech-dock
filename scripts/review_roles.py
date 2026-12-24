@@ -628,12 +628,22 @@ def opening_text(item: dict) -> str:
     return "\n".join(parts)
 
 
-def _opening_block(n: int, item: dict) -> str:
+# A WAITING OPENING AT A COMPANY THAT IS NOT HELD (review of 2026-12-08): a seller at a
+# government-first company waits when its title carries one of its own profile's private or
+# federal markers, and shows only on a read with the role's own words, as at a held company
+WAITS_HERE = ("HELD UNTIL READ: YES. This opening waits to be read: it shows on the board only "
+              "when a reader calls it SLED or MIXED with the role's own words (a quote); an "
+              "unclear role keeps waiting.")
+
+
+def _opening_block(n: int, item: dict, company_held: bool = True) -> str:
     out = [f"OPENING {n}",
            f"opening_id: {item['opening_id']}",
            f"TITLE: {_fence(item.get('title') or '')}",
            f"PLACES: {_fence('; '.join(p for p in item.get('places') or [] if p)) or '(none given)'}",
            f"link: {_fence(item.get('url') or '') or '(none)'}"]
+    if item.get("held") and not company_held:
+        out.append(WAITS_HERE)
     if item.get("read_by") == "page-reader":
         out.append("read off the company's own careers page by the page reader: no feed has an ad for it")
     er = item.get("earlier_read")
@@ -648,11 +658,14 @@ def _opening_block(n: int, item: dict) -> str:
     return "\n".join(out)
 
 
-def _company_block(company: dict, profile: dict | None, held: bool) -> str:
+def _company_block(company: dict, profile: dict | None, held: bool, items=()) -> str:
+    some = not held and any(it.get("held") for it in items or ())
     out = [f"COMPANY: {company.get('name') or company.get('id')} (id {company.get('id')})",
            "HELD UNTIL READ: " + ("YES. Its sellers show on the board only when a reader calls them SLED "
                                   "or MIXED with the role's own words (a quote); an unclear role waits."
-                                  if held else "no")]
+                                  if held else
+                                  "no for the company, but each opening below marked HELD UNTIL READ: YES "
+                                  "waits to be read" if some else "no")]
     if company.get("description"):
         out.append(f"OUR OWN DESCRIPTION OF IT (not the role's words): {company['description'][:800]}")
     if company.get("sector"):
@@ -668,8 +681,8 @@ def _company_block(company: dict, profile: dict | None, held: bool) -> str:
 
 
 def reader_message(company: dict, profile, held: bool, items: list) -> str:
-    return (_company_block(company, profile, held) + "\n\n"
-            + "\n\n".join(_opening_block(i + 1, it) for i, it in enumerate(items))
+    return (_company_block(company, profile, held, items) + "\n\n"
+            + "\n\n".join(_opening_block(i + 1, it, held) for i, it in enumerate(items))
             + f"\n\nJudge all {len(items)} opening(s) above.")
 
 
@@ -677,10 +690,10 @@ def skeptic_message(company: dict, profile, held: bool, items: list, calls: dict
     blocks = []
     for i, it in enumerate(items):
         c = calls[it["opening_id"]]
-        blocks.append(_opening_block(i + 1, it) + "\nFIRST READER'S CALL: " + json.dumps(
+        blocks.append(_opening_block(i + 1, it, held) + "\nFIRST READER'S CALL: " + json.dumps(
             {"verdict": c.get("verdict"), "why": str(c.get("why") or "")[:600],
              "quote": str(c.get("quote") or "")[:400]}, ensure_ascii=False))
-    return (_company_block(company, profile, held) + "\n\n" + "\n\n".join(blocks)
+    return (_company_block(company, profile, held, items) + "\n\n" + "\n\n".join(blocks)
             + f"\n\nGive your final verdict for all {len(items)} call(s) above.")
 
 
@@ -772,15 +785,18 @@ def boilerplate(ads: dict, titles: dict | None = None):
 
 
 def ground(rows: list, sent: dict, held: bool, places: dict | None = None,
-           boiler=None) -> tuple[list, collections.Counter]:
+           boiler=None, waiting=frozenset()) -> tuple[list, collections.Counter]:
     """CODE GROUNDING: the rows that may be applied, and what was changed or dropped.
 
     `sent` is {opening_id: the text sent for that opening}, `places` {opening_id: its
     places}. A quote counts only when found, as whole words, in THAT opening's text and
     when, its places set aside, it names the buyers its verdict is about (names_buyers).
     `boiler` (boilerplate(), for the roles that are not sellers': 2026-12-11) sets aside
-    a quote that is the company's own words, carried by most of its other ads."""
+    a quote that is the company's own words, carried by most of its other ads. `waiting`
+    (the openings the brief marks held at a company that is not) are grounded as at a held
+    company: a SLED or MIXED there with no quote is UNCLEAR (review of 2026-12-08)."""
     places = places or {}
+    waiting = frozenset(waiting or ())
     out, seen, n = [], set(), collections.Counter()
     for r in rows or []:
         if not isinstance(r, dict):
@@ -809,7 +825,7 @@ def ground(rows: list, sent: dict, held: bool, places: dict | None = None,
             why = f"{verdict} not shown by the role's own words, so unclear: {why}"
             verdict, quote = "UNCLEAR", ""
         elif verdict in KEEP and not good:
-            if held:
+            if held or k in waiting:
                 n[f"{verdict} made UNCLEAR at a held company: no quote of the role's own naming a public buyer"] += 1
                 why = f"{verdict} not shown by the role's own words at a company held until read: {why}"
                 verdict = "UNCLEAR"
@@ -1419,7 +1435,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             1 for r in final if r.get("opening_id") in calls
             and str(r.get("verdict") or "").upper() != str(calls[r["opening_id"]].get("verdict") or "").strip().upper())
         kept, counts = ground(final, sent, held, {it["opening_id"]: it.get("places") or [] for it in chunk},
-                              boiler=boiler)
+                              boiler=boiler, waiting={it["opening_id"] for it in chunk if it.get("held")})
         if staff:
             ad_of = {it["opening_id"]: it.get("ad") for it in chunk}
             kept = [dict(r, ad_sha=ad_digest(ad_of.get(r["opening_id"]))) for r in kept]
@@ -2274,7 +2290,8 @@ def _finish(report: dict, verdicts: list, dry_run: bool, by: str) -> dict:
         board = sr.with_held(sr.read_json("board.json", {}), notes)
         ok, bad = sr.plan(verdicts, board, sr.read_json("scope_decisions.json", {}),
                           sr.read_json(sr.REVIEWS, {}), bb.held_ids(),
-                          staff=sr.staff_set(board, sr.read_json(sr.PROFILES, {})))
+                          staff=sr.staff_set(board, sr.read_json(sr.PROFILES, {})),
+                          waiting={n.get("opening_id") for n in notes})
         report["accepted"], report["refused"] = ok, bad
         # the door's look, then its write: the same two steps a person runs, and the
         # log shows the one that counted (the write's, or on a dry run the look's)

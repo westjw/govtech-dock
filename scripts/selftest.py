@@ -34967,9 +34967,14 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     out = sr.brief(board, cos, {}, {"a::AE": {"verdict": "UNCLEAR", "why": "no ad", "on": "2026-11-01"}},
                    fetch=False, waiting={"a::AE"}, held={"x"})
     items = {o["opening_id"]: o for o in out["openings"]}
-    if items["x::AE"]["held"] is not True or items["a::AE"]["held"] is not False \
+    # (a::AE waits at a company that is not held: since the review of 2026-12-08 the brief marks
+    # it held too, as it shows only on a quoted read; a company that is not held and an opening
+    # that does not wait is not held)
+    plain = sr.brief(board, cos, {}, {}, fetch=False, waiting=set(), held={"x"})["openings"]
+    if items["x::AE"]["held"] is not True or items["a::AE"]["held"] is not True \
+            or {o["opening_id"]: o["held"] for o in plain}.get("a::AE") is not False \
             or (items["a::AE"]["earlier_read"] or {}).get("verdict") != "UNCLEAR" or items["x::AE"]["earlier_read"] is not None:
-        errors += fail(f"the brief does not say which companies are held and what a waiting role was read as: {items}")
+        errors += fail(f"the brief does not say which openings are held and what a waiting role was read as: {items}")
     # the board's own country hint settles a posting whose location text says nothing (the note and the row read it alike)
     if bb.us_of("", "Account Executive", {"country": "DE"}) is not False or bb.us_of("", "Account Executive", {"country": "US"}) is not True:
         errors += fail("us_of ignores the board's own country hint")
@@ -35318,6 +35323,58 @@ def check_a_government_first_profiles_private_lines_wait() -> int:
         errors += fail("a seller waiting on its profile's private marker is not in the nightly review's read set")
     if bb.out_of_scope(t, oid + "::r", oid, {}, False, hold["g"], frozenset({oid})) is not None:
         errors += fail("a reader's read-in does not show a seller that waited on a private marker")
+    # ...and the brief, the reader's block and the door treat it as HELD UNTIL READ (review of
+    # 2026-12-08): its company is government-first, so not held, yet the role shows only on a
+    # quoted read (read_in_ids), so a reader told "HELD UNTIL READ: no" may call it SLED with
+    # no quote, which marks it read while it keeps waiting
+    import review_roles as rr
+    held_cos = roles.held_companies(profiles)
+    if "g" in held_cos:
+        errors += fail("a government-first company is held: the cases below no longer test a waiting opening")
+    board = sr.with_held({"postings": []}, [note])
+    cos_ = [{"id": "g", "name": "G", "description": "Runs shuttles."}]
+    item = {o["opening_id"]: o for o in sr.brief(board, cos_, {}, {}, fetch=False, profiles=profiles,
+                                                  waiting={oid}, held=held_cos)["openings"]}.get(oid)
+    if not item or item.get("held") is not True:
+        errors += fail(f"the brief does not mark a seller waiting on its profile's marker held: {item}")
+    else:
+        msg = rr.reader_message(cos_[0], profiles["g"], "g" in held_cos, [item])
+        sk = rr.skeptic_message(cos_[0], profiles["g"], "g" in held_cos, [item],
+                                {oid: {"verdict": "SLED", "why": "w", "quote": ""}})
+        for what, text in (("reader's", msg), ("skeptic's", sk)):
+            if rr.WAITS_HERE not in text or "HELD UNTIL READ: no\n" in text:
+                errors += fail(f"the {what} block does not say HELD UNTIL READ: YES for an opening that waits "
+                               f"at a company that is not held")
+        free = dict(item, held=False)
+        if rr.WAITS_HERE in rr.reader_message(cos_[0], profiles["g"], False, [free]):
+            errors += fail("the reader's block says HELD UNTIL READ: YES for an opening that does not wait")
+        got, _ = rr.ground([{"opening_id": oid, "verdict": "SLED", "why": "w", "quote": ""}],
+                           {oid: rr.opening_text(item)}, False, waiting={oid})
+        if [r["verdict"] for r in got] != ["UNCLEAR"]:
+            errors += fail(f"ground() kept a quoteless SLED for an opening that waits: {got}")
+    pl = lambda v, waiting: sr.plan([dict(v, opening_id=oid, why="w")], board, {}, {}, held_cos, waiting=waiting)
+    ok_, bad_ = pl({"verdict": "SLED"}, {oid})
+    if ok_ or "waits" not in dict(bad_).get(oid, ""):
+        errors += fail(f"plan() took a SLED with no quote for an opening that waits (government-first, "
+                       f"waiting on its profile's marker): {ok_ or bad_}")
+    if pl({"verdict": "MIXED"}, {oid})[0]:
+        errors += fail("plan() took a MIXED with no quote for an opening that waits")
+    if not pl({"verdict": "SLED", "quote": "city and county customers"}, {oid})[0]:
+        errors += fail("plan() refused a quoted SLED for an opening that waits")
+    # ...and the door as it runs: apply() passes the waiting notes to plan() (a look, no write)
+    with _sandbox_admin({"board.json": {"postings": []}, "held_roles.json": {"roles": [note]},
+                         "scope_profiles.json": profiles, "scope_decisions.json": {},
+                         "scope_reviews.json": {}, "companies.json": cos_}) as tmp:
+        keep_dirs = (sr.DATA, bb.DATA)
+        sr.DATA = bb.DATA = tmp
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = sr.apply([{"opening_id": oid, "verdict": "SLED", "why": "w"}], write=False, by="agent:selftest")
+        finally:
+            sr.DATA, bb.DATA = keep_dirs
+        if rc != 1 or f"refused {oid}" not in buf.getvalue():
+            errors += fail(f"scope_review.apply took a quoteless SLED for an opening that waits: {buf.getvalue()!r}")
     # the door keeps them when they are a list of words, refuses them when not, needs none
     good = {"does": "Runs shuttles.", "buyers": "government-first", "buyers_why": "Cities.",
             "generic_title_rule": "A driver here is SLED.", "confidence": "medium",
