@@ -11153,7 +11153,12 @@ not re-read (`failed`, with the sha it had) and the run prints the failures by k
 `watchdog.news_faults` opens the issue when the newest `checked_on` is over 2 days old
 or no "news: <stamp> sweep" commit reached main in 36 hours. The cache key is the UTC
 day, not the run id: every run was saving a new 1.6 GB copy (10.1 GB against the 10 GB
-limit). Checks: `check_one_bad_news_page_does_not_stop_the_sweep`,
+limit). The one run a day that saves is told so (`--cache-hit`) and reads the newsrooms
+whose saved validators are oldest (`fetch_profiles.watch_order`, the stamps in the cache
+itself, `news_validators.json`): by `fetched_on` alone it was the same 600 companies every
+night, and over the 43 sweeps of 12-11 to 12-24 778 of 1,796 newsrooms never had a fresh
+validator saved. Replayed with it: all 1,796, none older than 3.5 days, still one copy a
+day (1.6 GB, against 6.3). Checks: `check_one_bad_news_page_does_not_stop_the_sweep`,
 `check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered`,
 `check_the_watch_sweep_keeps_why_a_newsroom_did_not_read`,
 `check_watchdog_sees_a_news_sweep_that_stopped`, `check_the_news_sweep_saves_one_cache_a_day`.

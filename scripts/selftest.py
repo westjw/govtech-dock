@@ -100780,6 +100780,82 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
                        f"the newest news-http-cache-, then the nightly's http-cache-")
     if code.index("uses: actions/cache@") > code.index("scripts/fetch_profiles.py --news"):
         errors += fail("news.yml restores the cache after the sweep has fetched")
+
+    # AND THE ONE RUN A DAY THAT SAVES GIVES EVERY NEWSROOM ITS TURN (merged review,
+    # 2026-12-24). That run is the fourth of the New York day, when every fetched_on is
+    # today's: the tie fell to file order and it was the same 600 companies every night,
+    # so 778 of 1,796 newsrooms never had a fresh validator saved in 43 sweeps. The
+    # workflow tells the sweep whether it saves, and a sweep that does reads the
+    # newsrooms the saved cache has gone longest without.
+    steps = [st for j in (_mini_yaml(yml).get("jobs") or {}).values() for st in j.get("steps") or []]
+    cache = next((st for st in steps if str(st.get("uses") or "").startswith("actions/cache@")), {})
+    sweep = next((st for st in steps if "fetch_profiles.py --news" in str(st.get("run") or "")), {})
+    var = next((k for k, v in (sweep.get("env") or {}).items()
+                if cache.get("id") and v == "${{ steps.%s.outputs.cache-hit }}" % cache["id"]), None)
+    if not var or f'--cache-hit "${var}"' not in re.sub(r"\\\n\s*", " ", str(sweep.get("run") or "")):
+        errors += fail("news.yml does not tell the sweep whether today's cache was already saved "
+                       "(--cache-hit, from the cache step's own cache-hit): the run that saves cannot know it "
+                       "is the one, and reads the same companies every day")
+    import fetch_profiles as fp
+    cos = [{"id": f"c{i:02d}", "name": f"C{i}", "website": f"https://c{i}.test"} for i in range(18)]
+    idx = {c["id"]: {"news": [{"url": f"https://{c['id']}.test/news"}], "fetched_on": "2026-12-01"} for c in cos}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-cache-"))
+    keep = (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
+            fp.ats.HTTP_CACHE, fp.dt, sys.argv)
+    clock = [dt.datetime(2026, 12, 2, 0, 4, tzinfo=dt.timezone.utc)]           # 19:04 in New York the day before
+    read: list = []
+
+    class Day(dt.date):
+        @classmethod
+        def today(cls):
+            return (clock[0] - dt.timedelta(hours=5)).date()
+
+    class Now(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock[0]
+    import types
+
+    def revisit(c, prior, listed=None):
+        read.append(c["id"])
+        return {"id": c["id"], "website": c["website"], "about": [], "fetched_on": Day.today().isoformat(),
+                "news": [{"url": f"{c['website']}/news", "text": "t"}]}
+    fp.revisit_news, fp.save, fp.save_index = revisit, (lambda r: None), (lambda i: None)
+    fp.index, fp.load, fp.admin.read_companies = (lambda: idx), (lambda cid: {}), (lambda: cos)
+    fp.dt = types.SimpleNamespace(date=Day, datetime=Now, timezone=dt.timezone, timedelta=dt.timedelta)
+    saved, stored, per_day = {}, None, collections.defaultdict(set)
+    try:
+        for n in range(4 * 4):                              # four UTC days, runs at 00:04, 07, 15 and 19:39
+            utc = clock[0].date().isoformat()
+            # a fresh runner: what it holds is the newest saved copy, and it saves one
+            # only where today's key is not there yet (actions/cache's rule)
+            fp.ats.HTTP_CACHE = tmp / f"run{n}"
+            if stored:
+                shutil.copytree(stored, fp.ats.HTTP_CACHE)
+            hit = "true" if stored and stored.name.startswith(utc) else "false" if stored else ""
+            sys.argv = ["fetch_profiles.py", "--news", "--refetch", "--write", "--workers", "1", "--limit", "6",
+                        "--cache-hit", hit]
+            read.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                fp.main()
+            per_day[utc].update(read)
+            if hit != "true":
+                stored = tmp / f"{utc}-saved"
+                fp.ats.HTTP_CACHE.mkdir(exist_ok=True)
+                shutil.copytree(fp.ats.HTTP_CACHE, stored)
+                saved.update(dict.fromkeys(read, utc))
+            clock[0] += dt.timedelta(hours=(7, 8, 4.6, 4.4)[n % 4])
+    finally:
+        (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
+         fp.ats.HTTP_CACHE, fp.dt, sys.argv) = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    if len(saved) != 18 or min(saved.values()) < "2026-12-03":
+        errors += fail(f"over four days of four runs, 6 of 18 newsrooms a run, the runs that save the cache read "
+                       f"{len(saved)} of them (the oldest on {min(saved.values(), default=None)}): the others keep a "
+                       f"validator nothing refreshes, and each page that moves is a full download for good")
+    if any(len(s) != 18 for s in per_day.values()):
+        errors += fail(f"giving the saving run its own order left newsrooms unread that day: "
+                       f"{ {d: len(s) for d, s in per_day.items()} } of 18")
     return errors
 
 
