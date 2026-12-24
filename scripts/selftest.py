@@ -96616,6 +96616,47 @@ def check_a_slow_site_cannot_outlast_the_sweep() -> int:
         errors += fail("news.yml buffers the sweep's output: a stalled run logs nothing")
     return errors
 
+def check_the_news_sweep_saves_one_cache_a_day() -> int:
+    """news.yml's cache is keyed by the day, not by the run (engines audit, 2026-12-24).
+
+    Keyed by github.run_id, every run missed its key, restored the newest copy
+    by prefix and saved a whole new one at its end: 1.6 GB four times a day. On
+    2026-12-24 the repository held six of them, 10.1 GB against GitHub's 10 GB
+    limit, with GitHub deleting the oldest as fast as the sweep made them. The
+    key is now the UTC day, set by a step of its own, so the day's later runs
+    hit it exactly and save nothing. Held: the key names that step's output and
+    nothing that differs between two runs of one day, the step writes a date
+    and no time, the restore prefixes are still there (a new day starts from
+    yesterday's copy, and write-profiles.yml restores by the same prefix), and
+    the step comes before the fetch."""
+    errors = 0
+    yml = (ROOT / ".github" / "workflows" / "news.yml").read_text()
+    code = "\n".join(ln for ln in yml.splitlines() if not ln.lstrip().startswith("#"))
+    m = re.search(r"uses: actions/cache@v\d+\n(?:.*\n)*?\s+key: (.+)\n\s+restore-keys: \|\n((?:\s+\S+\n)+)", code)
+    if not m:
+        return fail("news.yml no longer restores data/http_cache with a key and restore-keys: every "
+                    "request of the sweep would be a full fetch")
+    key, prefixes = m.group(1), m.group(2).split()
+    step = re.search(r"\$\{\{\s*steps\.([\w-]+)\.outputs\.(\w+)\s*\}\}", key)
+    if "run_id" in key or "run_number" in key or "run_attempt" in key or "github.sha" in key or not step:
+        errors += fail(f"news.yml keys its cache {key!r}: a key no earlier run of the day can have saved "
+                       f"makes every run save a new 1.6 GB copy")
+    else:
+        made = re.search(rf"id: {re.escape(step.group(1))}\n\s+run: (.+)\n", code)
+        if not made or f'echo "{step.group(2)}=$(date -u +%F)"' not in made.group(1):
+            errors += fail(f"news.yml's cache key reads steps.{step.group(1)}.outputs.{step.group(2)}, and "
+                           f"that step does not write the UTC date and nothing finer: "
+                           f"{made.group(1) if made else None!r}")
+        elif code.index(made.group(0)) > code.index("uses: actions/cache@"):
+            errors += fail("news.yml names the day's cache after the step that restores it")
+    if not key.startswith("news-http-cache-") or prefixes[:2] != ["news-http-cache-", "http-cache-"]:
+        errors += fail(f"news.yml's cache key {key!r} / restore-keys {prefixes}: a new day must start from "
+                       f"the newest news-http-cache-, then the nightly's http-cache-")
+    if code.index("uses: actions/cache@") > code.index("scripts/fetch_profiles.py --news"):
+        errors += fail("news.yml restores the cache after the sweep has fetched")
+    return errors
+
+
 def check_the_supplier_export_follows_every_intake() -> int:
     """The supplier export is rebuilt after an intake, from any checkout here
     (owner's list, 2026-10-22, item 28).
@@ -133149,6 +133190,7 @@ def main() -> int:
     errors += check_the_careers_rules_hold_at_their_edges()
     errors += check_the_finders_find_no_less_than_they_did()
     errors += check_the_news_sweep_stops_before_the_job_does()
+    errors += check_the_news_sweep_saves_one_cache_a_day()
     errors += check_a_slow_site_cannot_outlast_the_sweep()
     errors += check_sled_hq_jobs_reach_the_board()
     errors += check_co_bidders_from_hq_become_suggestions_a_person_rules_on()
