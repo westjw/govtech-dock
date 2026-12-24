@@ -558,6 +558,96 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     return out
 
 
+def _sound_entry(e: dict) -> dict | None:
+    """`e` as today's rules keep it: itself where it already is, cleaned again
+    where clean() has learned something since it was written (a rebase can put
+    ads a run wrote with this morning's code beside this evening's rules), None
+    where nothing may be kept of it."""
+    if not has_text(e):
+        return None
+    try:
+        text = e["text"]
+        if clean(text) == (text, 0) and not leaks(text) and len(text) >= MIN_CHARS and not set(e) - ENTRY_KEYS \
+                and e.get("chars") == len(text) and e.get("sha") == digest(text):
+            return e
+        again = entry(text, e.get("source"), str(e.get("read_on") or ""), e.get("ids") or ())
+        if again is not None and isinstance(e.get("cut_from"), int):
+            again.setdefault("cut_from", e["cut_from"])
+        return again
+    except Exception:                                         # noqa: BLE001 - one bad entry costs only itself
+        return None
+
+
+def settle(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> dict:
+    """Put the store and the board beside it back in step AFTER A REBASE (or a
+    merge) joined one side's board to both sides' ads. `board` is changed in
+    place (the marks alone); the caller writes it.
+
+    WHY (merged review, 2026-12-24, driven through a real stopped rebase). A
+    crawl takes about 2.5 hours. If ads are pushed to main meanwhile, the
+    crawl's commit is replayed onto them: board.json is the crawl's own copy,
+    with no `jd_chars` for the ads main gained. problems() then fails, the
+    self-test holds it, and every later job opens with that self-test - the
+    refresh too, before it crawls, so nothing repaired it until a person did.
+    git can also join two edits of one ad file with no conflict at all, so this
+    is asked after EVERY rebase, not only after one the resolver settled.
+
+    What it does, in the order of what is least: nothing where problems() is
+    already empty; else the marks alone; else the files too, by plan()'s own
+    rules with no fresh rows - an entry stays while a posting on the board has
+    its address or one of its ids, a posting is in one entry (the one at its
+    own address, else the later reading), an entry two titles share is dropped
+    (whose words they were is no longer known, and the reader asks again), and
+    an ad whose job is off a crawl's board leaves (rule 4). On a board redrawn
+    since its crawl those last stay, as they do for a redraw.
+
+    Returns {"marks": the board changed, "wrote", "removed": files,
+    "dropped": ads, "left": what problems() still says}.
+    """
+    today = today or dt.date.today().isoformat()
+    out = {"marks": False, "wrote": 0, "removed": 0, "dropped": 0, "left": problems(jd_dir, board, today)}
+    if not out["left"]:
+        return out
+    postings = [p for p in (board.get("postings") or []) if isinstance(p, dict)]
+    before = [p.get(MARK) for p in postings]
+    mark(postings, load_all(jd_dir))
+    out["left"] = problems(jd_dir, board, today)
+    if out["left"]:
+        was = load_all(jd_dir)
+        url = {(p.get("company_id"), p.get("id")): p.get("url") or "" for p in postings}
+        title = {(p.get("company_id"), p.get("id")): p.get("title") for p in postings}
+        one: dict[str, dict] = {}
+        for cid, ads in was.items():
+            good = {k: g for k, g in ((k, _sound_entry(e)) for k, e in ads.items()) if g is not None}
+            owner: dict[str, tuple] = {}
+            for k, e in good.items():
+                for i in e.get("ids") or ():
+                    u = url.get((cid, i))
+                    rank = (u is not None and k in (u, f"{u}#{i}"), str(e.get("read_on") or ""), k)
+                    owner[i] = max(owner.get(i, rank), rank)
+            kept = {k: dict(e, ids=sorted(i for i in set(e.get("ids") or ()) if owner[i][2] == k))
+                    for k, e in good.items()}
+            one[cid] = {k: e for k, e in kept.items() if e["ids"]}
+        first = write({cid: body(ads) for cid, ads in one.items() if ads}, jd_dir)
+        docs = plan(jd_dir, postings, (), today)["docs"]
+        for cid, ads in docs.items():
+            for k in [k for k, e in ads.items() if len({title.get((cid, i)) for i in e["ids"]}) > 1]:
+                del ads[k]
+        if isinstance(board.get("redrawn"), dict):
+            for cid, ads in one.items():
+                for k, e in ads.items():
+                    if k not in docs.get(cid, {}) and not any((cid, i) in url for i in e["ids"]):
+                        docs.setdefault(cid, {})[k] = e
+        docs = {cid: ads for cid, ads in docs.items() if ads}
+        then = write({cid: body(ads) for cid, ads in docs.items()}, jd_dir)
+        mark(postings, docs)
+        out["wrote"], out["removed"] = first[0] + then[0], first[1] + then[1]
+        out["dropped"] = sum(len(a) for a in was.values()) - sum(len(a) for a in docs.values())
+        out["left"] = problems(jd_dir, board, today)
+    out["marks"] = before != [p.get(MARK) for p in postings]
+    return out
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
     try:

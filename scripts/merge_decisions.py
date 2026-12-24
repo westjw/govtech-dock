@@ -2,6 +2,7 @@
 """Resolve a rebase conflict in a decision file by keeping BOTH sides' keys.
 
     python3 scripts/merge_decisions.py --resolve      # inside a stopped rebase
+    python3 scripts/merge_decisions.py --after-rebase # before the push, always
     python3 scripts/merge_decisions.py --carry PATH START MINE   # see carry()
 
 WHY A RULING FROM A PHONE COULD VANISH WITH NO ERROR ANYWHERE. rule.js
@@ -218,6 +219,61 @@ def resolve() -> int:
     return rc
 
 
+def after_rebase() -> int:
+    """The board and the job ads in step again, before a push. Run by every
+    push step whose commit may carry data/board.json or data/jd/ (refresh, role
+    review, conference scrub), after its `git pull --rebase`, WHETHER OR NOT
+    anything conflicted: git joins two edits of one file cleanly without asking
+    the resolver, and the board can be the only file that did conflict.
+
+    The bot's board stands whole in a rebase, so ads that reached main while a
+    crawl ran are on no posting of it (jd_store.settle says what that did to
+    the night after). What settle() changes is folded into the bot's own commit;
+    where the rebase left none of ours on top (it was all on main already) it
+    is a commit of its own, because amending would rewrite main's.
+
+    Returns 1 with the board and the ads still out of step, which stops the
+    push for a person: pushed, they would stop every job after this one."""
+    def git(*args) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    path, jd_dir = ROOT / "data" / "board.json", ROOT / "data" / "jd"
+    if not path.exists():
+        print("  no data/board.json: no ads to put in step")
+        return 0
+    import jd_store
+    try:
+        board = json.loads(path.read_text())
+    except ValueError as exc:
+        print(f"  data/board.json does not parse ({exc}): left for a person", file=sys.stderr)
+        return 1
+    did = jd_store.settle(jd_dir, board)
+    if did["left"]:
+        print(f"  the board and data/jd are out of step and could not be put right; nothing is pushed "
+              f"({len(did['left'])} problem(s)):", file=sys.stderr)
+        for line in did["left"][:12]:
+            print(f"    {line}", file=sys.stderr)
+        return 1
+    if did["marks"]:
+        # build_board's and quick_rebuild's own serialisation
+        path.write_text(json.dumps(board, indent=1) + "\n")
+    if not (did["marks"] or did["wrote"] or did["removed"]):
+        print("  the board and data/jd are in step")
+        return 0
+    git("add", "-A", "--", *[p for p in ("data/board.json", "data/jd")
+                             if (ROOT / p).exists() or git("ls-files", "--", p).stdout.strip()])
+    ours = git("rev-list", "--count", "origin/main..HEAD")
+    if ours.returncode == 0 and ours.stdout.strip() == "0":
+        r = git("commit", "-q", "-m", "chore: the board re-marked for the ads on main")
+    else:
+        r = git("commit", "-q", "--amend", "--no-edit", "--allow-empty")
+    if r.returncode != 0:
+        print(f"  the settled board could not be committed: {r.stderr.strip()[-300:]}", file=sys.stderr)
+        return 1
+    print(f"  the board put in step with data/jd after the rebase: marks {'re-drawn' if did['marks'] else 'as they were'}, "
+          f"{did['wrote']} ad file(s) rewritten, {did['removed']} removed, {did['dropped']} ad(s) dropped")
+    return 0
+
+
 # WHAT --carry MAY PUT ONTO MAIN, and how each file is written: an allow-list,
 # each with its writer's own format (page_reader.save_cache: indent 1, sorted
 # keys, unescaped), so a carried file is the bytes the next night writes.
@@ -281,14 +337,18 @@ def carry(path: str, start_file: str, mine_file: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--resolve", action="store_true")
+    ap.add_argument("--after-rebase", action="store_true",
+                    help="after the rebase and before the push: the board's ad marks and data/jd in step")
     ap.add_argument("--carry", nargs=3, metavar=("PATH", "START", "MINE"),
                     help="carry the records a run changed in PATH (START to MINE) onto "
                          "the working tree's PATH, record by record")
     a = ap.parse_args()
     if a.carry:
         return carry(*a.carry)
+    if a.after_rebase:
+        return after_rebase()
     if not a.resolve:
-        ap.error("--resolve, inside a stopped rebase")
+        ap.error("--resolve, inside a stopped rebase, or --after-rebase before the push")
     return resolve()
 
 

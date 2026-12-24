@@ -366,6 +366,11 @@ jobs:
           git clean -fdq -- data
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          # THE ADS AND THE BOARD IN STEP, whatever the rebase did: ads that
+          # reached main while this ran are on no posting of the board carried
+          # over them, and every later job stops at its self-test on that
+          # (jd_store.settle, 2026-12-24). It folds what it mends into this commit.
+          python scripts/merge_decisions.py --after-rebase
           git push
 
       - name: Sound the alarm if the model stopped answering

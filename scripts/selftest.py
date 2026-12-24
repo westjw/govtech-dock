@@ -36083,6 +36083,7 @@ def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_noth
                                                                     sort_keys=True) + "\n")
             (seed / "data" / "scope_reviews.json").write_text("{}\n")
             shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+            shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
             git("init", "-q", "--bare", str(origin))
             git("init", "-q", str(seed))
             git("checkout", "-q", "-b", "main", cwd=seed)
@@ -36161,6 +36162,7 @@ def _rr_commit_step_try(step: dict, new: list, outputs: dict, writes: dict, dry:
         (seed / "data" / "scope_reviews.json").write_text("{}\n")
         (seed / "data" / "buyer_reads.json").write_text("{}\n")
         shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
         git("init", "-q", "--bare", str(origin))
         git("init", "-q", str(seed))
         git("checkout", "-q", "-b", "main", cwd=seed)
@@ -110232,6 +110234,227 @@ def check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish() -> int:
     return errors
 
 
+def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
+    """Ads pushed to main while a crawl runs neither stop its push nor leave a board out of step.
+
+    Merged review, 2026-12-24, reproduced with the real resolver. The nightly
+    writes data/jd/<company>.json and rebases onto main. (1) The same company's
+    ads filed on both sides read as "added differently on both sides": the push
+    step exited 1 and a crawl of 2.5 hours was lost. (2) Main gained an ad file
+    and a redrawn board, only board.json conflicted, and the crawl's own board
+    was pushed with no `jd_chars` for those ads: the self-test holds that rule,
+    and the refresh, the news, discovery, links and role review all OPEN with the
+    self-test, so everything stopped until a person redrew the board. The first
+    fill of data/jd/ is exactly such a push.
+
+    Driven through refresh.yml's OWN commit step, run under bash in a clone of a
+    throwaway origin whose main moved: the real merge_decisions.py --resolve on a
+    stopped rebase, then --after-rebase. What is read is what reached origin."""
+    import jd_store
+    import merge_data
+    errors = 0
+    today = dt.date.today()
+    day = lambda n: (today - dt.timedelta(days=n)).isoformat()                      # noqa: E731
+
+    def words(tag):
+        return f"{tag}. " + "You will sell software to counties and to the clerks who run them. " * 5
+
+    def ad(tag, on, *ids):
+        return jd_store.entry(words(tag), "detail", on, ids)
+
+    # --- every step that may push the board or the ads puts them in step first
+    for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        for name, job in ((_mini_yaml(f.read_text()).get("jobs") or {}).items()):
+            steps = job.get("steps") or []
+            carries = False
+            for st in steps:
+                run = "\n".join(x for x in str(st.get("run") or "").splitlines() if not x.lstrip().startswith("#"))
+                carries = carries or bool(re.search(r"git add (-A\s*$|-A -- data\s*$|.*data/(board\.json|jd))", run, re.M))
+                # (the keep-the-bill step puts main back whole and adds the spend log alone)
+                if not carries or "git push" not in run or "git reset -q --hard origin/main" in run:
+                    continue
+                if not re.search(r"git pull --rebase.*?python scripts/merge_decisions\.py --after-rebase\s*\n\s*git push",
+                                 run, re.S) or run.count("git push") != run.count("--after-rebase"):
+                    errors += fail(f"{f.name}, {st.get('name')!r}: pushes a commit that may carry the board or "
+                                   f"data/jd without merge_decisions.py --after-rebase between the rebase and the push")
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    step = next((st for j in (wf.get("jobs") or {}).values() for st in j.get("steps") or []
+                 if st.get("id") == "data"), None)
+    bash = shutil.which("bash")
+    if not step or not bash or not shutil.which("git"):
+        return errors + fail("refresh.yml has no data commit step (id data), or bash or git is missing here")
+
+    # --- the merge of one file, by entry
+    one = merge_data.merge_ads
+    b, o, t = ({"u": ad("base", day(9), "1", "2")}, {"u": ad("ours", day(1), "1", "3")},
+               {"u": ad("theirs", day(3), "1", "2", "4")})
+    got = one(b, o, t)["u"]
+    if not got["text"].startswith("ours") or got["ids"] != ["1", "3", "4"]:
+        errors += fail(f"one ad read on both sides: kept {got['text'][:6]!r} for {got['ids']}. The later reading "
+                       f"stands, for both sides' postings (1, 3, 4) less the one a side took off (2)")
+    if not one(b, t, o)["u"]["text"].startswith("ours"):
+        errors += fail("the later reading of an ad stands only when the bot made it")
+    if one({}, {"u": ad("tonight", day(0), "1")}, {"u": ad("main", day(0), "1")})["u"]["text"][:7] != "tonight":
+        errors += fail("two readings of one day: the carried commit's, which was read last, does not stand")
+    if one(b, {}, b) or one(b, b, {}) or set(one(b, {}, t)) != {"u"}:
+        errors += fail("an ad one side dropped and the other left alone comes back, or one read again is lost")
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-ads-rebase-"))
+    shim = tmp / "bin"
+    shim.mkdir()
+    (shim / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    (shim / "python").chmod(0o755)
+
+    def row(cid, pid, title="Account Executive"):
+        return {"id": pid, "company_id": cid, "title": title, "url": f"https://jobs.example.test/{cid}/{pid}"}
+    url = lambda cid, pid: row(cid, pid)["url"]                                      # noqa: E731
+
+    def put(repo, generated, rows, ads, **more):
+        """The board and the ad files of one side, the marks as jd_store draws them."""
+        jd = repo / "data" / "jd"
+        shutil.rmtree(jd, ignore_errors=True)
+        jd_store.write({c: jd_store.body(a) for c, a in ads.items() if a}, jd)
+        rows = json.loads(json.dumps(rows))
+        jd_store.mark(rows, jd_store.load_all(jd))
+        (repo / "data" / "board.json").write_text(json.dumps(
+            {"generated": generated, "postings": rows, **more}, indent=1) + "\n")
+
+    def night(name, base, tonight, main):
+        """refresh.yml's data commit step over a main that moved. (rc, its log, the
+        board on origin, the ads on origin, what problems() says of the two)"""
+        origin = tmp / f"{name}.git"
+        _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+        seed = _git_repo(tmp / f"{name}-seed")
+        (seed / "data").mkdir()
+        (seed / "scripts").mkdir()
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py", "jd_store.py", "privacy.py", "brand.py"):
+            shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
+        shutil.copy2(ROOT / "data" / "brand.json", seed / "data" / "brand.json")   # (brand.py reads it)
+        (seed / ".gitignore").write_text("__pycache__/\n")
+        put(seed, *base[:3], **base[3])
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "yesterday")
+        _git(seed, "push", "-q", str(origin), "main")
+        runner = tmp / f"{name}-runner"
+        _git(tmp, "clone", "-q", str(origin), str(runner))
+        put(runner, *tonight[:3], **tonight[3])
+        main(seed) if callable(main) else put(seed, *main[:3], **main[3])
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "ads filed by hand")
+        _git(seed, "push", "-q", str(origin), "main")
+        moved = _git(origin, "rev-parse", "main").strip()
+        env = dict(os.environ, PATH=str(shim) + os.pathsep + os.environ.get("PATH", ""))
+        r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
+                           cwd=runner, env=env, capture_output=True, text=True, timeout=120)
+        out = tmp / f"{name}-out"
+        _git(tmp, "clone", "-q", str(origin), str(out))
+        board = json.loads((out / "data" / "board.json").read_text())
+        pushed = _git(origin, "rev-parse", "main").strip() != moved
+        if pushed and _git(origin, "rev-parse", "main^").strip() != moved:
+            r.returncode = r.returncode or 99                  # main's own commit rewritten
+        return (r.returncode, r.stdout + r.stderr, pushed, board, jd_store.load_all(out / "data" / "jd"),
+                jd_store.problems(out / "data" / "jd", board, day(0)))
+    try:
+        A, B, C, D = row("a", "a1"), row("b", "b1"), row("c", "c1"), row("d", "d1")
+        old = {"d": {url("d", "d1"): ad("d as it was", day(20), "d1")}}
+        base = (day(1), [A, B, C, D], old, {})
+        # 1. both sides filed company a tonight; main read c later than the crawl's
+        # copy did; and the crawl dropped d's only ad while main read it again
+        A2 = row("a", "a2", "Account Executive")               # the crawl's row for the same address's job
+        tonight = (day(0), [A, dict(A2, url=A["url"]), B, C],
+                   {"a": {A["url"]: ad("a tonight", day(0), "a1", "a2")},
+                    "c": {C["url"]: ad("c the older reading", day(4), "c1")}}, {})
+        main = (day(1), [A, B, C, D],
+                {"a": {A["url"]: ad("a by hand", day(1), "a1")}, "c": {C["url"]: ad("c the later reading", day(1), "c1")},
+                 "d": {D["url"]: ad("d read again", day(1), "d1")}}, {"redrawn": {"at": "x", "inputs": "y"}})
+        rc, log, pushed, board, ads, bad = night("both", base, tonight, main)
+        if rc or not pushed or board.get("generated") != day(0):
+            errors += fail(f"ads filed for one company by the crawl and by hand stop the night's push (rc {rc}): "
+                           f"2.5 hours of crawl lost over a job description. {log[-400:]}")
+        elif bad or not ads.get("a", {}).get(A["url"], {}).get("text", "").startswith("a tonight") \
+                or not ads.get("c", {}).get(C["url"], {}).get("text", "").startswith("c the later"):
+            errors += fail(f"after both sides filed the same ads, the later reading of each is not what is on main, "
+                           f"or the board and the ads are out of step: {bad[:3]}")
+        elif "d" in ads:
+            errors += fail("an ad whose job the crawl found gone came back with the reading main gave it")
+        # 2. main gained b's ad and a redrawn board; only board.json conflicts
+        gained = {**old, "b": {B["url"]: ad("b by hand", day(1), "b1")}}
+        tonight = (day(0), [dict(A, title="Senior Account Executive"), B, C, D], old, {})
+        rc, log, pushed, board, ads, bad = night("marks", base, tonight,
+                                                 (day(1), [A, B, C, D], gained, {"redrawn": {"at": "x", "inputs": "y"}}))
+        marks = {p["id"]: p.get(jd_store.MARK) for p in board["postings"]}
+        if rc or not pushed or board.get("generated") != day(0) or bad or not marks.get("b1") or not marks.get("d1"):
+            errors += fail(f"ads and a redrawn board pushed while the crawl ran leave main's board without their "
+                           f"marks (rc {rc}, marks {marks}): every later job stops at its self-test on "
+                           f"{bad[:2]} {log[-300:]}")
+        # 3. the ads alone reached main (a fill pushed before its redraw): git joins the
+        # two with no conflict and the resolver is never asked. One of them is for a
+        # job tonight's crawl no longer lists
+        def fill(seed):
+            jd_store.write({**{c: jd_store.body(x) for c, x in gained.items()},
+                            "c": jd_store.body({C["url"]: ad("c by hand", day(1), "c1")})}, seed / "data" / "jd")
+        rc, log, pushed, board, ads, bad = night("clean", base, (day(0), [A, B, D], old, {}), fill)
+        if rc or not pushed or bad or "b" not in ads or "c" in ads:
+            errors += fail(f"ads that reached main with no conflict at all are not marked, or one for a job off "
+                           f"tonight's board stays (rc {rc}, ads of {sorted(ads)}): {bad[:2]} {log[-300:]}")
+        # 4. what cannot be put right is not pushed (and main's own commit is not touched)
+        def stray(seed):
+            fill(seed)
+            (seed / "data" / "jd" / "notes.txt").write_text("not an ad file\n")
+        rc, log, pushed, *_ = night("stray", base, (day(0), [A, B, C, D], old, {}), stray)
+        if rc != 1 or pushed:
+            errors += fail(f"a store that cannot be put right was pushed anyway, or its failure is not said (rc {rc})")
+
+        # 5. the night's commit was on main already, so the rebase leaves none of its own
+        # on top: the marks are a commit of their own, never an amend of main's
+        def same(seed):
+            put(seed, day(0), [A, B, C, D], old)
+            jd_store.write({c: jd_store.body(x) for c, x in gained.items()}, seed / "data" / "jd")
+        rc, log, pushed, board, ads, bad = night("same", base, (day(0), [A, B, C, D], old, {}), same)
+        if rc or not pushed or bad:
+            errors += fail(f"with nothing of its own left to push, the marks were not a new commit on main's "
+                           f"(rc {rc}): {bad[:2]} {log[-300:]}")
+
+        # --- settle() itself, on the states a merge can leave
+        def settled(rows, ads, **more):
+            d = tmp / f"s{len(list(tmp.iterdir()))}"
+            jd_store.write({c: jd_store.body(x) for c, x in ads.items()}, d)
+            board = {"postings": json.loads(json.dumps(rows)), **more}
+            return jd_store.settle(d, board, day(0)), jd_store.load_all(d), board
+        did, got, _ = settled([A], {"a": {A["url"]: ad("now", day(1), "a1"), "https://old.example.test/": ad("was", day(0), "a1")}})
+        if did["left"] or set(got.get("a", {})) != {A["url"]}:
+            errors += fail(f"one posting listed under two ads: kept {sorted(got.get('a', {}))}, and {did['left'][:1]}. "
+                           f"The entry at the posting's own address is its ad")
+        two = [A, dict(row("a", "a9", "Payroll Clerk"), url=A["url"])]
+        did, got, _ = settled(two, {"a": {A["url"]: ad("whose?", day(0), "a1", "a9")}})
+        if did["left"] or got:
+            errors += fail("one ad under two titles after a merge is kept: one job's description under another's title")
+        redrawn = {"redrawn": {"at": "x", "inputs": "y"}}
+        did, got, _ = settled([A], {"a": {A["url"]: ad("on", day(0), "a1"), "https://old.example.test/": ad("was", day(0), "a1")},
+                                    "c": {C["url"]: ad("off", day(0), "c1")}}, **redrawn)
+        if did["left"] or "c" not in got or did["dropped"] != 1:
+            errors += fail("settling a REDRAWN board drops the ads of postings off it: only a crawl may (rule 4)")
+        dirty = ad("x", day(2), "a1")
+        dirty["text"] = dirty["text"] + "  Write to " + "jo.lee" + "@" + "acme-corp.com"
+        did, got, _ = settled([A], {"a": {A["url"]: dirty}})
+        e = got.get("a", {}).get(A["url"], {})
+        if did["left"] or jd_store.leaks(e.get("text", "@")) or e.get("read_on") != day(2):
+            errors += fail("an ad written under older cleaning rules is not cleaned again when a rebase brings the "
+                           "new ones: the whole night would stop on it")
+        board = {"postings": [dict(A)]}
+        d = tmp / "quiet"
+        jd_store.write({"a": jd_store.body({A["url"]: ad("on", day(0), "a1")})}, d)
+        jd_store.mark(board["postings"], jd_store.load_all(d))
+        did = jd_store.settle(d, board, day(0))
+        if did["marks"] or did["wrote"] or did["removed"] or did["left"]:
+            errors += fail(f"a board already in step with its ads is rewritten: {did}")
+    except RuntimeError as exc:
+        errors += fail(f"the moved-main fixture could not be built: {exc}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_the_publisher_publishes_the_desk_and_only_the_desk() -> int:
     """scripts/publish.py, driven through whole cycles against throwaway git
     repositories (a bare origin, the desk's checkout, a bot pushing a crawl
@@ -125749,6 +125972,7 @@ def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage
                            ("suppliers.json", "[]\n"), ("conference_intake/govtech_candidates.json", "[]\n")):
             (seed / "data" / name).write_text(text)
         shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
         git("init", "-q", "--bare", str(origin))
         git("init", "-q", str(seed))
         git("checkout", "-q", "-b", "main", cwd=seed)
@@ -138363,6 +138587,7 @@ def main() -> int:
     errors += check_the_company_page_keeps_itself()
     errors += check_the_merge_keeps_both_sides_record_by_record()
     errors += check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish()
+    errors += check_the_nightly_carries_the_job_ads_over_a_moved_main()
     errors += check_a_logo_both_sides_wrote_resolves_to_upstream()
     errors += check_a_sample_proves_what_it_says()
     errors += check_every_queue_is_a_pile_or_says_why()

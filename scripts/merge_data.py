@@ -359,6 +359,59 @@ def merge_news(base: dict, ours: dict, theirs: dict) -> dict:
     return out
 
 
+# THE JOB ADS, one file a company, {"ads": {address: entry}} (jd_store). Not a
+# file a build draws and not a crawl record: the nightly, a fill by hand and a
+# redraw's owner each file ads, and both sides' readings are kept.
+ADS_DIR = "data/jd/"
+
+
+def merge_ads(base: dict, ours: dict, theirs: dict) -> dict:
+    """Two sides' ads of one company, entry by entry. NEVER A CONFLICT.
+
+    Merged review, 2026-12-24: the generic rule read an ad both sides had filed
+    as "added differently on both sides", and the resolver left it for a person
+    - which, in the nightly's push step, threw away a crawl of 2.5 hours over
+    one job description. Nobody has a ruling to lose here: an entry is a
+    reading of the employer's page, so the later reading is the truth (`read_on`,
+    and on the same day the carried commit's, which was read last). Its posting
+    ids are both sides', less any one that either side took off since the base
+    (an id moves when a reading at another address claims it). An entry one side
+    dropped and the other read again is kept: jd_store.settle, which runs after
+    the rebase with the board beside it, drops it if the job is gone."""
+    out: dict = {}
+    for k in dict.fromkeys(list(theirs) + list(ours)):
+        b, o, t = base.get(k), ours.get(k), theirs.get(k)
+        if o == t or t == b:
+            win = o
+        elif o == b:
+            win = t
+        elif not isinstance(o, dict) or not isinstance(t, dict):
+            win = o if isinstance(o, dict) else t
+        else:
+            win = t if str(t.get("read_on") or "") > str(o.get("read_on") or "") else o
+            bi, oi, ti = (set(x.get("ids") or ()) if isinstance(x, dict) else set() for x in (b, o, t))
+            ids = {i for i in oi | ti if (i in oi and i in ti) or i not in bi} or oi | ti
+            win = {**win, "ids": sorted(ids)}
+        if win is not None:
+            out[k] = win
+    return out
+
+
+def _merge_ads_text(base: str | None, ours: str | None, theirs: str | None) -> str | None:
+    """merge_ads over the files as they are written; None where no ad is left (a
+    file one side has dropped is a side with no ads)."""
+    import jd_store
+
+    def ads(text):
+        doc = _loads(text) if text is not None else {}
+        got = doc.get("ads") if isinstance(doc, dict) else None
+        if text is not None and not isinstance(got, dict):
+            raise Conflict("not a file of job ads")
+        return got or {}
+    merged = merge_ads(ads(base), ads(ours), ads(theirs))
+    return jd_store.body(merged) if merged else None
+
+
 def is_generated(path: str) -> bool:
     return path in GENERATED or any(path.startswith(d) for d in GENERATED_DIRS)
 
@@ -401,6 +454,11 @@ def merge_text(path: str, base: str | None, ours: str | None,
     if is_generated(path):
         return None, [f"{path}: a generated file changed on both sides; it is "
                       f"redrawn, never merged"]
+    if path.startswith(ADS_DIR):
+        try:
+            return _merge_ads_text(base, ours, theirs), []
+        except Conflict as exc:
+            return theirs, [f"{path}: {exc}"]
     if ours is None or theirs is None:
         return (theirs if ours is None else ours), [
             f"{path}: deleted on one side and changed on the other"]
