@@ -322,6 +322,26 @@ def medium_held() -> dict:
     return {t: e for t, e in rows.items() if isinstance(e, dict)} if isinstance(rows, dict) else {}
 
 
+# WHAT "DATE ON FILE IS RIGHT" DOES, said on the flag it answers (blind review of the
+# weekly scrub's dates-ahead slice, 2026-12-24). A ruled tag drops out of q_calendar,
+# of the scrub's dates stage (scrub_dates.hold_of) and of its facts stage
+# (conference_facts.held_by_person), whatever the ruling was: right for "ended", but
+# "ok" is the desk's one answer to a "not found" that is only noise, and the same
+# rule then keeps the conference out of the dates and facts reads for good. Tried in
+# the sandbox: a page reading "March 2nd-5th" was flagged, ruled "ok", and 70 days
+# later, its date ten days past, the row was in no queue, never to be rolled to its
+# next edition. From 2026-12-27 the scrub files such flags unattended, every week.
+# What an "ok" ruling should mean is the owner's to say (register row
+# conf-date-ok-ruling-holds-for-good); until he does, the flag says what the button
+# does today, and that a flag which is only noise can be left alone: it is replaced
+# when the scrub next finds the date on the page, and is not shown once the date has
+# passed or changed.
+OK_HOLDS = ("If the date on file is right you can leave this flag: it goes when the weekly scrub next "
+            "finds the date on the page, or when the date passes. 'Date on file is right' does more than "
+            "clear it: it takes the conference out of the weekly scrub's date and exhibitor-facts reads "
+            "for good, so its next edition's dates would never be looked for.")
+
+
 def rulings() -> dict:
     try:
         return json.loads(RULED.read_text())
@@ -391,7 +411,7 @@ def q_calendar(companies=None, board=None, today: dt.date | None = None) -> list
             out.append({"kind": "not_found", "rank": 1,
                         "says": "their own page no longer carries this date"
                                 + (f"; it does carry {', '.join(other[:3])}"
-                                   if other else ""),
+                                   if other else "") + ". " + OK_HOLDS,
                         "other_dates": other})
         else:
             continue

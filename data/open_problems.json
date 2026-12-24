@@ -977,5 +977,23 @@
     "filed_by": "agent:engines-conferences-2026-12-24",
     "filed_on": "2026-12-24",
     "status": "open"
+  },
+  {
+    "id": "conf-date-ok-ruling-holds-for-good",
+    "area": "conferences",
+    "topic": "dates",
+    "kind": "one",
+    "subject": "'Date on file is right' takes a conference out of the weekly date and facts reads for good",
+    "says": "From 2026-12-27 the weekly scrub re-checks up to 5 conferences a week whose dates are inside 120 days, and flags one on the Conference dates tab when its own page, read whole, does not show the date on file. Some flags will be noise (a date in an image; 13 of the 84 answers on file on 2026-12-24 were 'not found'). The tab's answer to a noise flag is 'Date on file is right', and that ruling has always meant 'never ask about this conference again': the row leaves the tab, the scrub never looks for its next edition's dates once this one passes, and never reads its exhibitor facts. No such ruling is on file yet. The flag and the run summary now say so, and that a noise flag can be left: it goes when the date is found on the page or passes.",
+    "next": "OWNER: should 'Date on file is right' answer only the date it was pressed on, so the conference is read again once that date passes or changes? Today it holds the conference out of the weekly date and facts reads for good. Until you say, the button is unchanged and the flag carries the warning.",
+    "evidence": [
+      "scripts/conference_dates.py",
+      "scripts/scrub_dates.py",
+      "scripts/conference_facts.py",
+      "data/conference_date_report.json"
+    ],
+    "filed_by": "agent:engines-conferences-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
   }
 ]

@@ -124706,6 +124706,34 @@ def _sd_ahead_pages() -> dict:
     }
 
 
+def _sd_ahead_two_pages() -> tuple:
+    """(rows, pages): rows whose dates were read off a SECOND page (dates_source is not
+    the url), as 10 of the 27 rows due on 2026-12-27 were, NASS Winter/Summer among that
+    Sunday's five. Every row of _sd_ahead_rows has one page, so "every page of the row
+    read whole" was pinned by nothing (blind review, 2026-12-24)."""
+    import ats
+    def r(tag, dates, src):
+        host = tag.split()[0].lower()
+        return _sd_row(tag, tag[:-5], f"https://{host}-fair.test/", dates=dates, dates_source=src)
+    rows = [r("Split Fair 2099", "February 9-12, 2099", "https://split-fair.test/dates"),
+            r("Source Fair 2099", "February 16-18, 2099", "https://source-org.test/events"),
+            r("Both Fair 2099", "March 2-5, 2099", "https://both-fair.test/dates")]
+    pages = {
+        # its front page reads whole and does not carry the date; the page the date was
+        # read off answers 403: we learned nothing about the date, and it is never "gone"
+        "https://split-fair.test/": _sd_page("Split Fair", "<h1>Split Fair</h1><p>Welcome. Register now.</p>"),
+        "https://split-fair.test/dates": ats.AtsError("HTTP 403 for https://split-fair.test/dates"),
+        # the reverse: its front page is refused, and the page the date was read off
+        # (the organiser's calendar, another host) still carries it
+        "https://source-fair.test/": ats.AtsError("HTTP 403 for https://source-fair.test/"),
+        "https://source-org.test/events": _sd_page("Events", "<p>Source Fair: February 16-18, 2099 in Mesa</p>"),
+        # both read whole and neither carries it: the one two-page row that IS a flag
+        "https://both-fair.test/": _sd_page("Both Fair", "<h1>Both Fair</h1><p>Welcome.</p>"),
+        "https://both-fair.test/dates": _sd_page("Both Fair dates", "<p>New dates: June 1-3, 2099</p>"),
+    }
+    return rows, pages
+
+
 def _sd_ahead_problems() -> list:
     """The dates stage's slice for dates STILL AHEAD, on fake pages and no answers at all:
     [] when it takes the nearest five due rows and no held, fresh or far one, asks no model
@@ -124776,6 +124804,19 @@ def _sd_ahead_problems() -> list:
         desk = {x["id"]: x["kind"] for x in cd.q_calendar(today=_SD_TODAY)}
         if desk.get("Moved Fair 2099") != "not_found" or "Near Fair 2099" in desk or "Walled Fair 2099" in desk:
             out.append(f"the desk's Conference dates queue shows {desk}: the moved conference flagged, alone")
+        # THE FLAG SAYS WHAT ITS ANSWER DOES (blind review, 2026-12-24): "Date on file is
+        # right" takes the conference out of the dates and facts reads for good
+        flag = next((x["says"] for x in cd.q_calendar(today=_SD_TODAY) if x["id"] == "Moved Fair 2099"), "")
+        said = "\n".join(sd.summary_lines(rep))
+        for where, text in (("the desk's flag", flag), ("the run's summary", said)):
+            if "'Date on file is right'" not in text or "for good" not in text or "leave this flag" not in text:
+                out.append(f"{where} does not say what 'Date on file is right' does to a flagged conference "
+                           f"(out of the dates and facts reads for good), or that a noise flag can be left")
+        # A HOST THAT TURNED THE SLICE AWAY is the run's to know: the facts stage, next,
+        # reads rep["refused_hosts"] and does not ask it again
+        if {"host": "walled-fair.test", "status": "http_403"} not in rep["refused_hosts"]:
+            out.append(f"the host that answered the slice 403 is not among the run's refused hosts "
+                       f"({rep['refused_hosts']}): the facts stage would ask it again the same run")
         tries = sc.read_tries()["dates"]
         e = {t: tries.get("ahead:" + t) or {} for t in took}
         rest = (_SD_TODAY + dt.timedelta(days=sd.REST_DAYS)).isoformat()
@@ -124813,6 +124854,115 @@ def _sd_ahead_problems() -> list:
             rep = sd.run(sc.Budget(max_usd=5.0), w.work, today=_SD_TODAY, turned={"near-fair.test": "http_429"})
         if w.fetched or [x["event"] for x in rep["ahead"]["unread"]] != ["Near Fair 2099"]:
             out.append(f"a host that turned an earlier stage away was asked again by the slice ({w.fetched})")
+    # ---- a row read off TWO pages: "not on its page" only when EVERY page read, whole
+    rows2, pages2 = _sd_ahead_two_pages()
+    with _sd_world(rows2, pages2, _sd_answer(none)) as w:
+        rep = _sd_run(w)
+        ah = rep["ahead"]
+        said = {k: [x["event"] for x in ah[k]] for k in ("on_page", "not_on_page", "unread")}
+        if said != {"on_page": ["Source Fair 2099"], "not_on_page": ["Both Fair 2099"], "unread": ["Split Fair 2099"]}:
+            out.append(f"of three rows read off two pages the slice said {said}: a front page read whole without "
+                       f"the date and a refused dates page is unread (never 'not on its page'), a refused front "
+                       f"page and a dates page that carries it is on_page, and only both read whole without it "
+                       f"is the flag")
+        filed = {x["conference"]: x for x in
+                 json.loads(_cs_read(w.tmp / "conference_date_report.json") or "{}").get("confirmed") or []}
+        if {k: v.get("state") for k, v in filed.items()} != {"Source Fair": "confirmed", "Both Fair": "not found"} \
+                or (filed.get("Both Fair") or {}).get("other_dates_on_the_page") != ["June 1-3, 2099"]:
+            out.append(f"the two-page rows filed {filed}: nothing for the row whose dates page was refused, and "
+                       f"the flag carrying the date its second page states")
+        e = sc.read_tries()["dates"].get("ahead:Split Fair 2099") or {}
+        if e.get("outcome") != "refused" or e.get("rest_until") != (_SD_TODAY + dt.timedelta(
+                days=sd.REST_DAYS)).isoformat() or e.get("refused") != [{"host": "split-fair.test", "status": "http_403"}]:
+            out.append(f"a row whose dates page was refused is stamped {e}, not refused and resting "
+                       f"{sd.REST_DAYS} days")
+        if "Split Fair 2099" in {x["id"] for x in cd.q_calendar(today=_SD_TODAY)}:
+            out.append("a row whose dates page was refused is flagged on the desk")
+        if len(w.fetched) != 6:
+            out.append(f"the two-page rows fetched {w.fetched}: each row's two pages, once")
+    # ---- a site resting after it turned one row away: its other row is not asked either
+    def g(tag, url):
+        return _sd_row(tag, tag[:-5], url, dates="February 9-12, 2099")
+    gated = [g("Gate Fair 2099", "https://gate-fair.test/a"), g("Gate Twin 2099", "https://www.gate-fair.test/b"),
+             g("Open Fair 2099", "https://open-fair.test/")]
+    with _sd_world(gated, {}, _sd_answer(none)) as w:
+        tries = sc.empty_tries()
+        sc.stamp(tries, "dates", "ahead:Gate Fair 2099", _SD_TODAY - dt.timedelta(days=1), "refused",
+                 rest_days=sd.REST_DAYS, refused=[("gate-fair.test", "http_403")])
+        got = [c["event_tag"] for c in sd.queue(_SD_TODAY, tries, 15)["ahead"]]
+        if got != ["Open Fair 2099"]:
+            out.append(f"with gate-fair.test resting after a 403 the slice picked {got}: neither the row that "
+                       f"was refused nor the other row on that site (its www twin), only the row elsewhere")
+    # ---- a run that has ALREADY STOPPED does not begin the slice
+    with _sd_world(_sd_ahead_rows()[:2], _sd_ahead_pages(), _sd_answer(none)) as w:
+        b = sc.Budget(max_usd=5.0)
+        b.stopped = "the run's cap was reached"
+        with contextlib.redirect_stderr(io.StringIO()):
+            rep = sd.run(b, w.work, today=_SD_TODAY)
+        ah = rep["ahead"]
+        if w.fetched or ah["on_page"] or ah["not_on_page"] or ah["unread"] or ah["filed"] \
+                or any(k.startswith("ahead:") for k in sc.read_tries()["dates"]):
+            out.append(f"a run that had already stopped began the slice anyway: fetched {w.fetched}, "
+                       f"answered {ah}")
+    # ---- A FAULT IN THE SLICE COSTS NOTHING ABOVE IT: one passed row the readers date
+    # (two paid calls), then two rows ahead, the first of which makes the check raise
+    paid = [_sd_row(), *_sd_ahead_rows()[:2]]
+    real_there, real_entry, real_ahead = sd.still_there, sd.ahead_entry, sd.check_ahead
+
+    def near_raises(c, f):
+        if c["event_tag"] == "Near Fair 2099":
+            raise RuntimeError("anything the slice did not expect")
+        return real_there(c, f)
+
+    def entry_raises(c, got, today):
+        raise RuntimeError("anything the filing did not expect")
+    for what, name, fake in (("one row's check raises", "still_there", near_raises),
+                             ("the filing raises", "ahead_entry", entry_raises)):
+        with _sd_world(paid, dict(_sd_ahead_pages(), **_sd_alpha()), _sd_both()) as w:
+            seen: dict = {}
+
+            def spy(rep, *a, **kw):
+                # WHEN the slice begins: the paid row is landed, stamped and written
+                seen.update(landed=[x["event"] for x in rep["landed"]],
+                            dates=_sd_rows(w)["Alpha Summit 2098"].get("dates"),
+                            stamped="Alpha Summit 2098" in sc.read_tries()["dates"])
+                return real_ahead(rep, *a, **kw)
+            try:
+                setattr(sd, name, fake)
+                sd.check_ahead = spy
+                try:
+                    rep = _sd_run(w)
+                except Exception as exc:                        # noqa: BLE001 - the failure this pins
+                    out.append(f"when {what}, the dates stage raised {type(exc).__name__} out of run(): its "
+                               f"{len(_sd_kinds(w))} paid call(s) were thrown away")
+                    continue
+            finally:
+                sd.still_there, sd.ahead_entry, sd.check_ahead = real_there, real_entry, real_ahead
+            tries = sc.read_tries()["dates"]
+            ah = rep["ahead"]
+            if seen != {"landed": ["Alpha Summit 2098"], "dates": _SD_NEXT, "stamped": True}:
+                out.append(f"the slice began before the paid rows were landed and stamped ({seen}): a fault in "
+                           f"it could cost a read that was paid for")
+            if [x["event"] for x in rep["landed"]] != ["Alpha Summit 2098"] \
+                    or _sd_rows(w)["Alpha Summit 2098"].get("dates") != _SD_NEXT \
+                    or (tries.get("Alpha Summit 2098") or {}).get("outcome") != "landed":
+                out.append(f"when {what}, the passed row's dates did not land and stamp ({rep['landed']}, "
+                           f"{tries.get('Alpha Summit 2098')})")
+            lines = "\n".join(sd.summary_lines(rep))
+            if name == "still_there":
+                near = tries.get("ahead:Near Fair 2099") or {}
+                if ah["errors"] != [{"event": "Near Fair 2099", "error": "RuntimeError"}] \
+                        or [(x["event"], x["status"]) for x in ah["unread"]] != [("Near Fair 2099", "error")] \
+                        or near.get("outcome") != "unread" or "rest_until" not in near \
+                        or [x["event"] for x in ah["not_on_page"]] != ["Moved Fair 2099"] or ah["filed"] != 1 \
+                        or "raised an error in this check itself" not in lines or "Near Fair 2099 (RuntimeError)" not in lines:
+                    out.append(f"when {what}, it is not that row's alone: {ah}, stamped {near}; the row is "
+                               f"counted as not read (error), named in the summary and rested, and the next "
+                               f"row is still asked and filed")
+            elif "raised RuntimeError" not in ah["not_filed"] or ah["not_filed"] not in lines \
+                    or (tries.get("ahead:Moved Fair 2099") or {}).get("outcome") != "held":
+                out.append(f"when {what}, the summary does not say so, or the rows it had answered were not "
+                           f"stamped ({ah}, {sorted(tries)})")
     return out
 
 
@@ -124832,15 +124982,51 @@ def check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags() -> int:
     stamps sit under their own tries keys (ahead:<tag>), so the row's next-edition read,
     due the week its dates pass, is neither rested nor re-timed by them.
 
+    BLIND REVIEW (2026-12-24), each with a fixture of its own. EVERY PAGE OF THE ROW:
+    a row whose dates were read off a second page (10 of the 27 due on 2026-12-27) is
+    "not on its page" only when both pages read whole; one refused is "we learned
+    nothing". THE SLICE RUNS LAST, and one row's fault is that row's: it ran inside the
+    loop of paid reads, where a fault in it threw away two paid calls and the dates they
+    had found. A site resting after a refusal is not asked for its other row; a run that
+    has stopped does not begin the slice; the host that refuses the slice is passed on to
+    the facts stage; and the flag says what "Date on file is right" does (it takes the
+    conference out of the dates and facts reads for good).
+
     Mutants it catches: "not on its page" said of a row whose page did not read or was
     cut; a stamp under the row's own key; the hold rule skipped; the cap ignored; the
-    60-day clock removed; a dry run that files its flag."""
+    60-day clock removed; a dry run that files its flag; "not on its page" said of a
+    two-page row with one page refused; a resting site's other row asked; the slice
+    begun after the run has stopped; its refused host not passed on; what the "ok"
+    ruling does left unsaid. (By hand, in the source: the slice called before the door;
+    its per-row catch removed; run()'s catch around it removed.)"""
+    import conference_dates as cd
     import scrub_dates as sd
     errors = 0
     real = _scrub_real_bytes()
     for p in _sd_ahead_problems():
         errors += fail(f"the dates still ahead: {p}")
-    still_real, due_real, run_real = sd.still_there, sd.ahead_due, sd.run
+    still_real, due_real, run_real, ahead_real = sd.still_there, sd.ahead_due, sd.run, sd.check_ahead
+
+    def half_read(c, f):
+        # a refused page ignored on a row read off two pages (the single-page rows as they are)
+        got = still_real(c, f)
+        two = str(c.get("dates_source") or "").rstrip("/") != str(c.get("url") or "").rstrip("/")
+        return dict(got, state="not_on_page") if two and got["state"] == "unread" and got["refused"] else got
+
+    def never_stopped(rep, q, f, budget, *a, **kw):
+        was, budget.stopped = budget.stopped, ""
+        try:
+            return ahead_real(rep, q, f, budget, *a, **kw)
+        finally:
+            budget.stopped = budget.stopped or was
+
+    def hosts_kept_back(rep, *a, **kw):
+        before = list(rep["refused_hosts"])
+        try:
+            return ahead_real(rep, *a, **kw)
+        finally:
+            rep["refused_hosts"] = before
+
 
     def never_unread(c, f):
         got = still_real(c, f)
@@ -124856,7 +125042,12 @@ def check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags() -> int:
                              ("ahead_due", no_holds, "the hold rule skipped"),
                              ("AHEAD_CAP", 99, "the cap ignored"),
                              ("AHEAD_EVERY", 0, "the 60-day clock removed"),
-                             ("run", dry_files, "a dry run that files its flag")):
+                             ("run", dry_files, "a dry run that files its flag"),
+                             ("still_there", half_read, "'not on its page' said of a two-page row with one "
+                                                        "page refused"),
+                             ("resting_hosts", lambda tries, today: set(), "a resting site's other row asked"),
+                             ("check_ahead", never_stopped, "the slice begun after the run has stopped"),
+                             ("check_ahead", hosts_kept_back, "the slice's refused host not passed on")):
         keep = getattr(sd, name)
         try:
             setattr(sd, name, fake)
@@ -124864,6 +125055,13 @@ def check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags() -> int:
                 errors += fail(f"the dates-ahead check passes {what}")
         finally:
             setattr(sd, name, keep)
+    keep = cd.OK_HOLDS
+    try:
+        cd.OK_HOLDS = "It may have been redesigned."
+        if not _sd_ahead_problems():
+            errors += fail("the dates-ahead check passes what the 'ok' ruling does left unsaid")
+    finally:
+        cd.OK_HOLDS = keep
     errors += _scrub_real_unchanged(real, "the dates-ahead check")
     return errors
 

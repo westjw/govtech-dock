@@ -3792,7 +3792,14 @@ Built in round 4 (2026-12-17), the dates stage:
   desk's Conference dates queue already shows; a page that did not read or was cut
   is "unread" and rests 28 days. Its stamps sit under `ahead:<tag>` in the tries
   file, never the row's own key (whose rest and digest belong to the next-edition
-  read due once the dates pass). A dry run looks and writes nothing.
+  read due once the dates pass). A dry run looks and writes nothing. It runs LAST
+  (`check_ahead`), after the door and the stamps: inside the paid loop, a fault in
+  it threw away two paid reads in the sandbox; one row's fault is now that row's
+  ("error", rested 28 days). `seen_in` reads the page's own forms too (ordinals,
+  "Feb.10-13,2027", "10-13 February 2027", numbers MONTH FIRST, ISO); `parsed()`
+  still reads the catalogue's one form. The flag says what "Date on file is right"
+  does today (`OK_HOLDS`: the conference leaves the dates and facts reads for good);
+  what it should mean is his: `conf-date-ok-ruling-holds-for-good`.
 - **The pages** are `read_page.read` through the honest crawler: the row's url, its
   dates_source when that is another page, and at most two links on the ORGANISER'S
   registered domain (the row url's) whose words or address name a later year or say
