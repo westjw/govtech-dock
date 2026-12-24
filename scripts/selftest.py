@@ -26833,6 +26833,27 @@ FEDERAL_CASES = [
     ("Account Manager, Crime Intelligence & Government Partnerships", False),
     ("Talent Acquisition Partner, Military Recruiting", False),
     ("Recruiter, Military Recruitment Programs", False),
+    # ...and by where the word STANDS, not by a list of the words before it (2026-12-24, open
+    # problem co-federal-defence-denylist): the defence, military or intelligence word fires
+    # only at the head of its clause - the start of the title, or after a comma, a dash, a
+    # bracket, a slash, a colon, a bar or "US" - so any qualifier before it makes it some
+    # other line of business, not only the nine the deny-list named
+    ("Defense & Government Account Executive", True),
+    ("Military & Government Sales Manager", True),
+    ("Account Executive (Defense & Government)", True),
+    ("Regional Sales Director: Defense and Government", True),
+    ("Strategic Account Manager | Military & Government", True),
+    ("Channel Account Manager / Intelligence & Government", True),
+    ("Account Executive, US Defense & Government", True),
+    ("Business Development Lead - U.S. Defense & Government", True),
+    ("Sales Director,Defense & Government", True),
+    ("Account Executive, Wildfire Defense & Government", False),
+    ("Product Manager, Revenue Intelligence & Government Solutions", False),
+    ("Solutions Engineer, Document Intelligence and Government Programs", False),
+    ("Customer Success Manager, Pricing Intelligence and Government Accounts", False),
+    ("Account Executive, Flood Defense and Government Partnerships", False),
+    ("Senior Analyst, Threat Intelligence & Government Affairs", False),
+    ("Account Executive, Campus Defense & Government", False),
     # ...and the words that are NOT federal: a state's Department of Human Services, the
     # authorisations states buy on too, a secretary, a retailer's or a customs clearance
     ("Account Executive, Department of Human Services", False),

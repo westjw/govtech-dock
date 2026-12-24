@@ -2242,7 +2242,11 @@ military, intelligence or national security joined to "Government" either way ro
 "Armed Forces" and military recruiting (Palantir's 43 "- US Government" seats had shown as
 SLED work); never "US State & Local Government", "US Public Sector" or "GovCloud". Nor (blind
 review, same day) where the word before makes it a state's or a business's: "Public Defense",
-"Public Safety", "Location", "Market", "Competitive", "Crime" or "Criminal Intelligence"; and
+"Public Safety", "Location", "Market", "Competitive", "Crime" or "Criminal Intelligence" - and
+since 2026-12-24 not by a list of such words (any other qualifier, "Wildfire Defense", "Revenue
+Intelligence", read as federal): the defence, military or intelligence word fires only where it
+heads its clause (start of the title, or after a comma, dash, bracket, slash, colon, bar or "US";
+`FEDERAL_CASES`; no title on the 12-24 board, held file or 25,752 titles in history changed); and
 military recruiting only as "Military Recruitment & Marketing" or "... Solutions" (EAB's
 product), never a recruiter of veterans.
 

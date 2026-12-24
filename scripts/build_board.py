@@ -748,16 +748,20 @@ FEDERAL_ROLE = re.compile(
     # (a reporting team, not the intelligence community). Nor where a word before it makes
     # the defence or the intelligence a state's or a business's (blind review, 2026-12-08):
     # "Public Defense" (county public defenders), "Public Safety Intelligence", "Location",
-    # "Market", "Competitive", "Crime" or "Criminal Intelligence". Military recruiting only
+    # "Market", "Competitive", "Crime" or "Criminal Intelligence" - and since 2026-12-24
+    # (open problem co-federal-defence-denylist) not by a list of those words, which let
+    # every other qualifier ("Threat Intelligence & Government Affairs", "Revenue
+    # Intelligence and Government Partnerships") read as federal: the defence, military or
+    # intelligence word must HEAD ITS CLAUSE, at the start of the title or right after a
+    # comma, a dash, a bracket, a slash, a colon, a bar or "US". Military recruiting only
     # as EAB names what it sells ("Military Recruitment & Marketing Solutions"): a
     # "Talent Acquisition Partner, Military Recruiting" hires veterans for the company.
     r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|"
     # "USG" never in a title that names a university or Georgia: the University System of
     # Georgia (USG) is a state system and a buyer this board is for (blind review of the fix)
     r"^(?!.*\b(universit(y|ies)|georgia)\b).*?\bUSG\b|"
-    r"(?<!business )(?<!artificial )(?<!public )(?<!safety )(?<!location )(?<!market )"
-    r"(?<!competitive )(?<!crime )(?<!criminal )"
-    r"\b(defen[cs]e|military|intelligence|national security)"
+    r"(?:^|[,(\[{/:|\u2013\u2014-]|(?-i:\bU\.?S\.?)\s)\s*"
+    r"(defen[cs]e|military|intelligence|national security)"
     r"\s*(&|and|/)\s*gov(ernment|t)?\b|"
     r"\bgov(ernment|t)?\s*(&|and|/)\s*(defen[cs]e|military)\b|"
     r"\barmed forces\b|\bmilitary\s+recruit(ing|ment)\s*((&|and)\s*marketing|solutions)\b", re.I)
