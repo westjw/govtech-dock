@@ -950,5 +950,116 @@
     "resolved_on": "2026-12-23",
     "resolved_by": "agent:news-host-2026-12-23",
     "resolved_why": "Hand read of the future-events table 2026-12-23 (date, event, location order): October 4 - 6, 2027, Annual Conference & Exhibition, New Orleans, LA. Landed through apply_conference_reads (read file data/conference_intake/reads/ACI_NA_2027_dates_2026-12-23.json); the unattended rules refuse a same-edition correction, so it went as a hand read."
+  },
+  {
+    "id": "co-news-no-weekly-newsroom-probe",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 674,
+    "subject": "No scheduled job looks for a newsroom: 674 companies sit outside the news sweep",
+    "says": "news.yml re-reads only the newsrooms already on file (1,796 companies). Nothing scheduled visits a company with none or runs the newsroom probe: of the 674 without one, 590 were last asked in September, 39 in October, 34 in December and 11 never (among them nine of the 2026-12-23 website fixes). A company added tomorrow shows 'not checked yet' for good.",
+    "next": "OWNER: may a weekly job re-ask the roughly 700 company sites that have no newsroom on file (homepage plus up to 24 newsroom addresses each, no model, no cost but the requests, refusals respected)? Without it nothing ever finds a newsroom for a new company. If yes: fetch_profiles needs a flag limiting a refetch to companies with no newsroom, then --probe-news and news.py --write in a weekly job in the data concurrency group.",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "scripts/fetch_profiles.py",
+      "data/site_pages_index.json"
+    ]
+  },
+  {
+    "id": "co-news-old-items-on-silent-sites",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 73,
+    "subject": "73 companies whose site has stopped answering still show their old news (1,095 items)",
+    "says": "126 companies are in state unread and 73 of them still hold items. Until 2026-12-24 each of those pages printed 'read <today>'. The sweep now records read_on, the last day the newsroom answered, and the page prints that (no date for a record that has none yet); the items themselves stay up with no age limit, because nothing was ruled.",
+    "next": "OWNER: when a company's site has not answered for a while, should its old news stay up with a plain note of the last good read, or come down after a set number of days (30? 90?)? read_on is the field either answer is built on. Also 16 records in data/news.json belong to companies no longer on file; they are not shown and could be dropped.",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "scripts/news.py",
+      "scripts/build_board.py",
+      "data/news.json"
+    ]
+  },
+  {
+    "id": "co-news-live-once-a-day",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "News reaches the public page only when the board is rebuilt, about once a day",
+    "says": "news.yml commits data/news.json and data/site_pages_index.json four times a day and nothing else. Company pages and the front-page ticker read data/board.json and data/detail, which are rebuilt by the nightly refresh and the role review, so four sweeps buy one update a day, and none on a day the refresh fails (it failed on 12-19 and 12-23).",
+    "next": "OWNER: should news go live after each of the four daily sweeps (one more rebuild step per run, quick_rebuild.py --write, with data/board.json and data/detail added to the commit), or is once a day with the board enough (then the sweep could run twice a day)?",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "scripts/quick_rebuild.py",
+      "scripts/build_site.py"
+    ]
+  },
+  {
+    "id": "co-news-items-older-than-three-years",
+    "area": "companies",
+    "topic": "dates",
+    "kind": "pile",
+    "count": 1820,
+    "subject": "1,820 news items at 368 companies are more than three years old",
+    "says": "The door refuses only a date before 2000 or before the company's founding year, so a 2014 post is shown as news (bk-technologies, caliper-corporation, ecolane's 2018 posts among its newest nine). The page's one signal is 'nothing newer than <month>' when the newest item is over two years old. Counted on data/news.json on 2026-12-24 after the stored items that fail the door were taken out.",
+    "next": "OWNER: how old may an item be and still show under News: no limit as now, or a cut such as three years? The owner ruled on 12-19 'keep blogs'; nothing is recorded on age. A cut belongs at build time in build_board.news_for_board (for example nothing older than three years unless it is among the company's three newest), leaving the store as it is.",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "scripts/build_board.py",
+      "data/news.json"
+    ]
+  },
+  {
+    "id": "co-news-cache-old-copies",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "The news sweep's cache: old 1.6 GB copies are removed only by GitHub's own eviction at the 10 GB limit",
+    "says": "On 2026-12-24 the repository's Actions cache held 10.1 GB against GitHub's 10 GB limit: six copies of the news sweep's cache at 1.6 GB each, one saved by every run. news.yml now keys the cache by the UTC day, so one copy is saved a day instead of four. Old copies still go only when GitHub evicts the least recently used at the limit, or seven days after their last use, so the total stays near the limit.",
+    "next": "OWNER: may news.yml's job token carry 'actions: write' so a last step can delete the news caches older than the newest two (gh cache delete)? That is the only way a workflow can delete a cache; with it the total drops to about 3.3 GB. Without it nothing breaks: GitHub keeps evicting the oldest.",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "scripts/selftest.py"
+    ]
+  },
+  {
+    "id": "co-news-newsroom-not-on-website-on-file",
+    "area": "companies",
+    "topic": "websites",
+    "kind": "pile",
+    "count": 8,
+    "subject": "Eight companies' newsroom on file is on a different host from the website on file, so their news is read and never shown",
+    "says": "The sweep re-reads whatever newsroom address the index holds; the build shows only items on the website on file. For four the website on file is a subdomain and the newsroom is on the same company's main domain (teamsideline, bond-sports, kana-health, weatherstem): real news, hidden. For four the newsroom is another domain altogether (sahay-ai, kpa, identiv, initlive). Dropping the newsrooms in code would lose the first four's news, so nothing was changed.",
+    "next": "A person settles each website on file: for the four subdomain cases set the main domain as the website (or list it in former_websites) and the news shows on the next build; for sahay-ai, kpa, identiv and initlive decide which site is the company's, then clear the other newsroom and let the probe find the right one.",
+    "filed_by": "agent:engines-news-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "evidence": [
+      "data/site_pages_index.json",
+      "data/companies.json"
+    ],
+    "subject_ids": [
+      "teamsideline",
+      "bond-sports",
+      "kana-health",
+      "weatherstem",
+      "sahay-ai",
+      "kpa",
+      "identiv",
+      "initlive"
+    ],
+    "work_in": "websites"
   }
 ]
