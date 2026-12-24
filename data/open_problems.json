@@ -435,13 +435,16 @@
     "next": "Mark a waiting opening 'HELD UNTIL READ: YES' in the brief and the reader's block, and have plan() refuse a no-quote SLED or MIXED for any opening in held_roles.json, not only at held companies; extend check_a_government_first_profiles_private_lines_wait to drive brief() and plan().",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/scope_review.py",
       "scripts/review_roles.py",
       "scripts/build_board.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit d1384a16 marks every waiting opening held in the brief and HELD UNTIL READ: YES in the reader's block, grounds its quoteless SLED or MIXED as UNCLEAR, and has plan() refuse one for any opening in held_roles.json."
   },
   {
     "id": "co-giant-board-address-only",
@@ -482,13 +485,16 @@
     "next": "Have mark_read_since use the earlier of first_seen and waited_since per company, or reword those three strings to 'first listed here'; re-run check_static_company_page_matches_the_app.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/build_site.py",
       "scripts/build_board.py",
       "scripts/jobcard_harness.mjs"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit a8308a70 rewords the company page's open-roles line, the app's coOpenNote and the saved-search note to 'first listed here', the static page and the app in step."
   },
   {
     "id": "co-takeover-remails",
@@ -515,12 +521,15 @@
     "next": "Word the waiting clause by case: a giant's roles ('one of the large companies whose sales roles are read before they are listed'), a marker's ('a title naming one of their private or federal lines'), and keep the current words for unknown or mixed buyers.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/build_site.py",
       "scripts/jobcard_harness.mjs"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 0d82bd0d sets waiting_for (giant or marker) on each organization and words the waiting sentence by case in scope_note, scopeNote and waitingWhy, keeping the old words for unknown or mixed buyers."
   },
   {
     "id": "co-quota-pill-hides-more",
