@@ -10577,11 +10577,16 @@ key is added).
   opened by this path (last run 2026-10-09). As written it would have saved
   companies.json at indent 1 (a 2,470-record reformat), left the journal
   entry on the runner, and read bi.com as Masabi (`host in website`).
-  `keep_file_format` puts the file back as it was read; the workflow stages
-  data/admin_journal.jsonl and data/journal_archive; `already_tracked`
+  `keep_file_format` puts the file back as it was read; `already_tracked`
   compares `site_key` (the registrable host, the whole host on a shared one)
-  for equality. Held in check_add_company_journals_and_reports_already_tracked
-  (four mutants).
+  for equality. The pull request carries companies.json ALONE: a journal line
+  in it conflicts with main's (every write prunes the head and appends at the
+  tail, no merge=union; main's journal moved on 12 of 17 days) and could never
+  be merged with the button. The bot's record says where it came from
+  (`FORM_SOURCE`, `added_on`) and `add_company.py --journal-added` writes the
+  add's entry on main after the merge (discovery.yml runs it weekly; never
+  twice, never for a record older than the live journal's oldest row). Held
+  in check_add_company_journals_and_reports_already_tracked.
 
 ## Conventions
 

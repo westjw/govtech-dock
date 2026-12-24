@@ -40,6 +40,7 @@ issues, under the day's cap).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html as html_lib
 import json
 import pathlib
@@ -508,9 +509,69 @@ def keep_file_format(path: pathlib.Path, like: str) -> str:
     return ""
 
 
+# WHERE A RECORD THE PUBLIC FORM ADDED SAYS IT CAME FROM. The bot's write is
+# the only one whose journal entry cannot travel with it (journal_added), so
+# the record itself carries its origin and the day.
+FORM_SOURCE = "add-company form"
+
+
+def journal_added(by: str = "bot:add-company", why: str = "") -> tuple[list, list, str]:
+    """File the journal entry for each company the public form added that has
+    none. Returns (ids journalled, ids left alone as too old to tell, refusal).
+    Writes the journal only; companies.json is not touched.
+
+    THE ENTRY CANNOT RIDE IN THE PULL REQUEST. The bot's write is journalled
+    on the runner, and on 2026-12-24 the workflow was changed to stage the
+    journal with the record. But every journalled write prunes the journal's
+    oldest row into the month's archive and appends at its end, the journal
+    is deliberately not merge=union, and main's journal changed on 12 of the
+    17 days to 12-23 (7 commits that day): `git merge-file` of one appended
+    line against main's copy stops with a conflict, GitHub's merge button
+    cannot settle it by row, and the entry's id (the runner's count for the
+    day) would usually be one main had already issued. A pull request that
+    can never be merged with the button is no pull request.
+
+    So the pull request carries companies.json alone, the record says where
+    it came from (FORM_SOURCE, added_on), and the entry is written on main,
+    after a person merged it, with an id main issues: by the weekly discovery
+    run, or by hand (--journal-added). It is the add as it stands on file:
+    before nothing, after the record, so admin_undo can take it back.
+
+    NEVER TWICE. A record any companies.json entry in the live journal names
+    is left alone. One added before the live journal's oldest row is left
+    alone too and counted: its entry may have been pruned into the archive,
+    and a second "add" of the same company would let an undo remove a record
+    that months of work have since been written onto."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import admin
+    import journal
+    companies = admin.read_companies()
+    rows = journal._entries()
+    held = journal.last_after_images(rows)
+    oldest = min((str(r.get("at") or "")[:10] for r in rows if isinstance(r, dict) and r.get("at")),
+                 default="")
+    marked = [c for c in companies if isinstance(c, dict) and c.get("source") == FORM_SOURCE
+              and c.get("id") not in held]
+    too_old = [c["id"] for c in marked if oldest and str(c.get("added_on") or "") < oldest]
+    todo = [c["id"] for c in marked if c["id"] not in too_old]
+    if not todo:
+        return [], too_old, ""
+    without = [c for c in companies if c.get("id") not in todo]
+    _eid, refusal = journal.record(
+        "companies.json", without, companies, "add-company", by,
+        why or f"added from the public form and merged by a person: {', '.join(todo)}")
+    if refusal:
+        return [], too_old, refusal
+    return todo, too_old, ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("url")
+    ap.add_argument("url", nargs="?")
+    ap.add_argument("--journal-added", dest="journal_added", action="store_true",
+                    help="file the journal entry for each company the public form added "
+                         "that has none (the pull request carries companies.json alone); "
+                         "writes the journal only. No url")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--by", default=None,
                     help='who is adding it: "owner", or "bot:<label>"')
@@ -529,6 +590,19 @@ def main() -> int:
                          'but "run" reads nothing and asks nothing')
     a = ap.parse_args()
 
+    if a.journal_added:
+        filed, too_old, refusal = journal_added(a.by or "bot:add-company")
+        if refusal:
+            print(f"REFUSED by the journal: {refusal}", file=sys.stderr)
+            return 1
+        print(f"{len(filed)} add(s) from the public form journalled"
+              + (f": {', '.join(filed)}" if filed else ""))
+        if too_old:
+            print(f"{len(too_old)} left alone, added before the live journal's oldest row (their entry "
+                  f"may be in the archive): {', '.join(too_old)}")
+        return 0
+    if not a.url:
+        ap.error("a url is required")
     url = a.url if a.url.startswith("http") else "https://" + a.url
     companies = json.loads((DATA / "companies.json").read_text())
     suppliers_path = DATA / "suppliers.json"
@@ -665,6 +739,11 @@ def main() -> int:
         on_file = admin.DATA / "companies.json"
         like = on_file.read_text()
         companies = admin.read_companies()
+        by = a.by or "bot:add-company"
+        if by.startswith("bot:"):
+            # the bot's record says where it came from: its journal entry is
+            # written on main after the merge (journal_added), from this mark
+            entry.update(source=FORM_SOURCE, added_on=dt.date.today().isoformat())
         companies.append(entry)
         bad = admin.save_companies(companies, "add-company",
                                    why=f"added {entry['id']} from {url}",

@@ -5891,11 +5891,87 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
     # nothing: the yaml must branch on it, and its reporting step must run
     # whatever happened and never fail the run.
     wf = (ROOT / ".github" / "workflows" / "add-company.yml").read_text()
+    # THE PULL REQUEST CARRIES THE RECORD ALONE (blind review, 2026-12-24). The
+    # journal was staged with it for a day: every write on main prunes the
+    # journal's head and appends at its tail, the file is deliberately not
+    # merge=union, and one appended line conflicts with main's copy, so the
+    # pull request could never be merged with the button.
     staged = next((ln for ln in wf.splitlines() if ln.strip().startswith("git add ")), "")
-    for path in ("data/companies.json", "data/admin_journal.jsonl", "data/journal_archive"):
-        if path not in staged:
-            errors += fail(f"add-company.yml does not stage {path}: the journal entry for the bot's write "
-                           f"would stay on the runner and the company would arrive with no way back")
+    if staged.split() != ["git", "add", "data/companies.json"]:
+        errors += fail(f"add-company.yml stages {staged.strip()!r}: the pull request carries data/companies.json "
+                       f"alone, or a journal line in it conflicts with main's and it cannot be merged")
+    if "--journal-added" not in wf:
+        errors += fail("the pull request's body no longer says how the add's journal entry is written")
+    # ... AND THE ENTRY IS WRITTEN ON MAIN, AFTER THE MERGE, from the mark the
+    # bot's record carries: before nothing, after the record, never twice
+    if rows[-1].get("source") != add_company.FORM_SOURCE or rows[-1].get("added_on") != dt.date.today().isoformat():
+        errors += fail(f"the bot's record does not say it came from the form and when: "
+                       f"{rows[-1].get('source')!r}, {rows[-1].get('added_on')!r}")
+    import journal
+
+    def formed(cid, on, **kw):
+        return dict(gran[1], id=cid, name=cid.title(), website=f"https://{cid}.example",
+                    source=add_company.FORM_SOURCE, added_on=on, **kw)
+    today_s = dt.date.today().isoformat()
+    yesterday = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    with _sandbox_admin({"companies.json": list(gran), "suppliers.json": []}) as tmp:
+        cos = admin.read_companies()
+        cos.append(formed("zz-journalled", today_s))
+        bad = admin.save_companies(cos, "add-company", why="fixture", by="bot:add-company")
+        if bad:
+            errors += fail(f"fixture: {bad}")
+        # a person merged two pull requests and added one by hand: on file, no entry
+        merged = json.loads((tmp / "companies.json").read_text()) + [
+            formed("zz-merged", today_s), formed("zz-long-ago", yesterday),
+            dict(gran[1], id="zz-by-hand", name="Zz By Hand", website="https://zz-by-hand.example",
+                 source="direct add")]
+        (tmp / "companies.json").write_text(_json.dumps(merged, indent=2, ensure_ascii=True) + "\n")
+        as_merged = (tmp / "companies.json").read_text()
+        n_before = len(journal._entries())
+        filed, too_old, refusal = add_company.journal_added("bot:add-company")
+        entries = journal._entries()
+        last_e = entries[-1] if entries else {}
+        if refusal or filed != ["zz-merged"] or too_old != ["zz-long-ago"]:
+            errors += fail(f"journal_added filed {filed}, left {too_old} ({refusal!r}): the one merged add with "
+                           f"no entry; never one already journalled, one added by hand, or one from before "
+                           f"the live journal's oldest row (its entry may be in the archive)")
+        if len(entries) != n_before + 1 or last_e.get("file") != "companies.json" \
+                or last_e.get("action") != "add-company" or last_e.get("by") != "bot:add-company" \
+                or set(last_e.get("changes") or {}) != {"zz-merged"} \
+                or (last_e["changes"]["zz-merged"].get("before") is not None) \
+                or (last_e["changes"]["zz-merged"].get("after") or {}).get("website") != "https://zz-merged.example":
+            errors += fail(f"the entry written after the merge is not the add as it stands on file (before "
+                           f"nothing, after the record, by the bot): {str(last_e)[:300]}")
+        if len({e.get("id") for e in entries}) != len(entries):
+            errors += fail("the entry written after the merge repeats an id the journal had issued")
+        if (tmp / "companies.json").read_text() != as_merged:
+            errors += fail("journal_added rewrote companies.json: it files the entry and nothing else")
+        restored, moved_on = journal.plan_undo(last_e, merged) if last_e.get("changes") else ({}, ["?"])
+        if moved_on or "zz-merged" in restored or "zz-journalled" not in restored:
+            errors += fail(f"undoing the entry would not take the merged add back and leave the rest "
+                           f"({moved_on}): the way back is what the entry is for")
+        again = add_company.journal_added("bot:add-company")
+        if again[0] or len(journal._entries()) != n_before + 1:
+            errors += fail(f"a second run journalled the same add twice: {again}")
+        keep_argv = sys.argv
+        sys.argv = ["add_company.py", "--journal-added"]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as said_j:
+                rc = add_company.main()
+        except SystemExit as e:
+            rc = e.code
+        finally:
+            sys.argv = keep_argv
+        if rc != 0 or "0 add(s)" not in said_j.getvalue() or "zz-long-ago" not in said_j.getvalue():
+            errors += fail(f"add_company.py --journal-added (no url) did not run and say what it left: rc {rc}, "
+                           f"{said_j.getvalue()!r}")
+    disc = (ROOT / ".github" / "workflows" / "discovery.yml").read_text()
+    at_step = disc.find('\n          python scripts/add_company.py --journal-added --by "bot:add-company"')
+    at_commit = disc.find("- name: Commit what changed")
+    if not 0 < at_step < at_commit or "data/admin_journal.jsonl" not in disc[at_commit:] \
+            or "data/journal_archive" not in disc[at_commit:]:
+        errors += fail("discovery.yml no longer journals the public form's merged adds before its commit (which "
+                       "stages the journal and its archive): the entry would be written by nobody")
     for needle, why in (
             ("This company is already on the board",
              "the workflow no longer tells a submitter their company is already "
