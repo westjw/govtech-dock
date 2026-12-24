@@ -303,12 +303,15 @@
     "next": "The owner sets the repository secret from his key file with gh secret set, and raises the Console monthly limit (worst case about $3 a night: reader $1 plus role review $2). Then start role-review once by hand with dry_run ticked and read its summary.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/review_roles.py",
       "scripts/page_reader.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:engines-audit-2026-12-24",
+    "resolved_why": "No longer true. The repository secret is set and the model answers: the GitHub role review has read ads and committed its spend on every green night since 2026-12-15 (2026-12-23: 210 read, $2.62)."
   },
   {
     "id": "co-writeup-round-stopped-at-limit",
@@ -418,13 +421,16 @@
     "next": "Have the owner's machine carry these openings' ads in its Workday snapshot (or read Workday openings there only), so the review can read them in.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 49,
     "evidence": [
       "scripts/review_roles.py",
       "scripts/workday_snapshot.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:engines-audit-2026-12-24",
+    "resolved_why": "Restated, not fixed: the count had grown from 49 to 515 held sales roles at Workday companies (97 in the US). The problem and the owner's question are now in co-workday-held-sales-roles-unread."
   },
   {
     "id": "co-marker-seller-review-path",
@@ -688,8 +694,11 @@
     ],
     "filed_by": "agent:web-bot-auth-2026-12-22",
     "filed_on": "2026-12-22",
-    "status": "open",
-    "count": 7
+    "status": "resolved",
+    "count": 7,
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:engines-audit-2026-12-24",
+    "resolved_why": "Restated, not fixed: the row said every crawl request is signed, and signing has been paused since 2026-12-23. The seven Gusto boards still refuse us; the current state and next step are in co-gusto-boards-refuse-us-signing-paused."
   },
   {
     "id": "co-website-wrong-or-gone-2026-12-22",
@@ -986,6 +995,107 @@
       "scripts/watchdog.py",
       "scripts/build_board.py",
       "data/board.json"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "co-publish-without-boards-that-refuse-us",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Owner question: should the site publish without job boards that refuse us, as a standing rule?",
+    "says": "Twice in a week boards that would not read took more than 5% of postings with them, and the publish gate stopped the site, the digests and the role review until a whole-board rescope was written by hand: on 2026-12-18 about 300 postings (Rippling 89, iCIMS 89, Jibe 97 and a few more) and on 2026-12-23 every Workday company (174 postings the night before, 9 that night). Both times the owner chose 'publish without them'. The 5% leg was built to catch a one-night failure (2026-08-26), so changing it is his decision and nothing has been built.",
+    "next": "Owner answers: You chose 'publish without them' on 12-19 and 12-23. Should that be the standing rule: when job boards refuse us and take more than 5% of postings with them, publish the rest that night, mark those companies 'board could not be read since <date>', and open one issue for you, instead of stopping the site, the digests and the role review until you rescope? A narrower version keeps the guard against a one-night failure: publish the rest only when the same boards were also unreadable the night before (two nights is not transient), and refuse on the first night. Each company's record now carries its first failing night, so either version can be built on his answer.",
+    "evidence": [
+      "scripts/build_site.py",
+      "data/gate_rebaseline.json",
+      "scripts/watchdog.py"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "co-workday-roles-past-48-hours",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Owner question: when the Mac has not read Workday for 48 hours, keep showing the last roles read, or drop them?",
+    "says": "Workday refuses GitHub's runners, so the board takes Workday roles from a file the owner's Mac writes twice a day and trusts it for 48 hours. Past that the crawl asks Workday from GitHub, every Workday company fails at once and the publish gate stops the night. That happened on 2026-12-23: the Mac's read had been refused since 12-20 (request signing, paused since), 61 Workday companies went from 174 postings to 9, and the site was held until a rescope. The 48-hour rule is deliberate (scripts/ats.py: the file never hides a failure), so showing older rows as open is the owner's call. Nothing has been built.",
+    "next": "Owner answers: When your Mac has not read Workday for more than 48 hours, should the board keep showing the Workday roles it last read, labelled 'last confirmed <date>', for up to 7 days, instead of dropping all of them and stopping that night's publish? Until he answers the rule stays as it is. What changed without needing him: the Mac's log now names what Workday answered on each board it could not read, and the watchdog's issue no longer says to wake a Mac that is awake.",
+    "evidence": [
+      "scripts/ats.py",
+      "scripts/workday_snapshot.py",
+      "data/workday_snapshot.json",
+      "scripts/watchdog.py"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "co-workday-held-sales-roles-unread",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 97,
+    "subject": "Owner question: may the Mac read the ads of held sales roles at Workday companies, so the review can read them?",
+    "says": "Workday refuses GitHub's runners and the Mac's Workday file carries no ad text, so the role review judges a Workday opening on its title and place alone; a generic title comes back unclear and waits off the board. On 2026-12-23, 515 held quota-carrying roles were at Workday companies (Palo Alto Networks 88, CrowdStrike 66, Workday 51, Motorola Solutions 40). 418 are outside the US and would mostly not reach the board even when read. The count here is the 97 in the US (Motorola Solutions 15, Proofpoint 14, ZOLL Medical 11, Teledyne FLIR 9), each judged once on its title and still waiting. Filed on 2026-12-08 as 49 openings; this row replaces that one.",
+    "next": "Owner answers: May the Mac's nightly Workday read fetch one extra page per held sales role (about 300 once, then a handful a night) so the role review can read those ads and let the SLED ones onto the board? If yes, the audit's second reader would start smaller: US seller titles only (about 100 requests), paced apart from the list read, because the Mac is the only address Workday still answers and it was refused for three days in December. Nothing has been built.",
+    "evidence": [
+      "data/held_roles.json",
+      "scripts/review_roles.py",
+      "scripts/workday_snapshot.py"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "co-gusto-boards-refuse-us-signing-paused",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 7,
+    "subject": "Gusto job boards refuse our crawler (403); request signing is paused until Cloudflare verifies the bot",
+    "says": "Seven companies whose careers page is a Gusto board answer our crawler with Cloudflare's challenge (403), so their roles are off the board (the owner chose publish-without-them on 2026-12-19). Request signing (Web Bot Auth) went live on 2026-12-20 and was paused on 2026-12-23 on the owner's word: until Cloudflare verifies the key, Workday's sites answered every signed request with a challenge, and the Mac's Workday read was refused for three days. Nothing is signed today. The key directory stays live, and the bot's form, resubmitted to Cloudflare's BotBase on 2026-12-21 as Data Collection, is waiting for review. This row replaces the one that said every request is signed.",
+    "next": "Owner: check BotBase about once a day. When it says Approved, tell the session in your own dated words. The session then sets the switch (bot_auth.CLOUDFLARE_VERIFIED), sends one signed test read (bot_auth.py --try), checks the Mac's Workday read still works signed, and tries the seven Gusto boards at the normal pace. If Gusto still refuses, the boards stay off; nothing gets around the block. If Changes requested, answer what Cloudflare asks without rewriting the /crawler page to win a category.",
+    "subject_ids": [
+      "kaiden-ai",
+      "md-ally",
+      "guardian-rfid",
+      "tranquility-ai",
+      "upper-hand",
+      "regrid",
+      "tcare-inc"
+    ],
+    "evidence": [
+      "scripts/bot_auth.py",
+      "https://sledjobs.com/crawler",
+      "https://sledjobs.com/.well-known/http-message-signatures-directory"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
+  },
+  {
+    "id": "co-highland-electric-fleets-board-went-to-zero",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "work_in": "boards",
+    "subject": "Highland Electric Fleets' job board went from 13 postings to none in two weeks: a hiring freeze, or a move to another system?",
+    "says": "Highland Electric Fleets is read from its Lever board. The board showed 13 postings on 2026-12-08, 12 on 12-11, 9 on 12-15, 6 on 12-19 and none on 12-23, and the board still answers normally with an empty list. The crawl cannot tell a company that stopped hiring from one that moved its openings to another system and left the old board empty, so the site now says it has no openings. From the next crawl an empty answer from a board that listed postings the night before is asked a second time and counted in the run log, but no desk queue lists boards that emptied.",
+    "next": "A person opens highlandfleets.com and follows its careers link. If the openings are on another system, re-wire the company through the found-boards door; if the page says there are no openings, resolve this row. Whether the desk should have a queue of boards that went from postings to none for a week is still open: it was left unbuilt in the 2026-12-24 audit because it is desk work, not a crawl fix.",
+    "subject_ids": [
+      "highland-electric-fleets"
+    ],
+    "evidence": [
+      "data/board.json",
+      "scripts/build_board.py",
+      "https://highlandfleets.com"
     ],
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
