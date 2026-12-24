@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "An Algorithm Named the Suspect. Who Assessed Probable Cause?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/an-algorithm-named-the-suspect-who-assessed-probable-cause/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/a-thin-affidavit-and-the-good-faith-exception/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Reasonable Suspicion Is Built from Facts, Not Labels",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/reasonable-suspicion-is-built-from-facts-not-labels/"
   }
  ],
  "profile": {

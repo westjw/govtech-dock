@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "From Research to Roll Call: What 49 Studies Say About Bringing Students Back to School",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.parentsquare.com/blog/research-backed-strategies-chronic-absenteeism/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/october-2026-school-website-launch-roundup-smart-sites/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "ParentSquare Named Winner in the Tech & Learning Awards of Excellence: Back to School 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.parentsquare.com/blog/parentsquare-tech-learning-awards-of-excellence-back-to-school/"
   }
  ],
  "profile": {

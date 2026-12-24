@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "2026 in Review: The Global Threat Landscape and What to Expect in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/2026-in-review-the-global-threat-landscape-and-what-to-expect-in-2027/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "What 2026 Revealed About Healthcare Cyber Threats Heading Into 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/what-2026-revealed-about-healthcare-cyber-threats-heading-into-2027/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "What Is Managed Attribution? A Guide for Threat Intelligence and Security Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/what-is-managed-attribution/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "The Cyber Threat Landscape: 2026 Year-End Analysis",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/the-cyber-threat-landscape-2026-year-end-analysis/"
   }
  ],
  "profile": {

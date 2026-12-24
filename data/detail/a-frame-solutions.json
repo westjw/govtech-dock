@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Requirements December 2026 \u00b7 7 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/sow-vs-pws-vs-soo"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.aframesolutions.com/blog/america-gov-executive-order-agencies"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Policy Update September 2026 \u00b7 6 min read",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.aframesolutions.com/blog/super-intelligence-federal-contracts"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Hauling Software and the Money That Slips Between the Curb and the Bank",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/hauling-software-curb-to-bank/"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/blog/ai-dash-cam/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Motive and Routeware Partner to Bring AI-Powered Visual Proof of Service to Waste and Public Works Fleets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/resources/news/motive-and-routeware-partner-to-bring-ai-powered-visual-proof-of-service-to-waste-and-public-works-fleets/"
   }
  ],
  "profile": {

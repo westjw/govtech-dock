@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "The Top Interpreting Companies in 2027 and How to Choose the Right One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boostlingo.com/blog/top-interpreting-companies/"
+  },
+  {
    "date": "2026-12-14",
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://boostlingo.com/blog/behavioral-health-interpreting/"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Language Access Laws and Compliance in 2026 (What\u2019s Changed?)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://boostlingo.com/blog/2026-language-access-compliance-updates/"
   }
  ],
  "profile": {

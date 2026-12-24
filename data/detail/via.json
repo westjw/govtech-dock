@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Why We're Long on Transit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/why-were-long-on-transit"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "time",
+   "first_seen": "2026-12-23",
+   "headline": "A $3.9M Federal Grant Makes Public Transit Easier to Pay and Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/fta-aim-grant-2027-integrated-payments-mobility-apps"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
@@ -25,7 +43,7 @@
    "headline": "Taking Control of AWS NAT Gateway Costs Through Better Traffic Visibility",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/taking-control-of-aws-nat-gateway-costs-through-better-traffic-visibility"
+   "url": "https://ridewithvia.com/resources/taking-control-of-aws-nat-gateway-costs-through-better-traffic-visibility?hsLang=en"
   },
   {
    "date": "2026-12-01",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Unlock the next level of planning: Additional Remix features you need to know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/remix-additional-features"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-13",
-   "headline": "Via partners with Detroit Public Schools Community District to deliver critical transportation for students experiencing housing instability",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/via-partners-with-detroit-public-schools-community-district-to-deliver-critical-transportation-for-students-experiencing-housing-instability"
   }
  ],
  "profile": {
