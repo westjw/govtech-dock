@@ -459,6 +459,31 @@ def verdict(url: str, fetch=None) -> Verdict:
                    "disallowed")
 
 
+def ask_again(host: str) -> bool:
+    """Forget a 5xx answer held for `host`, so the next read asks its robots.txt
+    once more. True when there was one to forget.
+
+    ONLY A 5xx, AND ONLY WHEN A CALLER SAYS SO. A robots.txt that answers 5xx
+    keeps us out for the hour (TTL_SERVER), and that stays the rule for every
+    read. But a nightly crawl is one pass of about forty minutes, so "ask again
+    within the hour" meant "not tonight": www.comeet.co answered one 504 on
+    2026-12-23 and seven companies' boards were out for the night, as twelve
+    were on 12-12 and six on 12-15. build_board asks each such host once more
+    at the END of its pass (second_asks). The file as read (a 200 or a 4xx,
+    a Disallow) is never forgotten here: that is an answer, not an outage."""
+    dropped = False
+    for scheme in ("https", "http"):
+        base = f"{scheme}://{(host or '').lower()}"
+        with _TABLE:
+            lock = _HOST_LOCKS.setdefault(base, threading.Lock())
+        with lock:
+            hit = _CACHE.get(base)
+            if hit is not None and hit[1].rules is None and hit[1].kind == "server":
+                del _CACHE[base]
+                dropped = True
+    return dropped
+
+
 def allowed(url: str, fetch=None) -> bool:
     """True when robots.txt lets this crawler read `url`."""
     return verdict(url, fetch).ok

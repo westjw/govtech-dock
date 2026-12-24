@@ -27,6 +27,9 @@ permissions:
   # to read the "Cloudflare Pages" check run on main's commits: did the last
   # deploy actually go out (scripts/watchdog.py deploy_faults)
   checks: read
+  # to read selftest.yml's runs on main: is the suite the nightly runs first
+  # green (scripts/watchdog.py selftest_faults)
+  actions: read
 
 
 jobs:
@@ -120,7 +123,22 @@ jobs:
           fi
           if [ -n "${NUM:-}" ]; then
             {
-              echo "Recovered on $(date -u +%Y-%m-%d)."
+              # NOT "RECOVERED" WHILE A VENDOR'S BOARDS ARE STILL UNREAD
+              # (blind review, 2026-12-24). A vendor outage is a fault for
+              # seven nights and a note after (watchdog.vendor_outage_faults),
+              # so on the eighth night this step ran with the vendor still
+              # dark and would have closed the issue with "Recovered". The
+              # issue still closes - a note must not hold it open for as long
+              # as Gusto refuses the crawler - but it says what is true.
+              if grep -q "boards have not read since" /tmp/watchdog.txt; then
+                echo "Nothing is a fault on $(date -u +%Y-%m-%d), and this is NOT a recovery:"
+                echo "a vendor's boards are still unread (the note below). After a week"
+                echo "it is said as a note every night and no longer holds this issue"
+                echo "open. Its roles stay off the board until it reads; track it in the"
+                echo "open-problems register."
+              else
+                echo "Recovered on $(date -u +%Y-%m-%d)."
+              fi
               echo
               echo '```'
               cat /tmp/watchdog.txt

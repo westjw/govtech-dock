@@ -54566,6 +54566,101 @@ def _calendar_moved(days: int):
         _d.date, _d.datetime = real_date, real_dt
 
 
+def check_a_recheck_that_writes_ends_by_redrawing_the_board() -> int:
+    """A hand capture taken down by `manual.py recheck` is off the BOARD when the command
+    ends, not at the next crawl.
+
+    The owner's 2026-12-23 re-check took 98 captures down in data/manual.json (61 closed,
+    27 unreadable past 30 days, 10 another company's). The board is a drawn file and
+    nothing drew it again: the next morning all 98 were still listed on the live site, 11
+    of them counted as quota-carrying roles, waiting on a nightly that had failed on 5 of
+    its last 11 runs. manual.cmd_recheck now ends with `quick_rebuild.py --write` (no
+    network, no model) whenever a check changed what the board draws, after manual.json is
+    on disk; a failed redraw fails the command and says the board is not redrawn;
+    `--no-redraw` says so too. This check never runs a real redraw."""
+    import argparse
+    import contextlib
+    import io
+    import manual
+    errors = 0
+    today = dt.date.today()
+    old = (today - dt.timedelta(days=manual.RECHECK_DAYS + 40)).isoformat()
+    new = (today - dt.timedelta(days=2)).isoformat()
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    real = manual.MANUAL
+    calls: list = []
+
+    def start():
+        (tmp / "manual.json").write_text(json.dumps({"checks": {}, "postings": [
+            {"id": "a::Gone", "company_id": "a", "title": "Gone", "first_seen": old},
+            {"id": "a::Here", "company_id": "a", "title": "Here", "first_seen": old},
+            {"id": "a::Fresh", "company_id": "a", "title": "Fresh", "first_seen": new}]}))
+        calls.clear()
+
+    def ids():
+        return sorted(p["id"] for p in json.loads((tmp / "manual.json").read_text())["postings"])
+
+    def redraw(rc=0):
+        def run():
+            calls.append(ids())             # what manual.json held when the board was drawn
+            return rc
+        return run
+
+    def recheck(runner, **kw):
+        a = argparse.Namespace(**dict(dict(
+            by="test", live=False, file=None, posting_id=None, result=None, how=None, evidence=None,
+            quote=None, company=None, write=False, out=None, no_redraw=False), **kw))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rc = manual.cmd_recheck(a, redraw=runner)
+        return rc, out.getvalue()
+    try:
+        manual.MANUAL = tmp / "manual.json"
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Gone", result="closed")
+        if rc != 0 or calls != [["a::Fresh", "a::Here"]]:
+            errors += fail(f"a capture taken down did not end with one redraw, run after manual.json was "
+                           f"written without it: rc {rc}, the redraw saw {calls}")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Here", result="open")
+        if rc != 0 or len(calls) != 1:
+            errors += fail(f"a capture seen open again (it was held off the board) did not redraw: {calls}")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Fresh", result="cannot-tell")
+        if rc != 0 or calls:
+            errors += fail(f"a cannot-tell that only records a check redrew the board ({calls}): about 20 "
+                           f"seconds for nothing the board draws")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Nobody", result="closed")
+        if rc != 1 or calls:
+            errors += fail(f"a re-check of a capture that does not exist: rc {rc}, redraws {calls}")
+        start()
+        rulings = tmp / "rulings.json"
+        rulings.write_text(json.dumps([{"id": "a::Gone", "result": "closed"},
+                                       {"id": "a::Here", "result": "wrong-company"},
+                                       {"id": "a::Fresh", "result": "open"}]))
+        rc, _ = recheck(redraw(), file=str(rulings))
+        if rc != 0 or calls != [["a::Fresh"]]:
+            errors += fail(f"a file of three rulings did not end with ONE redraw after all three: {calls}")
+        start()
+        rc, said = recheck(redraw(1), posting_id="a::Gone", result="closed")
+        if rc != 1 or "NOT redrawn" not in said or ids() != ["a::Fresh", "a::Here"]:
+            errors += fail(f"a redraw that failed: rc {rc} (wanted 1), manual.json holds {ids()} (the take-down "
+                           f"stays written), and the command said {said[-160:]!r}")
+        start()
+        rc, said = recheck(redraw(), posting_id="a::Gone", result="closed", no_redraw=True)
+        if rc != 0 or calls or "NOT redrawn" not in said:
+            errors += fail(f"--no-redraw: rc {rc}, redraws {calls}, said {said[-160:]!r}")
+    finally:
+        manual.MANUAL = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    src = inspect.getsource(manual.redraw_board)
+    if "quick_rebuild.py" not in src or '"--write"' not in src:
+        errors += fail("manual.redraw_board no longer runs quick_rebuild.py --write")
+    if "(redraw or redraw_board)()" not in inspect.getsource(manual.cmd_recheck) \
+            or '"--no-redraw"' not in inspect.getsource(manual.main):
+        errors += fail("manual.py's recheck no longer redraws by default, or lost its --no-redraw switch")
+    return errors
 def check_capture_fixtures_hold_on_a_later_calendar() -> int:
     """THE CAPTURE CHECKS PASS ON A LATER CALENDAR TOO (review, 2026-12-23). The re-check
     hold (manual.RECHECK_DAYS) ages a capture by the build's `today`, and two checks whose
@@ -59966,6 +60061,64 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
     return errors
 
 
+def check_a_rescope_names_the_boards_it_takes_as_normal() -> int:
+    """`build_site.py --rescope` prints, by board type, the boards that would not read on
+    the board it takes as the new baseline.
+
+    The record is written from the board as it stands, so every board unread that night
+    stops being something the gate objects to. The 2026-12-19 rescope was written for
+    Rippling's and Gusto's refusals and printed one line of totals; it also took in all 12
+    iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
+    and they stayed dark until an audit on 12-24. A type with none of its boards left
+    reading is marked, and a read that failed under a stored role counts as unread.
+
+    A board is counted once, under its holder (blind review, 2026-12-24): on the 12-18
+    and 12-19 boards all 40 Rippling boards were unread and the line read "40 of 42"
+    with no mark, because two companies typed rippling file under other companies'
+    boards. A follower, or a company with no board on file, is not a board."""
+    import build_site
+    errors = 0
+    orgs = [{"id": f"ic{i}", "name": f"Ic {i}", "ats": "icims", "unreadable": "HTTP 403"} for i in range(4)]
+    # typed icims and reading nothing of their own: one files under another company's
+    # board (its own state is its holder's), one has no board on file
+    orgs += [{"id": "ic-follows", "name": "Ic Follows", "ats": "icims", "shares_board_with": "gh0"},
+             {"id": "ic-none", "name": "Ic None", "ats": "icims", "no_board_on_file": True}]
+    orgs += [{"id": f"gh{i}", "name": f"Gh {i}", "ats": "greenhouse"} for i in range(9)]
+    orgs += [{"id": "gh-dark", "name": "Gh Dark", "ats": "greenhouse", "unreadable": "timed out"},
+             {"id": "gh-stored", "name": "Gh Stored", "ats": "greenhouse", "read_failed": "HTTP 503"},
+             {"id": "lone", "name": "Lone", "ats": "jibe", "unreadable": "HTTP 404"},
+             {"id": "fine", "name": "Fine", "ats": "lever"}]
+    lines = build_site.rescope_absorbs({"organizations": orgs})
+    if len(lines) != 3 or not lines[0].lstrip().startswith("icims: 4 of 4") \
+            or "EVERY board of this type" not in lines[0] or "Ic 0" not in lines[0]:
+        errors += fail(f"a type with all four boards unread is not the first line, counted, marked and "
+                       f"named: {lines}")
+    gh = next((ln for ln in lines if ln.lstrip().startswith("greenhouse")), "")
+    if "2 of 11" not in gh or "EVERY" in gh or "Gh Stored" not in gh:
+        errors += fail(f"two of eleven boards unread, one of them a failed read under a stored role, "
+                       f"reads {gh!r}")
+    lone = next((ln for ln in lines if ln.lstrip().startswith("jibe")), "")
+    if "1 of 1" not in lone or "EVERY" in lone:
+        errors += fail(f"a type with one board is called a vendor down: {lone!r}")
+    if any("lever" in ln for ln in lines) or build_site.rescope_absorbs({"organizations": orgs[6:15]}):
+        errors += fail(f"a type whose boards all read is listed: {lines}")
+    # a follower that carries a mark of its own is still not a board: it is neither
+    # counted among the type's boards nor named as one that would not read
+    marked = build_site.rescope_absorbs({"organizations": orgs[:4] + [
+        {"id": "ic-follows", "name": "Ic Follows", "ats": "icims", "shares_board_with": "gh0",
+         "unreadable": "HTTP 403"}]})
+    if len(marked) != 1 or "4 of 4" not in marked[0] or "Ic Follows" in marked[0]:
+        errors += fail(f"a company filed under another company's board is counted or named as a board "
+                       f"that would not read: {marked}")
+    many = build_site.rescope_absorbs({"organizations": [
+        {"id": f"w{i}", "name": f"W {i:02d}", "ats": "workday", "unreadable": "429"} for i in range(8)]})
+    if len(many) != 1 or "W 04" not in many[0] or "W 05" in many[0] or not many[0].rstrip().endswith("...)"):
+        errors += fail(f"eight unread boards of one type are not five names and a mark for the rest: {many}")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(build_site.main).splitlines())
+    at = src.find("write_rebaseline(")
+    if at < 0 or "rescope_absorbs(rescoped)" not in src[at:at + 1600] or "for line in absorbed" not in src[at:at + 1600]:
+        errors += fail("build_site.py --rescope no longer prints what the new baseline takes as normal")
+    return errors
 def check_the_watchdog_takes_the_rescope_record_too() -> int:
     """The watchdog's one-run cliff measures a rescoped board against the rescope record,
     not the old scope's last night, and stays armed while it does.
@@ -65884,6 +66037,143 @@ def _import_momentum():
     return momentum
 
 
+def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
+    """A title edited or a place list reordered mints a new id (posting_id hashes all
+    three), and matched on ids alone the posting was dated the night of the edit: shown
+    as new on the front page and mailed again in the digest.
+
+    Measured on the nightly boards of 2026-12-16 to 12-23: 536 postings were dated that
+    night, and 52 of them had the same company and the same job link as a posting on the
+    board the night before (33 title edits, 16 place changes, 3 both; 13 sellers). Tyler
+    Technologies' "Account Executive", first seen 12-10, was re-dated 12-22 when its ten
+    places came back in another order.
+
+    carry_first_seen's last fallback (same_link): the same company and the same link,
+    the link not the company's board and on exactly one posting both nights, carries
+    first_seen and waited_since. The id is NOT changed. And never where the link cannot
+    name one job: a board's own address, an address two rows share, another company's
+    row, a hand capture, a row that is still on the board under its old id.
+
+    THE JOB ID IS OFTEN IN THE QUERY STRING (blind review, 2026-12-24): Tyler's link is
+    Job.aspx?c=<account>&j=<job>, and 10 of the 52 carried on those eight nights have
+    one. The first fixture had none, so an address compared without its query passed
+    this check and carried 42. Pairs for it are here, with a link that is the company's
+    website and one that is the address its board is read from (neither is board_url),
+    and the order: a narrower match (the vendor's own job id) wins over the link."""
+    import build_board as bb
+    errors = 0
+    day = dt.date.today()
+    tonight, old, older = day.isoformat(), (day - dt.timedelta(days=12)).isoformat(), \
+        (day - dt.timedelta(days=30)).isoformat()
+    co = {"id": "zz-link", "name": "Link Co", "website": "https://link.invalid",
+          "ats": {"type": "html", "ref": "https://link.invalid/careers"}}
+    other = {"id": "zz-other", "name": "Other Co", "website": "https://other.invalid",
+             "ats": {"type": "html", "ref": "https://other.invalid/careers"}}
+    # read from an address that is not the page a person is sent to (board_url)
+    sf = {"id": "zz-sf", "name": "Sf Co", "website": "https://sf.invalid",
+          "ats": {"type": "successfactors", "ref": "https://careers.sf.invalid"}}
+    boards = bb.board_addresses([co, other, sf])
+    if bb._address(bb.board_url(sf)) == bb._address(sf["ats"]["ref"]) \
+            or bb._address(co["website"]) == bb._address(bb.board_url(co)):
+        return fail("the fixture is wrong: it needs a board whose read address is not its board_url, "
+                    "and a website that is not the board")
+
+    def row(cid, title, url, loc, seen, **more):
+        return dict({"id": bb.posting_id(cid, title, url, loc), "opening_id": bb.opening_id(cid, title),
+                     "company_id": cid, "title": title, "url": url, "location": loc,
+                     "first_seen": seen, "source": "ats"}, **more)
+    J = "https://jobs.link.invalid/job/"
+    Q = "https://jobs.link.invalid/CompanyJobs/Job.aspx?c=q1Link&j="     # one path, the job in the query
+    E = "https://jobs.link.invalid/careers/job/790300123456"             # an address posting_key names
+    oldest = (day - dt.timedelta(days=44)).isoformat()
+    if not bb.posting_key(E) or bb.posting_key(E) != bb.posting_key(E + "?domain=link.invalid"):
+        return fail("the fixture is wrong: its two spellings of one posting must share a posting_key")
+    places = "Austin, TX; Denver, CO; Boise, ID"
+    was = [row("zz-link", "Account Executive", J + "1", "Austin, TX", old, waited_since=older),
+           row("zz-link", "Account Manager", J + "2", places, old),
+           # one requisition address answered for two cities: never matched
+           row("zz-link", "Sales Engineer", J + "3", "Austin, TX", old),
+           row("zz-link", "Sales Engineer", J + "3", "Denver, CO", old),
+           # a row with no link of its own carries the board's
+           row("zz-link", "Office Manager", "https://link.invalid/careers", "", old),
+           row("zz-other", "Account Executive", J + "9", "", old),
+           row("zz-link", "Grants Manager", J + "5", "", old, source="manual"),
+           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", old),
+           row("zz-link", "Deal Desk Analyst", Q + "aaa", "", old),
+           row("zz-link", "Channel Manager", Q + "bbb", "", older),
+           # the only posting whose link is the company's website, and the only one whose
+           # link is the address the board is read from
+           row("zz-link", "Dispatcher", "https://link.invalid/", "", old),
+           row("zz-sf", "Field Technician", "https://careers.sf.invalid", "", old),
+           # one posting under two spellings of its address, the older night on the other
+           row("zz-link", "Proposal Writer", E, "", old),
+           row("zz-link", "Proposal Writer (Remote)", E + "?domain=link.invalid", "", oldest)]
+    now = [row("zz-link", "Senior Account Executive", J + "1", "Austin, TX", tonight),      # 0 title edited
+           row("zz-link", "Account Manager", J + "2", "Denver, CO; Boise, ID; Austin, TX", tonight),  # 1 reordered
+           row("zz-link", "Sales Engineer", J + "3", "Boise, ID", tonight),                 # 2 a third city
+           row("zz-link", "Sales Engineer", J + "3", "Denver, CO", tonight),
+           row("zz-link", "Receptionist", "https://link.invalid/careers/", "", tonight),    # 4 the board's link
+           row("zz-link", "Account Executive", J + "9", "", tonight),                       # 5 another company's
+           row("zz-link", "Grants Lead", J + "5", "", tonight),                             # 6 was a capture
+           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", tonight),          # 7 the same row
+           row("zz-link", "Solutions Consultant II", J + "6", "Austin, TX", tonight),       # 8 beside it
+           row("zz-link", "Customer Success Manager", J + "7", "", tonight),                # 9 new
+           row("zz-link", "Senior Deal Desk Analyst", Q + "aaa", "", tonight),              # 10 retitled, ?j=
+           row("zz-link", "Channel Manager", Q + "bbb", "", tonight),                       # 11 its sibling, as it was
+           row("zz-link", "Partner Manager", Q + "ccc", "", tonight),                       # 12 a new job on that path
+           row("zz-link", "Scheduler", "https://link.invalid", "", tonight),                # 13 the website
+           row("zz-sf", "Field Engineer", "https://careers.sf.invalid/", "", tonight),      # 14 the read address
+           row("zz-link", "Proposal Manager", E, "", tonight)]                              # 15 key and link differ
+    ids_before = [p["id"] for p in now]
+    if len(set(ids_before)) != len(ids_before) or now[0]["id"] == was[0]["id"] or now[1]["id"] == was[1]["id"]:
+        return fail("the fixture is wrong: an edited title or a reordered place list must mint a new id")
+    linked = bb.carry_first_seen(now, was, {}, boards=boards)
+    bb.carry_waited_since(now, was, [], linked)
+    got = [p["first_seen"] for p in now]
+    if got[0] != old:
+        errors += fail(f"a posting whose title was edited is dated {got[0]}, not the night it was first "
+                       f"seen ({old}): the same job link at the same company is mailed again as new")
+    if got[1] != old:
+        errors += fail(f"a posting whose place list came back in another order is dated {got[1]}, not "
+                       f"{old}: Tyler's Account Executive was re-dated 2026-12-22 exactly so")
+    if now[0].get("waited_since") != older:
+        errors += fail(f"the night an edited posting first waited did not follow it "
+                       f"({now[0].get('waited_since')!r}, not {older}): momentum counts it as newly opened")
+    if got[10] != old:
+        errors += fail(f"a retitled posting whose job id is in the query string (Job.aspx?c=..&j=..) is "
+                       f"dated {got[10]}, not {old}: compared without the query, every job on that path "
+                       f"is one address and none is carried (10 of the 52 measured, Tyler's among them)")
+    if got[11] != older:
+        errors += fail(f"the posting beside it on the same path, unchanged, is dated {got[11]}, not {older}")
+    if got[15] != oldest:
+        errors += fail(f"a posting the vendor's own job id matches to {oldest} took {got[15]} from the "
+                       f"link instead: the link is the LAST fallback, every narrower match wins")
+    wrong = {12: "a new job on a path another job's link shares (its id is in the query string)",
+             13: "a row whose link is the company's website (it names no job)",
+             14: "a row whose link is the address the board is read from (it names no job)",
+             2: "a third city of a requisition address two rows shared",
+             4: "a row whose link is the company's board (another role under the same list link)",
+             5: "another company's posting with the same link", 6: "a posting that was a hand capture",
+             8: "a second row beside one still on the board under its old id", 9: "a new posting"}
+    for i, what in wrong.items():
+        if got[i] != tonight:
+            errors += fail(f"{what} took an earlier night ({got[i]}): a link that cannot name one job "
+                           f"must never carry a date")
+    if got[7] != old:
+        errors += fail("a posting still on the board under its own id lost its night")
+    if [p["id"] for p in now] != ids_before:
+        errors += fail("the date carry changed a posting's id: ids are minted by posting_id alone")
+    # off unless the crawl hands over the boards' addresses: a redraw matches ids only
+    plain = [dict(p, first_seen=tonight) for p in now[:2]]
+    if bb.carry_first_seen(plain, was, {}) or [p["first_seen"] for p in plain] != [tonight, tonight]:
+        errors += fail("carry_first_seen matches by job link with no board addresses given: without "
+                       "them a company's one role under its list link takes the last role's date")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if "carry_first_seen(postings, on_board, nights, cards, boards=boards)" not in src \
+            or "carry_waited_since(postings, on_board, prev_notes + prev_let, linked)" not in src:
+        errors += fail("build_board.main() no longer carries a posting's dates by its job link "
+                       "(carry_first_seen(..., boards=...) and its result into carry_waited_since)")
+    return errors
 def check_sitemap_offers_the_job_pages() -> int:
     """The sitemap must list the role pages, and gone roles must say noindex.
 
@@ -66320,6 +66610,494 @@ def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
     return errors
 
 
+def check_watchdog_sees_a_vendor_gone_dark() -> int:
+    """A whole vendor's boards failing night after night opens the watchdog issue, by name.
+
+    Every iCIMS board (12 of 12) and every Jibe board (7 of 7) failed every night from
+    2026-12-18: 186 postings on the 12-17 board (Granicus 48, Ellucian 74), none since,
+    and for six nights nothing said a vendor was down. The page said "could not read on
+    this run" each night, the words a one-night blip gets, and the 12-19 rescope took the
+    186 into the gate's baseline unnamed.
+
+    Two halves. build_board keeps the first failing night on the organization
+    (unreadable_since: carried from last night's board while the read keeps failing,
+    cleared by a read that works, beside read_failed too). watchdog.vendor_outage_faults
+    counts the board's own marks by board type: 80% of a type's boards dark on two
+    crawls running is a fault naming the type, the count and the first night; one night,
+    a minority, or a type of one or two boards is not; after a week it is a note.
+
+    A NIGHT THE CRAWL COULD ONLY PUT A FLOOR ON (blind review, 2026-12-24). The first
+    crawl to keep the field dates a board already failing from the board before it.
+    Replayed on the 12-23 board that was four hard faults "since 2026-12-23" (iCIMS and
+    Jibe dark since 12-18, Gusto since 12-16 or before, Workday), a week late on the
+    public board too, and on the eighth night the issue would have closed as
+    "Recovered" with the vendors still dark. build_board.since_at_least marks such a
+    date; it is worded "since at least" by the page and the watchdog, where it is a
+    note; and the workflow never says "Recovered" over a vendor still unread.
+
+    SINCE WHEN IS SAID WHERE A VISITOR READS IT (blind review, 2026-12-24). It was put
+    on the role page's chip only, and a company whose board is unreadable has no role
+    pages: 0 of the 3,026 postings on the 12-23 board belonged to one of its 92
+    unreadable companies. The company page's source cell (the app's and the static
+    page's, held to the same words here) and the search's "we track them" card say it."""
+    import build_board as bb
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    day = dt.date.today()
+
+    def d(back: int) -> str:
+        return (day - dt.timedelta(days=back)).isoformat()
+    today, last = d(0), d(1)
+    # ---- the crawl's half: the first failing night, carried and cleared --------------
+    cases = [
+        ("a board that fails tonight for the first time", ("HTTP 503", {"unreadable": None}), today),
+        ("a company new to the board", ("HTTP 503", None), today),
+        ("a board that failed last night too, dated then", ("HTTP 503", {"unreadable": "HTTP 503",
+                                                                         "unreadable_since": d(6)}), d(6)),
+        ("a board already failing on a board written before the field", ("HTTP 503", {"unreadable": "x"}), last),
+        ("a failed read a stored role covered last night", ("HTTP 503", {"read_failed": "x",
+                                                                       "unreadable_since": d(3)}), d(3)),
+        ("a board that reads again", (None, {"unreadable": "HTTP 503", "unreadable_since": d(6)}), None),
+    ]
+    for label, (failed, was), want in cases:
+        got = bb.unreadable_since(failed, was, last, today)
+        if got != want:
+            errors += fail(f"unreadable_since for {label}: {got!r}, not {want!r}")
+    # ...and whether that night is only the latest it can have started
+    floors = [
+        ("a board already failing on a board written before the field", ("HTTP 503", {"unreadable": "x"}), True),
+        ("a failed read under a stored role on such a board", ("HTTP 503", {"read_failed": "x"}), True),
+        ("a floor carried while the read keeps failing",
+         ("HTTP 503", {"unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True}), True),
+        ("a board whose first failing night is on record",
+         ("HTTP 503", {"unreadable": "x", "unreadable_since": d(6)}), False),
+        ("a board that fails tonight for the first time", ("HTTP 503", {"unreadable": None}), False),
+        ("a company new to the board", ("HTTP 503", None), False),
+        ("a board that reads again",
+         (None, {"unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True}), False),
+    ]
+    for label, (failed, was), want in floors:
+        got = bb.since_at_least(failed, was)
+        if got is not want:
+            errors += fail(f"since_at_least for {label}: {got!r}, not {want!r}")
+    if "unreadable_since_at_least" not in bb.CRAWL_FIELDS:
+        errors += fail("unreadable_since_at_least is not one of build_board.CRAWL_FIELDS, so a redraw "
+                       "drops it and the date beside it reads as the night the outage began")
+    if "unreadable_since" not in bb.CRAWL_FIELDS:
+        errors += fail("unreadable_since is not one of build_board.CRAWL_FIELDS, so a redraw drops it "
+                       "and the next crawl dates every dark board from its own night")
+    c = {"id": "zz-dark", "name": "Dark Co", "website": "https://dark.invalid",
+         "sector": "General Gov", "category": "HR & Workforce", "ats": {"type": "icims", "ref": "zz-dark"}}
+    ctx = bb.run_context([c], None)
+    o = bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable="HTTP 503", unreadable_since=d(6)))
+    if o.get("unreadable_since") != d(6):
+        errors += fail(f"org_record does not carry unreadable_since beside unreadable: {o.get('unreadable_since')!r}")
+    if "unreadable_since" in bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable_since=d(6))):
+        errors += fail("org_record keeps an unreadable_since on a company whose board read: the page "
+                       "would say it has not read since a night it has read after")
+    if "unreadable_since_at_least" in o:
+        errors += fail("org_record writes unreadable_since_at_least on a board whose first failing "
+                       "night is on record")
+    o = bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable="HTTP 503", unreadable_since=d(1),
+                                        unreadable_since_at_least=True))
+    if o.get("unreadable_since_at_least") is not True:
+        errors += fail("org_record does not carry unreadable_since_at_least beside the date: a board "
+                       "dark for a week before the field existed reads as dark since last night")
+    if "unreadable_since_at_least" in bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable_since=d(1),
+                                                                     unreadable_since_at_least=True)):
+        errors += fail("org_record keeps unreadable_since_at_least on a company whose board read")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if '"unreadable_since": unreadable_since(err or failed_read,' not in src \
+            or "prev_orgs.get(c[\"id\"]), prev_night, today)" not in src \
+            or "failed_read = read_failed(fetch_err, from_storage) or page_went_dark(" not in src:
+        errors += fail("build_board.main() no longer dates a failed read from last night's board "
+                       "(unreadable_since(err or failed_read, prev_orgs.get(id), prev_night, today), "
+                       "failed_read being read_failed(...) or page_went_dark(...))")
+    if '"unreadable_since_at_least": since_at_least(err or failed_read,' not in src:
+        errors += fail("build_board.main() no longer says when a failed read's first night is only a "
+                       "floor (since_at_least(err or failed_read, prev_orgs.get(id)))")
+
+    # ---- the watchdog's half ------------------------------------------------------------
+    def org(i, kind, since=None, **more):
+        o = {"id": f"zz-{kind}-{i}", "name": f"{kind} {i}", "ats": kind, "no_board_on_file": False,
+             "shares_board_with": None, "unreadable": None}
+        if since:
+            o.update(unreadable="twice: network error: robots.txt on zz.invalid", unreadable_since=since)
+        o.update(more)
+        return o
+
+    def faults(orgs):
+        return watchdog.vendor_outage_faults({"generated": today, "organizations": orgs})
+    healthy = [org(i, "greenhouse") for i in range(20)]
+    dark5 = [org(0, "icims", d(5)), org(1, "icims", d(3)), org(2, "icims", d(3)), org(3, "icims", d(3)),
+             org(4, "icims")]
+    got = faults(healthy + dark5)
+    if len(got) != 1 or not got[0][2] or "4 of 5 icims boards" not in got[0][0] or d(3) not in got[0][0]:
+        errors += fail(f"four of five boards of one type dark since {d(3)} is not one hard fault naming "
+                       f"the type, the count and the first night the 80% was reached: {got}")
+    quiet = [
+        ("every board of a type dark tonight only (one night is a blip: Comeet's robots.txt 504)",
+         [org(i, "comeet", today) for i in range(12)]),
+        ("three of five dark for days (a minority is the desk's boards queue)",
+         [org(i, "jibe", d(4)) for i in range(3)] + [org(3, "jibe"), org(4, "jibe")]),
+        ("both boards of a two-board type dark for days", [org(0, "gem", d(4)), org(1, "gem", d(4))]),
+        ("careers pages, which are never marked unreadable", [org(i, "html", d(4)) for i in range(6)]),
+        ("companies with no board on file", [org(i, "unknown", d(4), no_board_on_file=True) for i in range(6)]),
+    ]
+    for label, orgs in quiet:
+        got = faults(healthy + orgs)
+        if got:
+            errors += fail(f"the watchdog cries vendor outage over {label}: {got}")
+    # followers are their holder's board: three dark boards of five, however many follow them
+    got = faults(dark5[:3] + [org(3, "icims"), org(4, "icims")]
+                 + [org(i, "icims", d(3), shares_board_with="zz-icims-0") for i in range(5, 12)])
+    if got:
+        errors += fail(f"companies filed under another company's board were counted as boards: {got}")
+    # a failed read a stored role covers is dark too
+    got = faults([org(i, "workday", unreadable=None, read_failed="twice: HTTP 429", unreadable_since=d(2),
+                      roles_from_storage=True) for i in range(4)] + [org(4, "workday")])
+    if len(got) != 1 or "4 of 5 workday" not in got[0][0]:
+        errors += fail(f"boards whose failed read a stored role covered (read_failed) are not counted "
+                       f"as dark: {got}")
+    # a week on, it is still said, as a note that does not hold the issue open
+    old = faults([org(i, "gusto", d(watchdog.VENDOR_HARD_NIGHTS + 3)) for i in range(7)])
+    young = faults([org(i, "gusto", d(watchdog.VENDOR_HARD_NIGHTS - 1)) for i in range(7)])
+    if [h for _, _, h in old] != [False] or [h for _, _, h in young] != [True]:
+        errors += fail(f"a vendor dark for {watchdog.VENDOR_HARD_NIGHTS - 1} nights should be a fault and "
+                       f"one dark for {watchdog.VENDOR_HARD_NIGHTS + 3} a note: {young} / {old}")
+    # a floor: already failing on the first board that kept the night. Said, as a note,
+    # "since at least"; never a fault counted from a night that is a week late
+    legacy = faults(healthy + [org(i, "icims", last, unreadable_since_at_least=True) for i in range(12)])
+    if len(legacy) != 1 or legacy[0][2] or f"12 of 12 icims boards have not read since at least {last}" \
+            not in legacy[0][0]:
+        errors += fail(f"twelve boards already failing on the first board that kept the night should be "
+                       f"one NOTE worded 'since at least {last}': {legacy}")
+    # one floor among the boards that make the 80% is enough to make the night a floor
+    mixed = faults([org(0, "jibe", d(3), unreadable_since_at_least=True)]
+                   + [org(i, "jibe", d(2)) for i in range(1, 5)])
+    if len(mixed) != 1 or mixed[0][2] or "since at least" not in mixed[0][0]:
+        errors += fail(f"a vendor whose 80% includes a board dated by a floor is not said 'since at "
+                       f"least', as a note: {mixed}")
+    exact = faults([org(i, "jibe", d(2)) for i in range(5)])
+    if len(exact) != 1 or not exact[0][2] or "at least" in exact[0][0]:
+        errors += fail(f"a vendor whose boards all carry their own first night is not a fault dated "
+                       f"exactly: {exact}")
+    # the issue is never closed as "Recovered" over a vendor still unread
+    flow = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text()
+    close = flow[flow.find("- name: Close it when it recovers"):]
+    probe_at = close.find('if grep -q "boards have not read since" /tmp/watchdog.txt; then')
+    if probe_at < 0 or "NOT a recovery" not in close[probe_at:close.find("else", probe_at)] \
+            or not (probe_at < close.find('echo "Recovered on') < close.find("gh issue close")):
+        errors += fail("watchdog.yml closes the rolling issue with 'Recovered' while a vendor's boards "
+                       "are still unread: after seven nights the fault is a note, the job exits 0 and "
+                       "the close step runs (it must say it is not a recovery where the output still "
+                       "says 'boards have not read since')")
+    for what in (legacy[0][0] if legacy else "", exact[0][0] if exact else ""):
+        if "boards have not read since" not in what:
+            errors += fail(f"the vendor line no longer says 'boards have not read since', the words "
+                           f"watchdog.yml's close step looks for: {what!r}")
+    if not (0.5 < watchdog.VENDOR_DARK_SHARE <= 0.9) or watchdog.VENDOR_MIN_BOARDS < 3:
+        errors += fail(f"the vendor fault's line moved ({watchdog.VENDOR_DARK_SHARE:.0%} of at least "
+                       f"{watchdog.VENDOR_MIN_BOARDS} boards): it was set on 12 of 12 and 7 of 7")
+    # ---- the page: since when, where it is not only tonight ----------------------------
+    # (the role page's chip said "could not be read automatically this run" on night six)
+    page = (ROOT / "index.html").read_text()
+    m = re.search(r"\nfunction unreadSince\(o\)\{.*?\n\}\n", page, re.S)
+    ld = re.search(r"\nfunction longDate\(iso\)\{.*?\n\}\n", page, re.S)
+    mn = re.search(r"\nconst CF_MONTH_NAMES=\[.*?\];", page, re.S)
+    if not (m and ld and mn):
+        errors += fail("index.html: unreadSince, longDate or CF_MONTH_NAMES is gone; the role page "
+                       "cannot say since when a board has not read")
+    elif "unreadSince(o)" not in page[page.find("function roleView("):]:
+        errors += fail("index.html: the role page's unreadable chip no longer reads unreadSince(o), so a "
+                       "board dark for a week says 'this run'")
+    elif shutil.which("node"):
+        probe = (mn.group(0) + ld.group(0) + "let D={generated:" + json.dumps(today) + "};" + m.group(0)
+                 + "console.log(JSON.stringify([unreadSince({unreadable_since:" + json.dumps(d(6)) + "}),"
+                 "unreadSince({unreadable_since:" + json.dumps(today) + "}),unreadSince({}),"
+                 "unreadSince(null),unreadSince({unreadable_since:" + json.dumps(d(6))
+                 + ",unreadable_since_at_least:true}),unreadSince({unreadable_since:" + json.dumps(today)
+                 + ",unreadable_since_at_least:true})]))")
+        r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=30)
+        try:
+            said = json.loads(r.stdout)
+        except ValueError:
+            said = r.stderr[-300:]
+        six = day - dt.timedelta(days=6)
+        if not (isinstance(said, list) and said[1:4] == ["", "", ""] and str(six.year) in said[0]
+                and said[0].startswith(f"{six.day} ")):
+            errors += fail(f"index.html unreadSince: a board dark since {d(6)} on a board of {today} should "
+                           f"say that night, and one that failed tonight (or never) nothing: {said}")
+        elif said[4:] != ["at least " + said[0], ""]:
+            errors += fail(f"index.html unreadSince: a night that is only a floor "
+                           f"(unreadable_since_at_least) should read 'at least {said[0]}': {said[4:]}")
+    # ---- ...and it is said where a visitor reads it: the company page's source cell
+    # (app and static page, the same words) and the search's "we track them" card ------
+    import build_site
+    orgs_ = [
+        {"ats": "icims", "unreadable": "the board could not be read automatically", "unreadable_since": d(6)},
+        {"ats": "icims", "unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True},
+        {"ats": "html", "enumerable": False, "unreadable_since": d(2)},          # a careers page gone dark
+        {"ats": "icims", "unreadable": "x", "unreadable_since": today},           # tonight only
+        {"ats": "html", "enumerable": False},                                     # the page-only pile
+        {"ats": "icims", "unreadable": "x", "unreadable_since": "<b>" + d(6)[3:]},   # not a date
+        {"ats": "icims", "unreadable": "x", "unreadable_since": d(6)[:5] + "13-01"},  # no such month
+    ]
+    static = [[build_site.unread_since(o_, today), build_site.unread_source_note(o_, today)] for o_ in orgs_]
+    six_ = day - dt.timedelta(days=6)
+    long6 = f"{six_.day} {six_.strftime('%B')} {six_.year}"
+    if static[0] != [long6, f"their board · not read since {long6} · a person checks it"] \
+            or static[1] != [f"at least {long6}", f"their board · not read since at least {long6} · a person checks it"] \
+            or not static[2][1].startswith("custom HTML · not read since ") \
+            or static[3] != ["", "their board · a person checks it"] \
+            or static[4] != ["", "custom HTML · a person checks it"] \
+            or static[5][0] or static[6][0]:
+        errors += fail(f"build_site.unread_source_note does not say since when a board has not read "
+                       f"(the night, 'at least' for a floor, nothing for tonight only or a bad date): "
+                       f"{static}")
+    esc_ = re.search(r"\nconst esc=s=>.*?\[c\]\)\);", page, re.S)
+    note_ = re.search(r"\nfunction unreadSourceNote\(o\)\{.*?\n\}\n", page, re.S)
+    if not (m and ld and mn and esc_ and note_):
+        errors += fail("index.html: unreadSourceNote (or esc) is gone; the company page's source cell "
+                       "cannot say since when a board has not read")
+    elif shutil.which("node"):
+        probe = (esc_.group(0) + mn.group(0) + ld.group(0) + "let D={generated:" + json.dumps(today) + "};"
+                 + m.group(0) + note_.group(0) + "const out=[];for(const o of " + json.dumps(orgs_)
+                 + ")out.push([unreadSince(o),unreadSourceNote(o)]);console.log(JSON.stringify(out))")
+        r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=30)
+        try:
+            app = json.loads(r.stdout)
+        except ValueError:
+            app = r.stderr[-300:]
+        if app != static:
+            errors += fail(f"the company page's source cell reads differently in the app and on the "
+                           f"static page for a board that will not read: app {app} / static {static}")
+    # the date goes through esc() wherever it is printed: it is the board's own field,
+    # and a field is escaped where it is written, not trusted for what it holds today
+    bare = len(re.findall(r"\$\{unreadSince\(o\)\}", page))
+    if bare or page.count("${esc(unreadSince(o))}") < 4:
+        errors += fail(f"index.html prints unreadSince(o) without esc() ({bare} bare, "
+                       f"{page.count('${esc(unreadSince(o))}')} escaped of the 4 places it is said)")
+    co_view = page[page.find("const srcNote=state===\"none\""):]
+    if ": unreadSourceNote(o)+(lastLooked(o)?" not in co_view[:900]:
+        errors += fail("index.html: the company page's source cell no longer reads unreadSourceNote(o), "
+                       "so a board dark for a week says only 'a person checks it'")
+    card = page[page.find('? "we could not find a public job board for them"'):][:900]
+    if card.count("unreadSince(o)") < 4 or "has not been read since ${esc(unreadSince(o))}" not in card:
+        errors += fail("index.html: the search's 'we track them' card no longer says since when an "
+                       "unreadable board, or a careers page gone dark, has not been read")
+    # the static page itself, built: the cell a visitor reads
+    brand_ = json.loads((DATA / "brand.json").read_text())
+    dark_ = {"id": "zz-dark", "name": "Dark Co", "sector": "General Gov", "category": "HR & Workforce",
+             "open_roles": 0, "ats": "icims", "description": "Permit software", "board_checked_on": d(9),
+             "unreadable": "the board could not be read automatically", "unreadable_since": d(6)}
+    built_ = build_site.company_page_html(dark_, [], {"organizations": [dark_], "logos": {}, "postings": [],
+                                                       "generated": today}, brand_, {"zz-dark": dark_}, {}, 1)
+    if f"<dd>their board · not read since {long6} · a person checks it · last {d(9)}</dd>" not in built_:
+        errors += fail(f"the static company page of a board dark since {d(6)} does not say so in its "
+                       f"source cell ('their board · not read since {long6} · a person checks it · last "
+                       f"{d(9)}')")
+    # check() carries it
+    keep = (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
+            watchdog.role_review_faults, watchdog.scrub_faults)
+    try:
+        watchdog.deploy_faults = watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.role_review_faults = watchdog.scrub_faults = lambda *a, **k: []
+        watchdog.vendor_outage_faults = lambda board: [("12 of 12 icims boards have not read since x", "y", True)]
+        got = watchdog.check()
+    finally:
+        (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
+         watchdog.role_review_faults, watchdog.scrub_faults) = keep
+    if not any("icims boards" in f["what"] and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the vendor outage's fault: {got}")
+    return errors
+def check_watchdog_sees_a_red_selftest_on_main() -> int:
+    """The watchdog says when the newest self-test run that finished on main is red.
+
+    selftest.yml runs the whole suite on every push to main, and a red run on a bot's
+    push mails nobody. The nightly runs the same suite before it reads a board, so it
+    stops on the same check: on 2026-12-13 and 12-14 a fixture with a hard-coded date
+    had aged out, the push self-test had been red since 12-13 11:55Z, and two nights
+    had no refresh, no snapshot and no digest before anyone knew.
+
+    A run still going or cancelled by a newer push is no answer and is passed over; a
+    failed question is soft and says "could not ask GitHub" (watchdog.yml keeps an open
+    issue open on those words); off Actions it asks nothing."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    day = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    asked: list = []
+
+    def run(hours_ago, status, conclusion, sha):
+        return {"created_at": (day - dt.timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z"),
+                "status": status, "conclusion": conclusion, "head_sha": sha * 40,
+                "html_url": f"https://github.invalid/o/r/actions/runs/{sha}"}
+
+    def gh(runs):
+        def fetch(path):
+            asked.append(path)
+            return {"workflow_runs": runs}
+        return fetch
+    red = run(9, "completed", "failure", "a")
+    green = run(9, "completed", "success", "b")
+    going, cut = run(1, "in_progress", None, "c"), run(2, "completed", "cancelled", "d")
+    for name, runs, want in (
+            ("a failure under a run still going and one a newer push cancelled", [cut, red, going], [True]),
+            ("a pass under a run still going and one cancelled", [going, cut, green], []),
+            ("a failure newer than a pass", [run(30, "completed", "success", "e"), red], [True]),
+            ("a pass newer than a failure", [run(30, "completed", "failure", "e"), green], []),
+            ("a run that timed out", [run(3, "completed", "timed_out", "f")], [True]),
+            ("nothing but cancelled runs", [cut, run(3, "completed", "cancelled", "g")], [False])):
+        got = watchdog.selftest_faults(env=env, fetch=gh(runs))
+        if [h for _, _, h in got] != want:
+            errors += fail(f"the watchdog on {name}: {got}, wanted hard flags {want}")
+    said = watchdog.selftest_faults(env=env, fetch=gh([cut, red, going]))
+    if said and ("aaaaaaa" not in said[0][0] or "actions/runs/a" not in said[0][1]):
+        errors += fail(f"the red self-test fault does not name the commit and the run to read: {said}")
+    if not asked or "/repos/o/r/actions/workflows/selftest.yml/runs" not in asked[0] or "branch=main" not in asked[0]:
+        errors += fail(f"the watchdog asked {asked[:1]}, not for selftest.yml's runs on main")
+
+    def down(path):
+        raise OSError("HTTP Error 403: Forbidden")
+    soft = watchdog.selftest_faults(env=env, fetch=down)
+    if [h for _, _, h in soft] != [False] or "could not ask GitHub" not in soft[0][0]:
+        errors += fail(f"a question GitHub refused is {soft}: a soft 'could not ask GitHub', so an open "
+                       f"issue stays open and no new one is opened on a guess")
+    if watchdog.selftest_faults(env={}, fetch=down):
+        errors += fail("off Actions (no token) the watchdog still asked GitHub about the self-test")
+    if not (ROOT / ".github" / "workflows" / watchdog.SELFTEST_WORKFLOW).exists():
+        errors += fail(f"{watchdog.SELFTEST_WORKFLOW} is not a workflow in this repo: the watchdog asks about nothing")
+    wf = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text()
+    perms = re.search(r"\npermissions:\n((?:  .*\n|\s*#.*\n)+)", wf)
+    if not perms or not re.search(r"^  actions:\s*read\s*$", perms.group(1), re.M):
+        errors += fail("watchdog.yml does not grant `actions: read`: the question about the self-test's "
+                       "runs is refused and the fault can never be raised")
+    body = "\n".join(ln.split("#")[0] for ln in inspect.getsource(watchdog.check).splitlines())
+    if "selftest_faults()" not in body:
+        errors += fail("watchdog.check() no longer asks whether the self-test is green on main")
+    return errors
+
+
+def check_watchdog_sees_a_board_behind_mains_data() -> int:
+    """The watchdog says when main's data has been ahead of the board for over a crawl cycle.
+
+    data/board.json is drawn by the nightly crawl and by a redraw (the role review, the
+    conference scrub, the desk's publish). A data commit made between them is not on the
+    board, or the site, until one of those runs. On 2026-12-24 at 08:00Z the live site was
+    the board redrawn 12-23 20:36Z with ten input commits after it: 26 companies merged
+    away or removed still showed, 98 hand captures taken down still listed, and nothing
+    checked. The exact question (`quick_rebuild.py --check`) cannot be asked by this job
+    (it installs nothing) and is red by design after every news sweep, so the watchdog
+    asks GitHub for dates: a commit to a file people edit, after the board's last commit,
+    still undrawn DRAWN_GRACE later. Inside the grace it is the ordinary wait for tonight's
+    crawl and says nothing.
+
+    THE GRACE IS PINNED IN HOURS (blind review, 2026-12-24). Every fixture below is
+    measured from the constant, so the constant set to 300 hours passed them all and
+    the fault would never have spoken. A data commit 31 hours undrawn is a fault and one
+    29 hours undrawn is not, whatever the constant says. And it is a floor: replayed
+    over main for 25 November to 24 December it fired on no day, so the half day
+    between a hand commit and the next redraw has a row in the open-problems register,
+    which this check holds open until something guards it."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    grace = watchdog.DRAWN_GRACE.total_seconds() / 3600
+
+    def commit(hours_ago, sha="x"):
+        at = (now - dt.timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z")
+        return {"sha": sha, "commit": {"committer": {"date": at}}}
+
+    def gh(history):
+        def fetch(path):
+            for name, commits in history.items():
+                if f"path={name}&" in path + "&" or path.endswith(f"path={name}"):
+                    return commits
+            return []
+        return fetch
+    for name, history, want in (
+            ("a company file edited after the last board and still undrawn past the grace",
+             {"data/board.json": [commit(grace + 10)], "data/companies.json": [commit(grace + 5), commit(grace + 50)]}, [True]),
+            ("an edit still inside the grace (tonight's crawl draws it)",
+             {"data/board.json": [commit(grace - 10)], "data/companies.json": [commit(grace - 12)]}, []),
+            ("an old edit a later board has drawn",
+             {"data/board.json": [commit(2)], "data/manual.json": [commit(grace + 9)]}, []),
+            ("the crawl's own commit, which carries companies.json and the board together",
+             {"data/board.json": [commit(grace + 4)], "data/companies.json": [commit(grace + 4)]}, []),
+            ("posting pages drawn after the edit, by a redraw that left board.json's commit older",
+             {"data/board.json": [commit(grace + 20)], "data/detail": [commit(grace + 1)],
+              "data/conferences.json": [commit(grace + 6)]}, []),
+            ("a hand capture taken down and never redrawn",
+             {"data/board.json": [commit(grace + 30)], "data/detail": [commit(grace + 40)],
+              "data/manual.json": [commit(grace + 3), commit(grace + 2)]}, [True])):
+        got = watchdog.undrawn_faults(env=env, fetch=gh(history), now=now)
+        if [h for _, _, h in got] != want:
+            errors += fail(f"the watchdog on {name}: {got}, wanted hard flags {want}")
+    # in hours, not in terms of the constant: one crawl cycle and its lateness
+    for hours, want in ((31, [True]), (29, [])):
+        got = watchdog.undrawn_faults(env=env, now=now, fetch=gh(
+            {"data/board.json": [commit(hours + 6)], "data/companies.json": [commit(hours)]}))
+        if [h for _, _, h in got] != want:
+            errors += fail(f"a data commit {hours} hours old that no board has drawn gives {got}, wanted "
+                           f"hard flags {want}: the grace is one crawl cycle (30 hours; the nightly "
+                           f"committed between 12:29Z and 02:56Z from 9 to 23 December), and a longer "
+                           f"one never speaks")
+    if watchdog.DRAWN_GRACE != dt.timedelta(hours=30):
+        errors += fail(f"watchdog.DRAWN_GRACE is {watchdog.DRAWN_GRACE}, not 30 hours: change it only with "
+                       f"a replay over main's history that says why (it fired on no day in 30 at 30 hours)")
+    # the gap this fault does not cover stays on the owner's desk until something does
+    register = json.loads((DATA / "open_problems.json").read_text())
+    row = next((r for r in register if r.get("id") == "co-hand-data-commit-not-on-site-until-next-redraw"), None)
+    if row is None:
+        errors += fail("the open-problems register has no row for the hours between a hand data commit "
+                       "and the next redraw (co-hand-data-commit-not-on-site-until-next-redraw): the "
+                       "watchdog's fault does not cover them and nothing else does")
+    elif row.get("status") == "open" and not all(w in row.get("next", "") for w in ("(1)", "(2)", "(3)")):
+        errors += fail("the register row for the unguarded half day no longer names the three ways to "
+                       "close it")
+    comment = inspect.getsource(watchdog)
+    comment = comment[comment.find("# THE BOARD IS BEHIND MAIN'S DATA"):comment.find("def undrawn_faults(")]
+    if "NEVER FIRED ON REPLAY" not in comment or "co-hand-data-commit-not-on-site-until-next-redraw" not in comment:
+        errors += fail("watchdog.py no longer says that the board-behind-main fault has never fired on "
+                       "replay, or where the gap it leaves is filed: a floor that reads as a guard")
+    said = watchdog.undrawn_faults(env=env, now=now, fetch=gh(
+        {"data/board.json": [commit(grace + 10)], "data/companies.json": [commit(grace + 5)],
+         "data/manual.json": [commit(grace + 7), commit(grace + 6)], "data/claims.json": [commit(1)]}))
+    text = " ".join(said[0][:2]) if said else ""
+    if f"{grace + 7:.0f} hours" not in text or "data/companies.json (1 commit)" not in text \
+            or "data/manual.json (2 commits)" not in text or "data/claims.json" in text \
+            or "quick_rebuild.py --write" not in text:
+        errors += fail(f"the fault does not say how long, which files (only those past the grace) and the "
+                       f"command that draws them: {text!r}")
+
+    def down(path):
+        raise OSError("HTTP Error 502: Bad Gateway")
+    soft = watchdog.undrawn_faults(env=env, fetch=down, now=now)
+    if [h for _, _, h in soft] != [False] or "could not ask GitHub" not in soft[0][0]:
+        errors += fail(f"a question GitHub did not answer is {soft}, not a soft 'could not ask GitHub'")
+    none = watchdog.undrawn_faults(env=env, fetch=gh({}), now=now)
+    if [h for _, _, h in none] != [False] or "could not ask GitHub" not in none[0][0]:
+        errors += fail(f"no commit to the board coming back is {none}, not a soft 'could not ask GitHub'")
+    if watchdog.undrawn_faults(env={}, fetch=down, now=now):
+        errors += fail("off Actions (no token) the watchdog still asked GitHub about the board")
+    missing = [p for p in watchdog.DRAWN_INPUTS + ("data/board.json",) if not (ROOT / p).exists()]
+    if missing:
+        errors += fail(f"the watchdog watches {missing}, which this repo does not have")
+    import quick_rebuild as _qr
+    unread = [p for p in watchdog.DRAWN_INPUTS
+              if p != "data/companies.json" and p.split("/", 1)[1] not in _qr.HASHED]
+    if unread:
+        errors += fail(f"the watchdog calls {unread} an input of the board, and quick_rebuild.HASHED "
+                       f"does not read it: a commit there would be called undrawn forever")
+    body = "\n".join(ln.split("#")[0] for ln in inspect.getsource(watchdog.check).splitlines())
+    if "undrawn_faults()" not in body:
+        errors += fail("watchdog.check() no longer asks whether the board is behind main's data")
+    return errors
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -69775,6 +70553,106 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
 
 
 
+def check_the_gate_sees_a_failed_read_under_a_stored_role() -> int:
+    """A read that fails at a company with one role on file is still a board that
+    would not read, and the publish gate must count what went with it.
+
+    On 2026-12-22 Gainwell's read failed, one stored role was shown in place of 323
+    postings (322 ids gone), and the gate printed "sanity gate: 2995 postings against
+    3293 on 2026-12-20, within limits": build_board clears `unreadable` where a stored
+    role stands in, and the gate's lost-to-unread-boards leg counted marked boards only.
+    230 postings under the company's best of the week were gone against a limit of 165
+    (5% of 3,293). About a tenth of the board was published missing with nothing marked.
+
+    build_board now keeps the wire error of such a read as `read_failed` and the leg
+    counts it. Both directions: a company that shows stored roles because its board
+    ANSWERED empty did not fail, and one failed read under the line is not a cliff.
+    """
+    import build_board as bb
+    import build_site
+    import shutil
+    import tempfile
+    errors = 0
+    # the builder: only a read that failed AND was covered by a stored role
+    if bb.read_failed("HTTP 503 for https://jobs.invalid/api", True) != "HTTP 503 for https://jobs.invalid/api":
+        errors += fail("build_board.read_failed drops the wire error of a read that failed "
+                       "under a stored role, so the site gate cannot see it")
+    if bb.read_failed(None, True) is not None or bb.read_failed("HTTP 503", False) is not None:
+        errors += fail("build_board.read_failed marks a board that answered (empty, with a role "
+                       "on file) or one already marked unreadable: only a failed read a stored "
+                       "role covers is this mark")
+    if "read_failed" not in bb.CRAWL_FIELDS:
+        errors += fail("read_failed is not one of build_board.CRAWL_FIELDS, so the role review's "
+                       "redraw drops the mark hours after the crawl wrote it and the next gate "
+                       "run (digest.yml) reads a board with no failed read on it")
+    c = {"id": "zz-stored", "name": "Stored Role Co", "website": "https://stored.invalid",
+         "sector": "General Gov", "category": "HR & Workforce"}
+    crawl = dict(bb.NO_CRAWL, roles_from_storage=True, read_failed="HTTP 503 for https://jobs.invalid/api")
+    o = bb.org_record(c, [c], bb.run_context([c], None), crawl)
+    if o.get("read_failed") != crawl["read_failed"] or o.get("unreadable"):
+        errors += fail(f"org_record does not carry read_failed beside roles_from_storage "
+                       f"(read_failed {o.get('read_failed')!r}, unreadable {o.get('unreadable')!r})")
+    if "read_failed" in bb.org_record(c, [c], bb.run_context([c], None), dict(bb.NO_CRAWL)):
+        errors += fail("org_record writes a read_failed key on a company whose read did not fail: "
+                       "a key only where there is one, or every organization grows a null")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if "failed_read = read_failed(fetch_err, from_storage) or page_went_dark(" not in src \
+            or '"read_failed": failed_read,' not in src:
+        errors += fail("build_board.main() no longer hands org_record the wire answer "
+                       "(fetch_err, taken before the stored-role promotion clears err) as read_failed")
+    pub = build_site.sanitize({"organizations": [dict(o)], "postings": []})[0]
+    if "read_failed" in pub["organizations"][0]:
+        errors += fail("the public board carries read_failed: it names the endpoint we asked, "
+                       "which sanitize() strips from `unreadable` for the same reason")
+
+    # the gate, on a week of its own: 3,000 postings a night, 300 of them one company's
+    real = build_site.ROOT
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    (tmp / "data" / "history").mkdir(parents=True)
+    build_site.ROOT = tmp
+    try:
+        ids = [f"zz-big::role {i}::{i:08x}" for i in range(300)] + \
+              [f"zz-co{i % 90}::role {i}::{i:08x}" for i in range(2700)]
+        day = dt.date.today()
+        for back in range(8, 0, -1):
+            d = (day - dt.timedelta(days=back)).isoformat()
+            (tmp / "data" / "history" / f"{d}.json").write_text(json.dumps(
+                {"date": d, "ids": ids, "hiring": 91}))
+        # tonight's own snapshot: the gate compares against the nights before it
+        (tmp / "data" / "history" / f"{day.isoformat()}.json").write_text(json.dumps(
+            {"date": day.isoformat(), "ids": ids[299:], "hiring": 91}))
+        rest = [{"company_id": f"zz-co{i % 90}"} for i in range(2700)]
+        others = [{"id": f"zz-co{i}", "open_roles": 30} for i in range(90)]
+
+        def board(big: dict, shown: int = 1) -> dict:
+            return {"postings": [{"company_id": "zz-big"}] * shown + rest,
+                    "organizations": [dict({"id": "zz-big", "open_roles": shown}, **big)] + others}
+
+        said = build_site.sanity_check(board({"roles_from_storage": True,
+                                              "read_failed": "HTTP 503 for https://jobs.invalid/api"}))
+        if not any("would not read" in s for s in said):
+            errors += fail(f"the publish gate does not see a failed read at a company that shows a "
+                           f"stored role: 300 postings became 1, a tenth of a 3,000-posting board, "
+                           f"and it said {said or 'nothing'}. Gainwell lost 322 that way on "
+                           f"2026-12-22 and the gate printed 'within limits'")
+        said = build_site.sanity_check(board({"unreadable": "HTTP 503"}, shown=0))
+        if not any("would not read" in s for s in said):
+            errors += fail(f"the publish gate no longer counts a board marked unreadable: {said}")
+        # a board that ANSWERED and emptied, with a role on file, did not fail to read
+        said = build_site.sanity_check(board({"roles_from_storage": True}))
+        if any("would not read" in s for s in said):
+            errors += fail(f"the publish gate calls a board that answered an unread one: a company "
+                           f"that closed its roles, with one still on file, refused the night: {said}")
+        # and one failed read under the line is not a cliff
+        said = build_site.sanity_check(board({"roles_from_storage": True, "read_failed": "HTTP 503"},
+                                             shown=200))
+        if any("would not read" in s for s in said):
+            errors += fail(f"the publish gate refuses a night for 100 postings of 3,000 lost to one "
+                           f"failed read (the line is {build_site.MAX_UNREADABLE_LOSS:.0%}): {said}")
+    finally:
+        build_site.ROOT = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
 def check_a_transport_failure_gets_a_second_chance() -> int:
     """A socket that dropped is not a company with no jobs.
 
@@ -69793,10 +70671,16 @@ def check_a_transport_failure_gets_a_second_chance() -> int:
     and must not fire on everything.
     """
     src = (ROOT / "scripts" / "build_board.py").read_text()
-    i = src.find("def read_board(")
-    if i < 0:
+    # THE FUNCTION'S OWN SOURCE, whatever its length. This read 2,600 characters
+    # from "def read_board(", and a comment added above the retry (2026-12-24)
+    # pushed the retry past that mark: the check then failed on code that was
+    # whole, and would have passed on a neighbour's "transient" had one followed.
+    import ast as _ast
+    node = next((n for n in _ast.walk(_ast.parse(src))
+                 if isinstance(n, _ast.FunctionDef) and n.name == "read_board"), None)
+    if node is None:
         return fail("build_board.py: read_board is gone")
-    raw = src[i:i + 2600]
+    raw = _ast.get_source_segment(src, node)
     # Comments are stripped first. The comment explaining the retry contains
     # the words "retry" and "network error", so deleting the CODE left this
     # check reading its own explanation and passing. Second time today that
@@ -69825,6 +70709,267 @@ def check_a_transport_failure_gets_a_second_chance() -> int:
 
 
 
+def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
+    """One empty answer from a board that listed postings last night is not a zero yet,
+    and one 5xx on a vendor's robots.txt is not a night without its boards.
+
+    Branching Minds' Workable board answered an empty list on 2026-12-23 with its Account
+    Executive role open every night from 11-21 and again on 12-24: the board published
+    "Yes -> None found" with no could-not-read note, because the vendor answered 200.
+    And www.comeet.co's robots.txt answered one 504 on 12-23, which robots.py holds for
+    an hour, so seven companies' boards were out for the whole forty-minute pass (twelve
+    on 12-12).
+
+    A CAREERS PAGE IS NOT CURED BY ASKING AGAIN (blind review, 2026-12-24): MSAB's three
+    nights were ERRORS ("page too small - likely JS-rendered"), which are never asked
+    twice, and Optibus's empty page answers the same minutes later. Eleven times on the
+    boards of 12-16 to 12-23 a careers page went from listed postings to none (40
+    postings; VirTra's nine behind an HTTP 403 from 12-21) with no failed read on record.
+    build_board.page_went_dark keeps that night as a read that failed (`read_failed`,
+    which the site gate and unreadable_since read), and the nights after while the read
+    still errors; never for a page that never listed, or one something else stands in for.
+
+    build_board.second_asks asks both kinds once more at the end of the fetch pass,
+    through read_board (the same host gates, robots.txt asked as ever): the zero is
+    published only if the second answer is empty too, an error on the second ask stays
+    an error, and a robots.txt 5xx is forgotten once (robots.ask_again) while the file
+    as read (a Disallow, a 4xx) never is. Driven here with a fake reader: no board is
+    asked.
+
+    THE HOST IS READ OUT OF THE REFUSAL, SO THE REFUSAL IS KEPT WHOLE (blind review,
+    2026-12-24). read_board cut every error to 60 characters (52 behind "twice: ") and
+    the sentence is 32 plus the host, so a host over 28 characters (35 of the 1,555
+    boards on file) was never asked again and no line said so; the first fixture's host
+    was 18. read_board itself is run here on a 40-character host, plain and behind
+    "twice: "."""
+    import build_board as bb
+    errors = 0
+
+    def co(cid, kind="workable"):
+        return {"id": cid, "name": cid.upper(), "ats": {"type": kind, "ref": cid}}
+    wall = "robots.txt on www.comeet.invalid answered HTTP 504; kept out until"
+    first = {
+        "came-back": (co("came-back"), [], None, True, False),          # empty, listed last night
+        "really-empty": (co("really-empty"), [], None, True, False),    # empty twice
+        "then-failed": (co("then-failed"), [], None, True, False),      # empty, then an error
+        "never-listed": (co("never-listed"), [], None, True, False),    # empty, nothing last night
+        "hand-only": (co("hand-only"), [], None, True, False),          # only a capture last night
+        "stored": (co("stored"), [], None, True, False),                # a stored role stood in
+        "follower": (co("follower"), [], None, True, False),            # files under another's board
+        "walled-a": (co("walled-a", "comeet"), [], wall, True, False),
+        "walled-b": (co("walled-b", "comeet"), [], wall, True, False),
+        "refused": (co("refused"), [], "robots.txt asks crawlers not to read jobs.invalid", True, False),
+        "gone": (co("gone"), [], "HTTP 404 for https://jobs.invalid/gone", True, False),
+        "fine": (co("fine"), [{"title": "Account Executive"}], None, True, False),
+        # a careers page that listed postings last night and ERRORS tonight (MSAB)
+        "page-small": (co("page-small", "html"), [], "page too small - likely JS-rendered", True, True),
+        "no-board": ({"id": "no-board", "name": "NO-BOARD", "ats": {"type": "unknown", "ref": None}},
+                     [], None, True, False),
+    }
+    second = {
+        "came-back": ([{"title": "Account Executive"}], None),
+        "really-empty": ([], None),
+        "then-failed": ([], "twice: network error: timed out"),
+        "walled-a": ([{"title": "Sales Engineer"}], None),
+        "walled-b": ([], wall),
+    }
+    prev = {"postings": [{"company_id": i, "source": "ats"} for i in
+                         ("came-back", "really-empty", "then-failed", "stored", "follower", "fine", "no-board",
+                          "page-small", "page-small")]
+            + [{"company_id": "hand-only", "source": "manual"},
+               {"company_id": "never-listed", "source": "ats", "read_by": "page-reader"}],
+            "organizations": [{"id": "stored", "roles_from_storage": True}, {"id": "came-back"}]}
+    had = bb.listed_last_night(prev)
+    if set(had) != {"came-back", "really-empty", "then-failed", "follower", "fine", "no-board", "page-small"}:
+        errors += fail(f"listed_last_night counts a hand capture, a page-reader row or a stored role as "
+                       f"a board that listed postings (those answer empty every night): {sorted(had)}")
+    if had.get("page-small") != 2 or had.get("fine") != 1:
+        errors += fail(f"listed_last_night does not count each board's postings: {had}")
+    asked, forgot = [], []
+
+    def ask(c):
+        asked.append(c["id"])
+        jobs, err = second.get(c["id"], ([], None))
+        return c, jobs, err, True, False
+    fetched = list(first.values())
+    got = bb.second_asks(fetched, had, {"follower": "came-back"}, ask, forget=forgot.append)
+    after = {r[0]["id"]: r for r in fetched}
+    if sorted(asked) != ["came-back", "really-empty", "then-failed", "walled-a", "walled-b"]:
+        errors += fail(f"the second ask went to {sorted(asked)}: once each to a board that listed postings "
+                       f"last night and answered empty, and to a board a robots.txt 5xx kept out; never "
+                       f"to a 404, a Disallow, a follower, a board that read, or twice to anyone")
+    if not after["came-back"][1] or after["came-back"][2]:
+        errors += fail("a board that answered empty and then listed its role is still published as a zero: "
+                       "Branching Minds' Account Executive was off the board for a night that way")
+    if after["really-empty"][1] or after["really-empty"][2]:
+        errors += fail(f"a board empty on both asks is not published as empty: {after['really-empty'][1:3]}")
+    if after["then-failed"][2] != "twice: network error: timed out":
+        errors += fail(f"an empty answer whose second ask FAILED is published as a zero "
+                       f"({after['then-failed'][1:3]}): asked twice and not confirmed is could-not-read")
+    if not after["walled-a"][1] or after["walled-a"][2] or after["walled-b"][2] != wall:
+        errors += fail(f"a board behind a robots.txt 5xx was not read on the second ask, or one whose "
+                       f"robots.txt still answers 5xx lost its refusal: {after['walled-a'][1:3]}, "
+                       f"{after['walled-b'][1:3]}")
+    if forgot != ["www.comeet.invalid"]:
+        errors += fail(f"the robots.txt answers forgotten were {forgot}: the one host that answered 5xx, "
+                       f"once, and never a host that said Disallow")
+    for cid in ("refused", "gone", "fine", "never-listed", "hand-only", "stored", "follower", "no-board",
+                "page-small"):
+        if after[cid] is not first[cid]:
+            errors += fail(f"the second ask changed {cid!r}, which it must not ask")
+    want = {"empties": 3, "answered": ["CAME-BACK"], "failed": ["THEN-FAILED"], "still_empty": ["REALLY-EMPTY"],
+            "hosts": ["www.comeet.invalid"], "walled": 2, "walled_read": ["WALLED-A"]}
+    if got != want:
+        errors += fail(f"second_asks reports {got}, not {want}")
+    said = "\n".join(bb.second_ask_lines(got))
+    for needle in ("3 board(s) that listed postings last night", "1 listed postings the second time",
+                   "1 failed", "1 still empty", "CAME-BACK", "2 board(s) were kept out by a robots.txt",
+                   "1 read"):
+        if needle not in said:
+            errors += fail(f"the run summary does not say {needle!r} about the second asks: {said!r}")
+    if bb.second_ask_lines(bb.second_asks([first["fine"]], had, {}, ask, forget=forgot.append)):
+        errors += fail("the run summary speaks of second asks on a night with none")
+
+    # ---- the refusal as read_board itself keeps it, for a host of forty characters ----
+    import ast as _ast
+    node = next((n for n in _ast.walk(_ast.parse((ROOT / "scripts" / "build_board.py").read_text()))
+                 if isinstance(n, _ast.FunctionDef) and n.name == "read_board"), None)
+    if node is None:
+        return errors + fail("build_board.py has no read_board to run")
+    long_host = "careers.a-company-with-a-long-name.invalid"
+    if len(long_host) < 40:
+        return errors + fail("the fixture is wrong: its host must be at least 40 characters")
+    said_5xx = f"robots.txt on {long_host} answered HTTP 504; kept out until it answers"
+    script: dict = {}          # company id -> the answers its reads get, in order
+
+    def fetch(spec):
+        answer = script[spec["ref"]].pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer
+    stand_in = type("Ats", (), {"fetch": staticmethod(fetch), "fetch_html_titles": staticmethod(fetch),
+                                "RateLimited": ats.RateLimited})
+    space = {"ats": stand_in, "time": type("NoWait", (), {"sleep": staticmethod(lambda s_: None)})}
+    exec(compile(_ast.Module(body=[node], type_ignores=[]), "build_board.py", "exec"), space)
+    read_board = space["read_board"]
+    script.update({
+        # a 5xx on the first ask; the board reads on the second
+        "long-plain": [ats.RobotsRefused(said_5xx, "server"), [{"title": "Account Executive"}]],
+        # the network first, then the 5xx: kept behind "twice: "; still 5xx on the second ask
+        "long-twice": [ats.AtsError("network error: connection reset"), ats.RobotsRefused(said_5xx, "server"),
+                       ats.RobotsRefused(said_5xx, "server")],
+        # a Disallow and a 404 on hosts as long: answers, kept short, never asked again
+        "long-refused": [ats.RobotsRefused(f"robots.txt asks crawlers not to read {long_host} at all, ever")],
+        "long-gone": [ats.AtsError(f"HTTP 404 for https://{long_host}/api/v1/postings/long-gone?all=1")],
+    })
+    night = [read_board(co(cid, "comeet")) for cid in ("long-plain", "long-twice", "long-refused", "long-gone")]
+    errs = {r[0]["id"]: r[2] for r in night}
+    if errs["long-plain"] != said_5xx or errs["long-twice"] != "twice: " + said_5xx:
+        errors += fail(f"read_board cuts a robots.txt 5xx short ({errs['long-plain']!r}, "
+                       f"{errs['long-twice']!r}): the host second_asks reads out of it is gone past 28 "
+                       f"characters, and that host's boards are never asked again")
+    if len(errs["long-refused"]) > 60 or len(errs["long-gone"]) > 60:
+        errors += fail(f"read_board keeps more than 60 characters of an error that is not a robots.txt "
+                       f"5xx: {errs['long-refused']!r}, {errs['long-gone']!r}")
+    forgot_long: list = []
+    got_long = bb.second_asks(night, set(), {}, read_board, forget=forgot_long.append)
+    after_long = {r[0]["id"]: r for r in night}
+    if forgot_long != [long_host] or got_long["walled"] != 2 or got_long["walled_read"] != ["LONG-PLAIN"] \
+            or not after_long["long-plain"][1] or after_long["long-plain"][2] \
+            or after_long["long-twice"][2] != said_5xx or script["long-plain"] or script["long-twice"]:
+        errors += fail(f"boards kept out by a 5xx on a {len(long_host)}-character host's robots.txt were not "
+                       f"asked once more (forgot {forgot_long}, {got_long}): www.comeet.co (13 characters) "
+                       f"was, a careers.<company>.com or <tenant>.wd5.myworkdayjobs.com host was skipped")
+    if long_host not in "\n".join(bb.second_ask_lines(got_long)):
+        errors += fail("the run summary does not name the long host whose robots.txt answered 5xx")
+
+    # ---- a careers page that listed postings last night and reads nothing tonight -------
+    page = co("page-small", "html")
+    night = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    small = "page too small - likely JS-rendered"
+    cases = [
+        ("a page that listed 2 postings last night and errors tonight (MSAB)",
+         (page, small, False, 2, {"enumerable": True}, night), small),
+        ("a page that listed 2 and read empty on both asks (Optibus)",
+         (page, None, False, 2, {"enumerable": True}, night), f"listed 2 posting(s) on {night}, none tonight"),
+        ("a page the render pre-pass, the page reader or a stored role stands in for",
+         (page, small, True, 2, {"enumerable": True}, night), None),
+        ("a page that never listed anything and errors (the page-only pile)",
+         (page, small, False, 0, {"enumerable": False}, night), None),
+        ("a page new to the board that errors", (page, small, False, 0, None, night), None),
+        ("a page still erroring the night after it went dark (VirTra's 403)",
+         (page, "HTTP 403 for https://page.invalid/careers", False, 0,
+          {"enumerable": False, "read_failed": "HTTP 403 for https://page.invalid/careers"}, night),
+         "HTTP 403 for https://page.invalid/careers"),
+        ("a page that answers again and lists nothing we can read, the night after",
+         (page, None, False, 0, {"enumerable": False, "read_failed": small}, night), None),
+        ("a board's feed that errors (it is marked unreadable, not this)",
+         (co("feed", "greenhouse"), "HTTP 502 for https://api.invalid/feed", False, 3, {}, night), None),
+    ]
+    for label, args, want_mark in cases:
+        mark = bb.page_went_dark(*args)
+        if mark != want_mark:
+            errors += fail(f"page_went_dark for {label}: {mark!r}, not {want_mark!r}")
+    long_err = "HTTP 403 for https://page.invalid/careers/openings/all-departments/all-locations"
+    if len(bb.page_went_dark(page, long_err, False, 1, None, night) or "") > 60:
+        errors += fail("page_went_dark keeps more than 60 characters of a wire error")
+    # the organization carries it with no stored role and no `unreadable`, and the
+    # site gate's lost-to-unread-boards leg and the first failing night both read it
+    c_page = {"id": "zz-page", "name": "Page Co", "website": "https://page.invalid", "sector": "General Gov",
+              "category": "HR & Workforce", "ats": {"type": "html", "ref": "https://page.invalid/careers"}}
+    o = bb.org_record(c_page, [c_page], bb.run_context([c_page], None),
+                      dict(bb.NO_CRAWL, enumerable=False, read_failed=small, unreadable_since=night))
+    if o.get("read_failed") != small or o.get("unreadable") or o.get("unreadable_since") != night \
+            or o.get("roles_from_storage"):
+        errors += fail(f"org_record does not carry a careers page's failed read and its first night: "
+                       f"{ {k: o.get(k) for k in ('read_failed', 'unreadable', 'unreadable_since')} }")
+    if bb.unreadable_since(small, {"enumerable": True}, night, dt.date.today().isoformat()) \
+            != dt.date.today().isoformat():
+        errors += fail("a careers page that went dark tonight is not dated tonight")
+    import build_site
+    if build_site.rescope_absorbs({"organizations": [dict(o, ats="html")]}) == []:
+        errors += fail("a careers page kept as a read that failed is not among the boards a rescope "
+                       "lists as unread")
+
+    # the crawl does it, at the end of its fetch pass and through read_board
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    call = src.find("second_asks(fetched, had, owns, read_board, each=ex.map)")
+    if call < 0 or "had = listed_last_night(prev_board)" not in src[:call] \
+            or not (src.find("ex.map(read_board, companies)") < call < src.find("render_started = ")):
+        errors += fail("build_board.main() no longer asks again at the end of the fetch pass "
+                       "(had = listed_last_night(prev_board); second_asks(fetched, had, owns, read_board, "
+                       "...) after the pass, before the render pre-pass)")
+    mark_at = src.find("failed_read = read_failed(fetch_err, from_storage) or page_went_dark(")
+    if mark_at < 0 or "c, fetch_err, bool(jobs) or bool(page_read) or shared, had.get(c[\"id\"], 0)," \
+            not in src[mark_at:mark_at + 300] \
+            or "prev_orgs.get(c[\"id\"]), prev_night)" not in src[mark_at:mark_at + 300] \
+            or '"read_failed": failed_read,' not in src[mark_at:] \
+            or "pages_dark.append(" not in src[mark_at:mark_at + 500] \
+            or "for nm in sorted(pages_dark)" not in src[mark_at:]:
+        errors += fail("build_board.main() no longer keeps a careers page that listed postings last night "
+                       "and reads nothing tonight as a read that failed (page_went_dark, from the wire "
+                       "error, what stands in, last night's count and last night's record), or no longer "
+                       "names those pages in the run summary")
+
+    # robots.ask_again forgets a 5xx and nothing else
+    keep = dict(robots._CACHE)
+    try:
+        robots._CACHE.clear()
+        far = time.monotonic() + 3600
+        robots._CACHE["https://five.invalid"] = (far, robots._Answer(None, "server", "HTTP 504", None, 3600))
+        robots._CACHE["https://rules.invalid"] = (far, robots._Answer([(False, "/")]))
+        if not robots.ask_again("FIVE.invalid") or "https://five.invalid" in robots._CACHE:
+            errors += fail("robots.ask_again did not forget a host's 5xx answer, so the second ask at the "
+                           "end of the pass gets the cached refusal without a request (held for an hour)")
+        if robots.ask_again("rules.invalid") or "https://rules.invalid" not in robots._CACHE:
+            errors += fail("robots.ask_again forgot a robots.txt that was READ (a Disallow is an answer, "
+                           "not an outage)")
+        if robots.ask_again("never-asked.invalid"):
+            errors += fail("robots.ask_again says it forgot an answer for a host never asked")
+    finally:
+        robots._CACHE.clear()
+        robots._CACHE.update(keep)
+    return errors
 def check_workday_is_read_from_the_owners_mac() -> int:
     """The crawl takes Workday from the Mac's snapshot, and the snapshot hides nothing.
 
@@ -70004,6 +71149,73 @@ def check_workday_is_read_from_the_owners_mac() -> int:
     return errors
 
 
+def check_the_workday_log_names_what_workday_answered() -> int:
+    """When the Mac's Workday read is refused, its log says what each board answered,
+    and the watchdog's issue no longer says to wake a Mac that is awake.
+
+    Six runs of the Mac's job from 2026-12-20 23:56 to 12-23 07:37 read 10 to 20 of 61
+    boards. Every other board kept its last rows with no error text, so each run logged
+    errors 0 and "most boards were not read tonight (offline? Workday refusing or
+    down?)". The answer was a 429 on every kept board, begun the night request signing
+    reached the Mac (its job runs main's newest ats.py). The watchdog had opened its
+    issue on 12-21, a day and a half before the board lost Workday, and it said "Wake
+    the Mac": the wrong remedy, with a log that named no cause.
+
+    workday_snapshot.build hands back what each kept board answered (for the log only:
+    the snapshot and the counts are as they were), the log prints it per board and by
+    kind, and watchdog.workday_snapshot_faults names both causes and the log."""
+    import workday_snapshot as ws
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    stale, fresh = "2026-11-15T07:00:00+00:00", "2026-11-17T07:00:00+00:00"
+    refs = {f"t{i}|wd1|S": [f"t{i}", "wd1", "S"] for i in range(5)}
+    old = {"boards": {k: {"read_at": stale, "rows": [{"title": "Account Executive"}]} for k in refs}}
+
+    def refused(block):
+        t = block["ref"][0]
+        if t == "t4":
+            raise ats.AtsError("HTTP 404 for https://t4.wd1.invalid/wday/cxs/t4/S/jobs")
+        if t == "t3":
+            raise ats.AtsError("network error: HTTPSConnectionPool(host='t3.wd1.invalid', port=443)")
+        raise ats.RateLimited(f"https://{t}.wd1.invalid/wday/cxs/{t}/S/jobs", None)
+    kept: dict = {}
+    snap, counts = ws.build(refs, old, fresh, fetch=refused, kept=kept)
+    plain, plain_counts = ws.build(refs, old, fresh, fetch=refused)
+    if snap != plain or counts != plain_counts or counts != {"read": 0, "kept": 4, "error": 1, "postings": 0}:
+        errors += fail(f"asking build for the kept boards' answers changed the snapshot or the counts: {counts}")
+    if any("429" in json.dumps(b) or "answered" in b for b in snap["boards"].values() if not b.get("error")):
+        errors += fail("a kept board's answer was written into the snapshot: the crawl reads that file")
+    if sorted(kept) != [f"t{i}|wd1|S" for i in range(4)] or "429" not in kept["t0|wd1|S"] \
+            or "network error" not in kept["t3|wd1|S"]:
+        errors += fail(f"build does not hand back what each kept board answered tonight: {kept}")
+    lines = ws.kept_lines(kept, snap)
+    if len(lines) != 4 or "t0|wd1|S" not in lines[0] or "429" not in lines[0] or stale[:16] not in lines[0]:
+        errors += fail(f"the log's line for a kept board does not name the board, the date of the rows it "
+                       f"keeps and what Workday answered: {lines[:1]}")
+    why = ws.why_not_read(kept, snap)
+    if not why.startswith("3 x HTTP 429 rate limited") or "1 x network error" not in why \
+            or "1 x HTTP 404" not in why or "invalid" in why:
+        errors += fail(f"the log's summary of a refused night is {why!r}: each kind of answer with its "
+                       f"count, most common first, and no board's address")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(ws.run).splitlines())
+    if "build(refs, old, now, kept=kept)" not in src or "kept_lines(kept, snap)" not in src \
+            or "why_not_read(kept, snap)" not in src or "offline?" in src:
+        errors += fail("workday_snapshot.run no longer prints what each kept board answered and the "
+                       "summary by kind (it guessed 'offline? Workday refusing or down?' for three days)")
+
+    # the watchdog's fault: both causes and the log, never one remedy
+    now = dt.datetime(2026, 11, 17, 14, 0, tzinfo=dt.timezone.utc)
+    late = watchdog.workday_snapshot_faults(
+        {"generated": stale, "boards": {str(i): {"read_at": stale, "rows": []} for i in range(4)}}, now=now)
+    text = " ".join(late[0][:2]) if late else ""
+    if not late or not late[0][2]:
+        errors += fail(f"a snapshot two days old raised no hard fault: {late}")
+    elif "Wake the Mac" in text or "did not run" not in text or "refused" not in text \
+            or "sledjobs-workday.log" not in text:
+        errors += fail(f"the Workday fault names one remedy, or not both causes and the log. On 2026-12-21 "
+                       f"it said 'Wake the Mac' while the Mac's job was running and being refused: {text!r}")
+    return errors
 def check_workday_is_paced_as_one_service_and_a_429_is_asked_again() -> int:
     """Workday's tenants share one gate, and "slow down" is not "no jobs".
 
@@ -132813,11 +134025,15 @@ def main() -> int:
     errors += check_a_coverage_jump_is_not_a_surge()
     errors += check_a_posting_keeps_the_night_we_first_saw_it()
     errors += check_the_site_says_first_listed_where_it_dates_a_role()
+    errors += check_an_edited_posting_keeps_its_dates_by_its_job_link()
     errors += check_sitemap_offers_the_job_pages()
     errors += check_alerts_page_cannot_be_framed()
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
+    errors += check_watchdog_sees_a_vendor_gone_dark()
+    errors += check_watchdog_sees_a_red_selftest_on_main()
+    errors += check_watchdog_sees_a_board_behind_mains_data()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
@@ -132872,6 +134088,7 @@ def main() -> int:
     errors += check_semantic_map()
     errors += check_publish_gate_legs()
     errors += check_the_gate_takes_a_rescope_as_its_new_baseline()
+    errors += check_a_rescope_names_the_boards_it_takes_as_normal()
     errors += check_the_watchdog_takes_the_rescope_record_too()
     errors += check_calendar_dates_survive_the_round_trip()
     errors += check_acquired_names_still_match_themselves()
@@ -132897,9 +134114,12 @@ def main() -> int:
     errors += check_the_owner_can_argue_with_the_logic()
     errors += check_an_unread_board_is_not_a_zero()
     errors += check_the_gate_sees_an_unreadable_cliff()
+    errors += check_the_gate_sees_a_failed_read_under_a_stored_role()
     errors += check_a_transport_failure_gets_a_second_chance()
+    errors += check_an_empty_answer_is_asked_again_before_it_is_a_zero()
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()
+    errors += check_the_workday_log_names_what_workday_answered()
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
     errors += check_rating_scale()
@@ -133103,6 +134323,7 @@ def main() -> int:
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_a_hand_capture_shows_only_while_a_recent_check_says_open()
+    errors += check_a_recheck_that_writes_ends_by_redrawing_the_board()
     errors += check_capture_fixtures_hold_on_a_later_calendar()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()

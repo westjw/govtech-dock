@@ -2636,6 +2636,21 @@ rulings on those counts:
   will not read) is ignored: the gate compares against the old week and refuses, the safe
   side. It answers one change; a later rescope writes a new record.
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
+  A RESCOPE PRINTS WHAT IT TAKES AS NORMAL (2026-12-24): `--rescope` lists the boards unread on
+  that board by board type (`build_site.rescope_absorbs`) and marks a type with none left
+  reading (a follower of another company's board is not a board: counted as one, all 40
+  Rippling boards unread on 12-19 read "40 of 42", unmarked). The 12-19 rescope, written for Rippling and Gusto, also took in all 12 iCIMS and all
+  7 Jibe boards unnamed. Read the list; file a vendor that is down in the open-problems
+  register before pushing. `check_a_rescope_names_the_boards_it_takes_as_normal`.
+  A FAILED READ UNDER A STORED ROLE COUNTS ON THE UNREAD LEG (2026-12-24). build_board clears
+  `unreadable` where a stored role stands in, so on 2026-12-22 Gainwell's failed read (323
+  postings -> 1 stored role shown, 230 under its best of the week, limit 165) passed as
+  "within limits". The crawl keeps the wire error as `read_failed` on that organization (a
+  key only where there is one, a CRAWL_FIELD a redraw carries, popped by `sanitize`; also
+  kept for a careers page that went dark, `build_board.page_went_dark`)
+  and `sanity_check` counts `unreadable or read_failed`. Not `roles_from_storage` alone: a
+  board that answered empty with a role on file did not fail.
+  `check_the_gate_sees_a_failed_read_under_a_stored_role`.
   THE RECORD IS ANCHORED TO THE SCOPE, NOT ONLY THE DATE (2026-12-08): it carries `scope`
   (`roles.BOARD_SCOPE`), the crawl writes the same name into every snapshot, and only a
   snapshot after `on` with the record's scope counts, so an old-code nightly dated after
@@ -4419,6 +4434,13 @@ careers index, and most of Aladtec's titles had left TCP Software's page. So:
 - **A capture off another company's board** (a parent's company-wide list:
   TCP Software's for Aladtec, Nedap's group vacancies for Nedap Identification
   Systems) stays only where its own page names the brand in the title or ad.
+- **A re-check that writes ends by redrawing the board (2026-12-24).** The
+  12-23 re-check took 98 captures down in manual.json and all 98 were still on
+  the live board the next morning: the board is a drawn file. `manual.py
+  recheck` now ends with `quick_rebuild.py --write` (`manual.redraw_board`,
+  about 20 seconds, no network) when a check took a capture down or saw one
+  open; a failed redraw fails the command; `--no-redraw` leaves it to you and
+  says so. `check_a_recheck_that_writes_ends_by_redrawing_the_board`.
 
 `check_a_hand_capture_shows_only_while_a_recent_check_says_open` pins all of it.
 
@@ -9830,6 +9852,78 @@ fires.
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
   out (`watchdog.deploy_faults`) and whether a role review reached main in the
   last three days (`watchdog.role_review_faults`).
+- **The watchdog also asks whether the self-test is green and the board is not
+  behind main (2026-12-24).** `watchdog.selftest_faults`: the newest FINISHED
+  selftest.yml run on main is red (a cancelled or running one is no answer;
+  watchdog.yml grants `actions: read` for it) - a red run on a bot's push
+  mails nobody and the nightly stops on the same check (two nights lost on
+  12-13/14). `watchdog.undrawn_faults`: a commit to a data file a redraw reads
+  (`DRAWN_INPUTS`), after the board's last commit, still undrawn 30 hours
+  later. It asks GitHub for dates because `quick_rebuild.py --check` cannot run
+  there (the watchdog installs nothing) and is red by design after each news
+  sweep. It is a floor: the half day before the next crawl is not a fault, so
+  A HAND DATA COMMIT STILL ENDS WITH `quick_rebuild.py --write` (on 12-24 the
+  site ran 12 hours behind ten input commits: 26 removed companies and 98
+  taken-down captures still showed). Replayed over main for 25 Nov to 24 Dec
+  the fault fired on no day, so that gap is guarded by this rule alone; the
+  ways to close it are register row
+  `co-hand-data-commit-not-on-site-until-next-redraw`. The 30 hours is pinned
+  by the check (31 is a fault, 29 is not).
+  `check_watchdog_sees_a_red_selftest_on_main`,
+  `check_watchdog_sees_a_board_behind_mains_data`.
+- **A whole vendor going dark is a watchdog fault (2026-12-24).** All 12 iCIMS
+  and all 7 Jibe boards failed every night from 2026-12-18 (186 postings on the
+  12-17 board, none since) and nothing said a vendor was down. The crawl keeps
+  `unreadable_since` on an organization (`build_board.unreadable_since`: the
+  first failing night in a row, carried from last night's board, cleared by a
+  read that works; a CRAWL_FIELD, a key only where there is one, beside
+  `unreadable` or `read_failed`). `watchdog.vendor_outage_faults` counts the
+  board's own marks by board type, never data/hiring_history (refresh.py's
+  earlier read: on 12-23 it showed 7 Comeet boards as normal that the board
+  marked unreadable): 80% of a type of 3+ boards dark on two crawls running
+  is a fault naming the type, the count and the night; after 7 nights a note.
+  A BOARD ALREADY FAILING ON THE FIRST BOARD THAT KEPT THE NIGHT IS DATED
+  "SINCE AT LEAST" (`build_board.since_at_least`, key
+  `unreadable_since_at_least`, carried with the date): the crawl can only
+  date it from the board before, a week late for iCIMS and Jibe on 12-23.
+  The page and the watchdog word it so, and there it is a note, never a
+  fault counted from a late night. watchdog.yml's close step does not say
+  "Recovered" while the output still says "boards have not read since".
+  The night is said where a visitor reads it (`unreadSince`): the company
+  page's source cell, app and static page in the same words
+  (`unreadSourceNote`, `build_site.unread_source_note`: "their board · not
+  read since 18 December 2026 · a person checks it"), and the search's "we
+  track them" card. The role page's chip says it too, but an unreadable
+  company has no role pages (0 of 3,026 postings on the 12-23 board).
+  `check_watchdog_sees_a_vendor_gone_dark`.
+- **An empty answer is asked again before it is a zero (2026-12-24).** A board
+  that listed postings last night and answers an empty 200 was published as
+  "no openings" the same night with no note (Branching Minds' Workable board,
+  12-23). `build_board.second_asks` asks it once more at the
+  END of the fetch pass, through `read_board` (same host gates, robots.txt as
+  ever): empty twice publishes the zero, an error on the second ask stays an
+  error. The same pass re-asks boards a robots.txt 5xx kept out, after
+  `robots.ask_again(host)` forgets that one answer (held an hour, so one 504
+  on Comeet's robots.txt cost 7 boards a night); a Disallow or 4xx is final.
+  The host is read out of the refusal, so `read_board` keeps a robots.txt 5xx
+  whole (`kept`): cut to 60 characters, every host over 28 was skipped unsaid.
+  One more request per board, counted in the run log. Not for hand captures,
+  page-reader rows or stored roles (`listed_last_night`).
+  `check_an_empty_answer_is_asked_again_before_it_is_a_zero`.
+  A CAREERS PAGE IS NOT CURED BY ASKING AGAIN, SO ITS NIGHT IS KEPT AS A READ
+  THAT FAILED. A page (type html) that fails or reads empty is `enumerable`
+  False, never `unreadable`, and that swallowed pages that listed postings
+  the night before: 11 times on the boards of 12-16 to 12-23 (40 postings:
+  MSAB's "page too small" three times, Optibus's empty read, VirTra's nine
+  roles behind an HTTP 403 from 12-21), none on record as a failed read. An
+  error is an answer and is never asked twice; an empty page answers the same
+  minutes later. `build_board.page_went_dark` keeps `read_failed` on that
+  organization the night it stops (the error, or "listed N posting(s) on
+  <night>, none tonight") and the nights after while the read still errors;
+  never for a page that never listed, or one a render, the page reader or a
+  stored role stands in for. The site gate's unread leg and
+  `unreadable_since` read it, the run log names each page, and the public
+  page still says its roles cannot be read automatically.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out
@@ -9986,6 +10080,15 @@ fires.
     data/history now count too (1,171 postings moved), and `read_since` on an
     org is the first night we held any of its postings, where that is
     earlier than its open ones. `check_a_posting_keeps_the_night_we_first_saw_it`.
+  - **An edited posting keeps its dates by its job link (2026-12-24).** A title
+    edit or a reordered place list mints a new id, and 52 of the 536 postings
+    dated "tonight" on the boards of 12-16 to 12-23 were last night's job link
+    re-dated (13 sellers), shown as new and mailed again. `carry_first_seen`'s
+    last fallback (`same_link`): same company, same link, the link not the
+    company's board and on exactly one posting both nights; first_seen and
+    waited_since follow it. THE ID IS NOT CHANGED, so a saved link to the old
+    id still breaks (that needs an alias map). Only the crawl passes `boards`.
+    `check_an_edited_posting_keeps_its_dates_by_its_job_link`.
   - **Ownership prints the ruling's sentence, never a stored year beside it.**
     The year was often another deal's (DTN "acquired 2025" was its own
     purchase), and the label said "their own announcement" over research.
@@ -12110,6 +12213,15 @@ crawl code changed between the last good run (11-15) and the first failure.
   (404, robots) is recorded; and when most boards were not read fresh tonight
   in any way, nothing is written, so the file's age stays honest. Known
   property: a kept board's rows (under 48h) reach the crawl like a fresh read.
+- The Mac's log names what Workday answered (2026-12-24): each kept board's
+  answer tonight (`workday_snapshot.kept_lines`, for the log only, never in
+  the snapshot) and, on a night nothing is written, the answers by kind
+  (`why_not_read`: "47 x HTTP 429 rate limited"). Six refused runs from 12-20
+  to 12-23 logged errors 0 and "offline? Workday refusing or down?", and the
+  watchdog's issue said "Wake the Mac" a day and a half before the board lost
+  Workday; its fault now names both causes (the job did not run, or ran and
+  was refused) and the log that tells them apart.
+  `check_the_workday_log_names_what_workday_answered`.
 - The watchdog judges every board's own `read_at`, never `generated`, and
   faults when the median board is 20h old (`watchdog.workday_snapshot_faults`):
   it runs once a day at 15:00 UTC and the crawl after it can read Workday ~23h

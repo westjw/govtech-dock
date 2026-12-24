@@ -1707,13 +1707,227 @@ def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None 
 # carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
-                "page_read", "on_giants_board")
+                "page_read", "on_giants_board", "read_failed",
+                "unreadable_since", "unreadable_since_at_least")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
 # Every reader of `enumerable` tests `is not False`, so None reads as "no
 # claim either way", which is the truth.
 NO_CRAWL = dict.fromkeys(CRAWL_FIELDS)
+
+
+def read_failed(fetch_err, from_storage: bool) -> str | None:
+    """The wire error of a read that failed at a company shown with stored
+    roles, or None. A board whose failed read shows nothing is already on the
+    record as `unreadable`; a careers page that stopped reading is
+    page_went_dark()'s, and the two share the `read_failed` key.
+    A board that ANSWERED with an empty list and has a role on file is not a
+    failed read (seven companies show stored roles every night that way)."""
+    return str(fetch_err)[:60] if (from_storage and fetch_err) else None
+
+
+def page_went_dark(c: dict, fetch_err, shown: bool, listed: int,
+                   was: dict | None, prev_night: str | None) -> str | None:
+    """What to keep as `read_failed` for a CAREERS PAGE (type html) that
+    listed postings on last night's board and reads nothing tonight, or None.
+
+    WHY (blind review, 2026-12-24). A careers page that fails, or reads empty,
+    is never marked unreadable: it becomes `enumerable` False, the state of
+    the careers pages our reader cannot list (607 of the 881 on the 12-23
+    board), and that is right for a page that never listed anything. But the
+    same state swallowed a page that DID list postings the night before. On
+    the eight nightly boards of 2026-12-16
+    to 12-23, eleven times a careers page went from listed postings to none
+    (40 postings): MSAB three times ("page too small - likely JS-rendered",
+    its two roles back the next night each time), WPS Parking twice (a
+    network error on its robots.txt), Optibus once (an empty read, back the
+    next night), VirTra's nine roles from 12-21 behind an HTTP 403 that still
+    stands. Nothing recorded a failed read for any of them: the site gate's
+    lost-to-unread-boards leg did not count them and the run log named none.
+    Asking again does not cure these (second_asks re-asks an EMPTY answer,
+    and a small or script-drawn page answers the same minutes later; an error
+    is an answer and is never asked twice), so the night is kept as a read
+    that failed and never as a company with no openings.
+
+    `listed`: the postings the page itself listed on last night's board
+    (listed_last_night). `shown`: something stands in tonight (rows from the
+    render pre-pass, the page reader or a stored role; the page reader's
+    "none posted"; a shared board) - then nothing went dark.
+      - the night it stops: the wire error, or "listed N posting(s) on
+        <night>, none tonight" for an answer that was empty twice;
+      - the nights after, only while the read still ERRORS and last night's
+        board carried the mark (VirTra's 403): a page that answers and lists
+        nothing we can read is the page-only pile again, with no mark.
+    The mark is a read that failed (the gate and unreadable_since read it);
+    the page itself keeps saying its roles cannot be read automatically, and
+    the public copy never carries the error (build_site.sanitize)."""
+    if (c.get("ats") or {}).get("type") != "html" or shown:
+        return None
+    if listed:
+        return (str(fetch_err)[:60] if fetch_err else
+                f"listed {listed} posting(s) on {prev_night or 'the last board'}, none tonight")
+    if fetch_err and was and was.get("read_failed"):
+        return str(fetch_err)[:60]
+    return None
+
+
+def unreadable_since(failed, was: dict | None, prev_night: str | None, today: str) -> str | None:
+    """The first night in a row this company's board would not read, or None
+    when tonight's read did not fail (`failed`: tonight's `unreadable` or
+    `read_failed`). `was` is the company on last night's board.
+
+    WHY IT IS KEPT (2026-12-24). Every iCIMS board (12) and every Jibe board
+    (7) failed every night from 2026-12-18: 186 postings on the 12-17 board
+    (Granicus 48, Ellucian 74), none since. Each night's board said only
+    "could not read on this run", the same words a one-night blip gets, so
+    six nights of a whole vendor down read as nothing and the 12-19 rescope
+    took those 186 into the gate's baseline unnamed. The watchdog counts
+    this by board type (watchdog.vendor_outage_faults) and the page says
+    since when.
+
+    Carried from last night's board while the read keeps failing, cleared by
+    a read that works. A board already failing on the last board written
+    before this field existed is dated that board's night, which is only the
+    latest night it can have started: since_at_least() says so beside it."""
+    if not failed:
+        return None
+    if was and (was.get("unreadable") or was.get("read_failed")):
+        return was.get("unreadable_since") or prev_night or today
+    return today
+
+
+def since_at_least(failed, was: dict | None) -> bool:
+    """Whether unreadable_since() is a FLOOR for this company: the board was
+    already failing on a board that did not say since when, so the night
+    kept is the latest it can have started and not the night it did.
+
+    WHY (blind review, 2026-12-24). The first crawl to keep the field finds
+    last night's board with failures and no dates. Dated from that board,
+    every outage already running reads as one night old: on the 12-23 board
+    all 12 iCIMS and all 7 Jibe boards, dark since 12-18, and Gusto's 7, dark
+    since 12-16 or before, would each have been published as "has not been
+    read since 23 December", a week late, and counted by the watchdog as
+    outages in their second night. The true nights are in git, not in
+    anything the crawl can read (a run checks out one commit), so the date is
+    kept with this beside it and worded "since at least" wherever it is said
+    (index.html unreadSince, build_site.unread_since,
+    watchdog.vendor_outage_faults, which says it as a note). Carried with the
+    date while the read keeps failing; gone with it on a read that works."""
+    if not failed or not was or not (was.get("unreadable") or was.get("read_failed")):
+        return False
+    return bool(was.get("unreadable_since_at_least")) or not was.get("unreadable_since")
+
+
+def listed_last_night(prev_board: dict) -> dict:
+    """{company id: postings} for the companies whose BOARD listed a posting
+    on the last board: a row a fetcher read (source "ats"), not a hand
+    capture, an HQ job, a role the page reader read off a careers page (its
+    plain read is empty every night) or a stored role standing in for a board
+    that will not list. An empty answer from one of these tonight is asked
+    again (second_asks), and a careers page among them that reads nothing is
+    kept as a read that failed (page_went_dark)."""
+    stored = {o.get("id") for o in prev_board.get("organizations") or []
+              if o.get("roles_from_storage")}
+    out: dict = {}
+    for p in prev_board.get("postings") or []:
+        cid = p.get("company_id")
+        if p.get("source") == "ats" and not p.get("read_by") and cid is not None and cid not in stored:
+            out[cid] = out.get(cid, 0) + 1
+    return out
+
+
+# a robots.txt 5xx as read_board keeps it: robots.verdict's whole sentence,
+# "robots.txt on <host> answered HTTP 504; kept out until it answers", never
+# a cut of it (read_board's kept(): the host is read out of this)
+_ROBOTS_5XX = re.compile(r"robots\.txt on (\S+) answered HTTP 5\d\d")
+
+
+def second_asks(fetched: list, had: set, owns, ask, each=map, forget=None) -> dict:
+    """Ask two kinds of board once more, at the END of the fetch pass, and
+    put the second answer in `fetched` (in place). Returns what happened,
+    for second_ask_lines().
+
+    1. A BOARD THAT LISTED POSTINGS LAST NIGHT AND ANSWERS WITH AN EMPTY LIST
+    (2026-12-24). An empty 200 is a company with no openings, published the
+    same night with no "could not read" note, and one bad answer is enough:
+    Branching Minds' Workable board answered empty on 2026-12-23 with its
+    Account Executive role open every night from 11-21 and again on 12-24
+    ("Yes -> None found", off the board and out of search for a day). The
+    zero is published only if the second answer is empty too. A second answer
+    that is an error is kept as the error: we asked twice and could not
+    confirm a zero, and a board that will not read is never a company with no
+    jobs.
+    THIS CURES A BOARD'S FEED, NOT A CAREERS PAGE. A page (type html) that
+    read empty is asked again like any other, but a small or script-drawn
+    page answers the same minutes later (Optibus, 12-22), and one that
+    ERRORED is not asked here at all: an error is an answer (MSAB's "page too
+    small" on 12-17, 12-20 and 12-23). Those nights are kept as a read that
+    failed instead (page_went_dark), never asked a third time.
+
+    2. A BOARD KEPT OUT BY A robots.txt THAT ANSWERED 5xx. A 5xx is not a
+    retry (read_board) and is held for an hour (robots.TTL_SERVER), which is
+    the rest of the pass: one 504 on www.comeet.co took seven companies out
+    on 2026-12-23. The host's held answer is forgotten once (robots.ask_again)
+    and its boards are read again; a 4xx or a Disallow stays final.
+
+    `ask` is read_board, so the second ask queues at the same host gates and
+    honours robots.txt exactly as the first did. One more request per board,
+    never a loop."""
+    if forget is None:
+        import robots                      # noqa: E402 - the crawler's own robots.txt cache
+        forget = robots.ask_again
+    empties, walled, hosts = set(), set(), set()
+    for i, (c, jobs, err, _enum, _may) in enumerate(fetched):
+        kind, ref = (c.get("ats") or {}).get("type"), (c.get("ats") or {}).get("ref")
+        if kind in (None, "unknown") or ref is None or c["id"] in owns:
+            continue
+        m = _ROBOTS_5XX.search(err or "")
+        if m:
+            walled.add(i)
+            hosts.add(m.group(1).rstrip(";,."))
+        elif not jobs and not err and c["id"] in had:
+            empties.add(i)
+    out = {"empties": len(empties), "answered": [], "failed": [], "still_empty": [],
+           "hosts": sorted(hosts), "walled": len(walled), "walled_read": []}
+    for host in sorted(hosts):
+        forget(host)
+    again = sorted(empties | walled)
+    for i, res in zip(again, list(each(lambda i: ask(fetched[i][0]), again))):
+        c, jobs, err = res[0], res[1], res[2]
+        name = c.get("name") or c["id"]
+        if i in empties and not jobs and not err:
+            out["still_empty"].append(name)
+            continue
+        fetched[i] = res
+        if i in empties:
+            out["answered" if jobs else "failed"].append(name)
+        elif not err:
+            out["walled_read"].append(name)
+    return out
+
+
+def second_ask_lines(got: dict) -> list[str]:
+    """The run summary's lines for second_asks(), or [] when nothing was asked."""
+    def some(names):
+        return ", ".join(sorted(names)[:8]) + (f" +{len(names) - 8} more" if len(names) > 8 else "")
+    lines = []
+    if got["empties"]:
+        lines.append(f"  {got['empties']} board(s) that listed postings last night answered with an "
+                     f"empty list and were asked once more: {len(got['answered'])} listed postings "
+                     f"the second time, {len(got['failed'])} failed (kept as could-not-read, not "
+                     f"published as a zero), {len(got['still_empty'])} still empty (a board's feed is "
+                     f"published as no openings; a careers page is kept as a read that failed)")
+        for label, key in (("listed the second time", "answered"), ("failed the second time", "failed"),
+                           ("empty twice", "still_empty")):
+            if got[key]:
+                lines.append(f"     {label}: {some(got[key])}")
+    if got["walled"]:
+        lines.append(f"  {got['walled']} board(s) were kept out by a robots.txt that answered 5xx "
+                     f"({', '.join(got['hosts'])}); asked once more at the end of the pass, "
+                     f"{len(got['walled_read'])} read"
+                     + (f": {some(got['walled_read'])}" if got["walled_read"] else ""))
+    return lines
 
 
 def load_manual() -> dict | None:
@@ -2042,6 +2256,26 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # filter dropped them. A key only where there is one.
     if crawl.get("on_giants_board"):
         o["on_giants_board"] = crawl["on_giants_board"]
+    # WHAT THE BOARD ANSWERED WHEN ITS READ FAILED UNDER STORED ROLES
+    # (read_failed()). `unreadable` is cleared where a stored role is shown, so
+    # until 2026-12-24 a read that failed at a company with one role on file
+    # left no mark at all: on 2026-12-22 Gainwell went from 323 postings to 101
+    # (322 ids gone, one stored role promoted) and the site gate said "within
+    # limits", because its lost-to-unread-boards leg counts marked boards only.
+    # The wire error is kept for that leg (build_site.sanity_check) and the
+    # desk, never on the public copy (build_site.sanitize pops it). A key only
+    # where there is one. The same key holds a careers page that listed
+    # postings last night and reads nothing tonight (page_went_dark()).
+    if crawl.get("read_failed"):
+        o["read_failed"] = crawl["read_failed"]
+    # THE FIRST NIGHT IN A ROW THEIR BOARD WOULD NOT READ (unreadable_since()),
+    # beside either mark above. A key only where there is one.
+    if crawl.get("unreadable_since") and (crawl.get("unreadable") or crawl.get("read_failed")):
+        o["unreadable_since"] = crawl["unreadable_since"]
+        # ...AND WHETHER THAT NIGHT IS ONLY THE LATEST IT CAN HAVE STARTED
+        # (since_at_least()). True or absent, never False.
+        if crawl.get("unreadable_since_at_least"):
+            o["unreadable_since_at_least"] = True
     # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
     # company stays out of the school groups. Its quote and link ride along so
     # the page can say where it comes from. A key only where there is one.
@@ -2917,8 +3151,88 @@ def mark_read_since(orgs: list[dict], postings: list[dict], by_co: dict) -> None
             o["read_since"] = since
 
 
+def _address(url) -> str:
+    """A url as same_link() compares it: no fragment, no trailing slash, the
+    scheme and host in lower case. Two spellings of one list page are one."""
+    try:
+        u = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return ""
+    if not u.netloc:
+        return ""
+    return urllib.parse.urlunsplit((u.scheme.lower(), u.netloc.lower(),
+                                    u.path.rstrip("/"), u.query, ""))
+
+
+def board_addresses(companies: list) -> dict:
+    """{company id: the addresses that are its BOARD, never one posting}: its
+    public board link (board_url), a careers page it is read from (an html
+    ref) and its website. A row with no address of its own is written with
+    the board's (main(): `j.get("url") or board_url(c)`), so on a company with
+    one role that link is unique on the board and still names no job: the
+    role that closed and the one that opened would share it. same_link()
+    never matches on one of these."""
+    out: dict = {}
+    for c in companies:
+        ref = (c.get("ats") or {}).get("ref")
+        urls = [board_url(c), c.get("website"), ref if isinstance(ref, str) else None]
+        out[c["id"]] = {a for a in (_address(safe_url(u)) for u in urls if u) if a}
+    return out
+
+
+def same_link(postings: list[dict], prev_postings: list[dict], boards: dict) -> dict:
+    """{tonight's posting id: last night's row} where the two are ONE job
+    link at one company under two ids (carry_first_seen's last fallback).
+
+    AN EDITED TITLE OR A REORDERED PLACE LIST MINTS A NEW ID (posting_id
+    hashes the title, the address and the place), and matched on ids alone
+    the posting was dated tonight: shown as new on the front page and mailed
+    again. Measured on the nightly boards of 2026-12-16 to 12-23: of 536
+    postings dated that night, 52 had the same company and the same job link
+    as a posting on the board the night before - 33 title edits, 16 place
+    changes, 3 both, 13 of them sellers. Tyler Technologies' "Account
+    Executive" (first seen 12-10) was re-dated 12-22 when its ten places
+    came back in another order.
+
+    Matched only where the link can name one job and nothing else:
+      - the same company, and the same address (_address);
+      - the address is not the company's board, careers page or website
+        (board_addresses): a row with no link of its own carries the board's;
+      - exactly ONE posting at the company has it on each night. Workable
+        answers six cities with one requisition address, Rippling's and
+        Paylocity's rows link to the list: those are never matched;
+      - last night's id is not on tonight's board (it would be the same row);
+      - neither row is a hand capture or an HQ job, which are dated by their
+        own rules (date_captures, merge_hq).
+    THE ID IS NOT CHANGED: tonight's row keeps the id it was minted with, so
+    a saved role or shared link to the old id still breaks (that needs an
+    alias map and is a separate change). Only the dates follow the link."""
+    def by_link(rows) -> dict:
+        seen: dict = collections.defaultdict(list)
+        for p in rows:
+            a = _address(p.get("url"))
+            if a and p.get("company_id"):
+                seen[(p["company_id"], a)].append(p)
+        return seen
+    was, now = by_link(prev_postings), by_link(postings)
+    tonight = {p.get("id") for p in postings}
+    out: dict = {}
+    for (cid, a), rows in now.items():
+        old = was.get((cid, a)) or []
+        if len(rows) != 1 or len(old) != 1 or a in (boards.get(cid) or ()):
+            continue
+        p, q = rows[0], old[0]
+        if q.get("id") in tonight or not q.get("first_seen"):
+            continue
+        if {p.get("source"), q.get("source")} & {"manual", "hq"}:
+            continue
+        out[p["id"]] = q
+    return out
+
+
 def carry_first_seen(postings: list[dict], prev_postings: list[dict],
-                     nights: dict | None = None, cards: dict | None = None) -> None:
+                     nights: dict | None = None, cards: dict | None = None,
+                     boards: dict | None = None) -> dict:
     """Give every posting the earliest first_seen the previous board, or any
     snapshot in `nights` ({id: night}, from history_first_seen), held for it.
     `cards` ({posting id: card}, main() fills it from the rows) is the text
@@ -2933,8 +3247,17 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
     the night of the rename (blind review of 2026-11-24). The job id carries
     the day across. (The id itself still moves: keyed on the job id instead,
     ImageTrend's 7 postings on the board would all have moved ids the night
-    their company moved from html to jobscore.)"""
+    their company moved from html to jobscore.)
+
+    AND, LAST, BY ITS JOB LINK (2026-12-24), where `boards` is given
+    (board_addresses; the crawl gives it, a redraw has no new ids to match):
+    a posting no id, job id or posting key matched takes the dates of last
+    night's posting at the same company with the same link (same_link, which
+    says when a link names one job). Returns {tonight's id: last night's
+    row} for those, so carry_waited_since can carry `waited_since` the same
+    way; {} when `boards` is None."""
     prev, legacy, jobs, named, passed = {}, {}, {}, {}, {}
+    linked = same_link(postings, prev_postings, boards) if boards is not None else {}
     for p in prev_postings:
         seen = p.get("first_seen")
         if not seen:
@@ -2997,6 +3320,10 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
             was = named.get((p["company_id"], key)) if key else None
         if not was and p.get("company_id") and str(p.get("id", "")).startswith(p["company_id"] + "::"):
             was = passed.get(p["id"][len(p["company_id"]) + 2:])
+        # the same job link under a new id (same_link): a title edited, a
+        # place list reordered. Last, so every narrower match above wins.
+        if not was and p.get("id") in linked:
+            was = linked[p["id"]].get("first_seen")
         # A CAPTURE IS DATED THE FIRST NIGHT A CRAWL LISTED IT (2026-12-08). A redraw draws a
         # new capture under the night of the crawl it redraws, and the review's redraw runs
         # after that night's digest has gone out, so carried from that board a capture found
@@ -3081,9 +3408,11 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         # fetcher first read it, fourth review 2026-10-08. The page prints `found_on` now.)
         if was:
             p["first_seen"] = was
+    return linked
 
 
-def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list) -> None:
+def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list,
+                       linked: dict | None = None) -> None:
     """`waited_since` (2026-12-08): the earliest night the board read a posting WHILE IT
     WAITED (data/held_roles.json), where that is before the night it first showed
     (first_seen). The alerts mail by first_seen, the night a role first shows; momentum's
@@ -3094,8 +3423,15 @@ def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: l
     is drawn, so the crawl and a redraw agree). One it does not takes the earliest of
     `notes` (the previous file's notes and `let_in` entries, each standing for its whole
     opening: by posting id, and by company + opening) and of the last board's
-    `waited_since` for its opening. build_site strips it from the public copy."""
+    `waited_since` for its opening. build_site strips it from the public copy.
+
+    `linked` is carry_first_seen's {tonight's id: last night's row} for a posting
+    that is last night's under a new id (same_link): it is held as that row was,
+    or a role let in from waiting whose title is then edited would lose the night
+    it first waited with its old id and count as one its company just opened."""
     held = {p.get("id"): p.get("waited_since") for p in prev_postings if p.get("id")}
+    for new_id, old in (linked or {}).items():
+        held.setdefault(new_id, old.get("waited_since"))
     by_id: dict = {}
     for r in notes:
         s = r.get("first_seen")
@@ -3566,6 +3902,9 @@ def main() -> int:
     render_skipped = 0
     promoted = 0
     promoted_names: list[str] = []
+    # careers pages that listed postings last night and read nothing tonight
+    # (page_went_dark), named in the run summary
+    pages_dark: list[str] = []
 
     # Fetch in parallel. Sequentially, 362 boards plus renders took 71 minutes,
     # which does not fit a daily job. Most of that is waiting on sockets, so
@@ -3581,6 +3920,23 @@ def main() -> int:
             if kind == "html" and isinstance(ref, str):
                 return ats.fetch_html_titles(ref)
             return ats.fetch(c["ats"])
+
+        # WHAT IS KEPT OF AN ERROR: its first `room` characters, except a
+        # robots.txt that answered 5xx, which is kept whole. second_asks reads
+        # the HOST out of that sentence to ask it once more at the end of the
+        # pass, and the sentence is 32 characters plus the host: cut to 60 it
+        # lost every host over 28 characters (20 behind "twice: "), so
+        # careers.<company>.com and <tenant>.wd5.myworkdayjobs.com were
+        # skipped with no log line (blind review, 2026-12-24; 35 of the 1,555
+        # boards on file are at a host that long). Tested on the sentence, not
+        # the exception's type: a reader that re-raises it in its own words
+        # still names the host. (Only `ats` and `time` are in reach here: a
+        # check runs this function on its own.)
+        def kept(exc, room):
+            said = str(exc)
+            if "robots.txt on " in said and " answered HTTP 5" in said:
+                return said[:300]
+            return said[:room]
 
         # ONE RETRY, AND ONLY FOR A TRANSPORT FAILURE. On 2026-08-26 this run
         # marked 64 boards unreadable against 18 the day before. 47 of the 64
@@ -3605,12 +3961,12 @@ def main() -> int:
             transient = ("network error" in str(exc) or "timed out" in str(exc).lower()
                          or isinstance(exc, ats.RateLimited))
             if not transient:
-                return c, [], str(exc)[:60], True, kind == "html"
+                return c, [], kept(exc, 60), True, kind == "html"
             time.sleep(1.5)
             try:
                 return c, once(), None, True, False
             except Exception as exc2:
-                return c, [], f"twice: {str(exc2)[:52]}", True, kind == "html"
+                return c, [], f"twice: {kept(exc2, 52)}", True, kind == "html"
 
     # Everything an org record reads that is not the company: shared-board
     # attribution (board_owners - a shared board is one board), claims, news,
@@ -3621,6 +3977,18 @@ def main() -> int:
     ctx = run_context(companies, man)
     owns, unowned = ctx["owns"], ctx["unowned"]
 
+    # LAST NIGHT'S BOARD, read once and before any board is asked: who was
+    # already unreadable on it and since when (unreadable_since), and further
+    # down the dates every posting keeps (carry_first_seen). A file that will
+    # not parse stops the crawl here, as it always did at the date carry: an
+    # empty stand-in would date every posting tonight.
+    prev_path = DATA / "board.json"
+    prev_board = json.loads(prev_path.read_text()) if prev_path.exists() else {}
+    prev_orgs = {o.get("id"): o for o in prev_board.get("organizations") or []}
+    prev_night = str(prev_board.get("generated") or "")[:10] or None
+    # {company id: postings its board listed on that board} (listed_last_night)
+    had = listed_last_night(prev_board)
+
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
         for i, res in enumerate(ex.map(read_board, companies), 1):
@@ -3630,6 +3998,12 @@ def main() -> int:
                 # progress line is invisible for the whole run. A 57-minute
                 # rebuild looked hung when it was working fine.
                 print(f"  fetched {i}/{len(companies)}...", flush=True)
+        # THE SECOND ASK, at the end of the pass and through the same door
+        # (second_asks): an empty answer from a board that listed postings
+        # last night, and a board a robots.txt 5xx kept out.
+        asked_twice = second_asks(fetched, had, owns, read_board, each=ex.map)
+    for line in second_ask_lines(asked_twice):
+        print(line, flush=True)
 
     # ------------------------------------------------------------------
     # RENDER PRE-PASS. Two bugs lived in doing this inline, and both made the
@@ -4046,11 +4420,26 @@ def main() -> int:
             if isinstance(j.get("_ef_card"), str):
                 cards[rid] = j["_ef_card"]
 
+        # A READ THAT FAILED AND LEFT NO `unreadable` MARK: under a stored
+        # role (read_failed), or at a careers page that listed postings last
+        # night and reads nothing tonight (page_went_dark). `jobs` is still
+        # every row this company was read with, before the title filters.
+        failed_read = read_failed(fetch_err, from_storage) or page_went_dark(
+            c, fetch_err, bool(jobs) or bool(page_read) or shared, had.get(c["id"], 0),
+            prev_orgs.get(c["id"]), prev_night)
+        if failed_read and not from_storage:
+            pages_dark.append(f"{c['name']} ({failed_read})")
+
         # THE ORGANIZATION, built by org_record() - the one builder a redraw
         # shares. Only `crawl` comes from this run's fetch; see CRAWL_FIELDS.
         orgs.append(org_record(c, companies, ctx, {
             "unreadable": err,
             "roles_from_storage": from_storage or None,
+            "read_failed": failed_read,
+            "unreadable_since": unreadable_since(err or failed_read,
+                                                 prev_orgs.get(c["id"]), prev_night, today),
+            "unreadable_since_at_least": since_at_least(err or failed_read,
+                                                        prev_orgs.get(c["id"])) or None,
             "enumerable": enumerable,
             "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
@@ -4090,12 +4479,12 @@ def main() -> int:
     # rule 7 (carry_waited_since). A NOTE set aside tonight is dated by the board (the
     # earliest night it read the row, first_read), the snapshots, the notes and `let_in`,
     # so a role that showed until tonight waits under the date it was first seen.
-    prev_path = DATA / "board.json"
     nights, read_from = history_first_seen()
-    on_board = (json.loads(prev_path.read_text()).get("postings", [])
-                if prev_path.exists() else [])
-    carry_first_seen(postings, on_board, nights, cards)
-    carry_waited_since(postings, on_board, prev_notes + prev_let)
+    on_board = prev_board.get("postings") or []
+    # (`boards`: the same job link under a new id keeps its dates, same_link)
+    boards = board_addresses(companies)
+    linked = carry_first_seen(postings, on_board, nights, cards, boards=boards)
+    carry_waited_since(postings, on_board, prev_notes + prev_let, linked)
     carry_first_seen(held_rows, [dict(p, first_seen=first_read(p)) for p in on_board]
                      + prev_notes + prev_let, nights, cards)
 
@@ -4194,6 +4583,14 @@ def main() -> int:
               f"from a stored role, not enumeration - their board would not "
               f"list, but refresh had already read the role:")
         for nm in sorted(promoted_names):
+            print(f"     {nm}")
+    if pages_dark:
+        # NAMED: these are careers pages that listed postings on last night's
+        # board and read nothing tonight (or have errored every night since
+        # they stopped). Not companies with no openings, and not asked twice.
+        print(f"  {len(pages_dark)} careers page(s) that listed postings read nothing "
+              f"tonight and are kept as a read that failed, not as no openings:")
+        for nm in sorted(pages_dark):
             print(f"     {nm}")
     if render_skipped:
         print(f"  {render_skipped} board(s) NOT TRIED - the render budget "

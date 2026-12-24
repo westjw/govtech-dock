@@ -40,6 +40,15 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
   - the weekly conference scrub still reaches main, once it runs on its own.
     Written and asleep until its workflow has an automatic trigger: a button
     nobody presses is not a scrub that stopped. See scrub_faults().
+  - the self-test is green on main. The nightly runs the whole suite before
+    it reads a board, and a red run on a bot's push mails nobody: two nights
+    were lost that way on 2026-12-13 and 12-14. See selftest_faults().
+  - the board is not a crawl cycle behind main's hand-edited data. A data
+    commit reaches the site only when a crawl or a redraw draws it. See
+    undrawn_faults().
+  - one vendor's boards have not all gone dark. Every iCIMS and Jibe board
+    failed for six nights from 2026-12-18 and nothing said a whole vendor
+    was down. See vendor_outage_faults().
   - the crawler's key directory is not about to expire (Web Bot Auth). Its
     signature is good for a year; from 45 days out this says so every night,
     so the owner re-signs it long before Cloudflare stops trusting it. See
@@ -384,6 +393,264 @@ def scrub_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, s
         return [("could not ask GitHub whether the conference scrub ran", f"{type(e).__name__}: {e}", False)]
 
 
+# THE SELF-TEST IS RED ON MAIN (2026-12-24). selftest.yml runs the whole suite on every
+# push to main, and a red run on a bot's or the Mac's push mails nobody. The nightly
+# refresh runs the same suite before it reads a single board, so it stops on the same
+# check: on 2026-12-13 and 12-14 a fixture with a hard-coded date had aged out, the push
+# self-test had been red for a day and a half (runs of 12-13 11:55Z and 12:39Z and 12-14
+# 12:40Z), and two nights had no refresh, no snapshot and no digest before anyone knew.
+SELFTEST_WORKFLOW = "selftest.yml"
+# How many of main's newest runs to read for one that FINISHED. selftest.yml cancels a
+# run when a newer push arrives, and a session pushes in bursts, so most are cancelled.
+SELFTEST_RUNS = 30
+# Conclusions that are an answer. Cancelled, skipped and neutral are not: no suite ran.
+_RED = ("failure", "timed_out", "startup_failure")
+
+
+def selftest_faults(env=None, fetch=None, root=None) -> list[tuple[str, str, bool]]:
+    """The newest self-test run on main that finished is red.
+
+    Asks GitHub for selftest.yml's newest runs on main and judges the newest one that
+    ran to an answer: success is fine, a failure is a HARD fault naming the run and its
+    commit, so the owner hears before the nightly stops on the same check. A run still
+    going, or cancelled by a newer push, is passed over for the one before it.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set; the workflow needs
+    `actions: read`). A failed question is SOFT and says "could not ask GitHub", which
+    watchdog.yml reads as "leave any open issue open"."""
+    env = os.environ if env is None else env
+    root = ROOT if root is None else pathlib.Path(root)
+    if not (root / ".github" / "workflows" / SELFTEST_WORKFLOW).exists():
+        return []
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    try:
+        got = fetch(f"/repos/{repo}/actions/workflows/{SELFTEST_WORKFLOW}/runs"
+                    f"?branch=main&per_page={SELFTEST_RUNS}")
+        runs = sorted((got or {}).get("workflow_runs") or [],
+                      key=lambda r: r.get("created_at") or "", reverse=True)
+        for r in runs:
+            if r.get("status") != "completed":
+                continue
+            if r.get("conclusion") == "success":
+                return []
+            if r.get("conclusion") in _RED:
+                sha = str(r.get("head_sha") or "")[:7]
+                return [(f"the self-test is red on main ({r.get('conclusion')}, at {sha})",
+                         f"selftest.yml's newest finished run on main, of {r.get('created_at')}, "
+                         f"did not pass, and a red run on a bot's push mails nobody. The nightly "
+                         f"refresh runs the same suite before it reads a board and will stop on "
+                         f"the same check: no crawl, no snapshot, no digest (two nights were lost "
+                         f"that way on 2026-12-13 and 12-14, to a fixture whose date had aged "
+                         f"out). Read the failing check: {r.get('html_url') or 'the run in Actions'}",
+                         True)]
+        return [(f"no self-test run has finished on main's last {len(runs)} runs",
+                 "every one was cancelled by a newer push, skipped, or is still running, so "
+                 "nothing says whether the suite the nightly runs first is green", False)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the self-test is green", f"{type(e).__name__}: {e}", False)]
+
+
+# THE BOARD IS BEHIND MAIN'S DATA (2026-12-24). data/board.json is drawn by the nightly
+# crawl and by a redraw (quick_rebuild.py --write: the role review, the conference scrub,
+# the desk's publish). A data commit made by hand between them is not on the board, or
+# the site, until one of those runs. On 2026-12-24 at 08:00Z the live site was the board
+# redrawn 12-23 20:36Z with ten input commits after it: 26 companies merged away or
+# removed still showed (18 postings), 98 hand captures taken down still listed, ten
+# corrected websites were the wrong ones, and 614 conference tags put on hold were live.
+#
+# WHY THIS ASKS GITHUB FOR DATES AND DOES NOT RUN `quick_rebuild.py --check`. That is the
+# exact question, and it cannot be asked from here: this job installs nothing, and
+# quick_rebuild imports the crawler (build_board, ats, requests). It is also red by
+# design for part of most days: every news sweep (four a day) moves `news_checked_on`,
+# which only the next crawl draws - 612 of the 818 organizations that differed on
+# 2026-12-24 differed in that field. So this measures the part a person must act on: a
+# file people and their sessions edit, committed after the board was last drawn, and
+# still undrawn a whole crawl cycle later. It is a floor, not the cure: the half day
+# between a hand commit and the next crawl is not a fault here (see DRAWN_GRACE).
+DRAWN_PATHS = ("data/board.json", "data/detail")
+# The redraw's inputs that are edited by hand (quick_rebuild.inputs_hash reads more:
+# news.json, link_health.json and the rest are swept by jobs and drawn by the crawl).
+DRAWN_INPUTS = ("data/companies.json", "data/manual.json", "data/conferences.json",
+                "data/scope_decisions.json", "data/scope_profiles.json", "data/claims.json")
+# One crawl cycle and its lateness. From 9 to 23 December 2026 the nightly committed its
+# board between 12:29Z and 02:56Z the next day, so at this job's 15:00Z a data commit made
+# just after yesterday's board can be 24 hours old with tonight's board still to come.
+# Replayed over main at 15:00Z for 25 November to 24 December, the oldest undrawn commit
+# was 17.5 hours old (24 December, the day above) and no healthy day came near 30. Past
+# 30, a night's crawl did not commit and the edit is still not on the site.
+#
+# IT HAS NEVER FIRED ON REPLAY, AND THAT IS ITS LIMIT, SAID PLAINLY (blind review,
+# 2026-12-24). Over those thirty days it raised nothing: not on the morning described
+# above, and not on 12-13 or 12-14, when no crawl ran, because the role review, the scrub
+# or the desk redrew the board inside the grace. So it guards one case only, a board no
+# job has drawn for more than a day, and the hours between a hand commit and the next
+# redraw are guarded by nothing but the written rule (a hand data commit ends with
+# `quick_rebuild.py --write`). The cures for that are a decision, filed as
+# co-hand-data-commit-not-on-site-until-next-redraw in the open-problems register.
+# The value is pinned by the check (31 hours is a fault, 29 is not): moved to a week it
+# would say nothing, ever, and still look like a guard.
+DRAWN_GRACE = dt.timedelta(hours=30)
+
+
+def undrawn_faults(env=None, fetch=None, now=None) -> list[tuple[str, str, bool]]:
+    """Main's data has been ahead of the board for more than a crawl cycle.
+
+    The board was last drawn at the newest commit to data/board.json or data/detail.
+    A commit to one of DRAWN_INPUTS after that, older than DRAWN_GRACE, is a HARD fault
+    naming the files and how long: nothing has drawn it, and the site still shows what
+    it changed. (A commit that landed while a crawl was running, before the crawl's own
+    commit, is not seen: the next cycle draws it.)
+
+    Only in GitHub Actions. A failed question is SOFT and says "could not ask GitHub"."""
+    env = os.environ if env is None else env
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+
+    def stamp(c) -> dt.datetime | None:
+        return _when((((c or {}).get("commit") or {}).get("committer") or {}).get("date"))
+    try:
+        drawn = None
+        for p in DRAWN_PATHS:
+            for c in fetch(f"/repos/{repo}/commits?sha=main&per_page=1&path={urllib.request.quote(p)}"):
+                at = stamp(c)
+                if at and (drawn is None or at > drawn):
+                    drawn = at
+        if drawn is None:
+            return [("could not ask GitHub when the board was last drawn",
+                     "no commit to data/board.json came back", False)]
+        behind = []
+        for p in DRAWN_INPUTS:
+            cs = fetch(f"/repos/{repo}/commits?sha=main&per_page=100&since={drawn:%Y-%m-%dT%H:%M:%SZ}"
+                       f"&path={urllib.request.quote(p)}")
+            # strictly after: the crawl's own commit carries companies.json too
+            dates = [d for d in (stamp(c) for c in cs) if d and d > drawn]
+            if dates:
+                behind.append((min(dates), p, len(dates)))
+        late = sorted(b for b in behind if now - b[0] > DRAWN_GRACE)
+        if not late:
+            return []
+        hours = (now - late[0][0]).total_seconds() / 3600
+        files = ", ".join(f"{p} ({n} commit{'' if n == 1 else 's'})" for _, p, n in late)
+        return [(f"the board has been behind main's data for {hours:.0f} hours",
+                 f"data/board.json was last drawn {drawn:%Y-%m-%d %H:%M} UTC, and since then "
+                 f"{files} changed on main, first at {late[0][0]:%Y-%m-%d %H:%M} UTC. No crawl "
+                 f"or redraw has reached main since, so the site still shows what those "
+                 f"commits changed (a company merged away, a capture taken down, a corrected "
+                 f"website). Run `python3 scripts/quick_rebuild.py --write` and push it (no "
+                 f"network, no model), and see why the nightly did not commit a board", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the board is drawn from main's data",
+                 f"{type(e).__name__}: {e}", False)]
+# ONE VENDOR'S BOARDS ALL DARK, NIGHT AFTER NIGHT (2026-12-24). Every iCIMS board
+# (12 of 12) and every Jibe board (7 of 7) failed every night from 2026-12-18: 186
+# postings on the 12-17 board (Granicus 48, ViaPath 31, Ellucian 74, Quarterhill 16),
+# none since, and for six nights nothing said a whole vendor was down. Each company sat
+# in the desk's boards queue as one more "board unreadable", the site gate counted them
+# with Rippling's on 12-18 and 12-19, and the 12-19 rescope took them into its baseline
+# unnamed.
+#
+# COUNTED OFF THE BOARD'S OWN MARKS (organizations[].unreadable, read_failed,
+# unreadable_since), never data/hiring_history: that is refresh.py's earlier read of
+# the same boards, and on 2026-12-23 the board marked 7 Comeet companies unreadable
+# while hiring_history showed them as normal.
+#
+# 80% of a type's boards, failing on at least two crawls in a row (unreadable_since
+# before the board's own night): one night is a blip (Comeet's robots.txt answered 504
+# on 12-12, 12-15 and 12-23 and read the next night each time). Three boards at least:
+# a type with one or two boards is a company's dead board, which the desk already lists.
+VENDOR_DARK_SHARE = 0.80
+VENDOR_MIN_BOARDS = 3
+# A FAULT FOR A WEEK, THEN A NOTE. The issue this opens is how the owner hears; a
+# vendor that stays down for a reason he already knows (Gusto's seven boards have
+# refused the crawler since 2026-12-18 while Cloudflare reviews the bot) would hold the
+# rolling issue open with a comment every day, and a watchdog that is always red is one
+# nobody reads. After seven nights it is still said every night, as a note.
+VENDOR_HARD_NIGHTS = 7
+# A NIGHT THE CRAWL COULD ONLY PUT A FLOOR ON IS SAID AS "SINCE AT LEAST", AND AS A NOTE
+# (blind review, 2026-12-24). The first crawl to keep unreadable_since dates a board that
+# was already failing from the board before it (organizations[].unreadable_since_at_least,
+# build_board.since_at_least). Replayed on the 12-23 board, that made four hard faults on
+# the first night, each "have not read since 2026-12-23": iCIMS (12 of 12, dark since
+# 12-18), Jibe (7 of 7, 12-18), Gusto (7 of 7, 12-16 or before) and Workday (51 of 61).
+# The date was a week late, the seven nights a fault lasts would have been counted from
+# it, and all four were already known (the first three are rows in the open-problems
+# register, Workday is workday_snapshot_faults' own fault). How long such an outage has
+# run cannot be counted, so it is never a fault here: it is said every night as a note,
+# worded "since at least". An outage that starts after the field exists is dated exactly
+# and is a fault for its first week, as above.
+
+
+def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
+    """Every board type whose boards have mostly failed to read two crawls running:
+    the type, how many of how many, and the first night 80% of them were dark ("since
+    at least" that night, and a note, where the crawl could only put a floor on it)."""
+    board = board or {}
+    gen = str(board.get("generated") or "")[:10]
+    try:
+        night = dt.date.fromisoformat(gen)
+    except ValueError:
+        return []
+    by_type: dict[str, list] = {}
+    for o in board.get("organizations") or []:
+        kind = o.get("ats")
+        # a company with no board has nothing to read, and a follower's board is its
+        # holder's (one board is one read)
+        if not isinstance(kind, str) or kind in ("unknown", "html") \
+                or o.get("no_board_on_file") or o.get("shares_board_with"):
+            continue
+        by_type.setdefault(kind, []).append(o)
+    out = []
+    for kind, orgs in sorted(by_type.items()):
+        if len(orgs) < VENDOR_MIN_BOARDS:
+            continue
+        dark = sorted(((o["unreadable_since"][:10], o) for o in orgs
+                       if (o.get("unreadable") or o.get("read_failed"))
+                       and isinstance(o.get("unreadable_since"), str)
+                       and o["unreadable_since"][:10] < gen),
+                      key=lambda pair: (pair[0], str(pair[1].get("id"))))
+        need = -(-len(orgs) * 4 // 5)            # 80% of the type's boards, rounded up
+        if len(dark) < need or len(dark) < len(orgs) * VENDOR_DARK_SHARE:
+            continue
+        first = dark[need - 1][0]                # the night the 80% was reached
+        # ...or only the latest night it can have been: a board among those 80% was
+        # already failing on the first board that kept the night
+        floor = any(o.get("unreadable_since_at_least") for _, o in dark[:need])
+        try:
+            nights = (night - dt.date.fromisoformat(first)).days + 1
+        except ValueError:
+            continue
+        why = {}
+        for _, o in dark:
+            w = str(o.get("unreadable") or o.get("read_failed"))
+            why[w] = why.get(w, 0) + 1
+        said = max(why, key=why.get)
+        names = ", ".join(str(o.get("name") or o.get("id")) for _, o in dark[:4])
+        hard = nights <= VENDOR_HARD_NIGHTS and not floor
+        if floor:
+            out.append((
+                f"{len(dark)} of {len(orgs)} {kind} boards have not read since at least {first}",
+                f"they were already failing on the first board that kept the night, so when it "
+                f"began is not on the board ({names}{', ...' if len(dark) > 4 else ''}; most say: "
+                f"{said}). Their roles are off the board until it reads. Said as a note, not a "
+                f"fault: how long it has run cannot be counted from here. See the open-problems "
+                f"register for the vendor, and file it there if it has no row", False))
+            continue
+        out.append((
+            f"{len(dark)} of {len(orgs)} {kind} boards have not read since {first}",
+            f"{nights} nights through {gen} ({names}{', ...' if len(dark) > 4 else ''}; "
+            f"most say: {said}). A whole vendor failing is not {len(dark)} companies with no "
+            f"jobs: their roles are off the board until it reads. Open one of those boards in a "
+            f"browser to see whether the vendor moved or is refusing the crawler (never work "
+            f"around a refusal), and file what you find in the open-problems register"
+            + ("" if hard else f". Said as a note, not a fault, after {VENDOR_HARD_NIGHTS} nights: "
+                               f"it is still down"), hard))
+    return out
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -487,6 +754,8 @@ def check() -> list[dict]:
             f"but the newest snapshot is {snaps[-1]} - the run recorded "
             f"itself and did not leave the data behind", hard=False)
 
+    for what, why, hard in vendor_outage_faults(board):
+        bad(what, why, hard)
     for what, why, hard in workday_snapshot_faults():
         bad(what, why, hard)
     for what, why, hard in deploy_faults():
@@ -494,6 +763,10 @@ def check() -> list[dict]:
     for what, why, hard in role_review_faults():
         bad(what, why, hard)
     for what, why, hard in scrub_faults():
+        bad(what, why, hard)
+    for what, why, hard in selftest_faults():
+        bad(what, why, hard)
+    for what, why, hard in undrawn_faults():
         bad(what, why, hard)
     for what, why, hard in bot_directory_faults():
         bad(what, why, hard)
@@ -562,6 +835,14 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
     at 48 (ats.WORKDAY_SNAPSHOT_MAX_AGE). A healthy snapshot is under ~11
     hours old here, so 20 means two Mac runs missed and still fires a day
     before the board loses Workday. 36 fired after the loss.
+
+    IT NAMES NO SINGLE REMEDY (2026-12-24). It said "Wake the Mac", and on
+    2026-12-21 it opened its issue a day and a half before the board lost
+    Workday with exactly that advice - while the Mac was awake and its job
+    had run six times, each refused with a 429 (request signing had reached
+    the Mac the night it was pushed). A refused run writes nothing, so from
+    here an asleep Mac and a refused one look the same; the Mac's log tells
+    them apart (workday_snapshot.kept_lines), and the fault says so.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     snap = load(DATA / "workday_snapshot.json") if snap is None else snap
@@ -582,8 +863,15 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
         return [(f"the Mac has not read Workday in {median:.0f} hours",
                  f"half of the {len(boards)} Workday boards in data/workday_snapshot.json "
                  f"were last read {median:.0f}+ hours ago. At 48 hours the crawl asks "
-                 f"Workday live, Workday refuses GitHub, and about a quarter of the board "
-                 f"goes with it. Wake the Mac, or read ~/Library/Logs/sledjobs-workday.log", True)]
+                 f"Workday live, Workday refuses GitHub, and every Workday company's roles "
+                 f"go with it. Two causes look the same from here, because a run that reads "
+                 f"under half the boards writes nothing: the Mac's job did not run (asleep, "
+                 f"away, its launch agent unloaded), or it ran and Workday refused it. "
+                 f"~/Library/Logs/sledjobs-workday.log says which: a run that was refused "
+                 f"names what each board answered (a 429, a challenge page). If the job has "
+                 f"been running, the Mac being awake is not the fix; read what Workday "
+                 f"answered and what changed on main the night it began (the job runs "
+                 f"main's newest ats.py)", True)]
     stuck = sum(1 for h in ages if h > WORKDAY_BOARD_STUCK_HOURS)
     if stuck:
         return [(f"{stuck} Workday board(s) have not read on the Mac in {WORKDAY_BOARD_STUCK_HOURS}+ hours",

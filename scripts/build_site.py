@@ -403,6 +403,14 @@ def sanitize(board: dict) -> dict:
             o.pop(k, None)
         for k in DROP_ORG_DEAD:
             o.pop(k, None)
+        # read_failed NEVER SHIPS (2026-12-24): the wire error of a read that
+        # failed under stored roles, an endpoint and a status like the raw
+        # `unreadable` cut down just below. The site gate reads it off
+        # data/board.json (sanity_check, which is why it is popped here and is
+        # not on DROP_ORG_DEAD: that list is for keys nothing in this file
+        # reads); the page says "not confirmed on this run" from
+        # roles_from_storage and never needs it.
+        o.pop("read_failed", None)
         if o.get("unreadable"):
             # Keep the FACT (the site renders a chip from it) and drop the
             # endpoint. "HTTP 404 for https://api.lever.co/v0/postings/<slug>"
@@ -527,6 +535,43 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
     return rec
 
 
+# A RESCOPE SAYS WHAT IT TAKES AS NORMAL (2026-12-24). The record is written from the
+# board as it stands, so every board that would not read that night becomes part of the
+# baseline and the gate stops objecting to it. The 2026-12-19 rescope was written for
+# Rippling's and Gusto's refusals and printed one line of totals; it also took in all 12
+# iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
+# and they stayed dark and unremarked until an audit on 12-24. So --rescope prints the
+# unread boards by board type, and says when a type has none left that read.
+#
+# A BOARD IS COUNTED ONCE, UNDER ITS HOLDER (blind review, 2026-12-24). A company filed
+# under another company's board (shares_board_with) or with no board on file has no
+# board of its own to read, and counted as one it hid the very case this was written
+# for: on the 12-18 and 12-19 boards all 40 Rippling boards were unread, and the line
+# read "rippling: 40 of 42" with no mark, because Vermont Systems and GovPilot are typed
+# rippling and file under RecDesk's and SDL's boards. The same rule as the watchdog's
+# count of a vendor gone dark (watchdog.vendor_outage_faults).
+def rescope_absorbs(board: dict) -> list[str]:
+    """One line per board type with a board that would not read on `board` (marked
+    `unreadable`, or `read_failed`), most boards first: how many of the type's boards,
+    whether that is all of them, and up to five names. Followers of another company's
+    board and companies with no board on file are not boards."""
+    total: dict[str, int] = {}
+    dark: dict[str, list] = {}
+    for o in board.get("organizations", []):
+        if o.get("shares_board_with") or o.get("no_board_on_file"):
+            continue
+        t = str(o.get("ats") or "no board type")
+        total[t] = total.get(t, 0) + 1
+        if o.get("unreadable") or o.get("read_failed"):
+            dark.setdefault(t, []).append(str(o.get("name") or o.get("id")))
+    lines = []
+    for t, names in sorted(dark.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        every = " - EVERY board of this type" if len(names) == total[t] and total[t] >= 3 else ""
+        lines.append(f"  {t}: {len(names)} of {total[t]} board(s) unread{every} "
+                     f"({', '.join(sorted(names)[:5])}{', ...' if len(names) > 5 else ''})")
+    return lines
+
+
 def drawn_under(date: str, snap, rb: dict) -> bool:
     """Whether a history snapshot (`snap`, read; `date`, its night) is a night of the
     rescope record `rb`'s scope: dated after its `on` AND carrying its `scope`.
@@ -639,8 +684,21 @@ def sanity_check(board: dict) -> list[str]:
     # "fell to zero AND the board would not read". A company that genuinely
     # emptied its board returns an empty list; a broken fetch returns nothing
     # at all, and the difference is recorded.
+    #
+    # ...OR FAILED TO READ AND SHOWED A STORED ROLE INSTEAD (2026-12-24). A
+    # company with one role on file is never marked unreadable (build_board
+    # clears the mark so the page shows the role), so this leg did not see it:
+    # on 2026-12-22 Gainwell's read failed, one stored role stood in for 323
+    # postings, 230 under its best of the week went missing against a limit of
+    # 165 (5% of 3,293), and the gate printed "within limits". `read_failed`
+    # is the wire error build_board keeps for exactly that case. Not
+    # roles_from_storage alone: a board that answers empty every night with a
+    # role on file did not fail (the loss is best-of-week minus now either way).
+    # The same key marks a careers page that listed postings last night and
+    # reads nothing tonight (build_board.page_went_dark): never `unreadable`,
+    # so until 2026-12-24 VirTra's nine roles went behind an HTTP 403 uncounted.
     unreadable_ids = {o["id"] for o in board.get("organizations", [])
-                      if o.get("unreadable")}
+                      if o.get("unreadable") or o.get("read_failed")}
     if unreadable_ids and prev_n:
         # The BEST count each company has shown in the last week, not an
         # average - the same reason previous_snapshot() takes the best rather
@@ -1592,6 +1650,42 @@ def no_board_note(o: dict) -> str:
     return "none found when we looked" + (f" on {on}" if on else "")
 
 
+_LONG_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December")
+
+
+def unread_since(o: dict, generated) -> str:
+    """Since when a board has not read, as "18 December 2026" ("at least 18
+    December 2026" where the crawl could only put a floor on the night), or ""
+    when it failed on this run only or reads. index.html's unreadSince() is
+    the same rule, and selftest holds the two (build_board.unreadable_since,
+    since_at_least; `generated` is the board's own night)."""
+    s, g = str(o.get("unreadable_since") or "")[:10], str(generated or "")[:10]
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})$", s)
+    if not (m and g and s < g and 1 <= int(m.group(2)) <= 12):
+        return ""
+    return (("at least " if o.get("unreadable_since_at_least") else "")
+            + f"{int(m.group(3))} {_LONG_MONTHS[int(m.group(2)) - 1]} {m.group(1)}")
+
+
+def unread_source_note(o: dict, generated) -> str:
+    """The company page's source cell for a board we cannot read: whose it is,
+    since when where the crawl kept the night, and who looks instead (the day
+    they last looked follows it, company_page_html).
+
+    SINCE WHEN IS SAID HERE (blind review, 2026-12-24) because this cell and
+    the search card are what a visitor reads about such a company. It was put
+    on the role page's chip first, and an unreadable company has no role
+    pages (0 of 3,026 postings on the 12-23 board, 92 such companies), so the
+    words reached nobody: Granicus and Ellucian, dark since 12-18, each said
+    only "their board - a person checks it". index.html's unreadSourceNote()
+    is the same rule."""
+    since = unread_since(o, generated)
+    return (("custom HTML" if (o.get("ats") or "") == "html" else "their board")
+            + (f" · not read since {html.escape(since)}" if since else "")
+            + " · a person checks it")
+
+
 def open_count(o: dict) -> str:
     """The open-roles figure as printed: a number, or an em dash when nobody
     could count. Roles captured by hand are a floor and still print."""
@@ -2302,8 +2396,7 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
                     else "a page we scan, not a board we can enumerate")
     else:
         src_val = "Board unreadable"
-        src_note = (("custom HTML" if ats == "html" else "their board")
-                    + " · a person checks it"
+        src_note = (unread_source_note(o, board.get("generated"))
                     + (f" · last {esc(last_looked(o))}" if last_looked(o) else ""))
     # a board we read that lists roles, none in scope, is not "none seen"
     open_note = ("none shown here, see below" if readable and not open_ and scope_note(o)
@@ -4136,14 +4229,23 @@ def main() -> int:
     if a.rescope is not None:
         if not (a.rescope.strip() and (a.by or "").strip()):
             ap.error("--rescope needs a reason and --by someone")
-        rec = write_rebaseline(json.loads((ROOT / "data" / "board.json").read_text()),
-                               a.by, a.rescope)
+        rescoped = json.loads((ROOT / "data" / "board.json").read_text())
+        rec = write_rebaseline(rescoped, a.by, a.rescope)
         if rebaseline() is None:
             print(f"data/{REBASELINE} was written but is not whole (an empty board?): "
                   f"the gate will ignore it", file=sys.stderr)
             return 1
         print(f"wrote data/{REBASELINE}: on {rec['on']}, {rec['postings']} postings at "
               f"{rec['hiring']} companies with an opening")
+        absorbed = rescope_absorbs(rescoped)
+        if absorbed:
+            print("this baseline takes as normal every board that would not read on this "
+                  "board. By board type:")
+            for line in absorbed:
+                print(line)
+            print("  A type with every board unread is a vendor down or refusing us, which a "
+                  "rescope hides from the gate: if it is not the reason you gave, say so in "
+                  "the open-problems register before this is pushed")
         return 0
 
     board_src = json.loads((ROOT / "data" / "board.json").read_text())

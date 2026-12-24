@@ -94,8 +94,12 @@ def read_one(ref, fetch=None) -> tuple[list[dict] | None, Exception | None]:
     return None, None           # unreachable
 
 
-def build(refs: dict[str, list], old: dict, now: str, fetch=None) -> tuple[dict, dict]:
-    """(new snapshot, counts). Pure apart from `fetch`, so selftest can drive it."""
+def build(refs: dict[str, list], old: dict, now: str, fetch=None,
+          kept: dict | None = None) -> tuple[dict, dict]:
+    """(new snapshot, counts). Pure apart from `fetch`, so selftest can drive it.
+    `kept`, when given, is filled with {board: what Workday answered tonight}
+    for every board whose last good rows were kept (kept_lines): the answer
+    is for the log only and never written into the snapshot."""
     boards, counts = {}, {"read": 0, "kept": 0, "error": 0, "postings": 0}
     old_boards = (old or {}).get("boards") or {}
     with cf.ThreadPoolExecutor(WORKERS) as pool:
@@ -110,6 +114,8 @@ def build(refs: dict[str, list], old: dict, now: str, fetch=None) -> tuple[dict,
                     and not old_boards[k].get("error"):
                 boards[k] = old_boards[k]           # its own old date: it still ages out
                 counts["kept"] += 1
+                if kept is not None:
+                    kept[k] = " ".join(str(exc).split())[:300]
             else:
                 boards[k] = {"read_at": now, "error": " ".join(str(exc).split())[:300],
                              "transient": transient(exc)}
@@ -119,6 +125,43 @@ def build(refs: dict[str, list], old: dict, now: str, fetch=None) -> tuple[dict,
                         "Never edit by hand.",
             "generated": now, "boards": boards}
     return snap, counts
+
+
+# THE LOG NAMES WHAT WORKDAY ANSWERED (2026-12-24). A board that refuses for a
+# moment keeps its last rows, and until now it kept them without a word: six
+# runs from 2026-12-20 23:56 to 12-23 07:37 read 10 to 20 of 61 boards, every
+# other board "kept", errors 0, and each run ended "most boards were not read
+# tonight (offline? Workday refusing or down?)". The answer was a 429 on every
+# kept board, begun the night request signing reached this machine (the job
+# runs main's newest ats.py), and nothing on this machine or in the watchdog's
+# issue said so for three days; the board lost Workday on 12-23.
+def what_it_said(text: str) -> str:
+    """An error cut down to its kind, so 47 boards' answers group as one:
+    "HTTP 429 rate limited for https://acme.wd1..." -> "HTTP 429 rate limited"."""
+    cut = re.split(r"\s+(?:for|on|at)\s+https?://|\s*https?://|\(host=", str(text or ""))[0]
+    cut = re.sub(r"(robots\.txt on )\S+", r"\1its host", cut)
+    return " ".join(cut.split()).rstrip(" :,;-")[:60] or "no error text"
+
+
+def kept_lines(kept: dict, snap: dict) -> list[str]:
+    """One log line per board whose last good rows were kept tonight: the
+    date of the rows it keeps and what Workday answered this time."""
+    out = []
+    for k in sorted(kept):
+        at = str((snap.get("boards") or {}).get(k, {}).get("read_at") or "?")[:16]
+        out.append(f"  {k}: kept its rows of {at}; tonight it answered: {kept[k][:120]}")
+    return out
+
+
+def why_not_read(kept: dict, snap: dict) -> str:
+    """What the boards NOT read tonight answered, by kind and most common
+    first ("47 x HTTP 429 rate limited, 4 x network error"), or ""."""
+    kinds: dict[str, int] = {}
+    said = list(kept.values()) + [b["error"] for b in (snap.get("boards") or {}).values()
+                                  if b.get("error") and b.get("read_at") == snap.get("generated")]
+    for text in said:
+        kinds[what_it_said(text)] = kinds.get(what_it_said(text), 0) + 1
+    return ", ".join(f"{n} x {k}" for k, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
 def mostly_failed(snap: dict, n: int) -> bool:
@@ -231,16 +274,20 @@ def run(a) -> int:
     refs = workday_refs(companies)
     old = json.loads(SNAP.read_text()) if SNAP.exists() else {}
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    snap, counts = build(refs, old, now)
+    kept: dict = {}
+    snap, counts = build(refs, old, now, kept=kept)
     print(f"{dt.datetime.now():%Y-%m-%d %H:%M} {len(refs)} Workday board(s): {counts}")
     for k, b in sorted(snap["boards"].items()):
         if b.get("error"):
             print(f"  {k}: {b['error'][:120]}")
+    for line in kept_lines(kept, snap):
+        print(line)
     if mostly_failed(snap, len(refs)):
         # Nothing written, so `generated` and every board's read_at keep
         # their real age and the watchdog sees the Mac has stopped reading.
-        print("most boards were not read tonight (offline? Workday refusing or down?) - "
-              "the snapshot is left as it was")
+        print(f"most boards were not read tonight ({why_not_read(kept, snap) or 'no answer recorded'}) - "
+              f"the snapshot is left as it was. This job RAN: if every board says the same thing, "
+              f"Workday is refusing this machine, and waking it changes nothing")
         return 1
     write(snap)
     if a.push:
