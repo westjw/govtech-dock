@@ -455,11 +455,14 @@
     "next": "Also treat a posting whose Greenhouse gh_jid (or Lever/Ashby id) equals an id on the giant's own rows as the giant's, and add an embed-shaped row to the fixture.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/roles.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 4bd0cfa3 makes roles.giants_posting also treat a posting as a listed giant's when its Greenhouse gh_jid or Lever/Ashby job id is on one of the giant's own rows, with an embed-shaped fixture row in the giant check."
   },
   {
     "id": "co-federal-defence-denylist",
@@ -470,11 +473,14 @@
     "next": "Fire the clause only where the defence or intelligence word heads its clause (start of title, or after a comma, dash, bracket, slash or 'US'), and drop the deny-list.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/build_board.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 95faba99 drops the deny-list and fires the Defense/Intelligence & Government clause only where that word heads its clause (start of title, or after a comma, dash, bracket, slash, colon, bar or US); no title on the board, held file or history changes verdict."
   },
   {
     "id": "co-first-read-wording",
@@ -505,12 +511,15 @@
     "next": "Carry each handed row's first_seen from the holder's row, and have the check assert no cadence mails a handed seller twice.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/quick_rebuild.py",
       "scripts/selftest.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 92c91248 carries each handed row's first_seen from the holder's row (takeover and carry_first_seen), and the takeover check asserts no daily, twice-weekly or weekly digest mails a handed seller twice."
   },
   {
     "id": "co-waiting-note-wording",
