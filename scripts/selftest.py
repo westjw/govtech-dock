@@ -59897,6 +59897,47 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
     return errors
 
 
+def check_a_rescope_names_the_boards_it_takes_as_normal() -> int:
+    """`build_site.py --rescope` prints, by board type, the boards that would not read on
+    the board it takes as the new baseline.
+
+    The record is written from the board as it stands, so every board unread that night
+    stops being something the gate objects to. The 2026-12-19 rescope was written for
+    Rippling's and Gusto's refusals and printed one line of totals; it also took in all 12
+    iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
+    and they stayed dark until an audit on 12-24. A type with none of its boards left
+    reading is marked, and a read that failed under a stored role counts as unread."""
+    import build_site
+    errors = 0
+    orgs = [{"id": f"ic{i}", "name": f"Ic {i}", "ats": "icims", "unreadable": "HTTP 403"} for i in range(4)]
+    orgs += [{"id": f"gh{i}", "name": f"Gh {i}", "ats": "greenhouse"} for i in range(9)]
+    orgs += [{"id": "gh-dark", "name": "Gh Dark", "ats": "greenhouse", "unreadable": "timed out"},
+             {"id": "gh-stored", "name": "Gh Stored", "ats": "greenhouse", "read_failed": "HTTP 503"},
+             {"id": "lone", "name": "Lone", "ats": "jibe", "unreadable": "HTTP 404"},
+             {"id": "fine", "name": "Fine", "ats": "lever"}]
+    lines = build_site.rescope_absorbs({"organizations": orgs})
+    if len(lines) != 3 or not lines[0].lstrip().startswith("icims: 4 of 4") \
+            or "EVERY board of this type" not in lines[0] or "Ic 0" not in lines[0]:
+        errors += fail(f"a type with all four boards unread is not the first line, counted, marked and "
+                       f"named: {lines}")
+    gh = next((ln for ln in lines if ln.lstrip().startswith("greenhouse")), "")
+    if "2 of 11" not in gh or "EVERY" in gh or "Gh Stored" not in gh:
+        errors += fail(f"two of eleven boards unread, one of them a failed read under a stored role, "
+                       f"reads {gh!r}")
+    lone = next((ln for ln in lines if ln.lstrip().startswith("jibe")), "")
+    if "1 of 1" not in lone or "EVERY" in lone:
+        errors += fail(f"a type with one board is called a vendor down: {lone!r}")
+    if any("lever" in ln for ln in lines) or build_site.rescope_absorbs({"organizations": orgs[4:13]}):
+        errors += fail(f"a type whose boards all read is listed: {lines}")
+    many = build_site.rescope_absorbs({"organizations": [
+        {"id": f"w{i}", "name": f"W {i:02d}", "ats": "workday", "unreadable": "429"} for i in range(8)]})
+    if len(many) != 1 or "W 04" not in many[0] or "W 05" in many[0] or not many[0].rstrip().endswith("...)"):
+        errors += fail(f"eight unread boards of one type are not five names and a mark for the rest: {many}")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(build_site.main).splitlines())
+    at = src.find("write_rebaseline(")
+    if at < 0 or "rescope_absorbs(rescoped)" not in src[at:at + 1600] or "for line in absorbed" not in src[at:at + 1600]:
+        errors += fail("build_site.py --rescope no longer prints what the new baseline takes as normal")
+    return errors
 def check_the_watchdog_takes_the_rescope_record_too() -> int:
     """The watchdog's one-run cliff measures a rescoped board against the rescope record,
     not the old scope's last night, and stays armed while it does.
@@ -132667,6 +132708,7 @@ def main() -> int:
     errors += check_semantic_map()
     errors += check_publish_gate_legs()
     errors += check_the_gate_takes_a_rescope_as_its_new_baseline()
+    errors += check_a_rescope_names_the_boards_it_takes_as_normal()
     errors += check_the_watchdog_takes_the_rescope_record_too()
     errors += check_calendar_dates_survive_the_round_trip()
     errors += check_acquired_names_still_match_themselves()

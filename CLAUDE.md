@@ -2616,6 +2616,11 @@ rulings on those counts:
   will not read) is ignored: the gate compares against the old week and refuses, the safe
   side. It answers one change; a later rescope writes a new record.
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
+  A RESCOPE PRINTS WHAT IT TAKES AS NORMAL (2026-12-24): `--rescope` lists the boards unread on
+  that board by board type (`build_site.rescope_absorbs`) and marks a type with none left
+  reading. The 12-19 rescope, written for Rippling and Gusto, also took in all 12 iCIMS and all
+  7 Jibe boards unnamed. Read the list; file a vendor that is down in the open-problems
+  register before pushing. `check_a_rescope_names_the_boards_it_takes_as_normal`.
   A FAILED READ UNDER A STORED ROLE COUNTS ON THE UNREAD LEG (2026-12-24). build_board clears
   `unreadable` where a stored role stands in, so on 2026-12-22 Gainwell's failed read (323
   postings -> 1 stored role shown, 230 under its best of the week, limit 165) passed as

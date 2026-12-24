@@ -535,6 +535,32 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
     return rec
 
 
+# A RESCOPE SAYS WHAT IT TAKES AS NORMAL (2026-12-24). The record is written from the
+# board as it stands, so every board that would not read that night becomes part of the
+# baseline and the gate stops objecting to it. The 2026-12-19 rescope was written for
+# Rippling's and Gusto's refusals and printed one line of totals; it also took in all 12
+# iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
+# and they stayed dark and unremarked until an audit on 12-24. So --rescope prints the
+# unread boards by board type, and says when a type has none left that read.
+def rescope_absorbs(board: dict) -> list[str]:
+    """One line per board type with a board that would not read on `board` (marked
+    `unreadable`, or `read_failed` under a stored role), most boards first: how many of
+    the type's boards, whether that is all of them, and up to five names."""
+    total: dict[str, int] = {}
+    dark: dict[str, list] = {}
+    for o in board.get("organizations", []):
+        t = str(o.get("ats") or "no board type")
+        total[t] = total.get(t, 0) + 1
+        if o.get("unreadable") or o.get("read_failed"):
+            dark.setdefault(t, []).append(str(o.get("name") or o.get("id")))
+    lines = []
+    for t, names in sorted(dark.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        every = " - EVERY board of this type" if len(names) == total[t] and total[t] >= 3 else ""
+        lines.append(f"  {t}: {len(names)} of {total[t]} board(s) unread{every} "
+                     f"({', '.join(sorted(names)[:5])}{', ...' if len(names) > 5 else ''})")
+    return lines
+
+
 def drawn_under(date: str, snap, rb: dict) -> bool:
     """Whether a history snapshot (`snap`, read; `date`, its night) is a night of the
     rescope record `rb`'s scope: dated after its `on` AND carrying its `scope`.
@@ -4137,14 +4163,23 @@ def main() -> int:
     if a.rescope is not None:
         if not (a.rescope.strip() and (a.by or "").strip()):
             ap.error("--rescope needs a reason and --by someone")
-        rec = write_rebaseline(json.loads((ROOT / "data" / "board.json").read_text()),
-                               a.by, a.rescope)
+        rescoped = json.loads((ROOT / "data" / "board.json").read_text())
+        rec = write_rebaseline(rescoped, a.by, a.rescope)
         if rebaseline() is None:
             print(f"data/{REBASELINE} was written but is not whole (an empty board?): "
                   f"the gate will ignore it", file=sys.stderr)
             return 1
         print(f"wrote data/{REBASELINE}: on {rec['on']}, {rec['postings']} postings at "
               f"{rec['hiring']} companies with an opening")
+        absorbed = rescope_absorbs(rescoped)
+        if absorbed:
+            print("this baseline takes as normal every board that would not read on this "
+                  "board. By board type:")
+            for line in absorbed:
+                print(line)
+            print("  A type with every board unread is a vendor down or refusing us, which a "
+                  "rescope hides from the gate: if it is not the reason you gave, say so in "
+                  "the open-problems register before this is pushed")
         return 0
 
     board_src = json.loads((ROOT / "data" / "board.json").read_text())
