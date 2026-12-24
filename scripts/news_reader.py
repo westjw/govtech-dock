@@ -229,16 +229,28 @@ def ground(answer, texts: dict, hrefs, company: dict, today: str) -> dict:
     side = "before" if vb > va else "after" if va > vb else None
     heads = {h.lower(): h for h, *_ in cands if h}
     hw = {h.lower(): _words(h, skip) for h in heads.values()}
+    # A URL PYTHON CANNOT PARSE IS NOT A LINK ON THE PAGE. The reader's url was
+    # normalised here before anything asked whether the page links it, and on
+    # Python 3.12 urlsplit raises ValueError on a bracketed host such as
+    # "https://[link removed]/x" - the href that stopped the news sweep eight
+    # runs in a row on 2026-12-17. In the one tool that spends, that would end
+    # a batch with the company's call paid for and its answer lost. (This
+    # Mac's 3.11 does not raise, which is why it has not happened yet.)
+    def key(u: str):
+        try:
+            return news._norm_url(u)
+        except ValueError:
+            return None
     claims: dict = {}
     for h, _, u, _, _ in cands:
-        if u and h:
-            claims.setdefault(news._norm_url(u), set()).add(h.lower())
+        if u and h and key(u):
+            claims.setdefault(key(u), set()).add(h.lower())
     kept, seen = [], set()
     for head, iso, url, b, f in cands:
         near = b if side == "before" else f if side == "after" else None
         others = [h for k, h in heads.items() if k != head.lower()]
         code, extra = "", {}
-        if url not in links:
+        if url not in links or (url and key(url) is None):
             code = "url_not_on_page"
         elif news._norm_url(url) == home:
             code = "url_is_home_page"
@@ -270,7 +282,7 @@ def ground(answer, texts: dict, hrefs, company: dict, today: str) -> dict:
                                             "date_source": "reader"}, texts, company, today)
                 if why:
                     code = DOOR.get(why.split(".")[0], "door")
-        k = news._norm_url(url) if url else head
+        k = (key(url) or url) if url else head
         if not code and k in seen:
             code = "duplicate"
         if code:

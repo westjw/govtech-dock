@@ -128919,6 +128919,49 @@ def _nr_page() -> tuple:
     return text, [ua, ub], _nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub))
 
 
+def check_news_reader_drops_a_url_python_cannot_parse() -> int:
+    """A URL PYTHON CANNOT PARSE IS DROPPED, NOT RAISED (engines audit, 2026-12-24).
+
+    news_reader.ground normalised the reader's url before asking whether the
+    page links it. On GitHub's Python 3.12 urlsplit raises ValueError on a
+    bracketed host ("https://[link removed]/x", the href that stopped the news
+    sweep on 2026-12-17), and in the reader that ends a paid batch with the
+    company's answer lost. Python here may be older and not raise, so the check
+    makes news._norm_url raise as 3.12 does: the item is dropped as
+    url_not_on_page - even when the page's own links carry that text - and the
+    other items of the answer are kept."""
+    import news
+    import news_reader as nr
+    errors = 0
+    co = _nr_company()
+    a, b = "Acme Opens New Regional Office In Ohio", "Acme Launches Fare Payment Platform For Cities"
+    ua, bad = _nr_href("office"), "https://[link removed]/acme-fare"
+    page = f"Dec 10, 2026 {a} Dec 3, 2026 {b}"
+    real = news._norm_url
+
+    def as_312(u):
+        if "[" in u:
+            raise ValueError("Invalid IPv6 URL")
+        return real(u)
+    news._norm_url = as_312
+    try:
+        for label, links in (("the page does not link it", [ua]), ("the page's links carry it", [ua, bad])):
+            try:
+                r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", bad)),
+                              {_nr_href(""): page}, links, co, _NR_TODAY)
+            except ValueError as exc:
+                errors += fail(f"news reader, a url Python cannot parse ({label}): ground raised {exc!r} "
+                               f"and the batch would end with this company's answer lost")
+                continue
+            codes = {d["url"]: d["code"] for d in r["dropped"]}
+            if [k["url"] for k in r["kept"]] != [ua] or codes.get(bad) != "url_not_on_page":
+                errors += fail(f"news reader, a url Python cannot parse ({label}): kept "
+                               f"{[k['url'] for k in r['kept']]}, dropped {codes}")
+    finally:
+        news._norm_url = real
+    return errors
+
+
 def check_news_reader_spot_check_drops_the_company() -> int:
     """AN ARTICLE'S OWN DATE OUTRANKS THE PAGE'S PAIRING.
 
@@ -133559,6 +133602,7 @@ def main() -> int:
     errors += check_the_news_door_command_only_takes_out()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
+    errors += check_news_reader_drops_a_url_python_cannot_parse()
     errors += check_news_reader_spot_check_drops_the_company()
     errors += check_news_reader_lands_no_contact_details()
     errors += check_news_reader_land_merges_and_is_idempotent()
