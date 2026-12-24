@@ -55889,7 +55889,7 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
     A shared board's holder REMOVED: its one follower now holds the board
     alone, and carries the holder's rows re-keyed by build_board's own
     opening_id()/posting_id() for its id - including a row whose url
-    safe_url() rewrote after the crawl hashed it - dated `generated`, with
+    safe_url() rewrote after the crawl hashed it - each keeping the holder's first_seen (dated `generated` before 2026-12-24), with
     the holder's read, naming nobody in shares_board_with; a holder whose
     board published nothing passes on its read and no rows. The variants
     that cannot pass exactly wait by name instead: a holder whose filters
@@ -56045,10 +56045,14 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
     scope_path = DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
     want = []
+    # each handed row keeps the night it first showed under the holder (open problem
+    # co-takeover-remails, 2026-12-24): dating it the redraw's night mailed it again
+    want_seen = {}
     for p in rows_of(gone):
         url = raw if raw and bb.safe_url(raw) == p["url"] else p["url"]
         rid = bb.posting_id(heir, p["title"], url, p["location"])
         oid = bb.opening_id(heir, p["title"])
+        want_seen[rid] = p.get("first_seen")
         # the heir's own hold (HOLD UNTIL READ, every family since 2026-12-08), as the crawl
         # reading that board under the heir's id would apply it - with no profile and no read,
         # as the sandbox below carries neither file
@@ -56167,11 +56171,12 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
             if any(p["company_id"] == gone for p in after["postings"]):
                 errors += fail(f"{turn} redraw: rows still carry {gone}, which is off file")
             for p in (p for p in after["postings"] if p["company_id"] == heir):
-                if (p["company"], p["first_seen"]) != (by_id[heir]["name"], small["generated"]):
+                seen = want_seen.get(p["id"]) or small["generated"]
+                if (p["company"], p["first_seen"]) != (by_id[heir]["name"], seen):
                     errors += fail(f"{turn} redraw: a row handed to {heir} reads "
                                    f"{p['company']!r} first seen {p['first_seen']}, not "
-                                   f"{by_id[heir]['name']!r} on the crawl's "
-                                   f"{small['generated']}")
+                                   f"{by_id[heir]['name']!r} first seen {seen}, the night "
+                                   f"it first showed under the holder")
                     break
             h = now.get(heir, {})
             if (h.get("shares_board_with"), h.get("enumerable"), h.get("open_postings")) \
