@@ -9933,7 +9933,13 @@ fires.
   exit 2 is said by the step "Say if the job-ad read failed" (a warning and
   one assigned issue, never a failed run); and `build_site.ship_ads` is the
   copy to the site and the refusal of a marked board without its files
-  (`check_the_job_ads_ship_with_the_board`).
+  (`check_the_job_ads_ship_with_the_board`). When a company takes over
+  another's board, the ad on file, its mark and `waited_since` go with the
+  posting (`jd_store.hand_over` in the crawl, `pass_on` before the nightly's
+  reader): the employer is not asked twice. A redraw alone writes no store, so
+  until the next nightly the page has no ad for it. Every posting with no ad
+  on file is either asked or counted under "not asked", whatever its board
+  type.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in

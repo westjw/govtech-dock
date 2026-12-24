@@ -356,7 +356,9 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
 
     WHAT IS NOT, counted into `skipped` by reason: an address two different
     titles at the company carry or that is the company's board (no page of the
-    posting's own: see DETAIL_TYPES), linkedin.com, Workday under the snapshot
+    posting's own: see DETAIL_TYPES), a board type with no reader here - which
+    includes every type whose LIST answer carries the ads, where the crawl
+    found none for this posting -, linkedin.com, Workday under the snapshot
     switch - the board type AND any address on Workday's hosts (on_workday) -
     one whose last attempt failed inside RETRY_DAYS (so a killed run picks up
     where it stopped: what it read is on file, what failed waits).
@@ -394,8 +396,15 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             # whatever board the company is on.
             atype = "html"
         if atype not in READERS:
-            if atype in NO_KEY_TYPES and not p.get(jd_store.MARK):
-                skipped[f"no reader for {atype}"] += 1
+            # EVERY OTHER TYPE IS SAID TOO (merged review, 2026-12-24). Only
+            # NO_KEY_TYPES was counted, so a posting on a board whose list answer
+            # carries the ads (comeet, lever, greenhouse, ashby...) and gave none
+            # for this one was neither asked nor listed, and the run's counts did
+            # not add up to its own "have no ad on file".
+            if not p.get(jd_store.MARK):
+                skipped[f"no reader for {atype}" if atype in NO_KEY_TYPES else
+                        f"no ad in the list answer: {atype}" if atype else
+                        "no board type on file for its company"] += 1
             continue
         if cid not in docs:
             docs[cid] = jd_store.load(JD, cid)

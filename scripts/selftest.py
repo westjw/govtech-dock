@@ -70687,6 +70687,11 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                   dict(posting("jazz", 98, "wd5.myworkdaysite.com"), source="manual"),
                   dict(posting("own", 99, "www.linkedin.com"), source="manual"),
                   dict(posting("rip", 1, "ats.rippling.com"), url="https://ats.rippling.com/rip/jobs"),
+                  # a type whose list answer carries the ads, and gave none for one of
+                  # these two: neither asked nor, until 2026-12-24, listed as not asked
+                  posting("com", 1, "www.comeet.com"),
+                  dict(posting("com", 2, "www.comeet.com"), jd_chars=900),
+                  posting("off", 1, "off.example"),
                   dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
                   dict(posting("jazz", 51, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared")]
         board = {"postings": posts, "organizations": []}
@@ -70694,7 +70699,8 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                {"id": "own", "ats": {"type": "html", "ref": "https://own.example/careers"}},
                {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}},
                {"id": "wd", "ats": {"type": "workday", "ref": "wd"}},
-               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}}]
+               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}},
+               {"id": "com", "ats": {"type": "comeet", "ref": "com"}}, {"id": "off"}]
         (tmp / "board.json").write_text(json.dumps(board))
         (tmp / "companies.json").write_text(json.dumps(cos))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
@@ -70719,6 +70725,14 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             errors += fail(f"the description worklist asks {dict(got)} and skips {dict(skipped)}: it must ask each "
                            f"address once (listing every posting on it), and never Workday under the snapshot "
                            f"switch, linkedin.com, a board type with no reader or an address two titles share")
+        if skipped.get("no ad in the list answer: comeet") != 1 \
+                or skipped.get("no board type on file for its company") != 1 \
+                or sum(skipped.values()) + sum(len(r["ids"]) for r in work) \
+                != sum(1 for p in posts if not p.get("jd_chars")):
+            errors += fail(f"the description worklist asks {sum(len(r['ids']) for r in work)} postings and lists "
+                           f"{dict(skipped)} as not asked, of {sum(1 for p in posts if not p.get('jd_chars'))} with "
+                           f"no ad on file: a posting nobody asks for must be counted under its reason, whatever "
+                           f"its board type")
         ats.WORKDAY_SNAPSHOT = False
         free = rd.worklist(board, cos, None, today)
         if "workday" not in {r["ats"] for r in free} \
