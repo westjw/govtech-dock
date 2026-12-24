@@ -46,7 +46,9 @@ of refresh.yml now, before the build, and four things changed with that:
 
   ONE HOST IS ASKED AT MOST HOST_CAP TIMES A NIGHT. Gainwell has 347 unread
   postings on one host; the pause between requests is not what makes that
-  polite.
+  polite. AND A HOST THAT REFUSES IS LEFT ALONE FOR THE NIGHT (REFUSALS_SHUT):
+  a 403 is an answer for the rest of that host's rows, never a reason to try
+  the next one.
 
 NOT READ HERE, and each is said in the run's own output: the boards whose
 reader needs a key the board does not keep (Rippling's record uuid, Oracle's
@@ -174,6 +176,19 @@ OUTCOME_WORDS = {"read": "read", "gone": "404/410 or closed", "refused": "403/42
                  # it: an address or a number clean() could not take out
                  # (jd_store.refusal), or a text that raised
                  "not_filed": "read, not filed", "error": "other error"}
+# A HOST THAT REFUSES IS NOT ASKED AGAIN THAT NIGHT. A refusal used to be
+# counted and the loop moved to the next row on the same host: with every
+# reader answering 403, one run made 120 requests to one career site (review,
+# 2026-12-24), the next night the next 120, and on a 429 ats's own gate sleeps
+# up to five minutes before each later request to that host, so one
+# rate-limiting host could use up the whole 12-minute budget. A refusal is an
+# answer for the rest (the Rippling rule: 40 boards refused us on 2026-12-18
+# and stopped two nights). One 429, or this many 401/403s in a row, shuts the
+# host for the run; its remaining rows are counted HELD and not stamped, so
+# they are asked another night - and they count against the type's floor,
+# because a board that has started refusing us must still fail the step.
+REFUSALS_SHUT = 2
+HELD = "held"
 
 
 class NoAd(Exception):
@@ -488,7 +503,19 @@ def outcome_of(exc: BaseException) -> str:
 
 
 def read_one(row: dict) -> tuple[str, str]:
-    """(the description behind one posting, "read") or ("", why not).
+    """(the description behind one posting, "read") or ("", why not)."""
+    return attempt(row)[:2]
+
+
+def rate_limited(exc) -> bool:
+    """Was this failure the host saying "slow down" (a 429)?"""
+    return isinstance(exc, ats.RateLimited) or (
+        isinstance(exc, ats.AtsError) and bool(re.match(r"HTTP 429\b", str(exc))))
+
+
+def attempt(row: dict) -> tuple[str, str, BaseException | None]:
+    """read_one, with the exception a failed read raised (main() needs to
+    tell a 429 from a 403: REFUSALS_SHUT).
 
     NOTHING IS SWALLOWED UNNAMED. This runs unattended over thousands of
     third-party pages; one 500 must not end the run, and a page that did not
@@ -499,14 +526,14 @@ def read_one(row: dict) -> tuple[str, str]:
     """
     reader = READERS.get(row.get("ats"))
     if reader is None:
-        return "", "error"
+        return "", "error", None
     try:
         jd = reader(row)
     except Exception as exc:              # noqa: BLE001 - named, by outcome_of
-        return "", outcome_of(exc)
+        return "", outcome_of(exc), exc
     if not isinstance(jd, str) or len(jd.strip()) < jd_store.MIN_CHARS:
-        return "", "no_ad"                # a label, a teaser, an empty field: not an ad
-    return jd, "read"
+        return "", "no_ad", None          # a label, a teaser, an empty field: not an ad
+    return jd, "read", None
 
 
 def report(counts: dict) -> tuple[list[str], list[str]]:
@@ -514,10 +541,14 @@ def report(counts: dict) -> tuple[list[str], list[str]]:
     lines, low = [], []
     for atype in sorted(counts, key=lambda t: -sum(counts[t].values())):
         c = counts[atype]
-        n = sum(c.values())
+        n = sum(c.get(k, 0) for k in OUTCOMES)
+        held = c.get(HELD, 0)
         parts = ", ".join(f"{c[k]} {OUTCOME_WORDS[k]}" for k in OUTCOMES if c.get(k))
-        lines.append(f"  {atype:<16} {c.get('read', 0):>4} of {n:<4} read   ({parts})")
-        if atype not in NO_FLOOR and n >= TYPE_FLOOR_N and c.get("read", 0) / n < TYPE_FLOOR:
+        lines.append(f"  {atype:<16} {c.get('read', 0):>4} of {n:<4} read   ({parts})"
+                     + (f"; {held} held: host refused, not asked" if held else ""))
+        # (a row held because its host refused is a row this type did not read:
+        # without it a refusing host would be 0 of 2 and under TYPE_FLOOR_N)
+        if atype not in NO_FLOOR and n + held >= TYPE_FLOOR_N and c.get("read", 0) / (n + held) < TYPE_FLOOR:
             low.append(atype)
     return lines, low
 
@@ -693,17 +724,31 @@ def main() -> int:
 
     cache = load(CACHE, {})
     today = today_d.isoformat()
-    got = 0
+    got = asked = 0
     counts: dict = collections.defaultdict(collections.Counter)
+    in_a_row: collections.Counter = collections.Counter()     # host -> 401/403s running
+    shut: dict[str, str] = {}                                 # host -> why it is not asked again tonight
     started = time.monotonic()
     try:
         for i, r in enumerate(todo):
-            if i:
+            host = _host(r["url"])
+            if host in shut:
+                counts[r["ats"]][HELD] += 1                   # not stamped: asked another night
+                continue
+            if asked:
                 time.sleep(PAUSE)
             if a.minutes and time.monotonic() - started > a.minutes * 60:
                 print(f"  {a.minutes:g} minutes are up after {i} of {len(todo)}: the rest wait for the next run")
                 break
-            jd, kind = read_one(r)
+            asked += 1
+            jd, kind, exc = attempt(r)
+            if kind == "refused":
+                in_a_row[host] += 1
+                if rate_limited(exc) or in_a_row[host] >= REFUSALS_SHUT:
+                    shut[host] = "429" if rate_limited(exc) else f"{in_a_row[host]} refusals running"
+                    print(f"  {host} refused ({shut[host]}): not asked again this run")
+            else:
+                in_a_row[host] = 0
             filed = None
             if jd:
                 # ONE AD THAT WILL NOT FILE COSTS ONLY ITSELF. put() sat outside
@@ -757,7 +802,7 @@ def main() -> int:
         write_atomic(CACHE, cache)
 
     took = time.monotonic() - started
-    done = sum(sum(c.values()) for c in counts.values())
+    done = sum(c.get(k, 0) for c in counts.values() for k in OUTCOMES)
     print(f"read {got:,} of {done:,} attempted in {took/60:.1f} min "
           f"({got/max(1, done)*100:.0f}%), by board type:")
     lines, low = report(counts)

@@ -67432,7 +67432,9 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
       - the worklist: not Workday under the snapshot switch, never
         linkedin.com, not a failure inside RETRY_DAYS, an ad read from its own
         page asked again after REREAD_DAYS and one the crawl files never;
-      - one host is asked at most HOST_CAP times;
+      - one host is asked at most HOST_CAP times, and one that refuses is not
+        asked again that night (REFUSALS_SHUT 401/403s running, or one 429),
+        its rows held unstamped and counted against the type's floor;
       - the one-time fill asks nothing dry, files only a row that is the
         posting (address and title), never a teaser, and leaves board.json.
     """
@@ -67465,6 +67467,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         return Resp(got)
     keep = {n: getattr(ats, n) for n in ("_page", "_get", "_jobvite_self", "WORKDAY_SNAPSHOT", "fetch")}
     keep_rd = (rd.DATA, rd.CACHE, rd.JD, dict(rd.READERS), rd.PAUSE, rd.FILL_PAUSE, sys.argv)
+    keep_shut = rd.REFUSALS_SHUT
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
     try:
         ats._page = page
@@ -67566,6 +67569,10 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         (tmp / "board.json").write_text(json.dumps(board))
         (tmp / "companies.json").write_text(json.dumps(cos))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
+        # (this section is about counting and stamping each outcome, on one
+        # fixture host a type: the rule that stops asking a host that refuses
+        # is 3b's, and is switched off until there)
+        rd.REFUSALS_SHUT = 10 ** 6
         ats.WORKDAY_SNAPSHOT = True
         skipped: collections.Counter = collections.Counter()
         work = rd.worklist(board, cos, None, today, skipped)
@@ -67691,6 +67698,63 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         if fresh or len(old) != 9 or listed:
             errors += fail(f"re-reading: {len(fresh)} asked before {jd_store.REREAD_DAYS} days, {len(old)} of the 9 "
                            f"read from their own page asked after, {len(listed)} of those the crawl files asked")
+        # ---- 3b. a host that refuses is not asked again that night ----------
+        # (review, 2026-12-24: with every reader answering 403, one run made 120
+        # requests to one career site, and a 429 makes ats's own gate sleep up
+        # to five minutes before each later request to that host)
+        rd.REFUSALS_SHUT = keep_shut
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+        rposts = ([posting("ref", i, "ref.example") for i in range(30)]
+                  + [posting("lim", i, "lim.bamboohr.com") for i in range(15)]
+                  + [posting("mix", i, "mix.breezy.hr") for i in range(6)]
+                  + [posting("fine", i, "fine.applytojob.com") for i in range(3)])
+        rboard = {"postings": rposts, "organizations": []}
+        rcos = [{"id": "ref", "ats": {"type": "successfactors", "ref": "https://ref.example"}},
+                {"id": "lim", "ats": {"type": "bamboohr", "ref": "lim"}},
+                {"id": "mix", "ats": {"type": "breezy", "ref": "mix"}},
+                {"id": "fine", "ats": {"type": "jazzhr", "ref": "fine"}}]
+        (tmp / "board.json").write_text(json.dumps(rboard))
+        (tmp / "companies.json").write_text(json.dumps(rcos))
+        hits: collections.Counter = collections.Counter()
+
+        def counted(answer):
+            def reader(r):
+                hits[rd._host(r["url"])] += 1
+                return answer(r)
+            return reader
+
+        def slow_down(_r):
+            raise ats.RateLimited("429", 30)
+        # (a refusal, a read, a refusal: never two running, so the host stays open)
+        on_off = lambda r: refuse(r) if int(r["url"].rsplit("/", 1)[-1]) % 2 == 0 else ad  # noqa: E731
+        code, said = run({"successfactors": counted(refuse), "bamboohr": counted(slow_down),
+                          "breezy": counted(on_off), "jazzhr": counted(lambda r: ad)})
+        cache = json.loads((tmp / "jd_cache.json").read_text())
+        stamped = collections.Counter(rd._host(u) for u in cache)
+        if dict(hits) != {"ref.example": rd.REFUSALS_SHUT, "lim.bamboohr.com": 1, "mix.breezy.hr": 6,
+                          "fine.applytojob.com": 3} or rd.REFUSALS_SHUT not in (2, 3):
+            errors += fail(f"a host that answers 403 or 429 was asked {dict(hits)} in one run: it is asked "
+                           f"{rd.REFUSALS_SHUT} times at most when it answers 403 every time, once when it "
+                           f"answers 429, and stays open while a read comes between two refusals")
+        if code != 2 or not all(t in said.split("FAILING:")[-1] for t in ("successfactors", "bamboohr")) \
+                or not re.search(rf"successfactors\s+0 of {rd.REFUSALS_SHUT}\s+read\s+\({rd.REFUSALS_SHUT} 403/429\); "
+                                 rf"{30 - rd.REFUSALS_SHUT} held: host refused", said) \
+                or not re.search(r"bamboohr\s+0 of 1\s+read\s+\(1 403/429\); 14 held: host refused", said):
+            errors += fail(f"a board type whose host refused: exit {code}, saying {said[-500:]!r}. The rows not "
+                           f"asked are counted held, said, and count against the type's floor (or a refusing "
+                           f"host of 30 postings is '0 of 2' and passes)")
+        if stamped != hits:
+            errors += fail(f"rows held because their host refused were stamped as attempts ({dict(stamped)}): "
+                           f"they were not asked, and are asked another night")
+        later = collections.Counter(r["company_id"] for r in rd.worklist(rboard, rcos, None, today))
+        if later != {"ref": 30 - rd.REFUSALS_SHUT, "lim": 14}:
+            errors += fail(f"the rows a refusing host left are not what the next run asks: {dict(later)}")
+        if rd.report({"x": collections.Counter(refused=2, held=10)})[1] != ["x"] \
+                or rd.report({"x": collections.Counter(read=5, refused=2, held=3)})[1] \
+                or rd.report({"html": collections.Counter(refused=2, held=40)})[1]:
+            errors += fail("a row held because its host refused does not count against its type's floor "
+                           "(or fails a company's own site, or a type that read half)")
         # ---- 4. one host, HOST_CAP a night ---------------------------------
         rows = [{"url": f"https://big.example/job/{i}"} for i in range(rd.HOST_CAP + 30)] \
             + [{"url": "https://small.example/job/1"}]
@@ -67747,6 +67811,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         for n, v in keep.items():
             setattr(ats, n, v)
         rd.DATA, rd.CACHE, rd.JD, readers, rd.PAUSE, rd.FILL_PAUSE, sys.argv = keep_rd
+        rd.REFUSALS_SHUT = keep_shut
         rd.READERS.clear()
         rd.READERS.update(readers)
         shutil.rmtree(tmp, ignore_errors=True)
