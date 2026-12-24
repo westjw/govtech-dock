@@ -66113,7 +66113,10 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
            row("zz-link", "Sales Engineer", J + "3", "Boise, ID", tonight),                 # 2 a third city
            row("zz-link", "Sales Engineer", J + "3", "Denver, CO", tonight),
            row("zz-link", "Receptionist", "https://link.invalid/careers/", "", tonight),    # 4 the board's link
-           row("zz-link", "Account Executive", J + "9", "", tonight),                       # 5 another company's
+           # 5 another company's link. The title differs on purpose: the same title, address
+           # and place under another company is a TAKEOVER, which carries its night by the
+           # rest of its id (carry_first_seen's `passed`, 2026-12-24), not by the link.
+           row("zz-link", "Regional Account Executive", J + "9", "", tonight),
            row("zz-link", "Grants Lead", J + "5", "", tonight),                             # 6 was a capture
            row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", tonight),          # 7 the same row
            row("zz-link", "Solutions Consultant II", J + "6", "Austin, TX", tonight),       # 8 beside it
