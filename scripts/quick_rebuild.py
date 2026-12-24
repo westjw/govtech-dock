@@ -244,10 +244,13 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     What the next crawl does: it reads that board under c's id, so the rows
     the holder published come back as c's - the same requisitions, keyed by
     build_board's own opening_id() and posting_id() for c, put through c's
-    own narrowing filters, and dated `generated`, because to
-    carry_first_seen() a new id is a new row and the crawl dates it the day
-    it reads it. `rows` are the holder's crawled rows (manual rows are not
-    among them; they belong to their own company id).
+    own narrowing filters, and dated as the holder's row was (first_seen
+    carried, 2026-12-24: dated `generated`, the redraw's night, a seller the
+    board had shown for weeks under the holder was mailed again as new by the
+    twice-weekly and weekly digests; the crawl's carry_first_seen carries the
+    same day across a board that changed hands). `rows` are the holder's
+    crawled rows (manual rows are not among them; they belong to their own
+    company id).
 
     Returns (rows, crawl, why). `crawl` is the CRAWL_FIELDS a crawl would
     write for c, or None where nothing of the holder's read can be handed
@@ -312,7 +315,7 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
             # gives it c's.
             why = (f"took over {gone.get('name')}'s board, and its rows with no "
                    f"url of their own point at {fallback}")
-        q.update(id=rid, opening_id=oid, company_id=cid, first_seen=generated)
+        q.update(id=rid, opening_id=oid, company_id=cid, first_seen=p.get("first_seen") or generated)
         if bb.roles.not_a_listing(title, c["name"]):
             continue                    # not an opening; the crawl counts none
         # a listed giant's posting is the giant's, under c as under anyone (the crawl's rule:

@@ -2932,13 +2932,26 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
     the day across. (The id itself still moves: keyed on the job id instead,
     ImageTrend's 7 postings on the board would all have moved ids the night
     their company moved from html to jobscore.)"""
-    prev, legacy, jobs, named = {}, {}, {}, {}
+    prev, legacy, jobs, named, passed = {}, {}, {}, {}, {}
     for p in prev_postings:
         seen = p.get("first_seen")
         if not seen:
             continue
         if p["id"] not in prev or seen < prev[p["id"]]:
             prev[p["id"]] = seen
+        # A BOARD THAT CHANGED HANDS (2026-12-24, open problem co-takeover-remails): the
+        # holder of a shared board leaves the file and the company that follows it reads
+        # the same board, so each posting comes back under that company's id - the same
+        # title, address and place (posting_id hashes the address and the place after the
+        # company) with the company half changed. Matched on ids alone it was dated the
+        # night of the change and every twice-weekly and weekly digest mailed a seller the
+        # board had shown for weeks again as new. The rest of its id carries the day across
+        # (quick_rebuild.takeover carries it the same way for the redraw).
+        cid = p.get("company_id")
+        if cid and p["id"].startswith(cid + "::") and p["id"] != opening_id(cid, p.get("title")):
+            rest = p["id"][len(cid) + 2:]
+            if rest not in passed or seen < passed[rest]:
+                passed[rest] = seen
         job = ats.jobscore_posting(p.get("url"))
         if job:
             key = (p.get("company_id"), job[1])
@@ -2980,6 +2993,8 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         if not was and p.get("company_id"):
             key = posting_key(p.get("url"))
             was = named.get((p["company_id"], key)) if key else None
+        if not was and p.get("company_id") and str(p.get("id", "")).startswith(p["company_id"] + "::"):
+            was = passed.get(p["id"][len(p["company_id"]) + 2:])
         # A CAPTURE IS DATED THE FIRST NIGHT A CRAWL LISTED IT (2026-12-08). A redraw draws a
         # new capture under the night of the crawl it redraws, and the review's redraw runs
         # after that night's digest has gone out, so carried from that board a capture found

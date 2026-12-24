@@ -55306,19 +55306,23 @@ def check_a_board_taken_over_hands_over_its_waiting_roles() -> int:
 
 def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
     """A ROLE THAT WAITED UNDER A BOARD'S HOLDER, SHOWN AFTER ANOTHER COMPANY TAKES THE BOARD
-    OVER, is mailed once by every cadence (2026-12-08).
+    OVER, is mailed once by every cadence (2026-12-08), and A SELLER HANDED OVER IS MAILED BY
+    NONE AGAIN (2026-12-24, open problem co-takeover-remails).
 
     The holder of a shared board leaves the file; the review's redraw hands its rows to the
-    company that now holds the board alone (quick_rebuild.takeover), dated the night of the
-    crawl it redraws. The holder's waiting roles were never rows: the next crawl reads the
-    board under the heir and draws them, the heir being government-first, dated that night,
-    so each cadence's next digest carries them once. The seller handed over is not mailed
-    again to a daily subscriber.
+    company that now holds the board alone (quick_rebuild.takeover). The holder's waiting
+    roles were never rows: the next crawl reads the board under the heir and draws them, the
+    heir being government-first, dated that night, so each cadence's next digest carries
+    them once. The seller handed over keeps the night it first showed under the holder
+    (takeover carries the holder's first_seen; dated the redraw's night, every twice-weekly
+    and weekly subscriber was mailed it again as new), and so does it where no redraw ran
+    between and the crawl itself reads the board under the heir (carry_first_seen, by the
+    rest of its id).
 
     Offline in a sandbox: crawl 12-09 (Selftest Holder holds the board, Selftest Heir follows
     it; nobody has profiled the holder, so its engineer waits); the holder leaves the file and
-    the heir is profiled government-first; the redraw; crawl 12-10; digest.build() for each
-    cadence on every day to 12-31.
+    the heir is profiled government-first; the redraw (or none); crawl 12-10; digest.build()
+    for each cadence (daily, twice-weekly, weekly) on every day to 12-31.
     """
     import build_board as bb
     import digest as dg
@@ -55345,45 +55349,54 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
                   "scope_reviews.json": {}, "scope_decisions.json": {},
                   "held_roles.json": {"roles": [bb.held_note(holder, eng["id"], eng["opening_id"], eng["title"],
                                                              eng["location"], eng["url"], eng["first_seen"], True)]}})
-    with _board_sandbox(files) as tmp:
-        (tmp / "history").mkdir()
-        (tmp / "history" / "2026-11-01.json").write_text(json.dumps({"date": "2026-11-01", "ids": [ae["id"]]}))
-        with _crawl_day("2026-12-09"):
-            _offline_crawl({"organizations": [{"id": holder["id"]}], "postings": [ae, eng]})
-        board1 = json.loads((tmp / "board.json").read_text())
-        follows = {o["id"]: o.get("shares_board_with") for o in board1["organizations"]}
-        (tmp / "companies.json").write_text(json.dumps([heir]))
-        (tmp / "scope_profiles.json").write_text(json.dumps({heir["id"]: {"buyers": "government-first"}}))
-        rc, text = _redraw_quietly(["--write"])
-        board2 = json.loads((tmp / "board.json").read_text())
-        with _crawl_day("2026-12-10"):
-            # the board answers the same rows to whoever points at it now
-            _offline_crawl({"organizations": [{"id": heir["id"]}],
-                            "postings": [row(heir, "Account Executive", 1, "x"), row(heir, "Software Engineer", 2, "x")]})
-        board3 = json.loads((tmp / "board.json").read_text())
     shown = lambda b: sorted((p["company_id"], p["title"], p["first_seen"]) for p in b["postings"])
-    if follows.get(heir["id"]) != holder["id"] or shown(board1) != [(holder["id"], "Account Executive", "2026-11-01")]:
-        errors += fail(f"crawl 12-09 shows {shown(board1)} with the heir following {follows.get(heir['id'])}; the "
-                       f"fixture needs the holder to hold the board, its seller shown and its engineer waiting")
-    if rc != 0 or shown(board2) != [(heir["id"], "Account Executive", "2026-12-09")]:
-        errors += fail(f"the takeover's redraw (rc {rc}) shows {shown(board2)}; the heir holds the seller, dated "
-                       f"the crawl it redraws (12-09), and draws nothing that was never a row:\n{text[-300:]}")
-    if shown(board3) != [(heir["id"], "Account Executive", "2026-12-09"), (heir["id"], "Software Engineer", "2026-12-10")]:
-        errors += fail(f"crawl 12-10 shows {shown(board3)}; the holder's waiting engineer comes on under the heir "
-                       f"dated the night it first shows (12-10), the seller keeps its night")
-    for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
-        sub, times = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, collections.Counter()
-        day = dt.date(2026, 12, 10)
-        while day <= dt.date(2026, 12, 31):
-            d = dg.build(board3, sub, day)
-            if d.get("send"):
-                times.update(h["title"] for h in d["roles"])
-                sub["last_sent"] = day.isoformat()
-            day += dt.timedelta(days=1)
-        if times.get("Software Engineer") != 1 or (cadence == "daily" and times.get("Account Executive")):
-            errors += fail(f"a {cadence} subscriber last mailed {last} gets {dict(times)} between 12-10 and 12-31; "
-                           f"the engineer first shown after the takeover belongs in exactly one digest, and a "
-                           f"daily subscriber is not mailed the handed-over seller again")
+    for redrawn in (True, False):
+        how = "after the takeover's redraw" if redrawn else "with no redraw between"
+        with _board_sandbox(files) as tmp:
+            (tmp / "history").mkdir()
+            (tmp / "history" / "2026-11-01.json").write_text(json.dumps({"date": "2026-11-01", "ids": [ae["id"]]}))
+            with _crawl_day("2026-12-09"):
+                _offline_crawl({"organizations": [{"id": holder["id"]}], "postings": [ae, eng]})
+            board1 = json.loads((tmp / "board.json").read_text())
+            follows = {o["id"]: o.get("shares_board_with") for o in board1["organizations"]}
+            (tmp / "companies.json").write_text(json.dumps([heir]))
+            (tmp / "scope_profiles.json").write_text(json.dumps({heir["id"]: {"buyers": "government-first"}}))
+            if redrawn:
+                rc, text = _redraw_quietly(["--write"])
+                board2 = json.loads((tmp / "board.json").read_text())
+            with _crawl_day("2026-12-10"):
+                # the board answers the same rows to whoever points at it now
+                _offline_crawl({"organizations": [{"id": heir["id"]}],
+                                "postings": [row(heir, "Account Executive", 1, "x"),
+                                             row(heir, "Software Engineer", 2, "x")]})
+            board3 = json.loads((tmp / "board.json").read_text())
+        if follows.get(heir["id"]) != holder["id"] or shown(board1) != [(holder["id"], "Account Executive", "2026-11-01")]:
+            errors += fail(f"crawl 12-09 shows {shown(board1)} with the heir following {follows.get(heir['id'])}; the "
+                           f"fixture needs the holder to hold the board, its seller shown and its engineer waiting")
+        if redrawn and (rc != 0 or shown(board2) != [(heir["id"], "Account Executive", "2026-11-01")]):
+            errors += fail(f"the takeover's redraw (rc {rc}) shows {shown(board2)}; the heir holds the seller, dated "
+                           f"the night it first showed under the holder (11-01), and draws nothing that was never "
+                           f"a row:\n{text[-300:]}")
+        if shown(board3) != [(heir["id"], "Account Executive", "2026-11-01"),
+                             (heir["id"], "Software Engineer", "2026-12-10")]:
+            errors += fail(f"crawl 12-10 {how} shows {shown(board3)}; the holder's waiting engineer comes on under the "
+                           f"heir dated the night it first shows (12-10), the seller keeps the holder's night (11-01)")
+        # every cadence, last mailed after the seller first showed under the holder (so it
+        # has had it) and before the night of the takeover
+        for cadence, last in (("daily", "2026-12-09"), ("daily", "2026-12-08"), ("twice", "2026-12-08"),
+                              ("twice", "2026-12-05"), ("weekly", "2026-12-02"), ("weekly", "2026-11-25")):
+            sub, times = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, collections.Counter()
+            day = dt.date(2026, 12, 10)
+            while day <= dt.date(2026, 12, 31):
+                d = dg.build(board3, sub, day)
+                if d.get("send"):
+                    times.update(h["title"] for h in d["roles"])
+                    sub["last_sent"] = day.isoformat()
+                day += dt.timedelta(days=1)
+            if times.get("Software Engineer") != 1 or times.get("Account Executive"):
+                errors += fail(f"{how}, a {cadence} subscriber last mailed {last} gets {dict(times)} between 12-10 "
+                               f"and 12-31; the engineer first shown after the takeover belongs in exactly one "
+                               f"digest, and no cadence mails the handed-over seller again")
     return errors
 
 

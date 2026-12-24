@@ -12117,7 +12117,13 @@ refused while it runs.
 - **A shared board whose holder left the file passes on as the crawl passes
   it** (`quick_rebuild.takeover()`): the company now holding it alone takes
   the holder's crawled rows, re-keyed under its own id by `opening_id()` and
-  `posting_id()`, dated `generated`, through its own filters; one still
+  `posting_id()`, dated as the holder's row was (its `first_seen` carried since
+  2026-12-24: dated `generated`, a seller shown for weeks under the holder was
+  mailed again as new by the twice-weekly and weekly digests; a crawl that reads
+  the board under the new holder with no redraw between carries the same day,
+  `carry_first_seen` matching the rest of the posting id - title, address and
+  place - under the new company: `check_a_role_shown_after_a_takeover_is_mailed_once`
+  asserts no cadence mails a handed seller twice), through its own filters; one still
   following names the new holder. Where the holder's read cannot pass exactly
   the new holder waits by name instead. Its sled_only dropped roles the new
   holder would keep, or its rows took its website as their url: the rows pass
