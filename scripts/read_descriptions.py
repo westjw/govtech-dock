@@ -694,6 +694,8 @@ def main() -> int:
     if a.fill:
         return fill(board, companies, a.company, a.limit if "--limit" in sys.argv else 0, a.write)
 
+    if not a.dry_run and (n := jd_store.pass_on(JD, board["postings"])):
+        print(f"{n} ad(s) on file moved to the company that took their board over: not asked for again")
     skipped: collections.Counter = collections.Counter()
     today_d = dt.date.today()
     work = worklist(board, companies, a.company, today_d, skipped)

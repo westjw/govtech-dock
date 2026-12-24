@@ -57787,7 +57787,24 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
     """
     import build_board as bb
     import digest as dg
+    import jd_store
+    import read_descriptions as rd
     errors = 0
+    # hand_over() guesses nothing: a company still on the board keeps its ads, an address
+    # two companies carry is nobody's, and an heir's own ad is never written over
+    say = lambda t: {"text": t * 60, "chars": len(t) * 60, "ids": ["old::ae::1"]}            # noqa: E731
+    at = lambda *who: [{"company_id": c, "id": f"{c}::ae::1", "url": "u", "title": "AE"} for c in who]  # noqa: E731
+    for what, old, rows, want in (
+            ("one heir", {"old": {"u": say("a")}}, at("new"), {"new": ["u"]}),
+            ("a posting's own entry", {"old": {"u#old::ae::1": say("a")}}, at("new"), {"new": ["u#new::ae::1"]}),
+            ("the holder still listed", {"old": {"u": say("a")}}, [dict(at("old")[0], url="v")] + at("new"), {"old": ["u"]}),
+            ("two companies at the address", {"old": {"u": say("a")}}, at("new", "two"), {"old": ["u"]}),
+            ("the heir's own ad", {"old": {"u": say("a")}, "new": {"u": say("b")}}, at("new"), {"old": ["u"], "new": ["u"]})):
+        got = {c: sorted(ads) for c, ads in jd_store.hand_over(old, rows)[0].items() if ads}
+        if got != want:
+            errors += fail(f"ads of a company that left the board ({what}) go to {got}, not {want}")
+    if jd_store.hand_over({"old": {"u": say("a")}, "new": {"u": say("b")}}, at("new"))[0]["new"]["u"]["text"][0] != "b":
+        errors += fail("an ad of the company that left was written over the heir's own")
     real_cos = json.loads((DATA / "companies.json").read_text())
     tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
     base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
@@ -57804,6 +57821,11 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
                 "url": url, "first_seen": first, "source": "ats", "is_us": True,
                 "quota_carrying": bb.roles.is_quota_carrying(title)}
     ae, eng = row(holder, "Account Executive", 1, "2026-11-01"), row(holder, "Software Engineer", 2, "2026-11-20")
+    # THE NIGHT IT WAITED AND ITS AD GO WITH IT (merged review, 2026-12-24: the day
+    # alone did, so the seller counted as one the heir had just opened, and its ad was
+    # dropped as a closed job's and asked for again)
+    ae["waited_since"] = "2026-10-20"
+    words = "You will sell software to counties and to the clerks who run them. " * 5
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": [holder, heir], "board.json": {"organizations": [], "postings": [ae]},
                   "manual.json": {"postings": [], "checks": {}}, "scope_profiles.json": {},
@@ -57816,6 +57838,8 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
         with _board_sandbox(files) as tmp:
             (tmp / "history").mkdir()
             (tmp / "history" / "2026-11-01.json").write_text(json.dumps({"date": "2026-11-01", "ids": [ae["id"]]}))
+            # (read off the posting's own page: the board's list gives none)
+            jd_store.put(tmp / "jd", holder["id"], ae["url"], words, "detail", "2026-12-08", [ae["id"]])
             with _crawl_day("2026-12-09"):
                 _offline_crawl({"organizations": [{"id": holder["id"]}], "postings": [ae, eng]})
             board1 = json.loads((tmp / "board.json").read_text())
@@ -57825,12 +57849,40 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
             if redrawn:
                 rc, text = _redraw_quietly(["--write"])
                 board2 = json.loads((tmp / "board.json").read_text())
+                # (the reader runs before the crawl, on the redrawn board: it passes the ad on
+                # rather than ask the employer for it again)
+                asked = []
+                keep_rd = (rd.JD, rd.DATA, rd.CACHE, rd.attempt, sys.argv)
+                rd.JD, rd.DATA, rd.CACHE = tmp / "jd", tmp, tmp / "jd_cache.json"
+                rd.attempt = lambda r: asked.append(r["url"]) or (None, "no_ad", None)
+                sys.argv = ["read_descriptions.py"]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rd.main()
+                finally:
+                    rd.JD, rd.DATA, rd.CACHE, rd.attempt, sys.argv = keep_rd
+                if asked or ae["url"] not in jd_store.load(tmp / "jd", heir["id"]):
+                    errors += fail(f"after a takeover's redraw the reader asks {len(asked)} page(s) for ads the "
+                                   f"store already holds under the company that left")
+                if [p.get("waited_since") for p in board2["postings"]] != ["2026-10-20"]:
+                    errors += fail("a takeover's redraw loses the night a handed-over role first waited")
             with _crawl_day("2026-12-10"):
                 # the board answers the same rows to whoever points at it now
                 _offline_crawl({"organizations": [{"id": heir["id"]}],
                                 "postings": [row(heir, "Account Executive", 1, "x"),
                                              row(heir, "Software Engineer", 2, "x")]})
             board3 = json.loads((tmp / "board.json").read_text())
+            ads, unsound = jd_store.load_all(tmp / "jd"), jd_store.problems(tmp / "jd", board3, "2026-12-10")
+        carried = {p["title"]: p for p in board3["postings"]}.get("Account Executive") or {}
+        if carried.get("waited_since") != "2026-10-20":
+            errors += fail(f"{how}, the handed-over seller's waited_since is {carried.get('waited_since')!r}, not the "
+                           f"holder's 2026-10-20: it counts for momentum as a role the heir has just opened")
+        if [p.get(jd_store.MARK) for p in board1["postings"]] != [len(words.strip())]:
+            errors += fail("the fixture's ad is not marked on the holder's own posting")
+        if not carried.get(jd_store.MARK) or list(ads) != [heir["id"]] or unsound \
+                or ads[heir["id"]].get(ae["url"], {}).get("read_on") != "2026-12-08":
+            errors += fail(f"{how}, the ad on file did not follow its posting to the company that took the board "
+                           f"over: ads of {sorted(ads)}, marked {carried.get(jd_store.MARK)}, {unsound[:2]}")
         if follows.get(heir["id"]) != holder["id"] or shown(board1) != [(holder["id"], "Account Executive", "2026-11-01")]:
             errors += fail(f"crawl 12-09 shows {shown(board1)} with the heir following {follows.get(heir['id'])}; the "
                            f"fixture needs the holder to hold the board, its seller shown and its engineer waiting")

@@ -286,6 +286,72 @@ def key_of(row: dict, url: str) -> str:
     return k if isinstance(k, str) and k else (url or "")
 
 
+def hand_over(old: dict[str, dict], postings: list, keys=()) -> tuple[dict[str, dict], int]:
+    """`old` with the ads of a company that LEFT THE BOARD under the company its
+    postings are now under, and how many moved. `old` itself is not changed.
+
+    A board that changes hands (its holder merged away; the company that followed
+    it reads the same board) brings every posting back under the heir's id at the
+    same address. The store is one file a company, so those ads were dropped as
+    jobs gone and each page asked for again (merged review, 2026-12-24).
+
+    Only where nothing is guessed: the old company has no posting on the board
+    at all, exactly ONE company carries the ad's address now, and that company
+    has no ad of its own there. An id moves by its rest (the title, address and
+    place after the company); an ad filed for one posting of a shared address
+    (`address#id`) moves only with that posting. `keys` are (company, address)
+    pairs beyond the postings' own (a fetcher's `_jd_key`)."""
+    on: dict[str, set] = collections.defaultdict(set)
+    at: dict[str, set] = collections.defaultdict(set)         # address -> companies carrying it
+    for p in postings:
+        if isinstance(p, dict) and p.get("company_id") and p.get("id"):
+            on[p["company_id"]].add(p["id"])
+            at[p.get("url") or ""].add(p["company_id"])
+    for cid, addr in keys:
+        at[addr].add(cid)
+    out, n = {cid: dict(ads) for cid, ads in old.items()}, 0
+    for cid in sorted(set(old) - set(on)):
+        for key in sorted(old[cid]):
+            e = old[cid][key]
+            if not has_text(e):
+                continue
+            ids = [i for i in e.get("ids") or () if isinstance(i, str)]
+            own = next((i for i in ids if key.endswith("#" + i)), None)
+            addr = key[:-len(own) - 1] if own else key
+            heirs = at.get(addr) if addr else None
+            if not heirs or len(heirs) != 1:
+                continue
+            heir = next(iter(heirs))
+            moved = [heir + i[len(cid):] for i in ids if i.startswith(cid + "::")]
+            here = sorted(set(moved) & on[heir])
+            to = f"{addr}#{here[0]}" if own and here else addr
+            if (own and not here) or has_text(out.get(heir, {}).get(to)):
+                continue
+            out.setdefault(heir, {})[to] = dict(e, ids=here or sorted(moved))
+            del out[cid][key]
+            n += 1
+    return out, n
+
+
+def pass_on(jd_dir: pathlib.Path, postings: list) -> int:
+    """hand_over() on the files themselves; how many ads moved. Read_descriptions
+    asks this before it decides what to read: when a redraw has already put a
+    board's rows under the company that took it over, the crawl that would move
+    the ads runs after the reader, which would have asked for each one again."""
+    old = load_all(jd_dir)
+    new, n = hand_over(old, postings)
+    for cid in new if n else ():
+        if new[cid] != old.get(cid):
+            f = jd_dir / f"{cid}.json"
+            if not new[cid]:
+                f.unlink(missing_ok=True)
+            elif _ID.match(cid):
+                tmp = f.with_suffix(".json.tmp")
+                tmp.write_text(body(new[cid]))
+                tmp.replace(f)
+    return n
+
+
 def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
     """What tonight's crawl leaves in the store. Writes nothing; marks `postings`.
 
@@ -299,6 +365,8 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
       - an entry no row named is kept only while a posting on the board still
         carries its address or one of its ids (a board that did not answer
         tonight, whose rows were carried);
+      - an entry of a company that left the board goes to the one that took its
+        postings over (hand_over);
       - everything else is dropped: the job is off the board (rule 4).
 
     Returns {"bodies": {company_id: file text}, "docs", "counts"}.
@@ -363,7 +431,7 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             slot["text"] = said[n]
         else:
             slot["bare"].add(pid)                             # on the board at this address, with no text tonight
-    old = load_all(jd_dir)
+    old, counts["handed_over"] = hand_over(load_all(jd_dir), postings, {(r["company_id"], r["key"]) for r in live})
     docs: dict[str, dict] = {}
     for cid in sorted(set(old) | set(rows)):
         if not _ID.match(cid or ""):
