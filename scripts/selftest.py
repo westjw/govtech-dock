@@ -38099,11 +38099,25 @@ def check_a_date_read_is_confirmed_against_its_own_page() -> int:
     confirm() read only the event's front page and called a date stated one
     click away "not found", and apply_conference_reads had no word for "the
     site read fine and says nothing about a next edition yet".
+
+    HOW A PAGE WRITES A DATE (blind review, 2026-12-24). seen_in read only the
+    catalogue's own form on the organiser's page, so "March 2nd-5th, 2099",
+    "10-13 February 2027", "Feb.10-13,2027" and "2/10/2027" were each "not
+    found" for a date the page states; 13 of the 84 answers on file were "not
+    found", and the weekly scrub files that answer as a desk flag from
+    2026-12-27. Each form is pinned here with the date it must and must not
+    confirm: numbers are read month first, a day-first match counts only where
+    the day starts what it stands in, and parsed() (what may be WRITTEN as a
+    date) still reads the catalogue's form alone. Mutants it catches: the page
+    forms never asked; the ordinal, the closed-up month, the day-first form or
+    the numbers each taken out; numbers read day first; the end of a range or
+    another month's day taken for a start.
     """
     import conference_dates as cd
     import apply_conference_reads as acr
     errors = 0
     pages = {"https://org.test/annual": "<h1>Annual Meeting</h1> See you next year.",
+             "https://org.test/ordinal": "<p>Join us October 17th-21st, 2027 in Long Beach</p>",
              "https://org.test/events": "<p>Annual Meeting: October 17-21, 2027, Long Beach</p>",
              "https://org.test/future": "<h2>Future Conferences</h2><p>2027 – Aug. 30-Sept. 2</p><p>Charlotte</p>"}
     class R:
@@ -38134,8 +38148,51 @@ def check_a_date_read_is_confirmed_against_its_own_page() -> int:
             errors += fail("a page writing the month short ('Aug. 30') read as not carrying the date it states")
         if cd.confirm({**short, "dates": "August 3 - September 2, 2027"}).get("state") != "not found":
             errors += fail("'Aug. 30' on a page confirmed a held date of August 3")
+        got = cd.confirm({**row, "url": "https://org.test/ordinal", "dates_source": None})
+        if got.get("state") != "confirmed" or got.get("saw") != "October 17th-21st, 2027" or got.get("how"):
+            errors += fail(f"a page writing 'October 17th-21st, 2027' read as {got.get('state')!r} "
+                           f"({got.get('saw')!r}) for the date it states")
     finally:
         cd.ats._page = saved
+
+    # HOW A PAGE WRITES A DATE: (the page's words, the date held, found?, how it says it found it)
+    D = dt.date
+    loose = "month and start day, with the year elsewhere on the page"
+    numbers = "written as numbers, read month first"
+    for words, held, want, how in (
+            ("Join us March 2nd-5th, 2099 in Mesa", D(2099, 3, 2), True, None),
+            ("Join us March 2nd-5th, 2099 in Mesa", D(2099, 3, 5), False, None),
+            ("May 4th through 7th, 2099", D(2099, 5, 4), True, None),
+            ("Feb.10-13,2027", D(2027, 2, 10), True, None),
+            ("Feb.10-13,2027", D(2027, 2, 13), False, None),
+            ("10-13 February 2027", D(2027, 2, 10), True, None),
+            ("10\u201313 February 2027", D(2027, 2, 10), True, None),
+            ("the 10th of February, 2027", D(2027, 2, 10), True, None),
+            ("10-13 February 2027", D(2027, 2, 13), False, None),          # where it ends, not where it starts
+            ("10 to 13 February 2027", D(2027, 2, 13), False, None),
+            ("February 5 March 9, 2027", D(2027, 3, 5), False, None),      # the 5 is February's
+            ("2/10/2027", D(2027, 2, 10), True, numbers),
+            ("02/10/2027 - 02/13/2027", D(2027, 2, 10), True, numbers),
+            ("2/10/2027", D(2027, 10, 2), False, None),                    # never day first
+            ("build 2.10.2027", D(2027, 2, 10), False, None),
+            ("2027-02-10", D(2027, 2, 10), True, None),
+            ("Doors open February 10th at noon. Fair 2027", D(2027, 2, 10), True, loose),
+            ("Doors open Feb.10 at noon. Fair 2027", D(2027, 2, 10), True, loose),
+            ("Doors open 10 February at noon. Fair 2027", D(2027, 2, 10), True, loose),
+            ("28 February - 2 March 2027", D(2027, 2, 28), True, loose),
+            ("Doors open 10 February at noon. Fair 2028", D(2027, 2, 10), False, None),
+            ("ends February 5 March madness 2027", D(2027, 3, 5), False, None),
+            ("March 20-25, 2099", D(2099, 3, 2), False, None),
+            ("New dates: May 4-7, 2099", D(2099, 3, 2), False, None)):
+        got = cd.seen_in(words, held)
+        if bool(got) != want or (got or {}).get("how") != how:
+            errors += fail(f"conference_dates.seen_in({words!r}, {held.isoformat()}) = {got!r}; expected "
+                           f"{'the date found' if want else 'nothing'}"
+                           + (f", said as {how!r}" if how else ""))
+    for words in ("March 2nd-5th, 2099", "10-13 February 2027", "Feb.10-13,2027", "2/10/2027", "2027-02-10"):
+        if cd.parsed(words):
+            errors += fail(f"conference_dates.parsed reads {words!r}: the page's forms may confirm a date on "
+                           f"file, never become one (the catalogue writes one form)")
 
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-reads-"))
     saved_data = acr.DATA
