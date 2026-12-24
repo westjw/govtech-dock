@@ -1757,5 +1757,22 @@
       "scripts/review_roles.py",
       "scripts/read_descriptions.py"
     ]
+  },
+  {
+    "id": "conf-rolled-rows-need-a-new-tag",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "pile",
+    "count": 115,
+    "subject": "115 conference rows carry last year's tag on next year's dates, and nothing starts the new edition's tag",
+    "says": "Counted on data/conferences.json on 2026-12-24: 115 of the 179 rows are tagged a year behind their dates (ICMA 2026 with 2027's dates). An exhibitor list is filed under the tag, so on such a row the floor re-check takes only a list that names the tag's own year. 54 of the 115 have no exhibitor address: a link found on their event page must show that year, or it reads 'needs a person'. 24 have an address that names no such year: the page is read, and the row is 'skipped' unless its own words name that year and no later one. So the coming edition's exhibitors are not filed for any of the 115. The narrower fault, next year's sponsors read into last year's floor, is fixed (conf-recheck-next-edition-page).",
+    "next": "OWNER: when a conference's dates roll to next year, should the scrub start a new tag for the new edition on its own (the old one moves to 'went to'), or keep that as a step you approve per conference? Until a row's tag is rolled, its new edition's exhibitor list is not read.",
+    "evidence": [
+      "scripts/floor_recheck.py",
+      "data/conferences.json"
+    ],
+    "filed_by": "agent:session-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
   }
 ]

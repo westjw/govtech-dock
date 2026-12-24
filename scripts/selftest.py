@@ -125199,6 +125199,26 @@ def check_floor_recheck_never_rereads_an_ended_floor_from_a_rolled_over_page() -
                 errors += fail(f"a skip does not say why (the edition, and the year the page shows): {o['note']}")
             if fetched.count(sponsors) > 1:
                 errors += fail(f"a skipped floor was fetched {fetched.count(sponsors)} times")
+        # THE FIRST READ FAILS AND THE NEXT WOULD ANSWER (merged review, 2026-12-24):
+        # a failed look at the page is no proof of its edition, and the sweep behind it
+        # fetched the address again with no test at all and staged 2027's names
+        for what, c in (("its dates rolled on to 2027", rolled), ("its dates past", past)):
+            fetched.clear()
+
+            def flaky(url, **k):
+                if not fetched:
+                    fetched.append(url)
+                    raise TimeoutError("timed out")
+                return fake_page(url, **k)
+            fr.ats._page = flaky
+            o = fr.check(c, today)
+            fr.ats._page = fake_page
+            if o["kind"] != "unreadable" or o["staged"] is not None or len(fetched) != 1:
+                errors += fail(f"3CMA 2026 ({what}): the first read of {sponsors} timed out and the sweep's own "
+                               f"fetch, {len(fetched) - 1} more, was used with no edition test: {o['kind']}, "
+                               f"{len((o['staged'] or {}).get('exhibitors') or [])} name(s) of 2027 staged")
+            elif "TimeoutError" not in o["note"] or "2026" not in o["note"]:
+                errors += fail(f"an unreadable ended floor does not say what failed and which edition: {o['note']}")
         o = fr.check({**past, "exhibitor_url": "https://bare.test/sponsors"}, today)
         if o["kind"] != "skipped":
             errors += fail(f"an ended floor was re-read from a page that names no year: {o['kind']}")
