@@ -224,7 +224,8 @@ def _schema_ad(row: dict, *, alone_is_mine: bool) -> str:
     worse than having none.
     """
     url = row["url"]
-    nodes = ats.jobposting_nodes(ats._page(url).text or "")
+    page = ats._page(url).text or ""
+    nodes = ats.jobposting_nodes(page)
     described = [n for n in nodes if isinstance(n.get("description"), str) and n["description"].strip()]
     if not described:
         raise NoAd(url)
@@ -239,7 +240,33 @@ def _schema_ad(row: dict, *, alone_is_mine: bool) -> str:
         mine = described
     if len(mine) != 1:
         raise NotThisPosting(url)
-    return ats.plain_html(mine[0]["description"])
+    return _shape_of_page(ats.plain_html(mine[0]["description"]), page)
+
+
+def _shape_of_page(jd: str, page: str) -> str:
+    """`jd` in the shape the page draws it, where its own block lost it.
+
+    A site can write its JobPosting description as one flat text (First
+    Arriving's three, up to 3,710 characters with no line break) under an ad
+    with paragraphs and lists. The lines of the page whose words, run together,
+    are exactly the description's are the same ad; any other words and the flat
+    text stands. Nothing is added to it and nothing left out."""
+    if not jd_store.one_block(str(jd)):
+        return jd
+    bare = lambda x: re.sub(r"\W+", "", x).casefold()        # noqa: E731
+    want = bare(str(jd))
+    lines = ats.ad_shape(ats.plain_html(page)).split("\n")
+    for i, line in enumerate(lines):
+        if not bare(line) or not want.startswith(bare(line)):
+            continue
+        run = ""
+        for k in range(i, len(lines)):
+            run += bare(lines[k])
+            if run == want:
+                return ats.Ad(str(jd), "\n".join(lines[i:k + 1]))
+            if not want.startswith(run):
+                break
+    return jd
 
 
 def _bamboohr(row: dict) -> str:
@@ -274,6 +301,13 @@ def _successfactors(row: dict) -> str:
     return ats.successfactors_ad(page)
 
 
+def _zohorecruit(row: dict) -> str:
+    ad = ats.zoho_ad(row["url"])
+    if not ad:
+        raise NoAd(row["url"])
+    return ad
+
+
 def _jobvite(row: dict) -> str:
     return ats.jobvite_ad(row["url"], ats.jobvite_slug(row["ref"]))[0]
 
@@ -283,6 +317,7 @@ READERS = {
     "bamboohr": _bamboohr,
     "smartrecruiters": _smartrecruiters,
     "jobvite": _jobvite,
+    "zohorecruit": _zohorecruit,
     # an ATS's own posting page carries that posting and no other
     "jazzhr": lambda r: _schema_ad(r, alone_is_mine=True),
     "breezy": lambda r: _schema_ad(r, alone_is_mine=True),
@@ -311,6 +346,10 @@ READERS = {
 # company's board itself, is never asked. check_jd_backfill_targets_real_pages
 # re-derives that from the board rather than trusting this set.
 DETAIL_TYPES = set(READERS)
+# In READERS and in the list answer too: the list's copy of the ad comes with
+# its line breaks gone (jd_store.one_block), or as a teaser. The nightly crawl
+# and --fill file it as it is, and the posting's own page is asked for the shape.
+FLAT_IN_THE_LIST = {"zohorecruit"}
 # Unread, with a reader in ats.py that needs a key the BOARD does not keep (or
 # no reader at all): counted and said by every run, never asked.
 NO_KEY_TYPES = {"rippling": "the record's uuid", "oracle": "the requisition id",
@@ -400,7 +439,8 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
         if cid not in docs:
             docs[cid] = jd_store.load(JD, cid)
         have = docs[cid].get(url)
-        if jd_store.has_text(have) and (have.get("source") != "detail"
+        flat = atype in FLAT_IN_THE_LIST and jd_store.has_text(have) and jd_store.one_block(have["text"])
+        if jd_store.has_text(have) and not flat and (have.get("source") != "detail"
                                         or _days_since(have.get("read_on"), today) < jd_store.REREAD_DAYS):
             continue
         if p.get(jd_store.MARK) and not jd_store.has_text(have):
@@ -581,7 +621,8 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
         atype = (a.get("type") or "").lower()
         if only and cid != only:
             continue
-        if atype in ("", "unknown", "html", "workday") or atype in READERS or a.get("ref") is None:
+        if atype in ("", "unknown", "html", "workday") or (atype in READERS and atype not in FLAT_IN_THE_LIST) \
+                or a.get("ref") is None:
             continue
         ads = jd_store.load(JD, cid)
         on_file = {i for e in ads.values() if jd_store.has_text(e) for i in e.get("ids") or ()}

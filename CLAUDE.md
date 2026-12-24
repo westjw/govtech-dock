@@ -9928,6 +9928,14 @@ fires.
   undivided digits with no word for a telephone, a contact or an address beside
   them, and a number in words. `check_a_job_ad_carries_no_contact_detail` reads
   every file in `data/jd/`.
+  THE SHAPE OF AN AD is `ats._ad_shape_of`: a tag inside a sentence closes up, a
+  source line end inside a paragraph is a space. The FLAT text (`plain_html`) is
+  what pay and the role review's digests are read from, and does not change with
+  it. Lever sends every field twice and the plain copy can be short (one ad: 739
+  of 5,873 characters), so `_lever_field` reads both. Zoho's list flattens the
+  ad: the reader asks the posting's own page (`FLAT_IN_THE_LIST`), and a list
+  copy with no line break never replaces that reading.
+  `check_an_ad_keeps_its_words_and_its_shape`.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in

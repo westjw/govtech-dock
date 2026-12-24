@@ -42004,6 +42004,132 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
     return errors
 
 
+def check_an_ad_keeps_its_words_and_its_shape() -> int:
+    """An ad reads on the role page as it does on the employer's (review,
+    2026-12-24): no word cut in two by a <span>, no space before its full stop,
+    its paragraphs and lists kept where a board flattened them on the way, and
+    the whole of it where a board's plain copy holds only part.
+
+      inline   all 15 Versaterm ads read "T his position requires": any tag but
+               b, strong, em, i and u became a space.
+      wrapped  a line end inside a marked paragraph is the source's wrapping.
+      Lever    "AI Architect" had 739 characters of company boilerplate in
+               descriptionPlain and the 5,873-character ad only in description.
+      Zoho     the list's text has no line break in 11,788 characters; the
+               posting's own page has the markup. Its reading is not replaced
+               by the next night's flat list copy.
+      a page   a site whose JobPosting text is one flat run (First Arriving) is
+               given the shape its own page draws the same words in.
+
+    The FLAT text, which pay and the role review's digests are read from, stays
+    what it was except where Lever's plain copy was short.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import jd_store
+    import read_descriptions as rd
+    errors = 0
+    shape = lambda m: ats.ad_shape(ats.plain_html(m))           # noqa: E731
+    for tag in ("span", "a", "font", "sup", "sub", "small", "mark", "code", "s", "del", "ins", "label", "o:p"):
+        got = shape(f"<p>T<{tag} class='x'>his</{tag}> role sells to <{tag}>counties</{tag}>.</p>")
+        if got != "This role sells to counties.":
+            errors += fail(f"<{tag}> inside a sentence leaves a cut word or a stray space: {got!r}")
+    for markup, want in (
+            ("<p><span>Remote</span><span>Full time</span></p>", "Remote Full time"),
+            ("<p>One<img src='x'>two</p>", "One two"),
+            ("<p>We sell to counties\n   and cities.</p>\n<p>Apply.</p>", "We sell to counties and cities.\n\nApply."),
+            ("line one\nline two", "line one\nline two"), ("<b>line one</b>\nline two", "line one\nline two")):
+        if shape(markup) != want:
+            errors += fail(f"an ad's words run together, or its lines are lost: {markup!r} is drawn {shape(markup)!r}")
+    if str(ats.plain_html("<p>T<span>his</span> role.</p>")) != "T his role.":
+        errors += fail("the flat text pay is parsed from changed with the ad's shape: it is what every digest on "
+                       "file was made from")
+    # LEVER, its fields twice
+    long = "Lead the design of our geographic platform. "
+    whole = "<div><b>About us</b></div><p>We map counties.</p><p><strong>The role</strong></p><ul><li>" \
+            + long * 12 + "</li><li>Mentor</li></ul>"
+    short = ats._lever_jd({"descriptionPlain": "About us\nWe map counties.\n", "description": whole,
+                           "openingPlain": "About us\nWe map counties.\n",
+                           "opening": "<div><b>About us</b></div><p>We map counties.</p>",
+                           "additionalPlain": "Equal opportunity."})
+    if str(short).count("Lead the design") != 12 or str(short).count("We map counties") != 1 \
+            or "\n- Mentor" not in ats.ad_shape(short) or not str(short).endswith("Equal opportunity."):
+        errors += fail(f"a Lever ad whose plain copy holds only the company's introduction is filed without the "
+                       f"job (or says it twice): {ats.ad_shape(short)[:160]!r}")
+    same = ats._lever_jd({"descriptionPlain": "Sell to T cities\nTravel\nWrite", "lists": [
+        {"text": "You bring", "content": "<li>Grit</li><li>Tact</li>"}],
+        "description": "<p>Sell to <span>cities</span></p><ul><li>Travel</li><li>Write</li></ul>"})
+    if str(same) != "Sell to T cities\nTravel\nWrite\n\nYou bring\n\nGrit\nTact" \
+            or ats.ad_shape(same) != "Sell to cities\n\n- Travel\n- Write\n\n## You bring\n\n- Grit\n- Tact":
+        errors += fail(f"a Lever ad's flat words changed, or its lists and headings are not drawn: {str(same)!r} / "
+                       f"{ats.ad_shape(same)!r}")
+    # ZOHO, the posting's own page
+    base, jid = "https://acmegov.zohorecruit.com/jobs/Careers", "565243000026177001"
+    markup = "<span id=\"spandesc\"><p>About the role\u2019s work</p><ul>" + "".join(
+        f"<li>Duty number {w} for the state's agencies and the counties beside them</li>"
+        for w in ("one", "two", "three", "four") * 8) + "</ul></span>"
+    said = json.dumps([{"id": jid, "Posting_Title": "Analyst", "Publish": True, "Job_Description": markup}])
+    said = said.replace("\\", "\\\\").replace('"', "\\x22").replace("'", "\\'").replace("/", "\\/").replace("-", "\\-")
+    page = f"<html><script>var x = {{}};\nvar jobs = JSON.parse('{said}');\nvar meta = 1;</script></html>"
+
+    class R:
+        def __init__(self, text):
+            self.text, self.status_code, self.headers = text, 200, {}
+    keep, keep_jd = ats._page, rd.JD
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    tried: list = []
+    unseal = _sealed(ats, tried)
+    try:
+        ats._page = lambda u, **kw: R(page)
+        row = {"url": f"{base}/{jid}", "title": "Analyst", "ats": "zohorecruit"}
+        ad, kind = rd.read_one(row)
+        shaped = ats.ad_shape(ad)
+        if kind != "read" or shaped.count("\n- Duty number") != 32 or "\u2019s work" not in shaped or "\\" in shaped:
+            errors += fail(f"zohorecruit: the ad on a posting's own page is not read with its list ({kind}): "
+                           f"{shaped[:120]!r}")
+        if ats.zoho_ad(f"{base}/565243000026177009") != "" or rd.read_one(dict(row, url=f"{base}/9"))[1] != "no_ad":
+            errors += fail("zohorecruit: another job's ad was read as this posting's")
+        # what is asked: the flat copy on file, never one with its shape; and the
+        # shaped reading outlives the next night's flat list copy
+        flat = " ".join(str(ad).split())
+        rd.JD = tmp
+        board = {"postings": [{"company_id": "co", "company": "Co", "id": "a", "url": row["url"], "title": "Analyst",
+                               "source": "ats", "jd_chars": 1}]}
+        cos = [{"id": "co", "ats": {"type": "zohorecruit", "ref": base}}]
+        day = dt.date.today().isoformat()
+        jd_store.put(tmp, "co", row["url"], flat, "list", day, ["a"])
+        first = [r["url"] for r in rd.worklist(board, cos, None)]
+        jd_store.put(tmp, "co", row["url"], shaped, "detail", day, ["a"])
+        second = [r["url"] for r in rd.worklist(board, cos, None)]
+        if first != [row["url"]] or second:
+            errors += fail(f"zohorecruit: asked {first} with the flat copy on file and {second} with the shaped "
+                           f"one: the first is the reason to ask, the second has nothing left to ask for")
+        night = [{"company_id": "co", "key": row["url"], "id": "a", "text": flat, "source": "list"}]
+        kept = jd_store.plan(tmp, [dict(board["postings"][0])], night, day)["docs"]["co"][row["url"]]
+        if "\n- Duty number" not in kept["text"] or kept["ids"] != ["a"] or kept["source"] != "detail":
+            errors += fail("the night after a posting's page was read, the list's copy with no line break in it "
+                           "replaces the ad: one block again, and the page asked for again every night")
+        edited = [dict(night[0], text="A new ad.\n\n" + "It says other things. " * 20)]
+        if "A new ad." not in jd_store.plan(tmp, [dict(board["postings"][0])], edited, day)["docs"]["co"][
+                row["url"]]["text"]:
+            errors += fail("a list copy that has its line breaks no longer replaces an older reading")
+        # A SITE'S OWN BLOCK, FLAT UNDER A SHAPED PAGE
+        node = json.dumps({"@type": "JobPosting", "title": "Analyst", "description": flat})
+        around = f'<html><script type="application/ld+json">{node}</script><nav>Jobs</nav>{{}}<p>Apply now</p></html>'
+        ats._page = lambda u, **kw: R(around.replace("{}", markup))
+        got = ats.ad_shape(rd._schema_ad(row, alone_is_mine=False))
+        ats._page = lambda u, **kw: R(around.replace("{}", markup.replace("three", "3")))
+        other = ats.ad_shape(rd._schema_ad(row, alone_is_mine=False))
+        if got != shaped or other != flat:
+            errors += fail(f"a flat JobPosting text is not given the shape its page draws it in, or is given the "
+                           f"shape (and words) of a page that says something else: {got[:80]!r} / {other[:80]!r}")
+    finally:
+        ats._page, rd.JD = keep, keep_jd
+        unseal()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_no_listing_is_a_non_job() -> int:
     """Nothing on the board is a talent pool, an internal req or a heading.
 
@@ -138642,6 +138768,7 @@ def main() -> int:
     errors += check_nothing_derives_sled_only()
     errors += check_job_ad_text_lives_in_data_jd_only()
     errors += check_a_job_ad_carries_no_contact_detail()
+    errors += check_an_ad_keeps_its_words_and_its_shape()
     errors += check_no_listing_is_a_non_job()
     errors += check_white_logos_stay_visible()
     errors += check_no_markup_carries_code()

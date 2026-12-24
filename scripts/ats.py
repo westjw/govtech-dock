@@ -492,8 +492,18 @@ _AD_BOLD_PARA = re.compile(r"<(p|div)\b[^<>]*>\s*<(strong|b)\b[^<>]*>((?:(?!</?(
                            r"</\2\s*>\s*(?:<br\s*/?>\s*)?</\1\s*>", re.S | re.I)
 _AD_LI = re.compile(r"<li\b[^<>]*>", re.I)
 _AD_BR = re.compile(r"<br\b[^<>]*/?>|</?(?:td|th)\b[^<>]*>", re.I)
-# emphasis inside a sentence closes up ("to <b>counties</b>." is "to counties.")
-_AD_INLINE = re.compile(r"</?(?:b|strong|em|i|u)\b[^<>]*>", re.I)
+# A TAG INSIDE A SENTENCE CLOSES UP, as a browser draws it ("to <b>counties</b>."
+# is "to counties."). Only b, strong, em, i and u did until 2026-12-24: all 15
+# Versaterm ads read "T his position requires a security clearance" off a <span>
+# in the middle of the word, and 525 of 1,526 ads had a space before a full stop.
+# A namespaced tag (<o:p>) is a word processor's, and as invisible.
+_AD_INLINE = re.compile(r"</?(?:b|strong|em|i|u|span|a|font|sup|sub|small|big|mark|code|s|strike|del|ins|label|abbr|"
+                        r"acronym|cite|q|dfn|var|kbd|samp|tt|time|data|bdi|bdo|nobr|wbr|[a-z]\w*:\w+)(?![\w:])[^<>]*>", re.I)
+# ...but where one element shuts and the next opens between a small letter and a
+# capital, two styled boxes stood side by side: "<span>Remote</span><span>Full
+# time</span>" is two words, as it was before
+_AD_SIDE_BY_SIDE = re.compile(r"(?<=[a-z0-9.,:;!?)])((?:</[a-z][\w:]*\s*>)+(?:<[a-z][^<>]*>)+)(?=[A-Z])", re.A)
+_AD_WRAP = re.compile(r"(?<=[^>\s])[^\S\n]*\n[^\S\n]*(?=[^<\s])")
 # the flat pass's own two patterns (_BLOCKY, the tag strip), with the same
 # linear attribute run: that pass is as it was, this one must not double it
 _AD_BLOCKY = re.compile(_BLOCKY.pattern.replace("[^>]*", "[^<>]*"), re.I)
@@ -523,11 +533,16 @@ def _ad_shape_of(s: str) -> str:
     if len(s) > AD_SHAPE_MAX:
         return ""                         # (Ad falls back to the flat lines)
     marked = "<" in s
+    if marked and "<pre" not in s.lower() and _AD_BLOCKY.search(s):
+        # where paragraphs are marked, a line end inside one is the source's own
+        # wrapping and a browser draws a space (RedMane's ads break mid-sentence)
+        s = _AD_WRAP.sub(" ", s)
     s = _AD_HEADING.sub(lambda m: f"\n\n\x02{m.group(1)}\n\n", s)
     s = _AD_BOLD_PARA.sub(lambda m: f"\n\n\x02{m.group(3)}\n\n", s)
     s = _AD_LI.sub("\n\x01", s)
     s = _AD_BR.sub("\n", s)
     s = _AD_BLOCKY.sub("\n\n", s)
+    s = _AD_SIDE_BY_SIDE.sub(" ", s)
     s = _AD_INLINE.sub("", s)
     s = _AD_ANYTAG.sub(" ", s)
     out: list[str] = []
@@ -1794,19 +1809,34 @@ def _lever_jd(j: dict) -> str:
     Description goes first for that reason: the superset arrives before the
     subset that would otherwise repeat inside it.
     """
-    parts = [j.get("descriptionPlain") or j.get("descriptionBodyPlain") or "",
-             j.get("openingPlain") or ""]
+    parts = [_lever_field(j, "description") or _lever_field(j, "descriptionBody"), _lever_field(j, "opening")]
     for lst in j.get("lists") or []:
-        parts.append(lst.get("text") or "")
-        parts.append(lst.get("content") or "")
-    parts.append(j.get("additionalPlain") or "")
-    parts.append(j.get("salaryDescriptionPlain") or "")
+        head = plain_html(lst.get("text") or "")
+        parts.append(Ad(head, AD_HEADING + head) if head and "\n" not in head else head)
+        parts.append(plain_html(lst.get("content") or ""))
+    parts += [_lever_field(j, "additional"), _lever_field(j, "salaryDescription")]
     out: list[str] = []
     for part in parts:
-        part = plain_html(part)
-        if part and part not in "\n\n".join(out):
+        if part and part not in "\n\n".join(out) and " ".join(part.split()) not in " ".join(" ".join(out).split()):
             out.append(part)
     return ad_join(out)
+
+
+def _lever_field(j: dict, name: str) -> "Ad":
+    """One of Lever's fields: its plain copy's words, in its HTML's shape.
+
+    Lever sends each field twice. The plain copy is what pay and the role
+    review's digest have always been read from, so its words stand - but it has
+    no headings and no list marks (all of Esper's ads were bare lines), and it
+    can be SHORT: Schneider Geospatial's "AI Architect" had 739 characters of
+    company boilerplate in descriptionPlain and the whole ad, 5,873, only in
+    description (read 2026-12-24). Where the HTML says half as much again, the
+    HTML is the ad."""
+    plain_ = plain_html(j.get(name + "Plain") or "")
+    full = plain_html(j.get(name) or "")
+    if not plain_ or len(full) > 1.5 * len(plain_) + 200:
+        return full if isinstance(full, Ad) else Ad(full)
+    return Ad(plain_, ad_shape(full) if full else ad_shape(plain_))
 
 
 def _lever_comp(j: dict) -> dict | None:
@@ -4944,6 +4974,37 @@ def zoho_board(ref) -> tuple[str, list, dict]:
     return url, rows, meta
 
 
+_ZOHO_JOBS = "var jobs = JSON.parse('"
+_JS_ESCAPE = re.compile(r"\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|(.))", re.S)
+_JS_LETTERS = {"n": "\n", "r": "\r", "t": "\t", "b": "\b", "f": "\f", "v": "\v", "0": "\0"}
+
+
+def zoho_ad(url: str) -> str:
+    """One posting's ad as its own page carries it: the markup.
+
+    The list's Job_Description arrives FLAT from Zoho itself - not a tag, not a
+    line break in 11,788 characters (RedMane, all 8, read 2026-12-24) - or as a
+    teaser. The posting's page holds the same job in a script, as a JSON text
+    inside a JavaScript string: `var jobs = JSON.parse('[{\\x22...}]');`. ""
+    when the page carries no such job, or carries another one."""
+    want = urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+    page = _page(url, same_host=True).text or ""
+    i = page.find(_ZOHO_JOBS)
+    end = page.find("');", i)
+    if i < 0 or end < 0:
+        return ""
+    said = _JS_ESCAPE.sub(lambda m: chr(int(m.group(1) or m.group(2), 16)) if m.group(1) or m.group(2)
+                          else _JS_LETTERS.get(m.group(3), m.group(3)), page[i + len(_ZOHO_JOBS):end])
+    try:
+        jobs = json.loads(said)
+    except ValueError:
+        return ""
+    for j in jobs if isinstance(jobs, list) else ():
+        if isinstance(j, dict) and _text(j.get("id")) == want and isinstance(j.get("Job_Description"), str):
+            return plain_html(j["Job_Description"])
+    return ""
+
+
 def fetch_zohorecruit(ref) -> list[dict]:
     url, rows, meta = zoho_board(ref)
     base = _text(meta.get("list_url")) or url
@@ -4956,7 +5017,7 @@ def fetch_zohorecruit(ref) -> list[dict]:
             continue
         city, state, country = (_text(j.get(k)) for k in ("City", "State", "Country"))
         remote = j.get("Remote_Job") is True
-        jd = _text(j.get("Job_Description"))
+        jd = _text(j.get("Job_Description"))       # (flat as sent: zoho_ad reads the shape)
         row = {"title": title,
                "location": ", ".join(p for p in (city, state, country) if p) or
                            ("Remote" if remote else ""),

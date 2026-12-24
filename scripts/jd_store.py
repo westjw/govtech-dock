@@ -97,6 +97,7 @@ MAX_CHARS = 30_000
 # The shortest. Under this it is a label ("See attached", "Apply within"), not
 # a description, and showing it as "the full ad" would be the false statement.
 MIN_CHARS = 200
+ONE_BLOCK = 1_500
 # A reading from the posting's own page is asked again after this many days
 # (read_descriptions). A list board's text is refreshed by every night's crawl.
 REREAD_DAYS = 30
@@ -212,6 +213,12 @@ def entry(text, source: str, today: str, ids) -> dict | None:
     if full:
         e["cut_from"] = full
     return e
+
+
+def one_block(text) -> bool:
+    """An ad with its shape lost: over ONE_BLOCK characters and not one line
+    break. No employer writes that; a list answer flattened it on the way."""
+    return isinstance(text, str) and len(text) > ONE_BLOCK and "\n" not in text.strip()
 
 
 def has_text(e) -> bool:
@@ -398,6 +405,11 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             ids = sorted(slot["ids"] - claimed)
             was = was_all.get(key)
             e = None
+            if slot["text"] and ids and has_text(was) and was.get("source") == "detail" \
+                    and one_block(slot["text"]) and not one_block(was["text"]):
+                # the list's copy of this ad has no line break in it (Zoho) and
+                # its own page's has: the reader asks that page again (REREAD_DAYS)
+                slot["text"] = ""
             if slot["text"] and ids:
                 try:
                     e = entry(slot["text"], slot["source"], today, ids)
