@@ -66147,6 +66147,155 @@ def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
     return errors
 
 
+def check_watchdog_sees_a_vendor_gone_dark() -> int:
+    """A whole vendor's boards failing night after night opens the watchdog issue, by name.
+
+    Every iCIMS board (12 of 12) and every Jibe board (7 of 7) failed every night from
+    2026-12-18: 186 postings on the 12-17 board (Granicus 48, Ellucian 74), none since,
+    and for six nights nothing said a vendor was down. The page said "could not read on
+    this run" each night, the words a one-night blip gets, and the 12-19 rescope took the
+    186 into the gate's baseline unnamed.
+
+    Two halves. build_board keeps the first failing night on the organization
+    (unreadable_since: carried from last night's board while the read keeps failing,
+    cleared by a read that works, beside read_failed too). watchdog.vendor_outage_faults
+    counts the board's own marks by board type: 80% of a type's boards dark on two
+    crawls running is a fault naming the type, the count and the first night; one night,
+    a minority, or a type of one or two boards is not; after a week it is a note."""
+    import build_board as bb
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    day = dt.date.today()
+
+    def d(back: int) -> str:
+        return (day - dt.timedelta(days=back)).isoformat()
+    today, last = d(0), d(1)
+    # ---- the crawl's half: the first failing night, carried and cleared --------------
+    cases = [
+        ("a board that fails tonight for the first time", ("HTTP 503", {"unreadable": None}), today),
+        ("a company new to the board", ("HTTP 503", None), today),
+        ("a board that failed last night too, dated then", ("HTTP 503", {"unreadable": "HTTP 503",
+                                                                         "unreadable_since": d(6)}), d(6)),
+        ("a board already failing on a board written before the field", ("HTTP 503", {"unreadable": "x"}), last),
+        ("a failed read a stored role covered last night", ("HTTP 503", {"read_failed": "x",
+                                                                       "unreadable_since": d(3)}), d(3)),
+        ("a board that reads again", (None, {"unreadable": "HTTP 503", "unreadable_since": d(6)}), None),
+    ]
+    for label, (failed, was), want in cases:
+        got = bb.unreadable_since(failed, was, last, today)
+        if got != want:
+            errors += fail(f"unreadable_since for {label}: {got!r}, not {want!r}")
+    if "unreadable_since" not in bb.CRAWL_FIELDS:
+        errors += fail("unreadable_since is not one of build_board.CRAWL_FIELDS, so a redraw drops it "
+                       "and the next crawl dates every dark board from its own night")
+    c = {"id": "zz-dark", "name": "Dark Co", "website": "https://dark.invalid",
+         "sector": "General Gov", "category": "HR & Workforce", "ats": {"type": "icims", "ref": "zz-dark"}}
+    ctx = bb.run_context([c], None)
+    o = bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable="HTTP 503", unreadable_since=d(6)))
+    if o.get("unreadable_since") != d(6):
+        errors += fail(f"org_record does not carry unreadable_since beside unreadable: {o.get('unreadable_since')!r}")
+    if "unreadable_since" in bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable_since=d(6))):
+        errors += fail("org_record keeps an unreadable_since on a company whose board read: the page "
+                       "would say it has not read since a night it has read after")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if '"unreadable_since": unreadable_since(err or read_failed(fetch_err, from_storage)' not in src \
+            or "prev_orgs.get(c[\"id\"]), prev_night, today)" not in src:
+        errors += fail("build_board.main() no longer dates a failed read from last night's board "
+                       "(unreadable_since(err or read_failed(...), prev_orgs.get(id), prev_night, today))")
+
+    # ---- the watchdog's half ------------------------------------------------------------
+    def org(i, kind, since=None, **more):
+        o = {"id": f"zz-{kind}-{i}", "name": f"{kind} {i}", "ats": kind, "no_board_on_file": False,
+             "shares_board_with": None, "unreadable": None}
+        if since:
+            o.update(unreadable="twice: network error: robots.txt on zz.invalid", unreadable_since=since)
+        o.update(more)
+        return o
+
+    def faults(orgs):
+        return watchdog.vendor_outage_faults({"generated": today, "organizations": orgs})
+    healthy = [org(i, "greenhouse") for i in range(20)]
+    dark5 = [org(0, "icims", d(5)), org(1, "icims", d(3)), org(2, "icims", d(3)), org(3, "icims", d(3)),
+             org(4, "icims")]
+    got = faults(healthy + dark5)
+    if len(got) != 1 or not got[0][2] or "4 of 5 icims boards" not in got[0][0] or d(3) not in got[0][0]:
+        errors += fail(f"four of five boards of one type dark since {d(3)} is not one hard fault naming "
+                       f"the type, the count and the first night the 80% was reached: {got}")
+    quiet = [
+        ("every board of a type dark tonight only (one night is a blip: Comeet's robots.txt 504)",
+         [org(i, "comeet", today) for i in range(12)]),
+        ("three of five dark for days (a minority is the desk's boards queue)",
+         [org(i, "jibe", d(4)) for i in range(3)] + [org(3, "jibe"), org(4, "jibe")]),
+        ("both boards of a two-board type dark for days", [org(0, "gem", d(4)), org(1, "gem", d(4))]),
+        ("careers pages, which are never marked unreadable", [org(i, "html", d(4)) for i in range(6)]),
+        ("companies with no board on file", [org(i, "unknown", d(4), no_board_on_file=True) for i in range(6)]),
+    ]
+    for label, orgs in quiet:
+        got = faults(healthy + orgs)
+        if got:
+            errors += fail(f"the watchdog cries vendor outage over {label}: {got}")
+    # followers are their holder's board: three dark boards of five, however many follow them
+    got = faults(dark5[:3] + [org(3, "icims"), org(4, "icims")]
+                 + [org(i, "icims", d(3), shares_board_with="zz-icims-0") for i in range(5, 12)])
+    if got:
+        errors += fail(f"companies filed under another company's board were counted as boards: {got}")
+    # a failed read a stored role covers is dark too
+    got = faults([org(i, "workday", unreadable=None, read_failed="twice: HTTP 429", unreadable_since=d(2),
+                      roles_from_storage=True) for i in range(4)] + [org(4, "workday")])
+    if len(got) != 1 or "4 of 5 workday" not in got[0][0]:
+        errors += fail(f"boards whose failed read a stored role covered (read_failed) are not counted "
+                       f"as dark: {got}")
+    # a week on, it is still said, as a note that does not hold the issue open
+    old = faults([org(i, "gusto", d(watchdog.VENDOR_HARD_NIGHTS + 3)) for i in range(7)])
+    young = faults([org(i, "gusto", d(watchdog.VENDOR_HARD_NIGHTS - 1)) for i in range(7)])
+    if [h for _, _, h in old] != [False] or [h for _, _, h in young] != [True]:
+        errors += fail(f"a vendor dark for {watchdog.VENDOR_HARD_NIGHTS - 1} nights should be a fault and "
+                       f"one dark for {watchdog.VENDOR_HARD_NIGHTS + 3} a note: {young} / {old}")
+    if not (0.5 < watchdog.VENDOR_DARK_SHARE <= 0.9) or watchdog.VENDOR_MIN_BOARDS < 3:
+        errors += fail(f"the vendor fault's line moved ({watchdog.VENDOR_DARK_SHARE:.0%} of at least "
+                       f"{watchdog.VENDOR_MIN_BOARDS} boards): it was set on 12 of 12 and 7 of 7")
+    # ---- the page: since when, where it is not only tonight ----------------------------
+    # (the role page's chip said "could not be read automatically this run" on night six)
+    page = (ROOT / "index.html").read_text()
+    m = re.search(r"\nfunction unreadSince\(o\)\{.*?\n\}\n", page, re.S)
+    ld = re.search(r"\nfunction longDate\(iso\)\{.*?\n\}\n", page, re.S)
+    mn = re.search(r"\nconst CF_MONTH_NAMES=\[.*?\];", page, re.S)
+    if not (m and ld and mn):
+        errors += fail("index.html: unreadSince, longDate or CF_MONTH_NAMES is gone; the role page "
+                       "cannot say since when a board has not read")
+    elif "unreadSince(o)" not in page[page.find("function roleView("):]:
+        errors += fail("index.html: the role page's unreadable chip no longer reads unreadSince(o), so a "
+                       "board dark for a week says 'this run'")
+    elif shutil.which("node"):
+        probe = (mn.group(0) + ld.group(0) + "let D={generated:" + json.dumps(today) + "};" + m.group(0)
+                 + "console.log(JSON.stringify([unreadSince({unreadable_since:" + json.dumps(d(6)) + "}),"
+                 "unreadSince({unreadable_since:" + json.dumps(today) + "}),unreadSince({}),"
+                 "unreadSince(null)]))")
+        r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=30)
+        try:
+            said = json.loads(r.stdout)
+        except ValueError:
+            said = r.stderr[-300:]
+        six = day - dt.timedelta(days=6)
+        if not (isinstance(said, list) and said[1:] == ["", "", ""] and str(six.year) in said[0]
+                and said[0].startswith(f"{six.day} ")):
+            errors += fail(f"index.html unreadSince: a board dark since {d(6)} on a board of {today} should "
+                           f"say that night, and one that failed tonight (or never) nothing: {said}")
+    # check() carries it
+    keep = (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
+            watchdog.role_review_faults, watchdog.scrub_faults)
+    try:
+        watchdog.deploy_faults = watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.role_review_faults = watchdog.scrub_faults = lambda *a, **k: []
+        watchdog.vendor_outage_faults = lambda board: [("12 of 12 icims boards have not read since x", "y", True)]
+        got = watchdog.check()
+    finally:
+        (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
+         watchdog.role_review_faults, watchdog.scrub_faults) = keep
+    if not any("icims boards" in f["what"] and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the vendor outage's fault: {got}")
+    return errors
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -132021,6 +132170,7 @@ def main() -> int:
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
+    errors += check_watchdog_sees_a_vendor_gone_dark()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()

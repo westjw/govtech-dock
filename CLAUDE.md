@@ -2620,7 +2620,7 @@ rulings on those counts:
   `unreadable` where a stored role stands in, so on 2026-12-22 Gainwell's failed read (323
   postings -> 1 stored role shown, 230 under its best of the week, limit 165) passed as
   "within limits". The crawl keeps the wire error as `read_failed` on that organization (a
-  key only where there is one, a CRAWL_FIELD a redraw carries, dropped from the public copy)
+  key only where there is one, a CRAWL_FIELD a redraw carries, popped by `sanitize`)
   and `sanity_check` counts `unreadable or read_failed`. Not `roles_from_storage` alone: a
   board that answered empty with a role on file did not fail.
   `check_the_gate_sees_a_failed_read_under_a_stored_role`.
@@ -9772,6 +9772,19 @@ fires.
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
   out (`watchdog.deploy_faults`) and whether a role review reached main in the
   last three days (`watchdog.role_review_faults`).
+- **A whole vendor going dark is a watchdog fault (2026-12-24).** All 12 iCIMS
+  and all 7 Jibe boards failed every night from 2026-12-18 (186 postings on the
+  12-17 board, none since) and nothing said a vendor was down. The crawl keeps
+  `unreadable_since` on an organization (`build_board.unreadable_since`: the
+  first failing night in a row, carried from last night's board, cleared by a
+  read that works; a CRAWL_FIELD, a key only where there is one, beside
+  `unreadable` or `read_failed`). `watchdog.vendor_outage_faults` counts the
+  board's own marks by board type, never data/hiring_history (refresh.py's
+  earlier read: on 12-23 it showed 7 Comeet boards as normal that the board
+  marked unreadable): 80% of a type of 3+ boards dark on two crawls running
+  is a fault naming the type, the count and the night; after 7 nights a note.
+  The role page's chip says the night (`unreadSince`).
+  `check_watchdog_sees_a_vendor_gone_dark`.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out

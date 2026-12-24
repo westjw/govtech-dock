@@ -950,5 +950,45 @@
     "resolved_on": "2026-12-23",
     "resolved_by": "agent:news-host-2026-12-23",
     "resolved_why": "Hand read of the future-events table 2026-12-23 (date, event, location order): October 4 - 6, 2027, Annual Conference & Exhibition, New Orleans, LA. Landed through apply_conference_reads (read file data/conference_intake/reads/ACI_NA_2027_dates_2026-12-23.json); the unattended rules refuse a same-edition correction, so it went as a hand read."
+  },
+  {
+    "id": "co-icims-jibe-boards-dark-since-2026-12-18",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 19,
+    "subject": "Every iCIMS and Jibe job board has failed to read every night since 2026-12-18",
+    "says": "All 12 iCIMS boards and all 7 Jibe boards have failed on every nightly crawl since 2026-12-18. The 2026-12-17 board showed 186 postings from them (Granicus 48, ViaPath 31, Ellucian 74, Quarterhill 16; 33 sales roles); the board has shown none since, and the 2026-12-19 gate rescope took the loss into its baseline without naming them. The cause is not known. On 2026-12-24 several iCIMS career hosts and Quarterhill's did not resolve to an address from the owner's machine either, so it is not only GitHub's runners; Ellucian's host resolves and its API still fails.",
+    "next": "A person opens two of these boards in a browser (Granicus on iCIMS, Ellucian on Jibe) to see whether the career sites moved, changed address, or are refusing the crawler. If they moved, re-wire the boards through the found-boards door; if they refuse, they stay off and nothing gets around the block. The watchdog now raises a whole vendor going dark two nights running, and each company's record carries the first failing night.",
+    "work_in": "boards",
+    "subject_ids": [
+      "granicus",
+      "viapath-technologies",
+      "jaggaer",
+      "selux",
+      "fast-enterprises",
+      "bruker-detection",
+      "idemia",
+      "bigbear-ai",
+      "ebsco-information-services",
+      "hyland",
+      "cotiviti",
+      "here-technologies",
+      "quarterhill",
+      "eagleview",
+      "sita-information-networking-computing-usa-inc",
+      "intrado-life-safety",
+      "msa-safety",
+      "ellucian",
+      "docusign-inc"
+    ],
+    "evidence": [
+      "scripts/watchdog.py",
+      "scripts/build_board.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:engines-audit-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open"
   }
 ]

@@ -40,6 +40,9 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
   - the weekly conference scrub still reaches main, once it runs on its own.
     Written and asleep until its workflow has an automatic trigger: a button
     nobody presses is not a scrub that stopped. See scrub_faults().
+  - one vendor's boards have not all gone dark. Every iCIMS and Jibe board
+    failed for six nights from 2026-12-18 and nothing said a whole vendor
+    was down. See vendor_outage_faults().
   - the crawler's key directory is not about to expire (Web Bot Auth). Its
     signature is good for a year; from 45 days out this says so every night,
     so the owner re-signs it long before Cloudflare stops trusting it. See
@@ -384,6 +387,85 @@ def scrub_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, s
         return [("could not ask GitHub whether the conference scrub ran", f"{type(e).__name__}: {e}", False)]
 
 
+# ONE VENDOR'S BOARDS ALL DARK, NIGHT AFTER NIGHT (2026-12-24). Every iCIMS board
+# (12 of 12) and every Jibe board (7 of 7) failed every night from 2026-12-18: 186
+# postings on the 12-17 board (Granicus 48, ViaPath 31, Ellucian 74, Quarterhill 16),
+# none since, and for six nights nothing said a whole vendor was down. Each company sat
+# in the desk's boards queue as one more "board unreadable", the site gate counted them
+# with Rippling's on 12-18 and 12-19, and the 12-19 rescope took them into its baseline
+# unnamed.
+#
+# COUNTED OFF THE BOARD'S OWN MARKS (organizations[].unreadable, read_failed,
+# unreadable_since), never data/hiring_history: that is refresh.py's earlier read of
+# the same boards, and on 2026-12-23 the board marked 7 Comeet companies unreadable
+# while hiring_history showed them as normal.
+#
+# 80% of a type's boards, failing on at least two crawls in a row (unreadable_since
+# before the board's own night): one night is a blip (Comeet's robots.txt answered 504
+# on 12-12, 12-15 and 12-23 and read the next night each time). Three boards at least:
+# a type with one or two boards is a company's dead board, which the desk already lists.
+VENDOR_DARK_SHARE = 0.80
+VENDOR_MIN_BOARDS = 3
+# A FAULT FOR A WEEK, THEN A NOTE. The issue this opens is how the owner hears; a
+# vendor that stays down for a reason he already knows (Gusto's seven boards have
+# refused the crawler since 2026-12-18 while Cloudflare reviews the bot) would hold the
+# rolling issue open with a comment every day, and a watchdog that is always red is one
+# nobody reads. After seven nights it is still said every night, as a note.
+VENDOR_HARD_NIGHTS = 7
+
+
+def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
+    """Every board type whose boards have mostly failed to read two crawls running:
+    the type, how many of how many, and the first night 80% of them were dark."""
+    board = board or {}
+    gen = str(board.get("generated") or "")[:10]
+    try:
+        night = dt.date.fromisoformat(gen)
+    except ValueError:
+        return []
+    by_type: dict[str, list] = {}
+    for o in board.get("organizations") or []:
+        kind = o.get("ats")
+        # a company with no board has nothing to read, and a follower's board is its
+        # holder's (one board is one read)
+        if not isinstance(kind, str) or kind in ("unknown", "html") \
+                or o.get("no_board_on_file") or o.get("shares_board_with"):
+            continue
+        by_type.setdefault(kind, []).append(o)
+    out = []
+    for kind, orgs in sorted(by_type.items()):
+        if len(orgs) < VENDOR_MIN_BOARDS:
+            continue
+        dark = sorted(((o["unreadable_since"][:10], o) for o in orgs
+                       if (o.get("unreadable") or o.get("read_failed"))
+                       and isinstance(o.get("unreadable_since"), str)
+                       and o["unreadable_since"][:10] < gen),
+                      key=lambda pair: (pair[0], str(pair[1].get("id"))))
+        need = -(-len(orgs) * 4 // 5)            # 80% of the type's boards, rounded up
+        if len(dark) < need or len(dark) < len(orgs) * VENDOR_DARK_SHARE:
+            continue
+        first = dark[need - 1][0]                # the night the 80% was reached
+        try:
+            nights = (night - dt.date.fromisoformat(first)).days + 1
+        except ValueError:
+            continue
+        why = {}
+        for _, o in dark:
+            w = str(o.get("unreadable") or o.get("read_failed"))
+            why[w] = why.get(w, 0) + 1
+        said = max(why, key=why.get)
+        names = ", ".join(str(o.get("name") or o.get("id")) for _, o in dark[:4])
+        hard = nights <= VENDOR_HARD_NIGHTS
+        out.append((
+            f"{len(dark)} of {len(orgs)} {kind} boards have not read since {first}",
+            f"{nights} nights through {gen} ({names}{', ...' if len(dark) > 4 else ''}; "
+            f"most say: {said}). A whole vendor failing is not {len(dark)} companies with no "
+            f"jobs: their roles are off the board until it reads. Open one of those boards in a "
+            f"browser to see whether the vendor moved or is refusing the crawler (never work "
+            f"around a refusal), and file what you find in the open-problems register"
+            + ("" if hard else f". Said as a note, not a fault, after {VENDOR_HARD_NIGHTS} nights: "
+                               f"it is still down"), hard))
+    return out
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -487,6 +569,8 @@ def check() -> list[dict]:
             f"but the newest snapshot is {snaps[-1]} - the run recorded "
             f"itself and did not leave the data behind", hard=False)
 
+    for what, why, hard in vendor_outage_faults(board):
+        bad(what, why, hard)
     for what, why, hard in workday_snapshot_faults():
         bad(what, why, hard)
     for what, why, hard in deploy_faults():

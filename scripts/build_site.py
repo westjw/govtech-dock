@@ -379,14 +379,10 @@ DROP_ORG = {"vendor_type", "govtech"}
 # shares_board_with SHIPS, since 2026-10-09: Market intel counts boards, not
 # the six companies filed under another company's board (443 "boards we
 # read" beside 437). A short string on six companies.
-# read_failed is DROPPED, since 2026-12-24: the wire error of a read that failed
-# under stored roles (an endpoint and a status, like the raw `unreadable` cut
-# down below). The gate reads it off data/board.json; the page says "not
-# confirmed on this run" from roles_from_storage and never reads this.
 DROP_ORG_DEAD = {
     "board_owner_unverified",
     "board_owner", "quota_postings", "open_postings",
-    "sled_only", "linkedin", "ats_note", "read_failed",
+    "sled_only", "linkedin", "ats_note",
 }
 # waited_since is DROPPED, since 2026-12-08: the night a let-in role first waited,
 # which momentum reads off data/board.json for rule 7; the page never does.
@@ -407,6 +403,14 @@ def sanitize(board: dict) -> dict:
             o.pop(k, None)
         for k in DROP_ORG_DEAD:
             o.pop(k, None)
+        # read_failed NEVER SHIPS (2026-12-24): the wire error of a read that
+        # failed under stored roles, an endpoint and a status like the raw
+        # `unreadable` cut down just below. The site gate reads it off
+        # data/board.json (sanity_check, which is why it is popped here and is
+        # not on DROP_ORG_DEAD: that list is for keys nothing in this file
+        # reads); the page says "not confirmed on this run" from
+        # roles_from_storage and never needs it.
+        o.pop("read_failed", None)
         if o.get("unreadable"):
             # Keep the FACT (the site renders a chip from it) and drop the
             # endpoint. "HTTP 404 for https://api.lever.co/v0/postings/<slug>"

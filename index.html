@@ -3053,6 +3053,16 @@ function openCount(o){
   const n=o.open_roles||0;
   return (n||boardState(o)==="read")?String(n):"&mdash;";
 }
+/* SINCE WHEN a board has not read, as "18 December 2026", or "" when it failed
+   on this run only (unreadable_since, 2026-12-24). "Could not be read this run"
+   is what a one-night blip gets, and every iCIMS and Jibe board had failed for
+   six nights from 2026-12-18 under those words: Granicus and Ellucian read as
+   companies to look at again tomorrow. The crawl keeps the first failing night
+   in a row; it is said only where that is before the board's own night. */
+function unreadSince(o){
+  const s=String((o&&o.unreadable_since)||"").slice(0,10), g=String((D&&D.generated)||"").slice(0,10);
+  return s&&g&&s<g?longDate(s):"";
+}
 function noBoardNote(o){
   if(!o)return null;
   /* A board we HAVE and could not read this run is not a board we never found,
@@ -3352,8 +3362,10 @@ function roleView(id){
             aria-expanded="false" aria-controls="r-more">More about ${esc(o.name||p.company)}</button>`:""}
       </div>`;
     })()}
-    ${o.unreadable?`<div class="kv"><span class="chip warn">their board could not be read
-      automatically this run, so this list may be incomplete</span></div>`:""}
+    ${o.unreadable?`<div class="kv"><span class="chip warn">${unreadSince(o)
+      ?`their board has not been read since ${esc(unreadSince(o))}`
+      :`their board could not be read automatically this run`}, so this list may be
+      incomplete</span></div>`:""}
     ${o.roles_from_storage?`<div class="kv"><span class="chip warn">their board did not
       answer this run &mdash; these roles are what we read last time, not confirmed
       on this run</span></div>`:""}

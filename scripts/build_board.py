@@ -1701,7 +1701,8 @@ def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None 
 # carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
-                "page_read", "on_giants_board", "read_failed")
+                "page_read", "on_giants_board", "read_failed",
+                "unreadable_since")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1717,6 +1718,31 @@ def read_failed(fetch_err, from_storage: bool) -> str | None:
     A board that ANSWERED with an empty list and has a role on file is not a
     failed read (seven companies show stored roles every night that way)."""
     return str(fetch_err)[:60] if (from_storage and fetch_err) else None
+
+
+def unreadable_since(failed, was: dict | None, prev_night: str | None, today: str) -> str | None:
+    """The first night in a row this company's board would not read, or None
+    when tonight's read did not fail (`failed`: tonight's `unreadable` or
+    `read_failed`). `was` is the company on last night's board.
+
+    WHY IT IS KEPT (2026-12-24). Every iCIMS board (12) and every Jibe board
+    (7) failed every night from 2026-12-18: 186 postings on the 12-17 board
+    (Granicus 48, Ellucian 74), none since. Each night's board said only
+    "could not read on this run", the same words a one-night blip gets, so
+    six nights of a whole vendor down read as nothing and the 12-19 rescope
+    took those 186 into the gate's baseline unnamed. The watchdog counts
+    this by board type (watchdog.vendor_outage_faults) and the page says
+    since when.
+
+    Carried from last night's board while the read keeps failing, cleared by
+    a read that works. A board already failing on the last board written
+    before this field existed is dated that board's night: the earliest
+    failing night on record, not a guess at an earlier one."""
+    if not failed:
+        return None
+    if was and (was.get("unreadable") or was.get("read_failed")):
+        return was.get("unreadable_since") or prev_night or today
+    return today
 
 
 def load_manual() -> dict | None:
@@ -2052,10 +2078,14 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # (322 ids gone, one stored role promoted) and the site gate said "within
     # limits", because its lost-to-unread-boards leg counts marked boards only.
     # The wire error is kept for that leg (build_site.sanity_check) and the
-    # desk, never on the public copy (build_site.DROP_ORG_DEAD). A key only
+    # desk, never on the public copy (build_site.sanitize pops it). A key only
     # where there is one.
     if crawl.get("read_failed"):
         o["read_failed"] = crawl["read_failed"]
+    # THE FIRST NIGHT IN A ROW THEIR BOARD WOULD NOT READ (unreadable_since()),
+    # beside either mark above. A key only where there is one.
+    if crawl.get("unreadable_since") and (crawl.get("unreadable") or crawl.get("read_failed")):
+        o["unreadable_since"] = crawl["unreadable_since"]
     # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
     # company stays out of the school groups. Its quote and link ride along so
     # the page can say where it comes from. A key only where there is one.
@@ -3701,6 +3731,16 @@ def main() -> int:
     ctx = run_context(companies, man)
     owns, unowned = ctx["owns"], ctx["unowned"]
 
+    # LAST NIGHT'S BOARD, read once and before any board is asked: who was
+    # already unreadable on it and since when (unreadable_since), and further
+    # down the dates every posting keeps (carry_first_seen). A file that will
+    # not parse stops the crawl here, as it always did at the date carry: an
+    # empty stand-in would date every posting tonight.
+    prev_path = DATA / "board.json"
+    prev_board = json.loads(prev_path.read_text()) if prev_path.exists() else {}
+    prev_orgs = {o.get("id"): o for o in prev_board.get("organizations") or []}
+    prev_night = str(prev_board.get("generated") or "")[:10] or None
+
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
         for i, res in enumerate(ex.map(read_board, companies), 1):
@@ -4118,6 +4158,8 @@ def main() -> int:
             "unreadable": err,
             "roles_from_storage": from_storage or None,
             "read_failed": read_failed(fetch_err, from_storage),
+            "unreadable_since": unreadable_since(err or read_failed(fetch_err, from_storage),
+                                                 prev_orgs.get(c["id"]), prev_night, today),
             "enumerable": enumerable,
             "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
@@ -4157,10 +4199,8 @@ def main() -> int:
     # rule 7 (carry_waited_since). A NOTE set aside tonight is dated by the board (the
     # earliest night it read the row, first_read), the snapshots, the notes and `let_in`,
     # so a role that showed until tonight waits under the date it was first seen.
-    prev_path = DATA / "board.json"
     nights, read_from = history_first_seen()
-    on_board = (json.loads(prev_path.read_text()).get("postings", [])
-                if prev_path.exists() else [])
+    on_board = prev_board.get("postings") or []
     # (`boards`: the same job link under a new id keeps its dates, same_link)
     boards = board_addresses(companies)
     linked = carry_first_seen(postings, on_board, nights, cards, boards=boards)
