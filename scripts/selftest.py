@@ -59906,10 +59906,19 @@ def check_a_rescope_names_the_boards_it_takes_as_normal() -> int:
     Rippling's and Gusto's refusals and printed one line of totals; it also took in all 12
     iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
     and they stayed dark until an audit on 12-24. A type with none of its boards left
-    reading is marked, and a read that failed under a stored role counts as unread."""
+    reading is marked, and a read that failed under a stored role counts as unread.
+
+    A board is counted once, under its holder (blind review, 2026-12-24): on the 12-18
+    and 12-19 boards all 40 Rippling boards were unread and the line read "40 of 42"
+    with no mark, because two companies typed rippling file under other companies'
+    boards. A follower, or a company with no board on file, is not a board."""
     import build_site
     errors = 0
     orgs = [{"id": f"ic{i}", "name": f"Ic {i}", "ats": "icims", "unreadable": "HTTP 403"} for i in range(4)]
+    # typed icims and reading nothing of their own: one files under another company's
+    # board (its own state is its holder's), one has no board on file
+    orgs += [{"id": "ic-follows", "name": "Ic Follows", "ats": "icims", "shares_board_with": "gh0"},
+             {"id": "ic-none", "name": "Ic None", "ats": "icims", "no_board_on_file": True}]
     orgs += [{"id": f"gh{i}", "name": f"Gh {i}", "ats": "greenhouse"} for i in range(9)]
     orgs += [{"id": "gh-dark", "name": "Gh Dark", "ats": "greenhouse", "unreadable": "timed out"},
              {"id": "gh-stored", "name": "Gh Stored", "ats": "greenhouse", "read_failed": "HTTP 503"},
@@ -59927,8 +59936,16 @@ def check_a_rescope_names_the_boards_it_takes_as_normal() -> int:
     lone = next((ln for ln in lines if ln.lstrip().startswith("jibe")), "")
     if "1 of 1" not in lone or "EVERY" in lone:
         errors += fail(f"a type with one board is called a vendor down: {lone!r}")
-    if any("lever" in ln for ln in lines) or build_site.rescope_absorbs({"organizations": orgs[4:13]}):
+    if any("lever" in ln for ln in lines) or build_site.rescope_absorbs({"organizations": orgs[6:15]}):
         errors += fail(f"a type whose boards all read is listed: {lines}")
+    # a follower that carries a mark of its own is still not a board: it is neither
+    # counted among the type's boards nor named as one that would not read
+    marked = build_site.rescope_absorbs({"organizations": orgs[:4] + [
+        {"id": "ic-follows", "name": "Ic Follows", "ats": "icims", "shares_board_with": "gh0",
+         "unreadable": "HTTP 403"}]})
+    if len(marked) != 1 or "4 of 4" not in marked[0] or "Ic Follows" in marked[0]:
+        errors += fail(f"a company filed under another company's board is counted or named as a board "
+                       f"that would not read: {marked}")
     many = build_site.rescope_absorbs({"organizations": [
         {"id": f"w{i}", "name": f"W {i:02d}", "ats": "workday", "unreadable": "429"} for i in range(8)]})
     if len(many) != 1 or "W 04" not in many[0] or "W 05" in many[0] or not many[0].rstrip().endswith("...)"):

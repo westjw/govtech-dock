@@ -542,13 +542,24 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
 # iCIMS and all 7 Jibe boards (186 postings on the 12-17 board), which nobody had named,
 # and they stayed dark and unremarked until an audit on 12-24. So --rescope prints the
 # unread boards by board type, and says when a type has none left that read.
+#
+# A BOARD IS COUNTED ONCE, UNDER ITS HOLDER (blind review, 2026-12-24). A company filed
+# under another company's board (shares_board_with) or with no board on file has no
+# board of its own to read, and counted as one it hid the very case this was written
+# for: on the 12-18 and 12-19 boards all 40 Rippling boards were unread, and the line
+# read "rippling: 40 of 42" with no mark, because Vermont Systems and GovPilot are typed
+# rippling and file under RecDesk's and SDL's boards. The same rule as the watchdog's
+# count of a vendor gone dark (watchdog.vendor_outage_faults).
 def rescope_absorbs(board: dict) -> list[str]:
     """One line per board type with a board that would not read on `board` (marked
-    `unreadable`, or `read_failed` under a stored role), most boards first: how many of
-    the type's boards, whether that is all of them, and up to five names."""
+    `unreadable`, or `read_failed`), most boards first: how many of the type's boards,
+    whether that is all of them, and up to five names. Followers of another company's
+    board and companies with no board on file are not boards."""
     total: dict[str, int] = {}
     dark: dict[str, list] = {}
     for o in board.get("organizations", []):
+        if o.get("shares_board_with") or o.get("no_board_on_file"):
+            continue
         t = str(o.get("ats") or "no board type")
         total[t] = total.get(t, 0) + 1
         if o.get("unreadable") or o.get("read_failed"):

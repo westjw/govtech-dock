@@ -2618,7 +2618,8 @@ rulings on those counts:
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
   A RESCOPE PRINTS WHAT IT TAKES AS NORMAL (2026-12-24): `--rescope` lists the boards unread on
   that board by board type (`build_site.rescope_absorbs`) and marks a type with none left
-  reading. The 12-19 rescope, written for Rippling and Gusto, also took in all 12 iCIMS and all
+  reading (a follower of another company's board is not a board: counted as one, all 40
+  Rippling boards unread on 12-19 read "40 of 42", unmarked). The 12-19 rescope, written for Rippling and Gusto, also took in all 12 iCIMS and all
   7 Jibe boards unnamed. Read the list; file a vendor that is down in the open-problems
   register before pushing. `check_a_rescope_names_the_boards_it_takes_as_normal`.
   A FAILED READ UNDER A STORED ROLE COUNTS ON THE UNREAD LEG (2026-12-24). build_board clears
