@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "The 30-minute Test That Will Make Your Maintenance Knowledge More Useful",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/how-to-make-maintenance-knowledge-more-accessible"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Five Types of KPIs Maintenance Leaders are Measured On and How to Talk About Each One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/five-types-of-kpis-maintenance-leaders-are-measured-on"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
@@ -67,7 +85,7 @@
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
-   "headline": "TPM Metrics: How To Measure Total Productive Maintenance",
+   "headline": "Putting TPM to work at your facility",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/tpm-metrics"
@@ -85,28 +103,10 @@
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
-   "headline": "Answering The Most Common Questions About Predictive Maintenance",
+   "headline": "Answering the Internet\u2019s Top-10 Questions About Predictive Maintenance",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/most-common-questions-about-predictive-maintenance"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "HVAC Risk Assessment Template: Score and Control Hazards Before Every Job",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/hvac-risk-assessment-template"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Digital Work Orders: What They Are and How to Implement Them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/digital-work-orders"
   }
  ],
  "profile": {

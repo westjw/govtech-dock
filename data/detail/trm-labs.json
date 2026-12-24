@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "card-date",
+   "first_seen": "2026-12-23",
+   "headline": "US, UK, and EU Crypto Sanctions Designations Rose 70% in 2026 as Enforcement Moved to Networks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/us-uk-and-eu-crypto-sanctions-designations-rose-70-in-2026-as-enforcement-moved-to-networks"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "time",
+   "first_seen": "2026-12-23",
+   "headline": "2026 TRM Wrapped: Expanding Investigative Capacity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/2026-trm-wrapped"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "card-date",
    "first_seen": "2026-12-21",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "time",
-   "first_seen": "2026-12-05",
-   "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-supports-fbi-hsi-tdc-sextortion-operations"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "card-date",
-   "first_seen": "2026-12-03",
-   "headline": "Inside the Wildlife Trafficking Economy, Up 1,570% from 2024 to 2026: A Myawaddy Telegram Vendor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/inside-the-wildlife-trafficking-economy-up-1570-from-2024-to-2026-a-myawaddy-telegram-vendor"
   }
  ],
  "profile": {

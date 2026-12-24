@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "2026 in Review: Our 10 Key Figures on Active Travel, Tourism & Natural Sites Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eco-counter.com/blog/2026-review-10-key-figures-active-travel-tourism-natural-sites-management"
+  },
+  {
    "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eco-counter.com/blog/how-can-you-turn-count-data-into-sound-decisions"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Measure and communicate active travel success with data in Greater Manchester",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eco-counter.com/blog/traffic-technology-eco-counter-support-greater-manchester-to-measure-and-communicate-success-for-its-active-travel-projects"
   }
  ],
  "profile": {

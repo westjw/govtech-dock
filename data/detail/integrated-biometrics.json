@@ -37,6 +37,15 @@
    "url": "https://integratedbiometrics.com/news/strengthening-banking-fraud-prevention/"
   },
   {
+   "date": "2026-11-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "BioRidge-60 from SIC Biometrics, Palm, finger, iris and face field multimodal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://integratedbiometrics.com/news/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal/"
+  },
+  {
    "date": "2026-10-30",
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
@@ -44,15 +53,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://integratedbiometrics.com/press-releases/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "card-date",
-   "first_seen": "2026-12-15",
-   "headline": "BioRidge-60 from SIC Biometrics, Palm, finger, iris and face field multimodal",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://integratedbiometrics.com/news/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal/"
   },
   {
    "date": "2026-10-27",

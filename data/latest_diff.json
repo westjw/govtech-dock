@@ -1,629 +1,573 @@
 {
-  "date": "2026-12-23",
-  "previous": "2026-12-22",
+  "date": "2026-12-24",
+  "previous": "2026-12-23",
   "changes": [
+    {
+      "company": "First Due",
+      "id": "first-due",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Director, Client Success only"
+    },
     {
       "company": "Motorola Solutions",
       "id": "motorola-solutions",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://motoro"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (Sydney, Australia,)"
     },
     {
       "company": "ZOLL Medical",
       "id": "zoll-medical",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://zoll.w"
-    },
-    {
-      "company": "Conduent",
-      "id": "conduent",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Senior Sales Business Development  only"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive -TherOx (SS02) - (2 Locations)"
     },
     {
       "company": "Xylem",
       "id": "xylem",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://xylem."
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Executive Sales Representative - N (12 Locations)"
     },
     {
       "company": "Badger Meter",
       "id": "badger-meter",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://badger"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager- Private Water (3 Locations)"
     },
     {
       "company": "Mueller Water Products",
       "id": "mueller-water-products",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://muelle"
-    },
-    {
-      "company": "Klir",
-      "id": "klir",
-      "from": "Sales (non-AE)",
+      "from": "Unknown",
       "to": "Yes",
-      "note": "Enterprise Account Executive - US"
-    },
-    {
-      "company": "VODA.ai",
-      "id": "voda-ai",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "PayIt",
-      "id": "payit",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "note": "Regional Sales Manager - Pratt Ind (3 Locations)"
     },
     {
       "company": "Cubic Transportation Systems",
       "id": "cubic-transportation-systems",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://cubic."
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager - East Coast (2 Locations)"
     },
     {
       "company": "Itron",
       "id": "itron",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://itron."
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Sr. Manager, Sales - Eastern Terri only"
     },
     {
       "company": "Eproval",
       "id": "eproval",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "eScribe",
-      "id": "escribe",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "MSAB",
-      "id": "msab",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Veritone",
-      "id": "veritone",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://verito"
-    },
-    {
-      "company": "Boston Dynamics",
-      "id": "boston-dynamics",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://boston"
-    },
-    {
-      "company": "Sentrycs",
-      "id": "sentrycs",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Modaxo",
-      "id": "modaxo",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://modaxo"
-    },
-    {
-      "company": "TransTrack Solutions Group",
-      "id": "transtrack-solutions-group",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://modaxo"
-    },
-    {
-      "company": "Blue Voice",
-      "id": "blue-voice",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Intellicene",
-      "id": "intellicene",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://volari"
-    },
-    {
-      "company": "Mitel",
-      "id": "mitel",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://mitel."
-    },
-    {
-      "company": "Palo Alto Networks",
-      "id": "palo-alto-networks",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://paloal"
-    },
-    {
-      "company": "PeerConnect",
-      "id": "peerconnect",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Proofpoint Inc",
-      "id": "proofpoint-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://proofp"
-    },
-    {
-      "company": "Saltus Technologies",
-      "id": "saltus-technologies",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "robots.txt on saltustechnologies.com ans"
-    },
-    {
-      "company": "Thomson Reuters",
-      "id": "thomson-reuters",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://thomso"
-    },
-    {
-      "company": "Trimble",
-      "id": "trimble",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://trimbl"
-    },
-    {
-      "company": "Workday",
-      "id": "workday",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://workda"
-    },
-    {
-      "company": "Lytx",
-      "id": "lytx",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://lytx.w"
-    },
-    {
-      "company": "Valmont Industries",
-      "id": "valmont-industries",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://valmon"
-    },
-    {
-      "company": "Tvilight",
-      "id": "tvilight",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "network error: robots.txt on tvilight.co"
-    },
-    {
-      "company": "AccessE11",
-      "id": "accesse11",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on accesse11.c"
-    },
-    {
-      "company": "American Fidelity",
-      "id": "american-fidelity",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://americ"
-    },
-    {
-      "company": "DTN",
-      "id": "dtn",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://dtn.wd"
-    },
-    {
-      "company": "WPS Parking Solutions",
-      "id": "wps-parking-solutions",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on www.wpspark"
-    },
-    {
-      "company": "Smart Parking",
-      "id": "smart-parking",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on www.smartpa"
-    },
-    {
-      "company": "WellSky",
-      "id": "wellsky",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://wellsk"
-    },
-    {
-      "company": "Bonterra",
-      "id": "bonterra",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://bonter"
-    },
-    {
-      "company": "Qualifacts",
-      "id": "qualifacts",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://qualif"
-    },
-    {
-      "company": "Streamline Healthcare Solutions",
-      "id": "streamline-healthcare-solutions",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://stream"
-    },
-    {
-      "company": "ModivCare",
-      "id": "modivcare",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://modivc"
-    },
-    {
-      "company": "Teledyne FLIR",
-      "id": "teledyne-flir",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://flir.w"
-    },
-    {
-      "company": "Thales",
-      "id": "thales",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://thales"
-    },
-    {
-      "company": "Highland Electric Fleets",
-      "id": "highland-electric-fleets",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Vanderlande",
-      "id": "vanderlande",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://vander"
-    },
-    {
-      "company": "Embross",
-      "id": "embross",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "GE Vernova",
-      "id": "ge-vernova",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "OpusXenta",
-      "id": "opusxenta",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: robots.txt on byond.cloud"
-    },
-    {
-      "company": "Labrie Group",
-      "id": "labrie-group",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Wastequip",
-      "id": "wastequip",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "For The Record (FTR)",
-      "id": "for-the-record",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
-    },
-    {
-      "company": "Adtran",
-      "id": "adtran",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://adtran"
-    },
-    {
-      "company": "Boldyn Networks",
-      "id": "boldyn-networks",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://baicom"
-    },
-    {
-      "company": "OCLC",
-      "id": "oclc",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://oclc.w"
-    },
-    {
-      "company": "Moodle US",
-      "id": "moodle-us",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
-    },
-    {
-      "company": "SmartWorks",
-      "id": "smartworks",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://harris"
-    },
-    {
-      "company": "Nelnet Campus Commerce",
-      "id": "nelnet-campus-commerce",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://nelnet"
-    },
-    {
-      "company": "LearnWise AI",
-      "id": "learnwise-ai",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "Aquanuity, Inc.",
-      "id": "aquanuity-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Gravyty",
-      "id": "gravyty",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Enterprise Account Executive (United States)"
-    },
-    {
-      "company": "Harris",
-      "id": "harris",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://harris"
-    },
-    {
-      "company": "Altumint, Inc.",
-      "id": "altumint-inc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on altumint.co"
-    },
-    {
-      "company": "Blackbaud",
-      "id": "blackbaud",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://blackb"
-    },
-    {
-      "company": "Cloudera",
-      "id": "cloudera",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://cloude"
-    },
-    {
-      "company": "CrowdStrike",
-      "id": "crowdstrike",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://crowds"
-    },
-    {
-      "company": "ESET LLC",
-      "id": "eset-llc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://eset.w"
-    },
-    {
-      "company": "KYRIBA",
-      "id": "kyriba",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://kyriba"
-    },
-    {
-      "company": "Lumu Technologies",
-      "id": "lumu-technologies",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
+      "company": "MSAB",
+      "id": "msab",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Veritone",
+      "id": "veritone",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Junior Media Account Executive (London, UK)"
+    },
+    {
+      "company": "Boston Dynamics",
+      "id": "boston-dynamics",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Sales Manager (2 Locations)"
+    },
+    {
+      "company": "Sentrycs",
+      "id": "sentrycs",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Collective Data",
+      "id": "collective-data",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "Modaxo",
+      "id": "modaxo",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Director (Italy - Signa)"
+    },
+    {
+      "company": "TransTrack Solutions Group",
+      "id": "transtrack-solutions-group",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Blue Voice",
+      "id": "blue-voice",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Code Four",
+      "id": "code-four",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "no ATS on file"
+    },
+    {
+      "company": "Intellicene",
+      "id": "intellicene",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Sales Executive \u2013 New L (2 Locations)"
+    },
+    {
+      "company": "Mitel",
+      "id": "mitel",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Hunter / Account Executive (2 Locations)"
+    },
+    {
+      "company": "Palo Alto Networks",
+      "id": "palo-alto-networks",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Major Identity Account Manager - I (Warsaw, Poland)"
+    },
+    {
+      "company": "PeerConnect",
+      "id": "peerconnect",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Proofpoint Inc",
+      "id": "proofpoint-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Corporate Sales Account Executive (Pittsburgh, PA)"
+    },
+    {
+      "company": "Saltus Technologies",
+      "id": "saltus-technologies",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Thomson Reuters",
+      "id": "thomson-reuters",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive, Tax"
+    },
+    {
+      "company": "Trimble",
+      "id": "trimble",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (US - Remote, NJ)"
+    },
+    {
+      "company": "Workday",
+      "id": "workday",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (5 Locations)"
+    },
+    {
+      "company": "Lytx",
+      "id": "lytx",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Key Account Manager, Public (Remote - USA)"
+    },
+    {
+      "company": "Valmont Industries",
+      "id": "valmont-industries",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Territory Sales Manager (Darra QLD (Irrigat)"
+    },
+    {
+      "company": "Tvilight",
+      "id": "tvilight",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "AccessE11",
+      "id": "accesse11",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "American Fidelity",
+      "id": "american-fidelity",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager (3 Locations)"
+    },
+    {
+      "company": "DTN",
+      "id": "dtn",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive, New  (2 Locations)"
+    },
+    {
+      "company": "WPS Parking Solutions",
+      "id": "wps-parking-solutions",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Smart Parking",
+      "id": "smart-parking",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "WellSky",
+      "id": "wellsky",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive IV - Home Health (2 Locations)"
+    },
+    {
+      "company": "Bonterra",
+      "id": "bonterra",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "EA - Enterprise Business Developme only"
+    },
+    {
+      "company": "Qualifacts",
+      "id": "qualifacts",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Salesforce Systems Administrator only"
+    },
+    {
+      "company": "Streamline Healthcare Solutions",
+      "id": "streamline-healthcare-solutions",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Vice President, Customer Account S only"
+    },
+    {
+      "company": "ModivCare",
+      "id": "modivcare",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "PayNearMe",
+      "id": "paynearme",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Executive (Banks/Credit Un (Remote (United Sta)"
+    },
+    {
+      "company": "Teledyne FLIR",
+      "id": "teledyne-flir",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager (US - Goleta, CA)"
+    },
+    {
+      "company": "Thales",
+      "id": "thales",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Manager (3 Locations)"
+    },
+    {
+      "company": "Vanderlande",
+      "id": "vanderlande",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Service Account Manager \u2013 D (3 Locations)"
+    },
+    {
+      "company": "Embross",
+      "id": "embross",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "OpusXenta",
+      "id": "opusxenta",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Labrie Group",
+      "id": "labrie-group",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "eCourtDate",
+      "id": "ecourtdate",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "Adtran",
+      "id": "adtran",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Manager (M/W/D) DACH (4 Locations)"
+    },
+    {
+      "company": "Boldyn Networks",
+      "id": "boldyn-networks",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Convention Service Sales Represent (Los Angeles Conven)"
+    },
+    {
+      "company": "OCLC",
+      "id": "oclc",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Strategic Account Director -Wester only"
+    },
+    {
+      "company": "Moodle US",
+      "id": "moodle-us",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://moodle.com/us/caree"
+    },
+    {
+      "company": "SmartWorks",
+      "id": "smartworks",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Nelnet Campus Commerce",
+      "id": "nelnet-campus-commerce",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "FACTS Account Executive (Maryland, (Remote)"
+    },
+    {
+      "company": "Aquanuity, Inc.",
+      "id": "aquanuity-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "MedSuite",
+      "id": "medsuite",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://www.medsuite.com/ca"
+    },
+    {
+      "company": "Harris",
+      "id": "harris",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, New Business Sa (Office - Wisconsin)"
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Blackbaud",
+      "id": "blackbaud",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Commercial Account Executive (Remote - Anywhere )"
+    },
+    {
+      "company": "Cloudera",
+      "id": "cloudera",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Executive (US-Texas-Remote)"
+    },
+    {
+      "company": "CrowdStrike",
+      "id": "crowdstrike",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Corporate Account Executive - (Rem (2 Locations)"
+    },
+    {
+      "company": "ESET LLC",
+      "id": "eset-llc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Sales Representative (San Diego)"
+    },
+    {
+      "company": "KYRIBA",
+      "id": "kyriba",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Executive - Enterpri (Frankfurt)"
+    },
+    {
+      "company": "Lumu Technologies",
+      "id": "lumu-technologies",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 403 for https://lumu.io/careers/"
+    },
+    {
       "company": "Pluralsight",
       "id": "pluralsight",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://plural"
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "REPAY",
       "id": "repay",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://repay."
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Sales Executive (2 Locations)"
     },
     {
       "company": "SailPoint",
       "id": "sailpoint",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://sailpo"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Commercial Account Executive (2 Locations)"
     },
     {
       "company": "Tricentis",
       "id": "tricentis",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://tricen"
-    },
-    {
-      "company": "verato",
-      "id": "verato",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Customer Success Manager, Growth P only"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Account Executive (US - Atlanta)"
     },
     {
       "company": "Diligent (BoardDocs)",
       "id": "diligent",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://dilige"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Solutions Sales Executive II (Remote: United Sta)"
     },
     {
       "company": "GENESYS",
       "id": "genesys",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://genesy"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (Stockholm (Flexibl)"
     },
     {
       "company": "Sharecare",
       "id": "sharecare",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://sharec"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Director, Provider Sales - Remote only"
     },
     {
       "company": "Syniverse",
       "id": "syniverse",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://synive"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Solutions Engineer only"
     },
     {
       "company": "Divot Assets",
       "id": "divot-assets",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
-    },
-    {
-      "company": "Metrc",
-      "id": "metrc",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Tecore",
       "id": "tecore",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
     },
     {
       "company": "BlackBerry",
       "id": "blackberry",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://bb.wd3"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "BlackBerry Radar- Account Manager (Chicago, Illinois)"
     },
     {
       "company": "MRI Software",
       "id": "mri-software",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://mrisof"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager (2 Locations)"
     },
     {
       "company": "AVEVA Software, LLC",
       "id": "aveva-software-llc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://aveva."
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, CONNECT Platfor (4 Locations)"
+    },
+    {
+      "company": "Clean Power Research",
+      "id": "clean-power-research",
+      "from": "None found",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "ETAP",
       "id": "etap-operation-technology",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://aveva."
-    },
-    {
-      "company": "CARTO",
-      "id": "carto",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Strategic Account Executive (ETAP Houston)"
     },
     {
       "company": "Abre",
       "id": "abre",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page too small - likely JS-rendered"
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Branching Minds",
       "id": "branching-minds",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Seesaw",
-      "id": "seesaw",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "from": "None found",
+      "to": "Yes",
+      "note": "Account Executive: Large Market (F"
     }
   ]
 }

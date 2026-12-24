@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "PLAN AHEAD - USE CAUTION!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/northampton/lower-saucon-twp-pd/69169/post/plan-ahead-use-caution"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Longtime Local Resident Arrested On Child Sex Assault",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/co/mesa/sheriff/134177/post/longtime-local-resident-arrested-child-sex-assault"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Drug dealing nets Upper Allen man a state prison sentence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/cumberland/da/5591/post/drug-dealing-nets-upper-allen-man-state-prison-sentence"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "NCPD Joins in Goodnight Lights at MUSC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/sc/charleston/north-charleston-pd/311885/post/ncpd-joins-goodnight-lights-musc"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/public-service-announcement-scam-fraud-awareness"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "YCRPD ADMINISTRATIVE OFFICE HOLIDAY HOURS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/york/york-county-regional-pd/42156/post/ycrpd-administrative-office-holiday-hours"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-23",
-   "headline": "Holiday Closure & Safety Reminder",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/co/montezuma/cortez-pd/178700/post/holiday-closure-safety-reminder"
-  },
-  {
-   "date": "2026-12-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "ROAD CLOSED: the intersection of Garfield Ave. and Hwy 92 will be closed for the next several hours due to a motor vehicle accident",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/road-closed-intersection-garfield-ave-and-hwy-92-will-be-closed-next-several-hours-due-0"
-  },
-  {
-   "date": "2026-12-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "The Grinch Is In Custody!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/nether-providence-pd/16127/post/grinch-custody-0"
   }
  ],
  "profile": {

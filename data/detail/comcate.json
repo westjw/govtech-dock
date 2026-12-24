@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Why City Managers Have Poor Visibility into Resident Requests: 5 Organizational Barriers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.comcate.com/blog/why-city-managers-have-poor-visibility-into-resident-requests-5-organizational-barriers"
+  },
+  {
    "date": "2026-05-21",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.comcate.com/blog/buying-code-enforcement-software-research-planning"
-  },
-  {
-   "date": "2025-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Are You Really Keeping Up? Signs Your Service Request Processes Need an Upgrade",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.comcate.com/blog/are-you-really-keeping-up-signs-service-request-processes-need-upgrade"
   }
  ],
  "profile": {

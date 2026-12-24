@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Best Transaction Banking Platform at The Digital Banker\u2019s Global Transaction Banking Innovation Awards 2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "Aurionpro Named Among Forbes Asia\u2019s Best Under A Billion Companies for 2026",
    "kind": "press",

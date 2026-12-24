@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-23",
+   "headline": "Land Acquisition Management for Government Agencies of All Sizes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://rtvision.com/news/land-acquisition-management-for-government-agencies-of-all-sizes/"
+  },
+  {
    "date": "2026-10-27",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://rtvision.com/news/city-of-springfield-missouri-selects-rtvisions-oneoffice-platform-following-competitive-procurement-process/"
-  },
-  {
-   "date": "2026-05-28",
-   "date_source": "feed",
-   "first_seen": "2026-12-19",
-   "headline": "Building a Custom Subdivision Tracking Module with OneOffice Low-Code Tools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rtvision.com/building-a-custom-subdivision-tracking-module-with-oneoffice-low-code-tools/"
   }
  ],
  "profile": {

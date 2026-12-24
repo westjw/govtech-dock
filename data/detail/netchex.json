@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Dynamics GP End of Life: What It Means for Your Payroll",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/dynamics-gp-end-of-life-payroll/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Great Plains Payroll Alternatives: Where To Go After GP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/great-plains-payroll-alternatives/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Dynamics GP Payroll Migration Checklist: 6 Steps",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/dynamics-gp-payroll-migration-checklist/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Payroll Processing Time: Why It Still Takes Hours Every Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/payroll-processing-time-why-it-takes-hours/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Technician Flat Rate Hours vs Clock Hours: Reconciling the Shop System With Payroll",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/technician-flat-rate-hours-vs-clock-hours/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Weekend Payroll Support for Hotels and Restaurants: Why It Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/weekend-payroll-support-hotels-restaurants/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Netchex Now Offers Live Human Phone and Chat Support 7 Days a Week",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/phone-and-chat-support-7-days-a-week/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Payroll Companies With Weekend Support: 21 Providers Compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/payroll-companies-with-weekend-support/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Electronic Onboarding Documents: E-Signatures, I-9 and Training Records That Hold Up to an Audit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/electronic-onboarding-records-signatures-inspection/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-23",
+   "headline": "Employee Transfers in Payroll: Moving Staff Between Stores or Entities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/employee-transfers-payroll-between-locations-entities/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "index-text",
    "first_seen": "2026-12-22",
@@ -17,96 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/payroll-garnishments-child-support-who-sends-payment/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Every Growth Problem Is a Seat Problem",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/every-growth-problem-is-a-seat-problem/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Uniform and Tool Deductions From Pay: How to Avoid a Wage Violation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/uniform-and-tool-deductions/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Earned Wage Access RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/earned-wage-access-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Expense Management RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/expense-management-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Employee Engagement RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/employee-engagement-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "LMS RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/lms-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Performance Management RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/performance-management-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "ATS RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/ats-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Time and Attendance RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/time-and-attendance-rfp-template/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "index-text",
-   "first_seen": "2026-12-22",
-   "headline": "Benefits Administration RFP Template: What to Ask, How to Score, and Red Flags to Watch For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/benefits-administration-rfp-template/"
   }
  ],
  "profile": {
