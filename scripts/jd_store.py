@@ -37,6 +37,10 @@ below are applied in one place and cannot drift between three scripts.
      number, and no tracked file may carry a person's address (privacy.py,
      selftest check_no_person_in_the_repo). clean() replaces both with a plain
      marker before anything is stored; problems() refuses a file that holds one.
+     AND AN AD clean() COULD NOT CLEAN IS NOT STORED (entry, refusal): the
+     review of 2026-12-24 hid an address behind a zero-width space and behind
+     an accented letter, and each was filed. One ad not shown is the smaller
+     loss than a night that stops on the repository's own check.
 
   4. AN AD LEAVES WHEN ITS JOB DOES. The nightly build drops every entry with
      no posting left on the board. A redraw (quick_rebuild) never writes here:
@@ -99,26 +103,84 @@ ENTRY_KEYS = {"text", "chars", "sha", "read_on", "source", "ids", "cut_from"}
 # dot-file, no path. Refused otherwise rather than cleaned (a cleaned name
 # would be a second company's file).
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\Z")
-_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u2028\u2029\ufeff]")
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u2028\u2029]")
+# CHARACTERS NOBODY SEES, taken out (not spaced) before anything is looked for.
+# The review of 2026-12-24 put a zero-width space between an address's name
+# and its @: the address pattern saw no address, the ad was filed, and the
+# file - written ASCII-escaped, so the character is the six letters \u200b -
+# read as an address to check_no_person_in_the_repo, which would have failed
+# the nightly's closing self-test and stopped the next night before its crawl.
+# 3 of 29 real ads sampled that day carried a zero-width character. And A LONE
+# SURROGATE, which Python's json.loads accepts from a board's answer and
+# utf-8 refuses to encode: one such ad raised in digest() and ended the whole
+# build after the crawl, every night it stayed posted.
+_UNSEEN = re.compile("[\u00ad\u034f\u061c\u180b-\u180f\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u206f"
+                     "\ufeff\ufff9-\ufffb\ud800-\udfff]"
+                     # a joiner or a variation selector is part of the picture
+                     # after a symbol (a three-part emoji) and nothing a reader
+                     # sees anywhere else
+                     "|(?<![\u203c-\u3299\U0001f000-\U0001faff])[\u200d\ufe00-\ufe0f]")
+# a hyphen typed as U+2010 or U+2011 is a hyphen to a reader and to a phone number
+_HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-"})
+_SPACES = re.compile(r"[^\S\n]+")
+# THE WHOLE WORD AROUND AN @, not privacy.ADDRESS's ASCII run. An accented
+# letter before the @ ("jos\u00e9" at a company's domain) ends that run early
+# in the text and, escaped in the file, becomes letters that extend it: the
+# same address, unseen here and seen by the repository's check. So the name is
+# everything up to the @ that is not a space or a bracket, and the domain is
+# judged as privacy judges one (a placeholder, a machine and an image name are
+# nobody's address).
+_AT_WORD = re.compile(r"([^\s@<>()\[\]{},;:\"'|\\/?=&#!*]+)@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})")
+_ASCII_NAME = re.compile(r"[A-Za-z0-9._%+\-]+\Z")
 
 
 def digest(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    # (surrogatepass: a digest is asked of text clean() has not seen too, and
+    # must never be what raises)
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()[:16]
 
 
 def leaks(text: str) -> bool:
-    """Does `text` still carry somebody's e-mail address or a phone-shaped number?"""
-    return bool(privacy.addresses(text)) or privacy.phone_in(text)
+    """Does `text` still carry somebody's e-mail address or a phone-shaped
+    number - AS IT IS, OR AS ITS FILE SPELLS IT? body() writes ASCII, so a
+    character outside it reaches the repository as an escape, and the
+    repository's own check (selftest check_no_person_in_the_repo) reads the
+    file's bytes, not the text."""
+    return bool(privacy.addresses(text)) or bool(privacy.addresses(json.dumps(text))) \
+        or privacy.phone_in(text)
+
+
+def _no_address(m: re.Match) -> str:
+    name, domain = m.group(1), m.group(2)
+    whose = m.group(0) if _ASCII_NAME.match(name) else "x@" + domain
+    return privacy.REDACTED if privacy.is_address(whose) else m.group(0)
+
+
+def _scrub(t: str) -> str:
+    """One pass of clean(): what nobody sees out, whitespace settled, THEN the
+    addresses and numbers. In that order because a number is found by its
+    separators: "(555) 123" at a line's end with a stray space after it and
+    "4567" on the next line was no number until the space was stripped, which
+    used to happen after the look - so the store filed what its own check then
+    refused (review, 2026-12-24)."""
+    t = _UNSEEN.sub("", t).translate(_HYPHENS)
+    t = _CONTROL.sub(" ", t)
+    t = "\n".join(_SPACES.sub(" ", line).strip() for line in t.split("\n"))
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    t = _AT_WORD.sub(_no_address, t)
+    t = privacy.redact(t)
+    t = privacy.INTL_PHONE.sub(NUMBER_REMOVED, t)
+    return privacy.PHONE.sub(NUMBER_REMOVED, t)
 
 
 def clean(text) -> tuple[str, int]:
     """(`text` as the store keeps it, its full length if it was cut else 0).
 
-    Addresses and phone-shaped numbers out (rule 3), control characters out,
-    trailing spaces off each line, never more than one blank line running, cut
-    at MAX_CHARS on a line end. IDEMPOTENT: clean(clean(x)[0])[0] is the same
-    text, which is how problems() tells a file this function wrote from one
-    somebody edited by hand.
+    Characters nobody sees out, each line's spaces settled, never more than
+    one blank line running, THEN addresses and phone-shaped numbers out (rule
+    3; _scrub says why in that order), cut at MAX_CHARS on a line end.
+    IDEMPOTENT: clean(clean(x)[0])[0] is the same text, which is how problems()
+    tells a file this function wrote from one somebody edited by hand.
 
     "[number removed]" and not "[phone removed]": the shape (ten digits however
     written) is also a requisition number's, and the marker must not claim to
@@ -127,12 +189,11 @@ def clean(text) -> tuple[str, int]:
     if not isinstance(text, str):
         return "", 0
     t = text.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
-    t = _CONTROL.sub(" ", t)
-    t = privacy.redact(t)
-    t = privacy.INTL_PHONE.sub(NUMBER_REMOVED, t)
-    t = privacy.PHONE.sub(NUMBER_REMOVED, t)
-    t = "\n".join(line.rstrip() for line in t.split("\n"))
-    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    # to a fixed point: taking a number out can settle the line it stood on
+    for _ in range(4):
+        was, t = t, _scrub(t)
+        if t == was:
+            break
     full = len(t)
     if full <= MAX_CHARS:
         return t, 0
@@ -141,10 +202,24 @@ def clean(text) -> tuple[str, int]:
     return t, full
 
 
-def entry(text, source: str, today: str, ids) -> dict | None:
-    """The entry for one ad, or None where there is no ad to keep (rule 5)."""
-    kept, full = clean(text)
+def refusal(text) -> str:
+    """Why `text` is no entry: "" (it is one), "short" (rule 5: a label or a
+    teaser) or "leak" - clean() ran and an address or a number is still there.
+    THAT ONE IS NOT STORED AT ALL: a file holding it fails the repository's
+    check on the next push and stops the night after. One ad not shown is the
+    smaller loss, and it is counted where a person reads it (the build's line,
+    the reader's outcome table)."""
+    kept, _full = clean(text)
     if len(kept) < MIN_CHARS:
+        return "short"
+    return "leak" if leaks(kept) else ""
+
+
+def entry(text, source: str, today: str, ids) -> dict | None:
+    """The entry for one ad, or None where there is no ad to keep (rule 5) or
+    none that may be kept (refusal)."""
+    kept, full = clean(text)
+    if len(kept) < MIN_CHARS or leaks(kept):
         return None
     e = {"text": kept, "chars": len(kept), "sha": digest(kept), "read_on": today,
          "source": source if source in SOURCES else "list", "ids": sorted(set(ids))}
@@ -228,11 +303,16 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
 
     Returns {"bodies": {company_id: file text}, "docs", "counts"}.
     """
+    counts: collections.Counter = collections.Counter()
     on: dict[str, dict] = collections.defaultdict(dict)       # cid -> {posting id: url}
+    title: dict[tuple, object] = {}                           # (cid, posting id) -> its title
+    by_url: dict[tuple, set] = collections.defaultdict(set)   # (cid, url) -> posting ids
     for p in postings:
         if isinstance(p, dict) and p.get("id"):
             on[p.get("company_id")][p["id"]] = p.get("url") or ""
-    rows: dict[str, dict] = collections.defaultdict(dict)     # cid -> key -> {"ids", "text", "source"}
+            title[(p.get("company_id"), p["id"])] = p.get("title")
+            by_url[(p.get("company_id"), p.get("url") or "")].add(p["id"])
+    rows: dict[str, dict] = collections.defaultdict(dict)     # cid -> key -> slot
     live = [r for r in fresh or () if r.get("company_id") and r.get("key") and r.get("id")
             and r["id"] in on.get(r["company_id"], {})]      # (not held, filtered or dropped)
     # TWO ADS AT ONE ADDRESS ARE NEVER ONE ENTRY. A careers page that carries
@@ -243,21 +323,48 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
     # texts at one address differ, each row is filed under the address and its
     # own posting id; where they are the same words (one opening advertised in
     # three places at one address) they stay one entry.
+    #
+    # AND ONE AD IS NEVER TWO TITLES' (review, 2026-12-24). That split fired
+    # only when two DIFFERENT texts arrived. An address carrying "Account
+    # Executive" with its ad and "Payroll Clerk" with none was one entry
+    # listing both, and so was an ad read from a posting's own page the night
+    # a second title appeared at its address: one job's description under
+    # another's title, which is worse than having none. 52 addresses on the
+    # board of that day carried more than one title (313 postings), none yet
+    # in a mixed state. So: an address with more than one title on tonight's
+    # board (`many`) is keyed per posting, always; a row's text is filed under
+    # the ids whose OWN row carried it and no other; and an entry already on
+    # file reaches a posting it was not read for only where the address
+    # carries one title (the same job re-keyed by an edit, or in another place).
+    ids_at: dict[tuple, set] = collections.defaultdict(set)
+    for r in live:
+        ids_at[(r["company_id"], r["key"])].add(r["id"])
+    many = {ck for ck in set(ids_at) | set(by_url)
+            if len({title.get((ck[0], i)) for i in ids_at.get(ck, set()) | by_url.get(ck, set())}) > 1}
     texts: dict[tuple, set] = collections.defaultdict(set)
-    for r in live:
+    said: dict[int, str] = {}                                 # row -> its text, where it is one
+    for n, r in enumerate(live):
         if isinstance(r.get("text"), str) and r["text"].strip():
-            texts[(r["company_id"], r["key"])].add(digest(clean(r["text"])[0]))
-    for r in live:
-        cid, key, pid = r["company_id"], r["key"], r["id"]
-        if len(texts.get((cid, key), ())) > 1:
-            key = f"{key}#{pid}"
-        slot = rows[cid].setdefault(key, {"ids": set(), "text": "", "source": r.get("source") or "list"})
-        slot["ids"].add(pid)
-        if isinstance(r.get("text"), str) and r["text"].strip():
-            slot["text"] = r["text"]
+            # ONE BAD ROW COSTS ONLY ITSELF. This runs after the whole crawl;
+            # a text that raised here (a lone surrogate did, 2026-12-24) ended
+            # the build with nothing committed, every night the ad stayed up.
+            try:
+                texts[(r["company_id"], r["key"])].add(digest(clean(r["text"])[0]))
+                said[n] = r["text"]
+            except Exception:                                 # noqa: BLE001 - counted, never fatal
+                counts["unfiled"] += 1
+    for n, r in enumerate(live):
+        cid, addr, pid = r["company_id"], r["key"], r["id"]
+        key = f"{addr}#{pid}" if (cid, addr) in many or len(texts.get((cid, addr), ())) > 1 else addr
+        slot = rows[cid].setdefault(key, {"ids": set(), "bare": set(), "text": "", "addr": addr,
+                                          "source": r.get("source") or "list"})
+        if n in said:
+            slot["ids"].add(pid)
+            slot["text"] = said[n]
+        else:
+            slot["bare"].add(pid)                             # on the board at this address, with no text tonight
     old = load_all(jd_dir)
     docs: dict[str, dict] = {}
-    counts: collections.Counter = collections.Counter()
     for cid in sorted(set(old) | set(rows)):
         if not _ID.match(cid or ""):
             counts["refused_id"] += 1
@@ -267,27 +374,40 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             slot = rows[cid][key]
             ids = sorted(slot["ids"] - claimed)
             was = was_all.get(key)
-            e = entry(slot["text"], slot["source"], today, ids) if slot["text"] and ids else None
+            e = None
+            if slot["text"] and ids:
+                try:
+                    e = entry(slot["text"], slot["source"], today, ids)
+                    if e is None and refusal(slot["text"]) == "leak":
+                        counts["refused_leak"] += 1
+                except Exception:                             # noqa: BLE001 - counted, never fatal
+                    counts["unfiled"] += 1
             if e is not None:
                 if has_text(was) and was.get("sha") == e["sha"]:
                     e = dict(was, ids=ids)                    # the same ad: its first reading stands
                     counts["same"] += 1
                 else:
                     counts["changed" if has_text(was) else "new"] += 1
-            elif has_text(was) and ids:
-                e = dict(was, ids=ids)
-                counts["kept"] += 1
+            elif has_text(was):
+                # no text tonight (a board whose ad is on the posting's own
+                # page): the reading on file stands, for tonight's postings at
+                # this key (at an address of several titles the key is one
+                # posting's, so it reaches no other)
+                ids = sorted((slot["ids"] | slot["bare"]) - claimed)
+                if ids:
+                    e = dict(was, ids=ids)
+                    counts["kept"] += 1
             if e is not None:
                 new[key] = e
                 claimed.update(ids)
-        by_url: dict[str, set] = collections.defaultdict(set)
-        for pid, url in on.get(cid, {}).items():
-            by_url[url].add(pid)
         for key in sorted(was_all):
             if key in new or key in rows.get(cid, {}):
                 continue
             was = was_all[key]
-            ids = sorted(((set(was.get("ids") or ()) & set(on.get(cid, {}))) | by_url.get(key, set())) - claimed)
+            ids = set(was.get("ids") or ()) & set(on.get(cid, {}))
+            if (cid, key) not in many:
+                ids |= by_url.get((cid, key), set())
+            ids = sorted(ids - claimed)
             if has_text(was) and ids:
                 new[key] = dict(was, ids=ids)
                 claimed.update(ids)
@@ -359,8 +479,9 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     place in it and the rule, because these lines go to a public Actions log.
 
     Held always: only <company_id>.json files; each entry whole, cleaned
-    (clean() leaves it as it is), free of addresses and numbers, its length and
-    digest its own; no posting in two entries; and THE MARK IS THE FILE'S: a
+    (clean() leaves it as it is), free of addresses and numbers as the text
+    and as the file spells it, its length and digest its own; no posting in two
+    entries and no entry under two titles; and THE MARK IS THE FILE'S: a
     posting carries `jd_chars` exactly when an entry lists it, with that length.
     Held on a board straight from a crawl, and waived on one redrawn since (a
     redraw never writes the store): every id an entry lists is on the board.
@@ -369,6 +490,7 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     today = today or dt.date.today().isoformat()
     postings = [p for p in (board.get("postings") or []) if isinstance(p, dict)]
     on = {(p.get("company_id"), p.get("id")) for p in postings}
+    title = {(p.get("company_id"), p.get("id")): p.get("title") for p in postings}
     redrawn = isinstance(board.get("redrawn"), dict)
     listed: dict[tuple, int] = {}
     if jd_dir.is_dir():
@@ -412,6 +534,9 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
                     if (f.stem, pid) in listed:
                         out.append(f"{where}: a posting it lists is in another entry too")
                     listed[(f.stem, pid)] = e["chars"]
+                if len({title[(f.stem, i)] for i in ids if (f.stem, i) in on}) > 1:
+                    out.append(f"{where}: the postings it lists carry different titles; one ad is one "
+                               f"job's, never two titles'")
                 gone = [i for i in ids if (f.stem, i) not in on]
                 if gone and not redrawn:
                     out.append(f"{where}: {len(gone)} of its {len(ids)} posting(s) are not on the board; "

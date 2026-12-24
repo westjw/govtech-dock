@@ -3449,6 +3449,23 @@ def giants_elsewhere_lines(tally) -> list:
                         for (name, g), n in sorted(tally.items(), key=lambda x: (-x[1], str(x[0]))))]
 
 
+def jd_plan_lines(jc: dict) -> list[str]:
+    """What the build says about the ads on file (jd_store.plan's counts). An
+    ad that was NOT kept is said on its own line: one that still carried an
+    address or a number after cleaning is refused rather than committed (a
+    file holding it fails the repository's address check and stops the next
+    night), and one the store raised on costs only itself - both would
+    otherwise be a role page quietly saying "we do not have this ad"."""
+    lines = [f"  {jc.get('marked', 0)} posting(s) have their ad on file (data/jd: "
+             f"{jc.get('new', 0)} new, {jc.get('changed', 0)} changed, "
+             f"{jc.get('dropped', 0)} gone with their job)"]
+    leak, unfiled = jc.get("refused_leak", 0), jc.get("unfiled", 0)
+    if leak or unfiled:
+        lines.append(f"  {leak + unfiled} ad(s) NOT kept: {leak} still carried an address or a number after "
+                     f"cleaning, {unfiled} could not be filed")
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -4198,12 +4215,10 @@ def main() -> int:
     # (this line ended "(--details reads ~971 more)" until 2026-12-24: a number
     # typed in August, printed every night since, 1,440 unread on the night it
     # was audited. The count of ads on file is counted.)
-    jc = jd_plan["counts"]
     print(f"  {t['jd_read_postings']} descriptions read, "
           f"{t['jd_unread_postings']} postings not read")
-    print(f"  {jc.get('marked', 0)} posting(s) have their ad on file (data/jd: "
-          f"{jc.get('new', 0)} new, {jc.get('changed', 0)} changed, "
-          f"{jc.get('dropped', 0)} gone with their job)")
+    for line in jd_plan_lines(jd_plan["counts"]):
+        print(line)
     for f, n in fam_totals.most_common():
         print(f"  {n:>4}  {roles.LABEL.get(f, f)}")
     if a.dry_run:

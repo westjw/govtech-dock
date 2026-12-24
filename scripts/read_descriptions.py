@@ -36,7 +36,9 @@ of refresh.yml now, before the build, and four things changed with that:
   the 0-of-100 above printed "read 67%" overall and nobody saw it. Outcomes are
   counted per board type (read, gone, refused, robots, no ad on the page, not
   this posting's, error) and a type with TYPE_FLOOR_N attempts or more that
-  reads under TYPE_FLOOR of them exits 2.
+  reads under TYPE_FLOOR of them exits 2. An ad that was read and that the
+  store would not or could not keep is "read, not filed": its pay and read
+  mark stand, it waits RETRY_DAYS, and it costs the run nothing else.
 
   A READING IS REFRESHED. A posting whose ad came from its own page is asked
   again after jd_store.REREAD_DAYS; one that failed waits RETRY_DAYS, so a
@@ -163,10 +165,15 @@ def on_workday(url: str) -> bool:
     held on the address."""
     return bool(ats._WORKDAY_HOST.search(_host(url)))
 
-OUTCOMES = ("read", "gone", "refused", "robots", "no_ad", "not_this_posting", "error")
+
+OUTCOMES = ("read", "gone", "refused", "robots", "no_ad", "not_this_posting", "not_filed", "error")
 OUTCOME_WORDS = {"read": "read", "gone": "404/410 or closed", "refused": "403/429",
                  "robots": "robots.txt", "no_ad": "no ad on the page",
-                 "not_this_posting": "not this posting's", "error": "other error"}
+                 "not_this_posting": "not this posting's",
+                 # the page gave an ad and the store would not or could not keep
+                 # it: an address or a number clean() could not take out
+                 # (jd_store.refusal), or a text that raised
+                 "not_filed": "read, not filed", "error": "other error"}
 
 
 class NoAd(Exception):
@@ -581,6 +588,13 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
             groups: dict[tuple, list] = collections.defaultdict(list)
             for p in missing:
                 groups[(p["url"], ats.plain(p.get("title") or ""))].append(p["id"])
+            # every title the BOARD carries at each address, not only the missing
+            # ones: an address of several titles is keyed per posting, always
+            # (jd_store.plan's rule; the nightly build would re-key it otherwise)
+            titles_at: dict[str, set] = collections.defaultdict(set)
+            for p in board.get("postings", []):
+                if p.get("company_id") == cid:
+                    titles_at[p.get("url")].add(p.get("title"))
             texts_at: dict[str, set] = collections.defaultdict(set)
             found = {}
             for r in rows:
@@ -593,10 +607,18 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
                 text = found.get((url, title))
                 if not text:
                     continue
-                # (two ads at one address are never one entry: jd_store.plan's rule)
-                key = url if len(texts_at[url]) < 2 else f"{url}#{sorted(ids)[0]}"
-                if jd_store.put(JD, cid, key, text, "list", today, ids) is not None:
-                    filed[atype] += len(ids)
+                # (two ads at one address are never one entry, and one ad is
+                # never two titles': jd_store.plan's rules)
+                if len(texts_at[url]) < 2 and len(titles_at[url]) < 2:
+                    lots = [(url, ids)]
+                else:
+                    lots = [(f"{url}#{i}", [i]) for i in sorted(ids)]
+                for key, lot in lots:
+                    try:
+                        if jd_store.put(JD, cid, key, text, "list", today, lot) is not None:
+                            filed[atype] += len(lot)
+                    except Exception as exc:  # noqa: BLE001 - one ad must not end the fill
+                        print(f"  {cid} ({atype}): one ad could not be filed ({type(exc).__name__})")
     except KeyboardInterrupt:
         print("\n  stopped - what was filed stays filed; run it again to go on")
     for t in sorted(asked):
@@ -682,6 +704,19 @@ def main() -> int:
                 print(f"  {a.minutes:g} minutes are up after {i} of {len(todo)}: the rest wait for the next run")
                 break
             jd, kind = read_one(r)
+            filed = None
+            if jd:
+                # ONE AD THAT WILL NOT FILE COSTS ONLY ITSELF. put() sat outside
+                # any try and before the stamp below: a text that raised in the
+                # store ended the step with the row unstamped, so it was asked
+                # again FIRST every night (review, 2026-12-24).
+                try:
+                    filed = jd_store.put(JD, r["company_id"], r["url"], ats.ad_shape(jd), "detail",
+                                         today, r.get("ids") or [])
+                except Exception:         # noqa: BLE001 - named: not_filed
+                    filed = None
+                if filed is None:
+                    kind = "not_filed"
             counts[r["ats"]][kind] += 1
             # STAMPED WHETHER OR NOT IT WORKED, and stamped even when it did
             # not, because that is what moves a failing posting to the back of
@@ -697,9 +732,13 @@ def main() -> int:
             if jd:
                 entry["pay_text"] = salary.faithful_excerpt(jd)
                 entry["read_on"] = today
-                jd_store.put(JD, r["company_id"], r["url"], ats.ad_shape(jd), "detail",
-                             today, r.get("ids") or [])
-                got += 1
+                if filed is None:
+                    # read (the pay and the read mark are true) and no ad on
+                    # file: `why` makes it wait RETRY_DAYS like any failure,
+                    # or it would be asked every night for the same answer
+                    entry["why"] = kind
+                else:
+                    got += 1
             else:
                 entry["why"] = kind
                 if (cache.get(r["url"]) or {}).get("read_on"):

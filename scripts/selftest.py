@@ -39414,6 +39414,198 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
         errors += fail("build_board.derived counts a flagged teaser as a description read "
                        "(or no longer counts a real one, or one the cache read)")
 
+    # 2b. WHAT A READER CANNOT SEE MUST NOT HIDE AN ADDRESS OR A NUMBER (review,
+    # 2026-12-24). A zero-width space before the @, an accented letter before
+    # it, the same through the real pipeline as entities, and a number broken
+    # over a line end by a stray invisible character: each was FILED, and the
+    # file - ASCII-escaped, so "\u200b" is six letters - then read as an
+    # address to check_no_person_in_the_repo, or failed the store's own check.
+    # 3 of 29 real ads sampled that day carried a zero-width character. The
+    # file's bytes are read here exactly as that check reads them.
+    import privacy as _privacy
+    pad = "We sell records software to counties and cities across the region. " * 5
+    at, zw = "@", "\u200b"
+    intl = "+44 " + "20 7946 " + "0958"
+    hidden = (
+        ("a zero-width space before the @", pad + "Write to careers" + zw + at + "agency-hr.org."),
+        ("an accented letter before the @", pad + "Write to jos\u00e9" + at + "empresa-hr.com."),
+        ("a soft hyphen inside the name", pad + "Write to care\u00aders" + at + "agency-hr.org."),
+        ("the @ and a zero-width space as entities",
+         _ats.ad_shape(_ats.plain_html("<p>" + pad + "Write to jobs&#8203;&#64;agency-hr.org</p>"))),
+        ("a number broken over a line by an invisible character",
+         _ats.ad_shape(_ats.plain_html("<p>" + pad + "Call (555) 123&#65279;<br>4567 today.</p>"))),
+        # (a space at the line's end: found only once the whitespace is settled,
+        # which used to happen AFTER the look)
+        ("a number broken over a line with a space at the line's end", pad + "Call (555) 123 \n4567 today."),
+        ("a number typed with non-breaking hyphens", pad + "Call 555\u2011123\u20114567 today."),
+        ("an international number", pad + "Call " + intl + " today."),
+        ("a lone surrogate, which utf-8 will not encode", pad + "We are hiring \ud83d today."))
+    for label, text in hidden:
+        if "@" in label and not jd_store.leaks(text):
+            # (the gate reads the text AS ITS FILE SPELLS IT: an accented letter
+            # before the @ is no address to the pattern and is one, escaped)
+            errors += fail(f"jd_store.leaks does not see {label} as an address: the store's last check, and "
+                           f"problems() on a hand-edited file, would pass what the repository's check refuses")
+        try:
+            e = jd_store.entry(text, "list", today, ["co::AE::1"])
+            filed_as = jd_store.body({"u": e}) if e else ""
+            seen = _privacy.addresses(_tracked_text("data/jd/co.json", filed_as.encode("utf-8")) or "")
+        except Exception as exc:                              # noqa: BLE001 - a raise here was the defect
+            errors += fail(f"jd_store.entry raised {type(exc).__name__} on an ad with {label}: one such ad "
+                           f"ended the whole build after the crawl")
+            continue
+        kept_text = (e or {}).get("text") or ""
+        if e is None or at in kept_text or seen or jd_store.leaks(kept_text) or "\ud83d" in kept_text \
+                or "0958" in kept_text or "4567" in kept_text or jd_store.clean(kept_text) != (kept_text, 0) \
+                or "counties and cities" not in kept_text:
+            errors += fail(f"an ad with {label} is not filed clean: the address or number is still in the text "
+                           f"or in the file as written ({len(seen)} address(es) the repository's check would "
+                           f"find), or the ad was lost, or clean() is not idempotent on it")
+    try:
+        jd_store.digest("\ud83d")
+    except Exception as exc:                                  # noqa: BLE001
+        errors += fail(f"jd_store.digest raises {type(exc).__name__} on a lone surrogate: a digest is asked "
+                       f"of text clean() has not seen, and it is what ended the build")
+    # (what a reader DOES see is kept: an emoji's joiner, an en dash in a range)
+    seen_kept = jd_store.clean(pad + "\U0001f9d8\u200d\u2640\ufe0f Wellness days. $120,000 \u2013 $140,000.")[0]
+    if "\U0001f9d8\u200d\u2640\ufe0f Wellness" not in seen_kept or "$120,000 \u2013 $140,000" not in seen_kept:
+        errors += fail("jd_store.clean takes out characters a reader sees (an emoji's joiner, an en dash)")
+    # AND WHAT clean() CANNOT CLEAN IS NOT STORED. With the scrub switched off
+    # an address survives; entry() must refuse it rather than write a file the
+    # repository's own check fails on the next push (the nightly's first step).
+    keep_scrub = jd_store._scrub
+    leak_dir = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        jd_store._scrub = lambda t: t
+        leaky = pad + f"Write to {someone}."
+        P = [{"company_id": "co", "id": "a", "url": "u", "title": "AE"},
+             {"company_id": "co", "id": "b", "url": "v", "title": "SE"}]
+        planned = jd_store.plan(leak_dir, P, [
+            {"company_id": "co", "key": "u", "id": "a", "text": leaky, "source": "list"},
+            {"company_id": "co", "key": "v", "id": "b", "text": pad, "source": "list"}], today)
+        if jd_store.entry(leaky, "list", today, ["a"]) is not None or jd_store.refusal(leaky) != "leak" \
+                or jd_store.refusal("Apply within.") != "short" or jd_store.refusal(pad) != "" \
+                or jd_store.put(leak_dir, "co", "u", leaky, "detail", today, ["a"]) is not None \
+                or list(planned["docs"].get("co") or {}) != ["v"] or planned["counts"].get("refused_leak") != 1 \
+                or someone in json.dumps(planned["bodies"]) or P[0].get(jd_store.MARK) or not P[1].get(jd_store.MARK):
+            errors += fail("an ad that still carries an address after clean() is stored anyway (or not counted, "
+                           "or cost the ad beside it): a file holding it fails the repository's address check "
+                           "on the next push and stops the night after before it crawls")
+        # ...and the build SAYS so, on its own line
+        told = bb.jd_plan_lines(dict(planned["counts"], unfiled=2))
+        if len(told) != 2 or "3 ad(s) NOT kept" not in told[1] or len(bb.jd_plan_lines({"marked": 4})) != 1:
+            errors += fail(f"the build does not say how many ads were not kept (or says it on a quiet night): "
+                           f"{told}")
+    finally:
+        jd_store._scrub = keep_scrub
+        shutil.rmtree(leak_dir, ignore_errors=True)
+    # ONE BAD ROW COSTS ONLY ITSELF. plan() runs after the whole crawl with
+    # nothing around it: a text that raised there (the lone surrogate did, in
+    # digest()) ended the build with nothing committed, every night it stayed up.
+    keep_clean = jd_store.clean
+    row_dir = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        def touchy(text):
+            if isinstance(text, str) and "RAISES" in text:
+                raise ValueError("a text the store cannot take")
+            return keep_clean(text)
+        jd_store.clean = touchy
+        P = [{"company_id": "co", "id": "a", "url": "u", "title": "AE"},
+             {"company_id": "co", "id": "b", "url": "v", "title": "SE"}]
+        try:
+            planned = jd_store.plan(row_dir, P, [
+                {"company_id": "co", "key": "u", "id": "a", "text": pad + "RAISES", "source": "list"},
+                {"company_id": "co", "key": "v", "id": "b", "text": pad, "source": "list"}], today)
+        except Exception as exc:                              # noqa: BLE001
+            planned = None
+            errors += fail(f"one ad the store could not take ended jd_store.plan ({type(exc).__name__}): the "
+                           f"night's build stops after its crawl and nothing is committed")
+        if planned is not None and (list(planned["docs"].get("co") or {}) != ["v"]
+                                    or not planned["counts"].get("unfiled") or P[0].get(jd_store.MARK)):
+            errors += fail(f"an ad the store could not take was not counted and left out, alone: "
+                           f"{planned['counts']}")
+    finally:
+        jd_store.clean = keep_clean
+        shutil.rmtree(row_dir, ignore_errors=True)
+
+    # 2c. ONE AD IS ONE JOB'S, NEVER TWO TITLES' (review, 2026-12-24: 52
+    # addresses on that day's board carried more than one title, 313 postings).
+    # An address with an ad for one title and none for the other, and an ad
+    # read from a posting's own page the night a second title appears at its
+    # address, were each one entry listing BOTH postings.
+    two_dir = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        def board2(*rows):
+            return [{"company_id": "co", "id": i, "url": u, "title": t} for i, u, t in rows]
+        row2 = lambda i, text, key="u": {"company_id": "co", "key": key, "id": i, "text": text,  # noqa: E731
+                                        "source": "list"}
+        ae_ad = "The Account Executive sells. " + pad
+        P = board2(("a", "u", "Account Executive"), ("b", "u", "Payroll Clerk"))
+        got = jd_store.plan(two_dir, P, [row2("a", ae_ad), row2("b", "")], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a",)] or P[1].get(jd_store.MARK) or not P[0].get(jd_store.MARK):
+            errors += fail(f"an address two titles share, one with an ad and one without: filed under {ids}. "
+                           f"The ad is the Account Executive's and the Payroll Clerk's page must not show it")
+        # the ad was read from the posting's own page for `a`; `b` appears later
+        jd_store.put(two_dir, "co", "u", ae_ad, "detail", today, ["a"])
+        P = board2(("a", "u", "Account Executive"), ("b", "u", "Payroll Clerk"))
+        got = jd_store.plan(two_dir, P, [row2("a", ""), row2("b", "")], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a",)] or P[1].get(jd_store.MARK):
+            errors += fail(f"an ad read from a posting's own page was extended to a second title that appeared "
+                           f"at its address: filed under {ids}")
+        # ...and with no row for it at all (its board did not answer tonight)
+        P = board2(("a", "u", "Account Executive"), ("b", "u", "Payroll Clerk"))
+        got = jd_store.plan(two_dir, P, [], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a",)] or P[1].get(jd_store.MARK):
+            errors += fail(f"an ad kept for a board that did not answer was extended to another title at its "
+                           f"address: filed under {ids}")
+        # ONE title at the address is the same job: re-keyed by an edit (a new
+        # id), or advertised in a second place. The reading follows it.
+        P = board2(("a2", "u", "Account Executive"), ("a3", "u", "Account Executive"))
+        got = jd_store.plan(two_dir, P, [row2("a2", ""), row2("a3", "")], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a2", "a3")]:
+            errors += fail(f"an ad read from a posting's own page did not follow its job to a new id at the "
+                           f"same address and title: filed under {ids}")
+        # ...and a row's text is filed under the ids whose OWN row carried it
+        P = board2(("a", "w", "Account Executive"), ("a4", "w", "Account Executive"))
+        got = jd_store.plan(pathlib.Path(two_dir, "none"), P, [row2("a", ae_ad, "w"), row2("a4", "", "w")], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a",)]:
+            errors += fail(f"a row with no text was filed under the ad of the row beside it: {ids}")
+        # two titles given THE SAME WORDS at one address (a board that sends
+        # one generic description for both) are still two entries
+        P = board2(("a", "x", "Account Executive"), ("b", "x", "Payroll Clerk"))
+        got = jd_store.plan(pathlib.Path(two_dir, "none"), P, [row2("a", ae_ad, "x"), row2("b", ae_ad, "x")], today)
+        ids = sorted(tuple(e["ids"]) for e in (got["docs"].get("co") or {}).values())
+        if ids != [("a",), ("b",)] or not (P[0].get(jd_store.MARK) and P[1].get(jd_store.MARK)):
+            errors += fail(f"two titles at one address, each row with the same words: filed under {ids}, "
+                           f"not one entry a posting")
+        # the store's own check names an entry that lists two titles
+        mixed = pathlib.Path(two_dir, "mixed")
+        jd_store.put(mixed, "co", "u", ae_ad, "detail", today, ["a", "b"])
+        P = board2(("a", "u", "Account Executive"), ("b", "u", "Payroll Clerk"))
+        jd_store.mark(P, jd_store.load_all(mixed))
+        said = " ".join(jd_store.problems(mixed, {"postings": P}, today))
+        if "different titles" not in said or "Account Executive" in said or "sells" in said:
+            errors += fail("an entry listing postings of two titles passes the store's own check "
+                           "(or the check prints the title or the ad)")
+        # A POSTING BELONGS TO ONE ENTRY: a later reading takes its id out of
+        # any other, and an entry left with none is gone
+        one = pathlib.Path(two_dir, "one")
+        jd_store.put(one, "co", "k1", ae_ad, "detail", today, ["a", "b"])
+        jd_store.put(one, "co", "k2", "The Payroll Clerk pays. " + pad, "detail", today, ["b"])
+        mid = {k: e["ids"] for k, e in jd_store.load(one, "co").items()}
+        jd_store.put(one, "co", "k3", "A third reading. " + pad, "detail", today, ["a"])
+        end = {k: e["ids"] for k, e in jd_store.load(one, "co").items()}
+        if mid != {"k1": ["a"], "k2": ["b"]} or end != {"k2": ["b"], "k3": ["a"]}:
+            errors += fail(f"jd_store.put left a posting listed under two entries: {mid} then {end}; the page "
+                           f"shows the first entry that lists it, which may be the other job's ad")
+    finally:
+        shutil.rmtree(two_dir, ignore_errors=True)
+
     # 3. THE CRAWL, the real main() offline on two fixture boards, four nights.
     schema = _placement_schema()
     tmpl = next(c for c in json.loads((DATA / "companies.json").read_text())
@@ -39688,6 +39880,55 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
         if not out.get("jd_seen") or out.get("comp"):
             errors += fail("a description read that stated no pay is no longer "
                            "'no salary stated'")
+        # ONE AD THAT WILL NOT FILE COSTS ONLY ITSELF (review, 2026-12-24).
+        # jd_store.put sat outside any try and before the attempt was stamped:
+        # an ad with a lone surrogate raised there, the step died with the row
+        # unstamped, and that row was asked again FIRST every night. Three more
+        # postings: one whose ad carries the surrogate (filed, without it), one
+        # the store raises on and one it refuses (each counted "read, not
+        # filed", stamped to wait, the run going on to the next).
+        more = {n: f"https://acme.bamboohr.com/careers/{n}" for n in (42, 43, 44, 45)}
+        (tmp / "board.json").write_text(json.dumps({"postings": [
+            {"url": u, "title": f"Role {n}", "company": "Acme", "id": f"acme::Role {n}::{n}",
+             "company_id": "acme", "jd_seen": False} for n, u in more.items()]}))
+        texts = {more[42]: ad + "\nWe are hiring \ud83d today.", more[43]: ad + "\nRAISES",
+                 more[44]: ad + "\nREFUSED", more[45]: ad + "\nThe last one."}
+        rd.READERS["bamboohr"] = lambda r: texts[r["url"]]
+        keep_put, keep_entry = jd_store.put, jd_store.entry
+
+        def put(jd_dir, cid, key, text, *rest):
+            if "RAISES" in text:
+                raise UnicodeEncodeError("utf-8", "x", 0, 1, "surrogates not allowed")
+            return keep_put(jd_dir, cid, key, text, *rest)
+        jd_store.put = put
+        jd_store.entry = lambda text, *rest: None if "REFUSED" in text else keep_entry(text, *rest)
+        said, code = io.StringIO(), None
+        try:
+            with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+                code = rd.main()
+        except Exception as exc:                              # noqa: BLE001
+            errors += fail(f"one ad the store could not take ended the nightly's description read "
+                           f"({type(exc).__name__}), with its row unstamped: asked again first every night")
+        finally:
+            jd_store.put, jd_store.entry = keep_put, keep_entry
+        cache = json.loads((tmp / "jd_cache.json").read_text())
+        on_file = jd_store.load(tmp / "jd", "acme")
+        if code != 0 or set(on_file) - {url} != {more[42], more[45]} \
+                or "\ud83d" in on_file.get(more[42], {}).get("text", "\ud83d") \
+                or "hiring" not in on_file[more[42]]["text"] \
+                or not re.search(r"bamboohr\s+2 of 4\s+read\s+\(2 read, 2 read, not filed\)", said.getvalue()):
+            errors += fail(f"the description run with one ad the store raises on and one it refuses: exit "
+                           f"{code}, on file {sorted(on_file)}, saying {said.getvalue()[-300:]!r}. The other "
+                           f"two are filed (the surrogate taken out) and the two are counted 'read, not filed'")
+        for n in (43, 44):
+            c = cache.get(more[n]) or {}
+            if c.get("why") != "not_filed" or not c.get("read_on") or "$120,000" not in (c.get("pay_text") or ""):
+                errors += fail(f"an ad that was read and could not be filed is not stamped to wait (why: "
+                               f"{c.get('why')!r}) with its pay kept: it would be asked again every night")
+        if [r["url"] for r in rd.worklist(json.loads((tmp / "board.json").read_text()),
+                                          json.loads((tmp / "companies.json").read_text()), None)]:
+            errors += fail("a second description run the same night would ask again for an ad that was read "
+                           "and could not be filed")
     finally:
         rd.DATA, rd.CACHE, rd.JD, readers, rd.PAUSE, sys.argv = keep
         rd.READERS.clear()
@@ -67461,6 +67702,10 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         shutil.rmtree(tmp / "jd", ignore_errors=True)
         long_ad = "<p>" + body + "</p>"
         fposts = [dict(posting("gh", i, "gh.example"), jd_seen=True) for i in range(3)]
+        # two titles at ONE address, the board sending the same words for both:
+        # one ad is never two titles', so each is filed under its own posting
+        fposts += [dict(posting("gh", i, "gh.example"), jd_seen=True, url="https://gh.example/job/pair")
+                   for i in (7, 8)]
         fposts += [dict(posting("own", 1, "own.example"), jd_seen=True), dict(posting("bam", 1, "b.example"), jd_seen=True)]
         fboard = {"postings": fposts, "organizations": []}
         fcos = cos + [{"id": "gh", "ats": {"type": "greenhouse", "ref": "gh"}}]
@@ -67474,13 +67719,21 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             return [{"title": "Role 0", "url": "https://gh.example/job/0", "jd": ats.plain_html(long_ad)},
                     {"title": "Another title", "url": "https://gh.example/job/1", "jd": ats.plain_html(long_ad)},
                     {"title": "Role 2", "url": "https://gh.example/job/2", "jd": ats.plain_html(long_ad),
-                     "_jd_is_teaser": True}]
+                     "_jd_is_teaser": True},
+                    {"title": "Role 7", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)},
+                    {"title": "Role 8", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)}]
         ats.fetch = fetch
         code, said = run({}, ("--fill",))
         if fetched or (tmp / "jd").exists() or "dry run" not in said:
             errors += fail("the one-time fill asked a board or wrote a file without --write")
         code, said = run({}, ("--fill", "--write"))
         ads = jd_store.load(tmp / "jd", "gh")
+        pair = {k: e.get("ids") for k, e in ads.items() if k.startswith("https://gh.example/job/pair")}
+        if pair != {"https://gh.example/job/pair#gh::Role 7::7": ["gh::Role 7::7"],
+                    "https://gh.example/job/pair#gh::Role 8::8": ["gh::Role 8::8"]}:
+            errors += fail(f"the one-time fill filed two titles at one address as {pair}: one entry a posting, "
+                           f"keyed as the nightly build keys them (or the build re-files both the next night)")
+        ads = {k: e for k, e in ads.items() if k not in pair}
         if fetched != ["greenhouse"] or sorted(ads) != ["https://gh.example/job/0"] \
                 or ads["https://gh.example/job/0"].get("source") != "list" \
                 or ads["https://gh.example/job/0"].get("ids") != ["gh::Role 0::0"] \
