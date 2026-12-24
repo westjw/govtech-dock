@@ -201,6 +201,7 @@ out.board_calendar    = await ask("/cal/public-safety.ics");
 out.board_all_ics     = await ask("/conferences.ics");
 out.board_feed        = await ask("/feed.xml");
 out.board_detail      = await ask("/data/detail/axon.json");
+out.board_jd          = await ask("/data/jd/axon.json");
 out.board_logo_svg    = await ask("/assets/logos/axon.svg");
 out.board_utm_role    = await ask("/?role=acme::ae&utm_source=x", { host: ALIAS });
 out.still_claim       = await ask("/claim?co=acme");
@@ -219,6 +220,8 @@ out.still_users       = await ask("/admin/users.json");
 out.still_dotfile     = await ask("/c/.env");
 out.still_enc_company = await ask("/c/verk%61da");
 out.still_nested      = await ask("/data/detail/x/axon.json");
+out.still_jd_nested   = await ask("/data/jd/x/axon.json");
+out.still_jd_tmp      = await ask("/data/jd/axon.json.tmp");
 out.still_board_post  = await ask("/data/board.json", { method: "POST" });
 out.still_company_post = await ask("/c/verkada", { method: "POST" });
 out.still_og_json     = await ask("/assets/og/cards.json");
@@ -320,7 +323,7 @@ out.holding_off = await drawn(false);
 // BROWSER CACHING on images and the board's data, and nowhere else
 out.caching = {};
 for (const p of ["/assets/logos/axon.png", "/assets/mascot/svg/mascot-stand.svg",
-                 "/data/board.json", "/data/detail/axon.json", "/", "/alerts",
+                 "/data/board.json", "/data/detail/axon.json", "/data/jd/axon.json", "/", "/alerts",
                  "/data/companies.json", "/assets/logos/axon.png.html"]) {
   out.caching[p] = (await ask(p, { cookie: mint({}) })).cache;
 }

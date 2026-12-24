@@ -9716,15 +9716,22 @@ fires.
   `promote_profiles --with-sled` refuses by name, the three one-off appliers
   no longer write it, and `check_nothing_derives_sled_only` holds the line:
   the flag is a person's Vendor scope ruling ("sled") and nothing else.
-- **The repo keeps no job ads (2026-10-08).** `data/jd_cache.json` held 816
-  whole descriptions; it, the hand captures in `manual.json` and their
-  journal images now keep only the characters `salary.parse` reads around
-  each money figure (`salary.pay_excerpt`: 120 before, 35 after; 1.9% of
-  the text, parse-identical on all 816) plus a read marker (`read_on` /
-  `jd_read`).
-  The whole text goes to `data/jd_local.json`, gitignored, for job-hunter.
-  `check_the_repo_keeps_no_job_ads`. The old text is still in git history;
-  rewriting that is the owner's call.
+- **Job ads live in `data/jd/` and nowhere else (owner, 2026-12-24: "Show
+  it, text in the public repo").** This REVERSES "the repo keeps no job ads"
+  (2026-10-08, when 816 whole descriptions came out of `data/jd_cache.json`).
+  One file a company, `data/jd/<company_id>.json`, written only by
+  `scripts/jd_store.py` (the crawl's `plan`/`write`, `read_descriptions`'
+  `put`): keyed by the posting's own address, never our posting id; every
+  e-mail address and phone-shaped number replaced by a marker first (the
+  no-address rule is not weakened); cut at 30,000 characters and said; a
+  flagged teaser or a text under 200 characters is not an ad. A posting in
+  `board.json` carries only `jd_chars`; the text never rides in `board.json`,
+  `jd_cache.json`, `manual.json` or the journal, which still keep only the
+  pay excerpt (`salary.pay_excerpt`) and a read marker. The nightly build
+  drops an ad the night its posting leaves the board; a redraw re-marks and
+  never writes the store, so after anything but the crawl files an ad, run
+  `quick_rebuild.py --write`. A dropped ad is still in git history.
+  `check_job_ad_text_lives_in_data_jd_only`.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in
@@ -9758,8 +9765,10 @@ fires.
   Function call against the free plan's daily allowance.
 - **Job markup for Google is OFF (owner, 2026-10-08).** `JOB_MARKUP = false`
   in functions/_middleware.js: Google requires the full job description and
-  the repo keeps no ad text. jobLd() and its guards stay so turning it back on
-  is one line; gate_harness proves a role page attaches no JobPosting block.
+  the repo kept no ad text that day. Still off now that ads are on file
+  (2026-12-24): jobLd() writes a generated sentence, not the ad, and turning it
+  on is the owner's call (open problem `co-jd-google-for-jobs-markup`);
+  gate_harness proves a role page attaches no JobPosting block.
 - **The nightly is scheduled 05:23 UTC** because GitHub starts it 4-9 hours
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
   out (`watchdog.deploy_faults`) and whether a role review reached main in the

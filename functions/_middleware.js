@@ -129,11 +129,14 @@ const esc = (s) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* JOB MARKUP FOR GOOGLE IS OFF (owner, 2026-10-08). Google's JobPosting rules
- * require "the full description of the job", and this board keeps no ad text -
- * every block carried one generated sentence, which Google says can bring a
- * manual action against the site. jobLd() and build_site's `ld` flags stay, and
- * keep their guards, so turning it back on is this one line once a full
- * description can honestly be shown. */
+ * require "the full description of the job", and on that day this board kept
+ * no ad text - every block carried one generated sentence, which Google says
+ * can bring a manual action against the site. STILL OFF, AND STILL HIS CALL:
+ * the ads are on file since 2026-12-24 (data/jd/, shown on the role's page),
+ * but jobLd() below still writes the generated sentence, not the ad, and
+ * whether to send other employers' ads to Google is a question for the owner
+ * (open problem co-jd-google-for-jobs-markup). jobLd() and build_site's `ld`
+ * flags stay, and keep their guards. */
 const JOB_MARKUP = false;
 
 /* What this address is, or null to leave the defaults alone. */
@@ -427,7 +430,7 @@ class Title {
  * answered 200 - never an error, a redirect or the gate's own refusal. */
 const CACHE_RULES = [
   [/^\/assets\/[^?]+\.(png|jpe?g|gif|webp|svg|ico|avif)$/i, "private, max-age=86400"],
-  [/^\/data\/(board\.json|detail\/[^/]+\.json)$/, "private, max-age=300"],
+  [/^\/data\/(board\.json|(?:detail|jd)\/[^/]+\.json)$/, "private, max-age=300"],
 ];
 
 /* AN /admin SPELLED ANOTHER WAY SKIPS ITS DOOR. The Functions router matches

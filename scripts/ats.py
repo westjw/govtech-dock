@@ -445,10 +445,127 @@ def plain_html(s: str) -> str:
     # BEFORE the block and tag passes, or `<!--` is eaten as a tag and the
     # dead markup inside the comment becomes page text. See _COMMENT.
     s = _COMMENT.sub(" ", s)
+    shaped = _ad_shape_of(s)
     s = _BLOCKY.sub("\n", s)
     s = _ANYTAG.sub(" ", s)
     lines = (_unescape(line) for line in s.split("\n"))
-    return "\n".join(line for line in lines if line)
+    return Ad("\n".join(line for line in lines if line), shaped)
+
+
+# --- the ad, in the shape a person reads it ------------------------------
+#
+# plain_html() above is what pay is parsed from and stays exactly as it was:
+# one line per block, no blank lines, no bullet marks. That is the right text
+# for a money regex and the wrong one to SHOW: a list of twelve duties and the
+# paragraph after it come out as thirteen identical lines. The owner's ruling
+# of 2026-12-24 ("Show it, text in the public repo") puts the ad on the role's
+# page, so the same pass now also keeps the shape, as plain text with three
+# conventions and no markup at all:
+#
+#     a blank line between paragraphs
+#     "- " in front of a list item
+#     "## " in front of a heading (an <h1>-<h6>, or a paragraph that is one
+#     bold run, which is how most boards' editors write a heading)
+#
+# It rides on the flat text as `Ad.shaped`, so no fetcher's row grows a second
+# field and a consumer that only wants the flat text never knows it is there.
+# A text that has been cut, joined or stripped since is a plain str again and
+# ad_shape() falls back to the flat lines: less shape, never less text.
+_AD_HEADING = re.compile(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>", re.S | re.I)
+_AD_BOLD_PARA = re.compile(r"<(p|div)\b[^>]*>\s*<(strong|b)\b[^>]*>((?:(?!</?(?:p|div|li|br)\b).){1,140}?)"
+                           r"</\2\s*>\s*(?:<br\s*/?>\s*)?</\1\s*>", re.S | re.I)
+_AD_LI = re.compile(r"<li\b[^>]*>", re.I)
+_AD_BR = re.compile(r"<br\b[^>]*/?>|</?(?:td|th)\b[^>]*>", re.I)
+# emphasis inside a sentence closes up ("to <b>counties</b>." is "to counties.")
+_AD_INLINE = re.compile(r"</?(?:b|strong|em|i|u)\b[^>]*>", re.I)
+_AD_GLYPH = re.compile(r"^[\u2022\u00b7\u25cf\u25aa\u25e6\u2023\u2043*]\s+")
+AD_BULLET, AD_HEADING = "- ", "## "
+
+
+class Ad(str):
+    """A job ad's flat text (what plain_html always returned), carrying the same
+    ad with its paragraphs, list items and headings kept as `shaped`."""
+
+    def __new__(cls, flat: str = "", shaped: str | None = None):
+        self = super().__new__(cls, flat)
+        self.shaped = shaped if isinstance(shaped, str) and shaped.strip() else _ad_lines(str(flat))
+        return self
+
+
+def _ad_lines(flat: str) -> str:
+    """Flat lines as paragraphs: the shape of a text whose markup is gone."""
+    return "\n\n".join(x for x in (ln.strip() for ln in (flat or "").split("\n")) if x)
+
+
+def _ad_shape_of(s: str) -> str:
+    """`s` (markup or plain text, comments and scripts already out) as shaped
+    plain text. No tag survives: what is left is text for the page to escape."""
+    marked = "<" in s
+    s = _AD_HEADING.sub(lambda m: f"\n\n\x02{m.group(1)}\n\n", s)
+    s = _AD_BOLD_PARA.sub(lambda m: f"\n\n\x02{m.group(3)}\n\n", s)
+    s = _AD_LI.sub("\n\x01", s)
+    s = _AD_BR.sub("\n", s)
+    s = _BLOCKY.sub("\n\n", s)
+    s = _AD_INLINE.sub("", s)
+    s = _ANYTAG.sub(" ", s)
+    out: list[str] = []
+    pending, gap = "", False
+    for raw in s.split("\n"):
+        kind = AD_BULLET if "\x01" in raw else AD_HEADING if "\x02" in raw else ""
+        line = _unescape(raw.replace("\x01", " ").replace("\x02", " "))
+        if not line:
+            # an <li> whose words sit in a <p> inside it: the mark waits for them,
+            # and the blank lines between the two are the wrapper's, not a gap
+            if kind:
+                pending = kind
+            elif not pending:
+                gap = True
+            continue
+        kind, pending = kind or pending, ""
+        if not kind:
+            # a list typed with a glyph and no <li>, or plain text sent as such
+            glyph = _AD_GLYPH.match(line)
+            if glyph:
+                kind, line = AD_BULLET, line[glyph.end():].strip()
+            elif not marked and line.startswith("- "):
+                kind, line = AD_BULLET, line[2:].strip()
+            if not line:
+                continue
+        was = out[-1] if out else None
+        if was is not None:
+            if kind == AD_BULLET:
+                apart = not was.startswith(AD_BULLET)      # list items sit together
+            else:
+                apart = gap or kind == AD_HEADING or was.startswith((AD_BULLET, AD_HEADING))
+            if apart:
+                out.append("")
+        out.append(kind + line)
+        gap = False
+    return "\n".join(out)
+
+
+def ad_shape(jd) -> str:
+    """The shaped text of a description a fetcher handed over: `Ad.shaped` where
+    the text came straight from plain_html, else its flat lines as paragraphs."""
+    if not isinstance(jd, str):
+        return ""
+    shaped = getattr(jd, "shaped", None)
+    return shaped if isinstance(shaped, str) and shaped.strip() else _ad_lines(jd)
+
+
+def ad_join(parts, sep: str = "\n\n") -> "Ad":
+    """Several pieces of one ad as one Ad, each keeping its shape: the flat text
+    is exactly `sep.join(parts)`, as the fetchers that assemble an ad from two
+    or five fields always built it."""
+    parts = [p for p in parts if isinstance(p, str)]
+    return Ad(sep.join(parts), "\n\n".join(x for x in (ad_shape(p) for p in parts) if x))
+
+
+def ad_headed(head: str, body: str) -> "Ad":
+    """`body` under the heading its board gave it (flat: head, newline, body)."""
+    if not head:
+        return body if isinstance(body, Ad) else Ad(body)
+    return Ad(f"{head}\n{body}", f"{AD_HEADING}{head}\n\n{ad_shape(body)}")
 
 
 def plain_rows(rows: list[dict]) -> list[dict]:
@@ -1383,7 +1500,10 @@ def fetch_ashby(slug: str) -> list[dict]:
     jobs = data.get("jobs", [])
     return [{"title": j.get("title", ""), "location": j.get("location", "") or "",
              "url": j.get("jobUrl", "") or j.get("applyUrl", ""),
-             "jd": plain_html(j.get("descriptionPlain") or j.get("descriptionHtml") or ""),
+             # (the flat text as always, descriptionPlain first; the SHAPE from the
+             # markup where Ashby sends it, since its plain field has no list marks)
+             "jd": Ad(plain_html(j.get("descriptionPlain") or j.get("descriptionHtml") or ""),
+                      ad_shape(plain_html(j.get("descriptionHtml") or j.get("descriptionPlain") or ""))),
              "posted": posted_date(j.get("publishedAt")),
              # workplaceType is explicit; isRemote is deliberately unused,
              # because False means not-remote and not onsite.
@@ -1664,7 +1784,7 @@ def _lever_jd(j: dict) -> str:
         part = plain_html(part)
         if part and part not in "\n\n".join(out):
             out.append(part)
-    return "\n\n".join(out)
+    return ad_join(out)
 
 
 def _lever_comp(j: dict) -> dict | None:
@@ -1733,7 +1853,7 @@ def fetch_recruitee(slug: str) -> list[dict]:
                              else "hybrid" if j.get("hybrid") is True else None),
                     "office_hint": office_hint(j.get("city"),
                                                country=j.get("country")),
-                    "jd": "\n\n".join(p for p in jd if p),
+                    "jd": ad_join(p for p in jd if p),
                     "comp": _comp(s.get("min"), s.get("max"), s.get("currency"),
                                   _period(s.get("period")))})
     return out
@@ -1866,8 +1986,8 @@ def _smartrecruiters_jd(url: str) -> str:
         sec = sections.get(key) or {}
         body = plain_html(sec.get("text") or "")
         if body:
-            out.append("\n".join(x for x in (sec.get("title") or "", body) if x))
-    return "\n\n".join(out)
+            out.append(ad_headed(sec.get("title") or "", body))
+    return ad_join(out)
 
 
 # --- Workday paging ------------------------------------------------------
@@ -2660,7 +2780,7 @@ def oracle_ad(host: str, site: str, req_id: str, title: str) -> str:
     if it is None or it.get("Id") != req_id or _text(it.get("Title")) != _text(title):
         raise AtsError(f"the detail does not answer as that posting ({req_id}) on {site} ({url})")
     parts = [plain_html(it[k]) for k in ORACLE_AD_FIELDS if isinstance(it.get(k), str)]
-    return "\n\n".join(p for p in parts if p)
+    return ad_join(p for p in parts if p)
 
 
 def fetch_oracle(ref) -> list[dict]:
@@ -2938,10 +3058,12 @@ def _rippling_detail(url: str) -> tuple[str, dict | None]:
         return "", None
     body = post.get("description")
     if isinstance(body, dict):
-        jd = "\n\n".join(plain_html(v) for v in body.values() if isinstance(v, str))
+        jd = ad_join([plain_html(v) for v in body.values() if isinstance(v, str)])
     else:
         jd = plain_html(body if isinstance(body, str) else "")
-    return jd.strip(), _rippling_comp(post.get("payRangeDetails"))
+    # (stripped only where there is something to strip: str.strip() hands back a
+    # plain str, and the ad's shape rides on the Ad)
+    return (jd if jd == jd.strip() else jd.strip()), _rippling_comp(post.get("payRangeDetails"))
 
 
 def _rippling_comp(ranges) -> dict | None:
@@ -4457,8 +4579,8 @@ def fetch_hirebridge(ref) -> list[dict]:
             # description + skills (the qualifications half), as recruitee's
             # two fields are joined. Never descriptioninternal, and never
             # extrainfo, which is the EEO paragraph.
-            "jd": "\n\n".join(p for p in (plain_html(j.get("description") or ""),
-                                          plain_html(j.get("skills") or "")) if p)})
+            "jd": ad_join(p for p in (plain_html(j.get("description") or ""),
+                                      plain_html(j.get("skills") or "")) if p)})
     return out
 
 
@@ -4728,7 +4850,7 @@ def fetch_pinpoint(ref) -> list[dict]:
             body = plain_html(j.get(key) or "")
             if body:
                 head = _text(j.get(f"{key}_header"))
-                parts.append(f"{head}\n{body}" if head else body)
+                parts.append(ad_headed(head, body))
         comp = None
         if j.get("compensation_visible") is True:
             comp = _comp(j.get("compensation_minimum"), j.get("compensation_maximum"),
@@ -4743,7 +4865,7 @@ def fetch_pinpoint(ref) -> list[dict]:
                     "posted": dates.get(_text(job.get("id"))),
                     "mode": work_mode(j.get("workplace_type")),
                     "office_hint": office_hint(loc.get("city")),
-                    "jd": "\n\n".join(parts),
+                    "jd": ad_join(parts),
                     "comp": comp})
     return out
 
@@ -4899,8 +5021,8 @@ def fetch_comeet(ref) -> list[dict]:
                     "posted": None,
                     "mode": work_mode(j.get("workplace_type")),
                     "office_hint": office_hint(loc.get("city"), loc.get("state"), loc.get("country")),
-                    "jd": "\n\n".join(p for p in (plain_html(d.get("value") or "") for d in details)
-                                       if p)})
+                    "jd": ad_join(p for p in (plain_html(d.get("value") or "") for d in details)
+                                  if p)})
     return out
 
 # ---- trakstar: Trakstar Hire (formerly Recruiterbox), <slug>.hire.trakstar.com
@@ -8784,8 +8906,8 @@ def amazonjobs_ad(j: dict) -> str:
                       ("preferred_qualifications", "Preferred Qualifications")):
         body = plain_html(j[key]) if isinstance(j.get(key), str) else ""
         if body:
-            parts.append(f"{head}\n{body}" if head else body)
-    return "\n\n".join(parts)
+            parts.append(ad_headed(head, body))
+    return ad_join(parts)
 
 
 def amazonjobs_posting(j: dict) -> dict:
@@ -10274,7 +10396,7 @@ def successfactors_ad(page: str) -> str:
             return ""
         parts.append(plain_html(inner))
         past = m.end() + len(inner)
-    return "\n".join(p for p in parts if p)
+    return ad_join((p for p in parts if p), sep="\n")
 
 
 def successfactors_closed(exc: BaseException) -> bool:

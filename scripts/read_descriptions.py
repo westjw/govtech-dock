@@ -24,7 +24,8 @@ WHAT READING ONE BUYS. Three things, and they compound:
   - Google for Jobs, if it is ever switched back on. functions/_middleware.js
     built a JobPosting block only for postings whose description was read; the
     owner turned the markup off on 2026-10-08 (JOB_MARKUP), because Google
-    requires the full description and this board keeps none.
+    requires the full description and the board kept none that day; it is
+    still off, and switching it on is his call.
   - The difference between "they did not state pay" and "we never looked",
     which the board already reports honestly and which this shrinks.
 
@@ -37,12 +38,19 @@ reads that cache for any row whose fetcher returned no description. A cache
 entry is therefore always a FALLBACK: a fresher reading from the board itself
 always wins.
 
-TWO FILES, BECAUSE THE REPOSITORY IS PUBLIC. jd_cache.json is committed, so
-it keeps only the text around each pay figure (salary.pay_excerpt) and the day
-the posting was read - never the ad. Until 2026-10-08 it held 816 whole
-descriptions, other companies' copy in a public repo. The full text goes to
-data/jd_local.json, which is gitignored like http_cache and site_pages and
-never leaves this machine; job-hunter's land_cached_jds is what reads it.
+TWO FILES, ONE JOB EACH. data/jd_cache.json keeps what the BUILD reads: the
+text around each pay figure (salary.pay_excerpt), the day the posting was
+read and the day it was last tried - never the ad. The ad itself goes to
+data/jd/<company_id>.json through jd_store.put, redacted and shaped, where the
+role's page fetches it (the owner's ruling of 2026-12-24: "Show it, text in
+the public repo"). From 2026-10-08 until that ruling the ad was kept nowhere
+in the repository: it went to a gitignored data/jd_local.json that existed in
+no checkout, so nothing ever read it. That file is gone.
+
+AFTER A RUN BY HAND, REDRAW. The store marks nothing by itself: a posting
+shows its ad once board.json carries `jd_chars` for it, which the nightly
+build sets and `quick_rebuild.py --write` sets (selftest holds the two
+together, so ads filed with no mark fail the suite until one of them runs).
 
 WHAT IT WILL NOT DO. It does not invent, and it does not retry forever. A
 posting whose page will not load is recorded as attempted with no text, which
@@ -64,13 +72,14 @@ import time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import ats                                                  # noqa: E402
+import jd_store                                             # noqa: E402
 import salary                                               # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CACHE = DATA / "jd_cache.json"
-# The whole description, local only (.gitignore). See the docstring.
-LOCAL = DATA / "jd_local.json"
+# The ads themselves: one file a company, written only through jd_store.
+JD = DATA / "jd"
 
 # One request per posting on somebody else's API. ats.DETAIL_PAUSE is 0.2s
 # between calls inside a single company's fetch; this is the pause between
@@ -144,7 +153,7 @@ def worklist(board: dict, companies: list, only: str | None) -> list[dict]:
             continue
         prev = cache.get(url) or {}
         out.append({"url": url, "title": p.get("title"), "company": p.get("company"),
-                    "company_id": p.get("company_id"), "ats": atype,
+                    "company_id": p.get("company_id"), "ats": atype, "id": p.get("id"),
                     "tried": prev.get("tried") or ""})
     out.sort(key=lambda r: (r["tried"] or "", r["url"]))
     return interleave(out)
@@ -254,7 +263,6 @@ def main() -> int:
         return 0
 
     cache = load(CACHE, {})
-    local = load(LOCAL, {})
     today = dt.date.today().isoformat()
     got = 0
     started = time.time()
@@ -267,16 +275,18 @@ def main() -> int:
             # not, because that is what moves a failing posting to the back of
             # the rotation. Recording only successes is how a queue turns into
             # a hundred broken urls retried forever.
-            # ONLY THE TEXT AROUND PAY FIGURES IS KEPT (salary.faithful_excerpt), never the
-            # ad: this file is in a public repository, and the build needs
-            # nothing else from a description (launch audit, 2026-10-06).
-            # `read_on` says the description was read, which is what makes
-            # "no salary stated" true for an empty excerpt.
+            # THE CACHE KEEPS ONLY THE TEXT AROUND PAY FIGURES (salary.faithful_excerpt):
+            # it is what the build parses, from the flat text, as it has been
+            # since the launch audit of 2026-10-06. `read_on` says the description
+            # was read, which is what makes "no salary stated" true for an empty
+            # excerpt. THE AD ITSELF goes to data/jd/ through the one writer
+            # (jd_store.put: addresses and numbers out, shape kept).
             entry = {"tried": today}
             if jd:
                 entry["pay_text"] = salary.faithful_excerpt(jd)
                 entry["read_on"] = today
-                local[r["url"]] = {"jd": jd, "read_on": today}
+                jd_store.put(JD, r["company_id"], r["url"], ats.ad_shape(jd), "detail",
+                             today, [r["id"]] if r.get("id") else [])
                 got += 1
             elif (cache.get(r["url"]) or {}).get("read_on"):
                 # a previous run read it; keep that reading and only restamp
@@ -284,7 +294,6 @@ def main() -> int:
             cache[r["url"]] = entry
             if i and i % 25 == 0:
                 write_atomic(CACHE, cache)
-                write_atomic(LOCAL, local)
                 print(f"  {i}/{len(todo)} - {got} description(s) so far")
     except KeyboardInterrupt:
         print("\n  stopped - keeping what was read so far")
@@ -293,7 +302,6 @@ def main() -> int:
         # threw away an hour of reading because it was interrupted would teach
         # everyone to never interrupt it.
         write_atomic(CACHE, cache)
-        write_atomic(LOCAL, local)
 
     took = time.time() - started
     print(f"read {got:,} of {len(todo):,} attempted in {took/60:.1f} min "
@@ -301,7 +309,8 @@ def main() -> int:
     print(f"data/jd_cache.json now holds "
           f"{sum(1 for v in cache.values() if v.get('read_on')):,} description(s) read "
           f"(pay excerpts only)")
-    print("run build_board.py to fold them into the board")
+    print("the nightly build folds them into the board; by hand, quick_rebuild.py --write "
+          "marks the postings whose ad is now on file")
     return 0
 
 

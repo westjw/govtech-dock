@@ -594,6 +594,13 @@ def redraw() -> dict:
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)
     postings = unique
+    # WHICH POSTINGS HAVE THEIR AD ON FILE (`jd_chars`), re-read from data/jd/ as
+    # it stands: the crawl sets the mark from what it wrote (jd_store.plan), and
+    # a redraw after anything else filled the store (read_descriptions --fill)
+    # is what turns those ads on. READ ONLY: a redraw never writes or prunes
+    # data/jd/ - its commits are held to a list of paths (role-review.yml,
+    # conference-scrub.yml, publish.py) and the next crawl drops what closed.
+    bb.jd_store.mark(postings, bb.jd_store.load_all(bb.DATA / "jd"))
     bb.mark_read_since(orgs, postings, read_from)
     bb.mark_seller_debut(orgs, postings, prev["generated"],
                          bb.sellers_before(prev["generated"]))

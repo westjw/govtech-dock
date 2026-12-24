@@ -4220,6 +4220,30 @@ def main() -> int:
         print("  NO data/detail/ - run build_board first, or every company "
               "page will say its write-up could not be loaded")
 
+    # THE JOB ADS, one file a company (jd_store; the owner's ruling of
+    # 2026-12-24, "Show it, text in the public repo"). The role's page fetches
+    # data/jd/<company_id>.json when a posting carries `jd_chars`, so they ship
+    # for the same reason the detail files do: this function copies named
+    # files, not the tree, and a mark with no file behind it is a 404 the page
+    # would have to report as our failure. Copied whole, no edit: jd_store
+    # already took every address and number out before it wrote them.
+    src_jd = ROOT / "data" / "jd"
+    n_jd = 0
+    if src_jd.exists():
+        dst = out / "data" / "jd"
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in src_jd.glob("*.json"):
+            shutil.copy2(f, dst / f.name)
+            n_jd += 1
+        print(f"  shipped {n_jd} company ad file(s)")
+    marked_cos = {p.get("company_id") for p in board.get("postings", []) if p.get("jd_chars")}
+    unshipped = sorted(c for c in marked_cos if not (out / "data" / "jd" / f"{c}.json").exists())
+    if unshipped:
+        raise SystemExit(
+            f"refusing to ship: board.json marks postings at {len(unshipped)} company(ies) as "
+            f"having their ad on file (jd_chars) and no data/jd/ file went with them "
+            f"({', '.join(unshipped[:5])}). Each of those role pages would fetch a 404.")
+
     # THE BUILD REFUSES TO SHIP A BOARD WITH ITS DETAIL MISSING.
     #
     # A selftest cannot check this honestly: the failure is a copy that does
