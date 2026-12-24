@@ -182,6 +182,13 @@ def last_read() -> list | None:
     return _LAST_COMPANIES
 
 
+def web_address(value) -> bool:
+    """Whether a website field holds an address a visitor can follow: it starts
+    http:// or https://. "www.icma.org" does not, and the board would publish
+    it as a link that leads nowhere on the board's own domain."""
+    return str(value or "").strip().lower().startswith(("http://", "https://"))
+
+
 def without_website(before: list | None, after: list) -> str | None:
     """The refusal for a write that would leave an in-scope company with no
     website it did not already lack, or None.
@@ -200,10 +207,17 @@ def without_website(before: list | None, after: list) -> str | None:
     board with the field empty: a NEW in-scope record with none, or an
     in-scope record whose website the write blanks. A record that already
     lacked one before the write is left alone, so an unrelated save is never
-    held hostage by it."""
+    held hostage by it.
+
+    A WEBSITE IS A WEB ADDRESS (web_address), THE SAME QUESTION THE SELFTEST
+    ASKS OF THE FILE. The gate asked only "is it empty" while the selftest's
+    scan of companies.json asked "does it start http(s)://", so a write the
+    gate passed could fail the Self-test step that opens every workflow: 10
+    of the 695 suppliers stage_suppliers would land on 2026-12-24 carry a
+    website with no scheme ("www.wealthspire.com", "www.icma.org"). Both now
+    ask web_address; such a website is refused by name, with what to type."""
     def bare(c) -> bool:
-        return isinstance(c, dict) and not c.get("out_of_scope") \
-            and not str(c.get("website") or "").strip()
+        return isinstance(c, dict) and not c.get("out_of_scope") and not web_address(c.get("website"))
     was = {c.get("id"): c for c in (before or []) if isinstance(c, dict)}
     for c in after:
         if not bare(c):
@@ -212,6 +226,11 @@ def without_website(before: list | None, after: list) -> str | None:
         if old is not None and bare(old):
             continue
         who = c.get("name") or c.get("id") or "?"
+        site = str(c.get("website") or "").strip()
+        if site:
+            return (f"{who}: its website is given as {site!r}, which is not a web address - the board "
+                    f"would publish a link that leads nowhere. Save it with https:// in front "
+                    f"(nothing publishes without a confirmed website: owner, 2026-10-04)")
         if old is None:
             return (f"{who}: a new company needs a website - nothing publishes without a "
                     f"confirmed website (owner, 2026-10-04). Add its own website, or do not "

@@ -148,6 +148,13 @@ def proposals(rows: list[dict], sector: str | None = None,
         if r.get("id") in on_board:
             held.append({**r, "why": "already on the board"})
             continue
+        # A WEBSITE WITH NO https:// IN FRONT IS HELD, ONE ROW, NOT THE BATCH.
+        # save_companies refuses a company whose website is not a web address
+        # (admin.web_address), and it refuses the whole write: 10 of the 695
+        # ready on 2026-12-24 ("www.icma.org") would have stopped the other 685.
+        if not admin.web_address(r.get("website")):
+            held.append({**r, "why": "its website is not a web address (no https:// in front)"})
+            continue
         vt, phrase = classify(r)
         if not vt:
             held.append({**r, "why": "no anchored phrase in their own words"})

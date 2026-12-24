@@ -10666,6 +10666,11 @@ Two steps are done. Neither rewrites `suppliers.json`: each writes its own file.
     out of scope, is left alone. A website that is on file and dead or hidden
     is NOT decided there (open problem `co-website-hidden-or-dead-what-then`).
     `check_a_company_on_the_board_always_has_a_website` also holds the live file.
+    A website is a web address (`admin.web_address`: it starts http:// or
+    https://), and the gate, the check's scan of the file and
+    `stage_suppliers.proposals` all ask that one function: the gate used to
+    ask only "is it empty", so "www.icma.org" passed it and would then have
+    failed the Self-test step of every workflow (10 of 695 ready suppliers).
 - The export is written for SLED HQ, and **HQ does not read it yet** (checked
   in HQ's tree on 2026-10-22, every branch). The contract, the 10-05 taxonomy
   change and the 10-19 rebuild are in `docs/hq-supplier-export.md`. It has

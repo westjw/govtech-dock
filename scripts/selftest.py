@@ -57369,8 +57369,9 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
     import admin
     errors = 0
     live = json.loads((ROOT / "data" / "companies.json").read_text())
-    bare = [c["id"] for c in live if not c.get("out_of_scope")
-            and not str(c.get("website") or "").strip().lower().startswith(("http://", "https://"))]
+    # the gate's own question (admin.web_address), so the file and the door
+    # can never disagree again about what a website is
+    bare = [c["id"] for c in live if not c.get("out_of_scope") and not admin.web_address(c.get("website"))]
     if bare:
         errors += fail(f"{len(bare)} in-scope compan{'y has' if len(bare) == 1 else 'ies have'} no website on "
                        f"file ({', '.join(bare[:6])}): nothing publishes without a confirmed website. Save "
@@ -57381,7 +57382,8 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
                 "description": "x", "govtech": True, "vendor_type": "GovTech Product",
                 "website": f"https://{cid}.example", "ats": {"type": "unknown", "ref": None},
                 "hiring": {"status": "Unknown", "roles": [], "checked": None}, **kw}
-    old = [co("zz-kept"), co("zz-legacy", website=None), co("zz-out", website=None, out_of_scope={"on": "x"})]
+    old = [co("zz-kept"), co("zz-legacy", website=None), co("zz-out", website=None, out_of_scope={"on": "x"}),
+           co("zz-bare", website="zz-bare.example")]
     cases = (
         ("a new company with no website", old + [co("zz-new", website=None)], "new company needs a website"),
         ("a new company whose website is spaces", old + [co("zz-new", website="  ")], "new company needs a website"),
@@ -57393,7 +57395,27 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
         ("a record that already lacked one, untouched", list(old), None),
         ("a record ruled back into scope with no website",
          old[:2] + [co("zz-out", website=None)], "with no website"),
+        # THE SCAN ABOVE AND THE GATE ASK ONE QUESTION (blind review,
+        # 2026-12-24): "www.wealthspire.com" passed the gate, which asked only
+        # whether the field was empty, and would then have failed this check
+        # in the Self-test step that opens every workflow
+        ("a new company whose website has no scheme", old + [co("zz-new", website="www.zz-new.example")],
+         "not a web address"),
+        ("a website replaced by one with no scheme", [co("zz-kept", website="zz-kept.example")] + old[1:],
+         "not a web address"),
+        ("a new company whose website is in capitals", old + [co("zz-new", website=" HTTPS://ZZ-NEW.EXAMPLE ")], None),
+        ("a record that already had no scheme, untouched", [dict(c, description="y") for c in old], None),
     )
+    for site, want in (("https://a.example", True), ("http://a.example", True), (" HTTPS://A.EXAMPLE", True),
+                       ("www.a.example", False), ("a.example", False), ("", False), (None, False),
+                       ("//a.example", False), ("ftp://a.example", False)):
+        if admin.web_address(site) is not want:
+            errors += fail(f"web_address({site!r}) is {not want}")
+    for c in live:
+        if not c.get("out_of_scope") and admin.without_website([], [c]):
+            errors += fail(f"the gate would refuse {c['id']} as it stands on file and the scan above did not: "
+                           f"the two no longer ask the same question")
+            break
     for what, after, want in cases:
         got = admin.without_website(old, after)
         if (want is None) != (got is None) or (want and want not in got):
@@ -57442,6 +57464,37 @@ def check_a_company_on_the_board_always_has_a_website() -> int:
         r = admin.act_patch({"id": "zz-legacy", "fields": {"description": "y"}, "why": "fixture", "by": "owner"})
         if r.get("error"):
             errors += fail(f"a record that already lacked a website cannot be edited at all: {r}")
+        cos = admin.read_companies()
+        cos.append(co("zz-schemeless", website="www.zz-schemeless.example"))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if not bad or "not a web address" not in bad or "zz-schemeless" not in bad.lower():
+            errors += fail(f"save_companies took a new company whose website has no https:// in front, which "
+                           f"the scan of the file above refuses: {bad!r}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": "kept-new.example"}, "why": "fixture",
+                             "by": "owner"})
+        if not r.get("error") or "not a web address" not in r["error"]:
+            errors += fail(f"the desk's patch saved a website with no https:// in front: {r}")
+    # AND THE BATCH DOOR HOLDS THE ONE ROW, NOT THE BATCH: 10 of the 695
+    # suppliers ready to land on 2026-12-24 carry such a website, and
+    # save_companies refuses the whole write
+    import stage_suppliers as ss
+    real_read = admin.read_companies
+    try:
+        admin.read_companies = lambda: []
+        sup = {"sector": "Public Works", "category": "Suppliers & Services", "ats": {"type": "unknown"}}
+        land, held = ss.proposals([
+            dict(sup, id="zz-pipe", name="Zz Pipe", website="https://zz-pipe.example", description="PVC pipe"),
+            dict(sup, id="zz-valve", name="Zz Valve", website="www.zz-valve.example", description="Gate valves")])
+    finally:
+        admin.read_companies = real_read
+    if [r["id"] for r in land] != ["zz-pipe"] or [h["id"] for h in held] != ["zz-valve"] \
+            or "not a web address" not in held[0].get("why", ""):
+        errors += fail(f"stage_suppliers would land {[r['id'] for r in land]} and hold "
+                       f"{[(h['id'], h.get('why')) for h in held]}: a supplier whose website the gate refuses "
+                       f"is held by name, so it cannot stop the rest of the batch")
+    if any(admin.without_website([], [{k: v for k, v in r.items() if k not in ('tags_would_be', 'read_from')}])
+           for r in land):
+        errors += fail("stage_suppliers proposes a record the website gate refuses")
     # the doors the 2026-12-24 audit named say it before the journal does
     src = _code_only(ROOT / "scripts" / "admin.py")
     if "without_website([was], [c])" not in src[src.find("def act_patch("):src.find("def clean_url(")]:
