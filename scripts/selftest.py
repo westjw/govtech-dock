@@ -67637,6 +67637,13 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             "https://acme.example/careers/ae-77": ld({"@type": ["JobPosting", "Thing"], "title": "Account Executive",
                                                       "description": f"<p>{body}</p>"}),
             "https://acme.example/careers/two": ld([job("Sales Engineer"), job("Account Executive")]),
+            # two blocks under the posting's OWN title (two openings of one
+            # job, two cities): which one is this posting's is not known
+            "https://acme.example/careers/twins": ld([job("Account Executive"), job("Account Executive")]),
+            "https://acme.applytojob.com/apply/x2/AE": ld([job("Account Executive"), job("Account Executive")]),
+            "https://acme.example/careers/named-twice-778800": ld(
+                [job("AE (Austin)", url="https://acme.example/careers/named-twice-778800"),
+                 job("AE (Dallas)", url="https://acme.example/careers/named-twice-778800")]),
             "https://acme.example/careers/section": ld(job("Sales Engineer")),
             "https://acme.example/careers/named-778899": ld(
                 [job("AE (Remote)", url="https://acme.example/careers/named-778899"), job("Sales Engineer")]),
@@ -67660,6 +67667,14 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                 ("own site, two blocks", row("html", "https://acme.example/careers/two"), None, "read"),
                 ("own site, another title", row("html", "https://acme.example/careers/section"), None,
                  "not_this_posting"),
+                # (review, 2026-12-24: `len(mine) != 1` made `< 1` took the first
+                # of several and every case here still passed)
+                ("own site, two blocks under the one title", row("html", "https://acme.example/careers/twins"),
+                 None, "not_this_posting"),
+                ("an ATS page, two blocks under the one title", row("jazzhr", "https://acme.applytojob.com/apply/x2/AE"),
+                 None, "not_this_posting"),
+                ("own site, two blocks naming the one address",
+                 row("html", "https://acme.example/careers/named-twice-778800"), None, "not_this_posting"),
                 ("own site, named by its address", row("html", "https://acme.example/careers/named-778899"),
                  None, "read"),
                 ("own site, no block", row("html", "https://acme.example/careers/none"), None, "no_ad"),
@@ -67824,6 +67839,19 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             errors += fail(f"the floor is {rd.TYPE_FLOOR:.0%} of {rd.TYPE_FLOOR_N}+ attempts for a board type with "
                            f"its own reader: 4 of 12 passes, 3 of 12 fails, 9 attempts are too few to say, and a "
                            f"company's own site never fails the run")
+        # THE FLOOR IS FOR EVERY BOARD TYPE WITH ITS OWN READER, and only a
+        # company's own site is excused (review, 2026-12-24: NO_FLOOR widened
+        # to eight more types, SmartRecruiters and SuccessFactors among them -
+        # the August failure itself, "SmartRecruiters 0 of 100, exit 0" - and
+        # every check passed, because the floor was only ever tried on BambooHR).
+        unheld = sorted(t for t in rd.READERS
+                        if (rd.report({t: collections.Counter(no_ad=40)})[1] == [t]) == (t == "html"))
+        with_reader = sorted(t for t in rd.READERS if t != "html")
+        if unheld or len(with_reader) < 9 or not {"smartrecruiters", "successfactors"} <= set(with_reader):
+            errors += fail(f"a board type with its own reader that reads 0 of 40 no longer fails the run "
+                           f"({unheld}), or a company's own site now does: only 'html' is excused, of "
+                           f"{len(rd.READERS)} types")
+
         # an ad from its own page is read again when it is old; one the crawl files is not
         aged(jd_store.REREAD_DAYS - 1, jd_store.REREAD_DAYS - 1)
         fresh = [r for r in rd.worklist(board, cos, None, today) if r["ats"] != "html" and r["reread"]]
