@@ -33,11 +33,12 @@
  },
  {
   "file": "exhibitors_NASWA_2025.json",
+  "event": "NASWA 2025",
   "name": "Hilton Honors Military Program",
-  "verdict": "supplier",
-  "why": "Hilton hospitality partnership programme, not technology",
-  "by": "agent:reader+skeptic",
-  "on": "2026-10-10"
+  "verdict": "not_a_company",
+  "why": "an item in NASWA's own Resources menu, not an exhibitor (second reader, 2026-12-15)",
+  "by": "agent:session-2026-12-24",
+  "on": "2026-12-24"
  },
  {
   "file": "exhibitors_NASWA_2025.json",

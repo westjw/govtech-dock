@@ -442,11 +442,12 @@
  },
  {
   "file": "exhibitors_Iowa_State_Association_of_Counties_2026.json",
+  "event": "Iowa State Association of Counties 2026",
   "name": "National Association of Counties",
-  "verdict": "supplier",
-  "why": "national county association (NACo)",
-  "by": "agent:reader+skeptic",
-  "on": "2026-10-10"
+  "verdict": "not_a_company",
+  "why": "an item in ISAC's own About menu linking its NACo page, not an exhibitor (second reader, 2026-12-15)",
+  "by": "agent:session-2026-12-24",
+  "on": "2026-12-24"
  },
  {
   "file": "exhibitors_Iowa_State_Association_of_Counties_2026.json",

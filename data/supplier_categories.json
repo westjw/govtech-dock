@@ -24970,8 +24970,12 @@
   {
    "supplier_id": "cgi-federal",
    "name": "CGI Federal",
-   "status": "publish",
-   "website": "http://www.cgi.com/"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "cgi-technologies-and-solutions-inc"
+    }
+   }
   },
   {
    "supplier_id": "clesia-ventures-llc",
@@ -28020,8 +28024,12 @@
   {
    "supplier_id": "can-am-teller-cashiering",
    "name": "Can/Am Teller Cashiering",
-   "status": "publish",
-   "website": "https://www.goteller.com/"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "can-am-technologies"
+    }
+   }
   },
   {
    "supplier_id": "costar-real-estate-manager-visual-lease",
@@ -28032,8 +28040,12 @@
   {
    "supplier_id": "dac-bond",
    "name": "DAC Bond",
-   "status": "held",
-   "held": "website unread (homepage: only 0 chars of text)"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "digital-assurance-certification-llc"
+    }
+   }
   },
   {
    "supplier_id": "datacognyx",
@@ -30468,8 +30480,12 @@
   {
    "supplier_id": "beacon-crisis-dispatch",
    "name": "Beacon Crisis Dispatch",
-   "status": "publish",
-   "website": "http://www.trekmedics.org/beacon"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "beacon-by-trek-medics"
+    }
+   }
   },
   {
    "supplier_id": "mergent-by-ftse-russell",
@@ -30480,8 +30496,12 @@
   {
    "supplier_id": "playgarden-online",
    "name": "Playgarden Online",
-   "status": "publish",
-   "website": "https://playgardenonline.com"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "playgarden-prep-online"
+    }
+   }
   },
   {
    "supplier_id": "today-s-business-solutions",
@@ -33878,8 +33898,12 @@
   {
    "supplier_id": "pani",
    "name": "Pani",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "pani-energy"
+    }
+   }
   },
   {
    "supplier_id": "paques-environmental-technologies-inc",
@@ -37208,8 +37232,12 @@
   {
    "supplier_id": "axon-911-the-future-of-911",
    "name": "Axon 911 - The Future of 911",
-   "status": "held",
-   "held": "no website"
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "axon"
+    }
+   }
   },
   {
    "supplier_id": "black-box",
@@ -96095,24 +96123,6 @@
    }
   },
   {
-   "supplier_id": "cgi-federal",
-   "industry": "general-gov/finance-and-erp",
-   "basis": "own_site",
-   "source": {
-    "url": "http://www.cgi.com/en/solution",
-    "quote": "All industries Banking capital markets Communications Government Health Insurance Life sciences Local government Manufacturing Media Oil and gas Retail, consumer and services State and provincial government Transportation and logistics Utilities"
-   }
-  },
-  {
-   "supplier_id": "cgi-federal",
-   "industry": "housing-community-dev/housing-and-assistance",
-   "basis": "conference",
-   "source": {
-    "url": "https://nce2026.smallworldlabs.com/exhibitors",
-    "quote": "CGI Federal"
-   }
-  },
-  {
    "supplier_id": "clesia-ventures-llc",
    "industry": "housing-community-dev/housing-and-assistance",
    "basis": "own_site",
@@ -100712,30 +100722,12 @@
    }
   },
   {
-   "supplier_id": "can-am-teller-cashiering",
-   "industry": "general-gov/finance-and-erp",
-   "basis": "own_site",
-   "source": {
-    "url": "https://www.goteller.com/solutions/enterprise-cashiering",
-    "quote": "Strong Auditing Capabilities"
-   }
-  },
-  {
    "supplier_id": "costar-real-estate-manager-visual-lease",
    "industry": "general-gov/finance-and-erp",
    "basis": "own_site",
    "source": {
     "url": "https://costarmanager.com/",
     "quote": "CoStar Real Estate Manager brings lease accounting, administration, and real estate data together in a single commercial lease management platform for office and retail portfolios."
-   }
-  },
-  {
-   "supplier_id": "dac-bond",
-   "industry": "general-gov/finance-and-erp",
-   "basis": "conference",
-   "source": {
-    "url": "https://www.gfoa.org/2026-exhibitors",
-    "quote": "DAC Bond"
    }
   },
   {
@@ -103799,30 +103791,12 @@
    }
   },
   {
-   "supplier_id": "beacon-crisis-dispatch",
-   "industry": "health-human-services/behavioral-health",
-   "basis": "own_site",
-   "source": {
-    "url": "http://www.trekmedics.org/beacon",
-    "quote": "Crisis Response Menu Toggle"
-   }
-  },
-  {
    "supplier_id": "mergent-by-ftse-russell",
    "industry": "general-gov/libraries",
    "basis": "conference",
    "source": {
     "url": "https://pla2026.smallworldlabs.com/exhibitors",
     "quote": "Mergent by FTSE Russell"
-   }
-  },
-  {
-   "supplier_id": "playgarden-online",
-   "industry": "general-gov/libraries",
-   "basis": "own_site",
-   "source": {
-    "url": "https://playgardenonline.com",
-    "quote": "View plans for libraries, hospitals, and school"
    }
   },
   {
@@ -108938,15 +108912,6 @@
    }
   },
   {
-   "supplier_id": "pani",
-   "industry": "public-works/water",
-   "basis": "conference",
-   "source": {
-    "url": "https://weftec26.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
-    "quote": "Pani"
-   }
-  },
-  {
    "supplier_id": "paques-environmental-technologies-inc",
    "industry": "public-works/water",
    "basis": "conference",
@@ -113975,15 +113940,6 @@
    "source": {
     "url": "https://apco2026.eventscribe.net/exhibitors/floorplan/floorplan.asp",
     "quote": "Axon 911 - Prepared + Carbyne"
-   }
-  },
-  {
-   "supplier_id": "axon-911-the-future-of-911",
-   "industry": "public-safety/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://apco2026.eventscribe.net/exhibitors/floorplan/floorplan.asp",
-    "quote": "Axon 911 - The Future of 911"
    }
   },
   {

@@ -92884,27 +92884,6 @@
   "source": "conference sweep: NAHRO 2026"
  },
  {
-  "id": "cgi-federal",
-  "name": "CGI Federal",
-  "website": "http://www.cgi.com/",
-  "location": null,
-  "year_founded": null,
-  "sector": "Housing & Community Dev",
-  "category": "Suppliers & Services",
-  "description": "IT services and business process outsourcing - exhibited at NAHRO 2026, AGA PDT 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: NAHRO 2026; AGA PDT 2026"
- },
- {
   "id": "clesia-ventures-llc",
   "name": "Clesia Ventures, LLC",
   "website": "https://www.clesiaventures.com",
@@ -103337,51 +103316,9 @@
   "source": "conference sweep: GFOA 2026; AGA PDT 2026"
  },
  {
-  "id": "can-am-teller-cashiering",
-  "name": "Can/Am Teller Cashiering",
-  "website": "https://www.goteller.com/",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at GFOA 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: GFOA 2026"
- },
- {
   "id": "costar-real-estate-manager-visual-lease",
   "name": "CoStar Real Estate Manager + Visual Lease",
   "website": "https://costarmanager.com/",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at GFOA 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: GFOA 2026"
- },
- {
-  "id": "dac-bond",
-  "name": "DAC Bond",
-  "website": "https://www.dacbond.com",
   "location": null,
   "year_founded": null,
   "sector": "General Gov",
@@ -106793,27 +106730,6 @@
   "id": "murphy-tractor-equipment-co",
   "name": "MURPHY TRACTOR & EQUIPMENT CO.",
   "website": "https://www.iowacounties.org/member-resources/vendor-directory/murphy-tractor-equipment-co/",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at Iowa State Association of Counties 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: Iowa State Association of Counties 2026"
- },
- {
-  "id": "national-association-of-counties",
-  "name": "National Association of Counties",
-  "website": "https://www.iowacounties.org/member-resources/national-association-of-counties/",
   "location": null,
   "year_founded": null,
   "sector": "General Gov",
@@ -112116,27 +112032,6 @@
   "source": "conference sweep: NatCon 2026"
  },
  {
-  "id": "beacon-crisis-dispatch",
-  "name": "Beacon Crisis Dispatch",
-  "website": "http://www.trekmedics.org/beacon",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at NatCon 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: NatCon 2026"
- },
- {
   "id": "mergent-by-ftse-russell",
   "name": "Mergent by FTSE Russell",
   "website": "https://www.lseg.com/en/ftse-russell/mergent",
@@ -112156,26 +112051,6 @@
    "checked": null
   },
   "source": "conference sweep: PLA 2026"
- },
- {
-  "id": "playgarden-online",
-  "name": "Playgarden Online",
-  "website": "https://playgardenonline.com",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  }
  },
  {
   "id": "today-s-business-solutions",
@@ -112239,27 +112114,6 @@
    "checked": null
   },
   "source": "conference sweep: NAHRO 2026"
- },
- {
-  "id": "multistate-data-collaborative",
-  "name": "Multistate Data Collaborative",
-  "website": "https://www.naswa.org/multi-state-data-collaborative",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at NASWA 2025",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: NASWA 2025"
  },
  {
   "id": "abacus-health-solutions",
@@ -124124,27 +123978,6 @@
   "source": "conference sweep: WEFTEC 2026"
  },
  {
-  "id": "pani",
-  "name": "Pani",
-  "website": null,
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at WEFTEC 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: WEFTEC 2026"
- },
- {
   "id": "paques-environmental-technologies-inc",
   "name": "Paques Environmental Technologies, Inc.",
   "website": null,
@@ -135850,27 +135683,6 @@
   "source": "conference sweep: APCO 2026"
  },
  {
-  "id": "axon-911-the-future-of-911",
-  "name": "Axon 911 - The Future of 911",
-  "website": null,
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at APCO 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: APCO 2026"
- },
- {
   "id": "black-box",
   "name": "Black Box",
   "website": null,
@@ -143205,27 +143017,6 @@
    "checked": null
   },
   "source": "conference sweep: StormCon 2026"
- },
- {
-  "id": "sound-strategies",
-  "name": "Sound Strategies",
-  "website": "https://soundst.com/",
-  "location": null,
-  "year_founded": null,
-  "sector": "General Gov",
-  "category": "Suppliers & Services",
-  "description": "exhibited at IMLA 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  },
-  "source": "conference sweep: IMLA 2026"
  },
  {
   "id": "municipal-voluntary-benefits-alliance",

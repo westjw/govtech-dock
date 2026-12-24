@@ -186,18 +186,6 @@
    }
   },
   {
-   "name": "National Association of Counties",
-   "website": "https://www.iowacounties.org/member-resources/national-association-of-counties/",
-   "is_govtech": false,
-   "is_govtech_why": "reader: national county association (NACo)",
-   "read": {
-    "verdict": "supplier",
-    "why": "national county association (NACo)",
-    "by": "agent:reader+skeptic",
-    "on": "2026-10-10"
-   }
-  },
-  {
    "name": "NEAPOLITAN LABS",
    "website": "https://www.iowacounties.org/neapolitan-labs/",
    "is_govtech": null,
@@ -314,6 +302,6 @@
  ],
  "why": "25% carry a corporate marker, 3% name a site section, 15% use the words a site names itself with - this reads as the association's own navigation rather than a floor",
  "quality": "read",
- "read_dropped": 72,
+ "read_dropped": 73,
  "quality_was": "menu"
 }

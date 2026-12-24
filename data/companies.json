@@ -170253,7 +170253,7 @@
   {
     "id": "watersmart-software",
     "name": "WaterSmart Software (VertexOne)",
-    "website": "https://www.watersmart.com",
+    "website": "https://www.vertexone.ai",
     "location": "San Francisco, California",
     "year_founded": 2009,
     "sector": "Public Works",
@@ -170345,6 +170345,13 @@
     "scope_note": "The page names specific municipal and utility district customers through testimonials, which establishes government buyers, but no clearly non-government commercial buyer is named outside the utility/retailer space.",
     "also_known_as": [
       "VertexOne"
+    ],
+    "former_websites": [
+      {
+        "url": "https://www.watersmart.com",
+        "redirects_to": "https://www.vertexone.ai/",
+        "checked_on": "2026-12-24"
+      }
     ]
   },
   {
@@ -283522,7 +283529,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Finance & ERP",
-    "description": "IT services firm selling CGI Advantage ERP to state and local governments and OpenGrid360 software to utilities - exhibited at DISTRIBUTECH 2026, NAHRO 2026, DISTRIBUTECH 2027, GFOA 2026, NCSEA 2026, NCSEA Policy Forum 2027",
+    "description": "IT services firm selling CGI Advantage ERP to state and local governments and OpenGrid360 software to utilities - exhibited at DISTRIBUTECH 2026, NAHRO 2026, DISTRIBUTECH 2027, GFOA 2026, NCSEA 2026, NCSEA Policy Forum 2027, AGA PDT 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.cgi.com/us/en-us/careers"
@@ -283535,7 +283542,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: DISTRIBUTECH 2026; NAHRO 2026; DISTRIBUTECH 2027; GFOA 2026; NCSEA 2026; NCSEA Policy Forum 2027",
+    "source": "conference sweep: DISTRIBUTECH 2026; NAHRO 2026; DISTRIBUTECH 2027; GFOA 2026; NCSEA 2026; NCSEA Policy Forum 2027; AGA PDT 2026",
     "researched": true,
     "also_known_as": [
       "CGI Technologies and Solutions Inc.",

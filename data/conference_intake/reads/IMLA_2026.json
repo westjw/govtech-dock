@@ -393,11 +393,12 @@
  },
  {
   "file": "exhibitors_IMLA_2026.json",
+  "event": "IMLA 2026",
   "name": "Sound Strategies",
-  "verdict": "supplier",
-  "why": "web design/marketing agency; likely site credit, not tech vendor",
-  "by": "agent:reader+skeptic",
-  "on": "2026-10-10"
+  "verdict": "not_a_company",
+  "why": "the floor page's footer credit ('Built and Optimized by Sound Strategies'), the site builder's name, not an exhibitor (second reader, 2026-12-15)",
+  "by": "agent:session-2026-12-24",
+  "on": "2026-12-24"
  },
  {
   "file": "exhibitors_IMLA_2026.json",
