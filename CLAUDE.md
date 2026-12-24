@@ -9916,6 +9916,18 @@ fires.
   one assigned issue, never a failed run); and `build_site.ship_ads` is the
   copy to the site and the refusal of a marked board without its files
   (`check_the_job_ads_ship_with_the_board`).
+  WHAT COUNTS AS A CONTACT DETAIL in an ad is `scripts/ad_contacts.py`, asked by
+  `jd_store` alone (2026-12-24, after a recruiter's eight-digit number was found
+  in the files about to be committed). A number is judged by the words beside it,
+  in thirteen languages, and money, dates, requisition, RFP and standard numbers
+  are left; an address counts however it is spelled ("name (at) host dot com").
+  `privacy.PHONE` is unchanged: it screens names, where there are no words to
+  read. `suspects()` is a second, wider look, and an ad it still names is refused.
+  A rule that gets stricter reaches the ads on file at the next crawl, or at once
+  with `jd_store.py --reclean --write` and a redraw. Not found: eight or nine
+  undivided digits with no word for a telephone, a contact or an address beside
+  them, and a number in words. `check_a_job_ad_carries_no_contact_detail` reads
+  every file in `data/jd/`.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in

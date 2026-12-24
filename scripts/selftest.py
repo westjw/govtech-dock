@@ -41835,6 +41835,175 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
     return errors
 
 
+def check_a_job_ad_carries_no_contact_detail() -> int:
+    """The role page says "with any contact address or phone number taken out".
+    That is true of an ad in any language the board carries, and it is not
+    bought by taking out salaries, dates and requisition numbers.
+
+    WHY (review, 2026-12-24). A named recruiter's eight-digit number stood after
+    "Telefon:" in the files about to be committed to a public repository,
+    because the store knew one shape, ten digits 3-3-4, and a leading "+"; and
+    "name (at) host (dot) com" passed too. No check objected, since each of them
+    used the same patterns as the scrub. So: ad_contacts judges a number by the
+    words beside it, in thirteen languages; its suspects() is a second look not
+    built from the first; and this check reads every file in data/jd/ with both,
+    after proving on planted files that the reading sees what it is for.
+
+    Every number below is invented; hosts are written .test and given a real
+    ending at run time (privacy.is_address calls a .test address nobody's).
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ad_contacts as ac
+    import jd_store
+    errors = 0
+    today = dt.date.today().isoformat()
+    pad = "We sell records software to counties and cities across the region. " * 5
+    gone = {
+        "en": ["Call 555-0187", "Phone: 555-0187 ext. 12", "(602) 555-0187 x123", "555/123/4567",
+               "(555) - 123 - 4567", "555\u2013123\u20134567", "020 7946 0958", "01632 960 123", "0491 570 156",
+               "Phone number is 12345678", "Phone:\n912 34 567", "Mobile 07700900123", "1-800-555-HELP",
+               "(602) 555-HELP", "+44 (0)20 7946 0958", "\u260e 1234 5678", "M: 912 34 567", "555 0187 (cell)",
+               "https://wa.me/4512345678", "tel:+4512345678", "You may reach Jane at 5550187"],
+        "da": ["tlf.: 12345678", "Tlf. 12 34 56 78 / 87 65 43 21", "Ring til Per Hansen p\u00e5 91234567.",
+               "0045 12 34 56 78", "+45 12 34 56 78", "22 34 56 78"],
+        "nb": ["Telefon: 912 34 567", "912 34 567", "Ta kontakt med Kari Nordmann, 912 34 567.", "+4791234567",
+               "(+47) 912 34 567", "E-post: [address removed]\n91234567"],
+        "sv": ["Ring Anna p\u00e5 070-123 45 67", "Telefon 08-123 456 78", "v\u00e4xel 08-12 34 56"],
+        "fi": ["Soita numeroon 040 123 4567", "puh. 0401234567", "puh. 09 123 4567", "+358 40 123 4567"],
+        "de": ["Rufen Sie uns an unter 0511/1234567-12", "Tel. (0511) 12 34 - 567", "Tel.: 030 123456",
+               "Handy: 0151 23456789"],
+        "fr": ["T\u00e9l. : 01 23 45 67 89", "01 23 45 67 89", "appelez le 0612345678", "+33 1 23 45 67 89"],
+        "nl": ["Bel 06-12345678", "Bel ons op 06 1234 5678", "Telefoonnummer 0201234567"],
+        "es": ["Tel\u00e9fono: 612 345 678", "Llama al 612 345 678.", "m\u00f3vil 612345678",
+               "Tel\u00e9fono (55) 1234 5678"],
+        "pt": ["Telem\u00f3vel: 912 345 678", "Ligue para +351 912 345 678", "Celular 11 91234-5678"],
+        "ro": ["Telefon: 0722 123 456", "suna\u021bi la 0722.123.456"],
+        "it": ["Cellulare 333 1234567", "chiamare lo 02 1234567"],
+        "pl": ["tel. kom. 601 234 567", "tel. 22 123 45 67", "Zadzwo\u0144: 601-234-567"]}
+    for lang, lines in gone.items():
+        for line in lines:
+            text = pad + line + "\n\nWe value grit."
+            kept = jd_store.clean(text)[0]
+            left = re.sub(r"\D", "", kept)
+            if left or ac.NUMBER_REMOVED not in kept or not kept.endswith("We value grit.") \
+                    or jd_store.clean(kept) != (kept, 0) or not jd_store.leaks(text) or jd_store.leaks(kept):
+                errors += fail(f"a telephone number written as in {lang} ({line!r}) is not taken out whole, once "
+                               f"and for all: {kept[len(pad):]!r}; it would be committed to a public repository")
+    # THE OTHER SIDE, as hard: what an ad says in figures is still said
+    stays = [
+        "$120,000 - $140,000", "$140000/year to $200000/year", "\u20ac110.00-125.000", "$180,000.00 - $205.000.00",
+        "142,800.00 - 193,200.00 USD", "500 000 - 600 000 SEK", "kr 500 000 til 650 000 kr",
+        "L\u00f8n 45.000 - 55.000 DKK", "9 000 - 12 000 PLN", "1 500 000 residents", "over 1.500.000 citizens",
+        "+10 000 000 records", "2026-2027 school year", "Windows Server 2008/2012/2016/2019", "12/31/2026",
+        "Revised 10.19.2026", "01.02.2025 - 03.04.2026", "01/2025 - 12/2026", "1/20/2027 11:59 PM",
+        "2026-01-15", "Req ID: 1234567890", "Requisition ID 20261234", "JR-1234567", "Job ID #1234567",
+        "https://acme.test/careers/job/4512892009/?gh_jid=4512892009", "RFP 2025-014-0003", "RFP No. 012-2025-0045",
+        "Bid 2025-01-0033", "ZIP 85004-1234", "Boston, MA 02139-4307", "02139 02140 02141",
+        "NIST SP 800-53/800-171", "NIST 800-171 2020", "ISO 42001/27001", "C++11/14/17", "Article 12345678",
+        "Ref. 12345678", "Kennziffer 2025-123456", "call center of 1 500 000 calls",
+        "Call centers answered 12 345 678 calls in 2025", "Phone support for 1 200 000 residents",
+        "phone support, 24/7 365 days", "Phone interview 01/15/2027", "Contact center, 10 2024 to 12 2025",
+        "10 20 30 40 50", "25 50 75 90", "01 02 03 04 05", "Ring us 08.00 - 17.00", "10/100/1000 Ethernet",
+        "250/500/1000 users", "IP 192.168.100.200", "Call 911", "Text 12345", "EIN 12-3456789",
+        "Mobile: 60 000 000 downloads", "Employee telephone stipend 1200 2026", "Kontakt senest 30.11.2025"]
+    for line in stays:
+        text = pad + line + ", and more."
+        kept = jd_store.clean(text)[0]
+        if kept != text or jd_store.refusal(text):
+            errors += fail(f"an ad's own figures are taken out as a telephone number (or the ad refused): "
+                           f"{line!r} became {kept[len(pad):]!r}")
+    # ADDRESSES HOWEVER TYPED, and however our own tag stripping left them
+    real = lambda s: re.sub(r"(?<![a-z])test(?![a-z])", "org", s)   # noqa: E731 - assembled here, written nowhere
+    for line in ("jane (at) acmegov.test", "jane [at] acmegov [dot] test", "jane @ acmegov.test",
+                 "jane@ acmegov.test", "jane@acmegov .test", "jane@acmegov. test", "jane at acmegov dot test",
+                 "jane.doe AT acmegov DOT test", "jane@acmegov[.]test", "jane(at)acmegov(dot)test",
+                 "jane_at_acmegov_dot_test", "jane%40acmegov.test", "jane&#64;acmegov.test",
+                 "jane at hr dot acmegov dot test", "E-mail: jane at acmegov.test", "jane (at) acmegov punkt test",
+                 "jos\u00e9 (at) acmegov.test", "jane@\nacmegov.test"):
+        text = pad + "Write to " + real(line) + " today."
+        kept = jd_store.clean(text)[0]
+        if "acmegov" in kept or "jane" in kept or "[address removed]" not in kept or not kept.endswith(" today.") \
+                or not jd_store.leaks(text) or jd_store.leaks(kept):
+            errors += fail(f"an address written {line!r} is kept in an ad, or not seen as a leak: "
+                           f"{kept[len(pad):].replace('org', 'test')!r}")
+    for line in ("from an @acme.test address", "only from @acme.test and @acme-gov.test addresses",
+                 "apply at acmegov.test", "Email us at acmegov.test", "follow us @AcmeGov on Instagram",
+                 "find us @ Acme. In 2025", "Innovation@Scale", "the DOT at Ohio dot the i", "5 @ 10.00",
+                 "experience (at least 5 years)"):
+        text = pad + real(line) + "."
+        if jd_store.clean(text)[0] != text or jd_store.refusal(text):
+            errors += fail(f"words that name no mailbox are taken out as an address: {line!r}")
+    # THE SECOND LOOK is not the first one again: with the scrub's rules for a
+    # number gone, it still names one beside a word for a telephone, and the ad
+    # is refused rather than filed
+    leaky = pad + "Telefon: 912 34 567."
+    keep = ac.numbers
+    try:
+        ac.numbers = lambda t: []
+        if not ac.suspects(leaky) or jd_store.entry(leaky, "list", today, ["a"]) is not None \
+                or jd_store.refusal(leaky) != "leak" or ac.suspects(pad + "Phone support since 2019 2020, 24/7."):
+            errors += fail("the second look (ad_contacts.suspects) does not see a number the scrub has no rule "
+                           "for, or sees one in a pair of years: a hole in the scrub is a hole in both")
+    finally:
+        ac.numbers = keep
+    # ONE MALFORMED FIELD COSTS SECONDS, not the night: every pattern is linear
+    import time as _time
+    t0 = _time.process_time()
+    for unit in ("1 ", "1.", "(1", "a@", "a.", "a-", "x at y ", "[at] ", "+1 ", "12 34 ", "tel ", "a@a-", "0"):
+        dense = unit * (30_000 // len(unit))
+        ac.suspects(dense)
+        ac.scrub_numbers(ac.scrub_addresses(dense))
+    spent = _time.process_time() - t0
+    if spent > 4:
+        errors += fail(f"the look for contact details took {spent:.0f}s of CPU on thirteen malformed texts of "
+                       f"30,000 characters (about 0.8s when every pattern is linear)")
+
+    # EVERY FILE IN data/jd/, by both looks - and the reading proved on planted
+    # files first, or a clean answer means nothing
+    def scan(folder) -> list[str]:
+        out = []
+        for f in sorted(pathlib.Path(folder).glob("*.json")):
+            for n, (_key, e) in enumerate(sorted((json.loads(f.read_text()).get("ads") or {}).items()), 1):
+                text = str(e.get("text") or "")
+                kinds = [k for *_, k in ac.numbers(text)] + ac.suspects(text) \
+                    + (["an address"] if ac.scrub_addresses(text) != text else [])
+                # (never quoted: this line goes to a public log)
+                out += [f"data/jd/{f.name} entry {n}: {k}" for k in kinds]
+        return out
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        for cid, line in (("num", "Telefon: 912 34 567"), ("addr", real("jane (at) acmegov.test")), ("ok", "$120,000")):
+            text = pad + line
+            e = {"text": text, "chars": len(text), "sha": jd_store.digest(text), "read_on": today,
+                 "source": "list", "ids": [cid]}
+            (tmp / f"{cid}.json").write_text(jd_store.body({"u": e}))
+        planted = scan(tmp)
+        if not any("num.json" in x for x in planted) or not any("addr.json" in x for x in planted) \
+                or any("ok.json" in x or "912" in x or "jane" in x for x in planted):
+            errors += fail(f"the reading of data/jd/ misses a planted number or address, or quotes one: {planted}")
+        # A RULE THAT GOT STRICTER REACHES THE ADS ALREADY FILED: the next crawl
+        # rewrites them, and --reclean does it without one
+        P = [{"company_id": c, "id": c, "url": "u", "title": "AE"} for c in ("num", "addr", "ok")]
+        planned = jd_store.plan(tmp, P, [], today)
+        bodies, changed, refused = jd_store.reclean(tmp)
+        for how, files in (("plan", planned["bodies"]), ("reclean", bodies)):
+            if set(files) != {"num", "addr", "ok"} or "912" in files["num"] or "acmegov" in files["addr"] \
+                    or "$120,000" not in files["ok"]:
+                errors += fail(f"jd_store.{how} leaves an ad filed under an older rule as it is, so the store "
+                               f"fails its own check until the ad is read again")
+        if (changed, refused) != (2, 0):
+            errors += fail(f"jd_store.reclean counts {changed} changed and {refused} refused of 2 and 0")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    found = scan(DATA / "jd")
+    for line in found[:12]:
+        errors += fail(f"{line} is in an ad on file, and the role page says none is "
+                       f"(python3 scripts/jd_store.py --reclean --write)")
+    if len(found) > 12:
+        errors += fail(f"... and {len(found) - 12} more in data/jd/")
+    return errors
+
+
 def check_no_listing_is_a_non_job() -> int:
     """Nothing on the board is a talent pool, an internal req or a heading.
 
@@ -138472,6 +138641,7 @@ def main() -> int:
     errors += check_the_buyer_door_holds()
     errors += check_nothing_derives_sled_only()
     errors += check_job_ad_text_lives_in_data_jd_only()
+    errors += check_a_job_ad_carries_no_contact_detail()
     errors += check_no_listing_is_a_non_job()
     errors += check_white_logos_stay_visible()
     errors += check_no_markup_carries_code()

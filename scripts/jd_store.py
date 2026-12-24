@@ -3,6 +3,8 @@
 
     python3 scripts/jd_store.py            # what the store holds, and whether it is sound
     python3 scripts/jd_store.py --check    # the same, exit 1 on any problem
+    python3 scripts/jd_store.py --reclean  # the ads on file under today's rules for contact
+                                           # details (dry; --write writes; then a redraw)
 
 THE OWNER'S RULING, 2026-12-24: "Show it, text in the public repo". He asked
 for the full description of every job on the site, was shown the choices (a
@@ -36,7 +38,8 @@ below are applied in one place and cannot drift between three scripts.
      address (179 of the 816 held until 10-08) and one in twenty a phone
      number, and no tracked file may carry a person's address (privacy.py,
      selftest check_no_person_in_the_repo). clean() replaces both with a plain
-     marker before anything is stored; problems() refuses a file that holds one.
+     marker before anything is stored (ad_contacts says what counts, in the
+     thirteen languages the ads come in); problems() refuses a file that holds one.
      AND AN AD clean() COULD NOT CLEAN IS NOT STORED (entry, refusal): the
      review of 2026-12-24 hid an address behind a zero-width space and behind
      an accented letter, and each was filed. One ad not shown is the smaller
@@ -77,6 +80,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ad_contacts                                          # noqa: E402
 import privacy                                              # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -97,7 +101,7 @@ MIN_CHARS = 200
 # (read_descriptions). A list board's text is refreshed by every night's crawl.
 REREAD_DAYS = 30
 SOURCES = ("list", "detail", "capture")
-NUMBER_REMOVED = "[number removed]"
+NUMBER_REMOVED = ad_contacts.NUMBER_REMOVED
 ENTRY_KEYS = {"text", "chars", "sha", "read_on", "source", "ids", "cut_from"}
 # A company id as it may name a file: the id shape companies.json uses, no
 # dot-file, no path. Refused otherwise rather than cleaned (a cleaned name
@@ -123,16 +127,6 @@ _UNSEEN = re.compile("[\u00ad\u034f\u061c\u180b-\u180f\u200b\u200c\u200e\u200f\u
 # a hyphen typed as U+2010 or U+2011 is a hyphen to a reader and to a phone number
 _HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-"})
 _SPACES = re.compile(r"[^\S\n]+")
-# THE WHOLE WORD AROUND AN @, not privacy.ADDRESS's ASCII run. An accented
-# letter before the @ ("jos\u00e9" at a company's domain) ends that run early
-# in the text and, escaped in the file, becomes letters that extend it: the
-# same address, unseen here and seen by the repository's check. So the name is
-# everything up to the @ that is not a space or a bracket, and the domain is
-# judged as privacy judges one (a placeholder, a machine and an image name are
-# nobody's address).
-_AT_WORD = re.compile(r"([^\s@<>()\[\]{},;:\"'|\\/?=&#!*]+)@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})")
-_ASCII_NAME = re.compile(r"[A-Za-z0-9._%+\-]+\Z")
-
 
 def digest(text: str) -> str:
     # (surrogatepass: a digest is asked of text clean() has not seen too, and
@@ -141,36 +135,28 @@ def digest(text: str) -> str:
 
 
 def leaks(text: str) -> bool:
-    """Does `text` still carry somebody's e-mail address or a phone-shaped
-    number - AS IT IS, OR AS ITS FILE SPELLS IT? body() writes ASCII, so a
-    character outside it reaches the repository as an escape, and the
-    repository's own check (selftest check_no_person_in_the_repo) reads the
-    file's bytes, not the text."""
+    """Does `text` still carry somebody's e-mail address or a telephone number -
+    AS IT IS, OR AS ITS FILE SPELLS IT? body() writes ASCII, so a character
+    outside it reaches the repository as an escape, and the repository's own
+    check (selftest check_no_person_in_the_repo) reads the file's bytes, not the
+    text. And ad_contacts.carries is a second look as well as the scrub's own: a
+    shape the scrub has no rule for, beside a word for a telephone, is refused."""
     return bool(privacy.addresses(text)) or bool(privacy.addresses(json.dumps(text))) \
-        or privacy.phone_in(text)
-
-
-def _no_address(m: re.Match) -> str:
-    name, domain = m.group(1), m.group(2)
-    whose = m.group(0) if _ASCII_NAME.match(name) else "x@" + domain
-    return privacy.REDACTED if privacy.is_address(whose) else m.group(0)
+        or ad_contacts.carries(text)
 
 
 def _scrub(t: str) -> str:
     """One pass of clean(): what nobody sees out, whitespace settled, THEN the
-    addresses and numbers. In that order because a number is found by its
-    separators: "(555) 123" at a line's end with a stray space after it and
-    "4567" on the next line was no number until the space was stripped, which
-    used to happen after the look - so the store filed what its own check then
-    refused (review, 2026-12-24)."""
+    addresses and numbers (ad_contacts). In that order because a number is found
+    by its separators: "(555) 123" at a line's end with a stray space after it
+    and "4567" on the next line was no number until the space was stripped,
+    which used to happen after the look - so the store filed what its own check
+    then refused (review, 2026-12-24)."""
     t = _UNSEEN.sub("", t).translate(_HYPHENS)
     t = _CONTROL.sub(" ", t)
     t = "\n".join(_SPACES.sub(" ", line).strip() for line in t.split("\n"))
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
-    t = _AT_WORD.sub(_no_address, t)
-    t = privacy.redact(t)
-    t = privacy.INTL_PHONE.sub(NUMBER_REMOVED, t)
-    return privacy.PHONE.sub(NUMBER_REMOVED, t)
+    return ad_contacts.scrub_numbers(ad_contacts.scrub_addresses(t))
 
 
 def clean(text) -> tuple[str, int]:
@@ -183,8 +169,8 @@ def clean(text) -> tuple[str, int]:
     tells a file this function wrote from one somebody edited by hand.
 
     "[number removed]" and not "[phone removed]": the shape (ten digits however
-    written) is also a requisition number's, and the marker must not claim to
-    know which it took out.
+    written) is also a requisition number's where nothing beside it says so, and
+    the marker must not claim to know which it took out.
     """
     if not isinstance(text, str):
         return "", 0
@@ -230,6 +216,35 @@ def entry(text, source: str, today: str, ids) -> dict | None:
 
 def has_text(e) -> bool:
     return isinstance(e, dict) and isinstance(e.get("text"), str) and bool(e["text"])
+
+
+def recleaned(e: dict) -> dict | None:
+    """An entry on file as today's clean() would have written it, or None where
+    it may no longer be kept. A rule that got stricter since an ad was filed
+    must reach that ad too: its posting's page is read once a month, and until
+    then the file would fail the store's own check (problems) every night."""
+    if not has_text(e):
+        return e
+    kept, _full = clean(e["text"])
+    if kept == e["text"]:
+        return e if not leaks(kept) else None
+    if refusal(kept):
+        return None
+    return dict(e, text=kept, chars=len(kept), sha=digest(kept))
+
+
+def reclean(jd_dir: pathlib.Path) -> tuple[dict[str, str], int, int]:
+    """(every file as today's rules write it, entries changed, entries refused).
+    Writes nothing; main()'s --reclean --write does, through write()."""
+    bodies, changed, refused = {}, 0, 0
+    for cid, ads in load_all(jd_dir).items():
+        new = {k: recleaned(e) for k, e in ads.items()}
+        refused += sum(1 for e in new.values() if e is None)
+        changed += sum(1 for k, e in new.items() if e is not None and e != ads[k])
+        new = {k: e for k, e in new.items() if e is not None}
+        if new:
+            bodies[cid] = body(new)
+    return bodies, changed, refused
 
 
 def body(ads: dict) -> str:
@@ -363,7 +378,15 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             slot["text"] = said[n]
         else:
             slot["bare"].add(pid)                             # on the board at this address, with no text tonight
-    old = load_all(jd_dir)
+    old: dict[str, dict] = {}
+    for cid, ads in load_all(jd_dir).items():
+        old[cid] = {}
+        for key, e in ads.items():
+            now = recleaned(e)
+            if now is None:
+                counts["refused_leak"] += 1
+            else:
+                old[cid][key] = now
     docs: dict[str, dict] = {}
     for cid in sorted(set(old) | set(rows)):
         if not _ID.match(cid or ""):
@@ -565,6 +588,15 @@ def main() -> int:
     except (OSError, json.JSONDecodeError):
         print("no data/board.json to read the store against", file=sys.stderr)
         return 1
+    if "--reclean" in sys.argv[1:]:
+        bodies, changed, refused = reclean(DIR)
+        print(f"data/jd under today's rules: {changed:,} ad(s) change, {refused:,} may no longer be kept")
+        if "--write" not in sys.argv[1:]:
+            print("(dry run: nothing written)")
+        elif bodies or refused:
+            wrote, gone = write(bodies, DIR)
+            print(f"wrote {wrote} file(s), removed {gone}; run quick_rebuild.py --write to re-mark the board")
+        return 0
     docs = load_all(DIR)
     ads = [e for d in docs.values() for e in d.values() if has_text(e)]
     postings = board.get("postings") or []
