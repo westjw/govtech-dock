@@ -471,13 +471,33 @@ def plain_html(s: str) -> str:
 # field and a consumer that only wants the flat text never knows it is there.
 # A text that has been cut, joined or stripped since is a plain str again and
 # ad_shape() falls back to the flat lines: less shape, never less text.
-_AD_HEADING = re.compile(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>", re.S | re.I)
-_AD_BOLD_PARA = re.compile(r"<(p|div)\b[^>]*>\s*<(strong|b)\b[^>]*>((?:(?!</?(?:p|div|li|br)\b).){1,140}?)"
+#
+# EVERY PATTERN OF THIS PASS IS LINEAR, AND THE PASS HAS A CEILING (review,
+# 2026-12-24). The heading pattern was `<h[1-6]\b[^>]*>(.*?)</h[1-6]\s*>`: on
+# 768,000 characters of headings that are never closed, each opening tag
+# scanned to the end of the text and plain_html took 22 seconds where the
+# version before the shape took 0.02 - in a function all 39 of the crawl's
+# text paths call, so one malformed description field added minutes to a
+# night. So: a tag's attributes are `[^<>]*` (the scan ends at the next tag,
+# never at the end of the text), a heading's words end at the next heading
+# tag, and a text over AD_SHAPE_MAX is not shaped at all - it is shown as its
+# flat lines, less shape and never less text (the store cuts an ad at 30,000
+# characters anyway). And a "heading" holding more than _AD_HEADING_TAGS tags
+# is an <h2> somebody never closed around twenty paragraphs, not a heading.
+AD_SHAPE_MAX = 200_000
+_AD_HEADING_TAGS = 40
+_AD_HEADING = re.compile(r"<h[1-6]\b[^<>]*>([^<]*(?:<(?!/?h[1-6]\b)[^<]*){0,%d}?)</h[1-6]\s*>"
+                         % _AD_HEADING_TAGS, re.I)
+_AD_BOLD_PARA = re.compile(r"<(p|div)\b[^<>]*>\s*<(strong|b)\b[^<>]*>((?:(?!</?(?:p|div|li|br)\b).){1,140}?)"
                            r"</\2\s*>\s*(?:<br\s*/?>\s*)?</\1\s*>", re.S | re.I)
-_AD_LI = re.compile(r"<li\b[^>]*>", re.I)
-_AD_BR = re.compile(r"<br\b[^>]*/?>|</?(?:td|th)\b[^>]*>", re.I)
+_AD_LI = re.compile(r"<li\b[^<>]*>", re.I)
+_AD_BR = re.compile(r"<br\b[^<>]*/?>|</?(?:td|th)\b[^<>]*>", re.I)
 # emphasis inside a sentence closes up ("to <b>counties</b>." is "to counties.")
-_AD_INLINE = re.compile(r"</?(?:b|strong|em|i|u)\b[^>]*>", re.I)
+_AD_INLINE = re.compile(r"</?(?:b|strong|em|i|u)\b[^<>]*>", re.I)
+# the flat pass's own two patterns (_BLOCKY, the tag strip), with the same
+# linear attribute run: that pass is as it was, this one must not double it
+_AD_BLOCKY = re.compile(_BLOCKY.pattern.replace("[^>]*", "[^<>]*"), re.I)
+_AD_ANYTAG = re.compile(r"<[^<>]+>")
 _AD_GLYPH = re.compile(r"^[\u2022\u00b7\u25cf\u25aa\u25e6\u2023\u2043*]\s+")
 AD_BULLET, AD_HEADING = "- ", "## "
 
@@ -500,14 +520,16 @@ def _ad_lines(flat: str) -> str:
 def _ad_shape_of(s: str) -> str:
     """`s` (markup or plain text, comments and scripts already out) as shaped
     plain text. No tag survives: what is left is text for the page to escape."""
+    if len(s) > AD_SHAPE_MAX:
+        return ""                         # (Ad falls back to the flat lines)
     marked = "<" in s
     s = _AD_HEADING.sub(lambda m: f"\n\n\x02{m.group(1)}\n\n", s)
     s = _AD_BOLD_PARA.sub(lambda m: f"\n\n\x02{m.group(3)}\n\n", s)
     s = _AD_LI.sub("\n\x01", s)
     s = _AD_BR.sub("\n", s)
-    s = _BLOCKY.sub("\n\n", s)
+    s = _AD_BLOCKY.sub("\n\n", s)
     s = _AD_INLINE.sub("", s)
-    s = _ANYTAG.sub(" ", s)
+    s = _AD_ANYTAG.sub(" ", s)
     out: list[str] = []
     pending, gap = "", False
     for raw in s.split("\n"):

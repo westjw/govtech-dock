@@ -39382,6 +39382,49 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
             or _ats.ad_shape("line one\nline two") != "line one\n\nline two":
         errors += fail("an ad assembled from parts loses its flat text or its shape (ats.ad_join), "
                        "or a text with no shape is not shown as its lines")
+    # THE SHAPE PASS IS LINEAR, WITH A CEILING (review, 2026-12-24). Its heading
+    # pattern scanned from every opening tag to the end of the text: 768,000
+    # characters of headings never closed took plain_html 22 seconds where the
+    # version before the shape took 0.02, in a function every crawl text path
+    # calls. CPU time, not the clock (this suite runs beside other work): the
+    # ten shapes below are 190,000 characters each and take about a third of
+    # a second together; ONE pattern left to scan to the end takes over five
+    # (measured, each of the seven patterns in turn: 5.2s at the least).
+    import time as _time
+    spent, lost = 0.0, []
+    for unit in ("<h2>x ", "<li t ", "<br t ", "<b t ", "<div t ", "<x t ", "<p><strong>x ", "<p t ", "<td t ",
+                 "<h2>" + "<i>x</i>" * 60):
+        dense = unit * (190_000 // len(unit))
+        t0 = _time.process_time()
+        got = _ats._ad_shape_of(dense)
+        spent += _time.process_time() - t0
+        if got.count("t") + got.count("x") < (dense.count(" t ") + dense.count("x")) * 0.9:
+            lost.append(unit[:12])
+    if spent > 2.0 or lost or 190_000 > _ats.AD_SHAPE_MAX:
+        errors += fail(f"the ad's shape pass took {spent:.1f}s of CPU on ten malformed texts of 190,000 "
+                       f"characters (about 0.35s when every pattern is linear), or lost their words "
+                       f"({lost}): one malformed description field would add minutes to the nightly")
+    review_case = ("<h2>x " + "text " * 18) * 8000            # the review's own: 768,000 characters
+    t0 = _time.process_time()
+    flat_big = _ats.plain_html(review_case)
+    spent = _time.process_time() - t0
+    listed = _ats.plain_html("<ul>" + "<li>item</li>" * 30_000 + "</ul>")
+    if spent > 3.0 or str(flat_big).count("text") != 18 * 8000 \
+            or _ats.ad_shape(listed) != _ats._ad_lines(str(listed)) or str(listed).count("item") != 30_000 \
+            or _ats.ad_shape(_ats.plain_html("<ul>" + "<li>item</li>" * 3 + "</ul>")) != "- item\n- item\n- item":
+        errors += fail(f"plain_html took {spent:.1f}s of CPU on 768,000 characters of unclosed headings (0.02s "
+                       f"before the ad's shape was kept), or a text over ats.AD_SHAPE_MAX is shaped anyway "
+                       f"(it is shown as its flat lines: less shape, never less text), or lost words")
+    # a heading never swallows the next heading, and still closes around a tag
+    if _ats.ad_shape(_ats.plain_html("<h2>Title <span class='x'>with <b>bold</b></span></h2><p>para</p>"
+                                     "<h3>Unclosed<p>next</p><h3>Closed</h3>")) \
+            != "## Title with bold\n\npara\n\nUnclosed\n\nnext\n\n## Closed":
+        errors += fail("a heading with a tag inside it is no longer a heading, or an unclosed one runs on "
+                       "to the next heading's end")
+    if not _ats.ad_shape(_ats.plain_html("<h2>" + "<i>x</i>" * 10 + "</h2><p>para</p>")).startswith("## ") \
+            or "## " in _ats.ad_shape(_ats.plain_html("<h2>Open" + "<p>a paragraph</p>" * 30 + "</h2>")):
+        errors += fail("an <h2> left open around thirty paragraphs is drawn as one heading (or a heading "
+                       "with ten inner tags is not one)")
 
     # 2. WHAT THE STORE KEEPS OF ONE AD: addresses and numbers out, capped and
     # said, idempotent - and never a teaser or a label.
