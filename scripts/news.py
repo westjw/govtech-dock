@@ -637,7 +637,14 @@ def _ld_date(html: str, url: str = "", head: str = "") -> str | None:
         else:
             loose.append(date)
     if own:
-        return own[0]
+        # TWO NODES THAT ARE BOTH THIS PAGE AND DISAGREE NAME NO DATE. SEPCO's
+        # posts carry two BlogPosting nodes for the one page, a hand-written
+        # one dated 2024-10-01 on every post and the publishing system's own
+        # (read live 2026-12-24: 2024-10-01 and 2026-08-10 on one post); the
+        # first was taken and all 25 of its items were stored on 2024-10-01.
+        # A day apart is a time zone, more is two answers.
+        days = sorted(dt.date.fromisoformat(d) for d in set(own))
+        return own[0] if (days[-1] - days[0]).days <= 1 else None
     return loose[0] if len(set(loose)) == 1 else None
 
 
@@ -1016,10 +1023,12 @@ def shelf_door(items: list, printed: set | None = None) -> tuple[list, list]:
     # headline their company already showed: the same release under /blog/ and
     # /post/ or /de/ and /au/ (Eagle Eye, one story at eleven addresses), and a
     # label read as the headline of every post ("Want to learn more?" eight
-    # times). The newest stands, the lowest address on a tie, so the choice is
-    # the same on every sweep; before rule 7, so one story at eleven addresses
-    # is one item and not a cluster of eleven.
-    ranked = sorted(kept, key=lambda x: _norm_url(str(x.get("url") or "")))
+    # times). The newest stands; on a tie the shortest address (/news/x before
+    # /au/news/x), then the lowest, so the choice is the same on every sweep.
+    # Before rule 7, so one story at eleven addresses is one item and not a
+    # cluster of eleven.
+    ranked = sorted(kept, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
+                                         _norm_url(str(x.get("url") or ""))))
     ranked.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
     first: dict[str, dict] = {}
     for it in ranked:
@@ -1175,7 +1184,15 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
     kept = [{k: v for k, v in it.items() if k != "_card"} for it in kept]
     kept.sort(key=lambda x: x["date"], reverse=True)
     state = "items" if kept else "none_found"
-    return {"state": state, "items": kept[:KEEP], "refused": refused, "printed": printed}
+    # THE DAY THEIR NEWSROOM LAST ANSWERED is the day of the fetch that read a
+    # newsroom page (the record's fetched_on), and only when one did: a page
+    # the sweep could not re-read is carried forward with its old markup and
+    # the reason it failed (fetch_profiles.revisit_news), and items read out
+    # of that are not a read.
+    answered = any(not pg.get("from_index") and not pg.get("failed") for pg in pages) \
+        or any(f.get("items") and not f.get("failed") for f in rec.get("feed") or [])
+    return {"state": state, "items": kept[:KEEP], "refused": refused, "printed": printed,
+            "read_on": rec.get("fetched_on") if answered else None}
 
 
 # ONE COMPANY'S PAGE MUST NOT COST THE SWEEP. The extract ran every company in
@@ -1275,10 +1292,51 @@ def main() -> int:
 
     if a.write:
         store = read_store()
+        added = gone = 0
+        by_rule: dict[str, int] = {}
+        again = []
         for cid, r in results.items():
-            merge_items(store, cid, r["items"], r["state"], today, printed=r.get("printed"))
+            before = {_norm_url(i["url"]) for i in (store.get(cid) or {}).get("items") or []}
+            off: list = []
+            new = merge_items(store, cid, r["items"], r["state"], today, printed=r.get("printed"),
+                              read_on=r.get("read_on"), dropped=off)
+            after = {_norm_url(i["url"]) for i in new["items"]}
+            added += len(after - before)
+            gone += len(before - after)
+            for x in off:
+                k = str(x.get("why") or "?").split(".")[0]
+                by_rule[k] = by_rule.get(k, 0) + 1
+            if any(str(x.get("why") or "").startswith(REREAD_RULES) for x in off):
+                again.append(cid)
         write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
+        # THE SWEEP'S OWN TALLY. Its log said how many pages were read and
+        # never what came of them; "+4 to +64 items, -1 to -52 per sweep" had
+        # to be worked out from git afterwards (engines audit, 2026-12-24).
+        states: dict[str, int] = {}
+        for r in results.values():
+            states[r["state"]] = states.get(r["state"], 0) + 1
+        print(f"this run: {len(results)} companies extracted "
+              f"({', '.join(f'{n} {k}' for k, n in sorted(states.items())) or 'none'}); "
+              f"{added} item(s) added, {gone} dropped"
+              + (f" ({', '.join(f'{n} by rule {k}' for k, n in sorted(by_rule.items()))})"
+                 if by_rule else "")
+              + (f"; {gone - sum(by_rule.values())} of those by the {KEEP}-item cap"
+                 if gone > sum(by_rule.values()) else ""))
+        if again:
+            idx = fp.index()
+            n = ask_again(idx, again)
+            if n:
+                fp.save_index(idx)
+            print(f"{len(again)} company(ies) lost a stored item to its date or its headline; "
+                  f"{n} newsroom page(s) will have their articles followed again on the next sweep")
+        if not a.id and not results:
+            # A GREEN RUN THAT READ NOTHING is the failure no red X reports:
+            # the fetch step can exit 0 having saved no body (a cold runner,
+            # an emptied index), and "wrote data/news.json" with nothing
+            # extracted would be committed as a sweep.
+            print("\nFAIL: the sweep extracted 0 companies: no newsroom body was on disk to read")
+            return 1
     if raised:
         print(f"\n{len(raised)} of {len(results)} company page(s) RAISED and were recorded "
               f"unread rather than ending the run:")
@@ -1305,11 +1363,14 @@ def read_store() -> dict:
 
 
 def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str,
-                printed: set | None = None) -> dict:
+                printed: set | None = None, read_on: str | None = None,
+                dropped: list | None = None) -> dict:
     """Merge one company's newly read items into `store` (in place) and return
-    its new record: {checked_on: today, state, items}. `printed` is what the
-    newsroom pages just read print (extract's), for the shelf door; a caller
-    that read no newsroom page leaves it None."""
+    its new record: {checked_on: today, state, items, read_on}. `printed` is
+    what the newsroom pages just read print (extract's), for the shelf door; a
+    caller that read no newsroom page leaves it None. `read_on` is the day a
+    newsroom page answered (extract's), None when none did. `dropped`, when
+    given, is filled with the stored items the shelf door took out."""
     cur = store.get(cid) or {"items": []}
     have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
     for x in found:
@@ -1363,12 +1424,50 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
     # stored before a rule existed is held to it the next time its newsroom is
     # read. An item this refuses leaves the store; if its page still lists it,
     # the next sweep reads it again from nothing.
-    shelf, _off = shelf_door(list(have.values()), printed)
+    shelf, off = shelf_door(list(have.values()), printed)
+    if dropped is not None:
+        dropped += [x for x in off if x.get("first_seen") != today or x.get("date_source") == "reader"]
     items = sorted(shelf, key=lambda x: x["date"], reverse=True)[:KEEP]
     if state == "items" and not items:
         state = "none_found"          # read, and nothing on it stands
     store[cid] = {"checked_on": today, "state": state, "items": items}
+    # CHECKED_ON IS THE DAY WE ASKED; READ_ON IS THE LAST DAY THEIR SITE
+    # ANSWERED. checked_on is stamped whatever happened, so a newsroom that
+    # had refused for three months looked the same as one read this morning:
+    # on 2026-12-24, 73 companies in state "unread" still held 1,177 items,
+    # every one stamped that day or the day before, and each page printed
+    # "read <that day>". read_on moves only on a fetch that read a newsroom
+    # page and is otherwise carried forward; a record from before this field
+    # has none until its site next answers. What to DO about old items on a
+    # silent site is the owner's question; this only stops claiming the read.
+    last = max([d for d in (cur.get("read_on"), min(read_on, today) if read_on else None) if d],
+               default=None)
+    if last:
+        store[cid]["read_on"] = last
     return store[cid]
+
+
+# A STORED ITEM THE SHELF TOOK OUT FOR ITS DATE OR ITS HEADLINE IS READ AGAIN
+# FROM ITS ARTICLE. On GitHub an article is fetched only on a run whose index
+# page changed (fetch_profiles.revisit_news compares the page's sha with the
+# committed one), so an item taken out would wait for its company's next post
+# before anything read its own page - and the item's own page is where its
+# date and its headline are. Forgetting the sha makes the next sweep find the
+# index "changed" and follow its articles (NEWS_ITEMS at most, once). Rules 5
+# and 7 only: a repeated headline (rule 8) is not cured by reading it again.
+REREAD_RULES = ("5.", "7.")
+
+
+def ask_again(idx: dict, cids: list) -> int:
+    """Forget the stored sha of each named company's newsroom pages in the
+    committed index `idx` (in place). Returns how many pages were touched."""
+    n = 0
+    for cid in cids:
+        for pg in (idx.get(cid) or {}).get("news") or []:
+            if not pg.get("from_index") and pg.get("sha"):
+                del pg["sha"]
+                n += 1
+    return n
 
 
 def write_store(store: dict) -> None:

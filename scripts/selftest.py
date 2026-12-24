@@ -22442,13 +22442,15 @@ def _ns_sweep(records: dict, store: dict | None = None, index: dict | None = Non
         (tmp / "news.json").write_text(json.dumps(store))
     cos = [{"id": cid, "name": cid.replace("-", " ").title(), "website": _ns_site(cid)}
            for cid in records]
-    keep = (news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv)
+    keep = (news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv, fp.save_index)
     news.STORE, news.ROOT = tmp / "news.json", tmp
     admin.read_companies = lambda: [dict(c) for c in cos]
     fp.index = lambda: (index if index is not None
                         else {cid: {"news": [{"url": f"{_ns_site(cid)}/news"}]} for cid in records})
     fp.load = lambda cid: records.get(cid)
-    st = {"tmp": tmp, "leaked": False}
+    st = {"tmp": tmp, "leaked": False, "saved_index": None}
+    # news.py writes the committed index when it asks for an article re-read
+    fp.save_index = lambda idx: st.__setitem__("saved_index", json.loads(json.dumps(idx)))
 
     def run(*argv):
         sys.argv = ["news.py", *argv]
@@ -22461,7 +22463,7 @@ def _ns_sweep(records: dict, store: dict | None = None, index: dict | None = Non
     try:
         yield st
     finally:
-        news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv = keep
+        news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv, fp.save_index = keep
         shutil.rmtree(tmp, ignore_errors=True)
         if _data_fingerprint() != before:
             print("FAIL: a news sweep check changed the real data/")
@@ -22586,6 +22588,12 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
         ("its own node among the blog's", dict(ld={"@graph": [blog, mine]}), (d_own, "json-ld")),
         ("its own node, matched by headline", dict(ld=[elsewhere, by_title]), (d_own, "json-ld")),
         ("only a node that names another page", dict(ld=elsewhere), (None, None)),
+        ("two nodes that are both this page and disagree (SEPCO)",
+         dict(ld=[{**mine, "datePublished": d_other}, mine]), (None, None)),
+        ("two nodes that are both this page, a time zone apart",
+         dict(ld=[mine, {**mine, "datePublished": (dt.date.fromisoformat(d_own)
+                                                   + dt.timedelta(days=1)).isoformat()}]),
+         (d_own, "json-ld")),
         ("two unmatched nodes that disagree",
          dict(ld=[{"datePublished": d_own}, {"datePublished": d_other}]), (None, None)),
         ("one unmatched node", dict(ld={"datePublished": d_own}), (d_own, "json-ld")),
@@ -22798,8 +22806,9 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
     - news.check_news_item refuses a reading-time chip left in a headline, a
       call to sign up or subscribe, and the placeholder sentence, and keeps the
       stories that merely contain those words;
-    - news.shelf_door lets one headline stand once per company (the newest, the
-      lowest address on a tie) and takes stored furniture out."""
+    - news.shelf_door lets one headline stand once per company (the newest,
+      then the shortest address, then the lowest) and takes stored furniture
+      out."""
     import news
     errors = 0
     cid = "ns-head"
@@ -22880,13 +22889,15 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
         return {"url": f"{_ns_site(cid)}/{slug}", "headline": head, "date": date, "date_source": "index-text",
                 "first_seen": d_old, "kind": "press", "kind_rule": None, **kw}
     # one headline, one item
-    twice = [item("post/county-picks-us", real[1]), item("blog/county-picks-us", real[1]),
+    twice = [item("au/blog/county-picks-us", real[1]), item("post/county-picks-us", real[1]),
+             item("blog/county-picks-us", real[1]),
              item("news/an-older-copy", real[1], d_old), item("news/another-story", real[0])]
     kept, off = news.shelf_door(twice)
     if [i["url"].split(".example/")[1] for i in kept] != ["blog/county-picks-us", "news/another-story"] \
-            or len(off) != 2 or not all(str(x["why"]).startswith("8.") for x in off):
-        errors += fail(f"news.shelf_door on one headline at three addresses kept "
-                       f"{[i['url'] for i in kept]}: the newest stands, the lowest address on a tie")
+            or len(off) != 3 or not all(str(x["why"]).startswith("8.") for x in off):
+        errors += fail(f"news.shelf_door on one headline at four addresses kept "
+                       f"{[i['url'] for i in kept]}: the newest stands, then the shortest address, "
+                       f"then the lowest")
     store = {cid: {"checked_on": d_old, "state": "items",
                    "items": [item("news/an-older-copy", real[1], d_old),
                              item("news/sign-up", "Sign up on our mailing list", d_old)]}}
@@ -22894,6 +22905,109 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
     if [i["url"].split(".example/")[1] for i in got["items"]] != ["blog/county-picks-us"]:
         errors += fail(f"news.merge_items left a stored duplicate or stored furniture standing: "
                        f"{[i['url'] for i in got['items']]}")
+    return errors
+
+
+def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> int:
+    """THE SWEEP'S OWN ACCOUNT OF ITSELF (engines audit, 2026-12-24).
+
+    checked_on is stamped on every sweep whatever happened, so 73 companies
+    whose newsroom had stopped answering still showed 1,177 items "read
+    <today>"; the log never said what a sweep added or dropped; a run that
+    extracted nothing wrote the file and went green; and an item taken out for
+    its date waited for its company's next post before its own page was read.
+    Driven through news.main():
+
+    - read_on is the day a newsroom page answered: today's for a page read
+      today, the stored one where the only page is carried forward marked
+      `failed` (items still merged, checked_on still today), and none at all
+      for a record that never had one and did not answer;
+    - build_board.news_for_board hands the page read_on, checked_on for a
+      record from before the field unless its state is unread, and then None;
+    - the run prints how many companies it extracted and the items added and
+      dropped;
+    - a company whose stored items the shelf door takes out for their date has
+      its newsroom's sha forgotten in the committed index (so the next sweep
+      follows its articles), and no other company's index entry is touched;
+    - news.py --write with nothing to extract exits 1, and --id (the desk's
+      "check news now") does not."""
+    import build_board as bb
+    import news
+    errors = 0
+    today = dt.date.today().isoformat()
+    (d, said), (d_old, _), (d_c, _) = _ns_day(6), _ns_day(70), _ns_day(30)
+
+    def stored(cid: str, slug: str, head: str, src: str = "index-text", date: str = d_old) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/{slug}", "headline": head, "date": date,
+                "date_source": src, "first_seen": d_old, "kind": "press", "kind_rule": None}
+
+    def body(cid: str, rows: list, **page) -> dict:
+        return {"id": cid, "fetched_on": today, "news": [{**_ns_index(cid, rows), **page}]}
+    row = ("county-picks-us", "County Board Picks Acme For Its Dispatch Centre", said)
+    records = {
+        "ns-live": body("ns-live", [row]),
+        "ns-stale": body("ns-stale", [row], failed="HTTP 403 for https://ns-stale.example/news"),
+        "ns-gone": {"id": "ns-gone", "fetched_on": today,
+                    "news": [{"url": f"{_ns_site('ns-gone')}/news", "sha": "abc", "failed": "HTTP 429"}]},
+        "ns-cluster": body("ns-cluster", [row])}
+    store = {
+        "ns-stale": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                     "items": [stored("ns-stale", "an-older-story", "An Older Story About A County Road")]},
+        "ns-gone": {"checked_on": d_old, "state": "items",
+                    "items": [stored("ns-gone", "an-older-story", "An Older Story About A County Road")]},
+        "ns-cluster": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                       "items": [stored("ns-cluster", f"post-{i}", f"A Story About Town Number {i} And Its Permits",
+                                        "json-ld", d_c) for i in range(5)]}}
+    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
+                            {"url": f"{_ns_site(cid)}/news/an-article", "chars": 900, "sha": "def",
+                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in records}
+    with _ns_sweep(records, store, index) as st:
+        code, out = st["run"]("--write")
+        got = st["store"]()
+        want = {"ns-live": (today, "items", today), "ns-stale": (d_old, "items", today),
+                "ns-gone": (None, "unread", today), "ns-cluster": (today, "items", today)}
+        seen = {cid: ((got.get(cid) or {}).get("read_on"), (got.get(cid) or {}).get("state"),
+                      (got.get(cid) or {}).get("checked_on")) for cid in want}
+        if seen != want:
+            errors += fail(f"news.py --write recorded (read_on, state, checked_on) {seen}, expected {want}: "
+                           f"read_on moves only when a newsroom page answered")
+        if len((got.get("ns-stale") or {}).get("items") or []) != 2 or len((got.get("ns-gone") or {}).get("items") or []) != 1:
+            errors += fail("news.py --write: a newsroom that did not answer must keep its stored items")
+        if code != 0 or "this run: 4 companies extracted" not in out \
+                or "3 item(s) added, 5 dropped (5 by rule 7)" not in out:
+            errors += fail(f"news.py --write did not print what the sweep extracted, added and dropped "
+                           f"(exit {code}): {out[-400:]!r}")
+        saved = st["saved_index"] or {}
+        shas = {cid: [pg.get("sha") for pg in (saved.get(cid) or {}).get("news") or []] for cid in records}
+        if shas != {"ns-live": ["abc", "def"], "ns-stale": ["abc", "def"], "ns-gone": ["abc", "def"],
+                    "ns-cluster": [None, "def"]}:
+            errors += fail(f"news.py --write: the company that lost stored items to its date must have "
+                           f"its newsroom's sha forgotten in the index, and only it: {shas}")
+        cos = {cid: {"id": cid, "name": cid, "website": _ns_site(cid)} for cid in want}
+        legacy = {"checked_on": d_old, "state": "items", "items": got["ns-live"]["items"]}
+        for label, rec, expect in (("read today", got["ns-live"], today),
+                                   ("not re-read since", got["ns-stale"], d_old),
+                                   ("unread, never recorded as read", got["ns-gone"], None),
+                                   ("a record from before read_on", legacy, d_old),
+                                   ("an unread record from before read_on", {**legacy, "state": "unread"}, None)):
+            cid = "ns-live" if rec is legacy or rec.get("items") == legacy["items"] else \
+                next(k for k in want if got.get(k) is rec)
+            on = bb.news_for_board(cos[cid], {cid: rec})[2]
+            if on != expect:
+                errors += fail(f"build_board.news_for_board, {label}: the page would print 'read {on}', "
+                               f"expected {expect}")
+    errors += 1 if st.get("leaked") else 0
+    # nothing to extract
+    with _ns_sweep({}, {}, {}) as st:
+        code, out = st["run"]("--write")
+        if code != 1 or "extracted 0 companies" not in out:
+            errors += fail(f"news.py --write with no newsroom body to read exited {code}; a sweep that "
+                           f"extracted nothing must fail the job")
+        code, _ = st["run"]("--write", "--id", "ns-nobody")
+        if code != 0:
+            errors += fail(f"news.py --write --id (the desk's check-news-now) exited {code} for a company "
+                           f"with nothing to read")
+    errors += 1 if st.get("leaked") else 0
     return errors
 
 
@@ -129575,6 +129689,77 @@ def check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index() -> int:
     return errors
 
 
+def check_the_watch_sweep_keeps_why_a_newsroom_did_not_read() -> int:
+    """A FAILED RE-READ KEEPS ITS REASON AND WHAT WAS READ BEFORE (engines audit,
+    2026-12-24). revisit_news kept a page it could not re-read "as it was" and
+    threw the reason away; on GitHub "as it was" is the index's own entry (a
+    sha, no text), which index_entry wrote back as {"url", "unread": None} -
+    520 newsroom pages in the committed index had neither a sha nor a reason -
+    and the run printed "0 site(s) unread" while 126 companies were unread.
+
+    fetch_profiles --news --write over a fake web, no bodies (the CI state):
+    a 403, a 429, a 202, a 404, a dead host and a robots.txt refusal each keep
+    the page's sha and chars in the index with why it failed, the run prints
+    the failures by kind and how many companies had one, the newsroom that
+    answered carries no `failed`, and a page that answers on the next run
+    loses the mark - with the sha it had, so that answer is not taken for a
+    change and no article is fetched."""
+    import fetch_profiles as fp
+    import requests
+    errors = 0
+    kinds = {"ok": 200, "403": 403, "429": 429, "202": 202, "404": None, "dead": 200, "robots": 200}
+    site = {k: f"https://www.watch-{k}-fixture.com" for k in kinds}
+    cos = [_np_company(f"np-{k}", site[k]) for k in kinds]
+    page = _np_page(site["ok"], 3)
+    sha = hashlib.sha256(fp.text_of(page).encode("utf-8")).hexdigest()[:16]
+    index = {f"np-{k}": {"website": site[k], "about": [], "unread": None, "no_news_page": False,
+                         "news": [{"url": f"{site[k]}/news", "chars": 777,
+                                   "sha": sha if k == "ok" else "0123456789abcdef"}]} for k in kinds}
+    with _np_sandbox(cos, index) as st:
+        for k, status in kinds.items():
+            if status:
+                st["web"][f"{site[k]}/news"] = (status, _np_page(site[k], 3))
+        st["dead"]["www.watch-dead-fixture.com"] = requests.exceptions.ConnectionError("Connection reset by peer")
+        st["robots"][site["robots"]] = "User-agent: *\nDisallow: /\n"
+        out = st["run"]("--news", "--refetch", "--write", "--workers", "1")
+        now = st["index_now"]()
+        want = {"403": "HTTP 403", "429": "HTTP 429", "202": "HTTP 202", "404": "HTTP 404",
+                "dead": "network error", "robots": "robots.txt"}
+        for k, said in want.items():
+            pg = ((now.get(f"np-{k}") or {}).get("news") or [{}])[0]
+            if pg.get("sha") != "0123456789abcdef" or pg.get("chars") != 777 or said not in str(pg.get("failed")):
+                errors += fail(f"watch sweep, a newsroom that answered {k}: the index entry is {pg}; it "
+                               f"must keep the sha and chars it had and say why it failed ({said})")
+        ok = ((now.get("np-ok") or {}).get("news") or [{}])[0]
+        if "failed" in ok or ok.get("sha") != sha:
+            errors += fail(f"watch sweep: the newsroom that answered is recorded {ok}")
+        line = next((ln for ln in out.splitlines() if "news fetches that did not read" in ln), "")
+        if ": 6 (" not in line or any(f"1 {k} at 1 companies" not in line
+                                       for k in ("403", "429", "202", "404", "network", "robots")):
+            errors += fail(f"fetch_profiles --news did not print its failures by kind: {line!r} "
+                           f"(the run said {out[-300:]!r})")
+        # it answers again: the mark goes, and the unchanged page is not a change
+        st["web"][f"{site['403']}/news"] = (200, page.replace(site["ok"], site["403"]))
+        now["np-403"]["news"][0]["sha"] = hashlib.sha256(
+            fp.text_of(page.replace(site["ok"], site["403"])).encode("utf-8")).hexdigest()[:16]
+        (st["tmp"] / "index.json").write_text(json.dumps(now))
+        shutil.rmtree(st["tmp"] / "site_pages", ignore_errors=True)       # CI holds no bodies
+        st["asked"].clear()
+        st["run"]("--news", "--refetch", "--write", "--workers", "1", "--id", "np-403")
+        pg = ((st["index_now"]().get("np-403") or {}).get("news") or [{}])[0]
+        if "failed" in pg or not pg.get("sha"):
+            errors += fail(f"watch sweep: a newsroom that answers again still carries its failure: {pg}")
+        if any("/news/" in u for u in st["asked"]):
+            errors += fail(f"watch sweep: a newsroom that answered again unchanged had its articles "
+                           f"fetched: {[u for u in st['asked'] if '/news/' in u][:3]}")
+    errors += len(st["leaked"])
+    for said, kind in (("HTTP 503 for https://x", "5xx"), ("only 12 chars of text", "no text"),
+                       (fp.BUDGET_SPENT, "out of time"), ("something else", "other")):
+        if fp.fail_kind(said) != kind:
+            errors += fail(f"fetch_profiles.fail_kind({said!r}) = {fp.fail_kind(said)!r}, expected {kind!r}")
+    return errors
+
+
 def check_the_probe_checks_touch_no_network_and_no_data() -> int:
     """THE PROBE'S CHECKS ASK NOTHING OF THE WEB AND WRITE NOTHING REAL, and a
     look-only run writes nothing at all. ats._get, ats._one and robots.txt are
@@ -133109,6 +133294,7 @@ def main() -> int:
     errors += check_a_machine_date_five_items_share_is_refused()
     errors += check_a_stored_news_date_does_not_move()
     errors += check_news_headline_is_the_articles_own_and_furniture_is_refused()
+    errors += check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()
@@ -133128,6 +133314,7 @@ def main() -> int:
     errors += check_a_company_never_read_is_visited_before_it_is_probed()
     errors += check_a_company_probed_within_thirty_days_is_skipped()
     errors += check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index()
+    errors += check_the_watch_sweep_keeps_why_a_newsroom_did_not_read()
     errors += check_the_probe_checks_touch_no_network_and_no_data()
     errors += check_the_probe_takes_a_redirect_only_to_a_newsroom()
     errors += check_a_probed_newsroom_survives_a_refetch_and_a_write_up()
