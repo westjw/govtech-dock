@@ -2616,6 +2616,14 @@ rulings on those counts:
   will not read) is ignored: the gate compares against the old week and refuses, the safe
   side. It answers one change; a later rescope writes a new record.
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
+  A FAILED READ UNDER A STORED ROLE COUNTS ON THE UNREAD LEG (2026-12-24). build_board clears
+  `unreadable` where a stored role stands in, so on 2026-12-22 Gainwell's failed read (323
+  postings -> 1 stored role shown, 230 under its best of the week, limit 165) passed as
+  "within limits". The crawl keeps the wire error as `read_failed` on that organization (a
+  key only where there is one, a CRAWL_FIELD a redraw carries, dropped from the public copy)
+  and `sanity_check` counts `unreadable or read_failed`. Not `roles_from_storage` alone: a
+  board that answered empty with a role on file did not fail.
+  `check_the_gate_sees_a_failed_read_under_a_stored_role`.
   THE RECORD IS ANCHORED TO THE SCOPE, NOT ONLY THE DATE (2026-12-08): it carries `scope`
   (`roles.BOARD_SCOPE`), the crawl writes the same name into every snapshot, and only a
   snapshot after `on` with the record's scope counts, so an old-code nightly dated after

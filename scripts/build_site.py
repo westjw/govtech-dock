@@ -379,10 +379,14 @@ DROP_ORG = {"vendor_type", "govtech"}
 # shares_board_with SHIPS, since 2026-10-09: Market intel counts boards, not
 # the six companies filed under another company's board (443 "boards we
 # read" beside 437). A short string on six companies.
+# read_failed is DROPPED, since 2026-12-24: the wire error of a read that failed
+# under stored roles (an endpoint and a status, like the raw `unreadable` cut
+# down below). The gate reads it off data/board.json; the page says "not
+# confirmed on this run" from roles_from_storage and never reads this.
 DROP_ORG_DEAD = {
     "board_owner_unverified",
     "board_owner", "quota_postings", "open_postings",
-    "sled_only", "linkedin", "ats_note",
+    "sled_only", "linkedin", "ats_note", "read_failed",
 }
 # waited_since is DROPPED, since 2026-12-08: the night a let-in role first waited,
 # which momentum reads off data/board.json for rule 7; the page never does.
@@ -639,8 +643,18 @@ def sanity_check(board: dict) -> list[str]:
     # "fell to zero AND the board would not read". A company that genuinely
     # emptied its board returns an empty list; a broken fetch returns nothing
     # at all, and the difference is recorded.
+    #
+    # ...OR FAILED TO READ AND SHOWED A STORED ROLE INSTEAD (2026-12-24). A
+    # company with one role on file is never marked unreadable (build_board
+    # clears the mark so the page shows the role), so this leg did not see it:
+    # on 2026-12-22 Gainwell's read failed, one stored role stood in for 323
+    # postings, 230 under its best of the week went missing against a limit of
+    # 165 (5% of 3,293), and the gate printed "within limits". `read_failed`
+    # is the wire error build_board keeps for exactly that case. Not
+    # roles_from_storage alone: a board that answers empty every night with a
+    # role on file did not fail (the loss is best-of-week minus now either way).
     unreadable_ids = {o["id"] for o in board.get("organizations", [])
-                      if o.get("unreadable")}
+                      if o.get("unreadable") or o.get("read_failed")}
     if unreadable_ids and prev_n:
         # The BEST count each company has shown in the last week, not an
         # average - the same reason previous_snapshot() takes the best rather

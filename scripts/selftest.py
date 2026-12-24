@@ -69511,6 +69511,105 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
 
 
 
+def check_the_gate_sees_a_failed_read_under_a_stored_role() -> int:
+    """A read that fails at a company with one role on file is still a board that
+    would not read, and the publish gate must count what went with it.
+
+    On 2026-12-22 Gainwell's read failed, one stored role was shown in place of 323
+    postings (322 ids gone), and the gate printed "sanity gate: 2995 postings against
+    3293 on 2026-12-20, within limits": build_board clears `unreadable` where a stored
+    role stands in, and the gate's lost-to-unread-boards leg counted marked boards only.
+    230 postings under the company's best of the week were gone against a limit of 165
+    (5% of 3,293). About a tenth of the board was published missing with nothing marked.
+
+    build_board now keeps the wire error of such a read as `read_failed` and the leg
+    counts it. Both directions: a company that shows stored roles because its board
+    ANSWERED empty did not fail, and one failed read under the line is not a cliff.
+    """
+    import build_board as bb
+    import build_site
+    import shutil
+    import tempfile
+    errors = 0
+    # the builder: only a read that failed AND was covered by a stored role
+    if bb.read_failed("HTTP 503 for https://jobs.invalid/api", True) != "HTTP 503 for https://jobs.invalid/api":
+        errors += fail("build_board.read_failed drops the wire error of a read that failed "
+                       "under a stored role, so the site gate cannot see it")
+    if bb.read_failed(None, True) is not None or bb.read_failed("HTTP 503", False) is not None:
+        errors += fail("build_board.read_failed marks a board that answered (empty, with a role "
+                       "on file) or one already marked unreadable: only a failed read a stored "
+                       "role covers is this mark")
+    if "read_failed" not in bb.CRAWL_FIELDS:
+        errors += fail("read_failed is not one of build_board.CRAWL_FIELDS, so the role review's "
+                       "redraw drops the mark hours after the crawl wrote it and the next gate "
+                       "run (digest.yml) reads a board with no failed read on it")
+    c = {"id": "zz-stored", "name": "Stored Role Co", "website": "https://stored.invalid",
+         "sector": "General Gov", "category": "HR & Workforce"}
+    crawl = dict(bb.NO_CRAWL, roles_from_storage=True, read_failed="HTTP 503 for https://jobs.invalid/api")
+    o = bb.org_record(c, [c], bb.run_context([c], None), crawl)
+    if o.get("read_failed") != crawl["read_failed"] or o.get("unreadable"):
+        errors += fail(f"org_record does not carry read_failed beside roles_from_storage "
+                       f"(read_failed {o.get('read_failed')!r}, unreadable {o.get('unreadable')!r})")
+    if "read_failed" in bb.org_record(c, [c], bb.run_context([c], None), dict(bb.NO_CRAWL)):
+        errors += fail("org_record writes a read_failed key on a company whose read did not fail: "
+                       "a key only where there is one, or every organization grows a null")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if '"read_failed": read_failed(fetch_err, from_storage)' not in src:
+        errors += fail("build_board.main() no longer hands org_record the wire answer "
+                       "(fetch_err, taken before the stored-role promotion clears err) as read_failed")
+    pub = build_site.sanitize({"organizations": [dict(o)], "postings": []})[0]
+    if "read_failed" in pub["organizations"][0]:
+        errors += fail("the public board carries read_failed: it names the endpoint we asked, "
+                       "which sanitize() strips from `unreadable` for the same reason")
+
+    # the gate, on a week of its own: 3,000 postings a night, 300 of them one company's
+    real = build_site.ROOT
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    (tmp / "data" / "history").mkdir(parents=True)
+    build_site.ROOT = tmp
+    try:
+        ids = [f"zz-big::role {i}::{i:08x}" for i in range(300)] + \
+              [f"zz-co{i % 90}::role {i}::{i:08x}" for i in range(2700)]
+        day = dt.date.today()
+        for back in range(8, 0, -1):
+            d = (day - dt.timedelta(days=back)).isoformat()
+            (tmp / "data" / "history" / f"{d}.json").write_text(json.dumps(
+                {"date": d, "ids": ids, "hiring": 91}))
+        # tonight's own snapshot: the gate compares against the nights before it
+        (tmp / "data" / "history" / f"{day.isoformat()}.json").write_text(json.dumps(
+            {"date": day.isoformat(), "ids": ids[299:], "hiring": 91}))
+        rest = [{"company_id": f"zz-co{i % 90}"} for i in range(2700)]
+        others = [{"id": f"zz-co{i}", "open_roles": 30} for i in range(90)]
+
+        def board(big: dict, shown: int = 1) -> dict:
+            return {"postings": [{"company_id": "zz-big"}] * shown + rest,
+                    "organizations": [dict({"id": "zz-big", "open_roles": shown}, **big)] + others}
+
+        said = build_site.sanity_check(board({"roles_from_storage": True,
+                                              "read_failed": "HTTP 503 for https://jobs.invalid/api"}))
+        if not any("would not read" in s for s in said):
+            errors += fail(f"the publish gate does not see a failed read at a company that shows a "
+                           f"stored role: 300 postings became 1, a tenth of a 3,000-posting board, "
+                           f"and it said {said or 'nothing'}. Gainwell lost 322 that way on "
+                           f"2026-12-22 and the gate printed 'within limits'")
+        said = build_site.sanity_check(board({"unreadable": "HTTP 503"}, shown=0))
+        if not any("would not read" in s for s in said):
+            errors += fail(f"the publish gate no longer counts a board marked unreadable: {said}")
+        # a board that ANSWERED and emptied, with a role on file, did not fail to read
+        said = build_site.sanity_check(board({"roles_from_storage": True}))
+        if any("would not read" in s for s in said):
+            errors += fail(f"the publish gate calls a board that answered an unread one: a company "
+                           f"that closed its roles, with one still on file, refused the night: {said}")
+        # and one failed read under the line is not a cliff
+        said = build_site.sanity_check(board({"roles_from_storage": True, "read_failed": "HTTP 503"},
+                                             shown=200))
+        if any("would not read" in s for s in said):
+            errors += fail(f"the publish gate refuses a night for 100 postings of 3,000 lost to one "
+                           f"failed read (the line is {build_site.MAX_UNREADABLE_LOSS:.0%}): {said}")
+    finally:
+        build_site.ROOT = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
 def check_a_transport_failure_gets_a_second_chance() -> int:
     """A socket that dropped is not a company with no jobs.
 
@@ -131909,6 +132008,7 @@ def main() -> int:
     errors += check_the_owner_can_argue_with_the_logic()
     errors += check_an_unread_board_is_not_a_zero()
     errors += check_the_gate_sees_an_unreadable_cliff()
+    errors += check_the_gate_sees_a_failed_read_under_a_stored_role()
     errors += check_a_transport_failure_gets_a_second_chance()
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()

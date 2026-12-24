@@ -1701,13 +1701,22 @@ def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None 
 # carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
-                "page_read", "on_giants_board")
+                "page_read", "on_giants_board", "read_failed")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
 # Every reader of `enumerable` tests `is not False`, so None reads as "no
 # claim either way", which is the truth.
 NO_CRAWL = dict.fromkeys(CRAWL_FIELDS)
+
+
+def read_failed(fetch_err, from_storage: bool) -> str | None:
+    """The wire error of a read that failed at a company shown with stored
+    roles, or None. Only there: everywhere else a failed read is already on
+    the record as `unreadable` (or, for a careers page, as enumerable False).
+    A board that ANSWERED with an empty list and has a role on file is not a
+    failed read (seven companies show stored roles every night that way)."""
+    return str(fetch_err)[:60] if (from_storage and fetch_err) else None
 
 
 def load_manual() -> dict | None:
@@ -2036,6 +2045,17 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # filter dropped them. A key only where there is one.
     if crawl.get("on_giants_board"):
         o["on_giants_board"] = crawl["on_giants_board"]
+    # WHAT THE BOARD ANSWERED WHEN ITS READ FAILED UNDER STORED ROLES
+    # (read_failed()). `unreadable` is cleared where a stored role is shown, so
+    # until 2026-12-24 a read that failed at a company with one role on file
+    # left no mark at all: on 2026-12-22 Gainwell went from 323 postings to 101
+    # (322 ids gone, one stored role promoted) and the site gate said "within
+    # limits", because its lost-to-unread-boards leg counts marked boards only.
+    # The wire error is kept for that leg (build_site.sanity_check) and the
+    # desk, never on the public copy (build_site.DROP_ORG_DEAD). A key only
+    # where there is one.
+    if crawl.get("read_failed"):
+        o["read_failed"] = crawl["read_failed"]
     # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
     # company stays out of the school groups. Its quote and link ride along so
     # the page can say where it comes from. A key only where there is one.
@@ -3995,6 +4015,7 @@ def main() -> int:
         orgs.append(org_record(c, companies, ctx, {
             "unreadable": err,
             "roles_from_storage": from_storage or None,
+            "read_failed": read_failed(fetch_err, from_storage),
             "enumerable": enumerable,
             "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
