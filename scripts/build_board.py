@@ -2091,6 +2091,22 @@ def no_read_why(note: dict, profiles, home: set) -> "str | None":
 NO_READ = ("b2b", "marker", "abroad", "unknown")
 
 
+def waiting_for(cid, profiles) -> "str | None":
+    """WHY A COMPANY'S READABLE WAITING ROLES WAIT, by case, for the site's sentence
+    (`waiting_for`, build_site.scope_note; review of 2026-12-08): "giant" at a listed giant
+    (its sellers are read before they are listed, roles.SLED_GIANTS), "marker" at a company
+    profiled government-first (only a seller whose title carries one of its own profile's
+    private or federal markers waits there and is read; roles.hold_for), else None: who buys
+    from it is not known yet, or it sells to businesses as well. On a profile file that will
+    not read (`profiles` None) only a giant is told apart."""
+    if roles.sled_giant(cid):
+        return "giant"
+    prof = profiles.get(cid) if isinstance(profiles, dict) else None
+    if isinstance(prof, dict) and prof.get("buyers") in roles.STAFF_SHOW_BUYERS:
+        return "marker"
+    return None
+
+
 def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=None,
                  scope: dict | None = None, let_in: list = ()) -> None:
     """`unread_waiting` on a company with roles WAITING TO BE READ (HOLD UNTIL READ, every
@@ -2105,6 +2121,8 @@ def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=No
     (no_read_why: "b2b", "marker", "abroad", "unknown"; `profiles` is
     data/scope_profiles.json), so the site must not promise one (build_site.scope_note).
     A key only where there is one, as unread_waiting; the rest wait for a read.
+    `waiting_for` (waiting_for: "giant" or "marker"), where roles wait, says why the ones a
+    read reaches wait, so the site words them by case (2026-12-24).
 
     And `phase`, THE COMPANY'S WHOLE HIRING (hiring_phase, 2026-12-08): the openings shown
     (`postings`), the ones waiting, and the ones LET IN that no crawl has drawn yet
@@ -2146,8 +2164,11 @@ def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=No
         o.pop("unread_waiting", None)
         o.pop("unlisted", None)
         o.pop("phase_unlisted", None)
+        o.pop("waiting_for", None)
         if n.get(cid):
             o["unread_waiting"] = n[cid]
+            if waiting_for(cid, profiles):
+                o["waiting_for"] = waiting_for(cid, profiles)
         if unlisted.get(cid):
             o["unlisted"] = {k: unlisted[cid][k] for k in NO_READ if unlisted[cid][k]}
         # what the board dropped and kept no note of, at most (see above)

@@ -73323,7 +73323,7 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
     if shutil.which("node"):
         # the page's own scopeNote with what it calls (waitingSplit and NOT_LISTED, since the
         # waiting sentence was worded by case on 2026-12-08), run in node
-        got = _js_run_functions(["NOT_LISTED", "waitingSplit", "scopeNote"],
+        got = _js_run_functions(["NOT_LISTED", "waitingSplit", "waitingBecause", "scopeNote"],
                                 {str(i): o for i, o in enumerate(cards)}, "scopeNote")
         js = [got.get(str(i)) for i in range(len(cards))] if isinstance(got, dict) else got
         py = [bs.scope_note(o) for o in cards]
@@ -102778,6 +102778,15 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
                        f"outside the US, and any role at a company nobody has worked out with a "
                        f"waiting role not placed outside the US, wait to be read; every other "
                        f"waiting role is not listed, by why; a count gone is removed")
+    # WHY THE READABLE ONES WAIT, by case (review of 2026-12-08): a listed giant's sellers are
+    # read before they are listed, a government-first company's wait on its own markers, and
+    # anywhere else who buys is not known yet; a company with nothing waiting carries no key
+    wf = {o["id"]: o.get("waiting_for") for o in orgs if o.get("waiting_for")}
+    if wf != {"axon": "giant", "zz-gov": "marker"}:
+        errors += fail(f"waiting_for is {wf}: it should be 'giant' at a listed giant and 'marker' at a "
+                       f"government-first company with roles waiting, and absent everywhere else")
+    if bb.waiting_for("axon", None) != "giant" or bb.waiting_for("zz-gov", None) is not None:
+        errors += fail("with no profiles to read a giant is not told apart, or a company is called government-first")
     if tuple(bs.NOT_LISTED) != bb.NO_READ:
         errors += fail(f"build_site.NOT_LISTED words {tuple(bs.NOT_LISTED)}, but no_read_why gives "
                        f"{bb.NO_READ}: a reason with no words is said as a read to come")
@@ -102798,6 +102807,21 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
                  []),
         "read": ({"offtopic_dropped": 5, "unread_waiting": 5},
                  ["5 of their roles wait to be read", "that wait or that"], ["not listed"]),
+        # by case (review of 2026-12-08): we know who buys from a giant or a government-first
+        # company, so "we do not yet know who buys from them" would be false there
+        "giant": ({"offtopic_dropped": 4, "unread_waiting": 3, "unlisted": {"abroad": 1}, "waiting_for": "giant"},
+                  ["2 of their roles wait to be read: they are one of the large companies whose "
+                   "sales roles are read before they are listed, so a role shows here once it has been read."],
+                  ["we do not yet know who buys", "or they sell to businesses"]),
+        "govmarker": ({"offtopic_dropped": 2, "unread_waiting": 2, "unlisted": {"marker": 1},
+                       "waiting_for": "marker"},
+                      ["1 of their roles waits to be read: its title names one of their private or "
+                       "federal lines, so a role shows here once it has been read.",
+                       "1 other role is not listed: its title names work outside"],
+                      ["we do not yet know who buys", "or they sell to businesses"]),
+        "govmarkers": ({"offtopic_dropped": 3, "unread_waiting": 3, "waiting_for": "marker"},
+                       ["3 of their roles wait to be read: their titles name one of their private "
+                        "or federal lines"], ["we do not yet know who buys"]),
         "one": ({"offtopic_dropped": 2, "unread_waiting": 1, "unlisted": {"b2b": 1}},
                 ["1 of their roles is not listed"], ["to be read"]),
         "marker": ({"offtopic_dropped": 1, "unread_waiting": 1, "unlisted": {"marker": 1}},
@@ -102865,7 +102889,7 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
     if bad:
         errors += fail(f"{len(bad)} company card corners promise a read none gets, e.g. {bad[:3]}")
     # emptyJobs' "because ...", for each case: the page's own waitingWhy, run in node
-    why_js = _js_run_functions(["NOT_LISTED", "waitingSplit", "NOT_LISTED_BECAUSE", "waitingWhy"],
+    why_js = _js_run_functions(["NOT_LISTED", "waitingSplit", "NOT_LISTED_BECAUSE", "waitingBecause", "waitingWhy"],
                                {k: f for k, (f, _m, _n) in cases.items()}, "waitingWhy")
     want_why = {
         "b2b": "they also sell to businesses and this board lists only their roles tied to state and "
@@ -102877,6 +102901,10 @@ def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
         "unknown": "we could not work out who buys from them, so 3 of their roles are not listed",
         "read": "5 of their roles wait to be read: we do not yet know who buys from them, or they sell "
                 "to businesses as well",
+        "giant": "2 of their roles wait to be read: they are one of the large companies whose sales roles "
+                 "are read before they are listed; and 1 other role is placed outside the US, where we do "
+                 "not read a role to see whether it is tied to state and local government, so it is not listed",
+        "govmarkers": "3 of their roles wait to be read: their titles name one of their private or federal lines",
     }
     if not isinstance(why_js, dict):
         errors += fail(f"waitingWhy would not run: {why_js}")

@@ -3000,6 +3000,14 @@ function waitingSplit(o){
   }
   return [left,rest];
 }
+/* Why the roles a nightly read reaches wait, by case (review of 2026-12-08),
+   from waiting_for (build_board.waiting_for); build_site.waiting_because is
+   the same words. */
+function waitingBecause(o,wait){
+  if(o.waiting_for==="giant")return "they are one of the large companies whose sales roles are read before they are listed";
+  if(o.waiting_for==="marker")return (wait===1?"its title names":"their titles name")+" one of their private or federal lines";
+  return "we do not yet know who buys from them, or they sell to businesses as well";
+}
 function scopeNote(o){
   // by case (2026-12-08): a role no nightly read reaches (unlisted) is said
   // to be not listed, and why, and promised no read
@@ -3016,7 +3024,7 @@ function scopeNote(o){
   if(fed)bits.push(`${fed} federal posting${fed===1?"":"s"}, which belong${fed===1?"s":""} on a federal board`);
   return (bits.length?"Of what their board lists, this board leaves out "+bits.join(" and ")+".":"")
     +giants.map(([name,n],i)=>`${bits.length||i?" ":""}Their board lists ${n} posting${n===1?"":"s"} from ${name}'s own job board, which we read under ${name}.`).join("")
-    +(wait?` ${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"")
+    +(wait?` ${wait} of their roles wait${wait===1?"s":""} to be read: ${waitingBecause(o,wait)}, so a role shows here once it has been read.`:"")
     +rest.map(([why,k],i)=>` ${k} ${i||wait?"other role"+(k===1?"":"s"):"of their roles"} ${k===1?"is":"are"} not listed: ${NOT_LISTED[why][k===1?0:1]}.`).join("");
 }
 /* Why a company shows no roles when its roles wait or are not listed, for
@@ -3030,7 +3038,7 @@ const NOT_LISTED_BECAUSE={
   unknown:(n,who,one)=>`we could not work out who buys from them, so ${n} ${who} ${one?"is":"are"} not listed`};
 function waitingWhy(o){
   const [wait,rest]=waitingSplit(o);
-  const parts=wait?[`${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well`]:[];
+  const parts=wait?[`${wait} of their roles wait${wait===1?"s":""} to be read: ${waitingBecause(o,wait)}`]:[];
   rest.forEach(([why,k])=>parts.push(NOT_LISTED_BECAUSE[why](k,parts.length?"other role"+(k===1?"":"s"):"of their roles",k===1)));
   return parts.length>1?parts.slice(0,-1).join("; ")+"; and "+parts[parts.length-1]:(parts[0]||"");
 }

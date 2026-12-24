@@ -1513,6 +1513,21 @@ def waiting_split(o: dict) -> tuple:
     return left, rest
 
 
+def waiting_because(o: dict, wait: int) -> str:
+    """Why the roles a nightly read reaches wait, BY CASE (review of 2026-12-08), from the
+    org's `waiting_for` (build_board.waiting_for): a listed giant's sellers are read before
+    they are listed; at a company profiled government-first only a title naming one of its
+    own private or federal lines waits; anywhere else who buys is not known yet, or the
+    company sells to businesses as well. index.html's waitingBecause() is the same words."""
+    why = o.get("waiting_for")
+    if why == "giant":
+        return "they are one of the large companies whose sales roles are read before they are listed"
+    if why == "marker":
+        return (("its title names" if wait == 1 else "their titles name")
+                + " one of their private or federal lines")
+    return "we do not yet know who buys from them, or they sell to businesses as well"
+
+
 def scope_note(o: dict) -> str:
     """Why a board we read shows fewer roles than it lists, or "". The board
     is not empty; this board leaves some of it out, and says how many and why.
@@ -1552,9 +1567,8 @@ def scope_note(o: dict) -> str:
         out += ((" " if out else "") + f"Their board lists {n} posting{'' if n == 1 else 's'} "
                 f"from {name}'s own job board, which we read under {name}.")
     if wait:
-        out += (f" {wait} of their roles wait{'s' if wait == 1 else ''} to be read: we do "
-                f"not yet know who buys from them, or they sell to businesses as well, so a "
-                f"role shows here once it has been read.")
+        out += (f" {wait} of their roles wait{'s' if wait == 1 else ''} to be read: "
+                f"{waiting_because(o, wait)}, so a role shows here once it has been read.")
     for i, (why, k) in enumerate(rest):
         who = ("other role" + ("" if k == 1 else "s")) if (i or wait) else "of their roles"
         out += f" {k} {who} {'is' if k == 1 else 'are'} not listed: {NOT_LISTED[why][k != 1]}."

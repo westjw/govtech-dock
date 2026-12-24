@@ -2505,7 +2505,13 @@ rulings on those counts:
   outside the US; a seller placed outside the US; any role at an unprofiled company whose
   every waiting role is), and those are "not listed", with why (scope_note, scopeNote,
   waitingWhy, the card's "N not listed"). A non-seller at a MIXED company in the US or
-  unplaced waits to be read since 2026-12-11 (the next note but one).
+  unplaced waits to be read since 2026-12-11 (the next note but one). The ones a read
+  reaches are worded BY CASE since 2026-12-24 (`waiting_for` on the organization,
+  `build_board.waiting_for`, set by `mark_waiting`; `build_site.waiting_because` and the
+  app's `waitingBecause`): at a listed giant "one of the large companies whose sales roles
+  are read before they are listed", at a government-first company (only a title carrying
+  its own marker waits there) "a title naming one of their private or federal lines", and
+  "we do not yet know who buys from them, or they sell to businesses as well" elsewhere.
   `check_a_waiting_role_is_promised_only_the_read_it_gets`.
   On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
