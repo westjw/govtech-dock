@@ -950,5 +950,123 @@
     "resolved_on": "2026-12-23",
     "resolved_by": "agent:news-host-2026-12-23",
     "resolved_why": "Hand read of the future-events table 2026-12-23 (date, event, location order): October 4 - 6, 2027, Annual Conference & Exhibition, New Orleans, LA. Landed through apply_conference_reads (read file data/conference_intake/reads/ACI_NA_2027_dates_2026-12-23.json); the unattended rules refuse a same-edition correction, so it went as a hand read."
+  },
+  {
+    "id": "co-jd-ads-stay-in-git-history",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "one",
+    "status": "open",
+    "subject": "A committed job ad stays in the public git history after the job closes",
+    "says": "By the ruling of 2026-12-24 (\"Show it, text in the public repo\") each job's ad is committed under data/jd/. The nightly build deletes an ad from the files the night its posting leaves the board, and the site stops serving it, but every committed version stays readable in the repository's history. E-mail addresses and phone-shaped numbers are taken out before anything is stored; the rest of the employer's wording is public for good. This is a fact to know, not a defect.",
+    "next": "Nothing to do unless an employer asks for an ad to come down. Then: the site copy goes the next night on its own (or at once: delete the entry and run quick_rebuild.py --write); the history copy needs a history rewrite of that one file and a forced push, which only the owner should do. The copyright/takedown page is built and still switched off (12-23 review, item 19): switching it on gives an employer somewhere to ask.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/jd_store.py"
+    ]
+  },
+  {
+    "id": "co-jd-google-for-jobs-markup",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "one",
+    "status": "open",
+    "subject": "Owner question: turn the Google for Jobs markup back on now that ads are kept?",
+    "says": "Role pages stopped sending JobPosting markup on 2026-10-08 because the repo no longer held descriptions, which that markup requires (functions/_middleware.js, JOB_MARKUP = false). The ads are kept again from 2026-12-24, so the switch could go back on. It was left off: it puts each employer's ad into Google's job search under this site's address, which is a publishing decision, and the site is still behind its sign-in gate.",
+    "next": "Owner: yes or no. On yes, an agent sets JOB_MARKUP true, feeds the description from data/jd/ (redacted text only), checks the markup against Google's required fields on three roles, and leaves it off for any role with no ad on file.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/jd_store.py"
+    ]
+  },
+  {
+    "id": "co-jd-paylocity-link-switch",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "pile",
+    "count": 151,
+    "status": "open",
+    "subject": "Owner question: 151 Paylocity roles link to the company's whole job list, and none has its ad read",
+    "says": "Paylocity's list answer no longer gives a description or a link per job (measured 2026-12-24: keys JobId, JobTitle and so on, Description empty, no JobUrl), so all 151 Paylocity roles on the board carry the board's address (28 addresses in all) and none has an ad on file. Each job does have its own page, /Recruiting/Jobs/Details/<JobId>. Pointing each role at that page would fix the link and give the ad reader a page to ask, but a posting's id is hashed from its address and place, so every Paylocity role's id would change once: saved roles and shared links to those 151 would break that one time. The page has no data block; the ad would be cut out of its markup.",
+    "next": "Owner: switch the links (ids change once) or leave them. On yes, an agent changes fetch_paylocity to give each row its Details address, writes the page reader, proves it on three companies and files the id change in the release notes.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/ats.py",
+      "scripts/read_descriptions.py"
+    ]
+  },
+  {
+    "id": "co-jd-workday-ads-from-the-mac",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "pile",
+    "count": 330,
+    "status": "open",
+    "subject": "Owner question: read Workday ads from your Mac (about 230 shown roles plus about 100 held)",
+    "says": "No Workday role has its ad read. GitHub's runners are refused by Workday, so the nightly takes Workday from the snapshot your Mac commits (data/workday_snapshot.json: 61 boards, 4,781 rows on 2026-12-24, every row without a description), and the Mac job reads lists only. The nightly ad read skips Workday for that reason. The board showed 174 to 241 Workday roles on the nights Workday was read (12-16 to 12-22), so the ask is about 230 posting pages once, plus about 100 held US seller roles the role review judges on title alone, then only new postings nightly; not 4,781.",
+    "next": "Owner: yes or no to the Mac job reading one page per shown Workday role, slowly. The risk is that Workday starts refusing the Mac's address for lists too. On yes, an agent extends scripts/workday_snapshot.py to file those ads through jd_store, capped per board and per night, stopping at the first 429.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/workday_snapshot.py",
+      "data/workday_snapshot.json",
+      "scripts/read_descriptions.py"
+    ]
+  },
+  {
+    "id": "co-jd-trinet-hire-content-signal",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "pile",
+    "count": 12,
+    "status": "open",
+    "subject": "Owner question: may we read TriNet Hire posting pages? (12 roles, waiting since 2026-11-24)",
+    "says": "TriNet Hire's robots.txt allows crawling and carries content signals: search=yes, ai-train=no, ai-input not set. The reader has asked the list only since 2026-11-24, with the question left in a code comment (scripts/ats.py, the TriNet Hire reader) where nobody would see it. 12 roles on the board are unread for it. Reading an ad to show it and link to it is closer to search than to training, but that is your call, not the code's.",
+    "next": "Owner: yes (read the posting pages and show the ad), or no (leave the 12 as 'we have not been able to read this ad' with the link). On yes an agent adds trinethire to the nightly reader and records your answer where the question sits.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/ats.py",
+      "scripts/read_descriptions.py"
+    ]
+  },
+  {
+    "id": "co-jd-board-types-the-reader-cannot-ask",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "pile",
+    "count": 197,
+    "status": "open",
+    "subject": "197 roles on board types the nightly ad reader cannot ask",
+    "says": "Counted on the board of 2026-12-24. The nightly ad reader works from a posting's public address. These types need a key the board does not keep, or have no reader: Rippling 90 (the record's uuid; every posting carries the board's address), Eightfold 34 (the position id), ADP 34 (no ad reader), Phenom 31 (the job's ids), Oracle 7 (the requisition id), IBM 1 (its page answers our crawler 202 and empty). Besides these, 94 roles on companies' own sites share one address with another title or sit on the careers page itself, so there is no page of their own to ask. Each of these roles says 'we have not been able to read this ad' with a link. Paylocity, Workday and TriNet Hire have rows of their own.",
+    "next": "An agent has each fetcher hand its private posting address to the store beside the row (jd_store.key_of already takes a _jd_key; no fetcher sets one yet) and adds a reader per type to read_descriptions.READERS, Rippling first. Every run prints these counts under 'not asked'.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/read_descriptions.py",
+      "scripts/jd_store.py",
+      "scripts/ats.py"
+    ]
+  },
+  {
+    "id": "co-jd-role-review-reads-ads-twice",
+    "area": "companies",
+    "topic": "process",
+    "kind": "pile",
+    "count": 163,
+    "status": "open",
+    "subject": "The role review reads ads the board then calls unread, and will ask the same boards twice a night",
+    "says": "scripts/scope_review.py (ads_for) switches the detail readers on and fetches a company's whole board again to get the ads of the roles under review, quotes from them, and drops the text. On the board of 2026-12-24, 163 postings marked 'not read' carry a review quote from their ad. Now that the nightly reads ads into data/jd/, those boards are asked twice a night for the same text. Not joined in the descriptions work of 2026-12-24: the review's commit is held to a list of paths that does not include data/jd/, so filing from the review means changing that workflow's commit rule.",
+    "next": "An agent makes the review take an ad from data/jd/ when one is on file (no request), and only fetch what is missing; whether the review may also file what it reads needs data/jd/ added to role-review.yml's allowed paths, with its selftest check.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/scope_review.py",
+      "scripts/review_roles.py",
+      "scripts/read_descriptions.py"
+    ]
   }
 ]

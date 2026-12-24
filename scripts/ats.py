@@ -6367,6 +6367,9 @@ def fetch_jobvitefeed(ref) -> list[dict]:
 # ad text is read at all is the owner's call, still pending (2026-11-24). The
 # board states no pay and no date anywhere, so a row has no jd, no comp and
 # no posted (the board keeps its first-seen day, as for every undated reader).
+# (The question waited a month in this comment, where the owner does not look.
+# Put to him on 2026-12-24 as open problem co-jd-trinet-hire-content-signal;
+# scripts/read_descriptions.py does not ask these pages until he answers.)
 TRINETHIRE_HOST = "app.trinethire.com"
 TRINETHIRE_TITLE = "Open Jobs | "
 TRINETHIRE_PAGE_MAX = 2_000_000      # characters of a page read; more is refused, never cut
