@@ -22710,6 +22710,1054 @@ def check_news_index_skips_a_link_python_cannot_parse() -> int:
     return 0
 
 
+def _ns_day(back: int) -> tuple:
+    """(iso, as a newsroom prints it) for the day `back` days before today, so a
+    news fixture is never in the future and never ages into a rule."""
+    d = dt.date.today() - dt.timedelta(days=back)
+    return d.isoformat(), f"{d:%B} {d.day}, {d.year}"
+
+
+def _ns_site(cid: str) -> str:
+    return f"https://{cid}.example"
+
+
+def _ns_index(cid: str, rows: list) -> dict:
+    """One newsroom page as the sweep stores it: rows are (slug, headline, printed date)."""
+    lis = "".join(f'<li><a href="/news/{slug}">{head}</a> <span>{said}</span></li>'
+                  for slug, head, said in rows)
+    return {"url": f"{_ns_site(cid)}/news", "html": f"<html><body><h1>News</h1><ul>{lis}</ul></body></html>"}
+
+
+@contextlib.contextmanager
+def _ns_sweep(records: dict, store: dict | None = None, index: dict | None = None):
+    """news.py's sweep with its three ways out pointed at a throwaway folder: the
+    companies and the committed index are fixtures (`records` is {company id:
+    its stored body}), fp.load answers from `records`, and news.STORE is a file
+    in the folder. Yields {tmp, store(): the written store, run(*argv): (exit
+    code, what it printed)}; the real data/ is fingerprinted round it."""
+    import admin
+    import fetch_profiles as fp
+    import news
+    before = _data_fingerprint()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-sweep-"))
+    if store is not None:
+        (tmp / "news.json").write_text(json.dumps(store))
+    cos = [{"id": cid, "name": cid.replace("-", " ").title(), "website": _ns_site(cid)}
+           for cid in records]
+    keep = (news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv, fp.save_index)
+    news.STORE, news.ROOT = tmp / "news.json", tmp
+    admin.read_companies = lambda: [dict(c) for c in cos]
+    fp.index = lambda: (index if index is not None
+                        else {cid: {"news": [{"url": f"{_ns_site(cid)}/news"}]} for cid in records})
+    fp.load = lambda cid: records.get(cid)
+    st = {"tmp": tmp, "leaked": False, "saved_index": None}
+    # news.py writes the committed index when it asks for an article re-read
+    fp.save_index = lambda idx: st.__setitem__("saved_index", json.loads(json.dumps(idx)))
+
+    def run(*argv):
+        sys.argv = ["news.py", *argv]
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = news.main()
+        return code, said.getvalue()
+    st["run"] = run
+    st["store"] = lambda: json.loads((tmp / "news.json").read_text()) if (tmp / "news.json").exists() else {}
+    try:
+        yield st
+    finally:
+        news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv, fp.save_index = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+        if _data_fingerprint() != before:
+            print("FAIL: a news sweep check changed the real data/")
+            st["leaked"] = True
+
+
+def check_one_bad_news_page_does_not_stop_the_sweep() -> int:
+    """ONE COMPANY'S PAGE COSTS THAT COMPANY, NOT THE RUN (engines audit, 2026-12-24).
+
+    news.py ran every company's extract in one bare loop and wrote the store
+    after it, so one parser exception among 1,796 newsrooms wrote nothing: on
+    2026-12-17 one href cost eight runs in a row over 40 hours, because a red
+    extract also skips the commit of the index's fetched_on and the same 600
+    companies met the same page on the next run. The earlier fix guarded the one
+    call that raised that day. Driven through news.main() with a stored record
+    that makes extract raise (a page with no url): the other companies are
+    written, the bad one is recorded unread and keeps the items it had, the run
+    says which company raised and exits 0; when more than news.RAISED_SHARE of
+    the run raises it exits 1 - after writing the rest."""
+    import news
+    errors = 0
+    iso, said = _ns_day(3)
+    old_iso, _ = _ns_day(40)
+    good = [f"ns-good-{i:02d}" for i in range(30)]
+    records = {cid: {"id": cid, "news": [_ns_index(cid, [("council-picks-us", f"City Council Picks {cid} For Dispatch", said)])]}
+               for cid in good}
+    bad = {"id": "ns-bad-00", "news": [{"html": "<html><body><a href='/news/a-story-here'>x</a></body></html>"}]}
+    held = {"url": f"{_ns_site('ns-bad-00')}/news/an-older-story", "headline": "An Older Story From Before",
+            "date": old_iso, "date_source": "index-text", "first_seen": old_iso, "kind": "press",
+            "kind_rule": None}
+    for n_bad, want_code in ((1, 0), (3, 1)):
+        recs = dict(records)
+        for i in range(n_bad):
+            recs[f"ns-bad-{i:02d}"] = dict(bad, id=f"ns-bad-{i:02d}")
+        with _ns_sweep(recs, store={"ns-bad-00": {"checked_on": old_iso, "state": "items",
+                                                   "items": [held]}}) as st:
+            try:
+                code, out = st["run"]("--write")
+            except Exception as e:                         # noqa: BLE001
+                errors += fail(f"news.py --write: one company's page raised {type(e).__name__} "
+                               f"and ended the run for {len(good)} others (12-17: eight red runs)")
+                continue
+            got = st["store"]()
+            wrote = [cid for cid in good if (got.get(cid) or {}).get("items")]
+            if len(wrote) != len(good):
+                errors += fail(f"news.py --write with {n_bad} raising page(s): {len(wrote)} of "
+                               f"{len(good)} other companies were written")
+            b = got.get("ns-bad-00") or {}
+            if b.get("state") != "unread" or [i.get("url") for i in b.get("items") or []] != [held["url"]]:
+                errors += fail(f"a company whose page raised is not recorded unread with the items "
+                               f"it had: {b}")
+            if "ns-bad-00" not in out or "KeyError" not in out:
+                errors += fail("news.py --write did not say which company raised, and why")
+            if code != want_code:
+                errors += fail(f"news.py --write with {n_bad} of {len(recs)} raising exited {code}, "
+                               f"not {want_code}: only more than {news.RAISED_SHARE:.0%} of a run "
+                               f"raising fails it")
+        errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def _ns_article(head: str, *, ld=None, og: str = "", above="", under="",
+                body: str = "", aside: str = "", top: str = "", canonical: str = "",
+                before: str = "") -> str:
+    """One article page: `ld` is its JSON-LD document, `og` its
+    article:published_time, `above` / `under` what is printed over and under
+    the <h1> (a string is one line, a list is one line each), `before` raw
+    markup directly over the <h1>, `top` a line over the three lines of the
+    menu, `canonical` its <link rel="canonical">, `aside` markup far below the
+    story."""
+    head_tags = ""
+    if ld is not None:
+        head_tags += f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    if og:
+        head_tags += f'<meta property="article:published_time" content="{og}">'
+    if canonical:
+        head_tags += f'<link rel="canonical" href="{canonical}">'
+    filler = "<div class='wrap'>" + ("<span class='pad'></span>" * 400) + "</div>"
+
+    def lines(x) -> str:
+        return "".join(f"<p>{ln}</p>" for ln in ([x] if isinstance(x, str) else x) if ln)
+    return (f"<html><head>{head_tags}</head><body>{lines(top)}"
+            f"<nav><p>Products</p><p>About</p><p>Contact</p></nav>"
+            f"{lines(above)}{before}<h1>{head}</h1>{lines(under)}"
+            f"<p>{body or 'The county board voted on Tuesday to move its dispatch centre onto the new system, after a year of trials in three precincts and a public hearing that ran late.'}</p>"
+            f"{filler}{aside}</body></html>")
+
+
+def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
+    """AN ARTICLE'S DATE COMES FROM ITS OWN PLACE ON ITS OWN PAGE (engines audit, 2026-12-24).
+
+    news.item_from_article took the first "datePublished" in any JSON-LD and the
+    first <time datetime> anywhere. A post's JSON-LD is often the BLOG, whose
+    hasPart lists other posts (Holly: 18 of 18 items stored on the date of the
+    first post that list names), and the first <time> is often a "Recent posts"
+    card (Jenzabar: 23 of 25 on 2026-12-09). 96 companies held 5 or more items on
+    one machine-read date, 893 items. The fixtures are those shapes:
+
+    - a datePublished listed under hasPart / itemListElement is not the page's;
+    - the node whose url or headline is this page is, and one naming another
+      address is not; with nothing matching, a date only when every node agrees;
+    - a <time> far from the <h1> is not the article's, unless it is the only
+      one the page has;
+    - the date printed on its own line beside the headline wins over the markup
+      (Intangles prints July 7 and stamps October 7), except a date the page
+      calls an update, a numeric date that reads two ways, and the body's own
+      first sentence;
+    - a month standing alone as a chip under the headline, against markup in
+      another month, is no date at all.
+
+    AND THE BLIND REVIEW OF THAT (2026-12-24, 13,772 saved article pages). The
+    printed-date rule searched the text for the headline's words and took the
+    nearest date round any copy of them: 245 articles at 53 companies were
+    re-dated by more than a day against their own node, at least 52 wrongly.
+    The month rule refused 16 correct dates at 13 companies, and the narrower
+    <time> and JSON-LD rules un-dated 104 items at 36 companies. So, held here
+    with each company's shape:
+
+    - "beside" is the article's own <h1>: the short lines directly under it,
+      and a date chip in the three lines directly above it - not a notice bar's
+      sentence (Veovo, Stellic), not a chip further up, not a neighbouring
+      post's card inside a link to that post (Enghouse), not a date beside a
+      second copy of the headline lower down (WI.Plat, Flock Safety);
+    - "Last update: <date>" and "Updated:" on the line above the date are an
+      update (Secure Schools, InitLive), and of a published and a modified
+      stamp on one line the first is taken;
+    - where the page also prints the day its own node states, that day stands
+      and the item says so (date_printed), whatever else is by the headline
+      (Veovo's "Published", VitalSource, ShadowDragon);
+    - a month in a sentence, a subhead or the headline itself is not a chip
+      (Idox, QPR, Cirrus Identity's monthly recap);
+    - a page's only <time> is its own (DeleteMe and GovSkills have no <h1>,
+      Rain Bird's is 48,000 characters below it), a numeric byline date picks
+      its own <time> out of several, and a node naming the page's canonical
+      address is the page's (HelioCampus, TeamDynamix, Opendatasoft, InTime)."""
+    import news
+    errors = 0
+    url = "https://ns-acme.example/blog/county-picks-acme-for-dispatch"
+    head = "County Board Picks Acme For Its Dispatch Centre"
+    (d_own, said_own), (d_other, _), (d_print, said_print) = _ns_day(200), _ns_day(700), _ns_day(90)
+    other = [{"@type": "BlogPosting", "url": f"/blog/an-older-post-{i}", "headline": f"An Older Post Number {i}",
+              "datePublished": d_other} for i in range(3)]
+    blog = {"@context": "https://schema.org", "@type": "Blog", "name": "Acme Blog", "hasPart": other}
+    listed = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "item": o} for o in other]}
+    mine = {"@type": "BlogPosting", "headline": head, "datePublished": d_own + "T09:00:00+00:00",
+            "mainEntityOfPage": {"@type": "WebPage", "@id": url + "/"}}
+    by_title = {"@type": "NewsArticle", "headline": head + " | Acme", "datePublished": d_own}
+    elsewhere = {"@type": "Blog", "url": "https://ns-acme.example/blog", "datePublished": d_other}
+    (d_two, _), (d_far, said_far) = _ns_day(8), _ns_day(400)
+    one_time = f'<aside><h3>Recent posts</h3><time datetime="{d_other}T16:13:16Z">x</time></aside>'
+    recent = one_time + f'<aside><time datetime="{d_two}T15:49:38Z">x</time></aside>'
+    canon = "https://www.ns-acme.example/resources/blog/county-picks-acme-for-dispatch"
+    renamed = {"@type": "BlogPosting", "headline": "Six Steps", "datePublished": d_own,
+               "mainEntityOfPage": {"@type": "WebPage", "@id": canon}}
+    us = lambda iso: f"{iso[5:7]}/{iso[8:]}/{iso[:4]}"                      # noqa: E731
+    notice = f"Visit us at the County Technology Expo, hall four, 14-{said_print} |"
+    card = (f'<a href="/blog/an-older-post-1"><h6>An Older Post About County Roads</h6>'
+            f'<span class="date">{said_print}</span></a>')
+    cases = [
+        ("a Blog whose hasPart lists other posts, the date printed over the headline",
+         dict(ld=blog, above=said_print), (d_print, "near-h1")),
+        ("a Blog whose hasPart lists other posts, nothing printed", dict(ld=blog), (None, None)),
+        ("an ItemList of other posts, nothing printed", dict(ld=listed), (None, None)),
+        ("a Blog whose hasPart posts name no address and share a date",
+         dict(ld={"@type": "Blog", "hasPart": [{"@type": "BlogPosting", "datePublished": d_other}] * 3}),
+         (None, None)),
+        ("its own node among the blog's", dict(ld={"@graph": [blog, mine]}), (d_own, "json-ld")),
+        ("its own node, matched by headline", dict(ld=[elsewhere, by_title]), (d_own, "json-ld")),
+        ("only a node that names another page", dict(ld=elsewhere), (None, None)),
+        ("two nodes that are both this page and disagree (SEPCO)",
+         dict(ld=[{**mine, "datePublished": d_other}, mine]), (None, None)),
+        ("its own node, and a second under the same headline naming an older address and day (BCHex)",
+         dict(ld=[{**by_title, "datePublished": d_other,
+                   "mainEntityOfPage": {"@id": "https://ns-acme.example/blog/county-picks-acme"}}, mine]),
+         (d_own, "json-ld")),
+        ("two nodes that are both this page, a time zone apart",
+         dict(ld=[mine, {**mine, "datePublished": (dt.date.fromisoformat(d_own)
+                                                   + dt.timedelta(days=1)).isoformat()}]),
+         (d_own, "json-ld")),
+        ("two unmatched nodes that disagree",
+         dict(ld=[{"datePublished": d_own}, {"datePublished": d_other}]), (None, None)),
+        ("one unmatched node", dict(ld={"datePublished": d_own}), (d_own, "json-ld")),
+        ("the first of two <time>s in Recent posts cards far below (Jenzabar)",
+         dict(aside=recent), (None, None)),
+        ("the page's only <time>, far below the headline (Rain Bird)",
+         dict(aside=one_time), (d_other, "time")),
+        ("two <time>s far below, and one of them printed as numbers under the headline",
+         dict(aside=recent, under=f"Thu, {us(d_two)} - 15:33"), (d_two, "time")),
+        ("a node naming the page's canonical address, not the one fetched (HelioCampus)",
+         dict(ld=renamed, canonical=canon), (d_own, "json-ld")),
+        ("that node, and no canonical link to say so", dict(ld=renamed), (None, None)),
+        ("its own node, and a notice bar's sentence over the menu (Veovo)",
+         dict(ld=mine, top=notice), (d_own, "json-ld")),
+        ("its own node, and that sentence directly over the headline (Stellic)",
+         dict(ld=mine, above=notice), (d_own, "json-ld")),
+        ("its own node, and a date chip four lines over the headline",
+         dict(ld=mine, top=said_print), (d_own, "json-ld")),
+        ("its own node, and a date chip with two share labels between it and the headline (i-PRO)",
+         dict(ld=mine, above=[said_print, "Facebook", "Linkedin"]), (d_print, "near-h1")),
+        ("its own node, and a neighbouring post's card over the headline (Enghouse)",
+         dict(ld=mine, before=card), (d_own, "json-ld")),
+        ("its own node, and its date in a link to nowhere over the headline (120Water)",
+         dict(ld=mine, before=card.replace("/blog/an-older-post-1", "#")), (d_print, "near-h1")),
+        ("its own node, and a date beside a second copy of the headline far below (WI.Plat)",
+         dict(ld=mine, aside=f"<div><p>acme {d_print} 02:56:38</p><p>{head}</p><p>{said_print}</p></div>"),
+         (d_own, "json-ld")),
+        ("its own node, and 'Last update:' under the byline (Secure Schools)",
+         dict(ld=mine, under=["Pat Roe", f"Last update: {said_print}"]), (d_own, "json-ld")),
+        ("its own node, and 'Updated:' on the line above the date (InitLive)",
+         dict(ld=mine, under=["Updated:", said_print]), (d_own, "json-ld")),
+        ("its own node, and 'Published:' on the line above another date",
+         dict(ld=mine, under=["Published:", said_print]), (d_print, "near-h1")),
+        ("its own node, and a category chip that ends in Update",
+         dict(ld=mine, under=f"Policy Update | {said_print}"), (d_print, "near-h1")),
+        ("a published and a modified stamp on one line under the headline",
+         dict(og=d_own + "T00:00:00Z", under=f"acme {d_print} 02:56:38 {d_two} 00:51:19"),
+         (d_print, "near-h1")),
+        ("its own node, its day printed as 'Published' four lines down, another date chip over "
+         "the headline (Veovo)",
+         dict(ld=mine, above=said_print, under=["Author", "Acme", "Published", said_own]),
+         (d_own, "json-ld")),
+        ("its own node, its day printed far below, an edit date under the byline (ShadowDragon)",
+         dict(ld=mine, under=["Pat Roe", said_print], aside=f"<p>First published {said_own}</p>"),
+         (d_own, "json-ld")),
+        ("its own node, and a month in a subhead under the headline (Idox)",
+         dict(ld=mine, under=f"Building momentum since {dt.date.fromisoformat(d_far):%B %Y}"),
+         (d_own, "json-ld")),
+        ("its own node, and a month in the body's first sentence (a monthly recap)",
+         dict(ld=mine, body=f"Here is what shipped in {dt.date.fromisoformat(d_print):%B %Y} for the "
+                            "counties that run their dispatch centres on the new system, and what "
+                            "is planned for the months that follow."),
+         (d_own, "json-ld")),
+        ("its own node in one month, another month alone on a line among the chips (A-Frame's shape)",
+         dict(ld=mine, under=["Acme Solutions", f"{dt.date.fromisoformat(d_print):%B %Y}", "7 min read"]),
+         (None, None)),
+        ("that <time>, and the date printed under the headline",
+         dict(aside=recent, under=f"{said_print} | Cloud | Dispatch"), (d_print, "near-h1")),
+        ("its own node says one day, the page prints another under the headline",
+         dict(ld=mine, under=said_print), (d_print, "near-h1")),
+        ("an og date, the page prints another over the headline",
+         dict(og=d_own + "T00:00:00Z", above=said_print), (d_print, "near-h1")),
+        ("its own node, and a date the page calls an update",
+         dict(ld=mine, under=f"Pat Roe Last updated: {said_print}"), (d_own, "json-ld")),
+        ("its own node, and a numeric date that reads two ways",
+         dict(ld=mine, under=f"{d_print[5:7]}/{d_print[8:]}/{d_print[:4]}"), (d_own, "json-ld")),
+        ("its own node, and a date in the body's first sentence",
+         dict(ld=mine, body=f"On {said_print} the county board voted to move its dispatch centre onto "
+                            "the new system, after a year of trials in three precincts and a hearing."),
+         (d_own, "json-ld")),
+        ("its own node in one month, the page prints another month and no day",
+         dict(ld=mine, under=f"Acme &middot; {dt.date.fromisoformat(d_print):%B %Y} &middot; 7 min read"),
+         (None, None)),
+        ("its own node, the page prints that same month and no day",
+         dict(ld=mine, under=f"{dt.date.fromisoformat(d_own):%B %Y}"), (d_own, "json-ld")),
+    ]
+    for label, kw, want in cases:
+        got = news.item_from_article(_ns_article(head, **kw), url)
+        if (got.get("date"), got.get("date_source")) != want:
+            errors += fail(f"news.item_from_article, {label}: dated {got.get('date')} by "
+                           f"{got.get('date_source')}, expected {want}")
+        if got.get("headline") != head:
+            errors += fail(f"news.item_from_article, {label}: the headline became {got.get('headline')!r}")
+        # the item says when the page's own text prints the markup's day
+        seen = "(Veovo)" in label and "Published" in label or "(ShadowDragon)" in label \
+            or "printed as numbers" in label
+        if bool(got.get("date_printed")) != seen:
+            errors += fail(f"news.item_from_article, {label}: date_printed is {got.get('date_printed')!r}; "
+                           f"it is set when, and only when, the date is the markup's and the page's "
+                           f"own text prints that day")
+    # a page that is one line of 6,000 dates must not stall the sweep: looking for an
+    # "updated" label in the whole line before each date took 66 s on 20,000 (2026-12-24)
+    import time
+    began = time.monotonic()
+    got = news.item_from_article(_ns_article(head, ld=mine, body=(said_print + " ") * 6000), url)
+    if time.monotonic() - began > 5 or got.get("date") != d_own:
+        errors += fail(f"news.item_from_article took {time.monotonic() - began:.1f}s on a page that is "
+                       f"one line of 6,000 dates (dated {got.get('date')})")
+    # a page with no <h1> at all, one <time>, its date printed six lines down (DeleteMe)
+    bare = (f'<html><head><title>{head} | Acme</title></head><body><nav><p>Products</p></nav>'
+            f'<h2>{head}</h2><p>6 mins read</p><p>Published {said_own}</p><p>The county board voted on '
+            f'Tuesday to move its dispatch centre onto the new system, after a year of trials.</p>'
+            f'<footer><time datetime="{d_own}T00:00:00.000Z">x</time></footer></body></html>')
+    got = news.item_from_article(bare, url)
+    if (got.get("date"), got.get("date_source"), got.get("date_printed")) != (d_own, "time", True):
+        errors += fail(f"news.item_from_article on a page with no <h1> and one <time>: {got}")
+    # an <h1> every post's page carries, the featured post's date under it, and the page's
+    # own day printed lower down by its story (VitalSource's "Welcome to our blog", nine items)
+    blog = _ns_article("Welcome To Our Company Blog", ld=mine, under=["A Featured Post About County Roads", said_print],
+                       aside=f"<h2>{head}</h2><p>{said_own}</p>")
+    got = news.item_from_article(blog, url)
+    if (got.get("date"), got.get("date_source"), got.get("date_printed")) != (d_own, "json-ld", True):
+        errors += fail(f"news.item_from_article took the date under a section title for a post whose "
+                       f"page prints its own node's day (VitalSource): {got}")
+    # an <h1> that is not the headline has nothing "beside" it: a section title over the
+    # newest post's date, the story's headline in og:title
+    logo = _ns_article("Acme News", ld=mine, under=said_print).replace(
+        "<head>", f'<head><meta property="og:title" content="{head}">')
+    got = news.item_from_article(logo, url)
+    if (got.get("headline"), got.get("date"), got.get("date_source")) != (head, d_own, "json-ld"):
+        errors += fail(f"news.item_from_article read the date under an <h1> that is not the page's "
+                       f"headline: {got}")
+    # ... and a <title> worded another way does not unseat the <h1> (Deepwalk)
+    other_title = _ns_article(head, under=["Pat Roe", said_print]).replace(
+        "<head>", "<head><title>Pilot Program Success Story | Acme</title>")
+    got = news.item_from_article(other_title, url)
+    if (got.get("date"), got.get("date_source")) != (d_print, "near-h1"):
+        errors += fail(f"news.item_from_article lost the date under the <h1> of a page whose <title> "
+                       f"words the story another way (Deepwalk): {got}")
+    # the <time> inside the article that holds the headline is the article's
+    inside = (f'<html><body><article><h1>{head}</h1><div class="meta"><time datetime="{d_own}">x</time>'
+              f'</div><p>The board voted on Tuesday after a year of trials in three precincts and a long '
+              f'public hearing that ran well past its scheduled end.</p></article></body></html>')
+    got = news.item_from_article(inside, url)
+    if (got.get("date"), got.get("date_source")) != (d_own, "time"):
+        errors += fail(f"a <time> inside the article that holds the <h1> was not read: {got}")
+    return errors
+
+
+def check_a_machine_date_five_items_share_is_refused() -> int:
+    """A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S (engines audit, 2026-12-24).
+
+    The skeptic's cheapest guard that holds: news.shelf_door refuses a date read
+    from markup a reader does not see (JSON-LD, article:published_time, a <meta>,
+    a <time>) when news.CLUSTER or more of one company's items carry it, unless
+    a newsroom page prints that day. 96 companies / 893 items on 2026-12-24
+    (sepco 25 of 25, proofpoint 17 on one og:published). Driven through
+    news.extract (six articles behind one index) and news.merge_items (a cluster
+    that forms across sweeps): refused at five, kept at four, kept when the index
+    prints the day (Netchex's ten posts on one day are real), kept when each
+    article prints it beside its own headline, and not asked at all when no
+    newsroom page was read.
+
+    AND IT IS ASKED ONCE, OF AN ITEM BEING READ FOR THE FIRST TIME (blind
+    review, 2026-12-24). As first built it was asked of the whole stored list on
+    every sweep with that day's newsroom page: six items of one day, excused
+    while the index printed the day, were all dropped by a later sweep whose
+    index had scrolled past it; four stored items and a fifth on their date left
+    none; and the data run took 19 of CRIMEWATCH's 25 real police posts and 23
+    of Ease Health's 25, whose own articles print the day. Held here: a stored
+    item is never refused by rule 7, whatever the newsroom page prints later;
+    stored items count toward the five and only the newcomer is refused; a day
+    the article's own text prints is not counted (Ease Health); and what a page
+    printed is recorded on the item (date_printed), carried by the merge, and
+    not counted again."""
+    import news
+    errors = 0
+    cid = "ns-cluster"
+    today = dt.date.today().isoformat()
+    (d, said), (d2, said2) = _ns_day(30), _ns_day(31)
+    co = {"id": cid, "website": _ns_site(cid)}
+    heads = [f"Acme Signs City Number {i} For Its Permit Desk" for i in range(6)]
+
+    def rec(n: int, index_says: str = "", under: str = "", body: str = "") -> dict:
+        idx = ("<html><body><h1>News</h1><ul>" + "".join(
+            f'<li><a href="/news/story-number-{i}">{heads[i]}</a> <span>{index_says}</span></li>'
+            for i in range(n)) + "</ul></body></html>")
+        pages = [{"url": f"{_ns_site(cid)}/news", "html": idx}]
+        for i in range(n):
+            pages.append({"url": f"{_ns_site(cid)}/news/story-number-{i}", "from_index": pages[0]["url"],
+                          "html": _ns_article(heads[i], og=d + "T08:00:00Z", under=under, body=body)})
+        return {"id": cid, "news": pages}
+    in_text = (f"The city council signed the agreement for its permit desk on {said}, after a year "
+               f"of trials in three departments and a public hearing that ran late into the night.")
+    for label, r, want_kept, want_rule7 in (
+            ("six articles, one og:published, the index prints nothing", rec(6), 0, 6),
+            ("four articles, one og:published", rec(4), 4, 0),
+            ("six, and the index prints that day", rec(6, index_says=said), 6, 0),
+            ("six, and each article prints the day under its headline", rec(6, under=said), 6, 0),
+            ("six, and each article's own text prints the day (Ease Health)", rec(6, body=in_text), 6, 0),
+            ("six, and the index prints another day beside each", rec(6, index_says=said2), 6, 0)):
+        got = news.extract(co, r, today)
+        n7 = sum(1 for x in got["refused"] if str(x.get("why")).startswith("7."))
+        if ("index prints that day" in label or "Ease Health" in label) and not all(
+                x.get("date_source") == "og:published" and x.get("date_printed") is True
+                for x in got["items"]):
+            errors += fail(f"news.extract, {label}: each item keeps the markup's date and says a "
+                           f"page printed it: {[(x.get('date_source'), x.get('date_printed')) for x in got['items']]}")
+        if "another day" in label and any("date_printed" in x for x in got["items"]):
+            errors += fail(f"news.extract, {label}: an item re-dated from its card still says its "
+                           f"markup's date was printed")
+        if "another day" in label and {(x["date"], x["date_source"]) for x in got["items"]} != {(d2, "index-text")}:
+            errors += fail(f"news.extract, {label}: rule 7 refuses the markup's date, and each item keeps "
+                           f"the date its own card printed: {[(x['date'], x['date_source']) for x in got['items']]}")
+        if any("_card" in x for x in got["items"] + got["refused"]):
+            errors += fail("news.extract left its working field _card on an item")
+        if (len(got["items"]), n7) != (want_kept, want_rule7):
+            errors += fail(f"news.extract, {label}: {len(got['items'])} kept and {n7} refused by rule 7, "
+                           f"expected {want_kept} and {want_rule7} "
+                           f"({[x.get('why') for x in got['refused']][:2]})")
+    if any(news.machine_date(x) for x in ("index-text", "card-date", "near-h1", "feed", "reader",
+                                          "dateline", "byline", None)) \
+            or not all(news.machine_date(x) for x in ("json-ld", "og:published", "time", "meta:date")):
+        errors += fail("news.machine_date: only JSON-LD, og:published, <meta> and <time> are markup "
+                       "a reader does not see")
+
+    heads += [f"Acme Signs County Number {i} For Its Permit Desk" for i in range(6, 9)]
+
+    def item(i: int, src: str = "json-ld", date: str = d, **kw) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/story-number-{i}", "headline": heads[i], "date": date,
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None, **kw}
+    day_only = news.printed_days(f"x {dt.date.fromisoformat(d):%b} {int(d[8:])} y")
+    for label, stored, new, printed, want, flagged in (
+            ("four stored and a fifth read, nothing printed", 4, {}, set(), 4, 0),
+            ("six stored and a seventh read, nothing printed", 6, {}, set(), 6, 0),
+            ("three stored and a fourth read", 3, {}, set(), 4, 0),
+            ("four stored and a fifth, the index prints the day", 4, {}, news.printed_days(f"x {said} y"), 5, 5),
+            ("four stored and a fifth, the index prints the day with no year", 4, {}, day_only, 5, 5),
+            ("four stored and a fifth whose own article prints the day", 4, {"date_printed": True}, set(), 5, 1),
+            ("four stored and a fifth, no newsroom page read", 4, {}, None, 5, 0)):
+        store = {cid: {"checked_on": d, "state": "items", "items": [item(i) for i in range(stored)]}}
+        off: list = []
+        got = news.merge_items(store, cid, [dict(item(stored, **new), first_seen=None)], "items", today,
+                               printed=printed, dropped=off)
+        if len(got["items"]) != want or sum(1 for x in got["items"] if x.get("date_printed")) != flagged:
+            errors += fail(f"news.merge_items, {label}: {len(got['items'])} items stand, "
+                           f"{sum(1 for x in got['items'] if x.get('date_printed'))} marked as seen "
+                           f"printed; expected {want} and {flagged}")
+        if {x["url"] for x in got["items"]} < {item(i)["url"] for i in range(stored)} or off \
+                or got.get("state") != "items":
+            errors += fail(f"news.merge_items, {label}: rule 7 took a STORED item, or reported one "
+                           f"dropped ({len(off)}), or the state became {got.get('state')!r}; only the "
+                           f"item being read for the first time can be refused")
+    # a busy day excused when it was read is not asked again once the index has moved on
+    store = {}
+    news.merge_items(store, cid, [dict(item(i), first_seen=None) for i in range(6)], "items", d,
+                     printed=news.printed_days(f"x {said} y"))
+    later = news.merge_items(store, cid, [], "items", today, printed=news.printed_days(f"x {said2} y"))
+    if len(later["items"]) != 6 or not all(x.get("date_printed") for x in later["items"]):
+        errors += fail(f"news.merge_items: six items of one day, excused while the index printed it, "
+                       f"became {len(later['items'])} on a later sweep whose index no longer does")
+    # ... and once seen printed, a re-read of the same day does not unsee it; another day's flag is not taken
+    again = news.merge_items(store, cid, [dict(item(0, date=d2, date_printed=True)), dict(item(1))],
+                             "items", today, printed=set())
+    seen = {x["url"][-1]: (x["date"], x.get("date_printed")) for x in again["items"]}
+    if seen.get("0") != (d, True) or seen.get("1") != (d, True):
+        errors += fail(f"news.merge_items: a stored date and what was seen printed for it must both "
+                       f"stay through a later reading: {seen}")
+    unseen = {cid: {"checked_on": d, "state": "items", "items": [item(0)]}}
+    if news.merge_items(unseen, cid, [dict(item(0, date=d2, date_printed=True))], "items", today,
+                        printed=set())["items"][0].get("date_printed"):
+        errors += fail("news.merge_items marked a stored date as seen printed on the word of a "
+                       "reading that printed ANOTHER day")
+    if not news.merge_items(unseen, cid, [dict(item(0, date_printed=True))], "items", today,
+                            printed=set())["items"][0].get("date_printed"):
+        errors += fail("news.merge_items did not record that a later reading saw the stored day printed")
+    # news.cluster_door itself: stored items are context, and what was seen printed is not counted
+    kept, off = news.cluster_door([item(4), item(5)], [item(i) for i in range(3)], set())
+    if kept or len(off) != 2 or not all(str(x["why"]).startswith("7.") for x in off):
+        errors += fail(f"news.cluster_door: two new items joining three stored on one machine date "
+                       f"are both refused ({len(kept)} kept)")
+    kept, off = news.cluster_door([item(4), item(5)], [item(i, date_printed=True) for i in range(3)], set())
+    if len(kept) != 2 or off:
+        errors += fail("news.cluster_door counted stored items whose date a page was seen to print")
+    # a date read off the page's own text is never a cluster
+    store = {cid: {"checked_on": d, "state": "items", "items": [item(i, "index-text") for i in range(5)]}}
+    if len(news.merge_items(store, cid, [], "items", today, printed=set())["items"]) != 5:
+        errors += fail("news.merge_items refused five items dated from the index's own text: a busy "
+                       "day is not a cluster")
+    return errors
+
+
+def check_a_stored_news_date_does_not_move() -> int:
+    """THE FIRST DATE STICKS, AND NO SOURCE OUTRANKS ANOTHER (engines audit, 2026-12-24).
+
+    news.merge_items replaced the stored item with the day's reading, and on
+    GitHub the day's reading is the index card on a run whose index did not
+    change (no article is fetched) and the article on a run whose index did: 70
+    urls changed date two or more times over 14 commits of data/news.json
+    (12-21 to 12-24), 67 moves index-text to json-ld and 56 back. The proposed
+    cure, ranking article JSON-LD above index text, is wrong on its own example
+    (Intangles: the index prints July 7, the JSON-LD says October 7), so the
+    skeptic's holds instead: a stored date is not replaced by a later reading.
+
+    Driven through news.main() as three sweeps of one newsroom: with the
+    article, with the index alone (GitHub on an unchanged index), with the
+    article again stating another day - the
+    date and its source stay the first sweep's in both orders, first_seen stays,
+    checked_on moves, and a card's reworded headline still reaches the store."""
+    errors = 0
+    cid = "ns-stick"
+    (d_idx, said_idx), (d_art, _), (d_art2, _) = _ns_day(20), _ns_day(60), _ns_day(1)
+    url = f"{_ns_site(cid)}/news/county-picks-us"
+    head = "County Board Picks Acme For Its Dispatch Centre"
+
+    def rec(with_article: str = "", card: str = head) -> dict:
+        pages = [_ns_index(cid, [("county-picks-us", card, said_idx)])]
+        if with_article:
+            pages.append({"url": url, "from_index": pages[0]["url"],
+                          "html": _ns_article(head, ld={"@type": "NewsArticle", "url": url,
+                                                         "datePublished": with_article})})
+        return {"id": cid, "news": pages}
+    reworded = "County Board Chooses Acme For Its Dispatch Centre"
+    for label, sweeps, want in (
+            ("the article first, then the index alone, then the article on a new day",
+             [rec(d_art), rec(), rec(d_art2)], (d_art, "json-ld")),
+            ("the index alone first, then the article", [rec(), rec(d_art), rec()], (d_idx, "index-text"))):
+        records = {cid: sweeps[0]}
+        with _ns_sweep(records) as st:
+            seen = []
+            for i, r in enumerate(sweeps):
+                records[cid] = r
+                st["run"]("--write")
+                got = (st["store"]().get(cid) or {})
+                if i == 0:
+                    # age the record, so a moved first_seen or checked_on shows
+                    got["checked_on"] = d_art
+                    for it in got.get("items") or []:
+                        it["first_seen"] = d_art
+                    (st["tmp"] / "news.json").write_text(json.dumps({cid: got}))
+                seen.append([(it.get("date"), it.get("date_source"), it.get("first_seen"))
+                             for it in got.get("items") or []])
+            if any(x != [(want[0], want[1], d_art)] for x in seen[1:]) or seen[0][0][:2] != want:
+                errors += fail(f"news.py --write, {label}: the item read {seen}; the first date "
+                               f"{want} must stand through every later sweep, with its first_seen")
+            if (st["store"]().get(cid) or {}).get("checked_on") != dt.date.today().isoformat():
+                errors += fail(f"news.py --write, {label}: checked_on did not move to today")
+        errors += 1 if st.get("leaked") else 0
+    # a card reworded on the page still reaches the store (the CenterEdge rule):
+    # where no article was ever read, the headline is the card's and follows it
+    records = {cid: rec()}
+    with _ns_sweep(records) as st:
+        st["run"]("--write")
+        records[cid] = rec(card=reworded)
+        st["run"]("--write")
+        it = ((st["store"]().get(cid) or {}).get("items") or [{}])[0]
+        if (it.get("headline"), it.get("date")) != (reworded, d_idx):
+            errors += fail(f"news.py --write: a card's reworded headline did not reach the stored "
+                           f"item ({it.get('headline')!r}, {it.get('date')}); only the date sticks")
+    errors += 1 if st.get("leaked") else 0
+    # an item stored with no date (from before the door refused one) must not stop the
+    # merge: main() calls merge_items outside the guard that keeps one company's page
+    # from costing the sweep (blind review, 2026-12-24: it raised TypeError)
+    import news
+    undated = {"url": f"{_ns_site(cid)}/news/an-undated-one", "headline": "An Old Story Stored With No Date",
+               "date": None, "date_source": None, "first_seen": d_art, "kind": "press", "kind_rule": None}
+    dated = {**undated, "url": url, "headline": head, "date": d_idx, "date_source": "index-text"}
+    try:
+        got = news.merge_items({cid: {"checked_on": d_art, "state": "items", "items": [undated]}}, cid,
+                               [dict(dated, first_seen=None)], "items", dt.date.today().isoformat())
+        if [i["url"] for i in got["items"]] != [url, undated["url"]]:
+            errors += fail(f"news.merge_items with a stored undated item: {[i['url'] for i in got['items']]}; "
+                           f"the dated item stands first and nothing is lost")
+    except TypeError as exc:
+        errors += fail(f"news.merge_items raised on a stored item with no date: {exc}")
+    return errors
+
+
+def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
+    """THE ARTICLE'S OWN HEADLINE, AND NO CARD FURNITURE (engines audit, 2026-12-24).
+
+    The article's <h1> was used only when the index gave no headline, so a card's
+    label, date and reading time stayed the headline of a post we had read
+    (A-Frame, 19 of 25: "Requirements December 2026 - 7 min read"), and nothing
+    refused "Sign up on our mailing list" (Harmari, thirteen times), "SUBSCRIBE
+    TO ... NEWS", Webflow's "This is some text inside of a div block." or the
+    same headline at a second address (556 items). Held here:
+
+    - news.extract takes the article's own headline over the card's, unless the
+      door refuses it or another article page read in the sweep prints the same
+      one (a template's <h1>), and says so on the item (headline_source);
+    - news.merge_items keeps a stored article headline when a later sweep reads
+      only the card (GitHub, on an unchanged index), and takes a new one from
+      the article itself;
+    - news._headline peels a trailing "<date> | N min read" and a bullet in
+      front, keeping the date as the card's;
+    - news.check_news_item refuses a reading-time chip left in a headline, a
+      call to sign up or subscribe, and the placeholder sentence, and keeps the
+      stories that merely contain those words;
+    - news.shelf_door lets one story stand once per company (the newest,
+      then the shortest address, then the lowest) and takes stored furniture
+      out.
+
+    AND ONE HEADLINE ON DIFFERENT STORIES IS A LABEL (blind review, 2026-12-24).
+    "One headline, one item" let the newest copy stand whatever the others were:
+    of 543 items it took out, 77 at 38 companies were more than a month from
+    the one left - Spare Labs' seven press releases all headed "Want to learn
+    more?", one of them left up under that headline. Held: copies dated within
+    a day of each other, or at the same last path segment, are one story and
+    one stands; copies on different days at different slugs are refused, every
+    one, as furniture (rule 5), so the sweep reads each from its own article."""
+    import news
+    errors = 0
+    cid = "ns-head"
+    today = dt.date.today().isoformat()
+    (d, said), (d_old, said_old) = _ns_day(12), _ns_day(50)
+    co = {"id": cid, "website": _ns_site(cid)}
+    teaser = "A Long Teaser About Permits That Is Not The Headline"
+    real = ["SOW Against PWS: Which One Should Your County Use", "Five Counties Move Their Permit Desks To Acme"]
+
+    def rec(h1s: list, cards: list | None = None) -> dict:
+        cards = cards or [f"{teaser} {i}" for i in range(len(h1s))]
+        pages = [_ns_index(cid, [(f"story-number-{i}", cards[i], said) for i in range(len(h1s))])]
+        for i, h in enumerate(h1s):
+            if h is not None:
+                pages.append({"url": f"{_ns_site(cid)}/news/story-number-{i}", "from_index": pages[0]["url"],
+                              "html": _ns_article(h, under=said)})
+        return {"id": cid, "news": pages}
+
+    def heads(got) -> list:
+        return sorted((i["url"][-1], i["headline"], i.get("headline_source")) for i in got["items"])
+    got = news.extract(co, rec(real), today)
+    if heads(got) != [("0", real[0], "article"), ("1", real[1], "article")]:
+        errors += fail(f"news.extract kept the card's words over the article's own headline: {heads(got)}")
+    same = "Latest Updates From The Acme Team"
+    got = news.extract(co, rec([same, same]), today)
+    if heads(got) != [("0", f"{teaser} 0", None), ("1", f"{teaser} 1", None)]:
+        errors += fail(f"news.extract took an <h1> two article pages share as each one's headline: {heads(got)}")
+    got = news.extract(co, rec(["Acme Blog", real[1]]), today)
+    if heads(got) != [("0", f"{teaser} 0", None), ("1", real[1], "article")]:
+        errors += fail(f"news.extract: an article headline the door refuses must leave the card's "
+                       f"standing: {heads(got)}")
+    # through the sweep: the article's headline, once stored, is not the card's again
+    records = {cid: rec(real)}
+    with _ns_sweep(records) as st:
+        st["run"]("--write")
+        records[cid] = rec([None, None])                       # the index alone
+        st["run"]("--write")
+        after = sorted((i["url"][-1], i["headline"], i.get("headline_source"))
+                       for i in (st["store"]().get(cid) or {}).get("items") or [])
+        if after != [("0", real[0], "article"), ("1", real[1], "article")]:
+            errors += fail(f"news.py --write: a sweep that read only the card put its words back over "
+                           f"the article's stored headline: {after}")
+        fixed = "SOW Against PWS: Which One Should Your City Use"
+        records[cid] = rec([fixed, real[1]])
+        st["run"]("--write")
+        after = {i["url"][-1]: i["headline"] for i in (st["store"]().get(cid) or {}).get("items") or []}
+        if after.get("0") != fixed:
+            errors += fail(f"news.py --write: the article's own new headline did not replace its old "
+                           f"one: {after}")
+    errors += 1 if st.get("leaked") else 0
+    # the card's chips
+    story = "State College Chooses Acme To Check Its Course Pages"
+    for raw, want in ((f"{story} {said} | < 1 min read", (story, d)),
+                      (f"\u2022 2 min read PRESS RELEASE: {story}", (story, None)),
+                      (f"{story} {said} \u00b7 6 min read Read \u2192", (story, d)),
+                      (f"Requirements {dt.date.fromisoformat(d):%B %Y} \u00b7 7 min read", ("Requirements", None)),
+                      ("Acme Wins A Five Minute Read Award For Clarity",
+                       ("Acme Wins A Five Minute Read Award For Clarity", None))):
+        if news._headline(raw) != want:
+            errors += fail(f"news._headline({raw[:50]!r}) = {news._headline(raw)}, expected {want}")
+    # a card that is a long rule of dashes must not stall the sweep: the trailing-chip
+    # search re-read the run from every position in it (34 s for 20,000 dashes, measured
+    # 2026-12-24; main took none). Linear now, so this is far inside the allowance.
+    import time
+    began = time.monotonic()
+    ruled = news._headline("-" * 20000 + f" {story} " + "\u2014 " * 5000 + "6 min read")
+    if time.monotonic() - began > 5 or ruled[0].strip("- ") != story:
+        errors += fail(f"news._headline took {time.monotonic() - began:.1f}s on a card with long runs "
+                       f"of dashes, or lost its story: {ruled[0][-60:]!r}")
+    # the door
+    ok = {"url": f"{_ns_site(cid)}/news/story-number-0", "date": d}
+    for head, refused in (("Requirements and more about this 7 min read", True),
+                          ("Sign up on our mailing list", True),
+                          ("SUBSCRIBE TO ACME NEWS", True),
+                          ("Join our mailing list for monthly updates", True),
+                          ("This is some text inside of a div block.", True),
+                          ("Lorem ipsum dolor sit amet consectetur", True),
+                          ("City Signs Up For The New Acme Permit Portal", False),
+                          ("Subscriber Growth Hits A Record At Acme", False),
+                          ("Acme Wins A Five Minute Read Award For Clarity", False)):
+        why = news.check_news_item({**ok, "headline": head}, {"u": head}, co, today)
+        if bool(why) != refused or (refused and not str(why).startswith("5.")):
+            errors += fail(f"the news door on {head!r}: {why!r}, expected "
+                           f"{'a furniture refusal' if refused else 'to keep it'}")
+
+    def item(slug: str, head: str, date: str = d, **kw) -> dict:
+        return {"url": f"{_ns_site(cid)}/{slug}", "headline": head, "date": date, "date_source": "index-text",
+                "first_seen": d_old, "kind": "press", "kind_rule": None, **kw}
+    # one headline, one item
+    # (the copy of long ago stands at the same slug: one story, republished under /news/)
+    day_after = (dt.date.fromisoformat(d) + dt.timedelta(days=1)).isoformat()
+    twice = [item("au/blog/county-picks-us", real[1]), item("post/county-picks-us", real[1]),
+             item("blog/county-picks-us", real[1]),
+             item("news/county-picks-us", real[1], d_old), item("news/another-story", real[0]),
+             item("de/blog/landkreis-waehlt-uns", real[1], day_after)]
+    kept, off = news.shelf_door(twice)
+    if [i["url"].split(".example/")[1] for i in kept] != ["news/another-story", "de/blog/landkreis-waehlt-uns"] \
+            or len(off) != 4 or not all(str(x["why"]).startswith("8.") for x in off):
+        errors += fail(f"news.shelf_door on one story at five addresses kept "
+                       f"{[i['url'] for i in kept]}: the newest stands, then the shortest address, "
+                       f"then the lowest ({[x['why'][:20] for x in off]})")
+    kept, off = news.shelf_door(twice[:5])
+    if [i["url"].split(".example/")[1] for i in kept] != ["blog/county-picks-us", "news/another-story"]:
+        errors += fail(f"news.shelf_door on one story at four addresses, three of one day, kept "
+                       f"{[i['url'] for i in kept]}: on a tie of dates the shortest address stands, "
+                       f"then the lowest")
+    # a label: one headline on three different stories
+    label = "Want To Learn More About Acme"
+    stories = [item("press/series-b-funding", label, d), item("press/translink-selects-us", label, d_old),
+               item("press/bc-transit-partners", label, _ns_day(90)[0]), item("news/another-story", real[0])]
+    kept, off = news.shelf_door(stories)
+    if [i["url"].split(".example/")[1] for i in kept] != ["news/another-story"] or len(off) != 3 \
+            or not all(str(x["why"]).startswith("5.") and "label" in x["why"] for x in off):
+        errors += fail(f"news.shelf_door on one headline heading three different stories kept "
+                       f"{[i['url'] for i in kept]} ({[x['why'][:30] for x in off]}): every copy is "
+                       f"refused as furniture, none is left standing under the label")
+    store = {cid: {"checked_on": d_old, "state": "items",
+                   "items": [item("news/county-picks-us", real[1], d_old),
+                             item("press/translink-selects-us", label, d_old),
+                             item("news/sign-up", "Sign up on our mailing list", d_old)]}}
+    off = []
+    got = news.merge_items(store, cid, [item("blog/county-picks-us", real[1]),
+                                        item("press/series-b-funding", label)], "items", today, dropped=off)
+    if [i["url"].split(".example/")[1] for i in got["items"]] != ["blog/county-picks-us"]:
+        errors += fail(f"news.merge_items left a stored duplicate, a label or stored furniture "
+                       f"standing: {[i['url'] for i in got['items']]}")
+    if sorted(str(x["why"])[:2] for x in off) != ["5.", "5.", "8."]:
+        errors += fail(f"news.merge_items must report the three STORED items it took out, and only "
+                       f"those, each with its rule: {[(x['url'][-20:], x['why'][:2]) for x in off]}")
+    return errors
+
+
+def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> int:
+    """THE SWEEP'S OWN ACCOUNT OF ITSELF (engines audit, 2026-12-24).
+
+    checked_on is stamped on every sweep whatever happened, so 73 companies
+    whose newsroom had stopped answering still showed 1,177 items "read
+    <today>"; the log never said what a sweep added or dropped; a run that
+    extracted nothing wrote the file and went green; and an item taken out for
+    its date waited for its company's next post before its own page was read.
+    Driven through news.main():
+
+    - read_on is the day a newsroom page answered: today's for a page read
+      today, the stored one where the only page is carried forward marked
+      `failed` (items still merged, checked_on still today), and none at all
+      for a record that never had one and did not answer;
+    - a FEED counts as an answer only when this run read it: a feed carried
+      forward from before, marked `failed`, moves nothing, and one that
+      answered moves read_on though the newsroom page did not;
+    - read_on is never a day after today (a body stamped by a clock ahead of
+      this one would otherwise print "read <tomorrow>");
+    - build_board.news_for_board hands the page read_on, checked_on for a
+      record from before the field unless its state is unread, and then None;
+    - the run prints how many companies it extracted and the items added and
+      dropped;
+    - a company whose stored items the shelf door takes out as furniture (here
+      one label three different stories were headed with) has its newsroom's
+      sha forgotten in the committed index, so the next sweep follows its
+      articles to each one's own headline; no other company's index entry is
+      touched;
+    - five STORED items on one machine date are not taken by a sweep (rule 7 is
+      asked of an item once, when it is first read; blind review, 2026-12-24);
+    - news.py --write with nothing to extract exits 1, and --id (the desk's
+      "check news now") does not."""
+    import build_board as bb
+    import news
+    errors = 0
+    today = dt.date.today().isoformat()
+    (d, said), (d_old, _), (d_c, _) = _ns_day(6), _ns_day(70), _ns_day(30)
+
+    def stored(cid: str, slug: str, head: str, src: str = "index-text", date: str = d_old) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/{slug}", "headline": head, "date": date,
+                "date_source": src, "first_seen": d_old, "kind": "press", "kind_rule": None}
+
+    def body(cid: str, rows: list, **page) -> dict:
+        return {"id": cid, "fetched_on": today, "news": [{**_ns_index(cid, rows), **page}]}
+    row = ("county-picks-us", "County Board Picks Acme For Its Dispatch Centre", said)
+
+    def feed(cid: str, **mark) -> list:
+        return [{"url": f"{_ns_site(cid)}/feed.xml", "shape": "rss", "body": row[1],
+                 "items": [{"url": f"{_ns_site(cid)}/news/{row[0]}", "headline": row[1], "date": d,
+                            "date_source": "feed"}], **mark}]
+    ahead = (dt.date.today() + dt.timedelta(days=3)).isoformat()
+    label = "Want To Learn More About Acme"
+    records = {
+        "ns-live": body("ns-live", [row]),
+        "ns-stale": body("ns-stale", [row], failed="HTTP 403 for https://ns-stale.example/news"),
+        "ns-gone": {"id": "ns-gone", "fetched_on": today,
+                    "news": [{"url": f"{_ns_site('ns-gone')}/news", "sha": "abc", "failed": "HTTP 429"}]},
+        "ns-cluster": body("ns-cluster", [row]),
+        "ns-label": body("ns-label", [row]),
+        "ns-feed-old": {**body("ns-feed-old", [], failed="HTTP 403"),
+                        "feed": feed("ns-feed-old", failed="HTTP 403 for the feed")},
+        "ns-feed-new": {**body("ns-feed-new", [], failed="HTTP 403"), "feed": feed("ns-feed-new")},
+        "ns-ahead": {**body("ns-ahead", [row]), "fetched_on": ahead}}
+    store = {
+        "ns-stale": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                     "items": [stored("ns-stale", "an-older-story", "An Older Story About A County Road")]},
+        "ns-gone": {"checked_on": d_old, "state": "items",
+                    "items": [stored("ns-gone", "an-older-story", "An Older Story About A County Road")]},
+        "ns-cluster": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                       "items": [stored("ns-cluster", f"post-{i}", f"A Story About Town Number {i} And Its Permits",
+                                        "json-ld", d_c) for i in range(5)]},
+        "ns-label": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                     "items": [stored("ns-label", f"release-{i}", label, "json-ld", _ns_day(30 + 40 * i)[0])
+                               for i in range(3)]},
+        "ns-feed-old": {"checked_on": d_old, "read_on": d_old, "state": "items", "items": []}}
+    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
+                            {"url": f"{_ns_site(cid)}/news/an-article", "chars": 900, "sha": "def",
+                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in records}
+    with _ns_sweep(records, store, index) as st:
+        code, out = st["run"]("--write")
+        got = st["store"]()
+        want = {"ns-live": (today, "items", today), "ns-stale": (d_old, "items", today),
+                "ns-gone": (None, "unread", today), "ns-cluster": (today, "items", today),
+                "ns-label": (today, "items", today), "ns-feed-old": (d_old, "items", today),
+                "ns-feed-new": (today, "items", today), "ns-ahead": (today, "items", today)}
+        seen = {cid: ((got.get(cid) or {}).get("read_on"), (got.get(cid) or {}).get("state"),
+                      (got.get(cid) or {}).get("checked_on")) for cid in want}
+        if seen != want:
+            errors += fail(f"news.py --write recorded (read_on, state, checked_on) {seen}, expected {want}: "
+                           f"read_on moves only when a newsroom page answered")
+        if len((got.get("ns-stale") or {}).get("items") or []) != 2 or len((got.get("ns-gone") or {}).get("items") or []) != 1:
+            errors += fail("news.py --write: a newsroom that did not answer must keep its stored items")
+        if code != 0 or "this run: 8 companies extracted" not in out \
+                or "7 item(s) added, 3 dropped (3 by rule 5)" not in out:
+            errors += fail(f"news.py --write did not print what the sweep extracted, added and dropped "
+                           f"(exit {code}): {out[-400:]!r}")
+        if len((got.get("ns-cluster") or {}).get("items") or []) != 6:
+            errors += fail(f"news.py --write: five stored items on one machine date and a sixth story "
+                           f"read today must all stand; the sweep left "
+                           f"{len((got.get('ns-cluster') or {}).get('items') or [])}. Rule 7 is asked of "
+                           f"an item when it is first read, never of the store")
+        if [i["headline"] for i in (got.get("ns-label") or {}).get("items") or []] != [row[1]]:
+            errors += fail(f"news.py --write: three stored items under one label, on three dates, must "
+                           f"all leave: {[i['url'][-12:] for i in (got.get('ns-label') or {}).get('items') or []]}")
+        saved = st["saved_index"] or {}
+        shas = {cid: [pg.get("sha") for pg in (saved.get(cid) or {}).get("news") or []] for cid in records}
+        if shas != {**{cid: ["abc", "def"] for cid in records}, "ns-label": [None, "def"]}:
+            errors += fail(f"news.py --write: the company that lost stored items as furniture must have "
+                           f"its newsroom's sha forgotten in the index, and only it: {shas}")
+        cos = {cid: {"id": cid, "name": cid, "website": _ns_site(cid)} for cid in want}
+        legacy = {"checked_on": d_old, "state": "items", "items": got["ns-live"]["items"]}
+        for label, rec, expect in (("read today", got["ns-live"], today),
+                                   ("not re-read since", got["ns-stale"], d_old),
+                                   ("unread, never recorded as read", got["ns-gone"], None),
+                                   ("a record from before read_on", legacy, d_old),
+                                   ("an unread record from before read_on", {**legacy, "state": "unread"}, None)):
+            cid = "ns-live" if rec is legacy or rec.get("items") == legacy["items"] else \
+                next(k for k in want if got.get(k) is rec)
+            on = bb.news_for_board(cos[cid], {cid: rec})[2]
+            if on != expect:
+                errors += fail(f"build_board.news_for_board, {label}: the page would print 'read {on}', "
+                               f"expected {expect}")
+    errors += 1 if st.get("leaked") else 0
+    # nothing to extract
+    with _ns_sweep({}, {}, {}) as st:
+        code, out = st["run"]("--write")
+        if code != 1 or "extracted 0 companies" not in out:
+            errors += fail(f"news.py --write with no newsroom body to read exited {code}; a sweep that "
+                           f"extracted nothing must fail the job")
+        code, _ = st["run"]("--write", "--id", "ns-nobody")
+        if code != 0:
+            errors += fail(f"news.py --write --id (the desk's check-news-now) exited {code} for a company "
+                           f"with nothing to read")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_the_news_door_command_only_takes_out() -> int:
+    """news_door.py HOLDS THE STORE TO THE DOOR AND DOES NOTHING ELSE (2026-12-24).
+
+    A stored date sticks, so a rule about dates reaches a stored item only by
+    taking it out and letting the next sweep read it from nothing; that is this
+    command. Held on a sandbox store: without --write nothing is written; with
+    it the furniture headline, the label three stories were headed with and
+    the second address of one story leave, and every other item is byte for
+    byte what it was (nothing re-dated, re-worded or added); checked_on does
+    not move; a company it does not touch is untouched; the newsroom pages of
+    the companies that lost an item as furniture or for its date have their
+    sha forgotten in the committed index, so the next sweep follows their
+    articles, and no other entry is touched; a second run takes nothing; and
+    the file imports no fetcher and no model.
+
+    AND THE SHARED MACHINE DATES LEAVE ONLY WHEN ASKED (blind review,
+    2026-12-24). The command's first run took rule 7 with the rest, with no
+    page in front of it to excuse anything: 722 items at 80 companies, 19 of
+    CRIMEWATCH's 25 real police posts and 23 of Ease Health's 25 among them.
+    Held: without --dates the clusters are listed and stay; --dates takes
+    them, --not <id> leaves a company's alone, an emptied company is
+    none_found, and items a sweep recorded as printed (date_printed) are never
+    taken."""
+    import fetch_profiles as fp
+    import news
+    import news_door
+    errors = 0
+    d, _ = _ns_day(40)
+
+    def item(cid: str, slug: str, head: str, src: str = "index-text", date: str = d, **kw) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/{slug}", "headline": head, "date": date,
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None, **kw}
+    cluster = [item("ns-a", f"post-{i}", f"A Story About Town Number {i} And Its Permits", "json-ld")
+               for i in range(5)]
+    fine = [item("ns-a", "kept-one", "County Board Picks Acme For Its Dispatch Centre"),
+            item("ns-a", "kept-two", "Acme Opens A Second Office For Its Field Crews", "json-ld", _ns_day(41)[0])]
+    busy = [item("ns-b", f"post-{i}", f"B Story About Town Number {i} And Its Roads", "og:published")
+            for i in range(6)]
+    label = "Want To Learn More About Acme"
+    store = {
+        # the second address of one story (the same day) and a furniture headline
+        "ns-a": {"checked_on": d, "state": "items", "items": cluster + fine + [
+            item("ns-a", "sign-up", "Sign up on our mailing list"),
+            item("ns-a", "kept-one-again", "County Board Picks Acme For Its Dispatch Centre")]},
+        "ns-b": {"checked_on": d, "state": "items", "items": busy},
+        "ns-c": {"checked_on": d, "state": "items", "items": [item("ns-c", "only", "One Good Story About A County")]},
+        "ns-d": {"checked_on": d, "state": "unread", "items": []},
+        # ns-e loses only one story's second address: reading it again cures nothing
+        "ns-e": {"checked_on": d, "state": "items", "items": [
+            item("ns-e", "one", "One Good Story About A County Road"),
+            item("ns-e", "one-again", "One Good Story About A County Road")]},
+        # ns-f loses only a label (rule 5): its articles are where the headlines are
+        "ns-f": {"checked_on": d, "state": "items", "items": [
+            item("ns-f", "a-good-story", "One Good Story About A County Bridge")] + [
+            item("ns-f", f"release-{i}", label, "json-ld", _ns_day(60 + 40 * i)[0]) for i in range(3)]},
+        # ns-g: a busy day a sweep saw printed
+        "ns-g": {"checked_on": d, "state": "items", "items": [
+            item("ns-g", f"post-{i}", f"G Story About Town Number {i} And Its Parks", "json-ld",
+                 date_printed=True) for i in range(5)]}}
+    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
+                            {"url": f"{_ns_site(cid)}/news/post-0", "chars": 900, "sha": "def",
+                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in store}
+    index["ns-e"] = {"news": [{"url": f"{_ns_site('ns-e')}/news", "chars": 900, "sha": "abc"}]}
+
+    def shas() -> dict:
+        return {cid: [pg.get("sha") for pg in e["news"]] for cid, e in json.loads(fp.INDEX.read_text()).items()}
+
+    def run(*argv) -> str:
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            news_door.main(list(argv))
+        return said.getvalue()
+    kept = {cid: ["abc", "def"] for cid in store} | {"ns-e": ["abc"]}
+    before = _data_fingerprint()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-door-"))
+    keep = (news.STORE, fp.INDEX)
+    news.STORE, fp.INDEX = tmp / "news.json", tmp / "index.json"
+    try:
+        news.write_store(store)
+        fp.save_index(index)
+        raw, raw_index = news.STORE.read_bytes(), fp.INDEX.read_bytes()
+        for argv in ((), ("--dates",)):
+            out = run(*argv)
+            if news.STORE.read_bytes() != raw or fp.INDEX.read_bytes() != raw_index or "LOOKED ONLY" not in out:
+                errors += fail(f"news_door.py {' '.join(argv)} without --write changed the store or the "
+                               f"index, or did not say it only looked")
+        if "NOT TAKEN: 11 item(s) at 2 companies" in out or "17 of 27 item(s) at 4 of 6 companies" not in out:
+            errors += fail(f"news_door.py --dates (look) must count the shared machine dates with the "
+                           f"rest: {out[-400:]!r}")
+        # --write alone: furniture, the label and one story's second address; no date is touched
+        out = run("--write")
+        got = json.loads(news.STORE.read_text())
+        a = got["ns-a"]["items"]
+        if sorted(a, key=lambda x: x["url"]) != sorted(cluster + fine, key=lambda x: x["url"]):
+            errors += fail(f"news_door.py --write left {[i['url'][-14:] for i in a]} at ns-a: the furniture "
+                           f"headline and the story's second address leave, and the seven others stand "
+                           f"exactly as stored - the five on one machine date too")
+        if [i["url"][-12:] for i in got["ns-f"]["items"]] != ["a-good-story"] \
+                or [i["url"][-3:] for i in got["ns-e"]["items"]] != ["one"]:
+            errors += fail(f"news_door.py --write: a label on three stories leaves whole, and of one story "
+                           f"at two addresses the shorter stands: {got['ns-f']['items']} {got['ns-e']['items']}")
+        if any(got[c] != store[c] for c in ("ns-b", "ns-c", "ns-d", "ns-g")):
+            errors += fail("news_door.py --write changed a company with nothing to take out: without "
+                           "--dates a shared machine date is listed, not taken")
+        if "6 of 27 item(s) at 3 of 6 companies" not in out or "NOT TAKEN: 11 item(s) at 2 companies" not in out \
+                or not all(c in out for c in ("ns-a", "ns-b", "ns-e", "ns-f")) or "ns-g" in out:
+            errors += fail(f"news_door.py does not print what left, per company and in all, and the "
+                           f"shared machine dates it left in: {out[-500:]!r}")
+        if shas() != kept | {"ns-a": [None, "def"], "ns-f": [None, "def"]}:
+            errors += fail(f"news_door.py --write must forget the newsroom sha of the companies that lost "
+                           f"an item as furniture, and of no other: {shas()}")
+        # --dates, one company left alone
+        out = run("--dates", "--not", "ns-b", "--write")
+        got = json.loads(news.STORE.read_text())
+        if sorted(got["ns-a"]["items"], key=lambda x: x["url"]) != sorted(fine, key=lambda x: x["url"]) \
+                or got["ns-b"] != store["ns-b"] or got["ns-g"] != store["ns-g"] \
+                or "5 of 21 item(s) at 1 of 6 companies" not in out \
+                or "NOT TAKEN: 6 item(s) at 1 companies" not in out:
+            errors += fail(f"news_door.py --dates --not ns-b --write: ns-a's five leave, ns-b's six and "
+                           f"the five a sweep saw printed stand: {out[-400:]!r}")
+        out = run("--dates", "--write")
+        got = json.loads(news.STORE.read_text())
+        if got["ns-b"] != {"checked_on": d, "state": "none_found", "items": []} or got["ns-g"] != store["ns-g"]:
+            errors += fail(f"news_door.py --dates --write: a company left with nothing is none_found with "
+                           f"its checked_on unmoved, not {got['ns-b']}; and date_printed items stand")
+        if shas() != kept | {c: [None, "def"] for c in ("ns-a", "ns-b", "ns-f")}:
+            errors += fail(f"news_door.py --dates --write must forget the newsroom sha of the company "
+                           f"that lost items to their date: {shas()}")
+        once = news.STORE.read_bytes()
+        run("--dates", "--write")
+        if news.STORE.read_bytes() != once:
+            errors += fail("news_door.py --write a second time changed the store again")
+    finally:
+        news.STORE, fp.INDEX = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    if _data_fingerprint() != before:
+        errors += fail("the news_door check changed the real data/")
+    src = (ROOT / "scripts" / "news_door.py").read_text()
+    if re.search(r"^\s*(?:import|from)\s+(?:ats|llm|requests|fetch_profiles|news_reader|read_page)\b", src, re.M) \
+            or re.search(r"\bfp\.(?!index\(|save_index\(|INDEX\b)\w+", src):
+        errors += fail("news_door.py imports a fetcher or the model: it reads data/news.json and nothing else")
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -67798,6 +68846,127 @@ def check_watchdog_sees_a_weekly_sweep_that_never_ran() -> int:
 
 
 
+def check_watchdog_sees_a_news_sweep_that_stopped() -> int:
+    """A news sweep that stopped opens the watchdog issue (engines audit, 2026-12-24).
+
+    Nothing watched news.yml: fifty-five of fifty-eight runs were cancelled from
+    2026-09-13 to 09-26 and nothing was committed for two weeks, and on 12-17
+    eight runs in a row failed over 40 hours, while every company page went on
+    printing the news it had. watchdog.news_faults asks two things, driven here
+    against a throwaway root and a fake GitHub: the newest checked_on in
+    data/news.json is no more than NEWS_STALE_DAYS days old (read everywhere),
+    and a commit shaped like news.yml's own ("news: <stamp> sweep") reached main
+    in NEWS_COMMIT_HOURS hours (asked only in Actions; a failed question is a
+    soft "could not ask GitHub"). It says nothing where news.yml has no
+    schedule, and check() carries what it finds."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    now = dt.datetime.now(dt.timezone.utc)
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    yml = (ROOT / ".github" / "workflows" / "news.yml").read_text()
+    if 'git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ) sweep"' not in yml:
+        errors += fail("news.yml no longer commits 'news: <UTC stamp> sweep': the watchdog's NEWS_COMMIT "
+                       "must still know a sweep's commit when it sees one")
+    sweep = {"commit": {"message": f"news: {now - dt.timedelta(hours=5):%Y-%m-%dT%H:%MZ} sweep"}}
+    other = [{"commit": {"message": m}} for m in ("Refresh 2099-01-01", "News: a fix to the news reader",
+                                                    "news: desk check of one company")]
+
+    def gh(window, pages=None):
+        def fetch(path):
+            asked.append(path)
+            if pages:
+                return pages[int(re.search(r"[?&]page=(\d+)", path).group(1)) - 1]
+            return window
+        return fetch
+
+    def day(back: int) -> str:
+        return (now.date() - dt.timedelta(days=back)).isoformat()
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t)
+        (root / "data").mkdir()
+        store = root / "data" / "news.json"
+
+        def records(*backs) -> None:
+            store.write_text(json.dumps({f"co-{i}": {"checked_on": day(b), "state": "items", "items": []}
+                                         for i, b in enumerate(backs)}))
+        records(9)
+        asked = []
+        if watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog spoke about a news sweep where news.yml is not there")
+        (root / ".github" / "workflows").mkdir(parents=True)
+        (root / ".github" / "workflows" / "news.yml").write_text("name: news\non:\n  workflow_dispatch: {}\n")
+        if watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog spoke about a news sweep nobody schedules")
+        (root / ".github" / "workflows" / "news.yml").write_text(
+            "name: news\non:\n  schedule:\n    - cron: '0 1 * * *'\n")
+        # the data, read everywhere
+        for label, backs, want in (("checked today and long ago", (40, 0), []),
+                                   (f"newest {watchdog.NEWS_STALE_DAYS} days old", (30, watchdog.NEWS_STALE_DAYS), []),
+                                   (f"newest {watchdog.NEWS_STALE_DAYS + 1} days old",
+                                    (30, watchdog.NEWS_STALE_DAYS + 1), [True])):
+            records(*backs)
+            got = watchdog.news_faults(env={}, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on a news store {label}: faults {got}, expected {want}")
+        store.write_text(json.dumps({"co-0": {"state": "items", "items": []}}))
+        got = watchdog.news_faults(env={}, now=now, root=root)
+        if [h for _, _, h in got] != [True] or "no company with a checked_on" not in got[0][0]:
+            errors += fail(f"watchdog on a news store with no checked_on at all: {got}")
+        store.unlink()
+        if watchdog.news_faults(env={}, now=now, root=root):
+            errors += fail("the watchdog spoke about a data/news.json that is not there (the sweep's own "
+                           "step fails on that)")
+        # the commit, asked in Actions only
+        records(0)
+        full_page = [other[0]] * 100
+        for label, fetch, want in (
+                ("a sweep's own commit on main", gh(other + [sweep]), []),
+                ("commits that only mention news", gh(other), [True]),
+                ("no commit at all", gh([]), [True]),
+                ("the sweep's commit on the second page", gh(None, pages=[full_page, [sweep]]), []),
+                ("no sweep in more commits than it asks for", gh(None, pages=[full_page] * watchdog.NEWS_PAGES),
+                 [False])):
+            asked = []
+            got = watchdog.news_faults(env=env, fetch=fetch, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on '{label}': faults {got}, expected {want}")
+        asked = []
+        watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root)
+        since = now - dt.timedelta(hours=watchdog.NEWS_COMMIT_HOURS)
+        if not asked or f"since={since:%Y-%m-%dT%H:%M:%SZ}" not in asked[0] or "sha=main" not in asked[0]:
+            errors += fail(f"the watchdog asked {asked[:1]}: main's commits of the last "
+                           f"{watchdog.NEWS_COMMIT_HOURS} hours")
+
+        def boom(path):
+            raise OSError("api down")
+        got = watchdog.news_faults(env=env, fetch=boom, now=now, root=root)
+        if [h for _, _, h in got] != [False] or "could not ask GitHub" not in got[0][0]:
+            errors += fail(f"a GitHub API failure is not a soft 'could not ask GitHub' note: {got}")
+        asked = []
+        if watchdog.news_faults(env={}, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("news_faults asked GitHub outside Actions, with no token")
+        # a stale store and a missing commit are two faults, both said
+        records(watchdog.NEWS_STALE_DAYS + 3)
+        got = watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root)
+        if [h for _, _, h in got] != [True, True]:
+            errors += fail(f"watchdog on a stale news store with no sweep commit: {got}")
+    # check() carries it, and a hard one fails the watchdog
+    keep = (watchdog.news_faults, watchdog.scrub_faults, watchdog.role_review_faults,
+            watchdog.deploy_faults, watchdog.workday_snapshot_faults)
+    try:
+        watchdog.scrub_faults = watchdog.role_review_faults = watchdog.deploy_faults = \
+            watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.news_faults = lambda *a, **k: [("no news sweep has reached main in 36 hours", "x", True)]
+        got = watchdog.check()
+    finally:
+        (watchdog.news_faults, watchdog.scrub_faults, watchdog.role_review_faults,
+         watchdog.deploy_faults, watchdog.workday_snapshot_faults) = keep
+    if not any(f["what"].startswith("no news sweep") and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the news sweep's fault: {got}")
+    return errors
+
+
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -98168,6 +99337,47 @@ def check_a_slow_site_cannot_outlast_the_sweep() -> int:
     if "PYTHONUNBUFFERED" not in yml:
         errors += fail("news.yml buffers the sweep's output: a stalled run logs nothing")
     return errors
+
+def check_the_news_sweep_saves_one_cache_a_day() -> int:
+    """news.yml's cache is keyed by the day, not by the run (engines audit, 2026-12-24).
+
+    Keyed by github.run_id, every run missed its key, restored the newest copy
+    by prefix and saved a whole new one at its end: 1.6 GB four times a day. On
+    2026-12-24 the repository held six of them, 10.1 GB against GitHub's 10 GB
+    limit, with GitHub deleting the oldest as fast as the sweep made them. The
+    key is now the UTC day, set by a step of its own, so the day's later runs
+    hit it exactly and save nothing. Held: the key names that step's output and
+    nothing that differs between two runs of one day, the step writes a date
+    and no time, the restore prefixes are still there (a new day starts from
+    yesterday's copy, and write-profiles.yml restores by the same prefix), and
+    the step comes before the fetch."""
+    errors = 0
+    yml = (ROOT / ".github" / "workflows" / "news.yml").read_text()
+    code = "\n".join(ln for ln in yml.splitlines() if not ln.lstrip().startswith("#"))
+    m = re.search(r"uses: actions/cache@v\d+\n(?:.*\n)*?\s+key: (.+)\n\s+restore-keys: \|\n((?:\s+\S+\n)+)", code)
+    if not m:
+        return fail("news.yml no longer restores data/http_cache with a key and restore-keys: every "
+                    "request of the sweep would be a full fetch")
+    key, prefixes = m.group(1), m.group(2).split()
+    step = re.search(r"\$\{\{\s*steps\.([\w-]+)\.outputs\.(\w+)\s*\}\}", key)
+    if "run_id" in key or "run_number" in key or "run_attempt" in key or "github.sha" in key or not step:
+        errors += fail(f"news.yml keys its cache {key!r}: a key no earlier run of the day can have saved "
+                       f"makes every run save a new 1.6 GB copy")
+    else:
+        made = re.search(rf"id: {re.escape(step.group(1))}\n\s+run: (.+)\n", code)
+        if not made or f'echo "{step.group(2)}=$(date -u +%F)"' not in made.group(1):
+            errors += fail(f"news.yml's cache key reads steps.{step.group(1)}.outputs.{step.group(2)}, and "
+                           f"that step does not write the UTC date and nothing finer: "
+                           f"{made.group(1) if made else None!r}")
+        elif code.index(made.group(0)) > code.index("uses: actions/cache@"):
+            errors += fail("news.yml names the day's cache after the step that restores it")
+    if not key.startswith("news-http-cache-") or prefixes[:2] != ["news-http-cache-", "http-cache-"]:
+        errors += fail(f"news.yml's cache key {key!r} / restore-keys {prefixes}: a new day must start from "
+                       f"the newest news-http-cache-, then the nightly's http-cache-")
+    if code.index("uses: actions/cache@") > code.index("scripts/fetch_profiles.py --news"):
+        errors += fail("news.yml restores the cache after the sweep has fetched")
+    return errors
+
 
 def check_the_supplier_export_follows_every_intake() -> int:
     """The supplier export is rebuilt after an intake, from any checkout here
@@ -131483,6 +132693,49 @@ def _nr_page() -> tuple:
     return text, [ua, ub], _nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", ub))
 
 
+def check_news_reader_drops_a_url_python_cannot_parse() -> int:
+    """A URL PYTHON CANNOT PARSE IS DROPPED, NOT RAISED (engines audit, 2026-12-24).
+
+    news_reader.ground normalised the reader's url before asking whether the
+    page links it. On GitHub's Python 3.12 urlsplit raises ValueError on a
+    bracketed host ("https://[link removed]/x", the href that stopped the news
+    sweep on 2026-12-17), and in the reader that ends a paid batch with the
+    company's answer lost. Python here may be older and not raise, so the check
+    makes news._norm_url raise as 3.12 does: the item is dropped as
+    url_not_on_page - even when the page's own links carry that text - and the
+    other items of the answer are kept."""
+    import news
+    import news_reader as nr
+    errors = 0
+    co = _nr_company()
+    a, b = "Acme Opens New Regional Office In Ohio", "Acme Launches Fare Payment Platform For Cities"
+    ua, bad = _nr_href("office"), "https://[link removed]/acme-fare"
+    page = f"Dec 10, 2026 {a} Dec 3, 2026 {b}"
+    real = news._norm_url
+
+    def as_312(u):
+        if "[" in u:
+            raise ValueError("Invalid IPv6 URL")
+        return real(u)
+    news._norm_url = as_312
+    try:
+        for label, links in (("the page does not link it", [ua]), ("the page's links carry it", [ua, bad])):
+            try:
+                r = nr.ground(_nr_items((a, "Dec 10, 2026", ua), (b, "Dec 3, 2026", bad)),
+                              {_nr_href(""): page}, links, co, _NR_TODAY)
+            except ValueError as exc:
+                errors += fail(f"news reader, a url Python cannot parse ({label}): ground raised {exc!r} "
+                               f"and the batch would end with this company's answer lost")
+                continue
+            codes = {d["url"]: d["code"] for d in r["dropped"]}
+            if [k["url"] for k in r["kept"]] != [ua] or codes.get(bad) != "url_not_on_page":
+                errors += fail(f"news reader, a url Python cannot parse ({label}): kept "
+                               f"{[k['url'] for k in r['kept']]}, dropped {codes}")
+    finally:
+        news._norm_url = real
+    return errors
+
+
 def check_news_reader_spot_check_drops_the_company() -> int:
     """AN ARTICLE'S OWN DATE OUTRANKS THE PAGE'S PAIRING.
 
@@ -131670,8 +132923,9 @@ def check_the_news_sweep_keeps_reader_items() -> int:
     times a day over every newsroom and finds nothing dated on the pages the
     reader was needed for; it merges (news.merge_items), so a sweep after a land
     leaves the reader's items where they are. Where the parser itself reads one
-    of those urls, the parser's headline and date win - today's reading, as for
-    any stored item - and first_seen stays the day the item was first shown."""
+    of those urls, the parser's headline wins - today's reading, as for any
+    stored item - while the date first stored stays (the first date sticks,
+    2026-12-24) and first_seen stays the day the item was first shown."""
     import fetch_profiles as fp
     import news
     import news_reader as nr
@@ -131703,10 +132957,15 @@ def check_the_news_sweep_keeps_reader_items() -> int:
             if (by.get(ub) or {}).get("date_source") != "reader":
                 errors += fail(f"news.py --write after a land lost the reader's item: {sorted(by)}")
             a = by.get(ua) or {}
-            want = ("reader", "2026-12-10") if page != html_page else ("index-text", "2026-12-11")
+            want = ("reader", "2026-12-10")
             if (a.get("date_source"), a.get("date")) != want or a.get("first_seen") != "2026-12-12":
                 errors += fail(f"news.py --write: the shared url is {a}; want source/date {want} and "
                                "first_seen the land's day")
+            want_head = ("Acme Opens New Regional Office In Ohio" if page != html_page
+                         else "Acme Opens Its New Regional Office In Ohio Today")
+            if a.get("headline") != want_head:
+                errors += fail(f"news.py --write: the shared url's headline is {a.get('headline')!r}, "
+                               f"want {want_head!r} (the parser's reading where it read one)")
     errors += 1 if st.get("leaked") else 0
     return errors
 
@@ -132506,6 +133765,77 @@ def check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index() -> int:
     return errors
 
 
+def check_the_watch_sweep_keeps_why_a_newsroom_did_not_read() -> int:
+    """A FAILED RE-READ KEEPS ITS REASON AND WHAT WAS READ BEFORE (engines audit,
+    2026-12-24). revisit_news kept a page it could not re-read "as it was" and
+    threw the reason away; on GitHub "as it was" is the index's own entry (a
+    sha, no text), which index_entry wrote back as {"url", "unread": None} -
+    520 newsroom pages in the committed index had neither a sha nor a reason -
+    and the run printed "0 site(s) unread" while 126 companies were unread.
+
+    fetch_profiles --news --write over a fake web, no bodies (the CI state):
+    a 403, a 429, a 202, a 404, a dead host and a robots.txt refusal each keep
+    the page's sha and chars in the index with why it failed, the run prints
+    the failures by kind and how many companies had one, the newsroom that
+    answered carries no `failed`, and a page that answers on the next run
+    loses the mark - with the sha it had, so that answer is not taken for a
+    change and no article is fetched."""
+    import fetch_profiles as fp
+    import requests
+    errors = 0
+    kinds = {"ok": 200, "403": 403, "429": 429, "202": 202, "404": None, "dead": 200, "robots": 200}
+    site = {k: f"https://www.watch-{k}-fixture.com" for k in kinds}
+    cos = [_np_company(f"np-{k}", site[k]) for k in kinds]
+    page = _np_page(site["ok"], 3)
+    sha = hashlib.sha256(fp.text_of(page).encode("utf-8")).hexdigest()[:16]
+    index = {f"np-{k}": {"website": site[k], "about": [], "unread": None, "no_news_page": False,
+                         "news": [{"url": f"{site[k]}/news", "chars": 777,
+                                   "sha": sha if k == "ok" else "0123456789abcdef"}]} for k in kinds}
+    with _np_sandbox(cos, index) as st:
+        for k, status in kinds.items():
+            if status:
+                st["web"][f"{site[k]}/news"] = (status, _np_page(site[k], 3))
+        st["dead"]["www.watch-dead-fixture.com"] = requests.exceptions.ConnectionError("Connection reset by peer")
+        st["robots"][site["robots"]] = "User-agent: *\nDisallow: /\n"
+        out = st["run"]("--news", "--refetch", "--write", "--workers", "1")
+        now = st["index_now"]()
+        want = {"403": "HTTP 403", "429": "HTTP 429", "202": "HTTP 202", "404": "HTTP 404",
+                "dead": "network error", "robots": "robots.txt"}
+        for k, said in want.items():
+            pg = ((now.get(f"np-{k}") or {}).get("news") or [{}])[0]
+            if pg.get("sha") != "0123456789abcdef" or pg.get("chars") != 777 or said not in str(pg.get("failed")):
+                errors += fail(f"watch sweep, a newsroom that answered {k}: the index entry is {pg}; it "
+                               f"must keep the sha and chars it had and say why it failed ({said})")
+        ok = ((now.get("np-ok") or {}).get("news") or [{}])[0]
+        if "failed" in ok or ok.get("sha") != sha:
+            errors += fail(f"watch sweep: the newsroom that answered is recorded {ok}")
+        line = next((ln for ln in out.splitlines() if "news fetches that did not read" in ln), "")
+        if ": 6 (" not in line or any(f"1 {k} at 1 companies" not in line
+                                       for k in ("403", "429", "202", "404", "network", "robots")):
+            errors += fail(f"fetch_profiles --news did not print its failures by kind: {line!r} "
+                           f"(the run said {out[-300:]!r})")
+        # it answers again: the mark goes, and the unchanged page is not a change
+        st["web"][f"{site['403']}/news"] = (200, page.replace(site["ok"], site["403"]))
+        now["np-403"]["news"][0]["sha"] = hashlib.sha256(
+            fp.text_of(page.replace(site["ok"], site["403"])).encode("utf-8")).hexdigest()[:16]
+        (st["tmp"] / "index.json").write_text(json.dumps(now))
+        shutil.rmtree(st["tmp"] / "site_pages", ignore_errors=True)       # CI holds no bodies
+        st["asked"].clear()
+        st["run"]("--news", "--refetch", "--write", "--workers", "1", "--id", "np-403")
+        pg = ((st["index_now"]().get("np-403") or {}).get("news") or [{}])[0]
+        if "failed" in pg or not pg.get("sha"):
+            errors += fail(f"watch sweep: a newsroom that answers again still carries its failure: {pg}")
+        if any("/news/" in u for u in st["asked"]):
+            errors += fail(f"watch sweep: a newsroom that answered again unchanged had its articles "
+                           f"fetched: {[u for u in st['asked'] if '/news/' in u][:3]}")
+    errors += len(st["leaked"])
+    for said, kind in (("HTTP 503 for https://x", "5xx"), ("only 12 chars of text", "no text"),
+                       (fp.BUDGET_SPENT, "out of time"), ("something else", "other")):
+        if fp.fail_kind(said) != kind:
+            errors += fail(f"fetch_profiles.fail_kind({said!r}) = {fp.fail_kind(said)!r}, expected {kind!r}")
+    return errors
+
+
 def check_the_probe_checks_touch_no_network_and_no_data() -> int:
     """THE PROBE'S CHECKS ASK NOTHING OF THE WEB AND WRITE NOTHING REAL, and a
     look-only run writes nothing at all. ats._get, ats._one and robots.txt are
@@ -132697,7 +134027,13 @@ def check_the_watch_sweep_rereads_a_probed_feed() -> int:
     2026-12-19). Such a page links fewer than three articles by definition, so
     re-reading the page alone finds nothing new; the committed entry names
     the feed, and revisit_news - from the committed index alone, as news.yml
-    runs it with no bodies - reads it again, so a new item is found."""
+    runs it with no bodies - reads it again, so a new item is found.
+
+    AND A FEED THAT DID NOT ANSWER SAYS SO (blind review, 2026-12-24: the mark
+    could be dropped and every check stayed green). What was read of it before
+    is kept, marked `failed` with the reason, so news.extract does not count
+    those items as a read of the site today (read_on); the mark goes when the
+    feed answers again."""
     import fetch_profiles as fp
     import news
     errors = 0
@@ -132724,6 +134060,29 @@ def check_the_watch_sweep_rereads_a_probed_feed() -> int:
         again = fp.index_entry(rec, entry)
         if again.get("feeds") != [feed]:
             errors += fail(f"a watch sweep's index entry forgot the feed: {again.get('feeds')!r}")
+        # the site stops answering: the page and the feed both refuse (the body is on disk here)
+        today = dt.date.today().isoformat()
+        if news.extract(_np_company(), rec, today).get("read_on") != today:
+            errors += fail("news.extract: a newsroom and feed read today are not a read of today")
+        was = (st["web"][f"{_NP_A}/newsroom"], st["web"][feed])
+        st["web"][f"{_NP_A}/newsroom"] = st["web"][feed] = (403, "")
+        robots._CACHE.clear()
+        silent = fp.revisit_news(_np_company(), rec, entry)
+        kept = (silent.get("feed") or [{}])[0]
+        if len(kept.get("items") or []) != len(rec["feed"][0]["items"]) or "403" not in str(kept.get("failed")):
+            errors += fail(f"a feed that refused must keep what was read of it before, marked `failed` "
+                           f"with the reason: failed={kept.get('failed')!r}, {len(kept.get('items') or [])} items")
+        got = news.extract(_np_company(), silent, today)
+        if got.get("read_on") is not None or not got["items"]:
+            errors += fail(f"news.extract counted a feed carried forward from before as a read of the "
+                           f"site today (read_on {got.get('read_on')!r}, {len(got['items'])} items)")
+        st["web"][f"{_NP_A}/newsroom"], st["web"][feed] = was
+        robots._CACHE.clear()
+        back = fp.revisit_news(_np_company(), silent, fp.index_entry(silent, entry))
+        if any("failed" in f for f in back.get("feed") or [{"failed": 1}]) \
+                or news.extract(_np_company(), back, today).get("read_on") != today:
+            errors += fail(f"a feed that answers again must lose its `failed` mark and count as a read: "
+                           f"{[f.get('failed') for f in back.get('feed') or []]}")
     errors += len(st["leaked"])
     return errors
 
@@ -135262,6 +136621,7 @@ def main() -> int:
     errors += check_watchdog_sees_a_red_selftest_on_main()
     errors += check_watchdog_sees_a_board_behind_mains_data()
     errors += check_watchdog_sees_a_weekly_sweep_that_never_ran()
+    errors += check_watchdog_sees_a_news_sweep_that_stopped()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
@@ -135689,6 +137049,7 @@ def main() -> int:
     errors += check_the_careers_rules_hold_at_their_edges()
     errors += check_the_finders_find_no_less_than_they_did()
     errors += check_the_news_sweep_stops_before_the_job_does()
+    errors += check_the_news_sweep_saves_one_cache_a_day()
     errors += check_a_slow_site_cannot_outlast_the_sweep()
     errors += check_sled_hq_jobs_reach_the_board()
     errors += check_co_bidders_from_hq_become_suggestions_a_person_rules_on()
@@ -136055,8 +137416,16 @@ def main() -> int:
     errors += check_group_placer_review_sheet()
     errors += check_news_extractor_refuses_undated()
     errors += check_news_index_skips_a_link_python_cannot_parse()
+    errors += check_one_bad_news_page_does_not_stop_the_sweep()
+    errors += check_an_article_is_dated_by_its_own_node_and_its_own_headline()
+    errors += check_a_machine_date_five_items_share_is_refused()
+    errors += check_a_stored_news_date_does_not_move()
+    errors += check_news_headline_is_the_articles_own_and_furniture_is_refused()
+    errors += check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered()
+    errors += check_the_news_door_command_only_takes_out()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
+    errors += check_news_reader_drops_a_url_python_cannot_parse()
     errors += check_news_reader_spot_check_drops_the_company()
     errors += check_news_reader_lands_no_contact_details()
     errors += check_news_reader_land_merges_and_is_idempotent()
@@ -136074,6 +137443,7 @@ def main() -> int:
     errors += check_a_company_never_read_is_visited_before_it_is_probed()
     errors += check_a_company_probed_within_thirty_days_is_skipped()
     errors += check_the_watch_sweep_rereads_a_probed_newsroom_from_the_index()
+    errors += check_the_watch_sweep_keeps_why_a_newsroom_did_not_read()
     errors += check_the_probe_checks_touch_no_network_and_no_data()
     errors += check_the_probe_takes_a_redirect_only_to_a_newsroom()
     errors += check_a_probed_newsroom_survives_a_refetch_and_a_write_up()

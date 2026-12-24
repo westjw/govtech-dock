@@ -371,6 +371,25 @@ LEAD_DATE = re.compile(
 # the first thing the anchor text handed us.
 READ_TIME = re.compile(r"^\s*\d{1,3}\s*min(?:ute)?s?\s+read\b[\s:|\u00b7\u2013\u2014-]*", re.I)
 
+# THE SAME CHIPS AT THE OTHER END, and a bullet in front. YuJa's cards read
+# "<headline> December 23, 2026 | < 1 min read" and KYND's "* 2 min read PRESS
+# RELEASE: <headline>" behind a bullet READ_TIME's ^ never got past: 54 stored
+# headlines at 8 companies carried a reading-time chip on 2026-12-24. The date
+# in a trailing chip is the card's date, as a leading one is.
+#
+# (the lookbehind: the chip is looked for from the START of a run of
+# separators only. Without it the search tried every position inside the run
+# and re-read the rest of it each time - a card whose text was a rule of
+# 20,000 dashes took 34 seconds here, 0.00 on main, and one page must not
+# cost the sweep. Blind review's timing probe, 2026-12-24.)
+LEAD_BULLET = re.compile(r"^[\s\u2022\u00b7|]+")
+TAIL_CHIP = re.compile(
+    r"(?<![\s|\u00b7\u2022\u2013\u2014-])[\s|\u00b7\u2022\u2013\u2014-]*"
+    r"(?:(?P<date>(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+"
+    r"(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?20\d\d)[\s|\u00b7\u2022\u2013\u2014-]*)?"
+    r"(?:<\s*)?\d{1,3}\s*min(?:ute)?s?\.?\s+read\b[\s.]*"
+    r"(?:read(?:\s+more)?\s*[\u2192\u00bb>]*\s*)?$", re.I)
+
 LEAD_LABEL = re.compile(
     r"^(article|blog|news|press release|press|customer stor(y|ies)|case stud(y|ies)|"
     r"insight|insights|resource|resources|story|stories|update|updates|"
@@ -412,6 +431,7 @@ def _headline(s: str) -> tuple[str, str | None]:
     # until nothing peels.
     for _ in range(6):
         before = s
+        s = LEAD_BULLET.sub("", s)
         m = LEAD_DATE.match(s)
         if m:
             date = date or parse_date(m.group(0))
@@ -424,6 +444,10 @@ def _headline(s: str) -> tuple[str, str | None]:
             s = s[m3.end():].strip()
         if s == before:
             break
+    m = TAIL_CHIP.search(s)
+    if m:
+        date = date or parse_date(m.group("date") or "")
+        s = s[:m.start()].strip()
     return s, date
 
 
@@ -546,12 +570,322 @@ def _metas(html: str) -> dict:
     return d
 
 
-def _ld_date(html: str) -> str | None:
+# THE ARTICLE'S OWN NODE, NOT THE FIRST DATE IN THE BLOB (engines audit,
+# 2026-12-24). This took the first "datePublished" anywhere in any JSON-LD on
+# the page. A blog post's JSON-LD is very often the BLOG: one CollectionPage
+# whose hasPart lists other posts, so every Holly post was stored on 2025-01-22,
+# the date of the first post the list names (18 of 18 items). Whole store that
+# day: 96 companies held 5 or more items on one machine-read date, 893 items.
+#
+# A node can be this page's only where the document says so: at the top, in
+# @graph, or under mainEntity / mainEntityOfPage. Anything nested under another
+# key (hasPart, itemListElement, blogPost, isPartOf, author ...) is something
+# the page MENTIONS. Of those, the node whose url or headline is this page's
+# is the article; a node that names another address is not; and when nothing
+# matches, a date is taken only if every remaining node states the same one.
+_LD_OWN = ("@graph", "mainentity", "mainentityofpage")
+_LD_LISTED = re.compile(r'"(?:hasPart|itemListElement|blogPosts?|isPartOf)"', re.I)
+
+
+def _ld_nodes(html: str) -> list[dict]:
+    """Every JSON-LD node on the page that states a datePublished and is not
+    listed under something else."""
+    out = []
     for blob in LD.findall(html or ""):
-        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', blob)
+        try:
+            todo = [json.loads(blob)]
+        except ValueError:
+            # JSON a strict parser refuses (a trailing comma, a raw newline)
+            # is still read when it can only mean one thing: one date, no list
+            said = set(re.findall(r'"datePublished"\s*:\s*"([^"]+)"', blob))
+            if len(said) == 1 and not _LD_LISTED.search(blob):
+                out.append({"datePublished": said.pop()})
+            continue
+        while todo:
+            n = todo.pop(0)
+            if isinstance(n, list):
+                todo[:0] = n
+            elif isinstance(n, dict):
+                if isinstance(n.get("datePublished"), str):
+                    out.append(n)
+                todo[:0] = [v for k, v in n.items()
+                            if k.lower() in _LD_OWN and isinstance(v, (dict, list))]
+    return out
+
+
+def _same_page(u: str, page: str) -> bool:
+    try:
+        return _norm_url(up.urljoin(page, u.split("#")[0])) == _norm_url(page)
+    except ValueError:
+        return False
+
+
+# THE PAGE'S OWN ADDRESS IS ALSO THE ONE IT GIVES ITSELF. A node "names
+# another page" was judged against the address fetched alone, and a site that
+# serves a post at one address and calls it by another lost its only date:
+# HelioCampus (/blog/x fetched, /resources/blog/x named), TeamDynamix (hub.
+# fetched, www. named), Opendatasoft (renamed huwise.com) and InTime, each
+# with one dated node, the page's <link rel="canonical"> naming the same
+# address the node does (blind review, 2026-12-24).
+CANON = re.compile(r"""<link\b[^>]*\brel\s*=\s*["']?canonical\b[^>]*>""", re.I)
+
+
+def _addresses(html: str, url: str, metas: dict) -> list[str]:
+    """Every address this page has: the one fetched, its canonical link, its og:url."""
+    out = [url] if url else []
+    m = CANON.search(html or "")
+    h = HREF.search(m.group(0)) if m else None
+    for v in (h.group(2) if h else "", metas.get("og:url") or ""):
+        v = htmllib.unescape(v).strip()
+        if v:
+            try:
+                out.append(up.urljoin(url, v))
+            except ValueError:
+                pass
+    return out
+
+
+def _ld_date(html: str, url: str = "", head: str = "", pages=None) -> str | None:
+    """The datePublished of the JSON-LD node that is THIS page, or None.
+    `pages` is _addresses(): every address the page has."""
+    want = norm(head)
+    pages = pages or ([url] if url else [])
+    own, titled, loose = [], [], []
+    for n in _ld_nodes(html):
+        date = parse_date(n["datePublished"])
+        if not date:
+            continue
+        me = n.get("mainEntityOfPage")
+        named = [v for v in ([n.get("url"), me] if not isinstance(me, dict)
+                             else [n.get("url"), me.get("@id"), me.get("url")])
+                 if isinstance(v, str) and v.strip()]
+        ident = named + ([n["@id"]] if isinstance(n.get("@id"), str) else [])
+        title = norm(str(n.get("headline") or n.get("name") or ""))
+        if any(_same_page(v, pg) for v in ident for pg in pages):
+            own.append(date)
+        elif len(want) >= MIN_HEAD and len(title) >= MIN_HEAD and (want in title or title in want):
+            titled.append(date)
+        elif url and named:
+            continue                      # it names another page: that page's date
+        else:
+            loose.append(date)
+    # (a node that names this page's address outranks one known only by its
+    # headline: BCHex's posts carry a second node under the same headline that
+    # names an older address and an older day)
+    own = own or titled
+    if own:
+        # TWO NODES THAT ARE BOTH THIS PAGE AND DISAGREE NAME NO DATE. SEPCO's
+        # posts carry two BlogPosting nodes for the one page, a hand-written
+        # one dated 2024-10-01 on every post and the publishing system's own
+        # (read live 2026-12-24: 2024-10-01 and 2026-08-10 on one post); the
+        # first was taken and all 25 of its items were stored on 2024-10-01.
+        # A day apart is a time zone, more is two answers.
+        days = sorted(dt.date.fromisoformat(d) for d in set(own))
+        return own[0] if (days[-1] - days[0]).days <= 1 else None
+    return loose[0] if len(set(loose)) == 1 else None
+
+
+# A <time> IS THE ARTICLE'S ONLY WHERE IT STANDS WITH THE HEADLINE, OR WHERE
+# IT IS THE ONLY ONE THE PAGE HAS. The first <time datetime> anywhere on the
+# page was taken, and on Jenzabar's posts that is the first of two "Recent
+# Blogs" cards 27,000 characters below the <h1>: 23 of its 25 items were
+# stored on 2026-12-09 while each page prints its own date under its headline.
+# Inside the <article> that holds the <h1> when there is one, else within this
+# many characters of markup round the <h1>.
+#
+# Then, where that finds none: a page whose only <time> it is has nobody
+# else's to confuse it with. The window alone refused dates that had been
+# read correctly (blind review, 2026-12-24, old reader against new over 2,008
+# companies' saved pages: 104 kept items at 36 companies became "no date").
+# DeleteMe and GovSkills print no <h1> at all and one <time>; Rain Bird's one
+# <time> is 48,000 characters of markup after its <h1>, with "Thu, 07/23/2026"
+# printed directly under the headline. A template that stamps one <time> on
+# every post is what shelf rule 7 is for.
+#
+# And a numeric date on the byline line under the headline ("07/23/2026",
+# which reads two ways and so overrules nothing) picks its own <time> out of
+# several: the two agreeing is the page saying it twice.
+TIME_BEFORE, TIME_AFTER = 600, 3000
+
+
+def _time_date(html: str, h1, numeric=()) -> str | None:
+    if h1:
+        lo, hi = max(0, h1.start() - TIME_BEFORE), h1.end() + TIME_AFTER
+        a = html.rfind("<article", 0, h1.start())
+        if a >= 0 and html.find("</article>", a, h1.start()) < 0:
+            z = html.find("</article>", h1.end())
+            if z >= 0:
+                lo, hi = a, z
+        m = TIME_DT.search(html, lo, hi)
         if m:
             return parse_date(m.group(1))
+    stamps = [parse_date(s) for s in TIME_DT.findall(html)]
+    if len(stamps) == 1:
+        return stamps[0]
+    return next((d for d in numeric if d in stamps), None)
+
+
+# THE DATE A READER SEES BESIDE THE HEADLINE IS THE DATE. The ruling is a date
+# the company's own site PRINTED; markup is how we usually find it, and where
+# the two differ the markup is the one that is wrong. Measured live 2026-12-24:
+# Intangles prints "July 7, 2026" under its headline and its JSON-LD says
+# 2026-10-07 (a migration stamp).
+#
+# "BESIDE" IS THE ARTICLE'S OWN <h1> AND THE LINES THAT TOUCH IT, in the
+# rendered text: the short lines directly under it (a byline, a chip row),
+# never the body's first sentence, which names events; and, in the three
+# lines directly above it, a line that is a date and little else ("Blog | April
+# 14, 2025 |", "May 28, 2026 10 min read"; i-PRO prints "August 12, 2026" and
+# two share labels between it and the headline). Above a headline is also
+# where a notice bar and the neighbouring posts' cards stand, and those are
+# sentences and titles. The first cut of this searched the text for the
+# headline's words, up to three times, and took the nearest date in the 90
+# characters before any of them. Blind review, 2026-12-24, over 13,772 saved
+# article pages: of 8,674 whose own node states a date, 245 at 53 companies
+# were re-dated by more than a day, and at least 52 at 6 companies wrongly -
+# Veovo, seven items, from a site banner four lines above the headline ("Visit
+# us at ACI NA Conference - 14-17 September 2026") on pages that print
+# "Published June 27, 2023"; WI.Plat, twelve, from the modified half of
+# "2024-09-30 02:56:38 2025-04-01 00:51:19" beside a second copy of the
+# headline; Flock Safety from the next card's date; Stellic from "Open now
+# through August 21, 2026" in a notice bar. The same run found the real cures
+# stand on the line that touches the headline: Vapar, Agiloft, 120Water,
+# Alcatraz and CyberNut print the date directly above their <h1>, Intangles
+# and Forerunner directly under it.
+#
+# Only month-name and ISO forms: 08/10/2026 is August in one country and
+# October in another, and a date that can be read two ways does not overrule
+# anything. A date the page itself calls an update is not when it was
+# published, wherever the label stands: "Last updated: December 1, 2026" on
+# one line (JerseyWatch, on a post its JSON-LD dates 2024-05-24), "Last
+# update: 31 March 2026" (Secure Schools, twelve items) and "Updated:" on a
+# line of its own above the date (InitLive, seven). A bare "update" is a label
+# only with "last" before it or a colon after: "Policy Update" is a category
+# chip.
+BESIDE_AFTER = 160       # chars of text below the headline a date line may start in
+BESIDE_LINE = 100        # a line longer than this is a sentence, not a byline
+BESIDE_ABOVE = 3         # lines over the headline a date chip may stand in
+CHIP_WORDS = 4           # words a line may carry beside its date and still be a chip
+_UPDATED = re.compile(
+    r"\b(?:last\s+(?:updated?|modified|revised|reviewed|edited)|updated|modified|revised|"
+    r"reviewed|edited|update\s*:)[^.\n]{0,20}$", re.I)
+LABEL_REACH = 80         # characters before a date its "updated" label can stand in
+_MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)"
+MONTH_YEAR = re.compile(r"\b" + _MONTH + r"\b", re.I)
+_CHIPS = re.compile(r"\s*[|\u00b7\u2022\u2013\u2014/]\s*|\s+-\s+")
+_MONTH_CHIP = re.compile(r"\W*" + _MONTH + r"\W*", re.I)
+
+
+def _plain_dates(line: str, prev: str = "", numeric: bool = False) -> list[tuple[int, str]]:
+    """[(where, iso)] for every month-name or ISO date in `line` that the page
+    does not call an update, in order; `prev` is the line before it, where the
+    label may stand alone. `numeric` reads 07/23/2026 too (month first)."""
+    out = []
+    for rx in (TEXT_DATE, ISO_DATE) + ((US_DATE,) if numeric else ()):
+        for m in rx.finditer(line or ""):
+            # (the label is looked for in the LABEL_REACH characters before the
+            # date, not the whole line before it: a page that is one line of
+            # 20,000 dates took 66 seconds the other way)
+            d, before = parse_date(m.group(0)), line[max(0, m.start() - LABEL_REACH):m.start()]
+            if not d or _UPDATED.search(before):
+                continue
+            if m.start() <= LABEL_REACH and not re.search(r"\w", before) \
+                    and _UPDATED.search((prev or "").strip()[-LABEL_REACH:]):
+                continue
+            out.append((m.start(), d))
+    return sorted(out)
+
+
+def stated_days(text: str) -> set:
+    """Every full date the page's text prints and does not call an update."""
+    out, prev = set(), ""
+    for line in (text or "").split("\n"):
+        if line.strip():
+            out |= {d for _at, d in _plain_dates(line, prev, numeric=True)}
+            prev = line
+    return out
+
+
+def _own_h1(html: str, head: str):
+    """The <h1> that IS the headline established for the page, or None: the
+    first whose words are the headline's. A logo or a section title in an <h1>
+    of its own ("i-PRO") is not it.
+
+    (Not also held to the page's <title>: tried 2026-12-24, and a post whose
+    <title> words its story another way - Deepwalk's "Pilot Program Success
+    Story: Edina, Minnesota" over the <h1> "Edina Proves Smarter Sidewalk Data
+    Drives Better Communities" - lost the date printed under its headline.
+    VitalSource's "Welcome to our blog" over every post is held by the other
+    rule: its pages print the day their own node states.)"""
+    want = norm(head)
+    if len(want) < MIN_HEAD:
+        return None
+    for m in H1.finditer(html or ""):
+        t = norm(_clean(m.group(1)))
+        if len(t) >= MIN_HEAD and (t in want or want in t):
+            return m
     return None
+
+
+def _beside(html: str, h1, url: str = "") -> tuple[list, list]:
+    """([(line, the line before it)] for the short lines directly under the
+    <h1>, the same for the date chips in the lines directly above it).
+
+    ABOVE THE HEADLINE, what stands inside a link to ANOTHER page is that
+    page's and is not read: Enghouse prints the previous post's card, title
+    and date, directly above each headline (two posts re-dated by it). A link
+    to nowhere is not one: 120Water's own date is in <a href="#">. Under the
+    headline links are left alone - a press release's first sentence links
+    the company's name, and cutting it there leaves "SANTA ROSA, April 9,
+    2026 --" looking like a byline."""
+    def card(m):
+        h = HREF.search(m.group(1))
+        to = htmllib.unescape(h.group(2)).strip() if h else ""
+        other = to and not to.startswith(("#", "javascript:", "mailto:")) and not _same_page(to, url)
+        return "\n" if other else m.group(0)
+    under, seen, prev = [], 0, ""
+    for line in text_of(html[h1.end():])[:600].split("\n"):
+        if seen > BESIDE_AFTER or len(under) == 3:
+            break
+        seen += len(line) + 1
+        line = line.strip()
+        if not line:
+            continue
+        if len(line) > BESIDE_LINE:
+            break                         # the body began
+        under.append((line, prev))
+        prev = line
+    # nearest the headline first; a separator on a line of its own ("|") is not a line
+    up_ = [ln.strip() for ln in text_of(A_TAG.sub(card, html[:h1.start()]))[-600:].split("\n")
+           if re.search(r"\w", ln)]
+    above = []
+    for i in range(len(up_) - 1, max(len(up_) - 1 - BESIDE_ABOVE, -1), -1):
+        rest = ISO_DATE.sub(" ", TEXT_DATE.sub(" ", up_[i]))
+        if len(up_[i]) <= BESIDE_LINE and len(re.findall(r"\w+", rest)) <= CHIP_WORDS:
+            above.append((up_[i], up_[i - 1] if i else ""))
+    return under, above
+
+
+def printed_by_headline(html: str, h1, url: str = "") -> tuple[str | None, str | None, list]:
+    """(the full date printed beside the article's own <h1>; else the 'YYYY-MM'
+    of a month standing alone as a chip under it; the numeric dates on those
+    lines). `h1` is _own_h1's match; None answers nothing."""
+    if not h1:
+        return None, None, []
+    under, above = _beside(html or "", h1, url)
+    for line, prev in under + above:
+        hits = _plain_dates(line, prev)
+        if hits:
+            # the first on the line: of a published and a modified stamp
+            # printed side by side, the published one comes first
+            return hits[0][1], None, []
+    month = None
+    for line, _prev in under:
+        for chip in _CHIPS.split(line):
+            m = _MONTH_CHIP.fullmatch(chip)
+            if m and not month:
+                month = f"{m.group(2)}-{MONTHS[m.group(1)[:3].lower()]:02d}"
+    return None, month, [d for line, prev in under for _at, d in _plain_dates(line, prev, numeric=True)]
 
 
 def _headline_of(html: str, metas: dict) -> str:
@@ -574,10 +908,16 @@ def _headline_of(html: str, metas: dict) -> str:
 
 
 def item_from_article(html: str, url: str) -> dict:
-    """{url, headline, date, date_source}; date None when the page states none."""
+    """{url, headline, date, date_source}; date None when the page states none.
+    `date_printed: True` is added when the date is the markup's and the page's
+    own text prints that day too (shelf rule 7 does not then ask about it)."""
+    html = html or ""
     metas = _metas(html)
     head_guess = _headline_of(html, metas)
-    date, src = _ld_date(html), "json-ld"
+    h1 = H1.search(html)
+    own = _own_h1(html, head_guess)
+    said, month, numeric = printed_by_headline(html, own, url)
+    date, src = _ld_date(html, url, head_guess, _addresses(html, url, metas)), "json-ld"
     if not date:
         date, src = parse_date(metas.get("article:published_time", "")), "og:published"
     if not date:
@@ -587,25 +927,64 @@ def item_from_article(html: str, url: str) -> dict:
                 if date:
                     break
     if not date:
-        tm = TIME_DT.search(html or "")
-        date, src = (parse_date(tm.group(1)) if tm else None), "time"
-    if not date:
-        h1 = H1.search(html or "")
-        if h1:
-            i = h1.start()
-            date, src = parse_date(_clean((html or "")[max(0, i - 300):i + 600])), "near-h1"
+        date, src = _time_date(html, own or h1, numeric), "time"
+    body = text_of(html)
+    stated = stated_days(body) if date else set()
+    if said and date and date != said:
+        # THE PRINTED DATE OVERRULES THE MARKUP'S ONLY WHERE THE PAGE DOES NOT
+        # PRINT THE MARKUP'S TOO. A day apart is a time zone and the reader
+        # saw the printed one. Further apart, a page that also prints the day
+        # its own node states has said that day twice, and the other date by
+        # the headline is something else: a second stamp, a featured post
+        # (VitalSource, nine items, all re-dated 2026-07-01 from the post
+        # under "Welcome to our blog"), an edit (ShadowDragon's 2025 year in
+        # review, "20 Aug 2026" under its byline). 71 of the 245 at 18
+        # companies, blind review 2026-12-24.
+        apart = abs((dt.date.fromisoformat(said) - dt.date.fromisoformat(date)).days)
+        if apart <= 1 or date not in stated:
+            date, src = said, "near-h1"
+    elif said:
+        date, src = said, "near-h1"
+    elif date and month and date[:7] != month:
+        # THE PAGE PRINTS A MONTH AND THE MARKUP NAMES ANOTHER ONE. No day is
+        # printed, so there is no date to publish: the chip is what the reader
+        # sees, and markup that disagrees with it about the month is not
+        # believed about the day. 5 of 13,772 saved pages (Constituo stamps
+        # 2026-09-01 on posts whose chip says July 2026; BatonRoute's markup
+        # is a year after its chip).
+        #
+        # ONLY A MONTH STANDING ALONE AS A CHIP UNDER THE HEADLINE ("A-Frame
+        # Solutions / December 2026 / 7 min read"). The first cut took any
+        # month named in three lines under any copy of the headline, and
+        # refused 16 correct dates at 13 companies for a month in a sentence,
+        # a subhead or a related card (Idox, whose three nodes and og date
+        # all say 2026-05-18, for "Building momentum since July 2024"; QPR's
+        # "Business Review for January-March 2026"). Where the chip and the
+        # markup agree on the month the markup's day stands: ConnX, Nearmap
+        # and A-Frame print the month only and date each post on its own day
+        # in JSON-LD (37 pages).
+        return {"url": url, "headline": privacy.redact(cut_tail(head_guess))[:MAX_HEAD],
+                "date": None, "date_source": None}
+    if not date and (own or h1):
+        # (the JSON-LD is cut out first: a <script> printed just above the
+        # <h1> put another post's datePublished inside this window of markup)
+        bare = LD.sub(" ", html)
+        i = (_own_h1(bare, head_guess) or H1.search(bare) or h1).start()
+        date, src = parse_date(_clean(bare[max(0, i - 300):i + 600])), "near-h1"
     if not date:
         # last, and only in shapes a reader would read AS the date: the wire
         # dateline, then a byline printed against this article's own headline
-        body = text_of(html or "")
         date, src = dateline_date(body), "dateline"
         if not date and head_guess:
             date, src = byline_date(body, head_guess), "byline"
     # resolved above, before the date fallbacks, because the byline rule
     # anchors on it - see _headline_of for the h1/og:title/title order
     head = head_guess
-    return {"url": url, "headline": privacy.redact(cut_tail(head))[:MAX_HEAD], "date": date,
+    item = {"url": url, "headline": privacy.redact(cut_tail(head))[:MAX_HEAD], "date": date,
             "date_source": src if date else None}
+    if date and machine_date(src) and date in stated:
+        item["date_printed"] = True
+    return item
 
 
 # ------------------------------------------------------------------ door --
@@ -681,6 +1060,33 @@ def _kind(headline: str) -> tuple[str, str | None]:
     return "press", None
 
 
+# THE CARD'S FURNITURE, AS A WHOLE HEADLINE (engines audit, 2026-12-24). Each
+# of these was on a public company page as that company's news: 54 headlines
+# that are a card's label, date and reading time ("Requirements December 2026
+# - 7 min read", 19 of A-Frame's 25), Harmari's "Sign up on our mailing list"
+# thirteen times, "SUBSCRIBE TO HANSEN NEWS", and GoGuardian's "This is some
+# text inside of a div block." (Webflow's placeholder, dated 2026-12-14).
+# Narrow on purpose, like every rule here: a reading-time chip left in the
+# headline after _headline has peeled the ones it can, a headline that OPENS
+# with the call, the placeholder sentence itself.
+READ_CHIP = re.compile(r"\b\d{1,3}\s*min(?:ute)?s?\.?\s+read\b", re.I)
+SIGN_UP = re.compile(r"^\W*(?:sign[\s-]?up\b|subscribe\b|join\s+our\s+(?:mailing\s+list|newsletter)\b)",
+                     re.I)
+PLACEHOLDER = ("this is some text inside of a div block", "lorem ipsum")
+
+
+def furniture(head: str) -> str | None:
+    """Why a headline is a card's or a page builder's furniture, or None."""
+    h = norm(head)
+    if READ_CHIP.search(h):
+        return f"5. headline {head[:40]!r} carries a reading time: a card's chips, not a headline"
+    if SIGN_UP.match(h):
+        return f"5. headline {head[:40]!r} is a call to sign up, not a story"
+    if h.rstrip(" .") == PLACEHOLDER[0] or h.startswith(PLACEHOLDER[1]):
+        return f"5. headline {head[:40]!r} is the page builder's placeholder text"
+    return None
+
+
 def check_news_item(item: dict, texts: dict[str, str], company: dict,
                     today: str | None = None) -> str | None:
     """A sentence naming the rule that refuses the item, or None to keep it."""
@@ -721,10 +1127,193 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
         return f"5. headline {head[:40]!r} is a section label, not a story"
     if re.fullmatch(r"[\d\s.,%$]+", head):
         return "5. headline is a bare number"
+    if furniture(head):
+        return furniture(head)
     hay = norm(" ".join(texts.values()))
     if norm(head) not in hay:
         return f"6. headline {head[:40]!r} does not appear verbatim on any fetched page"
     return None
+
+
+# ------------------------------------------------------------- the shelf --
+# THE RULES THAT NEED A COMPANY'S WHOLE LIST. check_news_item judges one item
+# against the pages it came from; these judge the list a company's page would
+# show.
+#
+# shelf_door - furniture, and the two rules about a headline more than one
+# item carries - is asked of the whole list wherever one is put together: in
+# extract() on what one sweep read, in merge_items() on what the store then
+# holds, and in news_door.py over the whole store. One function, so the three
+# cannot drift.
+#
+# cluster_door - rule 7 - is asked of an item ONCE, when it is first read,
+# and never again of an item already stored (below).
+CLUSTER = 5
+MONTH_DAY = re.compile(
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b"
+    r"|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b",
+    re.I)
+
+
+def machine_date(src) -> bool:
+    """Whether a date_source is markup a reader does not see."""
+    src = str(src or "")
+    return src in ("json-ld", "og:published", "time") or src.startswith("meta:")
+
+
+def printed_days(text: str) -> set:
+    """Every day a page's text prints: 'YYYY-MM-DD' for a full date, and
+    '--MM-DD' for a month and a day however the year is given ("Dec 23")."""
+    out = set()
+    for rx in (TEXT_DATE, ISO_DATE, US_DATE):
+        for m in rx.finditer(text or ""):
+            d = parse_date(m.group(0))
+            if d:
+                out.add(d)
+    for m in MONTH_DAY.finditer(text or ""):
+        mo, day = MONTHS.get((m.group(1) or m.group(4))[:3].lower()), int(m.group(2) or m.group(3))
+        if mo and 1 <= day <= 31:
+            out.add(f"--{mo:02d}-{day:02d}")
+    return out
+
+
+def _slug(u: str) -> str:
+    try:
+        return _norm_url(str(u or "")).rsplit("/", 1)[-1]
+    except ValueError:
+        return ""
+
+
+def _one_story(group: list) -> bool:
+    """Whether items sharing a headline are one story at several addresses:
+    every one reachable from the first through a pair dated within a day of
+    each other (a time zone) or standing at the same last path segment."""
+    def near(a: dict, b: dict) -> bool:
+        if _slug(a.get("url")) and _slug(a.get("url")) == _slug(b.get("url")):
+            return True
+        try:
+            return abs((dt.date.fromisoformat(str(a.get("date")))
+                        - dt.date.fromisoformat(str(b.get("date")))).days) <= 1
+        except ValueError:
+            return False
+    seen, todo = {0}, [0]
+    while todo:
+        i = todo.pop()
+        for j in range(len(group)):
+            if j not in seen and near(group[i], group[j]):
+                seen.add(j)
+                todo.append(j)
+    return len(seen) == len(group)
+
+
+def shelf_door(items: list) -> tuple[list, list]:
+    """(kept, refused) for one company's whole list; each refused item carries
+    `why`. Furniture and the shared-headline rules; rule 7 is cluster_door."""
+    kept, refused = [], []
+    for it in items:
+        why = furniture(it.get("headline") or "")
+        if why:
+            refused.append({**it, "why": why})
+        else:
+            kept.append(it)
+    # ONE HEADLINE ON SEVERAL ITEMS IS ONE OF TWO THINGS. 556 stored items on
+    # 2026-12-24 repeated a headline their company already showed.
+    #
+    # 8. THE SAME STORY AT SEVERAL ADDRESSES: the same release under /blog/
+    # and /post/ or /de/ and /au/ (Eagle Eye, one story at eleven addresses) -
+    # the copies carry one date, give or take a time zone, or one slug. One
+    # stands: the newest, on a tie the shortest address (/news/x before
+    # /au/news/x), then the lowest, so the choice is the same on every sweep.
+    #
+    # 5. A LABEL READ AS THE HEADLINE OF DIFFERENT STORIES: the copies carry
+    # different dates at different slugs, so they are not one story and the
+    # words are not any of theirs. Rule 8 as first built let the newest stand
+    # for all of them, and the blind review (2026-12-24) found what that
+    # kept: of 543 items it took out, 152 were not the standing item's day
+    # and 77 at 38 companies were more than a month from it - Spare Labs'
+    # seven press releases (a Series B, TransLink, BC Transit) all headed
+    # "Want to learn more?", one left standing under that headline; Kapsch's
+    # "Lese den gesamten Artikel"; Ellucian's "Heroes of Higher Ed". Every
+    # copy is refused, as furniture, and furniture is read again from its own
+    # article (REREAD_RULES), where each story's own <h1> is.
+    groups: dict[str, list] = {}
+    for it in kept:
+        groups.setdefault(norm(it.get("headline") or ""), []).append(it)
+    gone: set = set()
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        if not _one_story(group):
+            head = str(group[0].get("headline") or "")[:40]
+            why = (f"5. headline {head!r} stands on {len(group)} items of different dates: "
+                   f"a label, not any one story's headline")
+            refused += [{**it, "why": why} for it in group]
+            gone |= {id(it) for it in group}
+            continue
+        ranked = sorted(group, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
+                                              _norm_url(str(x.get("url") or ""))))
+        ranked.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+        refused += [{**it, "why": f"8. the same headline already stands for this company "
+                                  f"({ranked[0].get('url')})"} for it in ranked[1:]]
+        gone |= {id(it) for it in ranked[1:]}
+    return [it for it in kept if id(it) not in gone], refused
+
+
+# 7. A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S,
+# not five articles'. A date nobody sees - JSON-LD, article:published_time, a
+# <meta>, a <time datetime> - is trusted because a reader could check it
+# against the page, and when a site stamps one value on every post nobody can.
+# 2026-12-24: 96 companies held 5 or more items on one such date, 893 items
+# (sepco 25 of 25 on 2024-10-01, jenzabar 23 on 2026-12-09, holly 18 of 18 on
+# 2025-01-22, proofpoint 17 on one og:published). The skeptic's wording: the
+# cheapest guard that holds.
+#
+# IT IS NOT A RULE AGAINST A BUSY DAY, so a date a reader CAN check is never
+# counted: one read off the page's own text (index-text, card-date, near-h1, a
+# feed, the reader), one the newsroom page prints (`printed`, from
+# printed_days: Netchex prints "Dec 23, 2026" on ten posts), and one the
+# article's own text prints (item_from_article's date_printed). The first cut
+# knew only the newsroom page, and refused Ease Health's 23 items of one day
+# while 7 of the 7 articles on file print that day in their own text.
+#
+# AND IT IS ASKED ONCE, OF AN ITEM BEING READ FOR THE FIRST TIME. The first
+# cut asked it of the whole stored list on every sweep, with whatever that
+# day's newsroom page printed. A busy day that was excused when it was read
+# was deleted on a later sweep, once the index had scrolled past it; and the
+# fifth post of a day took out the four already shown (CRIMEWATCH: 19 of 25
+# real police posts of 12-19 to 12-21 gone, and the four of 12-23 due to go
+# with the next one. Blind review, 2026-12-24). So: stored items are context -
+# they count toward the five - and only the new ones can be refused. What a
+# newsroom page or an article printed is recorded on the item (date_printed)
+# and is not counted again by anything, news_door.py included.
+def cluster_door(new: list, stored: list = (), printed: set | None = None) -> tuple[list, list]:
+    """Rule 7 for `new`, items not stored before, against `stored`, the same
+    company's items already kept. (kept, refused); a kept item whose date
+    `printed` shows is marked date_printed in place. `printed` is
+    printed_days() of the newsroom pages just read; None means no newsroom
+    page was read, and the rule - which needs one - is not asked."""
+    if printed is None:
+        return list(new), []
+
+    def unseen(it: dict) -> bool:
+        return bool(machine_date(it.get("date_source")) and it.get("date")
+                    and not it.get("date_printed"))
+    same: dict[str, list] = {}
+    for it in new:
+        if unseen(it) and (it["date"] in printed or f"--{it['date'][5:]}" in printed):
+            it["date_printed"] = True
+        elif unseen(it):
+            same.setdefault(it["date"], []).append(it)
+    kept, refused = list(new), []
+    for date, group in same.items():
+        n = len(group) + sum(1 for it in stored if unseen(it) and it["date"] == date)
+        if n < CLUSTER:
+            continue
+        why = f"7. {n} items share the machine-read date {date} and no page prints it"
+        gone = {id(it) for it in group}
+        refused += [{**it, "why": why} for it in group]
+        kept = [it for it in kept if id(it) not in gone]
+    return kept, refused
 
 
 def _host(u: str) -> str:
@@ -788,21 +1377,51 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
         if fp.ARTICLE.search(up.urlsplit(pg["url"]).path or ""):
             own = item_from_article(pg["html"], pg["url"])
             if own.get("headline"):
-                by_url[_norm_url(pg["url"])] = own
+                by_url[_norm_url(pg["url"])] = {**own, "headline_source": "article"}
         for it in items_from_index(pg["html"], pg["url"]):
             by_url.setdefault(_norm_url(it["url"]), it)
-    # article pages: the authoritative date, and a headline if the index had none
-    for pg in pages:
-        if not pg.get("from_index"):
-            continue
-        art = item_from_article(pg["html"], pg["url"])
+    # article pages: the authoritative date, and the article's own headline.
+    #
+    # THE ARTICLE'S HEADLINE WINS OVER THE CARD'S (engines audit, 2026-12-24).
+    # It was used only when the index gave none, so a card's label, date and
+    # reading time stayed the headline of a post whose own <h1> we had read:
+    # A-Frame's "SOW vs. PWS vs. SOO: What's the Difference, and Which One
+    # Should You Use?" was stored as "Requirements December 2026 - 7 min
+    # read". Taken only when it passes the door's own headline rules (else the
+    # card's stands) and when no other article page read in this sweep prints
+    # the same one: an <h1> two posts share is the template's.
+    arts = [(pg, item_from_article(pg["html"], pg["url"])) for pg in pages if pg.get("from_index")]
+    shared = {}
+    for _pg, art in arts:
+        shared[norm(art["headline"])] = shared.get(norm(art["headline"]), 0) + 1
+    for pg, art in arts:
         k = _norm_url(pg["url"])
         cur = by_url.get(k)
+        if art["headline"]:
+            art["headline_source"] = "article"
         if cur:
-            if art["date"] and (not cur["date"] or art["date_source"] in ("json-ld", "og:published")):
+            # near-h1 is the date printed beside the article's own headline,
+            # which is what a card's date is a copy of
+            if art["date"] and (not cur["date"] or art["date_source"] in ("json-ld", "og:published",
+                                                                          "near-h1")):
+                if cur["date"] and machine_date(art["date_source"]):
+                    # what the card itself printed, in case the shelf refuses
+                    # the markup's date (rule 7)
+                    cur["_card"] = (cur["date"], cur["date_source"])
                 cur["date"], cur["date_source"] = art["date"], art["date_source"]
-            if not cur.get("headline") and art["headline"]:
+                cur.pop("date_printed", None)
+                if art.get("date_printed"):
+                    cur["date_printed"] = True
+            if art["headline"] and art["headline"] != cur.get("headline") and (
+                    not cur.get("headline")
+                    or (shared[norm(art["headline"])] == 1
+                        and not check_news_item({**cur, "headline": art["headline"],
+                                                 "date": cur.get("date") or today
+                                                 or dt.date.today().isoformat()},
+                                                texts, company, today))):
                 cur["headline"] = art["headline"]
+            if art["headline"] and cur.get("headline") == art["headline"]:
+                cur["headline_source"] = "article"
         elif art["headline"]:
             by_url[k] = art
     kept, refused = [], []
@@ -813,9 +1432,67 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
             continue
         k_, rule = kind(it["headline"])
         kept.append({**it, "kind": k_, "kind_rule": rule})
+    # what the newsroom pages themselves print, for the shelf's rule 7
+    printed = printed_days(" ".join(texts.get(pg["url"]) or "" for pg in pages
+                                    if not pg.get("from_index")))
+    kept, off = shelf_door(kept)
+    kept, off7 = cluster_door(kept, (), printed)
+    for it in off + off7:
+        # rule 7 refuses the MARKUP'S date. An item whose card printed a date
+        # of its own keeps that one; an item with nothing else is refused.
+        card = it.pop("_card", None)
+        if card and it["why"].startswith("7."):
+            kept.append({k: v for k, v in it.items() if k not in ("why", "date_printed")}
+                        | {"date": card[0], "date_source": card[1]})
+        else:
+            refused.append(it)
+    kept = [{k: v for k, v in it.items() if k != "_card"} for it in kept]
     kept.sort(key=lambda x: x["date"], reverse=True)
     state = "items" if kept else "none_found"
-    return {"state": state, "items": kept[:KEEP], "refused": refused}
+    # THE DAY THEIR NEWSROOM LAST ANSWERED is the day of the fetch that read a
+    # newsroom page (the record's fetched_on), and only when one did: a page
+    # the sweep could not re-read is carried forward with its old markup and
+    # the reason it failed (fetch_profiles.revisit_news), and items read out
+    # of that are not a read.
+    answered = any(not pg.get("from_index") and not pg.get("failed") for pg in pages) \
+        or any(f.get("items") and not f.get("failed") for f in rec.get("feed") or [])
+    return {"state": state, "items": kept[:KEEP], "refused": refused, "printed": printed,
+            "read_on": rec.get("fetched_on") if answered else None}
+
+
+# ONE COMPANY'S PAGE MUST NOT COST THE SWEEP. The extract ran every company in
+# one bare loop and wrote the store only after it, so a parser exception on any
+# one of 1,796 newsrooms ended the run with nothing written: on 2026-12-17 a
+# single href ("https://[link%20removed]") raised ValueError and eight runs in a
+# row went red over 40 hours, each reading 600 of 600 sites first. It repeated
+# because a red extract skips the commit step, so the index's fetched_on was
+# never committed and the same 600 companies sorted first on the next run. The
+# fetch stage has had this guard since September (fetch_profiles guarded());
+# that fix (cde50199) guarded one call, this guards the stage.
+#
+# A company whose page raised HAS NOT BEEN READ: it is recorded unread with the
+# exception as its reason and keeps what the store already holds for it. More
+# than RAISED_SHARE of a run raising is no longer one bad page but a broken
+# parser, and that still fails the run - after the others are written.
+RAISED_SHARE = 0.05
+
+
+def extract_all(ids: list, by_id: dict, today: str, load=None) -> tuple[dict, list]:
+    """({cid: extract result}, [(cid, why)] for every company whose page raised)."""
+    load = load or fp.load
+    results, raised = {}, []
+    for cid in ids:
+        rec = load(cid)
+        c = by_id.get(cid)
+        if not rec or not c:
+            continue
+        try:
+            results[cid] = extract(c, rec, today)
+        except Exception as exc:                           # noqa: BLE001
+            why = f"{type(exc).__name__}: {exc}"[:200]
+            raised.append((cid, why))
+            results[cid] = {"state": "unread", "items": [], "refused": [], "error": why}
+    return results, raised
 
 
 def main() -> int:
@@ -834,13 +1511,7 @@ def main() -> int:
     ids = a.id or [cid for cid, e in idx.items() if e.get("news")]
     today = dt.date.today().isoformat()
 
-    results = {}
-    for cid in ids:
-        rec = fp.load(cid)
-        c = by_id.get(cid)
-        if not rec or not c:
-            continue
-        results[cid] = extract(c, rec, today)
+    results, raised = extract_all(ids, by_id, today)
 
     if a.measure or not a.write:
         tot_items = tot_ref = 0
@@ -886,33 +1557,95 @@ def main() -> int:
 
     if a.write:
         store = read_store()
+        added = gone = 0
+        by_rule: dict[str, int] = {}
+        again = []
         for cid, r in results.items():
-            merge_items(store, cid, r["items"], r["state"], today)
+            before = {_norm_url(i["url"]) for i in (store.get(cid) or {}).get("items") or []}
+            off: list = []
+            new = merge_items(store, cid, r["items"], r["state"], today, printed=r.get("printed"),
+                              read_on=r.get("read_on"), dropped=off)
+            after = {_norm_url(i["url"]) for i in new["items"]}
+            added += len(after - before)
+            gone += len(before - after)
+            for x in off:
+                k = str(x.get("why") or "?").split(".")[0]
+                by_rule[k] = by_rule.get(k, 0) + 1
+            if any(str(x.get("why") or "").startswith(REREAD_RULES) for x in off):
+                again.append(cid)
         write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
+        # THE SWEEP'S OWN TALLY. Its log said how many pages were read and
+        # never what came of them; "+4 to +64 items, -1 to -52 per sweep" had
+        # to be worked out from git afterwards (engines audit, 2026-12-24).
+        states: dict[str, int] = {}
+        for r in results.values():
+            states[r["state"]] = states.get(r["state"], 0) + 1
+        print(f"this run: {len(results)} companies extracted "
+              f"({', '.join(f'{n} {k}' for k, n in sorted(states.items())) or 'none'}); "
+              f"{added} item(s) added, {gone} dropped"
+              + (f" ({', '.join(f'{n} by rule {k}' for k, n in sorted(by_rule.items()))})"
+                 if by_rule else "")
+              + (f"; {gone - sum(by_rule.values())} of those by the {KEEP}-item cap"
+                 if gone > sum(by_rule.values()) else ""))
+        if again:
+            idx = fp.index()
+            n = ask_again(idx, again)
+            if n:
+                fp.save_index(idx)
+            print(f"{len(again)} company(ies) lost a stored item to its date or its headline; "
+                  f"{n} newsroom page(s) will have their articles followed again on the next sweep")
+        if not a.id and not results:
+            # A GREEN RUN THAT READ NOTHING is the failure no red X reports:
+            # the fetch step can exit 0 having saved no body (a cold runner,
+            # an emptied index), and "wrote data/news.json" with nothing
+            # extracted would be committed as a sweep.
+            print("\nFAIL: the sweep extracted 0 companies: no newsroom body was on disk to read")
+            return 1
+    if raised:
+        print(f"\n{len(raised)} of {len(results)} company page(s) RAISED and were recorded "
+              f"unread rather than ending the run:")
+        for cid, why in raised[:20]:
+            print(f"    {cid}: {why}")
+        if len(raised) > 20:
+            print(f"    ... and {len(raised) - 20} more")
+        if len(raised) > RAISED_SHARE * len(results):
+            print(f"\nFAIL: that is more than {RAISED_SHARE:.0%} of the run: a parser is "
+                  f"broken, not one page")
+            return 1
     return 0
 
 
 # ------------------------------------------------------------------ store --
 # ONE MERGE, TWO WRITERS. This sweep and the model reader's land step
 # (news_reader.py --land) both put items into data/news.json, and they put
-# them in the same way, through these three functions: what is stored is
-# never removed, a stored url keeps its first_seen, the 25 newest are kept.
+# them in the same way, through these three functions: a stored url keeps its
+# first_seen, the 25 newest are kept, and nothing stored is removed except by
+# the shelf door (shelf_door) when its newsroom is read again.
 # STORE is read at call time, so a check can point it at a sandbox.
 def read_store() -> dict:
     return json.loads(STORE.read_text()) if STORE.exists() else {}
 
 
-def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str) -> dict:
+def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str,
+                printed: set | None = None, read_on: str | None = None,
+                dropped: list | None = None) -> dict:
     """Merge one company's newly read items into `store` (in place) and return
-    its new record: {checked_on: today, state, items}."""
+    its new record: {checked_on: today, state, items, read_on}. `printed` is
+    what the newsroom pages just read print (extract's), for rule 7; a caller
+    that read no newsroom page leaves it None. `read_on` is the day a newsroom
+    page answered (extract's), None when none did. `dropped`, when given, is
+    filled with the stored items the shelf door took out."""
     cur = store.get(cid) or {"items": []}
     have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
+    before = dict(have)
+    fresh: list = []
     for x in found:
         k = _norm_url(x["url"])
-        # FIRST_SEEN IS OURS AND NEVER MOVES. Everything else is what
-        # the company's page says, and if we read it better today then
-        # today's reading is the accurate one.
+        was = have.get(k) or {}
+        # FIRST_SEEN IS OURS AND NEVER MOVES. The headline is what the
+        # company's page says, and if we read it better today then today's
+        # reading is the accurate one.
         #
         # This used to skip a URL already stored, which protected the
         # date correctly and the HEADLINE by accident - so a parser fix
@@ -921,11 +1654,113 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
         # <address> | <phone>" on its public page after the trim
         # that removes exactly that had shipped, because the item was
         # stored the day before.
-        have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
-    items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
-    store[cid] = {"checked_on": today, "state": state if items or state != "items" else "items",
-                  "items": items}
+        new = {**x, "first_seen": was.get("first_seen") or today}
+        # THE FIRST DATE STICKS (engines audit, 2026-12-24). Replacing the
+        # whole item let every sweep re-date it from whatever it read that
+        # day, and on GitHub that is the index card on a run whose index did
+        # not change (no article is fetched) and the article on a run whose
+        # index did: over 14 commits of this file, 12-21 to 12-24, 70 urls
+        # changed date two or more times - 67 moves index-text to json-ld and
+        # 56 back; one Dataminr item read 12-07 and 12-08 five times. A
+        # publication date does not move, so a second reading that disagrees
+        # is evidence about the reading, not news about the date.
+        #
+        # NOT A RANKING OF SOURCES. Ranking article JSON-LD above index text
+        # was proposed and is wrong on its own example: Intangles' index
+        # prints July 7, 2026, as the article does, and its JSON-LD says
+        # 2026-10-07. No source is right often enough to overrule the others,
+        # so none does. A stored date that is wrong is put right by taking
+        # the item out (the shelf door, news_door.py) and letting the next
+        # sweep read it from nothing.
+        if was.get("date"):
+            # (and what was seen printed stays seen: the flag is the stored
+            # one, or this reading's when it is of the same day)
+            seen = was.get("date_printed") or (x.get("date_printed") and x.get("date") == was["date"])
+            new["date"], new["date_source"] = was["date"], was.get("date_source")
+            new.pop("date_printed", None)
+            if seen:
+                new["date_printed"] = True
+        # AND THE ARTICLE'S OWN HEADLINE, ONCE STORED, IS NOT REPLACED BY A
+        # CARD'S. On GitHub an article is fetched only on a run whose index
+        # changed, so the very next sweep reads the card alone and would put
+        # its words back - the same flap as the date. The item says where its
+        # headline came from (headline_source: "article") so this can tell;
+        # the stored one is trimmed again, so a later trim rule still reaches it.
+        if was.get("headline_source") == "article" and new.get("headline_source") != "article" \
+                and was.get("headline"):
+            new["headline"] = privacy.redact(cut_tail(was["headline"]))[:MAX_HEAD]
+            new["headline_source"] = "article"
+            new["kind"], new["kind_rule"] = kind(new["headline"])
+        if not was:
+            fresh.append(new)
+        have[k] = new
+    # RULE 7, OF THE ITEMS READ FOR THE FIRST TIME ONLY (cluster_door). A
+    # cluster can form across sweeps - four items one day, the fifth the next
+    # - so what is stored counts toward the five; but only the newcomer can be
+    # refused, and what is stored is never asked again. A stored date this
+    # sweep's newsroom page prints is recorded as seen, for the same reason.
+    if printed is not None:
+        for it in before.values():
+            if machine_date(it.get("date_source")) and it.get("date") and not it.get("date_printed") \
+                    and (it["date"] in printed or f"--{it['date'][5:]}" in printed):
+                it["date_printed"] = True
+    _kept, late = cluster_door(fresh, list(before.values()), printed)
+    for it in late:
+        have.pop(_norm_url(it["url"]), None)
+    # THE SHELF DOOR, ON WHAT THE STORE WOULD NOW HOLD: furniture and a
+    # headline several items share are judged on the whole list, so what was
+    # stored before a rule existed is held to it the next time its newsroom is
+    # read. An item this refuses leaves the store; if its page still lists it,
+    # the next sweep reads it again from nothing.
+    shelf, off = shelf_door(list(have.values()))
+    if dropped is not None:
+        dropped += [x for x in off if _norm_url(x["url"]) in before]
+    # (str: an item stored without a date, from before the door refused one,
+    # must not stop the merge - main() calls this outside extract_all's guard)
+    items = sorted(shelf, key=lambda x: str(x.get("date") or ""), reverse=True)[:KEEP]
+    if state == "items" and not items:
+        state = "none_found"          # read, and nothing on it stands
+    store[cid] = {"checked_on": today, "state": state, "items": items}
+    # CHECKED_ON IS THE DAY WE ASKED; READ_ON IS THE LAST DAY THEIR SITE
+    # ANSWERED. checked_on is stamped whatever happened, so a newsroom that
+    # had refused for three months looked the same as one read this morning:
+    # on 2026-12-24, 73 companies in state "unread" still held 1,177 items,
+    # every one stamped that day or the day before, and each page printed
+    # "read <that day>". read_on moves only on a fetch that read a newsroom
+    # page and is otherwise carried forward; a record from before this field
+    # has none until its site next answers. What to DO about old items on a
+    # silent site is the owner's question; this only stops claiming the read.
+    last = max([d for d in (cur.get("read_on"), min(read_on, today) if read_on else None) if d],
+               default=None)
+    if last:
+        store[cid]["read_on"] = last
     return store[cid]
+
+
+# A STORED ITEM THE SHELF TOOK OUT FOR ITS DATE OR ITS HEADLINE IS READ AGAIN
+# FROM ITS ARTICLE. On GitHub an article is fetched only on a run whose index
+# page changed (fetch_profiles.revisit_news compares the page's sha with the
+# committed one), so an item taken out would wait for its company's next post
+# before anything read its own page - and the item's own page is where its
+# date and its headline are. Forgetting the sha makes the next sweep find the
+# index "changed" and follow its articles (NEWS_ITEMS at most, once). Rule 5
+# (furniture, and a label several stories were headed with: each article's own
+# <h1> is the cure) and rule 7 (news_door.py --dates; the sweep itself never
+# takes a stored item for its date). Not rule 8: one story at two addresses
+# is not cured by reading it again.
+REREAD_RULES = ("5.", "7.")
+
+
+def ask_again(idx: dict, cids: list) -> int:
+    """Forget the stored sha of each named company's newsroom pages in the
+    committed index `idx` (in place). Returns how many pages were touched."""
+    n = 0
+    for cid in cids:
+        for pg in (idx.get(cid) or {}).get("news") or []:
+            if not pg.get("from_index") and pg.get("sha"):
+                del pg["sha"]
+                n += 1
+    return n
 
 
 def write_store(store: dict) -> None:

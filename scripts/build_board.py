@@ -1355,7 +1355,14 @@ def news_for_board(c: dict, store: dict) -> tuple[list | None, str | None, str |
         # every item came off a site that is not theirs, so nobody has read
         # the site on file yet: the page says "not checked yet", not "none"
         return None, None, None
-    return (items[:NEWS_ON_BOARD] or None), rec.get("state"), rec.get("checked_on")
+    # THE DATE THE PAGE PRINTS AS "read" IS THE LAST DAY THEIR SITE ANSWERED
+    # (news.merge_items' read_on), not the day we last asked: checked_on is
+    # stamped on every sweep, so 73 companies whose site had stopped answering
+    # printed "25 items ... read <today>" (engines audit, 2026-12-24). A record
+    # from before read_on existed has only checked_on, which was a read unless
+    # its state says the site did not answer; then no date is claimed.
+    read = rec.get("read_on") or (rec.get("checked_on") if rec.get("state") != "unread" else None)
+    return (items[:NEWS_ON_BOARD] or None), rec.get("state"), read
 
 
 def profile_for_board(c: dict) -> dict | None:

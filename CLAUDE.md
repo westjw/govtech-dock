@@ -4186,6 +4186,35 @@ that was never the company's (a wrong website) never goes here.
 `check_news_shows_only_the_website_on_files_own_domain` holds the Code Four mutant, a
 subdomain, a look-alike host and the committed records.
 
+**Dates, headlines and the shelf (engines audit, 2026-12-24; repaired after its blind
+review the same day).** An article is dated from ITS OWN place: the JSON-LD node that
+names this page (the fetched address, its canonical link or og:url; else its headline;
+never a hasPart/ItemList child; two own nodes that disagree name no date), a `<time>`
+beside the `<h1>` or the only one the page has, and the date PRINTED beside the
+article's own `<h1>` (the short lines directly under it, a date chip in the three lines
+above it; never a notice bar, a neighbour's card, an "updated" date) wins over a machine
+date - unless the page's text also prints the machine day, which then stands and is
+recorded (`date_printed`). Rule 7 (`news.cluster_door`) refuses a machine date five or
+more of a company's items share and no page prints; it is asked ONCE, of an item being
+read for the first time (stored items count toward the five and are never refused by a
+sweep: asked of the whole store it deleted excused busy days). `news.shelf_door` judges
+headlines: one story at several addresses (same day or same slug) stands once, rule 8;
+one headline on different stories is a label and every copy is refused as furniture,
+rule 5, with reading-time chips and sign-up calls. THE FIRST DATE STICKS: `merge_items`
+never replaces a stored date, so a wrong stored date is cured only by taking the item
+out: `scripts/news_door.py` (looks by default, `--write`; no network) takes rules 5 and
+8 and forgets those newsrooms' sha so the next sweep follows their articles; the shared
+machine dates it only LISTS, and takes with `--dates` (`--not <id>` leaves a company) -
+read the list first, its first run took real days (CRIMEWATCH, Ease Health) and was
+reverted. The article's own headline beats the card's and stays once stored
+(`headline_source: "article"`). A record carries `read_on`, the last day the newsroom
+ANSWERED (a feed carried forward `failed` is not an answer), beside `checked_on`, the
+last day we asked; the page prints read_on.
+Checks: `check_an_article_is_dated_by_its_own_node_and_its_own_headline`,
+`check_a_machine_date_five_items_share_is_refused`, `check_a_stored_news_date_does_not_move`,
+`check_news_headline_is_the_articles_own_and_furniture_is_refused`,
+`check_the_news_door_command_only_takes_out`.
+
 ## Press releases: a model reads the newsroom, the code keeps what it prints (owner, 2026-12-17)
 
 The owner's request, verbatim: "can you use api credits now, to start getting press
@@ -4236,10 +4265,12 @@ model and fetches nothing: it runs the door again on the SAVED texts (only items
 read itself kept can land), drops a company whose spot check disagreed, drops a headline
 carrying an e-mail address or phone (`privacy.contact_in`), and merges through
 `news.merge_items` - the one merge `news.py --write` uses: a stored url keeps its
-first_seen, nothing stored is removed, the 25 newest are kept, `date_source: "reader"`.
+first_seen, nothing stored is removed except by the shelf door, the 25 newest are kept,
+`date_source: "reader"`.
 A url the parser already holds stays the parser's. Landing twice changes nothing but
 checked_on. The nightly sweep keeps reader items (it merges); where the parser later
-reads the same url, its headline and date win, first_seen unchanged. A land and a sweep
+reads the same url, the reader's date stays (the first date sticks, 2026-12-24) and the
+headline is the parser's, first_seen unchanged. A land and a sweep
 meeting in a MERGE (`merge_data.merge_news`: the desk publisher, a workflow's rebase
 resolver) keep the fresher record AND every item the other side added since the base -
 "the later read is the truth" would erase reader items, which no sweep re-derives.
@@ -11068,6 +11099,20 @@ no deadline could reach it); what was read is saved, what was not sorts first
 next run because the worklist rotates on `fetched_on`. news.yml passes 3600s
 of its 5400s. `check_the_news_sweep_stops_before_the_job_does` drives the
 loop with a stubbed reader and holds the number under the timeout.
+
+**The news sweep answers for itself (engines audit, 2026-12-24).** One company's page
+that makes `news.extract` raise is recorded unread and the run carries on
+(`news.extract_all`; exit 1 only past 5% raising, after writing the rest: on 12-17 one
+href cost eight runs). `news.py --write` prints what it extracted, added and dropped and
+exits 1 when it extracted nothing (not with `--id`). `revisit_news` keeps WHY a page did
+not re-read (`failed`, with the sha it had) and the run prints the failures by kind.
+`watchdog.news_faults` opens the issue when the newest `checked_on` is over 2 days old
+or no "news: <stamp> sweep" commit reached main in 36 hours. The cache key is the UTC
+day, not the run id: every run was saving a new 1.6 GB copy (10.1 GB against the 10 GB
+limit). Checks: `check_one_bad_news_page_does_not_stop_the_sweep`,
+`check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered`,
+`check_the_watch_sweep_keeps_why_a_newsroom_did_not_read`,
+`check_watchdog_sees_a_news_sweep_that_stopped`, `check_the_news_sweep_saves_one_cache_a_day`.
 
 **discovery.yml lost the 2026-09-20 sweep** to `git pull --rebase: You have
 unstaged changes`. discover_ats.py writes three files and the workflow staged

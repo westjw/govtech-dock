@@ -57,16 +57,31 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Name today's cache
+        id: cache-day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
       - name: Restore the conditional-request cache
         # WITHOUT THIS EVERY REQUEST IS A FULL FETCH. The cache holds the ETag
         # and Last-Modified per url; a cold runner has neither, so it cannot
         # send If-None-Match and every one of the 4,259 pages comes back 200
         # with a body. The whole cost argument above depends on this step.
+        #
+        # ONE NEW COPY A DAY, NOT ONE A RUN. The key was the run id, which no
+        # earlier run can have saved, so every run missed, restored the newest
+        # copy by prefix and at its end saved a whole new one. The copy is
+        # 1.6 GB (it holds each page's body beside its ETag, for the 304s), so
+        # that was 6.4 GB a day: on 2026-12-24 the repository held six of them,
+        # 10.1 GB against GitHub's 10 GB, and GitHub was deleting the oldest as
+        # fast as the sweep made them. Keyed by the UTC day, the day's first
+        # run that finishes saves and the later ones hit that key exactly,
+        # which actions/cache does not save again. A validator a day or two old
+        # is still a validator: the site answers 304 or sends the page.
         uses: actions/cache@v4
         continue-on-error: true
         with:
           path: data/http_cache
-          key: news-http-cache-${{ github.run_id }}
+          key: news-http-cache-${{ steps.cache-day.outputs.day }}
           restore-keys: |
             news-http-cache-
             http-cache-

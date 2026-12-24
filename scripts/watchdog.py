@@ -655,6 +655,88 @@ def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
             + ("" if hard else f". Said as a note, not a fault, after {VENDOR_HARD_NIGHTS} nights: "
                                f"it is still down"), hard))
     return out
+
+
+# THE NEWS SWEEP (news.yml, four times a day). Nothing watched it: from
+# 2026-09-13 to 09-26 fifty-five of fifty-eight runs were cancelled and for two
+# weeks nothing was committed, on 12-17 one href cost eight runs in a row over
+# 40 hours, and each time the company pages went on printing the news they
+# had. Two questions, because a sweep can stop two ways. The DATA: every sweep
+# stamps checked_on on the companies it extracts, so the newest checked_on in
+# data/news.json is the last day one ran to its end. The COMMIT: each day's
+# first sweep moves those stamps, so a day and a half with no "news: <stamp>
+# sweep" commit on main (the message news.yml writes) is a sweep that is
+# failing, cancelled or switched off even while the file still looks fresh.
+NEWS_STALE_DAYS = 2
+NEWS_COMMIT_HOURS = 36
+NEWS_WORKFLOW = ".github/workflows/news.yml"
+NEWS_COMMIT = re.compile(r"^news: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z sweep\b")
+NEWS_PAGES = 10
+
+
+def news_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
+    """The news sweep has stopped: data/news.json's newest checked_on is more than
+    NEWS_STALE_DAYS days old, or no sweep's commit reached main in NEWS_COMMIT_HOURS.
+
+    Says nothing where news.yml has no schedule (a checkout from before it, a
+    sandbox) and nothing about a data/news.json that is not there at all: the
+    sweep's own step fails on that. The data is read everywhere; GitHub is asked
+    only in Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set), and a failed
+    question is SOFT and says "could not ask GitHub", which watchdog.yml reads as
+    "leave any open issue open"."""
+    root = pathlib.Path(root) if root else ROOT
+    try:
+        if "schedule:" not in (root / NEWS_WORKFLOW).read_text():
+            return []
+    except OSError:
+        return []
+    out: list[tuple[str, str, bool]] = []
+    now = now or dt.datetime.now(dt.timezone.utc)
+    store = load((DATA if root == ROOT else root / "data") / "news.json")
+    if isinstance(store, dict):
+        days = []
+        for rec in store.values():
+            try:
+                days.append(dt.date.fromisoformat(str((rec or {}).get("checked_on"))[:10]))
+            except (ValueError, AttributeError):
+                pass
+        if not days:
+            out.append(("data/news.json has no company with a checked_on",
+                        f"{len(store)} record(s) and none says when it was checked: the news sweep "
+                        f"writes that stamp on every company it extracts", True))
+        elif (now.date() - max(days)).days > NEWS_STALE_DAYS:
+            out.append((f"the news was last checked {(now.date() - max(days)).days} days ago",
+                        f"the newest checked_on in data/news.json is {max(days)}: no news sweep has "
+                        f"run to its end since, and every company page is printing the news it had "
+                        f"then. Read the news runs in Actions", True))
+    env = os.environ if env is None else env
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return out
+    fetch = fetch or _github(token)
+    since = now - dt.timedelta(hours=NEWS_COMMIT_HOURS)
+    try:
+        page, full = 0, True
+        while full and page < NEWS_PAGES:
+            page += 1
+            commits = fetch(f"/repos/{repo}/commits?sha=main&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                            f"&per_page=100&page={page}")
+            if any(NEWS_COMMIT.match(str((c.get("commit") or {}).get("message") or "")) for c in commits):
+                return out
+            full = len(commits) >= 100
+        if full:
+            return out + [("could not ask GitHub whether the news sweep ran",
+                           f"main has more than {NEWS_PAGES * 100} commits in {NEWS_COMMIT_HOURS} hours and "
+                           f"no sweep among them; read the news runs in Actions", False)]
+        return out + [(f"no news sweep has reached main in {NEWS_COMMIT_HOURS} hours",
+                       f"news.yml runs four times a day and commits \"news: <stamp> sweep\" whenever it "
+                       f"read anything; none is on main since {since:%Y-%m-%d %H:%M} UTC. Its runs are "
+                       f"failing, being cancelled at the timeout, or it was switched off (they say which "
+                       f"in Actions)", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return out + [("could not ask GitHub whether the news sweep ran", f"{type(e).__name__}: {e}", False)]
+
+
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -771,6 +853,8 @@ def check() -> list[dict]:
     for what, why, hard in selftest_faults():
         bad(what, why, hard)
     for what, why, hard in undrawn_faults():
+        bad(what, why, hard)
+    for what, why, hard in news_faults():
         bad(what, why, hard)
     for what, why, hard in bot_directory_faults():
         bad(what, why, hard)

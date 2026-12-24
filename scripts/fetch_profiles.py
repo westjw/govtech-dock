@@ -116,11 +116,24 @@ def index_entry(rec: dict, prior: dict | None = None) -> dict:
     # 33,743 "newsroom" pages across 1,321 companies where visit() allows
     # six each, 1,215 for Thomson Reuters alone. No run finished between
     # 2026-09-20 and 10-05 but one.
+    #
+    # AND A FAILED RE-READ ERASES NEITHER WHAT WAS READ BEFORE NOR WHY IT
+    # FAILED. The watch sweep keeps a page it could not re-read as it was; on
+    # GitHub "as it was" is this index's own entry, which has a sha and no
+    # text, and slim() wrote that back as {"url", "unread": None}: on
+    # 2026-12-24 the committed index held 520 newsroom pages with no sha and
+    # no reason. The sha is what tells the next sweep the page has not changed
+    # (without it the first good answer looks like a change and twelve
+    # articles are fetched), and the reason is the only record of which
+    # newsrooms refuse us and how (revisit_news marks it `failed`).
     def slim(pages):
         out = []
         for p in pages:
             e = ({"url": p["url"], "chars": p.get("chars"), "sha": p.get("sha")}
-                 if p.get("text") else {"url": p["url"], "unread": p.get("unread")})
+                 if p.get("text") or p.get("sha")
+                 else {"url": p["url"], "unread": p.get("failed") or p.get("unread")})
+            if p.get("failed") and "sha" in e:
+                e["failed"] = p["failed"]
             if p.get("from_index"):
                 e["from_index"] = p["from_index"]
             out.append(e)
@@ -435,6 +448,29 @@ def is_article(pg: dict) -> bool:
         ARTICLE.search(up.urlsplit(pg.get("url") or "").path or ""))
 
 
+# WHY A NEWS PAGE DID NOT READ, BY KIND, for the run's totals. The sweep
+# printed "N site(s) unread this run", which counts sites that RAISED - 0 on
+# every run - while 126 companies were in state unread and nothing said
+# whether that was a bot wall, a rate limit or a dead address (engines audit,
+# 2026-12-24). A 403 and a 429 are answers and are counted as what they are.
+def fail_kind(why) -> str:
+    said = str(why or "")
+    if said == BUDGET_SPENT or said.startswith("not fetched:"):
+        return "out of time"
+    m = re.search(r"\bHTTP (\d{3})\b", said)
+    if m:
+        return m.group(1) if m.group(1) in ("202", "403", "404", "410", "429") else f"{m.group(1)[0]}xx"
+    # the network first: a robots.txt that could not be FETCHED is reported as
+    # "network error: robots.txt on <host> did not answer", and is not a refusal
+    if said.startswith("network error"):
+        return "network"
+    if "robots.txt" in said:
+        return "robots"
+    if re.match(r"only \d+ chars of text", said):
+        return "no text"
+    return "other"
+
+
 def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict:
     """Re-read a company's known news pages and feeds. Nothing else.
 
@@ -480,6 +516,7 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
     out["website"] = (company.get("website") or "").strip() or None
     out["fetched_on"] = dt.date.today().isoformat()
     keep, changed = [], []
+    failed: dict[str, int] = {}
     # AT MOST MAX_PAGES NEWSROOMS, the bound visit() found them under. An
     # index committed before the article flag survived carries every article
     # unflagged, so the unflagged pages are ranked newsroom-shaped first and
@@ -491,7 +528,11 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
     for pg in rooms:
         fresh = grab(pg["url"], keep_html=True)
         if fresh.get("unread"):
-            keep.append(pg)               # a failed fetch is not a change
+            # a failed fetch is not a change: the page stays as it was, and
+            # says why this run could not re-read it (news.extract does not
+            # count it as a read; index_entry commits the reason)
+            keep.append({**pg, "failed": fresh["unread"]})
+            failed[fail_kind(fresh["unread"])] = failed.get(fail_kind(fresh["unread"]), 0) + 1
             continue
         if fresh.get("sha") != pg.get("sha"):
             changed.append(fresh)
@@ -506,6 +547,8 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
                 continue
             art = grab(a_, keep_html=True)
             art["from_index"] = pg["url"]
+            if art.get("unread"):
+                failed[fail_kind(art["unread"])] = failed.get(fail_kind(art["unread"]), 0) + 1
             keep.append(art)
     # unchanged indexes keep the articles already stored behind them
     if not changed:
@@ -516,6 +559,7 @@ def revisit_news(company: dict, prior: dict, listed: dict | None = None) -> dict
         keep = list(prior["news"])
     out["news"] = keep
     out["news_changed"] = len(changed)
+    out["news_failed"] = failed           # this run's, by kind (fail_kind)
     # THE FEEDS ON FILE. A newsroom the probe took on its feed links fewer than
     # three articles by definition, so re-reading the page alone finds nothing
     # new; the committed entry names the feed (index_entry), and it is asked
@@ -550,10 +594,15 @@ def reread_feeds(out: dict, urls: list, prior: dict) -> None:
         if not site or not own_domain(fu, site) or _out_of_time():
             continue
         got, _unchanged, note = _feeds.read(fu, may=stay)
+        if note:
+            kinds = out.setdefault("news_failed", {})
+            kinds[fail_kind(note)] = kinds.get(fail_kind(note), 0) + 1
         if got:
             fresh.append(_feed_entry(fu, got))
         elif fu in old:
-            fresh.append(old[fu])
+            # what was read of it before, marked when this run got no answer
+            fresh.append({**old[fu], "failed": note} if note
+                         else {k: v for k, v in old[fu].items() if k != "failed"})
         if note and stop_reason(ats.AtsError(note)):
             break
     if fresh:
@@ -1653,6 +1702,8 @@ def main() -> int:
 
     import concurrent.futures as cf
     got = {"about": 0, "news": 0, "unread": 0}
+    failed: dict[str, int] = {}          # news fetches that did not read, by kind
+    failed_cos: dict[str, int] = {}      # ... and how many companies had one
     done = 0
     with cf.ThreadPoolExecutor(max_workers=max(1, a.workers)) as pool:
         # WATCH MODE READS ONLY THE NEWSROOMS. A full visit re-reads the
@@ -1759,6 +1810,9 @@ def main() -> int:
                 got["unread"] += 1
             got["about"] += sum(1 for p in (rec.get("about") or []) if p.get("text"))
             got["news"] += sum(1 for p in (rec.get("news") or []) if p.get("text"))
+            for kind, n in (rec.get("news_failed") or {}).items():
+                failed[kind] = failed.get(kind, 0) + n
+                failed_cos[kind] = failed_cos.get(kind, 0) + 1
             save(rec)
             idx[rec["id"]] = index_entry(rec, idx.get(rec["id"]))
             done += 1
@@ -1783,6 +1837,13 @@ def main() -> int:
     nonews = sum(1 for v in idx.values() if v.get("no_news_page"))
     print(f"\n  {got['about']} about-page(s), {got['news']} news page(s), "
           f"{got['unread']} site(s) unread this run")
+    if a.news:
+        # the sweep's failures by kind: a 403 wall, a 429 and a dead address
+        # are three different jobs, and "0 unread" said none of them
+        print(f"  news fetches that did not read: {sum(failed.values())}"
+              + (" (" + ", ".join(f"{n} {kind} at {failed_cos[kind]} companies"
+                                   for kind, n in sorted(failed.items(), key=lambda kv: -kv[1])) + ")"
+                 if failed else ""))
     print(f"  index now holds {len(idx)} companies, {readable} readable, "
           f"{nonews} with no news page found; bodies in {DIR.relative_to(ROOT)}/")
     print("\n  UNREAD IS NOT EMPTY. A site we could not open has not been "
