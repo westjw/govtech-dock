@@ -22794,7 +22794,20 @@ def check_a_machine_date_five_items_share_is_refused() -> int:
     that forms across sweeps): refused at five, kept at four, kept when the index
     prints the day (Netchex's ten posts on one day are real), kept when each
     article prints it beside its own headline, and not asked at all when no
-    newsroom page was read."""
+    newsroom page was read.
+
+    AND IT IS ASKED ONCE, OF AN ITEM BEING READ FOR THE FIRST TIME (blind
+    review, 2026-12-24). As first built it was asked of the whole stored list on
+    every sweep with that day's newsroom page: six items of one day, excused
+    while the index printed the day, were all dropped by a later sweep whose
+    index had scrolled past it; four stored items and a fifth on their date left
+    none; and the data run took 19 of CRIMEWATCH's 25 real police posts and 23
+    of Ease Health's 25, whose own articles print the day. Held here: a stored
+    item is never refused by rule 7, whatever the newsroom page prints later;
+    stored items count toward the five and only the newcomer is refused; a day
+    the article's own text prints is not counted (Ease Health); and what a page
+    printed is recorded on the item (date_printed), carried by the merge, and
+    not counted again."""
     import news
     errors = 0
     cid = "ns-cluster"
@@ -22803,23 +22816,34 @@ def check_a_machine_date_five_items_share_is_refused() -> int:
     co = {"id": cid, "website": _ns_site(cid)}
     heads = [f"Acme Signs City Number {i} For Its Permit Desk" for i in range(6)]
 
-    def rec(n: int, index_says: str = "", under: str = "") -> dict:
+    def rec(n: int, index_says: str = "", under: str = "", body: str = "") -> dict:
         idx = ("<html><body><h1>News</h1><ul>" + "".join(
             f'<li><a href="/news/story-number-{i}">{heads[i]}</a> <span>{index_says}</span></li>'
             for i in range(n)) + "</ul></body></html>")
         pages = [{"url": f"{_ns_site(cid)}/news", "html": idx}]
         for i in range(n):
             pages.append({"url": f"{_ns_site(cid)}/news/story-number-{i}", "from_index": pages[0]["url"],
-                          "html": _ns_article(heads[i], og=d + "T08:00:00Z", under=under)})
+                          "html": _ns_article(heads[i], og=d + "T08:00:00Z", under=under, body=body)})
         return {"id": cid, "news": pages}
+    in_text = (f"The city council signed the agreement for its permit desk on {said}, after a year "
+               f"of trials in three departments and a public hearing that ran late into the night.")
     for label, r, want_kept, want_rule7 in (
             ("six articles, one og:published, the index prints nothing", rec(6), 0, 6),
             ("four articles, one og:published", rec(4), 4, 0),
             ("six, and the index prints that day", rec(6, index_says=said), 6, 0),
             ("six, and each article prints the day under its headline", rec(6, under=said), 6, 0),
+            ("six, and each article's own text prints the day (Ease Health)", rec(6, body=in_text), 6, 0),
             ("six, and the index prints another day beside each", rec(6, index_says=said2), 6, 0)):
         got = news.extract(co, r, today)
         n7 = sum(1 for x in got["refused"] if str(x.get("why")).startswith("7."))
+        if ("index prints that day" in label or "Ease Health" in label) and not all(
+                x.get("date_source") == "og:published" and x.get("date_printed") is True
+                for x in got["items"]):
+            errors += fail(f"news.extract, {label}: each item keeps the markup's date and says a "
+                           f"page printed it: {[(x.get('date_source'), x.get('date_printed')) for x in got['items']]}")
+        if "another day" in label and any("date_printed" in x for x in got["items"]):
+            errors += fail(f"news.extract, {label}: an item re-dated from its card still says its "
+                           f"markup's date was printed")
         if "another day" in label and {(x["date"], x["date_source"]) for x in got["items"]} != {(d2, "index-text")}:
             errors += fail(f"news.extract, {label}: rule 7 refuses the markup's date, and each item keeps "
                            f"the date its own card printed: {[(x['date'], x['date_source']) for x in got['items']]}")
@@ -22835,24 +22859,64 @@ def check_a_machine_date_five_items_share_is_refused() -> int:
         errors += fail("news.machine_date: only JSON-LD, og:published, <meta> and <time> are markup "
                        "a reader does not see")
 
-    def item(i: int, src: str = "json-ld", date: str = d) -> dict:
+    heads += [f"Acme Signs County Number {i} For Its Permit Desk" for i in range(6, 9)]
+
+    def item(i: int, src: str = "json-ld", date: str = d, **kw) -> dict:
         return {"url": f"{_ns_site(cid)}/news/story-number-{i}", "headline": heads[i], "date": date,
-                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None}
-    for label, stored, printed, want in (
-            ("four stored and a fifth read, nothing printed", 4, set(), 0),
-            ("three stored and a fourth read", 3, set(), 4),
-            ("four stored and a fifth, the index prints the day", 4, news.printed_days(f"x {said} y"), 5),
-            ("four stored and a fifth, the index prints the day with no year", 4,
-             news.printed_days(f"x {dt.date.fromisoformat(d):%b} {int(d[8:])} y"), 5),
-            ("four stored and a fifth, no newsroom page read", 4, None, 5)):
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None, **kw}
+    day_only = news.printed_days(f"x {dt.date.fromisoformat(d):%b} {int(d[8:])} y")
+    for label, stored, new, printed, want, flagged in (
+            ("four stored and a fifth read, nothing printed", 4, {}, set(), 4, 0),
+            ("six stored and a seventh read, nothing printed", 6, {}, set(), 6, 0),
+            ("three stored and a fourth read", 3, {}, set(), 4, 0),
+            ("four stored and a fifth, the index prints the day", 4, {}, news.printed_days(f"x {said} y"), 5, 5),
+            ("four stored and a fifth, the index prints the day with no year", 4, {}, day_only, 5, 5),
+            ("four stored and a fifth whose own article prints the day", 4, {"date_printed": True}, set(), 5, 1),
+            ("four stored and a fifth, no newsroom page read", 4, {}, None, 5, 0)):
         store = {cid: {"checked_on": d, "state": "items", "items": [item(i) for i in range(stored)]}}
-        got = news.merge_items(store, cid, [dict(item(stored), first_seen=None)], "items", today,
-                               printed=printed)
-        if len(got["items"]) != want:
-            errors += fail(f"news.merge_items, {label}: {len(got['items'])} items stand, expected {want}")
-        if want == 0 and got.get("state") != "none_found":
-            errors += fail(f"news.merge_items, {label}: a newsroom read with nothing standing is "
-                           f"'none_found', not {got.get('state')!r}")
+        off: list = []
+        got = news.merge_items(store, cid, [dict(item(stored, **new), first_seen=None)], "items", today,
+                               printed=printed, dropped=off)
+        if len(got["items"]) != want or sum(1 for x in got["items"] if x.get("date_printed")) != flagged:
+            errors += fail(f"news.merge_items, {label}: {len(got['items'])} items stand, "
+                           f"{sum(1 for x in got['items'] if x.get('date_printed'))} marked as seen "
+                           f"printed; expected {want} and {flagged}")
+        if {x["url"] for x in got["items"]} < {item(i)["url"] for i in range(stored)} or off \
+                or got.get("state") != "items":
+            errors += fail(f"news.merge_items, {label}: rule 7 took a STORED item, or reported one "
+                           f"dropped ({len(off)}), or the state became {got.get('state')!r}; only the "
+                           f"item being read for the first time can be refused")
+    # a busy day excused when it was read is not asked again once the index has moved on
+    store = {}
+    news.merge_items(store, cid, [dict(item(i), first_seen=None) for i in range(6)], "items", d,
+                     printed=news.printed_days(f"x {said} y"))
+    later = news.merge_items(store, cid, [], "items", today, printed=news.printed_days(f"x {said2} y"))
+    if len(later["items"]) != 6 or not all(x.get("date_printed") for x in later["items"]):
+        errors += fail(f"news.merge_items: six items of one day, excused while the index printed it, "
+                       f"became {len(later['items'])} on a later sweep whose index no longer does")
+    # ... and once seen printed, a re-read of the same day does not unsee it; another day's flag is not taken
+    again = news.merge_items(store, cid, [dict(item(0, date=d2, date_printed=True)), dict(item(1))],
+                             "items", today, printed=set())
+    seen = {x["url"][-1]: (x["date"], x.get("date_printed")) for x in again["items"]}
+    if seen.get("0") != (d, True) or seen.get("1") != (d, True):
+        errors += fail(f"news.merge_items: a stored date and what was seen printed for it must both "
+                       f"stay through a later reading: {seen}")
+    unseen = {cid: {"checked_on": d, "state": "items", "items": [item(0)]}}
+    if news.merge_items(unseen, cid, [dict(item(0, date=d2, date_printed=True))], "items", today,
+                        printed=set())["items"][0].get("date_printed"):
+        errors += fail("news.merge_items marked a stored date as seen printed on the word of a "
+                       "reading that printed ANOTHER day")
+    if not news.merge_items(unseen, cid, [dict(item(0, date_printed=True))], "items", today,
+                            printed=set())["items"][0].get("date_printed"):
+        errors += fail("news.merge_items did not record that a later reading saw the stored day printed")
+    # news.cluster_door itself: stored items are context, and what was seen printed is not counted
+    kept, off = news.cluster_door([item(4), item(5)], [item(i) for i in range(3)], set())
+    if kept or len(off) != 2 or not all(str(x["why"]).startswith("7.") for x in off):
+        errors += fail(f"news.cluster_door: two new items joining three stored on one machine date "
+                       f"are both refused ({len(kept)} kept)")
+    kept, off = news.cluster_door([item(4), item(5)], [item(i, date_printed=True) for i in range(3)], set())
+    if len(kept) != 2 or off:
+        errors += fail("news.cluster_door counted stored items whose date a page was seen to print")
     # a date read off the page's own text is never a cluster
     store = {cid: {"checked_on": d, "state": "items", "items": [item(i, "index-text") for i in range(5)]}}
     if len(news.merge_items(store, cid, [], "items", today, printed=set())["items"]) != 5:
@@ -22929,6 +22993,21 @@ def check_a_stored_news_date_does_not_move() -> int:
             errors += fail(f"news.py --write: a card's reworded headline did not reach the stored "
                            f"item ({it.get('headline')!r}, {it.get('date')}); only the date sticks")
     errors += 1 if st.get("leaked") else 0
+    # an item stored with no date (from before the door refused one) must not stop the
+    # merge: main() calls merge_items outside the guard that keeps one company's page
+    # from costing the sweep (blind review, 2026-12-24: it raised TypeError)
+    import news
+    undated = {"url": f"{_ns_site(cid)}/news/an-undated-one", "headline": "An Old Story Stored With No Date",
+               "date": None, "date_source": None, "first_seen": d_art, "kind": "press", "kind_rule": None}
+    dated = {**undated, "url": url, "headline": head, "date": d_idx, "date_source": "index-text"}
+    try:
+        got = news.merge_items({cid: {"checked_on": d_art, "state": "items", "items": [undated]}}, cid,
+                               [dict(dated, first_seen=None)], "items", dt.date.today().isoformat())
+        if [i["url"] for i in got["items"]] != [url, undated["url"]]:
+            errors += fail(f"news.merge_items with a stored undated item: {[i['url'] for i in got['items']]}; "
+                           f"the dated item stands first and nothing is lost")
+    except TypeError as exc:
+        errors += fail(f"news.merge_items raised on a stored item with no date: {exc}")
     return errors
 
 
@@ -22953,9 +23032,18 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
     - news.check_news_item refuses a reading-time chip left in a headline, a
       call to sign up or subscribe, and the placeholder sentence, and keeps the
       stories that merely contain those words;
-    - news.shelf_door lets one headline stand once per company (the newest,
+    - news.shelf_door lets one story stand once per company (the newest,
       then the shortest address, then the lowest) and takes stored furniture
-      out."""
+      out.
+
+    AND ONE HEADLINE ON DIFFERENT STORIES IS A LABEL (blind review, 2026-12-24).
+    "One headline, one item" let the newest copy stand whatever the others were:
+    of 543 items it took out, 77 at 38 companies were more than a month from
+    the one left - Spare Labs' seven press releases all headed "Want to learn
+    more?", one of them left up under that headline. Held: copies dated within
+    a day of each other, or at the same last path segment, are one story and
+    one stands; copies on different days at different slugs are refused, every
+    one, as furniture (rule 5), so the sweep reads each from its own article."""
     import news
     errors = 0
     cid = "ns-head"
@@ -23036,22 +23124,46 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
         return {"url": f"{_ns_site(cid)}/{slug}", "headline": head, "date": date, "date_source": "index-text",
                 "first_seen": d_old, "kind": "press", "kind_rule": None, **kw}
     # one headline, one item
+    # (the copy of long ago stands at the same slug: one story, republished under /news/)
+    day_after = (dt.date.fromisoformat(d) + dt.timedelta(days=1)).isoformat()
     twice = [item("au/blog/county-picks-us", real[1]), item("post/county-picks-us", real[1]),
              item("blog/county-picks-us", real[1]),
-             item("news/an-older-copy", real[1], d_old), item("news/another-story", real[0])]
+             item("news/county-picks-us", real[1], d_old), item("news/another-story", real[0]),
+             item("de/blog/landkreis-waehlt-uns", real[1], day_after)]
     kept, off = news.shelf_door(twice)
-    if [i["url"].split(".example/")[1] for i in kept] != ["blog/county-picks-us", "news/another-story"] \
-            or len(off) != 3 or not all(str(x["why"]).startswith("8.") for x in off):
-        errors += fail(f"news.shelf_door on one headline at four addresses kept "
+    if [i["url"].split(".example/")[1] for i in kept] != ["news/another-story", "de/blog/landkreis-waehlt-uns"] \
+            or len(off) != 4 or not all(str(x["why"]).startswith("8.") for x in off):
+        errors += fail(f"news.shelf_door on one story at five addresses kept "
                        f"{[i['url'] for i in kept]}: the newest stands, then the shortest address, "
+                       f"then the lowest ({[x['why'][:20] for x in off]})")
+    kept, off = news.shelf_door(twice[:5])
+    if [i["url"].split(".example/")[1] for i in kept] != ["blog/county-picks-us", "news/another-story"]:
+        errors += fail(f"news.shelf_door on one story at four addresses, three of one day, kept "
+                       f"{[i['url'] for i in kept]}: on a tie of dates the shortest address stands, "
                        f"then the lowest")
+    # a label: one headline on three different stories
+    label = "Want To Learn More About Acme"
+    stories = [item("press/series-b-funding", label, d), item("press/translink-selects-us", label, d_old),
+               item("press/bc-transit-partners", label, _ns_day(90)[0]), item("news/another-story", real[0])]
+    kept, off = news.shelf_door(stories)
+    if [i["url"].split(".example/")[1] for i in kept] != ["news/another-story"] or len(off) != 3 \
+            or not all(str(x["why"]).startswith("5.") and "label" in x["why"] for x in off):
+        errors += fail(f"news.shelf_door on one headline heading three different stories kept "
+                       f"{[i['url'] for i in kept]} ({[x['why'][:30] for x in off]}): every copy is "
+                       f"refused as furniture, none is left standing under the label")
     store = {cid: {"checked_on": d_old, "state": "items",
-                   "items": [item("news/an-older-copy", real[1], d_old),
+                   "items": [item("news/county-picks-us", real[1], d_old),
+                             item("press/translink-selects-us", label, d_old),
                              item("news/sign-up", "Sign up on our mailing list", d_old)]}}
-    got = news.merge_items(store, cid, [item("blog/county-picks-us", real[1])], "items", today)
+    off = []
+    got = news.merge_items(store, cid, [item("blog/county-picks-us", real[1]),
+                                        item("press/series-b-funding", label)], "items", today, dropped=off)
     if [i["url"].split(".example/")[1] for i in got["items"]] != ["blog/county-picks-us"]:
-        errors += fail(f"news.merge_items left a stored duplicate or stored furniture standing: "
-                       f"{[i['url'] for i in got['items']]}")
+        errors += fail(f"news.merge_items left a stored duplicate, a label or stored furniture "
+                       f"standing: {[i['url'] for i in got['items']]}")
+    if sorted(str(x["why"])[:2] for x in off) != ["5.", "5.", "8."]:
+        errors += fail(f"news.merge_items must report the three STORED items it took out, and only "
+                       f"those, each with its rule: {[(x['url'][-20:], x['why'][:2]) for x in off]}")
     return errors
 
 
@@ -23069,13 +23181,22 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
       today, the stored one where the only page is carried forward marked
       `failed` (items still merged, checked_on still today), and none at all
       for a record that never had one and did not answer;
+    - a FEED counts as an answer only when this run read it: a feed carried
+      forward from before, marked `failed`, moves nothing, and one that
+      answered moves read_on though the newsroom page did not;
+    - read_on is never a day after today (a body stamped by a clock ahead of
+      this one would otherwise print "read <tomorrow>");
     - build_board.news_for_board hands the page read_on, checked_on for a
       record from before the field unless its state is unread, and then None;
     - the run prints how many companies it extracted and the items added and
       dropped;
-    - a company whose stored items the shelf door takes out for their date has
-      its newsroom's sha forgotten in the committed index (so the next sweep
-      follows its articles), and no other company's index entry is touched;
+    - a company whose stored items the shelf door takes out as furniture (here
+      one label three different stories were headed with) has its newsroom's
+      sha forgotten in the committed index, so the next sweep follows its
+      articles to each one's own headline; no other company's index entry is
+      touched;
+    - five STORED items on one machine date are not taken by a sweep (rule 7 is
+      asked of an item once, when it is first read; blind review, 2026-12-24);
     - news.py --write with nothing to extract exits 1, and --id (the desk's
       "check news now") does not."""
     import build_board as bb
@@ -23091,12 +23212,24 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
     def body(cid: str, rows: list, **page) -> dict:
         return {"id": cid, "fetched_on": today, "news": [{**_ns_index(cid, rows), **page}]}
     row = ("county-picks-us", "County Board Picks Acme For Its Dispatch Centre", said)
+
+    def feed(cid: str, **mark) -> list:
+        return [{"url": f"{_ns_site(cid)}/feed.xml", "shape": "rss", "body": row[1],
+                 "items": [{"url": f"{_ns_site(cid)}/news/{row[0]}", "headline": row[1], "date": d,
+                            "date_source": "feed"}], **mark}]
+    ahead = (dt.date.today() + dt.timedelta(days=3)).isoformat()
+    label = "Want To Learn More About Acme"
     records = {
         "ns-live": body("ns-live", [row]),
         "ns-stale": body("ns-stale", [row], failed="HTTP 403 for https://ns-stale.example/news"),
         "ns-gone": {"id": "ns-gone", "fetched_on": today,
                     "news": [{"url": f"{_ns_site('ns-gone')}/news", "sha": "abc", "failed": "HTTP 429"}]},
-        "ns-cluster": body("ns-cluster", [row])}
+        "ns-cluster": body("ns-cluster", [row]),
+        "ns-label": body("ns-label", [row]),
+        "ns-feed-old": {**body("ns-feed-old", [], failed="HTTP 403"),
+                        "feed": feed("ns-feed-old", failed="HTTP 403 for the feed")},
+        "ns-feed-new": {**body("ns-feed-new", [], failed="HTTP 403"), "feed": feed("ns-feed-new")},
+        "ns-ahead": {**body("ns-ahead", [row]), "fetched_on": ahead}}
     store = {
         "ns-stale": {"checked_on": d_old, "read_on": d_old, "state": "items",
                      "items": [stored("ns-stale", "an-older-story", "An Older Story About A County Road")]},
@@ -23104,7 +23237,11 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
                     "items": [stored("ns-gone", "an-older-story", "An Older Story About A County Road")]},
         "ns-cluster": {"checked_on": d_old, "read_on": d_old, "state": "items",
                        "items": [stored("ns-cluster", f"post-{i}", f"A Story About Town Number {i} And Its Permits",
-                                        "json-ld", d_c) for i in range(5)]}}
+                                        "json-ld", d_c) for i in range(5)]},
+        "ns-label": {"checked_on": d_old, "read_on": d_old, "state": "items",
+                     "items": [stored("ns-label", f"release-{i}", label, "json-ld", _ns_day(30 + 40 * i)[0])
+                               for i in range(3)]},
+        "ns-feed-old": {"checked_on": d_old, "read_on": d_old, "state": "items", "items": []}}
     index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
                             {"url": f"{_ns_site(cid)}/news/an-article", "chars": 900, "sha": "def",
                              "from_index": f"{_ns_site(cid)}/news"}]} for cid in records}
@@ -23112,7 +23249,9 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
         code, out = st["run"]("--write")
         got = st["store"]()
         want = {"ns-live": (today, "items", today), "ns-stale": (d_old, "items", today),
-                "ns-gone": (None, "unread", today), "ns-cluster": (today, "items", today)}
+                "ns-gone": (None, "unread", today), "ns-cluster": (today, "items", today),
+                "ns-label": (today, "items", today), "ns-feed-old": (d_old, "items", today),
+                "ns-feed-new": (today, "items", today), "ns-ahead": (today, "items", today)}
         seen = {cid: ((got.get(cid) or {}).get("read_on"), (got.get(cid) or {}).get("state"),
                       (got.get(cid) or {}).get("checked_on")) for cid in want}
         if seen != want:
@@ -23120,15 +23259,22 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
                            f"read_on moves only when a newsroom page answered")
         if len((got.get("ns-stale") or {}).get("items") or []) != 2 or len((got.get("ns-gone") or {}).get("items") or []) != 1:
             errors += fail("news.py --write: a newsroom that did not answer must keep its stored items")
-        if code != 0 or "this run: 4 companies extracted" not in out \
-                or "3 item(s) added, 5 dropped (5 by rule 7)" not in out:
+        if code != 0 or "this run: 8 companies extracted" not in out \
+                or "7 item(s) added, 3 dropped (3 by rule 5)" not in out:
             errors += fail(f"news.py --write did not print what the sweep extracted, added and dropped "
                            f"(exit {code}): {out[-400:]!r}")
+        if len((got.get("ns-cluster") or {}).get("items") or []) != 6:
+            errors += fail(f"news.py --write: five stored items on one machine date and a sixth story "
+                           f"read today must all stand; the sweep left "
+                           f"{len((got.get('ns-cluster') or {}).get('items') or [])}. Rule 7 is asked of "
+                           f"an item when it is first read, never of the store")
+        if [i["headline"] for i in (got.get("ns-label") or {}).get("items") or []] != [row[1]]:
+            errors += fail(f"news.py --write: three stored items under one label, on three dates, must "
+                           f"all leave: {[i['url'][-12:] for i in (got.get('ns-label') or {}).get('items') or []]}")
         saved = st["saved_index"] or {}
         shas = {cid: [pg.get("sha") for pg in (saved.get(cid) or {}).get("news") or []] for cid in records}
-        if shas != {"ns-live": ["abc", "def"], "ns-stale": ["abc", "def"], "ns-gone": ["abc", "def"],
-                    "ns-cluster": [None, "def"]}:
-            errors += fail(f"news.py --write: the company that lost stored items to its date must have "
+        if shas != {**{cid: ["abc", "def"] for cid in records}, "ns-label": [None, "def"]}:
+            errors += fail(f"news.py --write: the company that lost stored items as furniture must have "
                            f"its newsroom's sha forgotten in the index, and only it: {shas}")
         cos = {cid: {"id": cid, "name": cid, "website": _ns_site(cid)} for cid in want}
         legacy = {"checked_on": d_old, "state": "items", "items": got["ns-live"]["items"]}
@@ -23163,84 +23309,130 @@ def check_the_news_door_command_only_takes_out() -> int:
 
     A stored date sticks, so a rule about dates reaches a stored item only by
     taking it out and letting the next sweep read it from nothing; that is this
-    command, run once on 2026-12-24 (1,334 of 22,423 items at 259 companies).
-    It is news.shelf_door with nothing known to be printed. Held on a sandbox
-    store: without --write nothing is written; with it the five items sharing a
-    machine date, the furniture headline and the repeated headline leave and
-    every other item is byte for byte what it was (nothing re-dated, re-worded
-    or added); a company it empties is none_found; checked_on does not move; a
-    company it does not touch is untouched; the newsroom pages of the companies
-    that lost an item to its date or its headline have their sha forgotten in
-    the committed index, so the next sweep follows their articles, and no other
-    entry is touched; a second run takes nothing; and the file imports no
-    fetcher and no model."""
+    command. Held on a sandbox store: without --write nothing is written; with
+    it the furniture headline, the label three stories were headed with and
+    the second address of one story leave, and every other item is byte for
+    byte what it was (nothing re-dated, re-worded or added); checked_on does
+    not move; a company it does not touch is untouched; the newsroom pages of
+    the companies that lost an item as furniture or for its date have their
+    sha forgotten in the committed index, so the next sweep follows their
+    articles, and no other entry is touched; a second run takes nothing; and
+    the file imports no fetcher and no model.
+
+    AND THE SHARED MACHINE DATES LEAVE ONLY WHEN ASKED (blind review,
+    2026-12-24). The command's first run took rule 7 with the rest, with no
+    page in front of it to excuse anything: 722 items at 80 companies, 19 of
+    CRIMEWATCH's 25 real police posts and 23 of Ease Health's 25 among them.
+    Held: without --dates the clusters are listed and stay; --dates takes
+    them, --not <id> leaves a company's alone, an emptied company is
+    none_found, and items a sweep recorded as printed (date_printed) are never
+    taken."""
     import fetch_profiles as fp
     import news
     import news_door
     errors = 0
     d, _ = _ns_day(40)
 
-    def item(cid: str, slug: str, head: str, src: str = "index-text", date: str = d) -> dict:
+    def item(cid: str, slug: str, head: str, src: str = "index-text", date: str = d, **kw) -> dict:
         return {"url": f"{_ns_site(cid)}/news/{slug}", "headline": head, "date": date,
-                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None}
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None, **kw}
     cluster = [item("ns-a", f"post-{i}", f"A Story About Town Number {i} And Its Permits", "json-ld")
                for i in range(5)]
     fine = [item("ns-a", "kept-one", "County Board Picks Acme For Its Dispatch Centre"),
             item("ns-a", "kept-two", "Acme Opens A Second Office For Its Field Crews", "json-ld", _ns_day(41)[0])]
+    busy = [item("ns-b", f"post-{i}", f"B Story About Town Number {i} And Its Roads", "og:published")
+            for i in range(6)]
+    label = "Want To Learn More About Acme"
     store = {
+        # the second address of one story (the same day) and a furniture headline
         "ns-a": {"checked_on": d, "state": "items", "items": cluster + fine + [
             item("ns-a", "sign-up", "Sign up on our mailing list"),
-            item("ns-a", "kept-one-again", "County Board Picks Acme For Its Dispatch Centre", date=_ns_day(45)[0])]},
-        "ns-b": {"checked_on": d, "state": "items",
-                 "items": [item("ns-b", f"post-{i}", f"B Story About Town Number {i} And Its Roads", "og:published")
-                           for i in range(6)]},
+            item("ns-a", "kept-one-again", "County Board Picks Acme For Its Dispatch Centre")]},
+        "ns-b": {"checked_on": d, "state": "items", "items": busy},
         "ns-c": {"checked_on": d, "state": "items", "items": [item("ns-c", "only", "One Good Story About A County")]},
-        "ns-d": {"checked_on": d, "state": "unread", "items": []}}
+        "ns-d": {"checked_on": d, "state": "unread", "items": []},
+        # ns-e loses only one story's second address: reading it again cures nothing
+        "ns-e": {"checked_on": d, "state": "items", "items": [
+            item("ns-e", "one", "One Good Story About A County Road"),
+            item("ns-e", "one-again", "One Good Story About A County Road")]},
+        # ns-f loses only a label (rule 5): its articles are where the headlines are
+        "ns-f": {"checked_on": d, "state": "items", "items": [
+            item("ns-f", "a-good-story", "One Good Story About A County Bridge")] + [
+            item("ns-f", f"release-{i}", label, "json-ld", _ns_day(60 + 40 * i)[0]) for i in range(3)]},
+        # ns-g: a busy day a sweep saw printed
+        "ns-g": {"checked_on": d, "state": "items", "items": [
+            item("ns-g", f"post-{i}", f"G Story About Town Number {i} And Its Parks", "json-ld",
+                 date_printed=True) for i in range(5)]}}
+    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
+                            {"url": f"{_ns_site(cid)}/news/post-0", "chars": 900, "sha": "def",
+                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in store}
+    index["ns-e"] = {"news": [{"url": f"{_ns_site('ns-e')}/news", "chars": 900, "sha": "abc"}]}
+
+    def shas() -> dict:
+        return {cid: [pg.get("sha") for pg in e["news"]] for cid, e in json.loads(fp.INDEX.read_text()).items()}
+
+    def run(*argv) -> str:
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            news_door.main(list(argv))
+        return said.getvalue()
+    kept = {cid: ["abc", "def"] for cid in store} | {"ns-e": ["abc"]}
     before = _data_fingerprint()
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-door-"))
     keep = (news.STORE, fp.INDEX)
     news.STORE, fp.INDEX = tmp / "news.json", tmp / "index.json"
-    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
-                            {"url": f"{_ns_site(cid)}/news/post-0", "chars": 900, "sha": "def",
-                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in store}
-    # ns-e loses only a repeated headline: reading it again cures nothing
-    store["ns-e"] = {"checked_on": d, "state": "items", "items": [
-        item("ns-e", "one", "One Good Story About A County Road"),
-        item("ns-e", "one-again", "One Good Story About A County Road")]}
-    index["ns-e"] = {"news": [{"url": f"{_ns_site('ns-e')}/news", "chars": 900, "sha": "abc"}]}
     try:
         news.write_store(store)
         fp.save_index(index)
         raw, raw_index = news.STORE.read_bytes(), fp.INDEX.read_bytes()
-        with contextlib.redirect_stdout(io.StringIO()) as said:
-            news_door.main([])
-        if news.STORE.read_bytes() != raw or fp.INDEX.read_bytes() != raw_index \
-                or "LOOKED ONLY" not in said.getvalue():
-            errors += fail("news_door.py without --write changed the store or the index, or did not "
-                           "say it only looked")
-        with contextlib.redirect_stdout(io.StringIO()) as said:
-            news_door.main(["--write"])
+        for argv in ((), ("--dates",)):
+            out = run(*argv)
+            if news.STORE.read_bytes() != raw or fp.INDEX.read_bytes() != raw_index or "LOOKED ONLY" not in out:
+                errors += fail(f"news_door.py {' '.join(argv)} without --write changed the store or the "
+                               f"index, or did not say it only looked")
+        if "NOT TAKEN: 11 item(s) at 2 companies" in out or "17 of 27 item(s) at 4 of 6 companies" not in out:
+            errors += fail(f"news_door.py --dates (look) must count the shared machine dates with the "
+                           f"rest: {out[-400:]!r}")
+        # --write alone: furniture, the label and one story's second address; no date is touched
+        out = run("--write")
         got = json.loads(news.STORE.read_text())
         a = got["ns-a"]["items"]
-        if sorted(a, key=lambda x: x["url"]) != sorted(fine, key=lambda x: x["url"]):
-            errors += fail(f"news_door.py --write left {[i['url'][-14:] for i in a]} at ns-a: the two "
-                           f"good items must stand exactly as stored and the other seven leave")
-        if got["ns-b"] != {"checked_on": d, "state": "none_found", "items": []}:
-            errors += fail(f"news_door.py --write: a company left with nothing is none_found with its "
-                           f"checked_on unmoved, not {got['ns-b']}")
-        if got["ns-c"] != store["ns-c"] or got["ns-d"] != store["ns-d"]:
-            errors += fail("news_door.py --write changed a company with nothing to take out")
-        out = said.getvalue()
-        if "14 of 18 item(s) at 3 of 4 companies" not in out or "ns-a" not in out or "ns-b" not in out:
-            errors += fail(f"news_door.py does not print what left, per company and in all: {out[-300:]!r}")
-        shas = {cid: [pg.get("sha") for pg in e["news"]] for cid, e in json.loads(fp.INDEX.read_text()).items()}
-        if shas != {"ns-a": [None, "def"], "ns-b": [None, "def"], "ns-c": ["abc", "def"],
-                    "ns-d": ["abc", "def"], "ns-e": ["abc"]}:
+        if sorted(a, key=lambda x: x["url"]) != sorted(cluster + fine, key=lambda x: x["url"]):
+            errors += fail(f"news_door.py --write left {[i['url'][-14:] for i in a]} at ns-a: the furniture "
+                           f"headline and the story's second address leave, and the seven others stand "
+                           f"exactly as stored - the five on one machine date too")
+        if [i["url"][-12:] for i in got["ns-f"]["items"]] != ["a-good-story"] \
+                or [i["url"][-3:] for i in got["ns-e"]["items"]] != ["one"]:
+            errors += fail(f"news_door.py --write: a label on three stories leaves whole, and of one story "
+                           f"at two addresses the shorter stands: {got['ns-f']['items']} {got['ns-e']['items']}")
+        if any(got[c] != store[c] for c in ("ns-b", "ns-c", "ns-d", "ns-g")):
+            errors += fail("news_door.py --write changed a company with nothing to take out: without "
+                           "--dates a shared machine date is listed, not taken")
+        if "6 of 27 item(s) at 3 of 6 companies" not in out or "NOT TAKEN: 11 item(s) at 2 companies" not in out \
+                or not all(c in out for c in ("ns-a", "ns-b", "ns-e", "ns-f")) or "ns-g" in out:
+            errors += fail(f"news_door.py does not print what left, per company and in all, and the "
+                           f"shared machine dates it left in: {out[-500:]!r}")
+        if shas() != kept | {"ns-a": [None, "def"], "ns-f": [None, "def"]}:
             errors += fail(f"news_door.py --write must forget the newsroom sha of the companies that lost "
-                           f"an item to its date or headline, and of no other: {shas}")
+                           f"an item as furniture, and of no other: {shas()}")
+        # --dates, one company left alone
+        out = run("--dates", "--not", "ns-b", "--write")
+        got = json.loads(news.STORE.read_text())
+        if sorted(got["ns-a"]["items"], key=lambda x: x["url"]) != sorted(fine, key=lambda x: x["url"]) \
+                or got["ns-b"] != store["ns-b"] or got["ns-g"] != store["ns-g"] \
+                or "5 of 21 item(s) at 1 of 6 companies" not in out \
+                or "NOT TAKEN: 6 item(s) at 1 companies" not in out:
+            errors += fail(f"news_door.py --dates --not ns-b --write: ns-a's five leave, ns-b's six and "
+                           f"the five a sweep saw printed stand: {out[-400:]!r}")
+        out = run("--dates", "--write")
+        got = json.loads(news.STORE.read_text())
+        if got["ns-b"] != {"checked_on": d, "state": "none_found", "items": []} or got["ns-g"] != store["ns-g"]:
+            errors += fail(f"news_door.py --dates --write: a company left with nothing is none_found with "
+                           f"its checked_on unmoved, not {got['ns-b']}; and date_printed items stand")
+        if shas() != kept | {c: [None, "def"] for c in ("ns-a", "ns-b", "ns-f")}:
+            errors += fail(f"news_door.py --dates --write must forget the newsroom sha of the company "
+                           f"that lost items to their date: {shas()}")
         once = news.STORE.read_bytes()
-        with contextlib.redirect_stdout(io.StringIO()):
-            news_door.main(["--write"])
+        run("--dates", "--write")
         if news.STORE.read_bytes() != once:
             errors += fail("news_door.py --write a second time changed the store again")
     finally:

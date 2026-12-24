@@ -1132,25 +1132,16 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
 # ------------------------------------------------------------- the shelf --
 # THE RULES THAT NEED A COMPANY'S WHOLE LIST. check_news_item judges one item
 # against the pages it came from; these judge the list a company's page would
-# show, and they run wherever that list is put together: in extract() on what
-# one sweep read, in merge_items() on what the store then holds, and in
-# news_door.py over the whole store. One function, so the three cannot drift.
+# show.
 #
-# Furniture first (check_news_item's own rule, asked again of what is already
-# stored), then rule 8 and rule 7, each explained where it is applied.
+# shelf_door - furniture, and the two rules about a headline more than one
+# item carries - is asked of the whole list wherever one is put together: in
+# extract() on what one sweep read, in merge_items() on what the store then
+# holds, and in news_door.py over the whole store. One function, so the three
+# cannot drift.
 #
-# 7. A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S,
-# not five articles'. A date nobody sees - JSON-LD, article:published_time, a
-# <meta>, a <time datetime> - is trusted because a reader could check it
-# against the page, and when a site stamps one value on every post nobody can.
-# 2026-12-24: 96 companies held 5 or more items on one such date, 893 items
-# (sepco 25 of 25 on 2024-10-01, jenzabar 23 on 2026-12-09, holly 18 of 18 on
-# 2025-01-22, proofpoint 17 on one og:published). The skeptic's wording: the
-# cheapest guard that holds. It is NOT a rule against a busy day: Netchex
-# prints "Dec 23, 2026" on ten posts and its items stand, because the index
-# page prints that day too (`printed`, from printed_days) - and a date read off
-# the page's own text (index-text, card-date, near-h1, a feed, the reader) is
-# never counted here at all.
+# cluster_door - rule 7 - is asked of an item ONCE, when it is first read,
+# and never again of an item already stored (below).
 CLUSTER = 5
 MONTH_DAY = re.compile(
     r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b"
@@ -1180,11 +1171,38 @@ def printed_days(text: str) -> set:
     return out
 
 
-def shelf_door(items: list, printed: set | None = None) -> tuple[list, list]:
+def _slug(u: str) -> str:
+    try:
+        return _norm_url(str(u or "")).rsplit("/", 1)[-1]
+    except ValueError:
+        return ""
+
+
+def _one_story(group: list) -> bool:
+    """Whether items sharing a headline are one story at several addresses:
+    every one reachable from the first through a pair dated within a day of
+    each other (a time zone) or standing at the same last path segment."""
+    def near(a: dict, b: dict) -> bool:
+        if _slug(a.get("url")) and _slug(a.get("url")) == _slug(b.get("url")):
+            return True
+        try:
+            return abs((dt.date.fromisoformat(str(a.get("date")))
+                        - dt.date.fromisoformat(str(b.get("date")))).days) <= 1
+        except ValueError:
+            return False
+    seen, todo = {0}, [0]
+    while todo:
+        i = todo.pop()
+        for j in range(len(group)):
+            if j not in seen and near(group[i], group[j]):
+                seen.add(j)
+                todo.append(j)
+    return len(seen) == len(group)
+
+
+def shelf_door(items: list) -> tuple[list, list]:
     """(kept, refused) for one company's whole list; each refused item carries
-    `why`. `printed` is printed_days() of the newsroom pages just read; None
-    means no newsroom page was read, and rule 7 - which needs one - is not
-    asked."""
+    `why`. Furniture and the shared-headline rules; rule 7 is cluster_door."""
     kept, refused = [], []
     for it in items:
         why = furniture(it.get("headline") or "")
@@ -1192,40 +1210,103 @@ def shelf_door(items: list, printed: set | None = None) -> tuple[list, list]:
             refused.append({**it, "why": why})
         else:
             kept.append(it)
-    # 8. ONE HEADLINE, ONE ITEM. 556 stored items on 2026-12-24 repeated a
-    # headline their company already showed: the same release under /blog/ and
-    # /post/ or /de/ and /au/ (Eagle Eye, one story at eleven addresses), and a
-    # label read as the headline of every post ("Want to learn more?" eight
-    # times). The newest stands; on a tie the shortest address (/news/x before
+    # ONE HEADLINE ON SEVERAL ITEMS IS ONE OF TWO THINGS. 556 stored items on
+    # 2026-12-24 repeated a headline their company already showed.
+    #
+    # 8. THE SAME STORY AT SEVERAL ADDRESSES: the same release under /blog/
+    # and /post/ or /de/ and /au/ (Eagle Eye, one story at eleven addresses) -
+    # the copies carry one date, give or take a time zone, or one slug. One
+    # stands: the newest, on a tie the shortest address (/news/x before
     # /au/news/x), then the lowest, so the choice is the same on every sweep.
-    # Before rule 7, so one story at eleven addresses is one item and not a
-    # cluster of eleven.
-    ranked = sorted(kept, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
-                                         _norm_url(str(x.get("url") or ""))))
-    ranked.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
-    first: dict[str, dict] = {}
-    for it in ranked:
-        h = norm(it.get("headline") or "")
-        if h in first:
-            refused.append({**it, "why": f"8. the same headline already stands for this company "
-                                         f"({first[h].get('url')})"})
-        else:
-            first[h] = it
-    stands = {id(it) for it in first.values()}
-    kept = [it for it in kept if id(it) in stands]
-    if printed is not None:
-        same: dict[str, list] = {}
-        for it in kept:
-            if machine_date(it.get("date_source")) and it.get("date"):
-                same.setdefault(it["date"], []).append(it)
-        for date, group in same.items():
-            if len(group) < CLUSTER or date in printed or f"--{date[5:]}" in printed:
-                continue
-            why = (f"7. {len(group)} items share the machine-read date {date} and no "
-                   f"newsroom page prints it")
-            gone = {id(it) for it in group}
+    #
+    # 5. A LABEL READ AS THE HEADLINE OF DIFFERENT STORIES: the copies carry
+    # different dates at different slugs, so they are not one story and the
+    # words are not any of theirs. Rule 8 as first built let the newest stand
+    # for all of them, and the blind review (2026-12-24) found what that
+    # kept: of 543 items it took out, 152 were not the standing item's day
+    # and 77 at 38 companies were more than a month from it - Spare Labs'
+    # seven press releases (a Series B, TransLink, BC Transit) all headed
+    # "Want to learn more?", one left standing under that headline; Kapsch's
+    # "Lese den gesamten Artikel"; Ellucian's "Heroes of Higher Ed". Every
+    # copy is refused, as furniture, and furniture is read again from its own
+    # article (REREAD_RULES), where each story's own <h1> is.
+    groups: dict[str, list] = {}
+    for it in kept:
+        groups.setdefault(norm(it.get("headline") or ""), []).append(it)
+    gone: set = set()
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        if not _one_story(group):
+            head = str(group[0].get("headline") or "")[:40]
+            why = (f"5. headline {head!r} stands on {len(group)} items of different dates: "
+                   f"a label, not any one story's headline")
             refused += [{**it, "why": why} for it in group]
-            kept = [it for it in kept if id(it) not in gone]
+            gone |= {id(it) for it in group}
+            continue
+        ranked = sorted(group, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
+                                              _norm_url(str(x.get("url") or ""))))
+        ranked.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+        refused += [{**it, "why": f"8. the same headline already stands for this company "
+                                  f"({ranked[0].get('url')})"} for it in ranked[1:]]
+        gone |= {id(it) for it in ranked[1:]}
+    return [it for it in kept if id(it) not in gone], refused
+
+
+# 7. A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S,
+# not five articles'. A date nobody sees - JSON-LD, article:published_time, a
+# <meta>, a <time datetime> - is trusted because a reader could check it
+# against the page, and when a site stamps one value on every post nobody can.
+# 2026-12-24: 96 companies held 5 or more items on one such date, 893 items
+# (sepco 25 of 25 on 2024-10-01, jenzabar 23 on 2026-12-09, holly 18 of 18 on
+# 2025-01-22, proofpoint 17 on one og:published). The skeptic's wording: the
+# cheapest guard that holds.
+#
+# IT IS NOT A RULE AGAINST A BUSY DAY, so a date a reader CAN check is never
+# counted: one read off the page's own text (index-text, card-date, near-h1, a
+# feed, the reader), one the newsroom page prints (`printed`, from
+# printed_days: Netchex prints "Dec 23, 2026" on ten posts), and one the
+# article's own text prints (item_from_article's date_printed). The first cut
+# knew only the newsroom page, and refused Ease Health's 23 items of one day
+# while 7 of the 7 articles on file print that day in their own text.
+#
+# AND IT IS ASKED ONCE, OF AN ITEM BEING READ FOR THE FIRST TIME. The first
+# cut asked it of the whole stored list on every sweep, with whatever that
+# day's newsroom page printed. A busy day that was excused when it was read
+# was deleted on a later sweep, once the index had scrolled past it; and the
+# fifth post of a day took out the four already shown (CRIMEWATCH: 19 of 25
+# real police posts of 12-19 to 12-21 gone, and the four of 12-23 due to go
+# with the next one. Blind review, 2026-12-24). So: stored items are context -
+# they count toward the five - and only the new ones can be refused. What a
+# newsroom page or an article printed is recorded on the item (date_printed)
+# and is not counted again by anything, news_door.py included.
+def cluster_door(new: list, stored: list = (), printed: set | None = None) -> tuple[list, list]:
+    """Rule 7 for `new`, items not stored before, against `stored`, the same
+    company's items already kept. (kept, refused); a kept item whose date
+    `printed` shows is marked date_printed in place. `printed` is
+    printed_days() of the newsroom pages just read; None means no newsroom
+    page was read, and the rule - which needs one - is not asked."""
+    if printed is None:
+        return list(new), []
+
+    def unseen(it: dict) -> bool:
+        return bool(machine_date(it.get("date_source")) and it.get("date")
+                    and not it.get("date_printed"))
+    same: dict[str, list] = {}
+    for it in new:
+        if unseen(it) and (it["date"] in printed or f"--{it['date'][5:]}" in printed):
+            it["date_printed"] = True
+        elif unseen(it):
+            same.setdefault(it["date"], []).append(it)
+    kept, refused = list(new), []
+    for date, group in same.items():
+        n = len(group) + sum(1 for it in stored if unseen(it) and it["date"] == date)
+        if n < CLUSTER:
+            continue
+        why = f"7. {n} items share the machine-read date {date} and no page prints it"
+        gone = {id(it) for it in group}
+        refused += [{**it, "why": why} for it in group]
+        kept = [it for it in kept if id(it) not in gone]
     return kept, refused
 
 
@@ -1322,6 +1403,9 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
                     # the markup's date (rule 7)
                     cur["_card"] = (cur["date"], cur["date_source"])
                 cur["date"], cur["date_source"] = art["date"], art["date_source"]
+                cur.pop("date_printed", None)
+                if art.get("date_printed"):
+                    cur["date_printed"] = True
             if art["headline"] and art["headline"] != cur.get("headline") and (
                     not cur.get("headline")
                     or (shared[norm(art["headline"])] == 1
@@ -1345,13 +1429,15 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
     # what the newsroom pages themselves print, for the shelf's rule 7
     printed = printed_days(" ".join(texts.get(pg["url"]) or "" for pg in pages
                                     if not pg.get("from_index")))
-    kept, off = shelf_door(kept, printed)
-    for it in off:
+    kept, off = shelf_door(kept)
+    kept, off7 = cluster_door(kept, (), printed)
+    for it in off + off7:
         # rule 7 refuses the MARKUP'S date. An item whose card printed a date
         # of its own keeps that one; an item with nothing else is refused.
         card = it.pop("_card", None)
         if card and it["why"].startswith("7."):
-            kept.append({k: v for k, v in it.items() if k != "why"} | {"date": card[0], "date_source": card[1]})
+            kept.append({k: v for k, v in it.items() if k not in ("why", "date_printed")}
+                        | {"date": card[0], "date_source": card[1]})
         else:
             refused.append(it)
     kept = [{k: v for k, v in it.items() if k != "_card"} for it in kept]
@@ -1540,12 +1626,14 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
                 dropped: list | None = None) -> dict:
     """Merge one company's newly read items into `store` (in place) and return
     its new record: {checked_on: today, state, items, read_on}. `printed` is
-    what the newsroom pages just read print (extract's), for the shelf door; a
-    caller that read no newsroom page leaves it None. `read_on` is the day a
-    newsroom page answered (extract's), None when none did. `dropped`, when
-    given, is filled with the stored items the shelf door took out."""
+    what the newsroom pages just read print (extract's), for rule 7; a caller
+    that read no newsroom page leaves it None. `read_on` is the day a newsroom
+    page answered (extract's), None when none did. `dropped`, when given, is
+    filled with the stored items the shelf door took out."""
     cur = store.get(cid) or {"items": []}
     have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
+    before = dict(have)
+    fresh: list = []
     for x in found:
         k = _norm_url(x["url"])
         was = have.get(k) or {}
@@ -1579,7 +1667,13 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
         # the item out (the shelf door, news_door.py) and letting the next
         # sweep read it from nothing.
         if was.get("date"):
+            # (and what was seen printed stays seen: the flag is the stored
+            # one, or this reading's when it is of the same day)
+            seen = was.get("date_printed") or (x.get("date_printed") and x.get("date") == was["date"])
             new["date"], new["date_source"] = was["date"], was.get("date_source")
+            new.pop("date_printed", None)
+            if seen:
+                new["date_printed"] = True
         # AND THE ARTICLE'S OWN HEADLINE, ONCE STORED, IS NOT REPLACED BY A
         # CARD'S. On GitHub an article is fetched only on a run whose index
         # changed, so the very next sweep reads the card alone and would put
@@ -1591,16 +1685,33 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
             new["headline"] = privacy.redact(cut_tail(was["headline"]))[:MAX_HEAD]
             new["headline_source"] = "article"
             new["kind"], new["kind_rule"] = kind(new["headline"])
+        if not was:
+            fresh.append(new)
         have[k] = new
-    # THE SHELF DOOR, ON WHAT THE STORE WOULD NOW HOLD: a cluster can form
-    # across sweeps (four items one day, the fifth the next), and what was
+    # RULE 7, OF THE ITEMS READ FOR THE FIRST TIME ONLY (cluster_door). A
+    # cluster can form across sweeps - four items one day, the fifth the next
+    # - so what is stored counts toward the five; but only the newcomer can be
+    # refused, and what is stored is never asked again. A stored date this
+    # sweep's newsroom page prints is recorded as seen, for the same reason.
+    if printed is not None:
+        for it in before.values():
+            if machine_date(it.get("date_source")) and it.get("date") and not it.get("date_printed") \
+                    and (it["date"] in printed or f"--{it['date'][5:]}" in printed):
+                it["date_printed"] = True
+    _kept, late = cluster_door(fresh, list(before.values()), printed)
+    for it in late:
+        have.pop(_norm_url(it["url"]), None)
+    # THE SHELF DOOR, ON WHAT THE STORE WOULD NOW HOLD: furniture and a
+    # headline several items share are judged on the whole list, so what was
     # stored before a rule existed is held to it the next time its newsroom is
     # read. An item this refuses leaves the store; if its page still lists it,
     # the next sweep reads it again from nothing.
-    shelf, off = shelf_door(list(have.values()), printed)
+    shelf, off = shelf_door(list(have.values()))
     if dropped is not None:
-        dropped += [x for x in off if x.get("first_seen") != today or x.get("date_source") == "reader"]
-    items = sorted(shelf, key=lambda x: x["date"], reverse=True)[:KEEP]
+        dropped += [x for x in off if _norm_url(x["url"]) in before]
+    # (str: an item stored without a date, from before the door refused one,
+    # must not stop the merge - main() calls this outside extract_all's guard)
+    items = sorted(shelf, key=lambda x: str(x.get("date") or ""), reverse=True)[:KEEP]
     if state == "items" and not items:
         state = "none_found"          # read, and nothing on it stands
     store[cid] = {"checked_on": today, "state": state, "items": items}
@@ -1626,8 +1737,11 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
 # committed one), so an item taken out would wait for its company's next post
 # before anything read its own page - and the item's own page is where its
 # date and its headline are. Forgetting the sha makes the next sweep find the
-# index "changed" and follow its articles (NEWS_ITEMS at most, once). Rules 5
-# and 7 only: a repeated headline (rule 8) is not cured by reading it again.
+# index "changed" and follow its articles (NEWS_ITEMS at most, once). Rule 5
+# (furniture, and a label several stories were headed with: each article's own
+# <h1> is the cure) and rule 7 (news_door.py --dates; the sweep itself never
+# takes a stored item for its date). Not rule 8: one story at two addresses
+# is not cured by reading it again.
 REREAD_RULES = ("5.", "7.")
 
 
