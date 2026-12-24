@@ -97722,6 +97722,64 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
     if L.piles(named, [dict(civic, website="https://other.example")])["names"]:
         errors += fail("a suspicion about a website no longer on file stayed in the pile")
 
+    # A WEBSITE THIS CHECK HIDES IS IN A PILE FROM THE FIRST CHECK (blind
+    # review, 2026-12-24): Nuvei's own site was flagged spam and hidden on
+    # 12-09, 12-16 and 12-23 before a person noticed, and it answered 200 with
+    # its name in the title, so no other pile could hold it
+    def flagged(url, kind, **kw):
+        return {"field": "website", "url": url, "kind": kind, "status": 200, "final": url + "/",
+                "title": "Slots and sportsbook payments", "since": day(0), "checks": 1, **kw}
+    hid = {"links": {
+        "zz-spam": [flagged("https://spam.example", "spam")],
+        "zz-sale": [flagged("https://sale.example", "for_sale", title="sale.example is for sale")],
+        "zz-plain": [dict(row("https://plain.example", why="certificate expired"), since=day(3), checks=4,
+                          plain_http={"kind": "for_sale", "final": "http://market.example/plain",
+                                      "title": "plain.example is for sale"})],
+        "zz-theirs": [flagged("https://theirs.example", "spam", title="Theirs | Payments for every merchant")],
+        "zz-outside": [flagged("https://outside.example", "spam")],
+        "zz-moved-on": [flagged("https://old-spam.example", "spam")]}}
+    owners = {"https://theirs.example": {"clears": "spam", "by": "owner", "final": "https://theirs.example/",
+                                         "title": "Theirs | Payments for every merchant"}}
+    hid_cos = [{"id": "zz-spam", "name": "Spam Co", "website": "https://spam.example"},
+               {"id": "zz-sale", "name": "Sale Co", "website": "https://sale.example"},
+               {"id": "zz-plain", "name": "Plain Co", "website": "https://plain.example"},
+               {"id": "zz-theirs", "name": "Theirs", "website": "https://theirs.example"},
+               {"id": "zz-outside", "name": "Outside Co", "website": "https://outside.example",
+                "out_of_scope": {"on": day(9)}},
+               {"id": "zz-moved-on", "name": "Moved On Co", "website": "https://new-site.example"}]
+    hp = L.piles(hid, hid_cos, rul=owners)
+    if [r["id"] for r in hp["hidden"]] != ["zz-plain", "zz-sale", "zz-spam"]:
+        errors += fail(f"the hidden pile is {[r['id'] for r in hp['hidden']]}, not ['zz-plain', 'zz-sale', "
+                       f"'zz-spam']: every published website the check hides, from the first check, and "
+                       f"never one the owner cleared, one out of scope or an address no longer on file")
+    if hp["gone"] or hp["refused"]:
+        errors += fail(f"a website hidden for what it serves over plain http is also counted with the ones "
+                       f"that do not answer: {[r['id'] for r in hp['gone'] + hp['refused']]}")
+    whys = {r["id"]: r["why"] for r in hp["hidden"]}
+    if "spam" not in whys.get("zz-spam", "") or "for-sale" not in whys.get("zz-sale", "") \
+            or "plain http" not in whys.get("zz-plain", ""):
+        errors += fail(f"a hidden row does not say what the check found: {whys}")
+    if {r["url"] for r in hp["hidden"]} != L.hidden(hid, owners) - {"https://outside.example", "https://old-spam.example"}:
+        errors += fail("the hidden pile and hidden() (what build_board drops) disagree")
+    reg_h: list = []
+    said = L.keep_register({"hidden": hp["hidden"]}, day(0), register=reg_h, dismissed=set(), history=False)
+    if len(reg_h) != 1 or reg_h[0].get("id") != f"{L.REGISTER['hidden']}-{day(0)}" or reg_h[0].get("count") != 3 \
+            or op.problems_with(reg_h[0]) or "no website" not in reg_h[0].get("subject", ""):
+        errors += fail(f"the first check that hides a website filed {reg_h} ({said}): one register row, that "
+                       f"day, saying the companies show no website")
+    try:
+        live_health = json.loads((ROOT / "data" / "link_health.json").read_text())
+        live_cos = json.loads((ROOT / "data" / "companies.json").read_text())
+    except (OSError, ValueError):
+        live_health, live_cos = None, []
+    for rul in ({}, None) if live_health else ():
+        on_board = {(c.get("website") or "").strip() for c in live_cos if not c.get("out_of_scope")}
+        want = L.hidden(live_health, rul) & on_board
+        got = {r["url"] for r in L.piles(live_health, live_cos, rul=rul)["hidden"]}
+        if not want <= got or len(got - want):
+            errors += fail(f"on the file as it stands the hidden pile holds {sorted(got)} and the board hides "
+                           f"{sorted(want)} published websites")
+
     # ONE REGISTER ROW A PILE, and a person's word on it stands
     def pile_of(n, start=0):
         return [{"id": f"zz-co-{i}", "name": f"Co {i}", "url": f"https://co{i}.example", "since": day(4),
@@ -97817,7 +97875,8 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
     big = L._register_row("gone", [dict(r, why=w) for r, w in zip(pile_of(160), list(dict(L.SILENCES)) * 20)], day(0))
     wall = L._register_row("refused", pile_of(160), day(0))
     sus = L._register_row("names", [dict(r, why="names zz-peak") for r in pile_of(160)], day(0))
-    for r in (big, wall, sus):
+    hide = L._register_row("hidden", [dict(r, why="reads as gambling spam") for r in pile_of(160)], day(0))
+    for r in (big, wall, sus, hide):
         bad = op.problems_with(dict(r, id="co-websites-test", filed_on=day(0)))
         if bad:
             errors += fail(f"a large pile's row breaks the register's rules: {bad}")

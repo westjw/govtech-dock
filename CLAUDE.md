@@ -9587,6 +9587,10 @@ published websites gave no answer in all eight weekly files to 12-23.
   brand, parent or its own address label (`name_suspicion`; no request, no
   model). A suspicion only: a same-name stranger passes it, and an alias a
   person adds settles it. Never changes or hides anything.
+- `hidden`: published websites the check hides (spam or for sale, by the link
+  or over plain http) that the owner has not cleared, listed from the first
+  check and never with the gone: Nuvei's own site was hidden on 12-09, 12-16
+  and 12-23 and no pile could hold it (it answered 200, its name in the title).
 - Each pile is one open-problems row (`keep_register`, ids in `REGISTER`).
   `--write` updates the newest row that is open and not dismissed; a row a
   person settled is never written again, and a new one is filed only for a

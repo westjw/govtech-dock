@@ -34,13 +34,15 @@ FOUR FINDINGS, and only the first two hide a link:
 
 AND IT REMEMBERS (2026-12-24). Each listed link carries `since` and `checks`:
 the day it first gave this kind of answer and how many checks running it has.
-Three piles come off that, each one row in the open-problems register that
+Four piles come off that, each one row in the open-problems register that
 --write keeps current (keep_register): published websites that gave no answer
 for PILE_CHECKS checks, those that REFUSE the check (a 403 is the site turning
-this network away, never a dead site: the two are never added together), and
+this network away, never a dead site: the two are never added together),
 websites whose title and heading never name the company (`names`, a suspicion
-for a person, never a change). `sibling` is the same address with or without
-www, asked before a domain is called gone.
+for a person, never a change), and websites this check HIDES (spam or for
+sale, not cleared by the owner), from the first check that hides one.
+`sibling` is the same address with or without www, asked before a domain is
+called gone.
 
 build_board reads link_health.json and does not publish a link flagged spam or
 for_sale (the record is untouched; a person fixes it from the admin), unless the
@@ -443,11 +445,23 @@ def carry(prev: dict | None, links: dict, today: str, names: dict | None = None)
     return links
 
 
-def piles(health: dict | None, companies: list) -> dict:
-    """{"gone": [...], "refused": [...], "names": [...]}: the published
-    companies (in scope, the website still the one on file) whose website has
-    given no answer, or a refusal, for PILE_CHECKS checks running, and those
-    whose page never names them. Each row: id, name, url, since, checks, why.
+def piles(health: dict | None, companies: list, rul: dict | None = None) -> dict:
+    """{"gone": [...], "refused": [...], "names": [...], "hidden": [...]}: the
+    published companies (in scope, the website still the one on file) whose
+    website has given no answer, or a refusal, for PILE_CHECKS checks running,
+    those whose page never names them, and those whose website this check
+    hides. Each row: id, name, url, since, checks, why. `rul` is the owner's
+    link rulings (read from the file when not given).
+
+    A HIDDEN WEBSITE IS IN ITS PILE FROM THE FIRST CHECK. build_board drops a
+    link flagged spam or for sale, so the company publishes with no website:
+    Nuvei's own site was hidden on 2026-12-09, 12-16 and 12-23 before a person
+    noticed, and the first three piles could not have told him either (the
+    link answered, 200, with the company's name in its title). There is no
+    count to wait for: the link is gone from the site the day it is flagged.
+    A flag the owner cleared (cleared()) hides nothing and is not listed; a
+    link hidden for what it serves over plain http is listed here only, never
+    with the ones that do not answer.
 
     THE TWO ARE NEVER ADDED TOGETHER. HTTP 403 rows went from 92 to 174 in the
     one week to 2026-12-23: that is sites refusing the check's network, and a
@@ -456,11 +470,21 @@ def piles(health: dict | None, companies: list) -> dict:
     health = health if isinstance(health, dict) else {}
     live = {c["id"]: c for c in companies if isinstance(c, dict) and c.get("id")
             and not c.get("out_of_scope") and (c.get("website") or "").strip()}
-    out: dict = {"gone": [], "refused": [], "names": []}
+    out: dict = {"gone": [], "refused": [], "names": [], "hidden": []}
+    not_published = hidden(health, rul)
     for cid, rows in (health.get("links") or {}).items():
         c = live.get(cid)
         for r in rows if c and isinstance(rows, list) else []:
             if r.get("field") != "website" or r.get("url") != c["website"].strip():
+                continue
+            if r["url"] in not_published:
+                plain = r.get("plain_http") if isinstance(r.get("plain_http"), dict) else {}
+                what = r.get("kind") if r.get("kind") in HIDE else plain.get("kind")
+                why = "reads as gambling spam" if what == "spam" else "a for-sale or parking page"
+                out["hidden"].append({"id": cid, "name": c.get("name"), "url": r["url"],
+                                      "since": r.get("since"), "checks": r.get("checks"),
+                                      "why": why if r.get("kind") in HIDE else f"{why}, over plain http",
+                                      "title": r.get("title") or plain.get("title") or ""})
                 continue
             st = state(r)
             if st not in ("gone", "refused") or int(r.get("checks") or 0) < PILE_CHECKS:
@@ -501,6 +525,7 @@ REGISTER = {
     "gone": "co-websites-not-answering",
     "refused": "co-websites-refuse-the-link-check",
     "names": "co-websites-name-suspicion",
+    "hidden": "co-websites-hidden-by-the-link-check",
 }
 # the owner's question about what a dead or hidden website should do to the
 # company's listing; the pile's next step points at it and decides nothing
@@ -545,6 +570,17 @@ def _register_row(kind: str, rows: list, day: str) -> dict:
         nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. If the "
                "count keeps growing the cure is on the crawler's side (signed requests, or running the "
                "check from another network), never one record at a time.")
+    elif kind == "hidden":
+        subject = f"{n} published companies show no website: the link check hides it (spam or for sale)"
+        says = (f"At the weekly link check of {day} the website on file for {n} published companies read as "
+                f"gambling spam or as a for-sale page, so the board does not publish the link and each "
+                f"company shows with no website; the longest since {oldest}. By finding: {reasons}. The "
+                f"rule is sometimes wrong about a real site: a payment firm that names casinos among its "
+                f"merchants was hidden for three weeks in December 2026. {listing}")
+        nxt = ("Open each in a browser. If it is the company's own site, say so: your ruling on that page "
+               "(data/link_rulings.json) clears a spam flag and the link publishes again at the next "
+               "build. If the address was taken over or is for sale, save the company's right website "
+               f"at the desk; if it has none any more, that is yours to rule (see {OWNER_QUESTION}).")
     else:
         other = sum(1 for r in rows if r["why"].startswith("names "))
         subject = f"{n} websites on file may not be the company's own (a suspicion from the page's title)"
@@ -678,7 +714,8 @@ def keep_register(found: dict, day: str, register=None, dismissed: set | None = 
 def show_piles(found: dict) -> None:
     labels = {"gone": f"no answer or a 404 for {PILE_CHECKS}+ checks",
               "refused": f"refused the check for {PILE_CHECKS}+ checks (a site turning the check away, not a dead site)",
-              "names": "the page never names the company (a suspicion, nothing was changed)"}
+              "names": "the page never names the company (a suspicion, nothing was changed)",
+              "hidden": "hidden by this check, spam or for sale: the company shows no website"}
     for kind, label in labels.items():
         rows = found.get(kind) or []
         print(f"{len(rows)} published website(s): {label}")
@@ -746,8 +783,9 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--id", default="")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--piles", action="store_true",
-                    help="print who has not answered, who refuses and whose page never names "
-                         "them, from link_health.json as it stands; fetches nothing. With "
+                    help="print who has not answered, who refuses, whose page never names "
+                         "them and whose website this check hides, from link_health.json as "
+                         "it stands; fetches nothing. With "
                          "--write, also brings the open-problems rows up to that file")
     ap.add_argument("--recount", nargs="+", metavar="OLDER.json",
                     help="rebuild since/checks on link_health.json from earlier weekly files, "
