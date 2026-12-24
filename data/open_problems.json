@@ -837,7 +837,10 @@
     ],
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-23",
+    "resolved_by": "agent:news-host-2026-12-23",
+    "resolved_why": "build_board.news_for_board now drops any item whose host is not the website on file (or a former_websites entry whose redirect lands on it); check_news_shows_only_the_website_on_files_own_domain bites on the Code Four mutant. Four renamed companies (DebtBook, Just Appraised, Demosphere, Key Data) list their old domain with its redirect, so no item left the board today."
   },
   {
     "id": "conf-tags-held-untraced",
@@ -931,13 +934,16 @@
     "next": "A dates read of the future-events page (and the 2027 conference page once it exists) through apply_conference_reads settles the end date; the table lists date, event, location, so check the row order before landing it.",
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
-    "status": "open",
+    "status": "resolved",
     "evidence": [
       "https://airportscouncil.org/education/conferences/future-aci-na-events/",
       "data/conferences.json"
     ],
     "subject_ids": [
       "ACI-NA 2026"
-    ]
+    ],
+    "resolved_on": "2026-12-23",
+    "resolved_by": "agent:news-host-2026-12-23",
+    "resolved_why": "Hand read of the future-events table 2026-12-23 (date, event, location order): October 4 - 6, 2027, Annual Conference & Exhibition, New Orleans, LA. Landed through apply_conference_reads (read file data/conference_intake/reads/ACI_NA_2027_dates_2026-12-23.json); the unattended rules refuse a same-edition correction, so it went as a hand read."
   }
 ]

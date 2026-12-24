@@ -4072,6 +4072,25 @@ four beside them, `check_the_ci_facts_*`, `check_the_facts_stage_*`,
 `check_the_floor_stage_files_intake_only_on_a_readers_verdict_without_the_key` in
 selftest.py.
 
+## News on a company page comes from the website on file NOW (2026-12-23)
+
+`build_board.news_for_board` keeps an item only when its host is the company's
+`website` (or a subdomain, `news.own_domain`) or an old domain listed in the company's
+`former_websites`. Before this, nothing looked again when a website was corrected:
+Code Four's codefour.com items stayed on its page after its website became
+codefour.us, and every website fix on 2026-12-23 (60 items at 6 companies) had to
+strip the old site's items by hand. When every item on file came off a site that is
+not theirs, the board gets no state at all ("not checked yet"), never "none found".
+
+`former_websites` is for a RENAMED company whose old domain was its own: each entry is
+`{url, redirects_to, checked_on}`, and `redirects_to` must land on the website on file
+(the selftest refuses an entry without it). Written through `admin.save_companies`;
+the first four (DebtBook, Just Appraised, Demosphere, Key Data Dashboard) were seeded
+2026-12-23 after each old domain was seen redirecting to the current site. A domain
+that was never the company's (a wrong website) never goes here.
+`check_news_shows_only_the_website_on_files_own_domain` holds the Code Four mutant, a
+subdomain, a look-alike host and the committed records.
+
 ## Press releases: a model reads the newsroom, the code keeps what it prints (owner, 2026-12-17)
 
 The owner's request, verbatim: "can you use api credits now, to start getting press

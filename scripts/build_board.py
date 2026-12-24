@@ -1329,10 +1329,26 @@ def news_for_board(c: dict, store: dict) -> tuple[list | None, str | None, str |
     # Your Fleet Needs an Upgrade" stayed a CONTRACT on a real company's page
     # (launch audit). Same reason pay is parsed at build time.
     names = [c.get("name")] + list(c.get("also_known_as") or [])
+    # ONLY THE COMPANY'S OWN SITE, CHECKED AGAINST THE WEBSITE ON FILE NOW.
+    # The sweep takes items off the site it was given, and nothing looked
+    # again when that site was corrected: Code Four's eight codefour.com items
+    # stayed on its page after its website became codefour.us, and every
+    # website fix on 2026-12-23 (60 items at 6 companies) had to strip the old
+    # site's items by hand. A renamed company's old domain is still its own
+    # when it is listed in former_websites, each entry with the redirect that
+    # proves it (Just Appraised's justappraised.com now lands on alltus.com).
+    sites = [c.get("website")] + [w.get("url") for w in (c.get("former_websites") or [])
+                                  if isinstance(w, dict)]
+    raw = [i for i in (rec.get("items") or []) if isinstance(i, dict)]
+    own = [i for i in raw if any(news.own_domain(i.get("url") or "", s) for s in sites if s)]
     items = [{**i, **dict(zip(("kind", "kind_rule"),
                                news.kind(i.get("headline") or "", names)))}
-             for i in (rec.get("items") or []) if isinstance(i, dict)]
+             for i in own]
     items.sort(key=lambda i: i.get("date") or "", reverse=True)
+    if raw and not own:
+        # every item came off a site that is not theirs, so nobody has read
+        # the site on file yet: the page says "not checked yet", not "none"
+        return None, None, None
     return (items[:NEWS_ON_BOARD] or None), rec.get("state"), rec.get("checked_on")
 
 

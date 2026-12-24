@@ -25646,7 +25646,14 @@
     "also_known_as": [
       "DebtBook"
     ],
-    "ats_note": "read live 2026-11-17: 15 posting(s)"
+    "ats_note": "read live 2026-11-17: 15 posting(s)",
+    "former_websites": [
+      {
+        "url": "https://www.debtbook.com",
+        "redirects_to": "https://monetaryhq.com/?from=debtbook",
+        "checked_on": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "just-appraised",
@@ -25798,6 +25805,13 @@
     "competitors_none_found": false,
     "also_known_as": [
       "Just Appraised"
+    ],
+    "former_websites": [
+      {
+        "url": "https://www.justappraised.com",
+        "redirects_to": "https://www.alltus.com/",
+        "checked_on": "2026-12-23"
+      }
     ]
   },
   {
@@ -113777,7 +113791,14 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "former_websites": [
+      {
+        "url": "https://www.demosphere.com",
+        "redirects_to": "https://www.ottosport.ai/",
+        "checked_on": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "gotsport",
@@ -137403,7 +137424,14 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "former_websites": [
+      {
+        "url": "https://keydatadashboard.com",
+        "redirects_to": "https://www.keydata.co/",
+        "checked_on": "2026-12-23"
+      }
+    ]
   },
   {
     "id": "airdna",

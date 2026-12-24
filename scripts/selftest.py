@@ -29794,6 +29794,70 @@ def check_every_page_carries_a_policy_built_from_itself() -> int:
     return errors
 
 
+def check_news_shows_only_the_website_on_files_own_domain() -> int:
+    """A company page shows news only from the website on file now, or from
+    an old domain of its own that former_websites lists with its redirect.
+
+    Nothing checked an item's host against the website at build time, so
+    after a website was corrected the old site's news stayed: Code Four's
+    eight codefour.com items came back on its page while its website was
+    codefour.us, and every website fix on 2026-12-23 (60 items at 6
+    companies) was stripped by hand (open problem
+    co-old-site-news-after-website-fix-2026-12-23). A renamed company keeps
+    its old domain's news only where former_websites names it, and each
+    entry carries the redirect that proves it, landing on the website on file.
+    Held on the Code Four mutant, a subdomain, a look-alike host, a listed
+    former site, and on the committed records.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_board as bb
+    import news
+    errors = 0
+    old = [{"date": "2026-11-0%d" % k, "headline": "Old item %d" % k,
+            "url": "https://www.codefour.com/news/%d" % k} for k in range(1, 9)]
+    c = {"id": "zz-code-four", "name": "Code Four", "website": "https://codefour.us"}
+    store = {"zz-code-four": {"state": "items", "checked_on": "2026-12-01", "items": old}}
+    got = bb.news_for_board(c, store)
+    if got != (None, None, None):
+        errors += fail(f"the old site's news stays on a company page after its website changed: {got[0] and len(got[0])} item(s), state {got[1]!r}")
+    mine = [{"date": "2026-12-02", "headline": "Ours", "url": "https://codefour.us/blog/ours"},
+            {"date": "2026-12-03", "headline": "Sub", "url": "https://news.codefour.us/sub"},
+            {"date": "2026-12-04", "headline": "Lookalike", "url": "https://codefour.us.example.net/x"}]
+    store["zz-code-four"]["items"] = old + mine
+    items, state, _on = bb.news_for_board(c, store)
+    heads = sorted(i["headline"] for i in (items or []))
+    if heads != ["Ours", "Sub"] or state != "items":
+        errors += fail(f"news_for_board keeps {heads} ({state!r}); only the website's own domain and its subdomains belong")
+    c2 = {**c, "former_websites": [{"url": "https://www.codefour.com", "redirects_to": "https://codefour.us/",
+                                    "checked_on": "2026-12-23"}, "not-a-record"]}
+    items, _st, _on = bb.news_for_board(c2, store)
+    if len(items or []) != min(bb.NEWS_ON_BOARD, len(old) + 2):
+        errors += fail(f"a former website listed with its redirect loses its news: {len(items or [])} item(s)")
+    if any(i["headline"] == "Lookalike" for i in (items or [])):
+        errors += fail("a look-alike host reaches the board through former_websites")
+    # THE COMMITTED RECORDS: every former site proves itself, and no company's
+    # news on file reaches the board from a host that is not its own
+    cos = json.loads((ROOT / "data" / "companies.json").read_text())
+    cos = cos.get("companies", cos) if isinstance(cos, dict) else cos
+    for co in cos:
+        for w in co.get("former_websites") or []:
+            if not isinstance(w, dict) or not w.get("url") or not w.get("checked_on") \
+                    or not news.own_domain(w.get("redirects_to") or "", co.get("website") or ""):
+                errors += fail(f"{co.get('id')}: a former_websites entry with no redirect onto the website on file: {w}")
+    store = json.loads((ROOT / "data" / "news.json").read_text())
+    store = store.get("companies", store) if isinstance(store, dict) else store
+    leaked = []
+    for co in cos:
+        items, _st, _on = bb.news_for_board(co, store)
+        sites = [co.get("website")] + [w.get("url") for w in co.get("former_websites") or [] if isinstance(w, dict)]
+        for i in items or []:
+            if not any(news.own_domain(i.get("url") or "", s) for s in sites if s):
+                leaked.append(f"{co.get('id')}: {i.get('url')}")
+    if leaked:
+        errors += fail(f"{len(leaked)} news item(s) reach the board from a site that is not the company's: {leaked[:5]}")
+    return errors
+
+
 def check_a_company_page_never_shows_another_companys_newsroom() -> int:
     """A company whose website is a page on someone else's site does not get
     that site's news printed as its own.
@@ -132155,6 +132219,7 @@ def main() -> int:
     errors += check_every_page_carries_a_policy_built_from_itself()
     errors += check_admin_has_one_spelling()
     errors += check_a_company_page_never_shows_another_companys_newsroom()
+    errors += check_news_shows_only_the_website_on_files_own_domain()
     errors += check_the_board_never_opens_on_a_blank_panel()
     errors += check_a_company_alert_is_about_that_company()
     errors += check_every_control_answers_the_keyboard()
