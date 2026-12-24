@@ -40790,9 +40790,9 @@ def check_a_role_page_shows_its_ad_as_text() -> int:
     there, and a failed request reads as "we never read this posting".
 
     index.html's own roleView() is RUN by jobcard_harness on six postings:
-      - an ad on file, long enough to fold: headings, paragraphs and list items
-        drawn, "Read <day> from <host>", the link to the employer's posting,
-        the rest behind one "Show the whole ad" control (ACTS, no inline code);
+      - a long ad on file: headings, paragraphs and list items drawn, "Read <day>
+        from <host>", the link to the employer's posting, and THE WHOLE of it in
+        view, nothing hidden and no control in front of it (the ruling is to show it);
       - a HOSTILE ad (a script tag, an image with a handler, bold inside a list
         item, an entity): every character shown as typed, and the section's
         markup holds only the tags the page itself writes;
@@ -40818,18 +40818,19 @@ def check_a_role_page_shows_its_ad_as_text() -> int:
         return fail(f"jobcard_harness could not draw a role page with its ad: {mine or 'no jdView'}")
     errors = 0
     long_ = v.get("long") or ""
-    fold = long_.find('<div id="r-jdmore" hidden>')
     if not ("<h3>About the role</h3>" in long_
             and "<ul><li>Own a territory</li><li>Renew what you sold</li><li>Keep the forecast honest</li></ul>" in long_
             and "Read 2026-12-24 from jobs.example.invalid." in long_
             and 'href="https://jobs.example.invalid/ad-co/1" target="_blank" rel="noopener"' in long_):
         errors += fail("a role page with its ad on file does not draw the ad's headings, list items and "
                        "paragraphs, or does not say when it was read, from where, with the link to the posting")
-    if not (0 < long_.find("<h3>About the role</h3>") < fold < long_.find("Base salary: $120,000")
-            and 'data-click="jdMore" aria-expanded="false"' in long_ and 'aria-controls="r-jdmore"' in long_
-            and long_.count("You will sell records software") == 35):
-        errors += fail("a long ad is not folded behind one 'Show the whole ad' control with the whole text "
-                       "on the page (or the control is not an ACTS action)")
+    ad = long_[long_.find('<div class="jdtext">'):]
+    if not (0 < ad.find("<h3>About the role</h3>") < ad.find("Base salary: $120,000")
+            and ad.count("You will sell records software") == 35):
+        errors += fail("a long ad is not on the role's page whole, from its first heading to its last line")
+    if re.search(r"\bhidden\b|<button|<details|aria-expanded", long_):
+        errors += fail("part of the ad is hidden or behind a control: the owner's ruling (2026-12-24) is "
+                       "the full description, shown")
     order = v.get("order") or []
     if len(order) != 3 or min(order) < 0 or order != sorted(order):
         errors += fail(f"the ad is not drawn between the posting's link and 'Before you apply' ({order})")

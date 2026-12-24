@@ -2238,7 +2238,6 @@ const ACTS=Object.freeze({
   openRole:el=>openRole(el.dataset.arg),
   alertOnCompany:el=>alertOnCompany(el.dataset.arg),
   coShowAll:el=>coShowAll(el.dataset.arg),
-  jdMore:el=>jdMore(el),
   deskCadence:el=>deskCadence(el.dataset.arg),
   reload:()=>location.reload(),
   nearChanged:()=>nearChanged(), milesChanged:()=>milesChanged(),
@@ -3309,7 +3308,6 @@ function goneWhy(companyId,short){
  * Nothing from the ad is ever parsed as markup, so a tag typed into an ad
  * shows as the characters the employer typed. */
 const JD={};
-const JD_FOLD=1400;          // characters shown before "Show the whole ad"
 function loadJd(cid){
   if(cid in JD) return Promise.resolve(JD[cid]);
   return fetch("data/jd/"+encodeURIComponent(cid)+".json")
@@ -3329,15 +3327,14 @@ function jdEntry(p,doc){
   }
   return null;
 }
-/* [html, characters] for each block of the ad, in order. */
+/* The html of each block of the ad, in order. */
 function jdBlocks(text){
   const out=[];
   String(text||"").split(/\n{2,}/).forEach(block=>{
     const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
     if(!lines.length)return;
-    const n=lines.join(" ").length;
     if(lines.length===1&&lines[0].startsWith("## ")){
-      out.push([`<h3>${esc(lines[0].slice(3))}</h3>`,n]);return;
+      out.push(`<h3>${esc(lines[0].slice(3))}</h3>`);return;
     }
     let html="", para=[], items=[];
     const flush=()=>{
@@ -3349,7 +3346,7 @@ function jdBlocks(text){
       else{ if(items.length)flush(); para.push(l.startsWith("## ")?l.slice(3):l); }
     });
     flush();
-    out.push([html,n]);
+    out.push(html);
   });
   return out;
 }
@@ -3369,29 +3366,17 @@ function jdHTML(p,doc){
   if(!e) return wrap(`<div class="kv" style="max-width:74ch"><strong>The description could not be
     loaded just now.</strong> That is a problem at our end, not a fact about the job. Reload to
     try again${theirs?", or "+theirs.replace("Read it","read it"):""}.</div>`);
-  const blocks=jdBlocks(e.text);
-  let lead=[], rest=[], shown=0;
-  blocks.forEach(b=>{ if(!rest.length&&(shown<JD_FOLD||!lead.length)){lead.push(b[0]);shown+=b[1];} else rest.push(b[0]); });
-  /* a fold that hides two lines is a click for nothing */
-  if(rest.length&&e.text.length-shown<300){lead=lead.concat(rest);rest=[];}
+  /* THE WHOLE AD, NEVER FOLDED (owner, 2026-12-24: "I want the full jd for every
+     job on our site", "Show it"): a button in front of it is not showing it. */
+  const ad=jdBlocks(e.text).join("");
   const day=/^\d{4}-\d\d-\d\d$/.test(e.read_on||"")?e.read_on:"";
   return wrap(`<div class="kv" style="max-width:74ch">${day?"Read "+esc(day):"Read"}${host?" from "+esc(host):""}.
       This is the employer&rsquo;s ad as their posting gave it, as plain text, with any contact
       address or phone number taken out. Their posting is the source and may have changed
       since${theirs?": "+theirs.replace("Read it","read it"):"."}</div>
-    <div class="jdtext">${lead.join("")}${rest.length?`<div id="r-jdmore" hidden>${rest.join("")}</div>`:""}</div>
-    ${rest.length?`<button type="button" class="blowup" data-click="jdMore" aria-expanded="false"
-      aria-controls="r-jdmore">Show the whole ad</button>`:""}
+    <div class="jdtext">${ad}</div>
     ${e.cut_from?`<div class="kv" style="max-width:74ch">This ad runs to ${Number(e.cut_from).toLocaleString()}
       characters and we keep the first ${Number(e.chars||e.text.length).toLocaleString()}; the rest is on their posting.</div>`:""}`);
-}
-function jdMore(btn){
-  const more=document.getElementById("r-jdmore");
-  if(!more)return;
-  const open=more.hasAttribute("hidden");
-  if(open)more.removeAttribute("hidden"); else more.setAttribute("hidden","");
-  btn.setAttribute("aria-expanded",String(open));
-  btn.textContent=open?"Show less":"Show the whole ad";
 }
 /* Called by roleView once the page is on screen: fetch the company's ads and
    put this role's in, only if the reader is still on that role. */
