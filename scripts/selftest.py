@@ -22525,20 +22525,29 @@ def check_one_bad_news_page_does_not_stop_the_sweep() -> int:
     return errors
 
 
-def _ns_article(head: str, *, ld=None, og: str = "", above: str = "", under: str = "",
-                body: str = "", aside: str = "") -> str:
+def _ns_article(head: str, *, ld=None, og: str = "", above="", under="",
+                body: str = "", aside: str = "", top: str = "", canonical: str = "",
+                before: str = "") -> str:
     """One article page: `ld` is its JSON-LD document, `og` its
-    article:published_time, `above` / `under` what is printed on its own line
-    over and under the <h1>, `aside` markup far below the story."""
+    article:published_time, `above` / `under` what is printed over and under
+    the <h1> (a string is one line, a list is one line each), `before` raw
+    markup directly over the <h1>, `top` a line over the three lines of the
+    menu, `canonical` its <link rel="canonical">, `aside` markup far below the
+    story."""
     head_tags = ""
     if ld is not None:
         head_tags += f'<script type="application/ld+json">{json.dumps(ld)}</script>'
     if og:
         head_tags += f'<meta property="article:published_time" content="{og}">'
+    if canonical:
+        head_tags += f'<link rel="canonical" href="{canonical}">'
     filler = "<div class='wrap'>" + ("<span class='pad'></span>" * 400) + "</div>"
-    return (f"<html><head>{head_tags}</head><body><nav><p>Products</p><p>About</p></nav>"
-            f"{'<p>' + above + '</p>' if above else ''}<h1>{head}</h1>"
-            f"{'<p>' + under + '</p>' if under else ''}"
+
+    def lines(x) -> str:
+        return "".join(f"<p>{ln}</p>" for ln in ([x] if isinstance(x, str) else x) if ln)
+    return (f"<html><head>{head_tags}</head><body>{lines(top)}"
+            f"<nav><p>Products</p><p>About</p><p>Contact</p></nav>"
+            f"{lines(above)}{before}<h1>{head}</h1>{lines(under)}"
             f"<p>{body or 'The county board voted on Tuesday to move its dispatch centre onto the new system, after a year of trials in three precincts and a public hearing that ran late.'}</p>"
             f"{filler}{aside}</body></html>")
 
@@ -22556,13 +22565,40 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
     - a datePublished listed under hasPart / itemListElement is not the page's;
     - the node whose url or headline is this page is, and one naming another
       address is not; with nothing matching, a date only when every node agrees;
-    - a <time> far from the <h1> is not the article's;
+    - a <time> far from the <h1> is not the article's, unless it is the only
+      one the page has;
     - the date printed on its own line beside the headline wins over the markup
       (Intangles prints July 7 and stamps October 7), except a date the page
       calls an update, a numeric date that reads two ways, and the body's own
       first sentence;
-    - a month printed there with no day, against markup in another month, is no
-      date at all (A-Frame stamps the day of the fetch)."""
+    - a month standing alone as a chip under the headline, against markup in
+      another month, is no date at all.
+
+    AND THE BLIND REVIEW OF THAT (2026-12-24, 13,772 saved article pages). The
+    printed-date rule searched the text for the headline's words and took the
+    nearest date round any copy of them: 245 articles at 53 companies were
+    re-dated by more than a day against their own node, at least 52 wrongly.
+    The month rule refused 16 correct dates at 13 companies, and the narrower
+    <time> and JSON-LD rules un-dated 104 items at 36 companies. So, held here
+    with each company's shape:
+
+    - "beside" is the article's own <h1>: the short lines directly under it,
+      and a date chip in the three lines directly above it - not a notice bar's
+      sentence (Veovo, Stellic), not a chip further up, not a neighbouring
+      post's card inside a link to that post (Enghouse), not a date beside a
+      second copy of the headline lower down (WI.Plat, Flock Safety);
+    - "Last update: <date>" and "Updated:" on the line above the date are an
+      update (Secure Schools, InitLive), and of a published and a modified
+      stamp on one line the first is taken;
+    - where the page also prints the day its own node states, that day stands
+      and the item says so (date_printed), whatever else is by the headline
+      (Veovo's "Published", VitalSource, ShadowDragon);
+    - a month in a sentence, a subhead or the headline itself is not a chip
+      (Idox, QPR, Cirrus Identity's monthly recap);
+    - a page's only <time> is its own (DeleteMe and GovSkills have no <h1>,
+      Rain Bird's is 48,000 characters below it), a numeric byline date picks
+      its own <time> out of several, and a node naming the page's canonical
+      address is the page's (HelioCampus, TeamDynamix, Opendatasoft, InTime)."""
     import news
     errors = 0
     url = "https://ns-acme.example/blog/county-picks-acme-for-dispatch"
@@ -22576,7 +22612,16 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
             "mainEntityOfPage": {"@type": "WebPage", "@id": url + "/"}}
     by_title = {"@type": "NewsArticle", "headline": head + " | Acme", "datePublished": d_own}
     elsewhere = {"@type": "Blog", "url": "https://ns-acme.example/blog", "datePublished": d_other}
-    recent = f'<aside><h3>Recent posts</h3><time datetime="{d_other}T16:13:16Z">x</time></aside>'
+    (d_two, _), (d_far, said_far) = _ns_day(8), _ns_day(400)
+    one_time = f'<aside><h3>Recent posts</h3><time datetime="{d_other}T16:13:16Z">x</time></aside>'
+    recent = one_time + f'<aside><time datetime="{d_two}T15:49:38Z">x</time></aside>'
+    canon = "https://www.ns-acme.example/resources/blog/county-picks-acme-for-dispatch"
+    renamed = {"@type": "BlogPosting", "headline": "Six Steps", "datePublished": d_own,
+               "mainEntityOfPage": {"@type": "WebPage", "@id": canon}}
+    us = lambda iso: f"{iso[5:7]}/{iso[8:]}/{iso[:4]}"                      # noqa: E731
+    notice = f"Visit us at the County Technology Expo, hall four, 14-{said_print} |"
+    card = (f'<a href="/blog/an-older-post-1"><h6>An Older Post About County Roads</h6>'
+            f'<span class="date">{said_print}</span></a>')
     cases = [
         ("a Blog whose hasPart lists other posts, the date printed over the headline",
          dict(ld=blog, above=said_print), (d_print, "near-h1")),
@@ -22590,6 +22635,10 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
         ("only a node that names another page", dict(ld=elsewhere), (None, None)),
         ("two nodes that are both this page and disagree (SEPCO)",
          dict(ld=[{**mine, "datePublished": d_other}, mine]), (None, None)),
+        ("its own node, and a second under the same headline naming an older address and day (BCHex)",
+         dict(ld=[{**by_title, "datePublished": d_other,
+                   "mainEntityOfPage": {"@id": "https://ns-acme.example/blog/county-picks-acme"}}, mine]),
+         (d_own, "json-ld")),
         ("two nodes that are both this page, a time zone apart",
          dict(ld=[mine, {**mine, "datePublished": (dt.date.fromisoformat(d_own)
                                                    + dt.timedelta(days=1)).isoformat()}]),
@@ -22597,7 +22646,59 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
         ("two unmatched nodes that disagree",
          dict(ld=[{"datePublished": d_own}, {"datePublished": d_other}]), (None, None)),
         ("one unmatched node", dict(ld={"datePublished": d_own}), (d_own, "json-ld")),
-        ("a <time> in a Recent posts card far below", dict(aside=recent), (None, None)),
+        ("the first of two <time>s in Recent posts cards far below (Jenzabar)",
+         dict(aside=recent), (None, None)),
+        ("the page's only <time>, far below the headline (Rain Bird)",
+         dict(aside=one_time), (d_other, "time")),
+        ("two <time>s far below, and one of them printed as numbers under the headline",
+         dict(aside=recent, under=f"Thu, {us(d_two)} - 15:33"), (d_two, "time")),
+        ("a node naming the page's canonical address, not the one fetched (HelioCampus)",
+         dict(ld=renamed, canonical=canon), (d_own, "json-ld")),
+        ("that node, and no canonical link to say so", dict(ld=renamed), (None, None)),
+        ("its own node, and a notice bar's sentence over the menu (Veovo)",
+         dict(ld=mine, top=notice), (d_own, "json-ld")),
+        ("its own node, and that sentence directly over the headline (Stellic)",
+         dict(ld=mine, above=notice), (d_own, "json-ld")),
+        ("its own node, and a date chip four lines over the headline",
+         dict(ld=mine, top=said_print), (d_own, "json-ld")),
+        ("its own node, and a date chip with two share labels between it and the headline (i-PRO)",
+         dict(ld=mine, above=[said_print, "Facebook", "Linkedin"]), (d_print, "near-h1")),
+        ("its own node, and a neighbouring post's card over the headline (Enghouse)",
+         dict(ld=mine, before=card), (d_own, "json-ld")),
+        ("its own node, and its date in a link to nowhere over the headline (120Water)",
+         dict(ld=mine, before=card.replace("/blog/an-older-post-1", "#")), (d_print, "near-h1")),
+        ("its own node, and a date beside a second copy of the headline far below (WI.Plat)",
+         dict(ld=mine, aside=f"<div><p>acme {d_print} 02:56:38</p><p>{head}</p><p>{said_print}</p></div>"),
+         (d_own, "json-ld")),
+        ("its own node, and 'Last update:' under the byline (Secure Schools)",
+         dict(ld=mine, under=["Pat Roe", f"Last update: {said_print}"]), (d_own, "json-ld")),
+        ("its own node, and 'Updated:' on the line above the date (InitLive)",
+         dict(ld=mine, under=["Updated:", said_print]), (d_own, "json-ld")),
+        ("its own node, and 'Published:' on the line above another date",
+         dict(ld=mine, under=["Published:", said_print]), (d_print, "near-h1")),
+        ("its own node, and a category chip that ends in Update",
+         dict(ld=mine, under=f"Policy Update | {said_print}"), (d_print, "near-h1")),
+        ("a published and a modified stamp on one line under the headline",
+         dict(og=d_own + "T00:00:00Z", under=f"acme {d_print} 02:56:38 {d_two} 00:51:19"),
+         (d_print, "near-h1")),
+        ("its own node, its day printed as 'Published' four lines down, another date chip over "
+         "the headline (Veovo)",
+         dict(ld=mine, above=said_print, under=["Author", "Acme", "Published", said_own]),
+         (d_own, "json-ld")),
+        ("its own node, its day printed far below, an edit date under the byline (ShadowDragon)",
+         dict(ld=mine, under=["Pat Roe", said_print], aside=f"<p>First published {said_own}</p>"),
+         (d_own, "json-ld")),
+        ("its own node, and a month in a subhead under the headline (Idox)",
+         dict(ld=mine, under=f"Building momentum since {dt.date.fromisoformat(d_far):%B %Y}"),
+         (d_own, "json-ld")),
+        ("its own node, and a month in the body's first sentence (a monthly recap)",
+         dict(ld=mine, body=f"Here is what shipped in {dt.date.fromisoformat(d_print):%B %Y} for the "
+                            "counties that run their dispatch centres on the new system, and what "
+                            "is planned for the months that follow."),
+         (d_own, "json-ld")),
+        ("its own node in one month, another month alone on a line among the chips (A-Frame's shape)",
+         dict(ld=mine, under=["Acme Solutions", f"{dt.date.fromisoformat(d_print):%B %Y}", "7 min read"]),
+         (None, None)),
         ("that <time>, and the date printed under the headline",
          dict(aside=recent, under=f"{said_print} | Cloud | Dispatch"), (d_print, "near-h1")),
         ("its own node says one day, the page prints another under the headline",
@@ -22625,6 +22726,52 @@ def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
                            f"{got.get('date_source')}, expected {want}")
         if got.get("headline") != head:
             errors += fail(f"news.item_from_article, {label}: the headline became {got.get('headline')!r}")
+        # the item says when the page's own text prints the markup's day
+        seen = "(Veovo)" in label and "Published" in label or "(ShadowDragon)" in label \
+            or "printed as numbers" in label
+        if bool(got.get("date_printed")) != seen:
+            errors += fail(f"news.item_from_article, {label}: date_printed is {got.get('date_printed')!r}; "
+                           f"it is set when, and only when, the date is the markup's and the page's "
+                           f"own text prints that day")
+    # a page that is one line of 6,000 dates must not stall the sweep: looking for an
+    # "updated" label in the whole line before each date took 66 s on 20,000 (2026-12-24)
+    import time
+    began = time.monotonic()
+    got = news.item_from_article(_ns_article(head, ld=mine, body=(said_print + " ") * 6000), url)
+    if time.monotonic() - began > 5 or got.get("date") != d_own:
+        errors += fail(f"news.item_from_article took {time.monotonic() - began:.1f}s on a page that is "
+                       f"one line of 6,000 dates (dated {got.get('date')})")
+    # a page with no <h1> at all, one <time>, its date printed six lines down (DeleteMe)
+    bare = (f'<html><head><title>{head} | Acme</title></head><body><nav><p>Products</p></nav>'
+            f'<h2>{head}</h2><p>6 mins read</p><p>Published {said_own}</p><p>The county board voted on '
+            f'Tuesday to move its dispatch centre onto the new system, after a year of trials.</p>'
+            f'<footer><time datetime="{d_own}T00:00:00.000Z">x</time></footer></body></html>')
+    got = news.item_from_article(bare, url)
+    if (got.get("date"), got.get("date_source"), got.get("date_printed")) != (d_own, "time", True):
+        errors += fail(f"news.item_from_article on a page with no <h1> and one <time>: {got}")
+    # an <h1> every post's page carries, the featured post's date under it, and the page's
+    # own day printed lower down by its story (VitalSource's "Welcome to our blog", nine items)
+    blog = _ns_article("Welcome To Our Company Blog", ld=mine, under=["A Featured Post About County Roads", said_print],
+                       aside=f"<h2>{head}</h2><p>{said_own}</p>")
+    got = news.item_from_article(blog, url)
+    if (got.get("date"), got.get("date_source"), got.get("date_printed")) != (d_own, "json-ld", True):
+        errors += fail(f"news.item_from_article took the date under a section title for a post whose "
+                       f"page prints its own node's day (VitalSource): {got}")
+    # an <h1> that is not the headline has nothing "beside" it: a section title over the
+    # newest post's date, the story's headline in og:title
+    logo = _ns_article("Acme News", ld=mine, under=said_print).replace(
+        "<head>", f'<head><meta property="og:title" content="{head}">')
+    got = news.item_from_article(logo, url)
+    if (got.get("headline"), got.get("date"), got.get("date_source")) != (head, d_own, "json-ld"):
+        errors += fail(f"news.item_from_article read the date under an <h1> that is not the page's "
+                       f"headline: {got}")
+    # ... and a <title> worded another way does not unseat the <h1> (Deepwalk)
+    other_title = _ns_article(head, under=["Pat Roe", said_print]).replace(
+        "<head>", "<head><title>Pilot Program Success Story | Acme</title>")
+    got = news.item_from_article(other_title, url)
+    if (got.get("date"), got.get("date_source")) != (d_print, "near-h1"):
+        errors += fail(f"news.item_from_article lost the date under the <h1> of a page whose <title> "
+                       f"words the story another way (Deepwalk): {got}")
     # the <time> inside the article that holds the headline is the article's
     inside = (f'<html><body><article><h1>{head}</h1><div class="meta"><time datetime="{d_own}">x</time>'
               f'</div><p>The board voted on Tuesday after a year of trials in three precincts and a long '
@@ -22728,7 +22875,7 @@ def check_a_stored_news_date_does_not_move() -> int:
 
     Driven through news.main() as three sweeps of one newsroom: with the
     article, with the index alone (GitHub on an unchanged index), with the
-    article again stamping a new day (A-Frame stamps the day of the fetch) - the
+    article again stating another day - the
     date and its source stay the first sweep's in both orders, first_seen stays,
     checked_on moves, and a card's reworded headline still reaches the store."""
     errors = 0

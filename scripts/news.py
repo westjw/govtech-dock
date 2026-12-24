@@ -614,10 +614,37 @@ def _same_page(u: str, page: str) -> bool:
         return False
 
 
-def _ld_date(html: str, url: str = "", head: str = "") -> str | None:
-    """The datePublished of the JSON-LD node that is THIS page, or None."""
+# THE PAGE'S OWN ADDRESS IS ALSO THE ONE IT GIVES ITSELF. A node "names
+# another page" was judged against the address fetched alone, and a site that
+# serves a post at one address and calls it by another lost its only date:
+# HelioCampus (/blog/x fetched, /resources/blog/x named), TeamDynamix (hub.
+# fetched, www. named), Opendatasoft (renamed huwise.com) and InTime, each
+# with one dated node, the page's <link rel="canonical"> naming the same
+# address the node does (blind review, 2026-12-24).
+CANON = re.compile(r"""<link\b[^>]*\brel\s*=\s*["']?canonical\b[^>]*>""", re.I)
+
+
+def _addresses(html: str, url: str, metas: dict) -> list[str]:
+    """Every address this page has: the one fetched, its canonical link, its og:url."""
+    out = [url] if url else []
+    m = CANON.search(html or "")
+    h = HREF.search(m.group(0)) if m else None
+    for v in (h.group(2) if h else "", metas.get("og:url") or ""):
+        v = htmllib.unescape(v).strip()
+        if v:
+            try:
+                out.append(up.urljoin(url, v))
+            except ValueError:
+                pass
+    return out
+
+
+def _ld_date(html: str, url: str = "", head: str = "", pages=None) -> str | None:
+    """The datePublished of the JSON-LD node that is THIS page, or None.
+    `pages` is _addresses(): every address the page has."""
     want = norm(head)
-    own, loose = [], []
+    pages = pages or ([url] if url else [])
+    own, titled, loose = [], [], []
     for n in _ld_nodes(html):
         date = parse_date(n["datePublished"])
         if not date:
@@ -628,14 +655,18 @@ def _ld_date(html: str, url: str = "", head: str = "") -> str | None:
                  if isinstance(v, str) and v.strip()]
         ident = named + ([n["@id"]] if isinstance(n.get("@id"), str) else [])
         title = norm(str(n.get("headline") or n.get("name") or ""))
-        if url and any(_same_page(v, url) for v in ident):
+        if any(_same_page(v, pg) for v in ident for pg in pages):
             own.append(date)
         elif len(want) >= MIN_HEAD and len(title) >= MIN_HEAD and (want in title or title in want):
-            own.append(date)
+            titled.append(date)
         elif url and named:
             continue                      # it names another page: that page's date
         else:
             loose.append(date)
+    # (a node that names this page's address outranks one known only by its
+    # headline: BCHex's posts carry a second node under the same headline that
+    # names an older address and an older day)
+    own = own or titled
     if own:
         # TWO NODES THAT ARE BOTH THIS PAGE AND DISAGREE NAME NO DATE. SEPCO's
         # posts carry two BlogPosting nodes for the one page, a hand-written
@@ -648,96 +679,207 @@ def _ld_date(html: str, url: str = "", head: str = "") -> str | None:
     return loose[0] if len(set(loose)) == 1 else None
 
 
-# A <time> IS THE ARTICLE'S ONLY WHERE IT STANDS WITH THE HEADLINE. The first
-# <time datetime> anywhere on the page was taken, and on Jenzabar's posts that
-# is a "Recent Blogs" card 25,000 characters below the <h1>: 23 of its 25 items
-# were stored on 2026-12-09 while each page prints its own date under its
-# headline. Inside the <article> that holds the <h1> when there is one, else
-# within this many characters of markup round the <h1>.
+# A <time> IS THE ARTICLE'S ONLY WHERE IT STANDS WITH THE HEADLINE, OR WHERE
+# IT IS THE ONLY ONE THE PAGE HAS. The first <time datetime> anywhere on the
+# page was taken, and on Jenzabar's posts that is the first of two "Recent
+# Blogs" cards 27,000 characters below the <h1>: 23 of its 25 items were
+# stored on 2026-12-09 while each page prints its own date under its headline.
+# Inside the <article> that holds the <h1> when there is one, else within this
+# many characters of markup round the <h1>.
+#
+# Then, where that finds none: a page whose only <time> it is has nobody
+# else's to confuse it with. The window alone refused dates that had been
+# read correctly (blind review, 2026-12-24, old reader against new over 2,008
+# companies' saved pages: 104 kept items at 36 companies became "no date").
+# DeleteMe and GovSkills print no <h1> at all and one <time>; Rain Bird's one
+# <time> is 48,000 characters of markup after its <h1>, with "Thu, 07/23/2026"
+# printed directly under the headline. A template that stamps one <time> on
+# every post is what shelf rule 7 is for.
+#
+# And a numeric date on the byline line under the headline ("07/23/2026",
+# which reads two ways and so overrules nothing) picks its own <time> out of
+# several: the two agreeing is the page saying it twice.
 TIME_BEFORE, TIME_AFTER = 600, 3000
 
 
-def _time_date(html: str, h1) -> str | None:
-    if not h1:
-        return None
-    lo, hi = max(0, h1.start() - TIME_BEFORE), h1.end() + TIME_AFTER
-    a = html.rfind("<article", 0, h1.start())
-    if a >= 0 and html.find("</article>", a, h1.start()) < 0:
-        z = html.find("</article>", h1.end())
-        if z >= 0:
-            lo, hi = a, z
-    m = TIME_DT.search(html, lo, hi)
-    return parse_date(m.group(1)) if m else None
+def _time_date(html: str, h1, numeric=()) -> str | None:
+    if h1:
+        lo, hi = max(0, h1.start() - TIME_BEFORE), h1.end() + TIME_AFTER
+        a = html.rfind("<article", 0, h1.start())
+        if a >= 0 and html.find("</article>", a, h1.start()) < 0:
+            z = html.find("</article>", h1.end())
+            if z >= 0:
+                lo, hi = a, z
+        m = TIME_DT.search(html, lo, hi)
+        if m:
+            return parse_date(m.group(1))
+    stamps = [parse_date(s) for s in TIME_DT.findall(html)]
+    if len(stamps) == 1:
+        return stamps[0]
+    return next((d for d in numeric if d in stamps), None)
 
 
 # THE DATE A READER SEES BESIDE THE HEADLINE IS THE DATE. The ruling is a date
 # the company's own site PRINTED; markup is how we usually find it, and where
 # the two differ the markup is the one that is wrong. Measured live 2026-12-24:
 # Intangles prints "July 7, 2026" under its headline and its JSON-LD says
-# 2026-10-07 (a migration stamp); A-Frame's JSON-LD datePublished is the day
-# the page was fetched and moves on every read.
+# 2026-10-07 (a migration stamp).
 #
-# RENDERED TEXT, anchored on the headline already established, like
-# byline_date: Intangles puts 2,693 characters of markup between its <h1> and
-# the date printed directly under it. Below the headline the date must stand
-# on a short line of its own (a byline, a chip), never in the body's first
-# sentence, which names events; above it, the byline window. Only month-name
-# and ISO forms: 08/10/2026 is August in one country and October in another,
-# and a date that can be read two ways does not overrule anything. A date the
-# page itself calls an update ("Last updated: December 1, 2026", JerseyWatch,
-# on a post its JSON-LD dates 2024-05-24) is not when it was published.
+# "BESIDE" IS THE ARTICLE'S OWN <h1> AND THE LINES THAT TOUCH IT, in the
+# rendered text: the short lines directly under it (a byline, a chip row),
+# never the body's first sentence, which names events; and, in the three
+# lines directly above it, a line that is a date and little else ("Blog | April
+# 14, 2025 |", "May 28, 2026 10 min read"; i-PRO prints "August 12, 2026" and
+# two share labels between it and the headline). Above a headline is also
+# where a notice bar and the neighbouring posts' cards stand, and those are
+# sentences and titles. The first cut of this searched the text for the
+# headline's words, up to three times, and took the nearest date in the 90
+# characters before any of them. Blind review, 2026-12-24, over 13,772 saved
+# article pages: of 8,674 whose own node states a date, 245 at 53 companies
+# were re-dated by more than a day, and at least 52 at 6 companies wrongly -
+# Veovo, seven items, from a site banner four lines above the headline ("Visit
+# us at ACI NA Conference - 14-17 September 2026") on pages that print
+# "Published June 27, 2023"; WI.Plat, twelve, from the modified half of
+# "2024-09-30 02:56:38 2025-04-01 00:51:19" beside a second copy of the
+# headline; Flock Safety from the next card's date; Stellic from "Open now
+# through August 21, 2026" in a notice bar. The same run found the real cures
+# stand on the line that touches the headline: Vapar, Agiloft, 120Water,
+# Alcatraz and CyberNut print the date directly above their <h1>, Intangles
+# and Forerunner directly under it.
+#
+# Only month-name and ISO forms: 08/10/2026 is August in one country and
+# October in another, and a date that can be read two ways does not overrule
+# anything. A date the page itself calls an update is not when it was
+# published, wherever the label stands: "Last updated: December 1, 2026" on
+# one line (JerseyWatch, on a post its JSON-LD dates 2024-05-24), "Last
+# update: 31 March 2026" (Secure Schools, twelve items) and "Updated:" on a
+# line of its own above the date (InitLive, seven). A bare "update" is a label
+# only with "last" before it or a colon after: "Policy Update" is a category
+# chip.
 BESIDE_AFTER = 160       # chars of text below the headline a date line may start in
 BESIDE_LINE = 100        # a line longer than this is a sentence, not a byline
-_UPDATED = re.compile(r"\b(updated|modified|revised|reviewed|edited)\b[^.\n]{0,20}$", re.I)
-MONTH_YEAR = re.compile(
-    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)\b", re.I)
+BESIDE_ABOVE = 3         # lines over the headline a date chip may stand in
+CHIP_WORDS = 4           # words a line may carry beside its date and still be a chip
+_UPDATED = re.compile(
+    r"\b(?:last\s+(?:updated?|modified|revised|reviewed|edited)|updated|modified|revised|"
+    r"reviewed|edited|update\s*:)[^.\n]{0,20}$", re.I)
+LABEL_REACH = 80         # characters before a date its "updated" label can stand in
+_MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)"
+MONTH_YEAR = re.compile(r"\b" + _MONTH + r"\b", re.I)
+_CHIPS = re.compile(r"\s*[|\u00b7\u2022\u2013\u2014/]\s*|\s+-\s+")
+_MONTH_CHIP = re.compile(r"\W*" + _MONTH + r"\W*", re.I)
 
 
-def _plain_dates(s: str) -> list[tuple[int, str]]:
-    """[(where, iso)] for every month-name or ISO date in `s`, in order."""
+def _plain_dates(line: str, prev: str = "", numeric: bool = False) -> list[tuple[int, str]]:
+    """[(where, iso)] for every month-name or ISO date in `line` that the page
+    does not call an update, in order; `prev` is the line before it, where the
+    label may stand alone. `numeric` reads 07/23/2026 too (month first)."""
     out = []
-    for rx in (TEXT_DATE, ISO_DATE):
-        for m in rx.finditer(s or ""):
-            d = parse_date(m.group(0))
-            if d and not _UPDATED.search(s[:m.start()]):
-                out.append((m.start(), d))
+    for rx in (TEXT_DATE, ISO_DATE) + ((US_DATE,) if numeric else ()):
+        for m in rx.finditer(line or ""):
+            # (the label is looked for in the LABEL_REACH characters before the
+            # date, not the whole line before it: a page that is one line of
+            # 20,000 dates took 66 seconds the other way)
+            d, before = parse_date(m.group(0)), line[max(0, m.start() - LABEL_REACH):m.start()]
+            if not d or _UPDATED.search(before):
+                continue
+            if m.start() <= LABEL_REACH and not re.search(r"\w", before) \
+                    and _UPDATED.search((prev or "").strip()[-LABEL_REACH:]):
+                continue
+            out.append((m.start(), d))
     return sorted(out)
 
 
-def printed_by_headline(text: str, headline: str) -> tuple[str | None, str | None]:
-    """(the full date printed against the headline, else the 'YYYY-MM' of a
-    month printed there with no day), either or both None."""
-    head = " ".join((headline or "").split())[:60]
-    if not text or len(head) < MIN_HEAD:
-        return None, None
-    month, at = None, -1
-    for _ in range(3):                    # a breadcrumb repeats it above the <h1>
-        at = text.find(head, at + 1)
-        if at < 0:
+def stated_days(text: str) -> set:
+    """Every full date the page's text prints and does not call an update."""
+    out, prev = set(), ""
+    for line in (text or "").split("\n"):
+        if line.strip():
+            out |= {d for _at, d in _plain_dates(line, prev, numeric=True)}
+            prev = line
+    return out
+
+
+def _own_h1(html: str, head: str):
+    """The <h1> that IS the headline established for the page, or None: the
+    first whose words are the headline's. A logo or a section title in an <h1>
+    of its own ("i-PRO") is not it.
+
+    (Not also held to the page's <title>: tried 2026-12-24, and a post whose
+    <title> words its story another way - Deepwalk's "Pilot Program Success
+    Story: Edina, Minnesota" over the <h1> "Edina Proves Smarter Sidewalk Data
+    Drives Better Communities" - lost the date printed under its headline.
+    VitalSource's "Welcome to our blog" over every post is held by the other
+    rule: its pages print the day their own node states.)"""
+    want = norm(head)
+    if len(want) < MIN_HEAD:
+        return None
+    for m in H1.finditer(html or ""):
+        t = norm(_clean(m.group(1)))
+        if len(t) >= MIN_HEAD and (t in want or want in t):
+            return m
+    return None
+
+
+def _beside(html: str, h1, url: str = "") -> tuple[list, list]:
+    """([(line, the line before it)] for the short lines directly under the
+    <h1>, the same for the date chips in the lines directly above it).
+
+    ABOVE THE HEADLINE, what stands inside a link to ANOTHER page is that
+    page's and is not read: Enghouse prints the previous post's card, title
+    and date, directly above each headline (two posts re-dated by it). A link
+    to nowhere is not one: 120Water's own date is in <a href="#">. Under the
+    headline links are left alone - a press release's first sentence links
+    the company's name, and cutting it there leaves "SANTA ROSA, April 9,
+    2026 --" looking like a byline."""
+    def card(m):
+        h = HREF.search(m.group(1))
+        to = htmllib.unescape(h.group(2)).strip() if h else ""
+        other = to and not to.startswith(("#", "javascript:", "mailto:")) and not _same_page(to, url)
+        return "\n" if other else m.group(0)
+    under, seen, prev = [], 0, ""
+    for line in text_of(html[h1.end():])[:600].split("\n"):
+        if seen > BESIDE_AFTER or len(under) == 3:
             break
-        end = at + len(head)
-        seen, lines = 0, []
-        for line in text[end:end + 600].split("\n"):
-            if seen > BESIDE_AFTER or len(lines) == 3:
-                break
-            seen += len(line) + 1
-            if line.strip() and len(line.strip()) <= BESIDE_LINE:
-                lines.append(line)
-            elif line.strip():
-                break                     # the body began
-        for line in lines:
-            hits = _plain_dates(line)
-            if hits:
-                return hits[0][1], None
-        before = text[max(0, at - 90):at]
-        hits = _plain_dates(before)
+        seen += len(line) + 1
+        line = line.strip()
+        if not line:
+            continue
+        if len(line) > BESIDE_LINE:
+            break                         # the body began
+        under.append((line, prev))
+        prev = line
+    # nearest the headline first; a separator on a line of its own ("|") is not a line
+    up_ = [ln.strip() for ln in text_of(A_TAG.sub(card, html[:h1.start()]))[-600:].split("\n")
+           if re.search(r"\w", ln)]
+    above = []
+    for i in range(len(up_) - 1, max(len(up_) - 1 - BESIDE_ABOVE, -1), -1):
+        rest = ISO_DATE.sub(" ", TEXT_DATE.sub(" ", up_[i]))
+        if len(up_[i]) <= BESIDE_LINE and len(re.findall(r"\w+", rest)) <= CHIP_WORDS:
+            above.append((up_[i], up_[i - 1] if i else ""))
+    return under, above
+
+
+def printed_by_headline(html: str, h1, url: str = "") -> tuple[str | None, str | None, list]:
+    """(the full date printed beside the article's own <h1>; else the 'YYYY-MM'
+    of a month standing alone as a chip under it; the numeric dates on those
+    lines). `h1` is _own_h1's match; None answers nothing."""
+    if not h1:
+        return None, None, []
+    under, above = _beside(html or "", h1, url)
+    for line, prev in under + above:
+        hits = _plain_dates(line, prev)
         if hits:
-            return hits[-1][1], None      # the one nearest the headline
-        for chunk in lines + [before]:
-            m = MONTH_YEAR.search(chunk)
+            # the first on the line: of a published and a modified stamp
+            # printed side by side, the published one comes first
+            return hits[0][1], None, []
+    month = None
+    for line, _prev in under:
+        for chip in _CHIPS.split(line):
+            m = _MONTH_CHIP.fullmatch(chip)
             if m and not month:
                 month = f"{m.group(2)}-{MONTHS[m.group(1)[:3].lower()]:02d}"
-    return None, month
+    return None, month, [d for line, prev in under for _at, d in _plain_dates(line, prev, numeric=True)]
 
 
 def _headline_of(html: str, metas: dict) -> str:
@@ -760,12 +902,16 @@ def _headline_of(html: str, metas: dict) -> str:
 
 
 def item_from_article(html: str, url: str) -> dict:
-    """{url, headline, date, date_source}; date None when the page states none."""
+    """{url, headline, date, date_source}; date None when the page states none.
+    `date_printed: True` is added when the date is the markup's and the page's
+    own text prints that day too (shelf rule 7 does not then ask about it)."""
     html = html or ""
     metas = _metas(html)
     head_guess = _headline_of(html, metas)
     h1 = H1.search(html)
-    date, src = _ld_date(html, url, head_guess), "json-ld"
+    own = _own_h1(html, head_guess)
+    said, month, numeric = printed_by_headline(html, own, url)
+    date, src = _ld_date(html, url, head_guess, _addresses(html, url, metas)), "json-ld"
     if not date:
         date, src = parse_date(metas.get("article:published_time", "")), "og:published"
     if not date:
@@ -775,25 +921,49 @@ def item_from_article(html: str, url: str) -> dict:
                 if date:
                     break
     if not date:
-        date, src = _time_date(html, h1), "time"
+        date, src = _time_date(html, own or h1, numeric), "time"
     body = text_of(html)
-    said, month = printed_by_headline(body, head_guess)
-    if said:
-        # what the page prints beside its own headline, whatever its markup says
+    stated = stated_days(body) if date else set()
+    if said and date and date != said:
+        # THE PRINTED DATE OVERRULES THE MARKUP'S ONLY WHERE THE PAGE DOES NOT
+        # PRINT THE MARKUP'S TOO. A day apart is a time zone and the reader
+        # saw the printed one. Further apart, a page that also prints the day
+        # its own node states has said that day twice, and the other date by
+        # the headline is something else: a second stamp, a featured post
+        # (VitalSource, nine items, all re-dated 2026-07-01 from the post
+        # under "Welcome to our blog"), an edit (ShadowDragon's 2025 year in
+        # review, "20 Aug 2026" under its byline). 71 of the 245 at 18
+        # companies, blind review 2026-12-24.
+        apart = abs((dt.date.fromisoformat(said) - dt.date.fromisoformat(date)).days)
+        if apart <= 1 or date not in stated:
+            date, src = said, "near-h1"
+    elif said:
         date, src = said, "near-h1"
     elif date and month and date[:7] != month:
-        # THE PAGE PRINTS A MONTH AND THE MARKUP NAMES ANOTHER ONE. A-Frame
-        # prints "December 2026 - 7 min read" and stamps datePublished with the
-        # day of the fetch: inside December the two agree, and in January the
-        # markup would move the post to January. No day is printed, so there is
-        # no date to publish.
+        # THE PAGE PRINTS A MONTH AND THE MARKUP NAMES ANOTHER ONE. No day is
+        # printed, so there is no date to publish: the chip is what the reader
+        # sees, and markup that disagrees with it about the month is not
+        # believed about the day. 5 of 13,772 saved pages (Constituo stamps
+        # 2026-09-01 on posts whose chip says July 2026; BatonRoute's markup
+        # is a year after its chip).
+        #
+        # ONLY A MONTH STANDING ALONE AS A CHIP UNDER THE HEADLINE ("A-Frame
+        # Solutions / December 2026 / 7 min read"). The first cut took any
+        # month named in three lines under any copy of the headline, and
+        # refused 16 correct dates at 13 companies for a month in a sentence,
+        # a subhead or a related card (Idox, whose three nodes and og date
+        # all say 2026-05-18, for "Building momentum since July 2024"; QPR's
+        # "Business Review for January-March 2026"). Where the chip and the
+        # markup agree on the month the markup's day stands: ConnX, Nearmap
+        # and A-Frame print the month only and date each post on its own day
+        # in JSON-LD (37 pages).
         return {"url": url, "headline": privacy.redact(cut_tail(head_guess))[:MAX_HEAD],
                 "date": None, "date_source": None}
-    if not date and h1:
+    if not date and (own or h1):
         # (the JSON-LD is cut out first: a <script> printed just above the
         # <h1> put another post's datePublished inside this window of markup)
         bare = LD.sub(" ", html)
-        i = (H1.search(bare) or h1).start()
+        i = (_own_h1(bare, head_guess) or H1.search(bare) or h1).start()
         date, src = parse_date(_clean(bare[max(0, i - 300):i + 600])), "near-h1"
     if not date:
         # last, and only in shapes a reader would read AS the date: the wire
@@ -804,8 +974,11 @@ def item_from_article(html: str, url: str) -> dict:
     # resolved above, before the date fallbacks, because the byline rule
     # anchors on it - see _headline_of for the h1/og:title/title order
     head = head_guess
-    return {"url": url, "headline": privacy.redact(cut_tail(head))[:MAX_HEAD], "date": date,
+    item = {"url": url, "headline": privacy.redact(cut_tail(head))[:MAX_HEAD], "date": date,
             "date_source": src if date else None}
+    if date and machine_date(src) and date in stated:
+        item["date_printed"] = True
+    return item
 
 
 # ------------------------------------------------------------------ door --
