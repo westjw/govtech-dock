@@ -6445,7 +6445,7 @@
   "items": [
    {
     "date": "2026-12-24",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-12-24",
     "headline": "How to get airport software without an RFP",
     "kind": "press",
@@ -6453,8 +6453,8 @@
     "url": "https://www.aerosimple.com/blog/how-to-get-airport-software-without-an-rfp"
    },
    {
-    "date": "2026-12-14",
-    "date_source": "json-ld",
+    "date": "2026-12-24",
+    "date_source": "time",
     "first_seen": "2026-12-14",
     "headline": "Cooperative Purchasing for US Airports",
     "kind": "press",
@@ -6462,8 +6462,8 @@
     "url": "https://www.aerosimple.com/blog/cooperative-purchasing-for-us-airports"
    },
    {
-    "date": "2026-11-24",
-    "date_source": "json-ld",
+    "date": "2026-12-14",
+    "date_source": "time",
     "first_seen": "2026-11-25",
     "headline": "Why Airport Maps Matter More Than You Think",
     "kind": "press",
@@ -6471,8 +6471,8 @@
     "url": "https://www.aerosimple.com/blog/why-airport-maps-matter-more-than-you-think"
    },
    {
-    "date": "2026-11-11",
-    "date_source": "json-ld",
+    "date": "2026-11-24",
+    "date_source": "time",
     "first_seen": "2026-11-23",
     "headline": "Maximizing Hangar Revenue with Smarter Lease Tracking",
     "kind": "press",
@@ -6480,8 +6480,8 @@
     "url": "https://www.aerosimple.com/blog/maximizing-hangar-revenue-with-smarter-lease-tracking"
    },
    {
-    "date": "2026-10-19",
-    "date_source": "json-ld",
+    "date": "2026-11-11",
+    "date_source": "time",
     "first_seen": "2026-10-19",
     "headline": "A Day Without Spreadsheets: Imagining the Fully Digital Airport",
     "kind": "press",
@@ -6489,8 +6489,8 @@
     "url": "https://www.aerosimple.com/blog/a-day-without-spreadsheets-imagining-the-fully-digital-airport"
    },
    {
-    "date": "2026-09-23",
-    "date_source": "json-ld",
+    "date": "2026-10-19",
+    "date_source": "time",
     "first_seen": "2026-10-05",
     "headline": "The Human Side of Airport Digitization",
     "kind": "press",
@@ -6543,8 +6543,8 @@
     "url": "https://www.aerosimple.com/blog/what-airport-data-should-actually-be-measured"
    },
    {
-    "date": "2026-03-04",
-    "date_source": "json-ld",
+    "date": "2026-04-06",
+    "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "Building Operational Resilience Beyond Spreadsheets",
     "kind": "press",
@@ -16901,7 +16901,7 @@
   "items": [
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "What the 2026 State of Towing Report Means for Your Tow Business in 2027",
     "kind": "press",
@@ -16910,7 +16910,7 @@
    },
    {
     "date": "2026-12-07",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-08",
     "headline": "What Unclaimed Vehicles Say About a Community",
     "kind": "press",
@@ -16928,7 +16928,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "What Towing Pros Told Us About 2026: Insurance, Drivers, New Rules, AI and More",
     "kind": "press",
@@ -16937,7 +16937,7 @@
    },
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "4 Things Top Tow Operators and Business Owners Do Differently",
     "kind": "press",
@@ -16946,7 +16946,7 @@
    },
    {
     "date": "2026-11-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Towing Business Owners: What Did Paperwork Cost You Last Month?",
     "kind": "press",
@@ -16973,7 +16973,7 @@
    },
    {
     "date": "2026-10-07",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-07",
     "headline": "Fall 2026 Towing, Public Safety, and Auto Recycling Events: Where to Find Autura",
     "kind": "press",
@@ -16982,7 +16982,7 @@
    },
    {
     "date": "2026-09-17",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-28",
     "headline": "What Public Safety Agencies Are Prioritizing for Next Fiscal Year\u2019s Budget",
     "kind": "press",
@@ -17027,7 +17027,7 @@
    },
    {
     "date": "2026-08-11",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "From Tow to Title: How Connected Municipal Impound Lots Are More Efficient and Profitable",
     "kind": "press",
@@ -17036,7 +17036,7 @@
    },
    {
     "date": "2026-08-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Impound Lots: The Nation's Billion-Dollar Graveyards",
     "kind": "press",
@@ -17045,7 +17045,7 @@
    },
    {
     "date": "2026-07-31",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Takeaways Gathered by Directly Asking Tow Operators and Agencies What They Really Need",
     "kind": "press",
@@ -17099,7 +17099,7 @@
    },
    {
     "date": "2026-06-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Autura Pathways: Get to Know Ron Petras",
     "kind": "press",
@@ -33613,15 +33613,6 @@
     "url": "https://cellebrite.com/en/blog/cellebrites-mission-is-to-protect-communities-nations-and-businesses/"
    },
    {
-    "date": "2026-11-11",
-    "date_source": "index-text",
-    "first_seen": "2026-12-24",
-    "headline": "\u2018It Was a True Gangster\u2019s Paradise:\u2019 Mississippi DPS Uses Technology to Unravel Criminal Enterprise Working Behind Prison Walls",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://cellebrite.com/en/newsroom/in-the-news/"
-   },
-   {
     "date": "2026-11-02",
     "date_source": "json-ld",
     "first_seen": "2026-11-03",
@@ -33773,6 +33764,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://cellebrite.com/en/blog/my-4-favorite-things-about-cellebrites-expanded-101-community/"
+   },
+   {
+    "date": "2026-03-20",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Future of Mobile Security Testing Tools: The Latest New Corellium Products",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://cellebrite.com/en/blog/future-of-mobile-security-testingtools-the-latest-new-corellium-products/"
    }
   ],
   "state": "items"
@@ -37078,6 +37078,15 @@
   "checked_on": "2026-12-24",
   "items": [
    {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Buying IT hardware on Civic Marketplace with an audit-ready file",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://civicmarketplace.com/news/buying-it-hardware-on-civic-marketplace-with-an-audit-ready-file"
+   },
+   {
     "date": "2026-12-17",
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
@@ -37292,15 +37301,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://civicmarketplace.com/es-us/news/how-local-agencies-can-use-cooperative-contracts-to-reduce-procurement-cycle-times-from-months-to-weeks"
-   },
-   {
-    "date": "2026-07-31",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "How the City of University Park, Texas Eliminated OBBBA Payroll Risk \u2014 in Six Weeks",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://civicmarketplace.com/news/how-the-city-of-university-park-texas-eliminated-obbba-payroll-risk-in-six-weeks"
    }
   ],
   "state": "items"
@@ -47901,6 +47901,42 @@
   "checked_on": "2026-12-24",
   "items": [
    {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Daily Blotter. 12.22.26 -12.23.26",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/allegheny/brentwood-boro-pd/17167/post/daily-blotter-122226-122326"
+   },
+   {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Flooding and Road Closure Information",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/ny/ulster/saugerties-pd/161206/post/flooding-and-road-closure-information"
+   },
+   {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Theft from Motor Vehicles",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/theft-motor-vehicles-0"
+   },
+   {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Theft from Motor Vehicles",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/york/carroll-twp-pd/8720/post/theft-motor-vehicles"
+   },
+   {
     "date": "2026-12-23",
     "date_source": "json-ld",
     "first_seen": "2026-12-23",
@@ -48088,42 +48124,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/thank-you-keystone-ford-and-keystone-rural-health-center"
-   },
-   {
-    "date": "2026-12-19",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-19",
-    "headline": "POLICE ACTIVITY DECEMBER 18, 2026!!!",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/berks/wyomissing-pd/119038/post/police-activity-december-18-2026"
-   },
-   {
-    "date": "2026-12-19",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-19",
-    "headline": "Woman back in custody after fleeing DeLand Police, VSO while handcuffed",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/fl/volusia/deland-pd/42614/post/woman-back-custody-after-fleeing-deland-police-vso-while-handcuffed"
-   },
-   {
-    "date": "2026-12-19",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-19",
-    "headline": "Message from Chief Ruegg-December 19, 2026 - Parking Tickets Issued in Error",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/message-chief-ruegg-december-19-2026-parking-tickets-issued-error"
-   },
-   {
-    "date": "2026-12-19",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-19",
-    "headline": "Burglary Suspect Apprehended in Luzerne County Following Failure to Appear in Court",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/burglary-suspect-apprehended-luzerne-county-following-failure-appear-court"
    }
   ],
   "state": "items"
@@ -54063,7 +54063,7 @@
    },
    {
     "date": "2026-09-29",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "How a Small Municipality Can Get Accurate Tourism and Housing Data When Most Vacation Rentals Aren't Registered",
     "kind": "press",
@@ -54153,7 +54153,7 @@
    },
    {
     "date": "2026-05-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-10",
     "headline": "What Is Forensic AI for Rental Compliance? How Deckard Finds Unregistered Properties",
     "kind": "press",
@@ -54171,7 +54171,7 @@
    },
    {
     "date": "2026-04-21",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-10",
     "headline": "Long-Term vs. Short-Term Rental Compliance: Why They're Not the Same Problem",
     "kind": "press",
@@ -55005,7 +55005,7 @@
   "items": [
    {
     "date": "2026-10-21",
-    "date_source": "time",
+    "date_source": "index-text",
     "first_seen": "2026-10-21",
     "headline": "Protect Your Privacy with Proton and deleteme.com",
     "kind": "press",
@@ -55058,7 +55058,7 @@
     "url": "https://blog.deleteme.com/resources/deleteme-com-unveils-new-ai-powered-cyber-portal-for-ultimate-online-privacy-and-business-protection"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "delinea": {
   "checked_on": "2026-12-24",
@@ -68495,6 +68495,15 @@
   "checked_on": "2026-12-24",
   "items": [
    {
+    "date": "2026-12-23",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "What the Strategy Squad Quiz Revealed About City Leadership at ICMA 2026",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://envisio.com/blog/strategy-squad-quiz-results-icma-2026/"
+   },
+   {
     "date": "2026-11-26",
     "date_source": "json-ld",
     "first_seen": "2026-11-27",
@@ -68568,7 +68577,7 @@
    },
    {
     "date": "2026-06-22",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "The 5 Best Strategic Planning Software Solutions in 2026",
     "kind": "press",
@@ -68709,15 +68718,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://envisio.com/blog/pioneering-public-sector-transformation-envisio-named-to-govtech-100-for-2025/"
-   },
-   {
-    "date": "2024-05-31",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-28",
-    "headline": "Capital Improvement Plans (CIPs)",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://envisio.com/blog/6-tips-for-building-a-capital-improvement-plan-that-works/"
    }
   ],
   "state": "items"
@@ -116335,6 +116335,15 @@
   "checked_on": "2026-12-24",
   "items": [
    {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Largest Solar Farms in the U.S.",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.landapp.com/post/largest-solar-farms-in-the-us"
+   },
+   {
     "date": "2026-12-17",
     "date_source": "json-ld",
     "first_seen": "2026-12-19",
@@ -116549,15 +116558,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.landapp.com/post/can-you-sell-farmland-that-is-currently-being-leased-1"
-   },
-   {
-    "date": "2026-09-02",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Solar vs. Battery Storage Leases",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.landapp.com/post/solar-vs-battery-storage-leases"
    }
   ],
   "state": "items"
@@ -136801,7 +136801,7 @@
     "url": "https://neumo.com/resources/tax-reconciliation-cash-basis-modified-accrual/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "new-in-blue": {
   "checked_on": "2026-12-24",
@@ -138436,7 +138436,7 @@
     "url": "https://nicherms.com/news-events/orange-county-transforms-law-enforcement-with-public-safety-technology/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "nimble": {
   "checked_on": "2026-12-24",
@@ -146282,8 +146282,17 @@
   "checked_on": "2026-12-24",
   "items": [
    {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Seven Themes That Will Shape Cybersecurity in 2027",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.paloaltonetworks.com/blog/2026/12/seven-themes-that-will-shape-cybersecurity-in-2027/"
+   },
+   {
     "date": "2026-12-16",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-16",
     "headline": "Defender\u2019s Guide to Frontier AI: How to Accelerate Your Organization\u2019s Move...",
     "kind": "press",
@@ -146292,7 +146301,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "Announcing Prisma AIRS in Australia \u2013 AI Security for the Agentic Enterpris...",
     "kind": "press",
@@ -146301,7 +146310,7 @@
    },
    {
     "date": "2026-12-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-14",
     "headline": "Making AI Governance Enforceable: A 7-Step Roadmap for the Agentic Era",
     "kind": "press",
@@ -146310,7 +146319,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-09",
     "headline": "UK NCAP: A New Era of Collective Defence",
     "kind": "press",
@@ -146319,7 +146328,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-10",
     "headline": "When Cyber Shifts at AI Speed: Why Prisma Browser Is a Smart First Step for...",
     "kind": "press",
@@ -146328,7 +146337,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-08",
     "headline": "Built-in Protection: How Australia\u2019s Public Safety Legacy and Proposed New ...",
     "kind": "press",
@@ -146337,7 +146346,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-08",
     "headline": "The ARTEX Wake-Up Call: Why Response Speed Is Cybersecurity\u2019s New Metric",
     "kind": "press",
@@ -146346,7 +146355,7 @@
    },
    {
     "date": "2026-12-03",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-03",
     "headline": "Securing Critical National Infrastructure in the Age of Hybrid Warfare",
     "kind": "press",
@@ -146355,7 +146364,7 @@
    },
    {
     "date": "2026-12-01",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-02",
     "headline": "The Mythos moment is coming for Cryptography. Get ready for what\u2019s next.",
     "kind": "press",
@@ -146364,7 +146373,7 @@
    },
    {
     "date": "2026-11-23",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-23",
     "headline": "Why AI Makes Identity Security Urgent",
     "kind": "press",
@@ -146496,15 +146505,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.paloaltonetworks.com/blog/2026/10/fast-track-your-pqc-strategy-a-template-for-omb-m-26-15-readiness/"
-   },
-   {
-    "date": "2026-10-14",
-    "date_source": "json-ld",
-    "first_seen": "2026-10-14",
-    "headline": "The Blind Spot in Orbit: Why Space Could Be the Next Infrastructure Cr...",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.paloaltonetworks.com/blog/2026/10/the-blind-spot-in-orbit-why-space-could-be-the-next-infrastructure-crisis/"
    }
   ],
   "state": "items"
@@ -160090,7 +160090,7 @@
   "items": [
    {
     "date": "2026-12-18",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-09",
     "headline": "Introducing Quincy Hub: The Command Center for AI Agents in Government Affairs",
     "kind": "product",
@@ -160099,7 +160099,7 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-15",
     "headline": "2026 in Review: AI Agents, Election-Year Data and New Ways to Reach Lawmakers",
     "kind": "press",
@@ -160108,7 +160108,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Nonprofit & Social Policy in 2026",
     "kind": "press",
@@ -160117,7 +160117,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Manufacturing Policy in 2026",
     "kind": "press",
@@ -160126,7 +160126,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Real Estate Policy in 2026",
     "kind": "press",
@@ -160135,7 +160135,7 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-11",
     "headline": "The 12 Days of GA: Oil and Gas Policy in 2026",
     "kind": "press",
@@ -167297,7 +167297,7 @@
   "items": [
    {
     "date": "2026-12-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-24",
     "headline": "Hauling Software and the Money That Slips Between the Curb and the Bank",
     "kind": "press",
@@ -167306,7 +167306,7 @@
    },
    {
     "date": "2026-12-21",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-23",
     "headline": "Our Approach to AI in 2027: Practical Tools Built With Our Customers",
     "kind": "press",
@@ -167315,7 +167315,7 @@
    },
    {
     "date": "2026-12-17",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-19",
     "headline": "Routeware 2026 in Review, How 100 Customer Visits Shaped Our Year",
     "kind": "press",
@@ -186521,7 +186521,7 @@
   "checked_on": "2026-12-24",
   "items": [
    {
-    "date": "2026-12-15",
+    "date": "2026-12-24",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
