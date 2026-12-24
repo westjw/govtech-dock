@@ -5788,11 +5788,16 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
     # parenthetical is a name too ("Simpleview (Granicus Destinations)"), and
     # a clean proposal must write - every bot write was refused by the journal
     # until add_company read companies through the admin (review, 2026-10-08).
-    def drive(url, title, desc, rows):
+    last = {}
+
+    def drive(url, title, desc, rows, committed_format=False):
         with _sandbox_admin({"companies.json": rows, "suppliers.json": []}) as tmp:
             keep = (add_company.DATA, add_company.fetch, add_company.find_ats,
                     add_company.verify, add_company.guess_sector, sys.argv)
             add_company.DATA = tmp
+            if committed_format:
+                # as refresh.py commits it: indent 2, ASCII, a trailing newline
+                (tmp / "companies.json").write_text(_json.dumps(rows, indent=2, ensure_ascii=True) + "\n")
             add_company.fetch = lambda u: (f"<html><head><title>{title}</title><meta name=\"description\" "
                                            f"content=\"{desc}\"></head></html>", None)
             add_company.find_ats = lambda u: ({"type": "html", "ref": u + "/careers"}, u, [])
@@ -5808,7 +5813,8 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
             finally:
                 (add_company.DATA, add_company.fetch, add_company.find_ats,
                  add_company.verify, add_company.guess_sector, sys.argv) = keep
-            return rc, out.getvalue(), json.loads((tmp / "companies.json").read_text())
+            last["text"] = (tmp / "companies.json").read_text()
+            return rc, out.getvalue(), json.loads(last["text"])
     # the brand's parenthetical shares no word with its parent's name, so only
     # reading inside the parentheses can find it
     brand = [dict(gran[1], brands=[{"name": "Simpleview (Destination Cloud)",
@@ -5824,10 +5830,47 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
         errors += fail(f"a clean proposal did not write through the journal (rc {rc}, "
                        f"{len(rows)} records): {said[-240:]!r}")
 
+    # IN THE COMMITTED FORMAT (2026-12-24). admin.write_atomic writes indent 1
+    # and the committed file is indent 2: the bot's first real pull request
+    # would have been one company inside a 2,470-record reformat. The file
+    # must come back as it was read, plus the one record.
+    accent = [dict(gran[1], id="zz-accent", name="Caf\u00e9 Civic", website="https://cafe-civic.example")]
+    rc, said, rows = drive("https://www.permitly.example", "Permitly", "Permits for cities",
+                           list(gran) + accent, committed_format=True)
+    want = _json.dumps(rows, indent=2, ensure_ascii=True) + "\n"
+    if rc != 0 or len(rows) != len(gran) + 2 or last.get("text") != want:
+        errors += fail(f"add_company --write did not leave companies.json in the format it was read in "
+                       f"(indent 2, ASCII): a one-company pull request would rewrite every line (rc {rc})")
+
+    # WHOSE ADDRESS IT IS: equal registrable hosts, never a substring. On
+    # 2026-12-24's file bi.com read as Masabi, rts.com as 33alerts.com,
+    # box.com as PlotBox and way.com as Everway.
+    def on(site, **kw):
+        return dict(gran[1], id="zz-" + site.split("//")[1].split("/")[0], website=site, **kw)
+    for sub, filed in (("https://bi.com", "https://www.masabi.com"), ("https://rts.com", "https://33alerts.com"),
+                       ("https://www.box.com", "https://www.plotbox.com"), ("https://way.com", "https://everway.com"),
+                       ("https://beta.github.io", "https://alpha.github.io"), ("", "https://acme.example")):
+        if add_company.already_tracked(sub, [on(filed)]) is not None:
+            errors += fail(f"{sub!r} is read as already tracked because {filed} is on file: a different site")
+    for sub, filed in (("acme.example", "https://www.acme.example/products"),
+                       ("https://jobs.acme.example/openings", "https://acme.example"),
+                       ("https://www.acme.co.uk", "https://acme.co.uk/"),
+                       ("https://alpha.github.io/site", "https://alpha.github.io")):
+        if add_company.already_tracked(sub, [on(filed)]) is None:
+            errors += fail(f"{sub!r} is not read as already tracked though {filed} is on file: the same site")
+    branded = on("https://parent.example", brands=[{"name": "Brand", "website": "https://www.brand.example"}])
+    if add_company.already_tracked("https://brand.example", [branded]) is None:
+        errors += fail("a brand's website on file does not make its company already tracked")
+
     # THE WORKFLOW IS THE CALLER. A code nobody reads is a code that does
     # nothing: the yaml must branch on it, and its reporting step must run
     # whatever happened and never fail the run.
     wf = (ROOT / ".github" / "workflows" / "add-company.yml").read_text()
+    staged = next((ln for ln in wf.splitlines() if ln.strip().startswith("git add ")), "")
+    for path in ("data/companies.json", "data/admin_journal.jsonl", "data/journal_archive"):
+        if path not in staged:
+            errors += fail(f"add-company.yml does not stage {path}: the journal entry for the bot's write "
+                           f"would stay on the runner and the company would arrive with no way back")
     for needle, why in (
             ("This company is already on the board",
              "the workflow no longer tells a submitter their company is already "

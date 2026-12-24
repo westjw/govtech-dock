@@ -10542,6 +10542,15 @@ key is added).
   reviewed, the review off until the key) and that review's open edges
   (place and consumer words, one picked page of two unread, the report step
   run for every status with a stub `gh`) are held in the same two checks.
+- **The write, as it would land (2026-12-24).** No pull request has ever been
+  opened by this path (last run 2026-10-09). As written it would have saved
+  companies.json at indent 1 (a 2,470-record reformat), left the journal
+  entry on the runner, and read bi.com as Masabi (`host in website`).
+  `keep_file_format` puts the file back as it was read; the workflow stages
+  data/admin_journal.jsonl and data/journal_archive; `already_tracked`
+  compares `site_key` (the registrable host, the whole host on a shared one)
+  for equality. Held in check_add_company_journals_and_reports_already_tracked
+  (four mutants).
 
 ## Conventions
 

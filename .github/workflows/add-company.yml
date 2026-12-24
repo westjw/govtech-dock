@@ -195,7 +195,11 @@ jobs:
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$BR"
-          git add data/companies.json
+          # THE JOURNAL ENTRY TRAVELS WITH THE RECORD. add_company.py writes
+          # through the journal (the before-image admin_undo needs), and only
+          # companies.json was staged: the entry stayed on the runner, so the
+          # merged company would have had no author and no way back.
+          git add data/companies.json data/admin_journal.jsonl data/journal_archive
           git commit -m "Add company from #${{ github.event.issue.number }}"
           git push -u origin "$BR"
           gh pr create --title "Add company from #${{ github.event.issue.number }}" \

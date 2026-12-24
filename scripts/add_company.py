@@ -443,6 +443,71 @@ def lands_at(url: str) -> str:
             pass
 
 
+# WHOSE ADDRESS IS IT. "Already tracked" was `host in website`, a substring
+# test, so on 2026-12-24's file bi.com read as Masabi (masabi.com), rts.com as
+# 33alerts.com, box.com as PlotBox and way.com as Everway: the submitter is
+# told the wrong company's name, and a short address that is NOT on file is
+# turned away as a duplicate of a stranger. Two addresses are the
+# same site when their registrable hosts are EQUAL (www.acme.com, acme.com,
+# jobs.acme.com), and on a host that rents out names (acme.github.io) only
+# when the whole host is.
+SHARED_HOSTS = ("github.io", "wixsite.com", "wordpress.com", "squarespace.com", "webflow.io",
+                "weebly.com", "godaddysites.com", "myshopify.com", "azurewebsites.net",
+                "herokuapp.com", "netlify.app", "vercel.app", "google.com", "notion.site",
+                "carrd.co", "sharepoint.com")
+
+
+def site_key(url: str) -> str:
+    """What two addresses of one site have in common: the registrable host,
+    or the whole host on a shared one. "" for nothing readable."""
+    from link_check import registrable
+    u = (url or "").strip()
+    if not u:
+        return ""
+    host = (urllib.parse.urlparse(u if "://" in u else "https://" + u).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    reg = registrable(host)
+    return host if reg in SHARED_HOSTS else reg
+
+
+def already_tracked(url: str, records: list) -> dict | None:
+    """The record on file whose website, or a brand's (simpleviewinc.com is
+    Granicus's Simpleview: review, 2026-10-08), is this site."""
+    key = site_key(url)
+    if not key:
+        return None
+    for c in records:
+        sites = [c.get("website") or ""] + [b.get("website") or "" for b in (c.get("brands") or [])
+                                            if isinstance(b, dict)]
+        if any(site_key(s) == key for s in sites):
+            return c
+    return None
+
+
+def keep_file_format(path: pathlib.Path, like: str) -> str:
+    """Put companies.json back in the format it was read in. admin.write_atomic
+    writes indent=1 and the committed file is indent 2, so the bot's first
+    real pull request would have been one new company inside a 2,470-record
+    reformat that conflicts with every data commit after it. The same step the
+    conference scrub takes (conference_scrub.keep_main_format), through the
+    same serialiser; nothing is written unless the records come back equal.
+    "" when all is well, else why not."""
+    import merge_data
+    now = path.read_text()
+    if not like or now == like:
+        return ""
+    records = json.loads(now)
+    text = merge_data.dumps_like(records, like)
+    if json.loads(text) != records:
+        return "companies.json would not come back the same in the committed format: left as written"
+    if text != now:
+        tmp = path.with_suffix(".json.format.tmp")
+        tmp.write_text(text)
+        tmp.replace(path)
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
@@ -468,14 +533,7 @@ def main() -> int:
     companies = json.loads((DATA / "companies.json").read_text())
     suppliers_path = DATA / "suppliers.json"
     suppliers = json.loads(suppliers_path.read_text()) if suppliers_path.exists() else []
-    host = urllib.parse.urlparse(url).netloc.replace("www.", "")
-    # a BRAND's website is the company's too: simpleviewinc.com is Granicus's
-    # Simpleview brand (review, 2026-10-08)
-    def _sites(c):
-        return [c.get("website") or ""] + [b.get("website") or "" for b in (c.get("brands") or [])
-                                           if isinstance(b, dict)]
-    dupe = next((c for c in companies + suppliers
-                 if host and any(host in s for s in _sites(c))), None)
+    dupe = already_tracked(url, companies + suppliers)
     if dupe:
         # ALREADY ON THE BOARD IS NOT A FAILURE. Somebody submitted a company
         # we track; the honest answer is "we have it", and the caller needs to
@@ -604,6 +662,8 @@ def main() -> int:
         # json.loads never registers one. Every bot write was refused this
         # way, so the public form never once opened a pull request (review,
         # 2026-10-08).
+        on_file = admin.DATA / "companies.json"
+        like = on_file.read_text()
         companies = admin.read_companies()
         companies.append(entry)
         bad = admin.save_companies(companies, "add-company",
@@ -612,6 +672,9 @@ def main() -> int:
         if bad:
             print(f"\nREFUSED by the journal: {bad}", file=sys.stderr)
             return 1
+        odd = keep_file_format(on_file, like)
+        if odd:
+            print(f"\n{odd}", file=sys.stderr)
         print(f"\nappended to companies.json ({len(companies)} companies)")
     return 0
 
