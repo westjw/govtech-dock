@@ -1224,7 +1224,10 @@ code, which is the pattern that file exists to break.
   decides whether they are one company.
 - **A merge never loses research.** The survivor keeps what it has and inherits
   what it lacks; a discovered ATS always beats an `unknown` one; the dropped
-  name is kept in `also_known_as`.
+  name is kept in `also_known_as`. The dropped record's conference tags join
+  the survivor's `source` (`_merge_source`, 2026-12-24): the 12-23 merges lost
+  17 tags on 11 survivors, because a survivor with any source kept only its
+  own. `check_a_merge_keeps_the_dropped_records_conference_tags` (two mutants).
 - **Evidence before the write.** Pasting a URL shows the page title, whether it
   is parked, whether it identifies the company, which ATS is behind it and
   whether the slug matches — then a person decides. A slug mismatch says so in

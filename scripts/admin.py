@@ -4746,6 +4746,49 @@ def _merge_notes(keep_notes, drop_notes) -> list:
     return out
 
 
+def _issued_event_tags() -> set | None:
+    """Every event tag the conference catalogue has issued (event_tag and
+    prior_tags), or None when the catalogue cannot be read: then a tag is
+    anything with a year in it, the reading build_board._event_tags falls
+    back to, because a merge that carries nothing is the loss this prevents."""
+    confs = read("conferences.json", {"conferences": []}).get("conferences") or []
+    out = {c.get("event_tag") for c in confs if isinstance(c, dict) and c.get("event_tag")}
+    for c in confs:
+        if isinstance(c, dict):
+            out.update(c.get("prior_tags") or [])
+    return out or None
+
+
+def _merge_source(keep_source, drop_source, issued: set | None):
+    """The survivor's `source` with the dropped record's conference tags added.
+
+    THE TAGS LIVE IN `source`, AND THE SURVIVOR "KEEPS EVERY FIELD IT HAS". So
+    a merge threw the dropped record's tags away whenever the survivor had any
+    source at all: on 2026-12-23, 17 tags on 11 survivors (Guard1 by
+    TimeKeeping Systems' four floors against the survivor's "direct add"; UKG
+    TeleStaff's IACP and IAFC FRI), and each company's Conferences box went
+    short with nothing to re-derive it, since intake tags a company only when
+    a floor is read again. A tag is read as build_board._event_tags reads it
+    (after the last colon, split on semicolons, a year in it, one the
+    catalogue issued) and added as conference_intake.add_source_tag adds it:
+    the survivor's own words and order first, then the drop's tags it lacks."""
+    def tags(src) -> list:
+        out = []
+        for t in str(src or "").split(":")[-1].split(";"):
+            t = t.strip()
+            if t and any(ch.isdigit() for ch in t) and t not in out \
+                    and (issued is None or t in issued):
+                out.append(t)
+        return out
+    src = str(keep_source or "").strip()
+    have = tags(src)
+    for t in tags(drop_source):
+        if t not in have:
+            src = f"{src}; {t}" if src else f"conference sweep: {t}"
+            have.append(t)
+    return src if src != str(keep_source or "").strip() else keep_source
+
+
 def act_merge(body: dict) -> dict:
     """Fold one record into another. The survivor keeps every field it has and
     inherits the ones it is missing, so a merge never loses research."""
@@ -4801,6 +4844,11 @@ def act_merge(body: dict) -> dict:
     notes = _merge_notes(keep.get("notes"), drop.get("notes"))
     if notes:
         keep["notes"] = notes
+    # and the floors the dropped record was seen on (_merge_source)
+    source = _merge_source(keep.get("source"), drop.get("source"), _issued_event_tags())
+    if source != keep.get("source"):
+        keep["source"] = source
+        filled.append("source")
     # `also` is the third union field, and it carries the drop's PRIMARY
     # placement too. A duplicate pair is often the same vendor filed on two
     # shelves - that is frequently WHY there are two records - and the merge

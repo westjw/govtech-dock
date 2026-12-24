@@ -19958,6 +19958,78 @@ def check_merge_repoints_competitor_edges() -> int:
     return errors
 
 
+def check_a_merge_keeps_the_dropped_records_conference_tags() -> int:
+    """Merging two records keeps every conference floor either was seen on.
+
+    The tags live in `source`, and act_merge's survivor "keeps every field it
+    has", so the dropped record's tags vanished whenever the survivor had any
+    source: the 2026-12-23 merges lost 17 tags on 11 survivors (Guard1 by
+    TimeKeeping Systems' NSA, NatCon, Michigan Sheriffs and ACA Congress
+    against the survivor's "direct add"), and each Conferences box went short
+    with nothing to put it back until a floor is read again. Driven through
+    the real act_merge: the survivor's own words and order stand, the drop's
+    issued tags it lacks follow, a label the catalogue never issued is not
+    carried as an event, and the board reads the result as the union.
+    """
+    import admin
+    import build_board as bb
+    import conference_intake as ci
+    errors = 0
+    base = {"sector": "Public Safety", "category": "Police", "description": "x",
+            "govtech": True, "vendor_type": "product",
+            "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    issued = ["NSA 2026", "NatCon 2026", "APTA 2026", "ICMA 2025", "IACP 2026", "EDUCAUSE 2026",
+              "PLA 2026", "NAYS 2026"]
+    catalogue = {"conferences": [{"event_tag": t} for t in issued[:-1]]
+                 + [{"event_tag": "NAYS 2027", "prior_tags": ["NAYS 2026"]}]}
+    pairs = {
+        # survivor source, dropped source, what the survivor must carry
+        "a": ("direct add", "research pass: floor notes 2026-08-25; NSA 2026; NatCon 2026",
+              "direct add; NSA 2026; NatCon 2026"),
+        "b": ("APTA 2026; ICMA 2025", "IACP 2026; APTA 2026", "APTA 2026; ICMA 2025; IACP 2026"),
+        "c": ("conference sweep: EDUCAUSE 2026", "conference sweep: PLA 2026",
+              "conference sweep: EDUCAUSE 2026; PLA 2026"),
+        "d": (None, "direct add; NAYS 2026", "direct add; NAYS 2026"),
+        "e": ("competitor sweep", "direct add", "competitor sweep"),
+    }
+    companies = []
+    for k, (ks, ds, _want) in pairs.items():
+        keep = dict(base, id=f"keep-{k}", name=f"Keep {k.upper()}", website=f"https://keep-{k}.example")
+        if ks is not None:
+            keep["source"] = ks
+        companies += [keep, dict(base, id=f"drop-{k}", name=f"Drop {k.upper()}",
+                                 website=f"https://drop-{k}.example", source=ds)]
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    with _sandbox_admin({"companies.json": companies, "schema.json": schema,
+                         "conferences.json": catalogue}) as tmp:
+        for k in pairs:
+            r = admin.act_merge({"keep": f"keep-{k}", "drop": f"drop-{k}", "why": "fixture", "by": "owner"})
+            if r.get("error"):
+                return errors + fail(f"the merge itself failed: {r}")
+        cos = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
+    for k, (ks, ds, want) in pairs.items():
+        got = cos[f"keep-{k}"].get("source")
+        if got != want:
+            errors += fail(f"merging a record sourced {ds!r} into one sourced {ks!r} left {got!r}, not "
+                           f"{want!r}: the dropped record's conference tags must follow the survivor's own")
+            continue
+        union = list(dict.fromkeys(bb._event_tags(ks, set(issued)) + bb._event_tags(ds, set(issued))))
+        if bb._event_tags(got, set(issued)) != union:
+            errors += fail(f"the board reads {bb._event_tags(got, set(issued))} off {got!r}, not the union {union}")
+        door = ks
+        for t in bb._event_tags(ds, set(issued)):
+            door = ci.add_source_tag(door, t)
+        if ks is not None and got != door:
+            errors += fail(f"the merge wrote {got!r} where the intake door's add_source_tag writes {door!r}")
+    # with no catalogue to read, a tag is anything with a year in it: carrying
+    # a label too many is a smaller harm than carrying none
+    if admin._merge_source("direct add", "PWX 2026; direct add", None) != "direct add; PWX 2026":
+        errors += fail("with no catalogue the merge carried no tag at all")
+    return errors
+
+
+
 # the day the merge fixtures' builds run: their captures are found 2026-12-01, inside
 # manual.RECHECK_DAYS of it, whatever the real calendar says
 _MERGE_FIXTURE_DAY = dt.date(2026, 12, 15)
@@ -132939,6 +133011,7 @@ def main() -> int:
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
     errors += check_merge_repoints_hand_captures()
+    errors += check_a_merge_keeps_the_dropped_records_conference_tags()
     errors += check_claiming_holds_the_domain_line()
     errors += check_ask_proposes_and_never_writes()
     errors += check_warm_leads_can_be_accepted()
