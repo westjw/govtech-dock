@@ -25273,6 +25273,71 @@ def check_discovery_counts_failures_in_a_row() -> int:
         errors += fail(f"a long-blocked row does not say its reason, its streak and its new cycle: {said!r}")
     if "in a row" in ((by.get("zz-bad-day") or {}).get("probe_note") or ""):
         errors += fail("a company blocked once is described as a standing wall")
+
+    # THE TAB'S OWN "RETRY NOW" MUST NOT WIPE THE STREAK IT SORTS BY (blind
+    # review, 2026-12-24). The desk wrote {on, found, note} with no retry_soon
+    # and no failed_runs: a company blocked nine Sundays that the owner retried
+    # once read streak 0, fell to the bottom of the tab, and its next failed
+    # sweep counted as the first. Driven through the two desk actions.
+    answers: dict = {}
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    keep = (_admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url)
+    turned_away = ["could not fetch https://zz.example/careers: HTTP 403"]
+    try:
+        _admin.add_company.find_ats = lambda url, paths=None: answers["find"]
+        _admin.add_company.verify = lambda block: (True, "3 posting(s) readable")
+        _admin.outward_url = lambda raw: (raw, None)
+        with _sandbox_admin({"companies.json": [co(c) for c in log], "schema.json": schema,
+                             "manual.json": {"checks": {}, "postings": []},
+                             "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}) as tmp:
+            def entry(cid):
+                return json.loads((tmp / "discovery_log.json").read_text()).get(cid) or {}
+            answers["find"] = (None, None, list(turned_away))
+            r = _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
+            e1 = entry("zz-old-wall")
+            if r.get("error") or (e1.get("failed_runs"), e1.get("failing_since"), e1.get("retry_soon")) \
+                    != (10, ago(60), True) or not da.failed(e1):
+                errors += fail(f"a desk retry that was turned away left {e1}: nine failures in a row and "
+                               f"one more is ten, since the same day ({r})")
+            _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
+            if entry("zz-old-wall").get("failed_runs") != 10:
+                errors += fail("a second desk retry on the same day counted the failure twice")
+            rows = _admin.q_blocked(_admin.read_companies(), {"organizations": []})
+            if not rows or rows[0]["id"] != "zz-old-wall" or "failed 10 weekly probes" not in rows[0]["probe_note"]:
+                errors += fail(f"after a failed desk retry the longest wall is no longer first on the tab: "
+                               f"{[(x['id'], x['streak']) for x in rows]}")
+            # the failure's words lead the note, however much else the probe said
+            answers["find"] = (None, None, ["x" * 150] + turned_away)
+            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
+            if entry("zz-new-wall").get("failed_runs") != 5:
+                errors += fail(f"a failure said after a long first note was cut out of the log's note and "
+                               f"not counted: {entry('zz-new-wall')}")
+            # a retry that READ the site ends the streak, board or no board
+            answers["find"] = (None, None, ["no ATS marker on the site or its careers page"])
+            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
+            if "failed_runs" in entry("zz-new-wall") or entry("zz-new-wall").get("retry_soon"):
+                errors += fail(f"a desk retry that read the site kept the failure streak: {entry('zz-new-wall')}")
+            answers["find"] = ({"type": "greenhouse", "ref": "zzbadday"}, None, ["found on /careers"])
+            r = _admin.act_retry_board({"id": "zz-bad-day", "by": "owner"})
+            e3 = entry("zz-bad-day")
+            if r.get("error") or e3.get("found") is not True or "failed_runs" in e3 or e3.get("retry_soon"):
+                errors += fail(f"a desk retry that found the board left {e3} ({r}): found, and no failure "
+                               f"left on the entry")
+            # THE SAVE-WEBSITE PROBE: the streak is the old address's
+            answers["find"] = (None, None, list(turned_away))
+            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://www.zz-old-wall.example/",
+                                         "by": "owner"})
+            e4 = entry("zz-old-wall")
+            if r.get("error") or (e4.get("failed_runs"), e4.get("failing_since")) != (10, ago(60)):
+                errors += fail(f"re-saving the same website, the probe turned away again, left {e4}: the "
+                               f"streak stands (and the same day is not counted twice) ({r})")
+            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://zz-new-home.example", "by": "owner"})
+            e5 = entry("zz-old-wall")
+            if r.get("error") or (e5.get("failed_runs"), e5.get("failing_since")) != (1, ago(0)):
+                errors += fail(f"a NEW website whose first probe was turned away reads {e5}: one failure, "
+                               f"today; the nine were the old address's ({r})")
+    finally:
+        _admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url = keep
     return errors
 
 

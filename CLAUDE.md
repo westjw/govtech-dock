@@ -10870,7 +10870,12 @@ attempts running, and the 12-20 run spent 97 of 300 probes on them.
 - From `STREAK_SLOW` (4) `stale` waits `RETRY_DAYS`, and `q_blocked` lists the
   longest streak first with the count in the note the tab prints: the worklist
   for a hand board sweep.
-- `check_discovery_counts_failures_in_a_row` (four mutants). The count starts
+- The desk's two probes write the same entry (`admin._desk_probe_entry`):
+  "Retry now" used to write a bare {on, found, note}, so retrying a company
+  blocked nine Sundays wiped the streak the tab sorts by. A retry turned away
+  is one more failure; one that reads the site ends the streak; a website
+  saved on a new host starts clean (the streak was the old address's).
+- `check_discovery_counts_failures_in_a_row` (eleven mutants). The count starts
   from 12-24; history was not back-filled.
 
 ## Two scheduled sweeps that had stopped, and the bound each needed (found 2026-09-26)

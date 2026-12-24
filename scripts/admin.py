@@ -3992,6 +3992,10 @@ def act_save_website(body: dict) -> dict:
     if c is None:
         return {"error": "no such company"}
 
+    def _site(u) -> str:
+        h = (urllib.parse.urlsplit(str(u or "").strip()).hostname or "").lower()
+        return h[4:] if h.startswith("www.") else h
+    same_site = bool(_site(url)) and _site(c.get("website")) == _site(url)
     c["website"] = url
     name = (body.get("name") or "").strip()
     if name and name.lower() != c["name"].lower():
@@ -4022,6 +4026,7 @@ def act_save_website(body: dict) -> dict:
 
     # 3. the board, verified before it is written
     got_board = None
+    crashed = ""
     try:
         ats_block, careers, notes = add_company.find_ats(url, paths=["/careers"])
         if ats_block:
@@ -4047,6 +4052,7 @@ def act_save_website(body: dict) -> dict:
                               "no board on the site yet"))
     except Exception as exc:  # noqa: BLE001
         steps.append("could not check for a job board just now")
+        crashed = f"probe crashed: {type(exc).__name__}"
 
     # THE ATTEMPT, NOT THE ANSWER. discovery_log records that we went
     # looking and what came back; the decision this ran alongside was
@@ -4055,12 +4061,41 @@ def act_save_website(body: dict) -> dict:
     # in check_admin_writes_are_journalled - and undoing a ruling should not
     # rewrite the history of having tried.
     log = read("discovery_log.json", {})
-    log[cid] = {"on": dt.date.today().isoformat(), "found": bool(got_board),
-                "note": f"after website saved in admin: {steps[-1][:90]}"}
+    # the streak on file is the OLD address's: it carries only when the
+    # website saved is on the host that was failing
+    log[cid] = _desk_probe_entry(cid, log.get(cid) if same_site else None,
+                                 "after website saved in admin", [crashed or steps[-1][:90]],
+                                 bool(got_board))
     write_atomic("discovery_log.json", log)
 
     return {"ok": True, "message": " \u00b7 ".join(steps),
             "logo": got_logo, "board": got_board}
+
+
+def _desk_probe_entry(cid: str, before: dict | None, lead: str, notes, found: bool) -> dict:
+    """discovery_log.json's entry for a probe run from the desk, written the way
+    the weekly sweep writes its own (discover_ats.log_entry).
+
+    THE DESK'S RETRY WIPED THE STREAK ITS OWN TAB SORTS BY. "Retry now" and the
+    probe after a website is saved wrote {on, found, note} and nothing else: no
+    retry_soon, no failed_runs. So a company blocked nine Sundays running that
+    the owner retried once dropped from the top of Blocked boards to the bottom
+    (discover_ats.failed() read the desk's entry as no failure at all, streak
+    0), and its next failed sweep counted as the first. A retry that is turned
+    away is one more failure in the row; one that reads the site, board or no
+    board, ends it, exactly as in the sweep. `before` is the entry on file, or
+    None when the probe was of a different address than the one that failed.
+
+    The failure's own words lead the note (it is cut to fit, and
+    discover_ats.failed reads the note), after `lead`, which says who asked."""
+    notes = [str(n) for n in (notes or []) if n]
+    walls = [n for n in notes if any(w in n for w in discover_ats.FAILURE_WORDS)]
+    walled = bool(walls) and not found
+    said = "; ".join(walls + [n for n in notes if n not in walls])
+    r = {"id": cid, "found": bool(found), "note": f"{lead}: {said[:120] or 'still nothing'}"}
+    if walled:
+        r["retry_soon"] = True
+    return discover_ats.log_entry(r, dt.date.today().isoformat(), before)
 
 
 def act_retry_board(body: dict) -> dict:
@@ -4098,13 +4133,12 @@ def act_retry_board(body: dict) -> dict:
                          by=(body.get("by") or "owner"))
             if bad:
                 return {"error": bad}
-            log[cid] = {"on": dt.date.today().isoformat(), "found": True,
-                        "note": f"retry: {'; '.join(notes)[:120]}"}
+            log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, True)
             write_atomic("discovery_log.json", log)
             return {"ok": True, "message": f"{c['name']}: board found and "
                                           f"verified ({ats_block['type']})"}
-    log[cid] = {"on": dt.date.today().isoformat(), "found": False,
-                "note": f"retry: {'; '.join(notes)[:120] or 'still nothing'}"}
+    # a retry that was turned away keeps the streak and adds to it
+    log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, False)
     write_atomic("discovery_log.json", log)
     return {"ok": True, "message": f"{c['name']}: still nothing readable - "
                                    f"{'; '.join(notes)[:90] or 'no marker found'}"}
