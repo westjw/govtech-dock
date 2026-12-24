@@ -65788,7 +65788,14 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
     the link not the company's board and on exactly one posting both nights, carries
     first_seen and waited_since. The id is NOT changed. And never where the link cannot
     name one job: a board's own address, an address two rows share, another company's
-    row, a hand capture, a row that is still on the board under its old id."""
+    row, a hand capture, a row that is still on the board under its old id.
+
+    THE JOB ID IS OFTEN IN THE QUERY STRING (blind review, 2026-12-24): Tyler's link is
+    Job.aspx?c=<account>&j=<job>, and 10 of the 52 carried on those eight nights have
+    one. The first fixture had none, so an address compared without its query passed
+    this check and carried 42. Pairs for it are here, with a link that is the company's
+    website and one that is the address its board is read from (neither is board_url),
+    and the order: a narrower match (the vendor's own job id) wins over the link."""
     import build_board as bb
     errors = 0
     day = dt.date.today()
@@ -65798,13 +65805,25 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
           "ats": {"type": "html", "ref": "https://link.invalid/careers"}}
     other = {"id": "zz-other", "name": "Other Co", "website": "https://other.invalid",
              "ats": {"type": "html", "ref": "https://other.invalid/careers"}}
-    boards = bb.board_addresses([co, other])
+    # read from an address that is not the page a person is sent to (board_url)
+    sf = {"id": "zz-sf", "name": "Sf Co", "website": "https://sf.invalid",
+          "ats": {"type": "successfactors", "ref": "https://careers.sf.invalid"}}
+    boards = bb.board_addresses([co, other, sf])
+    if bb._address(bb.board_url(sf)) == bb._address(sf["ats"]["ref"]) \
+            or bb._address(co["website"]) == bb._address(bb.board_url(co)):
+        return fail("the fixture is wrong: it needs a board whose read address is not its board_url, "
+                    "and a website that is not the board")
 
     def row(cid, title, url, loc, seen, **more):
         return dict({"id": bb.posting_id(cid, title, url, loc), "opening_id": bb.opening_id(cid, title),
                      "company_id": cid, "title": title, "url": url, "location": loc,
                      "first_seen": seen, "source": "ats"}, **more)
     J = "https://jobs.link.invalid/job/"
+    Q = "https://jobs.link.invalid/CompanyJobs/Job.aspx?c=q1Link&j="     # one path, the job in the query
+    E = "https://jobs.link.invalid/careers/job/790300123456"             # an address posting_key names
+    oldest = (day - dt.timedelta(days=44)).isoformat()
+    if not bb.posting_key(E) or bb.posting_key(E) != bb.posting_key(E + "?domain=link.invalid"):
+        return fail("the fixture is wrong: its two spellings of one posting must share a posting_key")
     places = "Austin, TX; Denver, CO; Boise, ID"
     was = [row("zz-link", "Account Executive", J + "1", "Austin, TX", old, waited_since=older),
            row("zz-link", "Account Manager", J + "2", places, old),
@@ -65815,7 +65834,16 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
            row("zz-link", "Office Manager", "https://link.invalid/careers", "", old),
            row("zz-other", "Account Executive", J + "9", "", old),
            row("zz-link", "Grants Manager", J + "5", "", old, source="manual"),
-           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", old)]
+           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", old),
+           row("zz-link", "Deal Desk Analyst", Q + "aaa", "", old),
+           row("zz-link", "Channel Manager", Q + "bbb", "", older),
+           # the only posting whose link is the company's website, and the only one whose
+           # link is the address the board is read from
+           row("zz-link", "Dispatcher", "https://link.invalid/", "", old),
+           row("zz-sf", "Field Technician", "https://careers.sf.invalid", "", old),
+           # one posting under two spellings of its address, the older night on the other
+           row("zz-link", "Proposal Writer", E, "", old),
+           row("zz-link", "Proposal Writer (Remote)", E + "?domain=link.invalid", "", oldest)]
     now = [row("zz-link", "Senior Account Executive", J + "1", "Austin, TX", tonight),      # 0 title edited
            row("zz-link", "Account Manager", J + "2", "Denver, CO; Boise, ID; Austin, TX", tonight),  # 1 reordered
            row("zz-link", "Sales Engineer", J + "3", "Boise, ID", tonight),                 # 2 a third city
@@ -65825,7 +65853,13 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
            row("zz-link", "Grants Lead", J + "5", "", tonight),                             # 6 was a capture
            row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", tonight),          # 7 the same row
            row("zz-link", "Solutions Consultant II", J + "6", "Austin, TX", tonight),       # 8 beside it
-           row("zz-link", "Customer Success Manager", J + "7", "", tonight)]                # 9 new
+           row("zz-link", "Customer Success Manager", J + "7", "", tonight),                # 9 new
+           row("zz-link", "Senior Deal Desk Analyst", Q + "aaa", "", tonight),              # 10 retitled, ?j=
+           row("zz-link", "Channel Manager", Q + "bbb", "", tonight),                       # 11 its sibling, as it was
+           row("zz-link", "Partner Manager", Q + "ccc", "", tonight),                       # 12 a new job on that path
+           row("zz-link", "Scheduler", "https://link.invalid", "", tonight),                # 13 the website
+           row("zz-sf", "Field Engineer", "https://careers.sf.invalid/", "", tonight),      # 14 the read address
+           row("zz-link", "Proposal Manager", E, "", tonight)]                              # 15 key and link differ
     ids_before = [p["id"] for p in now]
     if len(set(ids_before)) != len(ids_before) or now[0]["id"] == was[0]["id"] or now[1]["id"] == was[1]["id"]:
         return fail("the fixture is wrong: an edited title or a reordered place list must mint a new id")
@@ -65841,7 +65875,19 @@ def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
     if now[0].get("waited_since") != older:
         errors += fail(f"the night an edited posting first waited did not follow it "
                        f"({now[0].get('waited_since')!r}, not {older}): momentum counts it as newly opened")
-    wrong = {2: "a third city of a requisition address two rows shared",
+    if got[10] != old:
+        errors += fail(f"a retitled posting whose job id is in the query string (Job.aspx?c=..&j=..) is "
+                       f"dated {got[10]}, not {old}: compared without the query, every job on that path "
+                       f"is one address and none is carried (10 of the 52 measured, Tyler's among them)")
+    if got[11] != older:
+        errors += fail(f"the posting beside it on the same path, unchanged, is dated {got[11]}, not {older}")
+    if got[15] != oldest:
+        errors += fail(f"a posting the vendor's own job id matches to {oldest} took {got[15]} from the "
+                       f"link instead: the link is the LAST fallback, every narrower match wins")
+    wrong = {12: "a new job on a path another job's link shares (its id is in the query string)",
+             13: "a row whose link is the company's website (it names no job)",
+             14: "a row whose link is the address the board is read from (it names no job)",
+             2: "a third city of a requisition address two rows shared",
              4: "a row whose link is the company's board (another role under the same list link)",
              5: "another company's posting with the same link", 6: "a posting that was a hand capture",
              8: "a second row beside one still on the board under its old id", 9: "a new posting"}
