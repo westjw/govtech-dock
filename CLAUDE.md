@@ -9590,8 +9590,13 @@ published websites gave no answer in all eight weekly files to 12-23.
 - Each pile is one open-problems row (`keep_register`, ids in `REGISTER`).
   `--write` updates the newest row that is open and not dismissed; a row a
   person settled is never written again, and a new one is filed only for a
-  company the settled rows did not list. `--piles` prints them; `--recount`
-  rebuilt the history from the weekly files in git.
+  company the settled rows did not list. Settled means dismissed at the desk
+  or resolved by anyone but `REGISTER_BY`: the check's own "the pile is empty"
+  is nobody's ruling, and a company that comes back is filed again. No counted
+  row is resolved when the file the counts came from had none (`counted`):
+  from such a file every row reads two checks and both piles come out empty.
+  `--piles` prints them; `--recount` rebuilt the history from the weekly files
+  in git.
 - `check_the_link_check_remembers_and_files_its_piles` (seven mutants).
 
 ## Jobs posted on SLED HQ reach the board through a feed (2026-10-05)

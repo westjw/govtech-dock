@@ -575,16 +575,48 @@ def _desk_dismissed(data: pathlib.Path) -> set:
     return set(nested) | {k.split(":", 1)[1] for k in d if k.startswith("problems:")}
 
 
-def keep_register(found: dict, day: str, register=None, dismissed: set | None = None) -> list:
-    """Bring the three pile rows of the open-problems register up to this
-    check. Returns what it did, in words.
+def counted(health: dict | None) -> bool:
+    """Whether this file carries the count of checks at all: some listed link
+    has `checks`. A file written before 2026-12-24, or one a merge put back
+    without them, has none, and every row carried from it reads as two checks:
+    under PILE_CHECKS, so both piles come out empty with 50 and 124 websites
+    still down (run on the real files, 2026-12-24)."""
+    return any(isinstance(r, dict) and isinstance(r.get("checks"), int)
+               for rows in ((health or {}).get("links") or {}).values() if isinstance(rows, list)
+               for r in rows)
+
+
+# the piles that are a count of checks running: empty for want of a history
+# is not empty
+COUNTED_PILES = ("gone", "refused")
+
+
+def keep_register(found: dict, day: str, register=None, dismissed: set | None = None,
+                  history: bool = True) -> list:
+    """Bring the pile rows of the open-problems register up to this check.
+    Returns what it did, in words.
 
     A PERSON'S WORD ON A ROW STANDS. The register is "dismissed when it is
     settled, and no script re-opens it": so the row this updates is the newest
     one that is open and not dismissed at the desk. A row he resolved or
     dismissed is never touched again, and a NEW row (the prefix and the day)
-    is filed only when the pile holds a company none of the settled rows
-    listed. An empty pile resolves its open row, in this script's own name."""
+    is filed only when the pile holds a company none of the rows HE settled
+    listed. An empty pile resolves its open row, in this script's own name.
+
+    THIS SCRIPT'S OWN "THE PILE IS EMPTY" IS NOBODY'S RULING. It was counted
+    with his: a row the check resolved itself (every company on it answered,
+    or got the alias the row asks for) still "settled" its companies, so one
+    that came back weeks later - its domain now someone else's - was "in a row
+    a person already settled; nothing filed", and no person had settled
+    anything. Only a row dismissed at the desk, or resolved by anyone but
+    REGISTER_BY, settles a company. A pile that fills again is filed as a new
+    row; the one this script closed stays closed, as the record of when the
+    pile was empty.
+
+    AND NO ROW IS RESOLVED FOR WANT OF A HISTORY (`history`, counted() of the
+    file the counts were carried from): with none, the two counted piles are
+    empty whatever the websites are doing, so their rows are left as they
+    stand and say so."""
     import open_problems as op
     rows = op.load() if register is None else register
     dismissed = _desk_dismissed(DATA) if dismissed is None else dismissed
@@ -595,6 +627,10 @@ def keep_register(found: dict, day: str, register=None, dismissed: set | None = 
         live = [r for r in mine if r.get("status") == "open" and r["id"] not in dismissed]
         if live:
             row = max(live, key=lambda r: r.get("filed_on") or "")
+            if not pile and kind in COUNTED_PILES and not history:
+                said.append(f"{row['id']}: left as it stands; the last file carried no count of checks, "
+                            f"so an empty pile says nothing")
+                continue
             if not pile:
                 row.update(status="resolved", resolved_on=day, resolved_by=REGISTER_BY, count=0,
                            resolved_why=f"the pile was empty at the weekly link check of {day}")
@@ -604,10 +640,24 @@ def keep_register(found: dict, day: str, register=None, dismissed: set | None = 
                        filed_by=row["filed_by"])
             said.append(f"{row['id']}: {len(pile)}")
         elif pile:
-            settled = {i for r in mine for i in (r.get("subject_ids") or [])}
+            his = [r for r in mine if r["id"] in dismissed
+                   or (r.get("status") == "resolved" and r.get("resolved_by") != REGISTER_BY)]
+            settled = {i for r in his for i in (r.get("subject_ids") or [])}
             new_id = f"{base}-{day}"
-            if (mine and not [r for r in pile if r["id"] not in settled]) or any(r["id"] == new_id for r in rows):
+            if his and not [r for r in pile if r["id"] not in settled]:
                 said.append(f"{base}: {len(pile)}, all in a row a person already settled; nothing filed")
+                continue
+            same_day = next((r for r in rows if r["id"] == new_id), None)
+            if same_day is not None and same_day in his:
+                said.append(f"{base}: {len(pile)}; today's row is one a person settled, nothing filed")
+                continue
+            if same_day is not None:
+                # this script's own row of today, closed by an earlier run today
+                for k in ("resolved_on", "resolved_by", "resolved_why"):
+                    same_day.pop(k, None)
+                same_day.update(_register_row(kind, pile, day), id=new_id, filed_on=same_day["filed_on"],
+                                filed_by=same_day["filed_by"])
+                said.append(f"{new_id}: open again, {len(pile)}")
                 continue
             row = dict(_register_row(kind, pile, day), id=new_id, filed_on=day)
             rows.append(row)
@@ -734,7 +784,8 @@ def main(argv: list | None = None) -> int:
         found = piles(now, companies)
         show_piles(found)
         if a.write:
-            for line in keep_register(found, now.get("checked_on") or dt.date.today().isoformat()):
+            for line in keep_register(found, now.get("checked_on") or dt.date.today().isoformat(),
+                                      history=counted(now)):
                 print(f"  open problems: {line}")
         return 0
     if a.id:
@@ -788,7 +839,7 @@ def main(argv: list | None = None) -> int:
         OUT.write_text(json.dumps(health, indent=1, sort_keys=True) + "\n")
         print(f"wrote {OUT.relative_to(ROOT)}")
         # all 2,470 records, not the --id few: a pile is about the whole file
-        for line in keep_register(piles(health, companies), today):
+        for line in keep_register(piles(health, companies), today, history=counted(prev)):
             print(f"  open problems: {line}")
     return 0
 

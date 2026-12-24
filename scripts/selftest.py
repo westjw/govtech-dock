@@ -97758,6 +97758,62 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
         if len(newer) != 1 or newer[0].get("count") != 4 or by[gone_id].get("count") != 3:
             errors += fail("a company that joined the pile after he settled its row did not get a new row "
                            "(the settled one must stay as he left it)")
+    # THE CHECK'S OWN "THE PILE IS EMPTY" IS NOBODY'S RULING (blind review,
+    # 2026-12-24): a row it resolved itself still "settled" its companies, so
+    # one that came back weeks later was "in a row a person already settled"
+    name_base = L.REGISTER["names"]
+    reg2: list = []
+    L.keep_register({"names": pile_of(2)}, day(3), register=reg2, dismissed=set())
+    L.keep_register({"names": []}, day(2), register=reg2, dismissed=set())
+    first = reg2[0] if reg2 else {}
+    if first.get("status") != "resolved" or first.get("resolved_by") != L.REGISTER_BY:
+        errors += fail(f"fixture: an emptied name pile did not resolve its row in the check's own name: {first}")
+    said = L.keep_register({"names": pile_of(1)}, day(0), register=reg2, dismissed=set())
+    open_now = [r for r in reg2 if r.get("status") == "open"]
+    if len(open_now) != 1 or open_now[0].get("subject_ids") != ["zz-co-0"] \
+            or open_now[0].get("id") != f"{name_base}-{day(0)}":
+        errors += fail(f"a company that came back after the check itself had closed its pile's row was not "
+                       f"filed again ({said}): only a person's closing settles a company")
+    if first.get("status") != "resolved" or first.get("count") != 0 or len(reg2) != 2:
+        errors += fail("the row the check closed itself must stay closed, as the record of the empty pile")
+    reg3: list = []
+    L.keep_register({"names": pile_of(2)}, day(3), register=reg3, dismissed=set())
+    reg3[0].update(status="resolved", resolved_on=day(2), resolved_by="owner", resolved_why="both are theirs")
+    before = json.dumps(reg3, sort_keys=True)
+    said = L.keep_register({"names": pile_of(1)}, day(0), register=reg3, dismissed=set())
+    if json.dumps(reg3, sort_keys=True) != before or "nothing filed" not in " ".join(said):
+        errors += fail(f"a row a person resolved did not settle its companies: {said}")
+    reg4: list = []
+    for pile in (pile_of(2), [], pile_of(3)):
+        said = L.keep_register({"names": pile}, day(0), register=reg4, dismissed=set())
+    if len(reg4) != 1 or reg4[0].get("status") != "open" or reg4[0].get("count") != 3 \
+            or reg4[0].get("resolved_by") or op.problems_with(reg4[0]):
+        errors += fail(f"a pile that emptied and filled again on one day is {reg4}: its own row of that day, "
+                       f"open again, and nothing left on it that says resolved ({said})")
+    # AND NOTHING IS RESOLVED FOR WANT OF A HISTORY: carried from a file with no
+    # since/checks every row is at two checks, both counted piles are empty, and
+    # the rows for 50 and 124 websites were marked resolved (the real files)
+    bare = {"checked_on": day(1), "links": {"zz-dead": [row("https://dead.example", why="timed out")]}}
+    if L.counted(bare) or L.counted(None) or not L.counted(w3):
+        errors += fail("counted() must be True only of a file whose links carry `checks`")
+    reg5: list = []
+    L.keep_register({"gone": pile_of(2), "refused": pile_of(2, 10), "names": pile_of(1, 20)}, day(1),
+                    register=reg5, dismissed=set())
+    said = L.keep_register({"gone": [], "refused": [], "names": []}, day(0), register=reg5, dismissed=set(),
+                           history=False)
+    state5 = {r["id"].rsplit("-20", 1)[0]: (r.get("status"), r.get("count")) for r in reg5}
+    if state5.get(L.REGISTER["gone"]) != ("open", 2) or state5.get(L.REGISTER["refused"]) != ("open", 2):
+        errors += fail(f"with no history to count from, the counted piles' rows were touched: {state5} ({said})")
+    if state5.get(name_base, ("", 0))[0] != "resolved":
+        errors += fail("the name pile is not a count of checks: an empty one resolves its row with or without "
+                       "a history")
+    L.keep_register({"gone": [], "refused": [], "names": []}, day(0), register=reg5, dismissed=set())
+    if any(r.get("status") != "resolved" for r in reg5):
+        errors += fail("with a history, an empty pile must still resolve its open row")
+    src_l = (ROOT / "scripts" / "link_check.py").read_text()
+    if "history=counted(prev)" not in src_l or "history=counted(now)" not in src_l:
+        errors += fail("link_check.main no longer tells keep_register whether the counts had a history "
+                       "(counted(prev) on --write, counted(now) on --piles --write)")
     big = L._register_row("gone", [dict(r, why=w) for r, w in zip(pile_of(160), list(dict(L.SILENCES)) * 20)], day(0))
     wall = L._register_row("refused", pile_of(160), day(0))
     sus = L._register_row("names", [dict(r, why="names zz-peak") for r in pile_of(160)], day(0))
