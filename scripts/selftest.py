@@ -97461,6 +97461,21 @@ def check_the_link_check_remembers_and_files_its_piles() -> int:
     pile = L.piles({"links": {"zz-gone": [gone]}}, twins)["gone"]
     if not pile or pile[0].get("answers_at") != "https://gone.example":
         errors += fail(f"a row whose other spelling answers does not say so in the pile: {pile}")
+    # the row says what was MEASURED: nothing of a twin nobody asked (the
+    # history rebuilt on 2026-12-24 holds none, and the first row filed said
+    # "0 of them answer at the other spelling")
+    unasked = dict(pile[0]) if pile else {"id": "zz-gone", "why": "no such domain", "since": day(3)}
+    unasked.pop("answers_at", None), unasked.pop("twin_asked", None)
+    said_asked = L._register_row("gone", pile or [unasked], day(0))["says"]
+    said_unasked = L._register_row("gone", [unasked], day(0))["says"]
+    if "1 of the 1 whose other spelling" not in said_asked:
+        errors += fail(f"the pile row does not count the twins that answered among those asked: {said_asked}")
+    if "has not been asked yet" not in said_unasked or "answer there" in said_unasked:
+        errors += fail(f"the pile row speaks for a twin nobody asked: {said_unasked}")
+    dead = L.check([{"id": "zz-dead", "name": "Dead Co", "website": "https://www.dead.example"}],
+                   get=stub, workers=1)["zz-dead"][0]
+    if (dead.get("sibling") or {}).get("kind") != "unread":
+        errors += fail(f"a twin that was asked and did not answer leaves no mark on the row: {dead}")
 
     # DOES THE PAGE NAME THE COMPANY: a suspicion, off the title and h1 in hand
     if set(names) != {"zz-fine"} or names["zz-fine"].get("kind") != "never_names" \

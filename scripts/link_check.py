@@ -282,6 +282,9 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         twin = sibling_of(url) if status is None else None
         if twin:
             s3, f3, b3, _w = (tuple(get(twin)) + ("",))[:4]
+            # written either way: a pile row can only say "the other
+            # spelling does not answer" of a link whose twin was asked
+            res["sibling"] = {"url": twin, "kind": "unread"}
             if s3 == 200 and b3:
                 there = judge(twin, s3, f3, b3)
                 res["sibling"] = {"url": twin, "kind": there["kind"], "final": f3,
@@ -466,6 +469,7 @@ def piles(health: dict | None, companies: list) -> dict:
             out[st].append({"id": cid, "name": c.get("name"), "url": r["url"],
                             "since": r.get("since"), "checks": r.get("checks"),
                             "why": r.get("why") or f"HTTP {r.get('status')}",
+                            **({"twin_asked": True} if twin.get("url") else {}),
                             **({"answers_at": twin.get("url")} if twin.get("kind") in ("ok", "moved") else {})})
     named = health.get("names") if isinstance(health.get("names"), dict) else {}
     for cid, r in named.items():
@@ -513,11 +517,19 @@ def _register_row(kind: str, rows: list, day: str) -> dict:
     listing = "The list, each with its reason and date: python3 scripts/link_check.py --piles."
     if kind == "gone":
         twins = sum(1 for r in rows if r.get("answers_at"))
+        asked = sum(1 for r in rows if r.get("twin_asked"))
+        # NEVER "0 answer at the other spelling" OF LINKS NOBODY ASKED. The
+        # history rebuilt on 2026-12-24 from thirteen weekly files holds no
+        # twin answers (the twin is asked from that day on), and the first
+        # row filed said 0 of 50 answer there, which nothing had measured.
+        spelling = (f"{twins} of the {asked} whose other spelling (with or without www) was asked answer "
+                    f"there: for those only the address on file is wrong." if asked else
+                    "The other spelling of each address (with or without www) has not been asked yet; "
+                    "the next weekly check asks it.")
         subject = f"{n} published companies' websites have not answered for {PILE_CHECKS} weekly checks or more"
         says = (f"At the weekly link check of {day} the website on file for {n} published companies gave "
                 f"no answer or a 404, each for at least {PILE_CHECKS} checks running; the longest since "
-                f"{oldest}. By reason: {reasons}. {twins} of them answer at the other spelling of the "
-                f"address (with or without www), so only the address on file is wrong. {listing}")
+                f"{oldest}. By reason: {reasons}. {spelling} {listing}")
         nxt = ("Open each in a browser. Where the other spelling answers, save that address on the "
                "company. Where the company moved or was bought, save its new website or merge it at the "
                f"desk. Where nothing of theirs is left, it is yours to rule (see {OWNER_QUESTION}). A "

@@ -9,17 +9,21 @@
  "links": {
   "365labs": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.365labs.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 502,
     "title": "",
     "url": "https://www.365labs.com"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.365labs.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 502,
     "title": "",
     "url": "https://www.365labs.com/careers"
@@ -27,9 +31,11 @@
   ],
   "abilis-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://abilis-solutions.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Leaders in Purpose-built Offender Management Solutions - Abilis",
     "url": "https://www.abilis.ca"
@@ -37,9 +43,11 @@
   ],
   "accurate-controls": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.accuratecontrols.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.accuratecontrols.com"
@@ -47,9 +55,11 @@
   ],
   "acentra-health": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://careers.acentra.com/us/jobs/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://careers.acentra.com/us/jobs/careers",
@@ -58,9 +68,11 @@
   ],
   "aclara-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.hubbell.com/aclara/en",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Homepage | Aclara",
     "url": "https://www.aclara.com"
@@ -68,9 +80,11 @@
   ],
   "action1": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.action1.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.action1.com/"
@@ -78,9 +92,11 @@
   ],
   "actuate-ai": [
    {
+    "checks": 10,
     "field": "board",
     "final": "https://actuate.ai/careers",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 410,
     "title": "",
     "url": "https://actuate.ai/careers"
@@ -88,9 +104,11 @@
   ],
   "acuity-brands": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.acuitybrands.com",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.acuitybrands.com"
@@ -98,17 +116,21 @@
   ],
   "adb-safegate": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://adbsafegate.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://adbsafegate.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://adbsafegate.com/about/career",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://adbsafegate.com/about/career"
@@ -116,9 +138,11 @@
   ],
   "adf-solutions": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.adfsolutions.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.adfsolutions.com"
@@ -126,9 +150,11 @@
   ],
   "adp": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://jobs.adp.com/en/?rb=ADP_COM",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://jobs.adp.com/en/?rb=ADP_COM"
@@ -136,17 +162,21 @@
   ],
   "affordablehousing-com": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.affordablehousing.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.affordablehousing.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.affordablehousing.com/join-us/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.affordablehousing.com/join-us/"
@@ -154,9 +184,11 @@
   ],
   "ai-rgus": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://airgus.com/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://airgus.com/",
@@ -165,9 +197,11 @@
   ],
   "airdna": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.airdna.co",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.airdna.co"
@@ -175,9 +209,11 @@
   ],
   "airit": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.airit.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.airit.com"
@@ -185,6 +221,7 @@
   ],
   "airline-data-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.airlinedata.com/",
     "kind": "unread",
@@ -193,6 +230,7 @@
      "kind": "ok",
      "title": "Airline Data Inc. | Home of The Hub"
     },
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.airlinedata.com/",
@@ -201,17 +239,21 @@
   ],
   "airnav-systems": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.airnavradar.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.airnavradar.com/"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://www.airnavradar.com/careers",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.airnavradar.com/careers"
@@ -219,9 +261,11 @@
   ],
   "airwai-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.airwai.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.airwai.com"
@@ -229,9 +273,11 @@
   ],
   "aladtec": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://tcpsoftware.com/products/aladtec/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "24/7 Public Safety Employee Scheduling Software | Aladtec",
     "url": "https://www.aladtec.com"
@@ -239,9 +285,11 @@
   ],
   "alchera-x": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://alcherax.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://alcherax.com",
@@ -250,9 +298,11 @@
   ],
   "alertsense": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.alertsense.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.alertsense.com",
@@ -261,9 +311,11 @@
   ],
   "almaviva": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.almavivagroup.com/it",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Almaviva - Home page",
     "url": "https://www.almaviva.it"
@@ -271,9 +323,11 @@
   ],
   "am": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.amdigital.co.uk",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.amdigital.co.uk"
@@ -281,9 +335,11 @@
   ],
   "am-quartex": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.amdigital.co.uk/am-quartex",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.amdigital.co.uk/am-quartex"
@@ -291,17 +347,21 @@
   ],
   "american-legal-publishing": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.icccodesolutions.org/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "ICC Code Solutions | Forward-thinking municipal innovation",
     "url": "https://www.amlegal.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.icccodesolutions.org/about-icc-code-solutions/#careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "About ICC Code Solutions",
     "url": "https://www.amlegal.com/careers"
@@ -309,9 +369,11 @@
   ],
   "amplifund": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://eunasolutions.com/solutions/grants/?utm_source=redirect&utm_medium=referral&utm_content=amplifund",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Grants Management Software for Public Sector | Euna Solutions",
     "url": "https://amplifund.com"
@@ -319,6 +381,7 @@
   ],
   "apex-officer": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.apexofficer.com",
     "kind": "unread",
@@ -327,6 +390,7 @@
      "kind": "ok",
      "title": ""
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.apexofficer.com",
@@ -335,9 +399,11 @@
   ],
   "apollo-video-technology": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.apollovideo.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.apollovideo.com",
@@ -346,9 +412,11 @@
   ],
   "apx-data": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.apxdata.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 500,
     "title": "",
     "url": "https://www.apxdata.com"
@@ -356,9 +424,11 @@
   ],
   "aquarius-spectrum": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://aqs-systems.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Leak Detection Systems Home | Aquarius Spectrum",
     "url": "https://www.aquarius-spectrum.com"
@@ -366,17 +436,21 @@
   ],
   "armis": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.armis.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.armis.com/"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://www.armis.com/armis-careers",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.armis.com/armis-careers"
@@ -384,9 +458,11 @@
   ],
   "aspentech-osi": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.aspentech.com/en/products/digital-grid-management",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 500,
     "title": "",
     "url": "https://www.aspentech.com/en/products/digital-grid-management"
@@ -394,9 +470,11 @@
   ],
   "astrophysics-inc": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://astrophysicsinc.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://astrophysicsinc.com",
@@ -405,9 +483,11 @@
   ],
   "atlantic-management-center-inc": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.amciweb.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Home | AMCI",
     "url": "https://www.syntropisolutions.com"
@@ -415,9 +495,11 @@
   ],
   "atomai-solutions": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://atom-ai.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://atom-ai.com"
@@ -425,9 +507,11 @@
   ],
   "atozdatabases": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.atozdatabases.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.atozdatabases.com"
@@ -435,9 +519,11 @@
   ],
   "aurelian": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.aurelian.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "The AI Platform for ECCs and PSAPs | Aurelian",
     "url": "https://www.aurelian.io"
@@ -445,9 +531,11 @@
   ],
   "autoagent": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://autoagent.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://autoagent.com"
@@ -455,9 +543,11 @@
   ],
   "automotus": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.automotus.ai/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Automated Curb Management | Smart Loading Zones | Automated Enforcement",
     "url": "https://www.automotus.co"
@@ -465,9 +555,11 @@
   ],
   "avenu-insights-analytics": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://neumo.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Cloud-Based Government Software Platform | Neumo",
     "url": "https://www.avenuinsights.com"
@@ -475,9 +567,11 @@
   ],
   "avue-technologies": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.avuetech.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": null,
     "title": "",
     "url": "https://www.avuetech.com",
@@ -486,6 +580,7 @@
   ],
   "axiom-cemetery-management-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://axiom-cms.com",
     "kind": "unread",
@@ -494,6 +589,7 @@
      "kind": "moved",
      "title": "Management and Finance Solutions for Nonprofits Today - JMT Consulting"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://axiom-cms.com",
@@ -502,9 +598,11 @@
   ],
   "badger-meter": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.badgermeter.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.badgermeter.com"
@@ -512,9 +610,11 @@
   ],
   "barkpass": [
    {
+    "checks": 10,
     "field": "posts_at",
     "final": "https://www.linkedin.com/company/barkpass/jobs/",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 999,
     "title": "",
     "url": "https://www.linkedin.com/company/barkpass/jobs/"
@@ -522,17 +622,21 @@
   ],
   "bchex": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://bchex.com/",
     "kind": "moved",
+    "since": "2026-11-11",
     "status": 200,
     "title": "Background Check Software & Systems | Bchex",
     "url": "https://www.bib.com"
    },
    {
+    "checks": 7,
     "field": "board",
     "final": "https://bchex.com/careers",
     "kind": "moved",
+    "since": "2026-11-11",
     "status": 200,
     "title": "Careers at Bchex: Build Safer Communities",
     "url": "https://www.bib.com/careers"
@@ -540,9 +644,11 @@
   ],
   "beacon-bid": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://beaconbid.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://beaconbid.com"
@@ -550,9 +656,11 @@
   ],
   "bis-digital": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://bisdigital.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://bisdigital.com",
@@ -561,9 +669,11 @@
   ],
   "blip-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://blipsystems.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://blipsystems.com",
@@ -572,17 +682,21 @@
   ],
   "blitz": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://blitzpermits.ai/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://blitzpermits.ai/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://blitzpermits.ai/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://blitzpermits.ai/careers"
@@ -590,9 +704,11 @@
   ],
   "blue-bird-corporation": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.blue-bird.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.blue-bird.com",
@@ -601,9 +717,11 @@
   ],
   "bonfire-interactive": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://eunasolutions.com/solutions/procurement/?utm_source=redirect&utm_medium=referral&utm_content=bonfire",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Government & Public Sector Procurement Software | Euna",
     "url": "https://gobonfire.com"
@@ -611,9 +729,11 @@
   ],
   "brainfreeze": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://airia.com/",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "Airia | AI Security & Governance Platform",
     "url": "https://brainfreeze.ai"
@@ -621,9 +741,11 @@
   ],
   "breadcrumbs": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.breadcrumbs.app",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.breadcrumbs.app"
@@ -631,17 +753,21 @@
   ],
   "briefcam": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.milestonesys.com/products/briefcam",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "BriefCam video analytics software | Milestone Systems | Milestone Systems",
     "url": "https://www.briefcam.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.milestonesys.com/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers at Milestone | Grow with a Global Tech Leader | Milestone Systems",
     "url": "https://www.briefcam.com/careers"
@@ -649,9 +775,11 @@
   ],
   "brightly": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.assetmanagement.siemens.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Asset Management Software | Siemens",
     "url": "https://www.brightlysoftware.com"
@@ -659,9 +787,11 @@
   ],
   "buddi": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.buddi.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Buddi",
     "url": "https://www.buddi.co.uk"
@@ -669,9 +799,11 @@
   ],
   "buffalo-computer-graphics": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.buffalocomputergraphics.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Buffalo Computer Graphics | Buffalo Computer Graphics",
     "url": "https://www.bcgeng.com"
@@ -679,9 +811,11 @@
   ],
   "bulk-handling-systems": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.bulkhandlingsystems.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.bulkhandlingsystems.com",
@@ -690,17 +824,21 @@
   ],
   "bullard": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.bullard.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.bullard.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.bullard.com/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.bullard.com/careers/"
@@ -708,9 +846,11 @@
   ],
   "calamp": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://www.calamp.com",
     "kind": "unread",
+    "since": "2026-11-11",
     "status": 403,
     "title": "",
     "url": "https://www.calamp.com"
@@ -718,9 +858,11 @@
   ],
   "caliber-public-safety": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://caliberpublicsafety.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://caliberpublicsafety.com",
@@ -729,17 +871,21 @@
   ],
   "canva": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.canva.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.canva.com/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.lifeatcanva.com/en/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.lifeatcanva.com/en/"
@@ -747,9 +893,11 @@
   ],
   "carasolva": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.carasolva.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.carasolva.com",
@@ -758,9 +906,11 @@
   ],
   "carbyne": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.axon.com/careers?utm_source=carbyne&utm_medium=page",
     "kind": "moved",
+    "since": "2026-12-23",
     "status": 200,
     "title": "Join Axon: Career Opportunities - Axon.com",
     "url": "https://www.carbyne.com/careers"
@@ -768,9 +918,11 @@
   ],
   "cartegraph": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://opengov.com/products/asset-management/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Asset Management Software for Government & Public Works | OpenGov",
     "url": "https://www.cartegraph.com"
@@ -778,9 +930,11 @@
   ],
   "caseguard": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://caseguard.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://caseguard.com"
@@ -788,9 +942,11 @@
   ],
   "castus": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://castus.tv",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://castus.tv",
@@ -799,9 +955,11 @@
   ],
   "causeway-one-network": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://one.network/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://one.network/careers"
@@ -809,9 +967,11 @@
   ],
   "cemsites": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://cemsites.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://cemsites.com"
@@ -819,9 +979,11 @@
   ],
   "chronicle": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.chronicle.rip",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.chronicle.rip"
@@ -829,9 +991,11 @@
   ],
   "citibot": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://citibot.io",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://citibot.io"
@@ -839,6 +1003,7 @@
   ],
   "citybase": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://thecitybase.com",
     "kind": "unread",
@@ -847,6 +1012,7 @@
      "kind": "moved",
      "title": "Government Payment Processing Software | Euna Payments"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://thecitybase.com",
@@ -855,9 +1021,11 @@
   ],
   "cityreporter": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.cityreportersoftware.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.cityreportersoftware.com/careers"
@@ -865,9 +1033,11 @@
   ],
   "cityworks": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.trimble.com/en/products/trimble-unity-maintain",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Enterprise Asset Management Software | Trimble Unity Maintain",
     "url": "https://www.cityworks.com"
@@ -875,9 +1045,11 @@
   ],
   "civicplus": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.civicplus.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.civicplus.com"
@@ -885,9 +1057,11 @@
   ],
   "clarity-solutions-group": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://claritysolutionsgroup.net",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://claritysolutionsgroup.net",
@@ -896,9 +1070,11 @@
   ],
   "cleanrobotics": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://cleanrobotics.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://cleanrobotics.com",
@@ -907,9 +1083,11 @@
   ],
   "cleargov": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.cleargov.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.cleargov.com",
@@ -918,17 +1096,21 @@
   ],
   "clever-devices": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.hitachimms.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Hitachi Mobility Multimodal Solutions \u2013 Intelligent Transportation Systems, ITS, Transit Technology Solutions",
     "url": "https://www.cleverdevices.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.hitachimms.com/careers/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers \u2013 Hitachi Mobility Multimodal Solutions",
     "url": "https://www.cleverdevices.com/careers"
@@ -936,9 +1118,11 @@
   ],
   "coderight-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.capitalpathpro.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.capitalpathpro.com"
@@ -946,9 +1130,11 @@
   ],
   "cody-systems": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.codysystems.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.codysystems.com/careers"
@@ -956,17 +1142,21 @@
   ],
   "collins-aerospace-an-rtx-business": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.collinsaerospace.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.collinsaerospace.com/"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://www.collinsaerospace.com/collinsaerospace/careers/engineering",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.collinsaerospace.com/collinsaerospace/careers/engineering"
@@ -974,9 +1164,11 @@
   ],
   "combined-public-communications": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.cpcjail.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.cpcjail.com/careers"
@@ -984,9 +1176,11 @@
   ],
   "compass-iot": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.compassiot.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Compass IoT: Connected Vehicle Data for Any Road, Any Time",
     "url": "https://compassiot.com.au"
@@ -994,9 +1188,11 @@
   ],
   "complus-data-innovations": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.complusdata.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.complusdata.com",
@@ -1005,9 +1201,11 @@
   ],
   "computer-information-systems-inc": [
    {
+    "checks": 9,
     "field": "board",
     "final": "https://www.cis.com/careers/",
     "kind": "unread",
+    "since": "2026-10-28",
     "status": 404,
     "title": "",
     "url": "https://www.cis.com/careers/"
@@ -1015,9 +1213,11 @@
   ],
   "comsof": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.iqgeo.com/products/comsof-fiber",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Automated fiber network planning and design software | IQGeo",
     "url": "https://www.comsof.com"
@@ -1025,9 +1225,11 @@
   ],
   "concourse-tech": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://concoursetech.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 429,
     "title": "",
     "url": "https://concoursetech.com"
@@ -1035,9 +1237,11 @@
   ],
   "connx": [
    {
+    "checks": 3,
     "field": "board",
     "final": "https://connxai.com/careers",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 404,
     "title": "",
     "url": "https://connxai.com/careers"
@@ -1045,9 +1249,11 @@
   ],
   "consat": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.consat.com/career",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://www.consat.com/career"
@@ -1055,9 +1261,11 @@
   ],
   "contentactive": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://contentactive.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://contentactive.com/careers"
@@ -1065,17 +1273,21 @@
   ],
   "coprocure": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://coprocure.us",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://coprocure.us"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.withpavilion.com/about/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://www.withpavilion.com/about/careers"
@@ -1083,9 +1295,11 @@
   ],
   "cops-training-portal": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://copstrainingportal.org",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://copstrainingportal.org"
@@ -1093,17 +1307,21 @@
   ],
   "costquest-associates": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.costquest.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.costquest.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.costquest.com/about-us/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.costquest.com/about-us/careers"
@@ -1111,9 +1329,11 @@
   ],
   "cotiviti": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.structurehealth.com/",
     "kind": "moved",
+    "since": "2026-12-09",
     "status": 200,
     "title": "Structure Health I The Healthcare Infrastructure Company",
     "url": "https://www.cotiviti.com/"
@@ -1121,9 +1341,11 @@
   ],
   "courbanize": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.courbanize.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.courbanize.com",
@@ -1132,9 +1354,11 @@
   ],
   "csg-forte": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.forte.net/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Payment Processing Solutions for Every Business | CSG Forte",
     "url": "https://csgforte.com"
@@ -1142,6 +1366,7 @@
   ],
   "cts-software": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.ctsoftware.com",
     "kind": "unread",
@@ -1150,6 +1375,7 @@
      "kind": "ok",
      "title": "Web Page Under Construction"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.ctsoftware.com",
@@ -1158,9 +1384,11 @@
   ],
   "current-lighting-solutions": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.currentlighting.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.currentlighting.com"
@@ -1168,9 +1396,11 @@
   ],
   "cyracom-international": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.cyracom.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.cyracom.com",
@@ -1179,9 +1409,11 @@
   ],
   "daifuku-airport-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.daifuku.com/airport/",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.daifuku.com/airport/"
@@ -1189,9 +1421,11 @@
   ],
   "datacampus": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.datacampus.com/",
     "kind": "moved",
+    "since": "2026-12-09",
     "status": 200,
     "title": "DataCampus - The Data Platform for Higher Education",
     "url": "https://hidatacampus.com"
@@ -1199,9 +1433,11 @@
   ],
   "datawing": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.lifeevents.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.lifeevents.com",
@@ -1210,17 +1446,21 @@
   ],
   "daxko": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.daxko.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 429,
     "title": "",
     "url": "https://www.daxko.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.daxko.com/company/job-listings",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 429,
     "title": "",
     "url": "https://www.daxko.com/company/job-listings"
@@ -1228,9 +1468,11 @@
   ],
   "daysmart-recreation": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.dashplatform.com",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Recreation Facility Management Software - Dash",
     "url": "https://www.daysmart.com/recreation"
@@ -1238,9 +1480,11 @@
   ],
   "demosphere-international": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.ottosport.ai/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers - OTTO SPORT AI",
     "url": "https://www.demosphere.com/careers"
@@ -1248,9 +1492,11 @@
   ],
   "deventit": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.atlantiscollectiebeheer.nl/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Collectiebeheer voor archieven, musea en erfgoed | Atlantis",
     "url": "https://www.deventit.nl"
@@ -1258,9 +1504,11 @@
   ],
   "diehl-metering": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.diehl.com/metering/",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.diehl.com/metering/"
@@ -1268,9 +1516,11 @@
   ],
   "digital-ally": [
    {
+    "checks": 11,
     "field": "website",
     "final": "https://www.digitalally.com/",
     "kind": "moved",
+    "since": "2026-10-14",
     "status": 200,
     "title": "Digital Ally | Body Cameras, In-Car & Fleet Video Solutions",
     "url": "https://www.digitalallyinc.com"
@@ -1278,17 +1528,21 @@
   ],
   "digitech": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.digitechcomputer.com",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.digitechcomputer.com"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://digitechcomputer.com/who-we-are/careers/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://digitechcomputer.com/who-we-are/careers/"
@@ -1296,9 +1550,11 @@
   ],
   "disaster-tech": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://pratus.disastertech.com/careers-hiring",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://pratus.disastertech.com/careers-hiring"
@@ -1306,17 +1562,21 @@
   ],
   "dossier-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.amcsgroup.com/solutions/fleet-maintenance/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Fleet Maintenance Software | Fleet Management | AMCS",
     "url": "https://www.dossiersystemsinc.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.amcsgroup.com/careers/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers at AMCS | Explore our opportunities",
     "url": "https://www.dossiersystemsinc.com/careers"
@@ -1324,9 +1584,11 @@
   ],
   "dun-bradstreet-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.dnb.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.dnb.com/"
@@ -1334,9 +1596,11 @@
   ],
   "durham-school-services": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.durhamschoolservices.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.durhamschoolservices.com/careers",
@@ -1345,9 +1609,11 @@
   ],
   "dynamic-infrastructure": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://diglobal.tech",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://diglobal.tech",
@@ -1356,9 +1622,11 @@
   ],
   "dzs": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://zhone.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Powering the Future of Connectivity - Zhone",
     "url": "https://www.dzsi.com"
@@ -1366,17 +1634,21 @@
   ],
   "e-j-ward": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.wardfuel.com/",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Ward | Fuel Management Systems for Fleets",
     "url": "https://www.ejward.com"
    },
    {
+    "checks": 10,
     "field": "board",
     "final": "https://www.ejward.com/assets/careers.png",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 404,
     "title": "",
     "url": "https://www.ejward.com/assets/careers.png"
@@ -1384,9 +1656,11 @@
   ],
   "eagle-eye-networks": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://careers.brivo.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Jobs at Brivo | Brivo Careers",
     "url": "https://een.com/careers"
@@ -1394,9 +1668,11 @@
   ],
   "easymile": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.welcometothejungle.com/en/companies-v1/easymile/jobs",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.welcometothejungle.com/en/companies-v1/easymile/jobs"
@@ -1404,9 +1680,11 @@
   ],
   "easyvote-solutions": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.easyvotesolutions.com/about/career-opportunities",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://www.easyvotesolutions.com/about/career-opportunities"
@@ -1414,9 +1692,11 @@
   ],
   "ebid-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://ebidsystems.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://ebidsystems.com",
@@ -1425,17 +1705,21 @@
   ],
   "eccovia": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://caseworthy.com/?utm_source=eccovia",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "CaseWorthy | Case Management Software for Human Services",
     "url": "https://eccovia.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://caseworthy.com/about-caseworthy/#careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "About CaseWorthy | CaseWorthy",
     "url": "https://eccovia.com/careers"
@@ -1443,9 +1727,11 @@
   ],
   "ecivis": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://eunasolutions.com/solutions/grants/?utm_source=redirect&utm_medium=referral&utm_content=ecivis",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Grants Management Software for Public Sector | Euna Solutions",
     "url": "https://ecivis.com"
@@ -1453,9 +1739,11 @@
   ],
   "edovo": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.edovo.org/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Edovo - Learning platform for every incarcerated American",
     "url": "https://www.edovo.com"
@@ -1463,17 +1751,21 @@
   ],
   "electrical-grid-monitoring": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://egm.net",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://egm.net"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://egm.net/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://egm.net/careers/"
@@ -1481,17 +1773,21 @@
   ],
   "electro-scan": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.electroscan.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.electroscan.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.electroscan.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.electroscan.com/careers"
@@ -1499,9 +1795,11 @@
   ],
   "em1": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://em1.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://em1.com/"
@@ -1509,9 +1807,11 @@
   ],
   "emergency-reporting": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.eso.com/careers/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers - ESO",
     "url": "https://www.emergencyreporting.com/careers"
@@ -1519,9 +1819,11 @@
   ],
   "energycap": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.energycap.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.energycap.com"
@@ -1529,9 +1831,11 @@
   ],
   "enhanced-voting": [
    {
+    "checks": 9,
     "field": "board",
     "final": "https://enhancedvoting.com/careers",
     "kind": "unread",
+    "since": "2026-10-28",
     "status": 404,
     "title": "",
     "url": "https://enhancedvoting.com/careers"
@@ -1539,6 +1843,7 @@
   ],
   "escape-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.escapetech.com",
     "kind": "unread",
@@ -1547,6 +1852,7 @@
      "kind": "moved",
      "title": "Escape Technology, now part of Frontline Education"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.escapetech.com",
@@ -1555,9 +1861,11 @@
   ],
   "etix": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.etix.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 202,
     "title": "",
     "url": "https://www.etix.com"
@@ -1565,9 +1873,11 @@
   ],
   "everdriven": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://everdriven.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://everdriven.com"
@@ -1575,17 +1885,21 @@
   ],
   "evluma": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.evluma.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.evluma.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://evluma.com/about/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://evluma.com/about/careers"
@@ -1593,17 +1907,21 @@
   ],
   "evolv-technology": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.evolvtechnology.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.evolvtechnology.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.evolvtechnology.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.evolvtechnology.com/careers"
@@ -1611,9 +1929,11 @@
   ],
   "exodigo": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.exodigo.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 429,
     "title": "",
     "url": "https://www.exodigo.com"
@@ -1621,9 +1941,11 @@
   ],
   "experian": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.experian.com/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.experian.com/careers/"
@@ -1631,6 +1953,7 @@
   ],
   "faster": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://fasterasset.com",
     "kind": "unread",
@@ -1639,15 +1962,18 @@
      "kind": "ok",
      "title": "Fleet Management Software Solutions | FASTER"
     },
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://fasterasset.com",
     "why": "timed out"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://fasterasset.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://fasterasset.com/careers"
@@ -1655,9 +1981,11 @@
   ],
   "federated-wireless": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://federatedwireless.ai",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "Federated Wireless | Shared Spectrum AI, CBRS SAS, 6 GHz AFC",
     "url": "https://www.federatedwireless.com"
@@ -1665,9 +1993,11 @@
   ],
   "finalsite": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.finalsite.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.finalsite.com"
@@ -1675,9 +2005,11 @@
   ],
   "findhelp": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.findhelp.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.findhelp.com"
@@ -1685,9 +2017,11 @@
   ],
   "firstwatch": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.firstwatch.net",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.firstwatch.net"
@@ -1695,9 +2029,11 @@
   ],
   "fmx": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.gofmx.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.gofmx.com"
@@ -1705,9 +2041,11 @@
   ],
   "fonroche-lighting-america": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.fonrochesolarlighting.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.fonrochesolarlighting.com"
@@ -1715,9 +2053,11 @@
   ],
   "for-the-record": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.fortherecord.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.fortherecord.com/careers",
@@ -1726,9 +2066,11 @@
   ],
   "frogparking": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://frogparking.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://frogparking.com"
@@ -1736,9 +2078,11 @@
   ],
   "frontline-education": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://careers.frontlineeducation.com/search/sales/jobs",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://careers.frontlineeducation.com/search/sales/jobs"
@@ -1746,9 +2090,11 @@
   ],
   "galaxy-digital": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://www.betterimpact.com/",
     "kind": "moved",
+    "since": "2026-12-16",
     "status": 200,
     "title": "Volunteer Management Software | Better Impact",
     "url": "https://www.galaxydigital.com"
@@ -1756,9 +2102,11 @@
   ],
   "garage": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.shopgarage.com",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Garage \u2013 Buy and sell specialized vehicles and equipment",
     "url": "https://www.withgarage.com"
@@ -1766,17 +2114,21 @@
   ],
   "gatekeeper-security": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.rapiscan-ase.com/?utm_source=gatekeepersecurity.com&utm_medium=redirect",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Homepage | Rapiscan AS&E",
     "url": "https://gatekeepersecurity.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.rapiscan-ase.com/company/careers?utm_source=gatekeepersecurity.com&utm_medium=redirect",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Join our team | Rapiscan AS&E",
     "url": "https://gatekeepersecurity.com/careers/"
@@ -1784,9 +2136,11 @@
   ],
   "gcr": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://gocivix.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Civix | Transforming the Public Sector",
     "url": "https://www.gcrincorporated.com"
@@ -1794,9 +2148,11 @@
   ],
   "general-code": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.icccodesolutions.org/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "ICC Code Solutions | Forward-thinking municipal innovation",
     "url": "https://www.generalcode.com"
@@ -1804,9 +2160,11 @@
   ],
   "getac-video-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.getac.com/us/video-solutions",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.getac.com/us/video-solutions"
@@ -1814,17 +2172,21 @@
   ],
   "getinsured": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.vimo.com/",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Vimo | Technology solutions built for government & designed for people",
     "url": "https://www.getinsured.com"
    },
    {
+    "checks": 10,
     "field": "board",
     "final": "https://www.vimo.com/about/careers",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Vimo | Technology solutions built for government & designed for people",
     "url": "https://company.getinsured.com/about/working-at-get-insured"
@@ -1832,9 +2194,11 @@
   ],
   "givepulse": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.givepulse.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 405,
     "title": "",
     "url": "https://www.givepulse.com"
@@ -1842,9 +2206,11 @@
   ],
   "global-traffic-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://miovision.com/opticom/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Traffic Signal Preemption & Priority | Opticom by Miovision",
     "url": "https://www.gtt.com"
@@ -1852,9 +2218,11 @@
   ],
   "gordian": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://careers.fortive.com/gordian/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers at Gordian",
     "url": "https://www.gordian.com/careers"
@@ -1862,9 +2230,11 @@
   ],
   "gotsport": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://home.gotsport.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://home.gotsport.com",
@@ -1873,9 +2243,11 @@
   ],
   "govdeals": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.govdeals.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.govdeals.com"
@@ -1883,9 +2255,11 @@
   ],
   "government-window": [
    {
+    "checks": 3,
     "field": "board",
     "final": "https://www.governmentwindow.com/careers.html",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 403,
     "title": "",
     "url": "https://www.governmentwindow.com/careers.html"
@@ -1893,17 +2267,21 @@
   ],
   "govos": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://neumo.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Cloud-Based Government Software Platform | Neumo",
     "url": "https://govos.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://neumo.com/careers/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Join Our Mission-Driven Team | Neumo",
     "url": "https://govos.com/about/careers"
@@ -1911,17 +2289,21 @@
   ],
   "greencourt-legal-technologies-inc": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://greencourt.com",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": 403,
     "title": "",
     "url": "https://greencourt.com"
    },
    {
+    "checks": 2,
     "field": "board",
     "final": "https://greencourt.com/join-our-team/",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": 403,
     "title": "",
     "url": "https://greencourt.com/join-our-team/"
@@ -1929,18 +2311,22 @@
   ],
   "greenq": [
    {
+    "checks": 9,
     "field": "website",
     "final": "https://greenq.co.il",
     "kind": "unread",
+    "since": "2026-10-28",
     "status": null,
     "title": "",
     "url": "https://greenq.co.il",
     "why": "connection refused"
    },
    {
+    "checks": 9,
     "field": "board",
     "final": "https://greenq.co.il/join-us/",
     "kind": "unread",
+    "since": "2026-10-28",
     "status": null,
     "title": "",
     "url": "https://greenq.co.il/join-us/",
@@ -1949,17 +2335,21 @@
   ],
   "greenspace-health": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://greenspacehealth.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://greenspacehealth.com"
    },
    {
+    "checks": 10,
     "field": "board",
     "final": "https://greenspacehealth.com/en-us/company/careers/",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://greenspacehealth.com/en-us/company/careers/"
@@ -1967,9 +2357,11 @@
   ],
   "griffeye": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.magnetforensics.com/products/magnet-griffeye/",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Magnet Griffeye: Digital Media Analysis | Magnet Forensics",
     "url": "https://www.griffeye.com"
@@ -1977,9 +2369,11 @@
   ],
   "guardian-alliance-technologies": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.guardianalliancetechnologies.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.guardianalliancetechnologies.com"
@@ -1987,9 +2381,11 @@
   ],
   "gutermann": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.gutermann-water.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.gutermann-water.com",
@@ -1998,18 +2394,22 @@
   ],
   "hanover-displays": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.hanoverdisplays.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.hanoverdisplays.com",
     "why": "connection dropped"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.hanoverdisplays.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.hanoverdisplays.com/careers",
@@ -2018,9 +2418,11 @@
   ],
   "hansen-technologies": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.hansencx.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://www.hansencx.com"
@@ -2028,9 +2430,11 @@
   ],
   "harmari": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://harmari.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://harmari.com",
@@ -2039,9 +2443,11 @@
   ],
   "harris-local-government": [
    {
+    "checks": 5,
     "field": "board",
     "final": "https://harrislocalgov.com/careers",
     "kind": "unread",
+    "since": "2026-11-25",
     "status": 404,
     "title": "",
     "url": "https://harrislocalgov.com/careers"
@@ -2049,9 +2455,11 @@
   ],
   "harris-school-solutions": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.harrisschoolsolutions.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.harrisschoolsolutions.com"
@@ -2059,9 +2467,11 @@
   ],
   "hdl-companies": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.hdlcompanies.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": null,
     "title": "",
     "url": "https://www.hdlcompanies.com",
@@ -2070,9 +2480,11 @@
   ],
   "hds-companies": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.hdsoftware.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.hdsoftware.com/"
@@ -2080,9 +2492,11 @@
   ],
   "healthy-together": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.healthytogether.co:443/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Healthy Together",
     "url": "https://healthytogether.io"
@@ -2090,9 +2504,11 @@
   ],
   "heartland-school-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.heartlandschoolsolutions.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.heartlandschoolsolutions.com"
@@ -2100,9 +2516,11 @@
   ],
   "hera-property-registry": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://herapropertyregistry.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://herapropertyregistry.com"
@@ -2110,9 +2528,11 @@
   ],
   "hexagon": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://hexagon.com/products/product-groups/public-safety-solutions",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://hexagon.com/products/product-groups/public-safety-solutions"
@@ -2120,9 +2540,11 @@
   ],
   "hid-global": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://hidglobal.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://hidglobal.com"
@@ -2130,9 +2552,11 @@
   ],
   "holmatro": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.holmatro.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.holmatro.com"
@@ -2140,9 +2564,11 @@
   ],
   "holon": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://holon-mobility.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://holon-mobility.com",
@@ -2151,9 +2577,11 @@
   ],
   "homewav": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.homewav.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.homewav.com"
@@ -2161,17 +2589,21 @@
   ],
   "hotb-software-solutions": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://hotbsoftware.com/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://hotbsoftware.com/"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://hotbsoftware.com/career/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://hotbsoftware.com/career/"
@@ -2179,9 +2611,11 @@
   ],
   "hunter-industries": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.hunterirrigation.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.hunterirrigation.com"
@@ -2189,9 +2623,11 @@
   ],
   "id-me": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.id.me",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.id.me"
@@ -2199,9 +2635,11 @@
   ],
   "ident-a-kid": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.centegix.com/visitu-visitor-management",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Visitor Management System | CENTEGIX",
     "url": "https://identakid.com"
@@ -2209,9 +2647,11 @@
   ],
   "ier": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.ier.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.ier.com",
@@ -2220,9 +2660,11 @@
   ],
   "ifs": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.ifs.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 429,
     "title": "",
     "url": "https://www.ifs.com"
@@ -2230,9 +2672,11 @@
   ],
   "imagesoft": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.i3verticals.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Software Solutions at i3 Verticals",
     "url": "https://imagesoftinc.com"
@@ -2240,9 +2684,11 @@
   ],
   "impero-software": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.ativion.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Home - Ativion",
     "url": "https://imperosoftware.com"
@@ -2250,17 +2696,21 @@
   ],
   "in-situ": [
    {
+    "checks": 11,
     "field": "website",
     "final": "https://in-situ.com",
     "kind": "unread",
+    "since": "2026-10-14",
     "status": 403,
     "title": "",
     "url": "https://in-situ.com"
    },
    {
+    "checks": 11,
     "field": "board",
     "final": "https://in-situ.com/careers",
     "kind": "unread",
+    "since": "2026-10-14",
     "status": 403,
     "title": "",
     "url": "https://in-situ.com/careers"
@@ -2268,9 +2718,11 @@
   ],
   "incident-iq": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.incidentiq.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.incidentiq.com"
@@ -2278,9 +2730,11 @@
   ],
   "incident-response-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.omnigo.com/solution/command-and-planning",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Command and Planning Solution | Omnigo",
     "url": "https://www.irtsoftware.com"
@@ -2288,9 +2742,11 @@
   ],
   "infrahub": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.infrahub.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "AI for Public Works | InfraHub",
     "url": "https://www.infrahub.ai"
@@ -2298,9 +2754,11 @@
   ],
   "init": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.initse.com/enus/career",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.initse.com/enus/career"
@@ -2308,9 +2766,11 @@
   ],
   "ink-innovation": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://ink.aero",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://ink.aero",
@@ -2319,9 +2779,11 @@
   ],
   "innovaccer": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://innovaccer.ai:443/",
     "kind": "moved",
+    "since": "2026-12-23",
     "status": 200,
     "title": "The Agentic Cloud for Healthcare",
     "url": "https://innovaccer.com/"
@@ -2329,9 +2791,11 @@
   ],
   "innovyze": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.autodesk.com/products/innovyze",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.autodesk.com/products/innovyze"
@@ -2339,9 +2803,11 @@
   ],
   "invita-healthcare-technologies": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.invitahealth.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.invitahealth.com",
@@ -2350,9 +2816,11 @@
   ],
   "invoicecloud": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://invoicecloud.net/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "InvoiceCloud | Digital Billing & Payment Platform for Businesses",
     "url": "https://www.invoicecloud.com"
@@ -2360,9 +2828,11 @@
   ],
   "ionwave-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://eunasolutions.com/solutions/procurement/?utm_source=redirect&utm_medium=referral&utm_content=ionwave",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Government & Public Sector Procurement Software | Euna",
     "url": "https://ionwave.net"
@@ -2370,9 +2840,11 @@
   ],
   "ips-group": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.ipsgroup.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://www.ipsgroup.com"
@@ -2380,9 +2852,11 @@
   ],
   "ipvideo": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.pelco.com",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "CCTV Solutions, Security Cameras, Sensors & Devices | Pelco",
     "url": "https://ipvideocorp.com"
@@ -2390,9 +2864,11 @@
   ],
   "istrike-alerts": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.anythingweather.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://www.anythingweather.com"
@@ -2400,9 +2876,11 @@
   ],
   "it-curves": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://itcurves.net",
     "kind": "unread",
+    "since": "2026-11-11",
     "status": null,
     "title": "",
     "url": "https://itcurves.net",
@@ -2411,9 +2889,11 @@
   ],
   "ivalua": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://ivalua.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://ivalua.com"
@@ -2421,9 +2901,11 @@
   ],
   "iworq-systems": [
    {
+    "checks": 9,
     "field": "website",
     "final": "https://iworq.com",
     "kind": "unread",
+    "since": "2026-10-28",
     "status": null,
     "title": "",
     "url": "https://iworq.com",
@@ -2432,6 +2914,7 @@
   ],
   "jackrabbit-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.jackrabbitsystems.com",
     "kind": "unread",
@@ -2440,6 +2923,7 @@
      "kind": "moved",
      "title": "Simpleview Book \u203a Direct | The Ultimate Booking Referral Engine"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.jackrabbitsystems.com",
@@ -2448,9 +2932,11 @@
   ],
   "jacobs": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://careers.jacobs.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 202,
     "title": "",
     "url": "https://careers.jacobs.com"
@@ -2458,9 +2944,11 @@
   ],
   "jaggaer": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.jaggaer.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.jaggaer.com"
@@ -2468,9 +2956,11 @@
   ],
   "jailgeek": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://jailgeek.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://jailgeek.com",
@@ -2479,9 +2969,11 @@
   ],
   "justice-systems-by-long": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://longbuildingtechcareers.ttcportals.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://longbuildingtechcareers.ttcportals.com"
@@ -2489,9 +2981,11 @@
   ],
   "justice-systems-inc": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.justicesystems.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.justicesystems.com",
@@ -2500,9 +2994,11 @@
   ],
   "kaizen-labs": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://kaizenlabs.com:443/",
     "kind": "moved",
+    "since": "2026-12-16",
     "status": 200,
     "title": "Kaizen",
     "url": "https://www.kaizenlabs.co"
@@ -2510,9 +3006,11 @@
   ],
   "kaltura-inc": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://corp.kaltura.com/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://corp.kaltura.com/"
@@ -2520,9 +3018,11 @@
   ],
   "kamstrup": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.kamstrup.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 429,
     "title": "",
     "url": "https://www.kamstrup.com"
@@ -2530,9 +3030,11 @@
   ],
   "kango": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.kango.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.kango.com",
@@ -2541,9 +3043,11 @@
   ],
   "keefe-group": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.keefegroup.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.keefegroup.com/careers",
@@ -2552,9 +3056,11 @@
   ],
   "knowink": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://knowink.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://knowink.com/careers"
@@ -2562,9 +3068,11 @@
   ],
   "kpa": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://novara.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://novara.com/"
@@ -2572,9 +3080,11 @@
   ],
   "lambent": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://lambentspaces.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://lambentspaces.com",
@@ -2583,9 +3093,11 @@
   ],
   "legacy-inmate-communications": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.legacyinmate.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.legacyinmate.com",
@@ -2594,17 +3106,21 @@
   ],
   "lexisnexis-risk-solutions": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://lexisnexisrisk.com/en-us",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "LexisNexis Risk Solutions | Transform Your Risk Decision Making",
     "url": "https://risk.lexisnexis.com"
    },
    {
+    "checks": 5,
     "field": "board",
     "final": "https://lexisnexisrisk.com/en-us/contact#career",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "Contact Us",
     "url": "https://risk.lexisnexis.com/contact-us#career"
@@ -2612,9 +3128,11 @@
   ],
   "lexisnexis-risk-solutions-government": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://lexisnexisrisk.com/en-us/government",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "Government Data, Analytics & Linking Technology",
     "url": "https://risk.lexisnexis.com/government"
@@ -2622,9 +3140,11 @@
   ],
   "limble": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://limble.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Limble CMMS | Maintenance Software Technicians Actually Use",
     "url": "https://limblecmms.com"
@@ -2632,18 +3152,22 @@
   ],
   "lion-electric": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://thelionelectric.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://thelionelectric.com",
     "why": "timed out"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://lionlion.ca/careers/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://lionlion.ca/careers/",
@@ -2652,9 +3176,11 @@
   ],
   "lobbyguard-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://raptortech.com/lobbyguard/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Visitor Management Check-in System & Software | LobbyGuard",
     "url": "https://lobbyguard.com"
@@ -2662,9 +3188,11 @@
   ],
   "locution-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://locution.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Automated fire station alerting and dispatching | Locution Systems",
     "url": "https://www.locutionsystems.com"
@@ -2672,9 +3200,11 @@
   ],
   "lote4kids": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://lote4kids.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 502,
     "title": "",
     "url": "https://lote4kids.com"
@@ -2682,17 +3212,21 @@
   ],
   "lumu-technologies": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://lumu.io/cybersecurity-for-schools/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://lumu.io/cybersecurity-for-schools/"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://lumu.io/careers/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://lumu.io/careers/"
@@ -2700,9 +3234,11 @@
   ],
   "magicschool": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.magicschool.ai",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.magicschool.ai"
@@ -2710,9 +3246,11 @@
   ],
   "matterhorn": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://catalisgov.com:443/matterhorn-LP",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Matterhorn LP | Catalis",
     "url": "https://getmatterhorn.com"
@@ -2720,17 +3258,21 @@
   ],
   "maxar-intelligence": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://vantor.com",
     "kind": "moved",
+    "since": "2026-11-04",
     "status": 200,
     "title": "Vantor: Forging the new frontier of spatial intelligence",
     "url": "https://www.maxar.com"
    },
    {
+    "checks": 8,
     "field": "board",
     "final": "https://vantor.com/careers/",
     "kind": "moved",
+    "since": "2026-11-04",
     "status": 200,
     "title": "Careers at Vantor \u2013 Join Innovators in Spatial Intelligence",
     "url": "https://www.maxar.com/careers"
@@ -2738,9 +3280,11 @@
   ],
   "maximum-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.maxgalaxy.net",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.maxgalaxy.net",
@@ -2749,9 +3293,11 @@
   ],
   "maximus": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://maximus.avature.net/careers/USHome",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers at Maximus",
     "url": "https://www.maximus.com/careers"
@@ -2759,9 +3305,11 @@
   ],
   "mcneilus": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.mcneilus.com/jobs",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.mcneilus.com/jobs",
@@ -2770,9 +3318,11 @@
   ],
   "md-ally": [
    {
+    "checks": 6,
     "field": "posts_at",
     "final": "https://jobs.gusto.com/boards/md-ally-c850a9b3-b1cc-4760-8048-14be33f3c922",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://jobs.gusto.com/boards/md-ally-c850a9b3-b1cc-4760-8048-14be33f3c922"
@@ -2780,9 +3330,11 @@
   ],
   "mdf-commerce": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.sovra.com:443/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "SOVRA | Government procurement software for public sector",
     "url": "https://mdfcommerce.com"
@@ -2790,17 +3342,21 @@
   ],
   "metrasens": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://metrasens.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://metrasens.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://metrasens.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://metrasens.com/careers"
@@ -2808,17 +3364,21 @@
   ],
   "miller-mendel": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.powerdms.com/products/background-investigations",
     "kind": "moved",
+    "since": "2026-12-23",
     "status": 200,
     "title": "Background Investigation Software | Vetted by PowerDMS",
     "url": "https://millermendel.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.powerdms.com/products/background-investigations",
     "kind": "moved",
+    "since": "2026-12-23",
     "status": 200,
     "title": "Background Investigation Software | Vetted by PowerDMS",
     "url": "https://www.millermendel.com/career"
@@ -2826,17 +3386,21 @@
   ],
   "missionsquare-retirement": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.missionsquare.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "MissionSquare | Individuals",
     "url": "https://www.missionsq.org"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.missionsquare.com/about-us/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Career Opportunities at MissionSquare",
     "url": "https://www.missionsq.org/careers"
@@ -2844,9 +3408,11 @@
   ],
   "mitel": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.mitel.com",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.mitel.com"
@@ -2854,6 +3420,7 @@
   ],
   "ml-schedules": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://www.mlschedules.com",
     "kind": "unread",
@@ -2862,6 +3429,7 @@
      "kind": "moved",
      "title": "School Facility Scheduling Software | Follett Software"
     },
+    "since": "2026-11-04",
     "status": null,
     "title": "",
     "url": "https://www.mlschedules.com",
@@ -2870,9 +3438,11 @@
   ],
   "modaxo": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://modaxo.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://modaxo.com",
@@ -2881,18 +3451,22 @@
   ],
   "modeshift": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.modeshift.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.modeshift.com",
     "why": "connection dropped"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.modeshift.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.modeshift.com/careers",
@@ -2901,9 +3475,11 @@
   ],
   "monster-government-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "http://www.monstergov.com/",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "http://www.monstergov.com/",
@@ -2912,17 +3488,21 @@
   ],
   "moodle-us": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://moodle.com/us/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://moodle.com/us/"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://moodle.com/us/careers/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://moodle.com/us/careers/"
@@ -2930,9 +3510,11 @@
   ],
   "moovit": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://moovit.com",
     "kind": "unread",
+    "since": "2026-11-11",
     "status": 202,
     "title": "",
     "url": "https://moovit.com"
@@ -2940,9 +3522,11 @@
   ],
   "mprest": [
    {
+    "checks": 9,
     "field": "website",
     "final": "https://mprest-landing.pages.dev/",
     "kind": "moved",
+    "since": "2026-10-28",
     "status": 200,
     "title": "mPrest \u2014 Next-Generation Multi-Domain mC4I Systems",
     "url": "https://www.mprest.com/"
@@ -2950,17 +3534,21 @@
   ],
   "ms2": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.ms2soft.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ms2soft.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.ms2soft.com/about-us/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ms2soft.com/about-us/careers"
@@ -2968,9 +3556,11 @@
   ],
   "mtw-solutions-llc": [
    {
+    "checks": 3,
     "field": "board",
     "final": "https://www.mtwsolutions.com/about/careers",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 404,
     "title": "",
     "url": "https://www.mtwsolutions.com/about/careers"
@@ -2978,9 +3568,11 @@
   ],
   "mutualink": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://MutualinkUSA.com",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Mutualink | True Interoperability\u2122 - Automated Emergency Response Solution",
     "url": "https://www.mutualink.net"
@@ -2988,9 +3580,11 @@
   ],
   "mygovernmentonline": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://landing.mgoconnect.org/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "MyGovernmentOnline (MGO) \u2014 Permitting, Code Enforcement & Public Works",
     "url": "https://www.mygovernmentonline.org"
@@ -2998,9 +3592,11 @@
   ],
   "myvolunteer": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://myvolunteer.com",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": null,
     "title": "",
     "url": "https://myvolunteer.com",
@@ -3009,6 +3605,7 @@
   ],
   "navblue": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.navblue.aero",
     "kind": "unread",
@@ -3017,6 +3614,7 @@
      "kind": "moved",
      "title": "Skywise | An Airbus Digital Services Company | Airbus"
     },
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.navblue.aero",
@@ -3025,9 +3623,11 @@
   ],
   "ncourt": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://catalisgov.com/ncourt-lp/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "NCourt LP | Catalis",
     "url": "https://ncourt.com"
@@ -3035,9 +3635,11 @@
   ],
   "ndi-recognition-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://ndi-rs.net/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "NDI Recognition Systems \u2013 Your LPR. Your data. Your choice.",
     "url": "https://www.ndi-rs.com"
@@ -3045,9 +3647,11 @@
   ],
   "nec-corporation-of-america": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.necam.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.necam.com"
@@ -3055,9 +3659,11 @@
   ],
   "neology": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://neology.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Neology - Mobility [re]imagined. Learn more today.",
     "url": "https://neology.net"
@@ -3065,17 +3671,21 @@
   ],
   "neptune-technology-group": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.neptunetg.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.neptunetg.com"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.neptunetg.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.neptunetg.com/careers"
@@ -3083,9 +3693,11 @@
   ],
   "netfile": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://netfile.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://netfile.com"
@@ -3093,9 +3705,11 @@
   ],
   "neuralguard": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.neuralguard.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.neuralguard.com",
@@ -3104,9 +3718,11 @@
   ],
   "nice": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.nicepublicsafety.com/evidencentral",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "NiCE Evidencentral Digital Evidence Management Platform",
     "url": "https://www.nice.com/public-safety"
@@ -3114,9 +3730,11 @@
   ],
   "niche": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://www.niche.com",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": 403,
     "title": "",
     "url": "https://www.niche.com"
@@ -3124,9 +3742,11 @@
   ],
   "nimble-energy": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://nimble-energy.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://nimble-energy.com",
@@ -3135,17 +3755,21 @@
   ],
   "nordsense": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://reen.com/",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "Streamlining waste management \u2013 REEN",
     "url": "https://nordsense.com"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://reen.com/",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "Streamlining waste management \u2013 REEN",
     "url": "https://nordsense.com/job"
@@ -3153,9 +3777,11 @@
   ],
   "notraffic": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.notraffic.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "NoTraffic | World\u2019s Leading Mobility Platform",
     "url": "https://www.notraffic.tech"
@@ -3163,9 +3789,11 @@
   ],
   "numetric": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.numetric.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.numetric.com",
@@ -3174,9 +3802,11 @@
   ],
   "numina": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://numina.co",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://numina.co",
@@ -3185,9 +3815,11 @@
   ],
   "nutanix": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://careers.nutanix.com/en/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://careers.nutanix.com/en/"
@@ -3195,9 +3827,11 @@
   ],
   "nuvei": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.nuvei.com/",
     "kind": "spam",
+    "since": "2026-12-09",
     "status": 200,
     "title": "Nuvei | The infrastructure for every payment, everywhere",
     "url": "https://www.nuvei.com"
@@ -3205,9 +3839,11 @@
   ],
   "nwave-technologies": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.nwave.io",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.nwave.io",
@@ -3216,9 +3852,11 @@
   ],
   "okta": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.okta.com/company/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 429,
     "title": "",
     "url": "https://www.okta.com/company/careers/"
@@ -3226,17 +3864,21 @@
   ],
   "oneplan": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.oneplan.io/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oneplan.io/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.oneplan.io/jobs/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oneplan.io/jobs/"
@@ -3244,17 +3886,21 @@
   ],
   "onsolve": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://www.crisis24.com/lp/onsolve",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "OnSolve | Crisis24",
     "url": "https://www.onsolve.com"
    },
    {
+    "checks": 5,
     "field": "board",
     "final": "https://www.crisis24.com/lp/onsolve",
     "kind": "moved",
+    "since": "2026-11-25",
     "status": 200,
     "title": "OnSolve | Crisis24",
     "url": "https://www.onsolve.com/careers"
@@ -3262,9 +3908,11 @@
   ],
   "opendatasoft": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.huwise.com/en/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Huwise - Data Product Marketplace solution",
     "url": "https://www.opendatasoft.com"
@@ -3272,9 +3920,11 @@
   ],
   "openmeeting-technologies": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://openmeetingtech.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://openmeetingtech.com",
@@ -3283,9 +3933,11 @@
   ],
   "optum-serve": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.optum.com/serve",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.optum.com/serve"
@@ -3293,9 +3945,11 @@
   ],
   "opusxenta": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://byond.cloud/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Comprehensive Cemetery Software Solutions | Byond By OpusXenta",
     "url": "https://opusxenta.com"
@@ -3303,9 +3957,11 @@
   ],
   "oracle": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.oracle.com/government/state-local/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oracle.com/government/state-local/"
@@ -3313,17 +3969,21 @@
   ],
   "oracle-netsuite-for-government": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.oracle.com/government/state-local/netsuite-for-government/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oracle.com/government/state-local/netsuite-for-government/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.oracle.com/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oracle.com/careers/"
@@ -3331,17 +3991,21 @@
   ],
   "oracle-utilities": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.oracle.com/industries/utilities/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oracle.com/industries/utilities/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.oracle.com/corporate/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.oracle.com/corporate/careers"
@@ -3349,9 +4013,11 @@
   ],
   "oset-institute": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.osetinstitute.org/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "OSET Institute | Open Source Election Technology",
     "url": "https://www.osetfoundation.org"
@@ -3359,9 +4025,11 @@
   ],
   "ospinsight": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.iqgeo.com/products/ospinsight",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "OSPInsight | IQGeo",
     "url": "https://www.ospinsight.com"
@@ -3369,9 +4037,11 @@
   ],
   "outsight-sa": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.outsight.ai",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.outsight.ai"
@@ -3379,9 +4049,11 @@
   ],
   "paradigm-software-llc": [
    {
+    "checks": 3,
     "field": "board",
     "final": "https://www.paradigmsoftware.com/Company/Careers",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 404,
     "title": "",
     "url": "https://www.paradigmsoftware.com/Company/Careers"
@@ -3389,9 +4061,11 @@
   ],
   "park-assist": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://tkhsecurity.com/us/",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Security Management & Parking Guidance Solutions | PARK ASSIST",
     "url": "https://www.parkassist.com"
@@ -3399,9 +4073,11 @@
   ],
   "parkhub": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.justpark.com/us/business",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "JustPark Business Solutions | Smart Parking Management for Enterprises\u200b",
     "url": "https://parkhub.com"
@@ -3409,9 +4085,11 @@
   ],
   "parkspace-by-bookflowgo": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://bookflowgo.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://bookflowgo.com",
@@ -3420,17 +4098,21 @@
   ],
   "passport-workforce": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://passportworkforce.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 502,
     "title": "",
     "url": "https://passportworkforce.com"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://passportworkforce.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 502,
     "title": "",
     "url": "https://passportworkforce.com/careers"
@@ -3438,17 +4120,21 @@
   ],
   "pavilion": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.withpavilion.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://www.withpavilion.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.withpavilion.com/about/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 405,
     "title": "",
     "url": "https://www.withpavilion.com/about/careers"
@@ -3456,9 +4142,11 @@
   ],
   "pikmykid": [
    {
+    "checks": 7,
     "field": "board",
     "final": "https://www.centegix.com/careers",
     "kind": "moved",
+    "since": "2026-11-11",
     "status": 200,
     "title": "Careers | CENTEGIX",
     "url": "https://www.pikmykid.com/careers"
@@ -3466,9 +4154,11 @@
   ],
   "pimloc-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.pimloc.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.pimloc.com",
@@ -3477,9 +4167,11 @@
   ],
   "planetbids": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://planetbids.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 405,
     "title": "",
     "url": "https://planetbids.com/careers"
@@ -3487,9 +4179,11 @@
   ],
   "planit-schedule": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.powerdms.com/products/personnel-scheduling",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Public Safety Scheduling Software | PowerTime",
     "url": "https://www.planitschedule.com"
@@ -3497,9 +4191,11 @@
   ],
   "platinum-technology-resource": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.platinumtr.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.platinumtr.com",
@@ -3508,9 +4204,11 @@
   ],
   "playeasy": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://www.playeasy.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 403,
     "title": "",
     "url": "https://www.playeasy.com"
@@ -3518,9 +4216,11 @@
   ],
   "point": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://pointapp.org",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://pointapp.org",
@@ -3529,6 +4229,7 @@
   ],
   "pondera-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.ponderasolutions.com",
     "kind": "unread",
@@ -3537,6 +4238,7 @@
      "kind": "moved",
      "title": "Fraud Detect - Comprehensive Fraud Detection Software | Thomson Reuters"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.ponderasolutions.com",
@@ -3545,9 +4247,11 @@
   ],
   "powerfleet": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.powerfleet.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 247,
     "title": "",
     "url": "https://www.powerfleet.com"
@@ -3555,9 +4259,11 @@
   ],
   "precision-kiosk-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://precisionkiosktech.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://precisionkiosktech.com",
@@ -3566,9 +4272,11 @@
   ],
   "prepared": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://job-boards.greenhouse.io/axon?gh_src=cnbcaz9k3us&keyword=Prepared",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Jobs at Axon",
     "url": "https://www.prepared911.com/careers"
@@ -3576,9 +4284,11 @@
   ],
   "proactis": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://proactis.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://proactis.com"
@@ -3586,9 +4296,11 @@
   ],
   "prodigy-solutions": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.prodigysolutionsinc.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.prodigysolutionsinc.com",
@@ -3597,17 +4309,21 @@
   ],
   "projectmates": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.octave.com/products/project-performance/sequence/projects",
     "kind": "moved",
+    "since": "2026-12-23",
     "status": 200,
     "title": "Sequence Projects | Octave",
     "url": "https://www.projectmates.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.projectmates.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 404,
     "title": "",
     "url": "https://www.projectmates.com/careers"
@@ -3615,9 +4331,11 @@
   ],
   "propeller": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://propeller.cloud",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://propeller.cloud",
@@ -3626,17 +4344,21 @@
   ],
   "proudcity": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://proudcity.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://proudcity.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://proudcity.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://proudcity.com/careers"
@@ -3644,17 +4366,21 @@
   ],
   "q-free": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.q-free.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.q-free.com"
    },
    {
+    "checks": 10,
     "field": "board",
     "final": "https://www.q-free.com/careers",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.q-free.com/careers"
@@ -3662,9 +4388,11 @@
   ],
   "qless-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.qless.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.qless.com"
@@ -3672,18 +4400,22 @@
   ],
   "qryde-by-hbss": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://qryde.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://qryde.com",
     "why": "connection dropped"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://qryde.com/employment",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://qryde.com/employment",
@@ -3692,9 +4424,11 @@
   ],
   "qscend-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://catalisgov.com/solutions/citizen-engagement/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Local Government Service to Enhance Citizen Engagement",
     "url": "https://www.qscend.com"
@@ -3702,9 +4436,11 @@
   ],
   "rapid-flow-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://miovision.com/adaptive/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Miovision Adaptive: Intelligent Traffic Signal Control | Miovision",
     "url": "https://www.rapidflowtech.com"
@@ -3712,9 +4448,11 @@
   ],
   "rapiddeploy": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.motorolasolutions.com/en_us/products/command-center-software/public-safety-software/ng9-1-1-call-management.html",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Next Generation 911 Emergency Management Software | RapidDeploy",
     "url": "https://www.rapiddeploy.com"
@@ -3722,9 +4460,11 @@
   ],
   "rave-mobile-safety": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.motorolasolutions.com/en_us/products/command-center-software/rave.html",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Rave Mobile Safety Suite - Motorola Solutions",
     "url": "https://www.ravemobilesafety.com"
@@ -3732,17 +4472,21 @@
   ],
   "razormetrics": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://razormetrics.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://razormetrics.com/"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://razormetrics.com/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://razormetrics.com/careers/"
@@ -3750,17 +4494,21 @@
   ],
   "reach-media-network": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://reachdigitalsignage.com/",
     "kind": "moved",
+    "since": "2026-12-02",
     "status": 200,
     "title": "REACH Digital Signage | Formerly REACH Media Network",
     "url": "https://reachmedianetwork.com"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://reachdigitalsignage.com/career/",
     "kind": "moved",
+    "since": "2026-12-02",
     "status": 200,
     "title": "Career Opportunities with REACH Media Network",
     "url": "https://reachmedianetwork.com/career"
@@ -3768,9 +4516,11 @@
   ],
   "readspeaker": [
    {
+    "checks": 6,
     "field": "board",
     "final": "https://karriar.jobbet.se/readspeaker",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "ReadSpeaker",
     "url": "https://www.readspeaker.com/careers/"
@@ -3778,9 +4528,11 @@
   ],
   "rec1": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.rec1.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.rec1.com",
@@ -3789,9 +4541,11 @@
   ],
   "recdesk": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.recdesk.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.recdesk.com",
@@ -3800,9 +4554,11 @@
   ],
   "rectimes": [
    {
+    "checks": 9,
     "field": "website",
     "final": "https://app.rectimes.com/",
     "kind": "moved",
+    "since": "2026-10-28",
     "status": 200,
     "title": "RecTimes.com",
     "url": "https://rectimes.app"
@@ -3810,9 +4566,11 @@
   ],
   "reel-scout": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.reel-scout.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.reel-scout.com"
@@ -3820,9 +4578,11 @@
   ],
   "rehrig-pacific": [
    {
+    "checks": 9,
     "field": "posts_at",
     "final": "https://apply.clearcompany.com/rehrig?noheader=False",
     "kind": "moved",
+    "since": "2026-10-28",
     "status": 200,
     "title": "Rehrig Pacific Company \u2013 Careers",
     "url": "https://rehrig.hrmdirect.com/employment/job-openings.php?search=true"
@@ -3830,9 +4590,11 @@
   ],
   "resourcex": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.tylertech.com:443/products/priority-based-budgeting",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Priority Based Budgeting Software | Tyler Technologies",
     "url": "https://resourcex.net"
@@ -3840,17 +4602,21 @@
   ],
   "revize": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.revize.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.revize.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.revize.com/careers/index.php",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.revize.com/careers/index.php"
@@ -3858,9 +4624,11 @@
   ],
   "rhetorixlab": [
    {
+    "checks": 2,
     "field": "website",
     "final": "https://rhetorixlab.io",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": 403,
     "title": "",
     "url": "https://rhetorixlab.io"
@@ -3868,9 +4636,11 @@
   ],
   "rhythm-engineering": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://rhythmtraffic.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://rhythmtraffic.com"
@@ -3878,9 +4648,11 @@
   ],
   "rideshark": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.rideshark.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.rideshark.com/careers"
@@ -3888,9 +4660,11 @@
   ],
   "roadbotics": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://mobilityintelligence.michelin.com/us/road-assessments/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Road Assessments - Michelin Mobility Intelligence",
     "url": "https://www.roadbotics.com"
@@ -3898,9 +4672,11 @@
   ],
   "roadway-management-technologies": [
    {
+    "checks": 7,
     "field": "board",
     "final": "https://roadman.tech/careers/",
     "kind": "unread",
+    "since": "2026-11-11",
     "status": 404,
     "title": "",
     "url": "https://roadman.tech/careers/"
@@ -3908,9 +4684,11 @@
   ],
   "rock-solid-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.rocksolid.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.rocksolid.com"
@@ -3918,17 +4696,21 @@
   ],
   "runbeck-election-services": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://runbeck.net",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 520,
     "title": "",
     "url": "https://runbeck.net"
    },
    {
+    "checks": 8,
     "field": "board",
     "final": "https://runbeck.net/careers",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 520,
     "title": "",
     "url": "https://runbeck.net/careers"
@@ -3936,9 +4718,11 @@
   ],
   "saferwatch": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://saferwatchapp.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://saferwatchapp.com",
@@ -3947,17 +4731,21 @@
   ],
   "sage": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.sage.com/en-us/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.sage.com/en-us/"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://www.sage.com/en-us/company/careers/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.sage.com/en-us/company/careers/"
@@ -3965,9 +4753,11 @@
   ],
   "saltus-technologies": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://saltustechnologies.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 500,
     "title": "",
     "url": "https://saltustechnologies.com/careers"
@@ -3975,9 +4765,11 @@
   ],
   "sandata-technologies": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.hhaexchange.com/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers | HHAeXchange",
     "url": "https://www.sandata.com/careers"
@@ -3985,17 +4777,21 @@
   ],
   "sap-concur": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://jobs.sap.com/en/jobs/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://jobs.sap.com/en/jobs/"
    },
    {
+    "checks": 1,
     "field": "posts_at",
     "final": "https://jobs.sap.com/search/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://jobs.sap.com/search/"
@@ -4003,9 +4799,11 @@
   ],
   "scheidt-bachmann": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.scheidt-bachmann-usa.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.scheidt-bachmann-usa.com/careers"
@@ -4013,17 +4811,21 @@
   ],
   "schreder": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.schreder.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.schreder.com"
    },
    {
+    "checks": 10,
     "field": "board",
     "final": "https://www.schreder.com/en/careers",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.schreder.com/en/careers"
@@ -4031,9 +4833,11 @@
   ],
   "scram-systems": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://scramsystems.dejobs.org",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 202,
     "title": "",
     "url": "https://scramsystems.dejobs.org"
@@ -4041,9 +4845,11 @@
   ],
   "scribbles-software": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.parchment.com:443/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Send & Receive Transcripts | Parchment",
     "url": "https://scribsoft.com"
@@ -4051,9 +4857,11 @@
   ],
   "scytl-election-technologies": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://comitiacorp.com/",
     "kind": "moved",
+    "since": "2026-11-04",
     "status": 200,
     "title": "",
     "url": "https://www.scytl.com"
@@ -4061,9 +4869,11 @@
   ],
   "seachange-print-innovations": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.seachangeprint.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.seachangeprint.com",
@@ -4072,9 +4882,11 @@
   ],
   "seats-one": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://seatsone.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://seatsone.com"
@@ -4082,9 +4894,11 @@
   ],
   "securetech-systems": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.securetechwave.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.securetechwave.com",
@@ -4093,9 +4907,11 @@
   ],
   "securus-technologies": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.securustechnologies.com/consumer",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Securus Technologies | Securus Technologies Receive Calls, Messaging, Video & Help",
     "url": "https://securustech.net"
@@ -4103,9 +4919,11 @@
   ],
   "sedaru": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://sedaru.com",
     "kind": "unread",
+    "since": "2026-11-25",
     "status": null,
     "title": "",
     "url": "https://sedaru.com",
@@ -4114,17 +4932,21 @@
   ],
   "sedc": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.nisc.coop/",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "Homepage - National Information Solutions Cooperative (NISC)",
     "url": "https://www.sedata.com"
    },
    {
+    "checks": 6,
     "field": "board",
     "final": "https://www.nisc.coop/careers/",
     "kind": "moved",
+    "since": "2026-11-18",
     "status": 200,
     "title": "Careers - National Information Solutions Cooperative (NISC)",
     "url": "https://www.sedata.com/careers"
@@ -4132,9 +4954,11 @@
   ],
   "selc-ireland": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.selc.ie",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.selc.ie",
@@ -4143,9 +4967,11 @@
   ],
   "selectron-technologies": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.selectron.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.selectron.com/"
@@ -4153,9 +4979,11 @@
   ],
   "selux": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.selux.us/usa/en/home",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Selux US",
     "url": "https://www.selux.com"
@@ -4163,9 +4991,11 @@
   ],
   "sensys-networks": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://sensysnetworks.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://sensysnetworks.com",
@@ -4174,9 +5004,11 @@
   ],
   "sentient-energy": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://sentientenergy.com/",
     "kind": "moved",
+    "since": "2026-11-04",
     "status": 200,
     "title": "Sentient Energy | Distribution Grid Products & Solutions",
     "url": "https://www.sentient-energy.com"
@@ -4184,17 +5016,21 @@
   ],
   "sentinelone": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://www.sentinelone.com",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 429,
     "title": "",
     "url": "https://www.sentinelone.com"
    },
    {
+    "checks": 8,
     "field": "board",
     "final": "https://www.sentinelone.com/careers",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 429,
     "title": "",
     "url": "https://www.sentinelone.com/careers"
@@ -4202,9 +5038,11 @@
   ],
   "sergeant-laboratories": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.sgtlabs.com/aristotlek12/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "AristotleK12, Classroom Management Software for K-12 Educators",
     "url": "https://www.aristotlek12.com"
@@ -4212,9 +5050,11 @@
   ],
   "shakespeare-composite-structures": [
    {
+    "checks": 9,
     "field": "website",
     "final": "https://www.skp-cs.com",
     "kind": "moved",
+    "since": "2026-10-28",
     "status": 200,
     "title": "Shakespeare Home",
     "url": "https://www.shakespearecomposites.com"
@@ -4222,17 +5062,21 @@
   ],
   "sifi-networks": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.arclinkfiber.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "ArcLink Fiber",
     "url": "https://sifinetworks.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks"
@@ -4240,9 +5084,11 @@
   ],
   "sims-u-share": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://simsushare.com/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://simsushare.com/"
@@ -4250,9 +5096,11 @@
   ],
   "sirsidynix": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.sirsidynix.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.sirsidynix.com"
@@ -4260,9 +5108,11 @@
   ],
   "smart-communications": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.smartcommunications.us/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.smartcommunications.us/careers"
@@ -4270,18 +5120,22 @@
   ],
   "smart-parking": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.smartparking.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.smartparking.com",
     "why": "certificate expired"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.smartparking.com/us/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.smartparking.com/us/careers/",
@@ -4290,9 +5144,11 @@
   ],
   "smartmatic": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.smartmatic.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.smartmatic.com"
@@ -4300,9 +5156,11 @@
   ],
   "smowl": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://smowl.net",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 520,
     "title": "",
     "url": "https://smowl.net"
@@ -4310,9 +5168,11 @@
   ],
   "snowflake": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.snowflake.com/",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.snowflake.com/"
@@ -4320,9 +5180,11 @@
   ],
   "soilflo": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://soilflo.com/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://soilflo.com/"
@@ -4330,6 +5192,7 @@
   ],
   "sonrai-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://sonraisystems.com",
     "kind": "unread",
@@ -4338,6 +5201,7 @@
      "kind": "ok",
      "title": "Home"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://sonraisystems.com",
@@ -4346,17 +5210,21 @@
   ],
   "spatial-data-logic": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://getsdl.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Local Government Software Solutions - SDL",
     "url": "https://www.spatialdatalogic.com"
    },
    {
+    "checks": 8,
     "field": "board",
     "final": "http://getsdl.com/about-us/careers/",
     "kind": "moved",
+    "since": "2026-11-04",
     "status": 200,
     "title": "Careers - SDL",
     "url": "https://www.spatialdatalogic.com/about/careers"
@@ -4364,9 +5232,11 @@
   ],
   "sportsengine": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.sportsengine.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.sportsengine.com/careers"
@@ -4374,9 +5244,11 @@
   ],
   "sportskey": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://sportskey.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://sportskey.com",
@@ -4385,9 +5257,11 @@
   ],
   "srs-computing": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.tributetech.com/srs-by-tribute",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "SRS Computing | Tribute Technology",
     "url": "https://www.srscomputing.com"
@@ -4395,9 +5269,11 @@
   ],
   "ssci": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.ssci2000.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.ssci2000.com",
@@ -4406,17 +5282,21 @@
   ],
   "st-engineering-telematics-wireless": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.telematics-wireless.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Smart Water AMI & Street Lighting | ST Engineering TW",
     "url": "https://tlmw.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.telematics-wireless.com/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers | ST Engineering Telematics Wireless",
     "url": "https://tlmw.com/careers"
@@ -4424,9 +5304,11 @@
   ],
   "stackbench": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://stackbench.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://stackbench.com"
@@ -4434,9 +5316,11 @@
   ],
   "steadyiq": [
    {
+    "checks": 9,
     "field": "board",
     "final": "https://www.squarepeg.ai",
     "kind": "moved",
+    "since": "2026-10-28",
     "status": 200,
     "title": "SquarePeg: AI screening, rediscovery and sourcing for your ATS",
     "url": "https://www.squarepeghires.com/jobs/employer/steadyiq"
@@ -4444,9 +5328,11 @@
   ],
   "stopit-solutions": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.lightspeedsystems.com/products/lightspeed-stopit/",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Lightspeed StopIt Anonymous Reporting System for Schools - Lightspeed Systems",
     "url": "https://stopitsolutions.com"
@@ -4454,9 +5340,11 @@
   ],
   "streametric": [
    {
+    "checks": 1,
     "field": "board",
     "final": "https://streametric.io/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 404,
     "title": "",
     "url": "https://streametric.io/careers"
@@ -4464,9 +5352,11 @@
   ],
   "streamline": [
    {
+    "checks": 10,
     "field": "board",
     "final": "https://www.getstreamline.com/careers",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.getstreamline.com/careers"
@@ -4474,6 +5364,7 @@
   ],
   "streetscan": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.streetscan.com",
     "kind": "unread",
@@ -4482,6 +5373,7 @@
      "kind": "moved",
      "title": "Citylogix \u00b7 See it. Fix it. Prove it."
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.streetscan.com",
@@ -4490,6 +5382,7 @@
   ],
   "stresscrete-group": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.stresscretegroup.com",
     "kind": "unread",
@@ -4498,6 +5391,7 @@
      "kind": "moved",
      "title": "StressCrete Group"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.stresscretegroup.com",
@@ -4506,9 +5400,11 @@
   ],
   "structural-steel-products": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.sspco.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.sspco.com",
@@ -4517,17 +5413,21 @@
   ],
   "submittable": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://submittable.com",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 403,
     "title": "",
     "url": "https://submittable.com"
    },
    {
+    "checks": 8,
     "field": "board",
     "final": "https://submittable.com/careers",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": 403,
     "title": "",
     "url": "https://submittable.com/careers"
@@ -4535,9 +5435,11 @@
   ],
   "sun-ridge-systems": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://sunridgesystems.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 520,
     "title": "",
     "url": "https://sunridgesystems.com"
@@ -4545,9 +5447,11 @@
   ],
   "surepassid": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://surepassid.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://surepassid.com/careers"
@@ -4555,17 +5459,21 @@
   ],
   "swimtopia": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.swimtopia.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.swimtopia.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.swimtopia.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.swimtopia.com/careers"
@@ -4573,9 +5481,11 @@
   ],
   "syniverse": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.syniverse.com/",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.syniverse.com/"
@@ -4583,17 +5493,21 @@
   ],
   "syrinix": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.syrinix.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.syrinix.com"
    },
    {
+    "checks": 4,
     "field": "board",
     "final": "https://www.syrinix.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 403,
     "title": "",
     "url": "https://www.syrinix.com/careers"
@@ -4601,6 +5515,7 @@
   ],
   "sysoft-getall": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://getall.com",
     "kind": "unread",
@@ -4609,6 +5524,7 @@
      "kind": "ok",
      "title": "Getall"
     },
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://getall.com",
@@ -4617,9 +5533,11 @@
   ],
   "system-automation": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.systemautomation.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.systemautomation.com",
@@ -4628,9 +5546,11 @@
   ],
   "thales": [
    {
+    "checks": 3,
     "field": "website",
     "final": "https://thalesgroup.com",
     "kind": "unread",
+    "since": "2026-12-09",
     "status": 403,
     "title": "",
     "url": "https://thalesgroup.com"
@@ -4638,9 +5558,11 @@
   ],
   "thoroughtec-simulation-usa-inc": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.thoroughtec.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.thoroughtec.com",
@@ -4649,9 +5571,11 @@
   ],
   "tightrope-media-systems": [
    {
+    "checks": 5,
     "field": "website",
     "final": "https://www.trms.com",
     "kind": "unread",
+    "since": "2026-11-25",
     "status": 429,
     "title": "",
     "url": "https://www.trms.com"
@@ -4659,17 +5583,21 @@
   ],
   "tootris": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://tootris.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://tootris.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://tootris.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://tootris.com/careers"
@@ -4677,9 +5605,11 @@
   ],
   "tootris-child-care-solutions": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://tootris.com/",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://tootris.com/"
@@ -4687,9 +5617,11 @@
   ],
   "touchnet-a-global-payments-company": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.touchnet.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://www.touchnet.com"
@@ -4697,9 +5629,11 @@
   ],
   "trailhead-labs": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.outerspatial.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 429,
     "title": "",
     "url": "https://www.outerspatial.com"
@@ -4707,9 +5641,11 @@
   ],
   "transoft-solutions": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.transoftsolutions.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.transoftsolutions.com"
@@ -4717,17 +5653,21 @@
   ],
   "trilliant": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.trilliant.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.trilliant.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://trilliant.com/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://trilliant.com/careers/"
@@ -4735,9 +5675,11 @@
   ],
   "tripshot": [
    {
+    "checks": 4,
     "field": "board",
     "final": "https://tripshot.com/careers",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 404,
     "title": "",
     "url": "https://tripshot.com/careers"
@@ -4745,9 +5687,11 @@
   ],
   "tss-paratransit": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://tssparatransit.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://tssparatransit.com",
@@ -4756,9 +5700,11 @@
   ],
   "turbo-data-systems": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://www.turbodata.com",
     "kind": "unread",
+    "since": "2026-11-11",
     "status": null,
     "title": "",
     "url": "https://www.turbodata.com",
@@ -4767,9 +5713,11 @@
   ],
   "turnitin": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.turnitin.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.turnitin.com"
@@ -4777,9 +5725,11 @@
   ],
   "twiage": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://twiagemed.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://twiagemed.com",
@@ -4788,9 +5738,11 @@
   ],
   "uavionix": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://uavionix.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 403,
     "title": "",
     "url": "https://uavionix.com"
@@ -4798,17 +5750,21 @@
   ],
   "ubicquia": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.ubicquia.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ubicquia.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.ubicquia.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ubicquia.com/careers"
@@ -4816,9 +5772,11 @@
   ],
   "ubiik-inc": [
    {
+    "checks": 2,
     "field": "board",
     "final": "https://www.ubiik.com/career/",
     "kind": "unread",
+    "since": "2026-12-16",
     "status": 404,
     "title": "",
     "url": "https://www.ubiik.com/career/"
@@ -4826,9 +5784,11 @@
   ],
   "ukg": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.ukg.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ukg.com"
@@ -4836,9 +5796,11 @@
   ],
   "ukg-telestaff": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.ukg.com/products/ukg-telestaff",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.ukg.com/products/ukg-telestaff"
@@ -4846,9 +5808,11 @@
   ],
   "unit4": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.unit4.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 429,
     "title": "",
     "url": "https://www.unit4.com"
@@ -4856,9 +5820,11 @@
   ],
   "upper-hand": [
    {
+    "checks": 6,
     "field": "posts_at",
     "final": "https://jobs.gusto.com/boards/upper-hand-89518d41-1ea4-4e74-8937-17ff05442a66",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://jobs.gusto.com/boards/upper-hand-89518d41-1ea4-4e74-8937-17ff05442a66"
@@ -4866,9 +5832,11 @@
   ],
   "uptrust": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://fieldware.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "FieldWare | Software Solutions for Public Safety Operations",
     "url": "https://uptrust.co"
@@ -4876,17 +5844,21 @@
   ],
   "urbint": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://na.itron.com/what-we-offer/resiliency-solutions-overview",
     "kind": "moved",
+    "since": "2026-10-21",
     "status": 200,
     "title": "Resiliency Solutions Overview - Itron",
     "url": "https://www.urbint.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://na.itron.com/what-we-offer/resiliency-solutions-overview",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Resiliency Solutions Overview - Itron",
     "url": "https://www.urbint.com/careers"
@@ -4894,9 +5866,11 @@
   ],
   "us-digital-designs": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://buildings.honeywell.com/us/en/brands/our-brands/usdd?utm_source=usdd&utm_medium=redirect&utm_campaign=usddredirect",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Fire Station Alerting Systems | Automated Dispatch System | USDD by Honeywell",
     "url": "https://usdd.com"
@@ -4904,9 +5878,11 @@
   ],
   "us-edirect": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.tylertech.com/solutions/public-administration/outdoor-recreation",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Outdoor Recreation Software | Tyler Technologies",
     "url": "https://usedirect.com"
@@ -4914,17 +5890,21 @@
   ],
   "utilidata": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.karman.co/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Boost AI Compute Capacity with Existing Power | Karman",
     "url": "https://utilidata.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.karman.co/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Karman | Careers",
     "url": "https://utilidata.com/careers"
@@ -4932,9 +5912,11 @@
   ],
   "vendengine": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.vendengine.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://www.vendengine.com",
@@ -4943,9 +5925,11 @@
   ],
   "vermont-systems": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.vermontsystems.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.vermontsystems.com",
@@ -4954,9 +5938,11 @@
   ],
   "vertigis": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.vertigis.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.vertigis.com"
@@ -4964,9 +5950,11 @@
   ],
   "vetro": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://vetro.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "VETRO | Visualizing a Connected World",
     "url": "https://vetrofibermap.com"
@@ -4974,9 +5962,11 @@
   ],
   "vialytics": [
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.vialytics.com/careers",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": 404,
     "title": "",
     "url": "https://www.vialytics.com/careers"
@@ -4984,9 +5974,11 @@
   ],
   "vibrant-planet": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://vibrantplanet.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Home | Vibrant Planet | Wildfire & Landscape Resilience",
     "url": "https://www.vibrantplanet.net"
@@ -4994,9 +5986,11 @@
   ],
   "viq-solutions": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://viqsolutions.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://viqsolutions.com",
@@ -5005,17 +5999,21 @@
   ],
   "virtra": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.virtra.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.virtra.com"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.virtra.com/careers",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.virtra.com/careers"
@@ -5023,9 +6021,11 @@
   ],
   "vision-box": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://vision-box.com",
     "kind": "unread",
+    "since": "2026-10-05",
     "status": null,
     "title": "",
     "url": "https://vision-box.com",
@@ -5034,18 +6034,22 @@
   ],
   "visual-counter": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.visualcounter.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.visualcounter.com",
     "why": "timed out"
    },
    {
+    "checks": 1,
     "field": "board",
     "final": "https://www.visualcounter.com/about/careers/",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": null,
     "title": "",
     "url": "https://www.visualcounter.com/about/careers/",
@@ -5054,9 +6058,11 @@
   ],
   "vitalsource": [
    {
+    "checks": 6,
     "field": "website",
     "final": "https://www.vitalsource.com",
     "kind": "unread",
+    "since": "2026-11-18",
     "status": 403,
     "title": "",
     "url": "https://www.vitalsource.com"
@@ -5064,9 +6070,11 @@
   ],
   "vitech-systems-group": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.majesco.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Insurance Technology Solutions - Insurance Software Solutions",
     "url": "https://www.vitechinc.com"
@@ -5074,9 +6082,11 @@
   ],
   "voti-detection": [
    {
+    "checks": 8,
     "field": "website",
     "final": "https://votidetection.com",
     "kind": "unread",
+    "since": "2026-11-04",
     "status": null,
     "title": "",
     "url": "https://votidetection.com",
@@ -5085,9 +6095,11 @@
   ],
   "vr-systems": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.vrsystems.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.vrsystems.com"
@@ -5095,17 +6107,21 @@
   ],
   "watersmart-software": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.vertexone.ai",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "VertexOne Utility Customer Experience Platform | VertexOne",
     "url": "https://www.watersmart.com"
    },
    {
+    "checks": 13,
     "field": "board",
     "final": "https://www.vertexone.ai/careers",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Careers at VertexOne | Utility Software Jobs",
     "url": "https://www.watersmart.com/careers"
@@ -5113,9 +6129,11 @@
   ],
   "wavepoint-solutions-llc": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://wavepointsolutions.com/",
     "kind": "moved",
+    "since": "2026-12-02",
     "status": 200,
     "title": "Wavepoint Solutions | Radar Gunshot Detection. Zero False Alarms",
     "url": "https://wavepointsolution.com/"
@@ -5123,17 +6141,21 @@
   ],
   "way-com": [
    {
+    "checks": 12,
     "field": "website",
     "final": "https://www.way.com",
     "kind": "unread",
+    "since": "2026-10-07",
     "status": 403,
     "title": "",
     "url": "https://www.way.com"
    },
    {
+    "checks": 12,
     "field": "board",
     "final": "https://www.way.com/careers",
     "kind": "unread",
+    "since": "2026-10-07",
     "status": 403,
     "title": "",
     "url": "https://www.way.com/careers"
@@ -5141,9 +6163,11 @@
   ],
   "wayground": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://wayground.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": 202,
     "title": "",
     "url": "https://wayground.com"
@@ -5151,9 +6175,11 @@
   ],
   "woods-poole-economics-inc": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.woodsandpoole.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.woodsandpoole.com"
@@ -5161,9 +6187,11 @@
   ],
   "workiva": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.workiva.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.workiva.com"
@@ -5171,9 +6199,11 @@
   ],
   "xylem": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://www.xylem.com",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://www.xylem.com"
@@ -5181,9 +6211,11 @@
   ],
   "yardi-systems": [
    {
+    "checks": 10,
     "field": "website",
     "final": "https://www.yardi.com",
     "kind": "unread",
+    "since": "2026-10-21",
     "status": 403,
     "title": "",
     "url": "https://www.yardi.com"
@@ -5191,9 +6223,11 @@
   ],
   "yellowdig": [
    {
+    "checks": 1,
     "field": "website",
     "final": "https://yellowdig.co",
     "kind": "unread",
+    "since": "2026-12-23",
     "status": 403,
     "title": "",
     "url": "https://yellowdig.co"
@@ -5201,9 +6235,11 @@
   ],
   "yunex-traffic": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.yunextraffic.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.yunextraffic.com",
@@ -5212,9 +6248,11 @@
   ],
   "zaristai": [
    {
+    "checks": 7,
     "field": "website",
     "final": "https://www.zaristai.io/",
     "kind": "moved",
+    "since": "2026-11-11",
     "status": 200,
     "title": "AI-Powered Tutor, Accessibility, & Curriculum Tools",
     "url": "https://www.aristai.io"
@@ -5222,9 +6260,11 @@
   ],
   "zenrobotics": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.terex.com/zenrobotics",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Home | Robotic Waste Sorting | ZenRobotics",
     "url": "https://zenrobotics.com"
@@ -5232,9 +6272,11 @@
   ],
   "zetron": [
    {
+    "checks": 4,
     "field": "website",
     "final": "https://www.zetron.com",
     "kind": "unread",
+    "since": "2026-12-02",
     "status": null,
     "title": "",
     "url": "https://www.zetron.com",
@@ -5243,9 +6285,11 @@
   ],
   "zonar-systems": [
    {
+    "checks": 13,
     "field": "website",
     "final": "https://www.zonar.com/",
     "kind": "moved",
+    "since": "2026-10-05",
     "status": 200,
     "title": "Proven fleet management technology for safety & efficiency | Zonar",
     "url": "https://www.zonarsystems.com"
