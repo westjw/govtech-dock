@@ -96956,6 +96956,213 @@ def check_every_published_link_is_rechecked() -> int:
         errors += fail("the desk publisher does not pause for the links job")
     return errors
 
+def check_the_link_check_remembers_and_files_its_piles() -> int:
+    """A website that stops answering is counted week over week and reaches a person.
+
+    The weekly check rewrote data/link_health.json whole, so a site dead for
+    eight weeks read like one that timed out once, and nothing but the
+    Acquisitions queue (redirects only) ever read the file: over the eight
+    weekly files to 2026-12-23, 45 published companies' websites gave no
+    answer every week and nobody was told. Held here: `since` and `checks`
+    carry from one file to the next for as long as the answer is the same
+    kind; a refusal (a 403, a dropped connection: 124 websites that day, a
+    site turning the runner's network away) is never counted with the ones
+    that are gone (50); the www / no-www twin is asked before a domain is
+    called gone (www.sspco.com); a page whose title and heading never name
+    the company is listed as a suspicion and changes nothing; and each pile
+    is one row of the open-problems register that a person's dismissal
+    settles for good.
+    """
+    import datetime as dt
+    import link_check as L
+    import open_problems as op
+    errors = 0
+    today = dt.date.today()
+
+    def day(weeks_ago: int) -> str:
+        return (today - dt.timedelta(days=7 * weeks_ago)).isoformat()
+
+    def row(url, **kw):
+        return {"field": "website", "url": url, "kind": "unread", "status": None,
+                "final": url, "title": "", **kw}
+
+    w1 = {"checked_on": day(2), "links": {
+        "zz-dead": [row("https://dead.example", why="no such domain")],
+        "zz-wall": [row("https://wall.example", status=403)],
+        "zz-blip": [row("https://blip.example", why="timed out")]}}
+    L.carry(None, w1["links"], day(2))
+    w2 = {"checked_on": day(1), "links": {
+        "zz-dead": [row("https://dead.example", why="timed out")],
+        "zz-wall": [row("https://wall.example", status=403)],
+        "zz-flip": [row("https://flip.example", status=403)]}}
+    L.carry(w1, w2["links"], day(1))
+    w3 = {"checked_on": day(0), "links": {
+        "zz-dead": [row("https://dead.example", status=404)],
+        "zz-wall": [row("https://wall.example", why="connection dropped")],
+        "zz-flip": [row("https://flip.example", why="timed out")],
+        "zz-out": [dict(row("https://out.example", why="no such domain"))],
+        "zz-fixed": [dict(row("https://old-address.example", why="no such domain"))]}}
+    L.carry(w2, w3["links"], day(0))
+    got = {cid: (rows[0].get("since"), rows[0].get("checks")) for cid, rows in w3["links"].items()}
+    if got.get("zz-dead") != (day(2), 3):
+        errors += fail(f"a website silent three checks running reads since/checks {got.get('zz-dead')}, "
+                       f"not ({day(2)}, 3): a different silence each week is still the same dead site")
+    if got.get("zz-wall") != (day(2), 3):
+        errors += fail(f"a website refusing three checks running reads {got.get('zz-wall')}: a 403 and a "
+                       f"dropped connection are both the site turning the check away")
+    if got.get("zz-flip") != (day(0), 1):
+        errors += fail(f"a link that went from refusing to silent kept its count: {got.get('zz-flip')}")
+    again = json.loads(json.dumps(w3))
+    L.carry(w3, again["links"], day(0))
+    if again["links"]["zz-dead"][0].get("checks") != 3:
+        errors += fail("a second run on the same day counted the same check twice")
+    old = {"checked_on": day(1), "links": {"zz-dead": [row("https://dead.example", why="timed out")]}}
+    new = {"zz-dead": [row("https://dead.example", why="timed out")]}
+    L.carry(old, new, day(0))
+    if (new["zz-dead"][0].get("since"), new["zz-dead"][0].get("checks")) != (day(1), 2):
+        errors += fail("a row from a file written before since/checks existed must count as one check, "
+                       "dated that file's day")
+    for bump in ("zz-out", "zz-fixed"):
+        w3["links"][bump][0].update(since=day(6), checks=7)
+    cos = [{"id": "zz-dead", "name": "Dead Co", "website": "https://dead.example"},
+           {"id": "zz-wall", "name": "Wall Co", "website": "https://wall.example"},
+           {"id": "zz-flip", "name": "Flip Co", "website": "https://flip.example"},
+           {"id": "zz-out", "name": "Out Co", "website": "https://out.example", "out_of_scope": {"on": day(9)}},
+           {"id": "zz-fixed", "name": "Fixed Co", "website": "https://new-address.example"}]
+    found = L.piles(w3, cos)
+    if [r["id"] for r in found["gone"]] != ["zz-dead"]:
+        errors += fail(f"the not-answering pile is {[r['id'] for r in found['gone']]}, not ['zz-dead']: three "
+                       f"checks running, in scope, and the website still the one on file")
+    if [r["id"] for r in found["refused"]] != ["zz-wall"]:
+        errors += fail(f"the refused pile is {[r['id'] for r in found['refused']]}, not ['zz-wall']: a site "
+                       f"that turns the check away is never counted with the ones that are gone")
+
+    # THE OTHER SPELLING, before a domain is called gone
+    if L.sibling_of("https://www.gone.example/about") != "https://gone.example/about" \
+            or L.sibling_of("https://example.co.uk") != "https://www.example.co.uk" \
+            or L.sibling_of("https://jobs.sub.example.com/x") is not None:
+        errors += fail("sibling_of does not swap www on and off (and only for a site's own two spellings)")
+    pages = {"https://www.gone.example": (None, "https://www.gone.example", "", "no such domain"),
+             "https://gone.example": (200, "https://gone.example/", "<title>Gone Co | Permits</title> software"),
+             "https://fine.example": (200, "https://fine.example/", "<title>Home</title><h1>Riverbend Steel "
+                                                                    "Fabricators</h1> structural steel"),
+             "https://named.example": (200, "https://named.example/", "<title>Named Co | Budgets</title>")}
+    asked: list = []
+
+    def stub(u):
+        asked.append(u)
+        return pages.get(u, (None, u, "", "connection refused"))
+    twins = [{"id": "zz-gone", "name": "Gone Co", "website": "https://www.gone.example"},
+             {"id": "zz-fine", "name": "Fine Ledger Systems", "website": "https://fine.example"},
+             {"id": "zz-named", "name": "Named Co", "website": "https://named.example"}]
+    names: dict = {}
+    try:
+        res = L.check(twins, get=stub, workers=1, names=names)
+    except Exception as exc:                               # noqa: BLE001
+        return errors + fail(f"link_check.check could not be driven: {exc!r}")
+    gone = res["zz-gone"][0]
+    if gone.get("kind") != "unread" or (gone.get("sibling") or {}).get("url") != "https://gone.example" \
+            or (gone.get("sibling") or {}).get("kind") != "ok":
+        errors += fail(f"a dead www address whose bare domain answers reads {gone}: the twin is evidence "
+                       f"on the row, and the published link stays unread")
+    if "https://www.fine.example" in asked or "https://www.named.example" in asked:
+        errors += fail("the www twin was asked of a link that answered")
+    gone.update(since=day(3), checks=4)
+    pile = L.piles({"links": {"zz-gone": [gone]}}, twins)["gone"]
+    if not pile or pile[0].get("answers_at") != "https://gone.example":
+        errors += fail(f"a row whose other spelling answers does not say so in the pile: {pile}")
+
+    # DOES THE PAGE NAME THE COMPANY: a suspicion, off the title and h1 in hand
+    if set(names) != {"zz-fine"} or names["zz-fine"].get("kind") != "never_names" \
+            or "Riverbend" not in (names["zz-fine"].get("h1") or ""):
+        errors += fail(f"check() filled names with {names}: only the website whose title and heading never "
+                       f"name its company (the h1 counts: the title was 'Home')")
+    if res["zz-fine"][0].get("kind") != "ok" or "https://fine.example" in L.hidden({"links": res}):
+        errors += fail("a name suspicion changed what the link is or hid it; it is for a person only")
+    others = L._names_on_file([{"id": "zz-peak", "name": "Granite Peak Software"}, {"id": "zz-apex", "name": "Apex"}])
+    civic = {"id": "zz-civic", "name": "Civic Ledger Systems", "website": "https://www.cvl-site.example"}
+    cases = (
+        ("its own name", civic, "Civic Ledger | Budget software for towns", "", None),
+        ("a title that says nothing", civic, "Home", "", None),
+        ("another firm's page", civic, "Riverbend Steel Fabricators | Structural steel since 1961", "", "never_names"),
+        ("another company on file", civic, "Granite Peak | Permitting for counties", "", "names_another"),
+        ("a short name on file is anyone's word", civic, "Apex", "Welcome", None),
+        ("an alias a person added", dict(civic, also_known_as=["Riverbend Steel"]),
+         "Riverbend Steel Fabricators | Structural steel since 1961", "", None),
+        ("the parent on file", dict(civic, parent="Granite Peak Software"),
+         "Granite Peak | Permitting for counties", "", None),
+        ("its initials", {"id": "zz-nrc", "name": "National Research Center", "website": "https://www.n-r-c.example"},
+         "NRC | Surveys for local government", "", None),
+        ("the label of its own address", {"id": "zz-lab", "name": "Tyler Technologies", "website": "https://www.tylertech.example"},
+         "TylerTech Careers and Products", "", None),
+    )
+    for what, c, title, h1, want in cases:
+        g = L.name_suspicion(c, title, h1, others)
+        if (g or {}).get("kind") != want:
+            errors += fail(f"name_suspicion on {what} ({title!r}) gave {g}, wanted {want}")
+    g = L.name_suspicion(civic, "Granite Peak | Permitting for counties", "", others) or {}
+    if g.get("other") != "zz-peak":
+        errors += fail(f"a page naming another company on file does not say which: {g}")
+    named = {"names": {"zz-civic": {"url": civic["website"], "kind": "never_names",
+                                    "title": "Riverbend Steel Fabricators", "h1": "", "since": day(0), "checks": 1}}}
+    if [r["id"] for r in L.piles(named, [civic])["names"]] != ["zz-civic"]:
+        errors += fail("a name suspicion on a published company's website on file is not in the pile")
+    if L.piles(named, [dict(civic, also_known_as=["Riverbend Steel"])])["names"]:
+        errors += fail("an alias added since the check did not settle the suspicion")
+    if L.piles(named, [dict(civic, website="https://other.example")])["names"]:
+        errors += fail("a suspicion about a website no longer on file stayed in the pile")
+
+    # ONE REGISTER ROW A PILE, and a person's word on it stands
+    def pile_of(n, start=0):
+        return [{"id": f"zz-co-{i}", "name": f"Co {i}", "url": f"https://co{i}.example", "since": day(4),
+                 "checks": 5, "why": "no such domain"} for i in range(start, start + n)]
+    reg: list = []
+    L.keep_register({"gone": pile_of(2), "refused": [dict(r, why="HTTP 403") for r in pile_of(3, 10)],
+                     "names": []}, day(1), register=reg, dismissed=set())
+    by = {r["id"]: r for r in reg}
+    gone_id, wall_id = f"{L.REGISTER['gone']}-{day(1)}", f"{L.REGISTER['refused']}-{day(1)}"
+    if set(by) != {gone_id, wall_id}:
+        errors += fail(f"the first check filed {sorted(by)}: one row for each pile that holds anything, none "
+                       f"for an empty one")
+    else:
+        if by[gone_id].get("count") != 2 or by[gone_id].get("subject_ids") != ["zz-co-0", "zz-co-1"] \
+                or by[wall_id].get("count") != 3 or set(by[gone_id]["subject_ids"]) & set(by[wall_id]["subject_ids"]):
+            errors += fail("the two piles' rows do not each carry their own count and companies")
+        for r in reg:
+            if op.problems_with(r) or r.get("kind") != "pile" or r.get("topic") != "websites":
+                errors += fail(f"the register refuses the row the link check files: {op.problems_with(r)}")
+        L.keep_register({"gone": pile_of(3), "refused": []}, day(0), register=reg, dismissed=set())
+        if len(reg) != 2 or by[gone_id].get("count") != 3 or by[gone_id].get("filed_on") != day(1):
+            errors += fail("the next check did not bring the open row up to date in place (its count, "
+                           "the day it was first filed)")
+        if by[wall_id].get("status") != "resolved" or by[wall_id].get("resolved_by") != L.REGISTER_BY:
+            errors += fail("a pile that emptied left its row open")
+        # he dismissed it at the desk: the same pile files nothing, a new company files a new row
+        before = json.dumps(reg, sort_keys=True)
+        said = L.keep_register({"gone": pile_of(3)}, today.isoformat(), register=reg, dismissed={gone_id})
+        if json.dumps(reg, sort_keys=True) != before:
+            errors += fail(f"a row the owner dismissed at the desk was written to again: {said}")
+        L.keep_register({"gone": pile_of(4)}, (today + dt.timedelta(days=7)).isoformat(), register=reg,
+                        dismissed={gone_id})
+        newer = [r for r in reg if r["id"].startswith(L.REGISTER["gone"]) and r["id"] != gone_id]
+        if len(newer) != 1 or newer[0].get("count") != 4 or by[gone_id].get("count") != 3:
+            errors += fail("a company that joined the pile after he settled its row did not get a new row "
+                           "(the settled one must stay as he left it)")
+    big = L._register_row("gone", [dict(r, why=w) for r, w in zip(pile_of(160), list(dict(L.SILENCES)) * 20)], day(0))
+    wall = L._register_row("refused", pile_of(160), day(0))
+    sus = L._register_row("names", [dict(r, why="names zz-peak") for r in pile_of(160)], day(0))
+    for r in (big, wall, sus):
+        bad = op.problems_with(dict(r, id="co-websites-test", filed_on=day(0)))
+        if bad:
+            errors += fail(f"a large pile's row breaks the register's rules: {bad}")
+    if "SUSPICION" not in sus["says"] or "not a dead site" not in wall["says"]:
+        errors += fail("the name pile must say it is a suspicion, and the refused pile that it is not a dead site")
+    y = (ROOT / ".github" / "workflows" / "links.yml").read_text()
+    if "data/open_problems.json" not in y:
+        errors += fail("links.yml does not stage data/open_problems.json: the piles would stay on the runner")
+    return errors
+
+
 def check_a_pruned_row_cannot_leak_into_the_archive() -> int:
     """A sandboxed write must never reach the owner's real archive.
 
@@ -132265,6 +132472,7 @@ def main() -> int:
     errors += check_the_sign_in_secrets_are_made_and_shown_once()
     errors += check_the_claim_moves_to_hq_on_one_switch()
     errors += check_every_published_link_is_rechecked()
+    errors += check_the_link_check_remembers_and_files_its_piles()
     errors += check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw()
     errors += check_a_pruned_row_cannot_leak_into_the_archive()
     errors += check_a_pruned_row_lands_in_its_months_file()

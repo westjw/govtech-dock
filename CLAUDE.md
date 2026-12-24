@@ -9559,6 +9559,27 @@ connections.
   `moved_to()` hands that to the Acquisitions queue.
 - A domain that is for sale over plain http is hidden like one over https.
 
+**The check remembers, and its answer reaches the desk (2026-12-24).** The file
+was rewritten whole each Wednesday and only the Acquisitions queue read it: 45
+published websites gave no answer in all eight weekly files to 12-23.
+- Every listed link carries `since` and `checks` (`carry`), kept while the
+  answer is the same kind (`state`): gone (no answer, 404, 410) or refused (any
+  other error status, or a dropped connection: a server that hangs up is there).
+- `piles` lists published websites gone or refused `PILE_CHECKS` (3) checks
+  running, never added together (12-23: 50 gone, 124 refused; all 40 dropped
+  connections began the same week). `sibling` is the www / no-www twin, asked
+  before a domain is called gone.
+- `names`: websites whose title and h1 never name the company, any alias,
+  brand, parent or its own address label (`name_suspicion`; no request, no
+  model). A suspicion only: a same-name stranger passes it, and an alias a
+  person adds settles it. Never changes or hides anything.
+- Each pile is one open-problems row (`keep_register`, ids in `REGISTER`).
+  `--write` updates the newest row that is open and not dismissed; a row a
+  person settled is never written again, and a new one is filed only for a
+  company the settled rows did not list. `--piles` prints them; `--recount`
+  rebuilt the history from the weekly files in git.
+- `check_the_link_check_remembers_and_files_its_piles` (seven mutants).
+
 ## Jobs posted on SLED HQ reach the board through a feed (2026-10-05)
 
 The recruiter side lives in SLED HQ (owner, 2026-10-01), and HQ never writes

@@ -51,7 +51,8 @@ jobs:
         run: |
           git config user.name  "westjw"
           git config user.email "67345260+westjw@users.noreply.github.com"
-          git add data/link_health.json
+          # the three pile rows link_check.py keeps in the register ride with it
+          git add data/link_health.json data/open_problems.json
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0

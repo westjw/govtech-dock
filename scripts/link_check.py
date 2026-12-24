@@ -4,6 +4,7 @@
     python3 scripts/link_check.py              # check and report; nothing written
     python3 scripts/link_check.py --write      # data/link_health.json
     python3 scripts/link_check.py --id fathom
+    python3 scripts/link_check.py --piles      # who has not answered for weeks; nothing fetched
 
 THE CHECK THAT RE-ASKS. find_websites.identifies() judges a website once, at
 discovery, and site_identity.py re-reads only the pages cached back then. A
@@ -30,6 +31,16 @@ FOUR FINDINGS, and only the first two hide a link:
             the only one that says the address is dead), and `plain_http` is
             where the same address goes over http - evidence for the record,
             and a for-sale page there hides the link like one over https.
+
+AND IT REMEMBERS (2026-12-24). Each listed link carries `since` and `checks`:
+the day it first gave this kind of answer and how many checks running it has.
+Three piles come off that, each one row in the open-problems register that
+--write keeps current (keep_register): published websites that gave no answer
+for PILE_CHECKS checks, those that REFUSE the check (a 403 is the site turning
+this network away, never a dead site: the two are never added together), and
+websites whose title and heading never name the company (`names`, a suspicion
+for a person, never a change). `sibling` is the same address with or without
+www, asked before a domain is called gone.
 
 build_board reads link_health.json and does not publish a link flagged spam or
 for_sale (the record is untouched; a person fixes it from the admin), unless the
@@ -63,6 +74,7 @@ MARKET = re.compile(r"(^|\.)(hugedomains|dan|afternic|sedo|dynadot|undeveloped|"
 LANDER = re.compile(r"/lander(/|$|\?)", re.I)
 TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 TAGS = re.compile(r"<(script|style|noscript)\b.*?</\1>|<[^>]+>", re.S | re.I)
+H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.S | re.I)
 
 
 def registrable(host: str) -> str:
@@ -206,16 +218,50 @@ def moved_to(row: dict) -> str | None:
     return None
 
 
-def check(companies: list, get=fetch, workers: int = 8) -> dict:
-    """{company_id: [{field, url, kind, status, final, title, why?, plain_http?}]}
-    for every link."""
+def sibling_of(url: str) -> str | None:
+    """The same address at the other spelling of its host: www.example.com for
+    example.com and back. None for any other host (jobs.example.com has no
+    such twin)."""
+    parts = up.urlsplit(url)
+    host = (parts.hostname or "").lower()
+    if not host or parts.port:
+        return None
+    if host.startswith("www."):
+        other = host[4:]
+    elif host == registrable(host):
+        other = "www." + host
+    else:
+        return None
+    return up.urlunsplit((parts.scheme, other, parts.path, parts.query, ""))
+
+
+def headings(html: str) -> str:
+    """The page's main headings as a reader sees them (the first three h1s)."""
+    out = []
+    for m in H1.finditer((html or "")[:300000]):
+        t = re.sub(r"\s+", " ", htmllib.unescape(TAGS.sub(" ", m.group(1)))).strip()
+        if t:
+            out.append(t[:160])
+        if len(out) == 3:
+            break
+    return " | ".join(out)
+
+
+def check(companies: list, get=fetch, workers: int = 8, names: dict | None = None) -> dict:
+    """{company_id: [{field, url, kind, status, final, title, why?, plain_http?,
+    sibling?}]} for every link. Pass `names` (a dict) to have it filled with
+    the websites whose title and heading never name their company
+    (name_suspicion), from the pages already fetched here: no page is asked
+    twice for it."""
     jobs = [(c["id"], field, url) for c in companies for field, url in links_of(c)]
     seen: dict = {}
+    heads: dict = {}
     out: dict = {}
 
     def one(url):
         status, final, body, why = (tuple(get(url)) + ("",))[:4]
         res = judge(url, status, final, body)
+        heads[url] = headings(body)
         if status is None:
             res["why"] = why or "network error"
         # PLAIN HTTP, AS EVIDENCE ONLY. The published https link stays unread
@@ -228,6 +274,18 @@ def check(companies: list, get=fetch, workers: int = 8) -> dict:
             if s2 == 200 and b2:
                 plain = judge(url, s2, f2, b2)
                 res["plain_http"] = {"kind": plain["kind"], "final": f2, "title": plain["title"]}
+        # THE OTHER SPELLING, BEFORE A DOMAIN IS CALLED GONE. Of the 14
+        # websites "no such domain" on 2026-12-23, two were only the spelling
+        # on file: www.sspco.com has no address and sspco.com answers. One
+        # more request, for a link that gave no answer at all; evidence for
+        # the record, like plain_http - the published link stays unread.
+        twin = sibling_of(url) if status is None else None
+        if twin:
+            s3, f3, b3, _w = (tuple(get(twin)) + ("",))[:4]
+            if s3 == 200 and b3:
+                there = judge(twin, s3, f3, b3)
+                res["sibling"] = {"url": twin, "kind": there["kind"], "final": f3,
+                                  "title": there["title"]}
         return res
 
     urls = sorted({u for _, _, u in jobs})
@@ -239,7 +297,334 @@ def check(companies: list, get=fetch, workers: int = 8) -> dict:
                 print(f"  ... {n}/{len(urls)} links", flush=True)
     for cid, field, url in jobs:
         out.setdefault(cid, []).append({"field": field, "url": url, **seen[url]})
+    if names is not None:
+        others = _names_on_file(companies)
+        for c in companies:
+            web = (c.get("website") or "").strip()
+            r = seen.get(web)
+            if not r or r["kind"] != "ok":
+                continue
+            found = name_suspicion(c, r.get("title") or "", heads.get(web) or "", others)
+            if found:
+                names[c["id"]] = {"url": web, **found}
     return out
+
+
+# DOES THE PAGE NAME THE COMPANY? The 2026-12-23 hand review corrected nine
+# websites that belonged to somebody else (a band, a steel firm, an agency's
+# page); the weekly check had a row for one of them, because a wrong site that
+# ANSWERS reads "ok". site_identity.py asks the question of page bodies cached
+# on a laptop (data/site_pages/ is not in the repo), so on GitHub nothing asked
+# it at all. This asks it here, of the title and h1 the check already holds:
+# no new request, no model.
+#
+# IT IS A SUSPICION. A title is one line: it cannot tell DragonForce the band
+# from DragonForce the vendor (the name is right there), and a company whose
+# site uses a brand the record does not carry reads as "never names". So the
+# finding goes to a person's pile and changes nothing; a name a person adds to
+# also_known_as settles it for good (site_identity.names_itself counts every
+# alias: "a person answered that question already").
+NAME_MIN_TEXT = 12       # "Home", "Welcome" and an empty title say nothing either way
+OTHER_NAME_MIN = 6       # a shorter name on file (Apex, Vector) is a word in anyone's title
+
+
+def _own_names(c: dict) -> list:
+    """Every name this record answers to: its name and aliases, its brands,
+    the parent or board owner on file (a page naming the buyer we already
+    know about is the Acquisitions queue's, not a new suspicion), and the
+    label of its own address (tylertech for tylertech.com)."""
+    out = [c.get("name") or ""] + [a for a in (c.get("also_known_as") or []) if isinstance(a, str)]
+    out += [b.get("name") or "" for b in (c.get("brands") or []) if isinstance(b, dict)]
+    out += [x for x in (c.get("parent"), c.get("board_owner")) if isinstance(x, str)]
+    if isinstance(c.get("acquired"), dict):
+        out.append(str(c["acquired"].get("parent") or ""))
+    label = registrable(up.urlsplit(c.get("website") or "").hostname or "").split(".")[0]
+    out.append(label)
+    return [n for n in out if n.strip()]
+
+
+def _names_on_file(companies: list) -> list:
+    """(id, pattern) for every company whose name is long enough to be looked
+    for as whole words in another company's title."""
+    out = []
+    for c in companies:
+        core = " ".join(site_identity._core(c.get("name") or ""))
+        if len(site_identity._norm(core)) >= OTHER_NAME_MIN:
+            out.append((c["id"], re.compile(r"(?<![A-Za-z0-9])" + re.escape(core) + r"(?![A-Za-z0-9])", re.I)))
+    return out
+
+
+def name_suspicion(c: dict, title: str, h1: str, others: list) -> dict | None:
+    """None when the title or heading names the company (or says too little to
+    tell); else {kind: names_another | never_names, title, h1, other?}."""
+    text = f"{title} | {h1}" if h1 else title
+    if len(re.sub(r"[^A-Za-z0-9]", "", text)) < NAME_MIN_TEXT:
+        return None
+    own = _own_names(c)
+    if site_identity.names_itself(text, own):
+        return None
+    # its initials, as a word of capitals: "NRC | Research for local government"
+    for n in own:
+        caps = "".join(t[0] for t in site_identity._core(n) if t[:1].isalpha()).upper()
+        if len(caps) >= 3 and re.search(r"(?<![A-Za-z0-9])" + re.escape(caps) + r"(?![A-Za-z0-9])", text):
+            return None
+    found = {"title": title[:160], "h1": h1[:160]}
+    for oid, pat in others:
+        if oid != c.get("id") and pat.search(text):
+            return {"kind": "names_another", "other": oid, **found}
+    if not site_identity.dominant(text, {t.lower() for n in own for t in site_identity._core(n)}):
+        return None
+    return {"kind": "never_names", **found}
+
+
+# HOW LONG HAS IT BEEN LIKE THIS. link_health.json was rewritten whole every
+# Wednesday, so a website dead for eight weeks looked exactly like one that
+# timed out once: over the eight weekly files 2026-11-04..12-23, 45 published
+# companies' websites gave no answer or a 404 EVERY week and nothing said so
+# (13 of them domains gone from DNS). `since` and `checks` are carried from
+# the last file to this one, for as long as the link keeps giving the same
+# kind of answer.
+PILE_CHECKS = 3
+
+
+def state(r: dict) -> str:
+    """The kind of answer a link gave, for "the same as last week". No answer
+    at all and a 404/410 are one state (gone: a dead domain times out one week
+    and fails DNS the next); any other refusal or error status is another
+    (refused: the site answered and turned the check away).
+
+    A DROPPED CONNECTION IS A SERVER THAT IS THERE. Of the 90 websites with no
+    HTTP answer for three checks on 2026-12-23, 40 were "connection dropped"
+    and all 40 began in the same week (2026-12-02): a wall hanging up on
+    the runner's network, which is a refusal without a status line. Counted as
+    gone they would have outnumbered the 50 that are."""
+    if r.get("kind") != "unread":
+        return str(r.get("kind"))
+    status = r.get("status")
+    if status is None:
+        return "refused" if r.get("why") == "connection dropped" else "gone"
+    if status in (404, 410):
+        return "gone"
+    return "refused" if isinstance(status, int) and status >= 400 else "unread"
+
+
+def carry(prev: dict | None, links: dict, today: str, names: dict | None = None) -> dict:
+    """Stamp `since` and `checks` on every listed link (and name suspicion)
+    from the previous check's file. A row the last file lists in the same
+    state keeps its `since` and counts one more check; anything else starts
+    today at 1. A second run on the same day counts nothing twice. A row from
+    a file written before 2026-12-24 has no `since`: that file's own day
+    stands in, and it counts as one check."""
+    prev = prev if isinstance(prev, dict) else {}
+    prev_day = prev.get("checked_on")
+    was = {(cid, r.get("field"), r.get("url")): r
+           for cid, rows in (prev.get("links") or {}).items() if isinstance(rows, list)
+           for r in rows if isinstance(r, dict)}
+
+    def stamp(r: dict, p: dict | None, same: bool) -> None:
+        if p and same:
+            n = int(p.get("checks") or 1)
+            r["since"] = p.get("since") or prev_day or today
+            r["checks"] = n if prev_day == today else n + 1
+        else:
+            r["since"], r["checks"] = today, 1
+
+    for cid, rows in links.items():
+        for r in rows:
+            p = was.get((cid, r.get("field"), r.get("url")))
+            stamp(r, p, bool(p) and state(p) == state(r))
+    was_named = prev.get("names") if isinstance(prev.get("names"), dict) else {}
+    for cid, r in (names or {}).items():
+        p = was_named.get(cid) if isinstance(was_named.get(cid), dict) else None
+        stamp(r, p, bool(p) and p.get("url") == r.get("url") and p.get("kind") == r.get("kind"))
+    return links
+
+
+def piles(health: dict | None, companies: list) -> dict:
+    """{"gone": [...], "refused": [...], "names": [...]}: the published
+    companies (in scope, the website still the one on file) whose website has
+    given no answer, or a refusal, for PILE_CHECKS checks running, and those
+    whose page never names them. Each row: id, name, url, since, checks, why.
+
+    THE TWO ARE NEVER ADDED TOGETHER. HTTP 403 rows went from 92 to 174 in the
+    one week to 2026-12-23: that is sites refusing the check's network, and a
+    browser opens them. Counted with the dead ones it would bury the 45 that
+    are really gone under a hundred that are fine."""
+    health = health if isinstance(health, dict) else {}
+    live = {c["id"]: c for c in companies if isinstance(c, dict) and c.get("id")
+            and not c.get("out_of_scope") and (c.get("website") or "").strip()}
+    out: dict = {"gone": [], "refused": [], "names": []}
+    for cid, rows in (health.get("links") or {}).items():
+        c = live.get(cid)
+        for r in rows if c and isinstance(rows, list) else []:
+            if r.get("field") != "website" or r.get("url") != c["website"].strip():
+                continue
+            st = state(r)
+            if st not in ("gone", "refused") or int(r.get("checks") or 0) < PILE_CHECKS:
+                continue
+            twin = r.get("sibling") if isinstance(r.get("sibling"), dict) else {}
+            out[st].append({"id": cid, "name": c.get("name"), "url": r["url"],
+                            "since": r.get("since"), "checks": r.get("checks"),
+                            "why": r.get("why") or f"HTTP {r.get('status')}",
+                            **({"answers_at": twin.get("url")} if twin.get("kind") in ("ok", "moved") else {})})
+    named = health.get("names") if isinstance(health.get("names"), dict) else {}
+    for cid, r in named.items():
+        c = live.get(cid)
+        if not c or not isinstance(r, dict) or r.get("url") != c["website"].strip():
+            continue
+        # asked again of the record as it is NOW: an alias added since the
+        # check settles the row before the next one runs
+        if site_identity.names_itself(f"{r.get('title') or ''} | {r.get('h1') or ''}", _own_names(c)):
+            continue
+        out["names"].append({"id": cid, "name": c.get("name"), "url": r["url"],
+                             "since": r.get("since"), "checks": r.get("checks"),
+                             "why": (f"names {r.get('other')}" if r.get("kind") == "names_another"
+                                     else "never names the company"),
+                             "title": r.get("title") or r.get("h1") or ""})
+    for rows in out.values():
+        rows.sort(key=lambda x: (x.get("since") or "", x["id"]))
+    return out
+
+
+# ONE ROW A PILE IN THE OPEN-PROBLEMS REGISTER, KEPT CURRENT HERE. The check's
+# answer used to stop in link_health.json, which only the Acquisitions queue
+# reads (and only for redirects): 45 dead websites for eight weeks and nobody
+# was told. A pile is one register row with its count (the register's own
+# rule), and its ids are these prefixes, so the desk's "Open problems" tab
+# shows it with no new tab to build.
+REGISTER_BY = "agent:links-weekly"
+REGISTER = {
+    "gone": "co-websites-not-answering",
+    "refused": "co-websites-refuse-the-link-check",
+    "names": "co-websites-name-suspicion",
+}
+# the owner's question about what a dead or hidden website should do to the
+# company's listing; the pile's next step points at it and decides nothing
+OWNER_QUESTION = "co-website-hidden-or-dead-what-then"
+
+
+def _register_row(kind: str, rows: list, day: str) -> dict:
+    n = len(rows)
+    oldest = min((r.get("since") or day) for r in rows) if rows else day
+    whys: dict = {}
+    for r in rows:
+        whys[r["why"]] = whys.get(r["why"], 0) + 1
+    reasons = ", ".join(f"{w} {k}" for w, k in sorted(whys.items(), key=lambda x: (-x[1], x[0]))[:8])
+    listing = "The list, each with its reason and date: python3 scripts/link_check.py --piles."
+    if kind == "gone":
+        twins = sum(1 for r in rows if r.get("answers_at"))
+        subject = f"{n} published companies' websites have not answered for {PILE_CHECKS} weekly checks or more"
+        says = (f"At the weekly link check of {day} the website on file for {n} published companies gave "
+                f"no answer or a 404, each for at least {PILE_CHECKS} checks running; the longest since "
+                f"{oldest}. By reason: {reasons}. {twins} of them answer at the other spelling of the "
+                f"address (with or without www), so only the address on file is wrong. {listing}")
+        nxt = ("Open each in a browser. Where the other spelling answers, save that address on the "
+               "company. Where the company moved or was bought, save its new website or merge it at the "
+               f"desk. Where nothing of theirs is left, it is yours to rule (see {OWNER_QUESTION}). A "
+               "site that answers again leaves this pile at the next weekly check.")
+    elif kind == "refused":
+        subject = (f"{n} published companies' websites turn the weekly link check away "
+                   f"({PILE_CHECKS} checks or more)")
+        says = (f"At the weekly link check of {day} the website on file for {n} published companies "
+                f"answered with a refusal or a server error, or hung up, each for at least {PILE_CHECKS} checks "
+                f"running; the longest since {oldest}. By answer: {reasons}. This is the site turning the "
+                f"check's network or its user agent away, not a dead site, and a browser may open every "
+                f"one: these are kept apart from the websites that do not answer at all. {listing}")
+        nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. If the "
+               "count keeps growing the cure is on the crawler's side (signed requests, or running the "
+               "check from another network), never one record at a time.")
+    else:
+        other = sum(1 for r in rows if r["why"].startswith("names "))
+        subject = f"{n} websites on file may not be the company's own (a suspicion from the page's title)"
+        says = (f"A SUSPICION, not a finding. At the weekly link check of {day} the title and main "
+                f"heading of the website on file for {n} published companies never name the company or "
+                f"any other name on its record; {other} of those name another company on file. A site "
+                f"that uses a brand the record does not carry reads the same way. Nothing was changed "
+                f"and no link is hidden. {listing}")
+        nxt = ("Open each site. If it is theirs under another name, add that name to the company's "
+               "also-known-as and it leaves this pile. If it is another firm's site, correct the "
+               "website on the company, then have its news and write-up read again.")
+    return {"area": "companies", "topic": "websites", "subject": subject, "says": says, "next": nxt,
+            "filed_by": REGISTER_BY, "status": "open", "kind": "pile", "count": n,
+            "evidence": ["data/link_health.json", "scripts/link_check.py"],
+            "subject_ids": [r["id"] for r in rows], "checked_on": day}
+
+
+def _desk_dismissed(data: pathlib.Path) -> set:
+    """The open-problem ids a person dismissed at the desk (admin_dismissed
+    .json, queue `problems`, in either shape that file has been written)."""
+    try:
+        d = json.loads((data / "admin_dismissed.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(d, dict):
+        return set()
+    nested = d.get("problems") if isinstance(d.get("problems"), dict) else {}
+    return set(nested) | {k.split(":", 1)[1] for k in d if k.startswith("problems:")}
+
+
+def keep_register(found: dict, day: str, register=None, dismissed: set | None = None) -> list:
+    """Bring the three pile rows of the open-problems register up to this
+    check. Returns what it did, in words.
+
+    A PERSON'S WORD ON A ROW STANDS. The register is "dismissed when it is
+    settled, and no script re-opens it": so the row this updates is the newest
+    one that is open and not dismissed at the desk. A row he resolved or
+    dismissed is never touched again, and a NEW row (the prefix and the day)
+    is filed only when the pile holds a company none of the settled rows
+    listed. An empty pile resolves its open row, in this script's own name."""
+    import open_problems as op
+    rows = op.load() if register is None else register
+    dismissed = _desk_dismissed(DATA) if dismissed is None else dismissed
+    said = []
+    for kind, base in REGISTER.items():
+        pile = found.get(kind) or []
+        mine = [r for r in rows if r["id"] == base or r["id"].startswith(base + "-2")]
+        live = [r for r in mine if r.get("status") == "open" and r["id"] not in dismissed]
+        if live:
+            row = max(live, key=lambda r: r.get("filed_on") or "")
+            if not pile:
+                row.update(status="resolved", resolved_on=day, resolved_by=REGISTER_BY, count=0,
+                           resolved_why=f"the pile was empty at the weekly link check of {day}")
+                said.append(f"{row['id']}: resolved, the pile is empty")
+                continue
+            row.update(_register_row(kind, pile, day), id=row["id"], filed_on=row["filed_on"],
+                       filed_by=row["filed_by"])
+            said.append(f"{row['id']}: {len(pile)}")
+        elif pile:
+            settled = {i for r in mine for i in (r.get("subject_ids") or [])}
+            new_id = f"{base}-{day}"
+            if (mine and not [r for r in pile if r["id"] not in settled]) or any(r["id"] == new_id for r in rows):
+                said.append(f"{base}: {len(pile)}, all in a row a person already settled; nothing filed")
+                continue
+            row = dict(_register_row(kind, pile, day), id=new_id, filed_on=day)
+            rows.append(row)
+            said.append(f"{new_id}: filed, {len(pile)}")
+        else:
+            continue
+    for r in rows:
+        if r.get("filed_by") == REGISTER_BY:
+            bad = op.problems_with(r)
+            if bad:
+                raise SystemExit(f"the register row {r['id']} breaks the register's rules ({'; '.join(bad)}); "
+                                 f"nothing was written to it")
+    if register is None and said:
+        op.save(rows)
+    return said
+
+
+def show_piles(found: dict) -> None:
+    labels = {"gone": f"no answer or a 404 for {PILE_CHECKS}+ checks",
+              "refused": f"refused the check for {PILE_CHECKS}+ checks (a site turning the check away, not a dead site)",
+              "names": "the page never names the company (a suspicion, nothing was changed)"}
+    for kind, label in labels.items():
+        rows = found.get(kind) or []
+        print(f"{len(rows)} published website(s): {label}")
+        for r in rows:
+            extra = f"; answers at {r['answers_at']}" if r.get("answers_at") else ""
+            extra += f"; title {r['title'][:60]!r}" if r.get("title") else ""
+            print(f"  {r['id']:38} {r['url']:46} {r['why']}, since {r.get('since')} "
+                  f"({r.get('checks')} check(s)){extra}")
 
 
 RULINGS = DATA / "link_rulings.json"
@@ -298,11 +683,52 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--id", default="")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--piles", action="store_true",
+                    help="print who has not answered, who refuses and whose page never names "
+                         "them, from link_health.json as it stands; fetches nothing. With "
+                         "--write, also brings the open-problems rows up to that file")
+    ap.add_argument("--recount", nargs="+", metavar="OLDER.json",
+                    help="rebuild since/checks on link_health.json from earlier weekly files, "
+                         "oldest first (git show <commit>:data/link_health.json); fetches "
+                         "nothing, and saves only with --write")
     a = ap.parse_args(argv)
     companies = json.loads((DATA / "companies.json").read_text())
+    if a.recount:
+        try:
+            now = json.loads(OUT.read_text())
+            older = [json.loads(pathlib.Path(p).read_text()) for p in a.recount]
+        except (OSError, ValueError) as exc:
+            print(f"--recount: {exc}", file=sys.stderr)
+            return 1
+        for h in older + [now]:
+            for rows in (h.get("links") or {}).values():
+                for r in rows:
+                    r.pop("since", None), r.pop("checks", None)
+        prev = None
+        for h in sorted(older, key=lambda h: h.get("checked_on") or "") + [now]:
+            carry(prev, h.get("links") or {}, h.get("checked_on") or "", h.get("names"))
+            prev = h
+        show_piles(piles(now, companies))
+        if a.write:
+            OUT.write_text(json.dumps(now, indent=1, sort_keys=True) + "\n")
+            print(f"wrote {OUT.relative_to(ROOT)}")
+        return 0
+    if a.piles:
+        try:
+            now = json.loads(OUT.read_text())
+        except (OSError, ValueError) as exc:
+            print(f"--piles: {exc}", file=sys.stderr)
+            return 1
+        found = piles(now, companies)
+        show_piles(found)
+        if a.write:
+            for line in keep_register(found, now.get("checked_on") or dt.date.today().isoformat()):
+                print(f"  open problems: {line}")
+        return 0
     if a.id:
         companies = [c for c in companies if c["id"] in set(a.id.split(","))]
-    res = check(companies, workers=a.workers)
+    names: dict = {}
+    res = check(companies, workers=a.workers, names=names)
     flagged = {cid: [r for r in rows if r["kind"] != "ok"] for cid, rows in res.items()}
     flagged = {k: v for k, v in flagged.items() if v}
     counts: dict = {}
@@ -326,16 +752,32 @@ def main(argv: list | None = None) -> int:
                     t = r["title"] or (r.get("plain_http") or {}).get("title") or ""
                     ok = " (cleared by the owner, published)" if cleared(r, rul) else ""
                     print(f"  {kind.upper():9} {cid}: {r['field']} {r['url']} -> {t[:70]!r}{ok}")
+    print(f"  {len(names)} website(s) whose title and heading never name the company "
+          f"(a suspicion for a person; nothing is changed)")
     if a.write and not a.id:
-        OUT.write_text(json.dumps({
+        today = dt.date.today().isoformat()
+        try:
+            prev = json.loads(OUT.read_text())
+        except (OSError, ValueError):
+            prev = None
+        carry(prev, flagged, today, names)
+        health = {
             "note": "What every link the board publishes led to when last checked "
                     "(scripts/link_check.py). build_board does not publish a link "
                     "flagged spam or for_sale. Only links that are not ok are listed. "
                     "'why' says why a link gave no answer; 'plain_http' is where the "
-                    "same address went over http, as evidence only.",
-            "checked_on": dt.date.today().isoformat(),
-            "counts": counts, "links": flagged}, indent=1, sort_keys=True) + "\n")
+                    "same address went over http and 'sibling' where its www / no-www "
+                    "twin went, as evidence only. 'since' and 'checks' say how long a "
+                    "link has given this kind of answer. 'names' lists websites whose "
+                    "title and heading never name the company: a suspicion for a "
+                    "person, never a finding.",
+            "checked_on": today,
+            "counts": counts, "links": flagged, "names": names}
+        OUT.write_text(json.dumps(health, indent=1, sort_keys=True) + "\n")
         print(f"wrote {OUT.relative_to(ROOT)}")
+        # all 2,470 records, not the --id few: a pile is about the whole file
+        for line in keep_register(piles(health, companies), today):
+            print(f"  open problems: {line}")
     return 0
 
 
