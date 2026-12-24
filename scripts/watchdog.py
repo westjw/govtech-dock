@@ -40,6 +40,12 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
   - the weekly conference scrub still reaches main, once it runs on its own.
     Written and asleep until its workflow has an automatic trigger: a button
     nobody presses is not a scrub that stopped. See scrub_faults().
+  - the self-test is green on main. The nightly runs the whole suite before
+    it reads a board, and a red run on a bot's push mails nobody: two nights
+    were lost that way on 2026-12-13 and 12-14. See selftest_faults().
+  - the board is not a crawl cycle behind main's hand-edited data. A data
+    commit reaches the site only when a crawl or a redraw draws it. See
+    undrawn_faults().
   - one vendor's boards have not all gone dark. Every iCIMS and Jibe board
     failed for six nights from 2026-12-18 and nothing said a whole vendor
     was down. See vendor_outage_faults().
@@ -387,6 +393,149 @@ def scrub_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, s
         return [("could not ask GitHub whether the conference scrub ran", f"{type(e).__name__}: {e}", False)]
 
 
+# THE SELF-TEST IS RED ON MAIN (2026-12-24). selftest.yml runs the whole suite on every
+# push to main, and a red run on a bot's or the Mac's push mails nobody. The nightly
+# refresh runs the same suite before it reads a single board, so it stops on the same
+# check: on 2026-12-13 and 12-14 a fixture with a hard-coded date had aged out, the push
+# self-test had been red for a day and a half (runs of 12-13 11:55Z and 12:39Z and 12-14
+# 12:40Z), and two nights had no refresh, no snapshot and no digest before anyone knew.
+SELFTEST_WORKFLOW = "selftest.yml"
+# How many of main's newest runs to read for one that FINISHED. selftest.yml cancels a
+# run when a newer push arrives, and a session pushes in bursts, so most are cancelled.
+SELFTEST_RUNS = 30
+# Conclusions that are an answer. Cancelled, skipped and neutral are not: no suite ran.
+_RED = ("failure", "timed_out", "startup_failure")
+
+
+def selftest_faults(env=None, fetch=None, root=None) -> list[tuple[str, str, bool]]:
+    """The newest self-test run on main that finished is red.
+
+    Asks GitHub for selftest.yml's newest runs on main and judges the newest one that
+    ran to an answer: success is fine, a failure is a HARD fault naming the run and its
+    commit, so the owner hears before the nightly stops on the same check. A run still
+    going, or cancelled by a newer push, is passed over for the one before it.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set; the workflow needs
+    `actions: read`). A failed question is SOFT and says "could not ask GitHub", which
+    watchdog.yml reads as "leave any open issue open"."""
+    env = os.environ if env is None else env
+    root = ROOT if root is None else pathlib.Path(root)
+    if not (root / ".github" / "workflows" / SELFTEST_WORKFLOW).exists():
+        return []
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    try:
+        got = fetch(f"/repos/{repo}/actions/workflows/{SELFTEST_WORKFLOW}/runs"
+                    f"?branch=main&per_page={SELFTEST_RUNS}")
+        runs = sorted((got or {}).get("workflow_runs") or [],
+                      key=lambda r: r.get("created_at") or "", reverse=True)
+        for r in runs:
+            if r.get("status") != "completed":
+                continue
+            if r.get("conclusion") == "success":
+                return []
+            if r.get("conclusion") in _RED:
+                sha = str(r.get("head_sha") or "")[:7]
+                return [(f"the self-test is red on main ({r.get('conclusion')}, at {sha})",
+                         f"selftest.yml's newest finished run on main, of {r.get('created_at')}, "
+                         f"did not pass, and a red run on a bot's push mails nobody. The nightly "
+                         f"refresh runs the same suite before it reads a board and will stop on "
+                         f"the same check: no crawl, no snapshot, no digest (two nights were lost "
+                         f"that way on 2026-12-13 and 12-14, to a fixture whose date had aged "
+                         f"out). Read the failing check: {r.get('html_url') or 'the run in Actions'}",
+                         True)]
+        return [(f"no self-test run has finished on main's last {len(runs)} runs",
+                 "every one was cancelled by a newer push, skipped, or is still running, so "
+                 "nothing says whether the suite the nightly runs first is green", False)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the self-test is green", f"{type(e).__name__}: {e}", False)]
+
+
+# THE BOARD IS BEHIND MAIN'S DATA (2026-12-24). data/board.json is drawn by the nightly
+# crawl and by a redraw (quick_rebuild.py --write: the role review, the conference scrub,
+# the desk's publish). A data commit made by hand between them is not on the board, or
+# the site, until one of those runs. On 2026-12-24 at 08:00Z the live site was the board
+# redrawn 12-23 20:36Z with ten input commits after it: 26 companies merged away or
+# removed still showed (18 postings), 98 hand captures taken down still listed, ten
+# corrected websites were the wrong ones, and 614 conference tags put on hold were live.
+#
+# WHY THIS ASKS GITHUB FOR DATES AND DOES NOT RUN `quick_rebuild.py --check`. That is the
+# exact question, and it cannot be asked from here: this job installs nothing, and
+# quick_rebuild imports the crawler (build_board, ats, requests). It is also red by
+# design for part of most days: every news sweep (four a day) moves `news_checked_on`,
+# which only the next crawl draws - 612 of the 818 organizations that differed on
+# 2026-12-24 differed in that field. So this measures the part a person must act on: a
+# file people and their sessions edit, committed after the board was last drawn, and
+# still undrawn a whole crawl cycle later. It is a floor, not the cure: the half day
+# between a hand commit and the next crawl is not a fault here (see DRAWN_GRACE).
+DRAWN_PATHS = ("data/board.json", "data/detail")
+# The redraw's inputs that are edited by hand (quick_rebuild.inputs_hash reads more:
+# news.json, link_health.json and the rest are swept by jobs and drawn by the crawl).
+DRAWN_INPUTS = ("data/companies.json", "data/manual.json", "data/conferences.json",
+                "data/scope_decisions.json", "data/scope_profiles.json", "data/claims.json")
+# One crawl cycle and its lateness. From 9 to 23 December 2026 the nightly committed its
+# board between 12:29Z and 02:56Z the next day, so at this job's 15:00Z a data commit made
+# just after yesterday's board can be 24 hours old with tonight's board still to come.
+# Replayed over main at 15:00Z for 25 November to 24 December, the oldest undrawn commit
+# was 17.5 hours old (24 December, the day above) and no healthy day came near 30. Past
+# 30, a night's crawl did not commit and the edit is still not on the site.
+DRAWN_GRACE = dt.timedelta(hours=30)
+
+
+def undrawn_faults(env=None, fetch=None, now=None) -> list[tuple[str, str, bool]]:
+    """Main's data has been ahead of the board for more than a crawl cycle.
+
+    The board was last drawn at the newest commit to data/board.json or data/detail.
+    A commit to one of DRAWN_INPUTS after that, older than DRAWN_GRACE, is a HARD fault
+    naming the files and how long: nothing has drawn it, and the site still shows what
+    it changed. (A commit that landed while a crawl was running, before the crawl's own
+    commit, is not seen: the next cycle draws it.)
+
+    Only in GitHub Actions. A failed question is SOFT and says "could not ask GitHub"."""
+    env = os.environ if env is None else env
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+
+    def stamp(c) -> dt.datetime | None:
+        return _when((((c or {}).get("commit") or {}).get("committer") or {}).get("date"))
+    try:
+        drawn = None
+        for p in DRAWN_PATHS:
+            for c in fetch(f"/repos/{repo}/commits?sha=main&per_page=1&path={urllib.request.quote(p)}"):
+                at = stamp(c)
+                if at and (drawn is None or at > drawn):
+                    drawn = at
+        if drawn is None:
+            return [("could not ask GitHub when the board was last drawn",
+                     "no commit to data/board.json came back", False)]
+        behind = []
+        for p in DRAWN_INPUTS:
+            cs = fetch(f"/repos/{repo}/commits?sha=main&per_page=100&since={drawn:%Y-%m-%dT%H:%M:%SZ}"
+                       f"&path={urllib.request.quote(p)}")
+            # strictly after: the crawl's own commit carries companies.json too
+            dates = [d for d in (stamp(c) for c in cs) if d and d > drawn]
+            if dates:
+                behind.append((min(dates), p, len(dates)))
+        late = sorted(b for b in behind if now - b[0] > DRAWN_GRACE)
+        if not late:
+            return []
+        hours = (now - late[0][0]).total_seconds() / 3600
+        files = ", ".join(f"{p} ({n} commit{'' if n == 1 else 's'})" for _, p, n in late)
+        return [(f"the board has been behind main's data for {hours:.0f} hours",
+                 f"data/board.json was last drawn {drawn:%Y-%m-%d %H:%M} UTC, and since then "
+                 f"{files} changed on main, first at {late[0][0]:%Y-%m-%d %H:%M} UTC. No crawl "
+                 f"or redraw has reached main since, so the site still shows what those "
+                 f"commits changed (a company merged away, a capture taken down, a corrected "
+                 f"website). Run `python3 scripts/quick_rebuild.py --write` and push it (no "
+                 f"network, no model), and see why the nightly did not commit a board", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the board is drawn from main's data",
+                 f"{type(e).__name__}: {e}", False)]
 # ONE VENDOR'S BOARDS ALL DARK, NIGHT AFTER NIGHT (2026-12-24). Every iCIMS board
 # (12 of 12) and every Jibe board (7 of 7) failed every night from 2026-12-18: 186
 # postings on the 12-17 board (Granicus 48, ViaPath 31, Ellucian 74, Quarterhill 16),
@@ -578,6 +727,10 @@ def check() -> list[dict]:
     for what, why, hard in role_review_faults():
         bad(what, why, hard)
     for what, why, hard in scrub_faults():
+        bad(what, why, hard)
+    for what, why, hard in selftest_faults():
+        bad(what, why, hard)
+    for what, why, hard in undrawn_faults():
         bad(what, why, hard)
     for what, why, hard in bot_directory_faults():
         bad(what, why, hard)

@@ -9772,6 +9772,21 @@ fires.
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
   out (`watchdog.deploy_faults`) and whether a role review reached main in the
   last three days (`watchdog.role_review_faults`).
+- **The watchdog also asks whether the self-test is green and the board is not
+  behind main (2026-12-24).** `watchdog.selftest_faults`: the newest FINISHED
+  selftest.yml run on main is red (a cancelled or running one is no answer;
+  watchdog.yml grants `actions: read` for it) - a red run on a bot's push
+  mails nobody and the nightly stops on the same check (two nights lost on
+  12-13/14). `watchdog.undrawn_faults`: a commit to a data file a redraw reads
+  (`DRAWN_INPUTS`), after the board's last commit, still undrawn 30 hours
+  later. It asks GitHub for dates because `quick_rebuild.py --check` cannot run
+  there (the watchdog installs nothing) and is red by design after each news
+  sweep. It is a floor: the half day before the next crawl is not a fault, so
+  A HAND DATA COMMIT STILL ENDS WITH `quick_rebuild.py --write` (on 12-24 the
+  site ran 12 hours behind ten input commits: 26 removed companies and 98
+  taken-down captures still showed).
+  `check_watchdog_sees_a_red_selftest_on_main`,
+  `check_watchdog_sees_a_board_behind_mains_data`.
 - **A whole vendor going dark is a watchdog fault (2026-12-24).** All 12 iCIMS
   and all 7 Jibe boards failed every night from 2026-12-18 (186 postings on the
   12-17 board, none since) and nothing said a vendor was down. The crawl keeps

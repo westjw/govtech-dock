@@ -27,6 +27,9 @@ permissions:
   # to read the "Cloudflare Pages" check run on main's commits: did the last
   # deploy actually go out (scripts/watchdog.py deploy_faults)
   checks: read
+  # to read selftest.yml's runs on main: is the suite the nightly runs first
+  # green (scripts/watchdog.py selftest_faults)
+  actions: read
 
 
 jobs:

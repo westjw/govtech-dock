@@ -66296,6 +66296,157 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     if not any("icims boards" in f["what"] and f["hard"] for f in got):
         errors += fail(f"watchdog.check() did not carry the vendor outage's fault: {got}")
     return errors
+def check_watchdog_sees_a_red_selftest_on_main() -> int:
+    """The watchdog says when the newest self-test run that finished on main is red.
+
+    selftest.yml runs the whole suite on every push to main, and a red run on a bot's
+    push mails nobody. The nightly runs the same suite before it reads a board, so it
+    stops on the same check: on 2026-12-13 and 12-14 a fixture with a hard-coded date
+    had aged out, the push self-test had been red since 12-13 11:55Z, and two nights
+    had no refresh, no snapshot and no digest before anyone knew.
+
+    A run still going or cancelled by a newer push is no answer and is passed over; a
+    failed question is soft and says "could not ask GitHub" (watchdog.yml keeps an open
+    issue open on those words); off Actions it asks nothing."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    day = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    asked: list = []
+
+    def run(hours_ago, status, conclusion, sha):
+        return {"created_at": (day - dt.timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z"),
+                "status": status, "conclusion": conclusion, "head_sha": sha * 40,
+                "html_url": f"https://github.invalid/o/r/actions/runs/{sha}"}
+
+    def gh(runs):
+        def fetch(path):
+            asked.append(path)
+            return {"workflow_runs": runs}
+        return fetch
+    red = run(9, "completed", "failure", "a")
+    green = run(9, "completed", "success", "b")
+    going, cut = run(1, "in_progress", None, "c"), run(2, "completed", "cancelled", "d")
+    for name, runs, want in (
+            ("a failure under a run still going and one a newer push cancelled", [cut, red, going], [True]),
+            ("a pass under a run still going and one cancelled", [going, cut, green], []),
+            ("a failure newer than a pass", [run(30, "completed", "success", "e"), red], [True]),
+            ("a pass newer than a failure", [run(30, "completed", "failure", "e"), green], []),
+            ("a run that timed out", [run(3, "completed", "timed_out", "f")], [True]),
+            ("nothing but cancelled runs", [cut, run(3, "completed", "cancelled", "g")], [False])):
+        got = watchdog.selftest_faults(env=env, fetch=gh(runs))
+        if [h for _, _, h in got] != want:
+            errors += fail(f"the watchdog on {name}: {got}, wanted hard flags {want}")
+    said = watchdog.selftest_faults(env=env, fetch=gh([cut, red, going]))
+    if said and ("aaaaaaa" not in said[0][0] or "actions/runs/a" not in said[0][1]):
+        errors += fail(f"the red self-test fault does not name the commit and the run to read: {said}")
+    if not asked or "/repos/o/r/actions/workflows/selftest.yml/runs" not in asked[0] or "branch=main" not in asked[0]:
+        errors += fail(f"the watchdog asked {asked[:1]}, not for selftest.yml's runs on main")
+
+    def down(path):
+        raise OSError("HTTP Error 403: Forbidden")
+    soft = watchdog.selftest_faults(env=env, fetch=down)
+    if [h for _, _, h in soft] != [False] or "could not ask GitHub" not in soft[0][0]:
+        errors += fail(f"a question GitHub refused is {soft}: a soft 'could not ask GitHub', so an open "
+                       f"issue stays open and no new one is opened on a guess")
+    if watchdog.selftest_faults(env={}, fetch=down):
+        errors += fail("off Actions (no token) the watchdog still asked GitHub about the self-test")
+    if not (ROOT / ".github" / "workflows" / watchdog.SELFTEST_WORKFLOW).exists():
+        errors += fail(f"{watchdog.SELFTEST_WORKFLOW} is not a workflow in this repo: the watchdog asks about nothing")
+    wf = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text()
+    perms = re.search(r"\npermissions:\n((?:  .*\n|\s*#.*\n)+)", wf)
+    if not perms or not re.search(r"^  actions:\s*read\s*$", perms.group(1), re.M):
+        errors += fail("watchdog.yml does not grant `actions: read`: the question about the self-test's "
+                       "runs is refused and the fault can never be raised")
+    body = "\n".join(ln.split("#")[0] for ln in inspect.getsource(watchdog.check).splitlines())
+    if "selftest_faults()" not in body:
+        errors += fail("watchdog.check() no longer asks whether the self-test is green on main")
+    return errors
+
+
+def check_watchdog_sees_a_board_behind_mains_data() -> int:
+    """The watchdog says when main's data has been ahead of the board for over a crawl cycle.
+
+    data/board.json is drawn by the nightly crawl and by a redraw (the role review, the
+    conference scrub, the desk's publish). A data commit made between them is not on the
+    board, or the site, until one of those runs. On 2026-12-24 at 08:00Z the live site was
+    the board redrawn 12-23 20:36Z with ten input commits after it: 26 companies merged
+    away or removed still showed, 98 hand captures taken down still listed, and nothing
+    checked. The exact question (`quick_rebuild.py --check`) cannot be asked by this job
+    (it installs nothing) and is red by design after every news sweep, so the watchdog
+    asks GitHub for dates: a commit to a file people edit, after the board's last commit,
+    still undrawn DRAWN_GRACE later. Inside the grace it is the ordinary wait for tonight's
+    crawl and says nothing."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    grace = watchdog.DRAWN_GRACE.total_seconds() / 3600
+
+    def commit(hours_ago, sha="x"):
+        at = (now - dt.timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z")
+        return {"sha": sha, "commit": {"committer": {"date": at}}}
+
+    def gh(history):
+        def fetch(path):
+            for name, commits in history.items():
+                if f"path={name}&" in path + "&" or path.endswith(f"path={name}"):
+                    return commits
+            return []
+        return fetch
+    for name, history, want in (
+            ("a company file edited after the last board and still undrawn past the grace",
+             {"data/board.json": [commit(grace + 10)], "data/companies.json": [commit(grace + 5), commit(grace + 50)]}, [True]),
+            ("an edit still inside the grace (tonight's crawl draws it)",
+             {"data/board.json": [commit(grace - 10)], "data/companies.json": [commit(grace - 12)]}, []),
+            ("an old edit a later board has drawn",
+             {"data/board.json": [commit(2)], "data/manual.json": [commit(grace + 9)]}, []),
+            ("the crawl's own commit, which carries companies.json and the board together",
+             {"data/board.json": [commit(grace + 4)], "data/companies.json": [commit(grace + 4)]}, []),
+            ("posting pages drawn after the edit, by a redraw that left board.json's commit older",
+             {"data/board.json": [commit(grace + 20)], "data/detail": [commit(grace + 1)],
+              "data/conferences.json": [commit(grace + 6)]}, []),
+            ("a hand capture taken down and never redrawn",
+             {"data/board.json": [commit(grace + 30)], "data/detail": [commit(grace + 40)],
+              "data/manual.json": [commit(grace + 3), commit(grace + 2)]}, [True])):
+        got = watchdog.undrawn_faults(env=env, fetch=gh(history), now=now)
+        if [h for _, _, h in got] != want:
+            errors += fail(f"the watchdog on {name}: {got}, wanted hard flags {want}")
+    said = watchdog.undrawn_faults(env=env, now=now, fetch=gh(
+        {"data/board.json": [commit(grace + 10)], "data/companies.json": [commit(grace + 5)],
+         "data/manual.json": [commit(grace + 7), commit(grace + 6)], "data/claims.json": [commit(1)]}))
+    text = " ".join(said[0][:2]) if said else ""
+    if f"{grace + 7:.0f} hours" not in text or "data/companies.json (1 commit)" not in text \
+            or "data/manual.json (2 commits)" not in text or "data/claims.json" in text \
+            or "quick_rebuild.py --write" not in text:
+        errors += fail(f"the fault does not say how long, which files (only those past the grace) and the "
+                       f"command that draws them: {text!r}")
+
+    def down(path):
+        raise OSError("HTTP Error 502: Bad Gateway")
+    soft = watchdog.undrawn_faults(env=env, fetch=down, now=now)
+    if [h for _, _, h in soft] != [False] or "could not ask GitHub" not in soft[0][0]:
+        errors += fail(f"a question GitHub did not answer is {soft}, not a soft 'could not ask GitHub'")
+    none = watchdog.undrawn_faults(env=env, fetch=gh({}), now=now)
+    if [h for _, _, h in none] != [False] or "could not ask GitHub" not in none[0][0]:
+        errors += fail(f"no commit to the board coming back is {none}, not a soft 'could not ask GitHub'")
+    if watchdog.undrawn_faults(env={}, fetch=down, now=now):
+        errors += fail("off Actions (no token) the watchdog still asked GitHub about the board")
+    missing = [p for p in watchdog.DRAWN_INPUTS + ("data/board.json",) if not (ROOT / p).exists()]
+    if missing:
+        errors += fail(f"the watchdog watches {missing}, which this repo does not have")
+    import quick_rebuild as _qr
+    unread = [p for p in watchdog.DRAWN_INPUTS
+              if p != "data/companies.json" and p.split("/", 1)[1] not in _qr.HASHED]
+    if unread:
+        errors += fail(f"the watchdog calls {unread} an input of the board, and quick_rebuild.HASHED "
+                       f"does not read it: a commit there would be called undrawn forever")
+    body = "\n".join(ln.split("#")[0] for ln in inspect.getsource(watchdog.check).splitlines())
+    if "undrawn_faults()" not in body:
+        errors += fail("watchdog.check() no longer asks whether the board is behind main's data")
+    return errors
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -132365,6 +132516,8 @@ def main() -> int:
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
     errors += check_watchdog_sees_a_vendor_gone_dark()
+    errors += check_watchdog_sees_a_red_selftest_on_main()
+    errors += check_watchdog_sees_a_board_behind_mains_data()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
