@@ -66369,7 +66369,13 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     public board too, and on the eighth night the issue would have closed as
     "Recovered" with the vendors still dark. build_board.since_at_least marks such a
     date; it is worded "since at least" by the page and the watchdog, where it is a
-    note; and the workflow never says "Recovered" over a vendor still unread."""
+    note; and the workflow never says "Recovered" over a vendor still unread.
+
+    SINCE WHEN IS SAID WHERE A VISITOR READS IT (blind review, 2026-12-24). It was put
+    on the role page's chip only, and a company whose board is unreadable has no role
+    pages: 0 of the 3,026 postings on the 12-23 board belonged to one of its 92
+    unreadable companies. The company page's source cell (the app's and the static
+    page's, held to the same words here) and the search's "we track them" card say it."""
     import build_board as bb
     sys.path.insert(0, str(ROOT / "scripts"))
     import watchdog
@@ -66562,6 +66568,72 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
         elif said[4:] != ["at least " + said[0], ""]:
             errors += fail(f"index.html unreadSince: a night that is only a floor "
                            f"(unreadable_since_at_least) should read 'at least {said[0]}': {said[4:]}")
+    # ---- ...and it is said where a visitor reads it: the company page's source cell
+    # (app and static page, the same words) and the search's "we track them" card ------
+    import build_site
+    orgs_ = [
+        {"ats": "icims", "unreadable": "the board could not be read automatically", "unreadable_since": d(6)},
+        {"ats": "icims", "unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True},
+        {"ats": "html", "enumerable": False, "unreadable_since": d(2)},          # a careers page gone dark
+        {"ats": "icims", "unreadable": "x", "unreadable_since": today},           # tonight only
+        {"ats": "html", "enumerable": False},                                     # the page-only pile
+        {"ats": "icims", "unreadable": "x", "unreadable_since": "<b>" + d(6)[3:]},   # not a date
+        {"ats": "icims", "unreadable": "x", "unreadable_since": d(6)[:5] + "13-01"},  # no such month
+    ]
+    static = [[build_site.unread_since(o_, today), build_site.unread_source_note(o_, today)] for o_ in orgs_]
+    six_ = day - dt.timedelta(days=6)
+    long6 = f"{six_.day} {six_.strftime('%B')} {six_.year}"
+    if static[0] != [long6, f"their board · not read since {long6} · a person checks it"] \
+            or static[1] != [f"at least {long6}", f"their board · not read since at least {long6} · a person checks it"] \
+            or not static[2][1].startswith("custom HTML · not read since ") \
+            or static[3] != ["", "their board · a person checks it"] \
+            or static[4] != ["", "custom HTML · a person checks it"] \
+            or static[5][0] or static[6][0]:
+        errors += fail(f"build_site.unread_source_note does not say since when a board has not read "
+                       f"(the night, 'at least' for a floor, nothing for tonight only or a bad date): "
+                       f"{static}")
+    esc_ = re.search(r"\nconst esc=s=>.*?\[c\]\)\);", page, re.S)
+    note_ = re.search(r"\nfunction unreadSourceNote\(o\)\{.*?\n\}\n", page, re.S)
+    if not (m and ld and mn and esc_ and note_):
+        errors += fail("index.html: unreadSourceNote (or esc) is gone; the company page's source cell "
+                       "cannot say since when a board has not read")
+    elif shutil.which("node"):
+        probe = (esc_.group(0) + mn.group(0) + ld.group(0) + "let D={generated:" + json.dumps(today) + "};"
+                 + m.group(0) + note_.group(0) + "const out=[];for(const o of " + json.dumps(orgs_)
+                 + ")out.push([unreadSince(o),unreadSourceNote(o)]);console.log(JSON.stringify(out))")
+        r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=30)
+        try:
+            app = json.loads(r.stdout)
+        except ValueError:
+            app = r.stderr[-300:]
+        if app != static:
+            errors += fail(f"the company page's source cell reads differently in the app and on the "
+                           f"static page for a board that will not read: app {app} / static {static}")
+    # the date goes through esc() wherever it is printed: it is the board's own field,
+    # and a field is escaped where it is written, not trusted for what it holds today
+    bare = len(re.findall(r"\$\{unreadSince\(o\)\}", page))
+    if bare or page.count("${esc(unreadSince(o))}") < 4:
+        errors += fail(f"index.html prints unreadSince(o) without esc() ({bare} bare, "
+                       f"{page.count('${esc(unreadSince(o))}')} escaped of the 4 places it is said)")
+    co_view = page[page.find("const srcNote=state===\"none\""):]
+    if ": unreadSourceNote(o)+(lastLooked(o)?" not in co_view[:900]:
+        errors += fail("index.html: the company page's source cell no longer reads unreadSourceNote(o), "
+                       "so a board dark for a week says only 'a person checks it'")
+    card = page[page.find('? "we could not find a public job board for them"'):][:900]
+    if card.count("unreadSince(o)") < 4 or "has not been read since ${esc(unreadSince(o))}" not in card:
+        errors += fail("index.html: the search's 'we track them' card no longer says since when an "
+                       "unreadable board, or a careers page gone dark, has not been read")
+    # the static page itself, built: the cell a visitor reads
+    brand_ = json.loads((DATA / "brand.json").read_text())
+    dark_ = {"id": "zz-dark", "name": "Dark Co", "sector": "General Gov", "category": "HR & Workforce",
+             "open_roles": 0, "ats": "icims", "description": "Permit software", "board_checked_on": d(9),
+             "unreadable": "the board could not be read automatically", "unreadable_since": d(6)}
+    built_ = build_site.company_page_html(dark_, [], {"organizations": [dark_], "logos": {}, "postings": [],
+                                                       "generated": today}, brand_, {"zz-dark": dark_}, {}, 1)
+    if f"<dd>their board · not read since {long6} · a person checks it · last {d(9)}</dd>" not in built_:
+        errors += fail(f"the static company page of a board dark since {d(6)} does not say so in its "
+                       f"source cell ('their board · not read since {long6} · a person checks it · last "
+                       f"{d(9)}')")
     # check() carries it
     keep = (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
             watchdog.role_review_faults, watchdog.scrub_faults)

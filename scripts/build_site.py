@@ -1636,6 +1636,42 @@ def no_board_note(o: dict) -> str:
     return "none found when we looked" + (f" on {on}" if on else "")
 
 
+_LONG_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December")
+
+
+def unread_since(o: dict, generated) -> str:
+    """Since when a board has not read, as "18 December 2026" ("at least 18
+    December 2026" where the crawl could only put a floor on the night), or ""
+    when it failed on this run only or reads. index.html's unreadSince() is
+    the same rule, and selftest holds the two (build_board.unreadable_since,
+    since_at_least; `generated` is the board's own night)."""
+    s, g = str(o.get("unreadable_since") or "")[:10], str(generated or "")[:10]
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})$", s)
+    if not (m and g and s < g and 1 <= int(m.group(2)) <= 12):
+        return ""
+    return (("at least " if o.get("unreadable_since_at_least") else "")
+            + f"{int(m.group(3))} {_LONG_MONTHS[int(m.group(2)) - 1]} {m.group(1)}")
+
+
+def unread_source_note(o: dict, generated) -> str:
+    """The company page's source cell for a board we cannot read: whose it is,
+    since when where the crawl kept the night, and who looks instead (the day
+    they last looked follows it, company_page_html).
+
+    SINCE WHEN IS SAID HERE (blind review, 2026-12-24) because this cell and
+    the search card are what a visitor reads about such a company. It was put
+    on the role page's chip first, and an unreadable company has no role
+    pages (0 of 3,026 postings on the 12-23 board, 92 such companies), so the
+    words reached nobody: Granicus and Ellucian, dark since 12-18, each said
+    only "their board - a person checks it". index.html's unreadSourceNote()
+    is the same rule."""
+    since = unread_since(o, generated)
+    return (("custom HTML" if (o.get("ats") or "") == "html" else "their board")
+            + (f" · not read since {html.escape(since)}" if since else "")
+            + " · a person checks it")
+
+
 def open_count(o: dict) -> str:
     """The open-roles figure as printed: a number, or an em dash when nobody
     could count. Roles captured by hand are a floor and still print."""
@@ -2343,8 +2379,7 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
                     else "a page we scan, not a board we can enumerate")
     else:
         src_val = "Board unreadable"
-        src_note = (("custom HTML" if ats == "html" else "their board")
-                    + " · a person checks it"
+        src_note = (unread_source_note(o, board.get("generated"))
                     + (f" · last {esc(last_looked(o))}" if last_looked(o) else ""))
     # a board we read that lists roles, none in scope, is not "none seen"
     open_note = ("none shown here, see below" if readable and not open_ and scope_note(o)

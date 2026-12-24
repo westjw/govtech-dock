@@ -3062,10 +3062,26 @@ function openCount(o){
    "AT LEAST" where the crawl could only put a floor on it
    (unreadable_since_at_least): a board already failing on the first board that
    kept the night is dated that board's night, and on 2026-12-23 that was a
-   week after iCIMS and Jibe went dark. Every caller says "since " before it. */
+   week after iCIMS and Jibe went dark. Every caller says "since " before it.
+   WHERE IT IS SAID (blind review, 2026-12-24): the company page's source cell
+   and the search's "we track them" card, which are what a visitor reads about
+   a board that will not read. It was first put only on the role page's chip,
+   and a company whose board is unreadable has no role pages: 0 of the 3,026
+   postings on the 12-23 board belonged to one of its 92 unreadable companies.
+   build_site.unread_since is the same rule for the static company page. */
 function unreadSince(o){
   const s=String((o&&o.unreadable_since)||"").slice(0,10), g=String((D&&D.generated)||"").slice(0,10);
-  return s&&g&&s<g?(o.unreadable_since_at_least?"at least ":"")+longDate(s):"";
+  const d=s&&g&&s<g?longDate(s):"";
+  return d?(o.unreadable_since_at_least?"at least ":"")+d:"";
+}
+/* The source cell's words for a board we cannot read: whose it is, since when
+   where the crawl kept the night, and who looks instead (the day they last
+   looked follows it in coView). A function so the selftest can run it beside
+   build_site.unread_source_note. */
+function unreadSourceNote(o){
+  return (o.ats==="html"?"custom HTML":"their board")
+    +(unreadSince(o)?` · not read since ${esc(unreadSince(o))}`:"")
+    +" · a person checks it";
 }
 function noBoardNote(o){
   if(!o)return null;
@@ -4275,8 +4291,12 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
       const o=quiet[0];
       const why=o.no_board_on_file
         ? "we could not find a public job board for them"
-        : o.unreadable ? `their board would not read on the last run (${esc(o.unreadable)})`
-        : o.enumerable===false ? "their board is live but its roles cannot be read automatically"
+        : o.unreadable ? (unreadSince(o)
+            ? `their board has not been read since ${esc(unreadSince(o))} (${esc(o.unreadable)})`
+            : `their board would not read on the last run (${esc(o.unreadable)})`)
+        : o.enumerable===false ? (unreadSince(o)
+            ? `their careers page has not been read since ${esc(unreadSince(o))}`
+            : "their board is live but its roles cannot be read automatically")
         : o.scan_lead ? "a sales title appears in the text of their careers page, but no posting loaded for our reader"
         : o.unread_waiting ? waitingWhy(o)
         // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
@@ -8035,8 +8055,7 @@ function co(id,fromUrl){
     ? (o.ats&&o.ats!=="html"&&o.ats!=="unknown"
         ? `read nightly${salesOnlyRead(o)?` · ${salesOnlyRead(o)}`:open?` · all ${open} readable`:""}`
         : "a page we scan, not a board we can enumerate")
-    : `${o.ats==="html"?"custom HTML":"their board"} · a person checks it`
-      +(lastLooked(o)?` · last ${esc(lastLooked(o))}`:"");
+    : unreadSourceNote(o)+(lastLooked(o)?` · last ${esc(lastLooked(o))}`:"");
   const strip=`<div class="costrip">
     <dl><div class="v${open?"":" dim"}">${openCount(o)}</div>
       <dt>open roles</dt>

@@ -9819,7 +9819,12 @@ fires.
   The page and the watchdog word it so, and there it is a note, never a
   fault counted from a late night. watchdog.yml's close step does not say
   "Recovered" while the output still says "boards have not read since".
-  The role page's chip says the night (`unreadSince`).
+  The night is said where a visitor reads it (`unreadSince`): the company
+  page's source cell, app and static page in the same words
+  (`unreadSourceNote`, `build_site.unread_source_note`: "their board · not
+  read since 18 December 2026 · a person checks it"), and the search's "we
+  track them" card. The role page's chip says it too, but an unreadable
+  company has no role pages (0 of 3,026 postings on the 12-23 board).
   `check_watchdog_sees_a_vendor_gone_dark`.
 - **An empty answer is asked again before it is a zero (2026-12-24).** A board
   that listed postings last night and answers an empty 200 was published as
