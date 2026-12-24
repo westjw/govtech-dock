@@ -2910,8 +2910,88 @@ def mark_read_since(orgs: list[dict], postings: list[dict], by_co: dict) -> None
             o["read_since"] = since
 
 
+def _address(url) -> str:
+    """A url as same_link() compares it: no fragment, no trailing slash, the
+    scheme and host in lower case. Two spellings of one list page are one."""
+    try:
+        u = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return ""
+    if not u.netloc:
+        return ""
+    return urllib.parse.urlunsplit((u.scheme.lower(), u.netloc.lower(),
+                                    u.path.rstrip("/"), u.query, ""))
+
+
+def board_addresses(companies: list) -> dict:
+    """{company id: the addresses that are its BOARD, never one posting}: its
+    public board link (board_url), a careers page it is read from (an html
+    ref) and its website. A row with no address of its own is written with
+    the board's (main(): `j.get("url") or board_url(c)`), so on a company with
+    one role that link is unique on the board and still names no job: the
+    role that closed and the one that opened would share it. same_link()
+    never matches on one of these."""
+    out: dict = {}
+    for c in companies:
+        ref = (c.get("ats") or {}).get("ref")
+        urls = [board_url(c), c.get("website"), ref if isinstance(ref, str) else None]
+        out[c["id"]] = {a for a in (_address(safe_url(u)) for u in urls if u) if a}
+    return out
+
+
+def same_link(postings: list[dict], prev_postings: list[dict], boards: dict) -> dict:
+    """{tonight's posting id: last night's row} where the two are ONE job
+    link at one company under two ids (carry_first_seen's last fallback).
+
+    AN EDITED TITLE OR A REORDERED PLACE LIST MINTS A NEW ID (posting_id
+    hashes the title, the address and the place), and matched on ids alone
+    the posting was dated tonight: shown as new on the front page and mailed
+    again. Measured on the nightly boards of 2026-12-16 to 12-23: of 536
+    postings dated that night, 52 had the same company and the same job link
+    as a posting on the board the night before - 33 title edits, 16 place
+    changes, 3 both, 13 of them sellers. Tyler Technologies' "Account
+    Executive" (first seen 12-10) was re-dated 12-22 when its ten places
+    came back in another order.
+
+    Matched only where the link can name one job and nothing else:
+      - the same company, and the same address (_address);
+      - the address is not the company's board, careers page or website
+        (board_addresses): a row with no link of its own carries the board's;
+      - exactly ONE posting at the company has it on each night. Workable
+        answers six cities with one requisition address, Rippling's and
+        Paylocity's rows link to the list: those are never matched;
+      - last night's id is not on tonight's board (it would be the same row);
+      - neither row is a hand capture or an HQ job, which are dated by their
+        own rules (date_captures, merge_hq).
+    THE ID IS NOT CHANGED: tonight's row keeps the id it was minted with, so
+    a saved role or shared link to the old id still breaks (that needs an
+    alias map and is a separate change). Only the dates follow the link."""
+    def by_link(rows) -> dict:
+        seen: dict = collections.defaultdict(list)
+        for p in rows:
+            a = _address(p.get("url"))
+            if a and p.get("company_id"):
+                seen[(p["company_id"], a)].append(p)
+        return seen
+    was, now = by_link(prev_postings), by_link(postings)
+    tonight = {p.get("id") for p in postings}
+    out: dict = {}
+    for (cid, a), rows in now.items():
+        old = was.get((cid, a)) or []
+        if len(rows) != 1 or len(old) != 1 or a in (boards.get(cid) or ()):
+            continue
+        p, q = rows[0], old[0]
+        if q.get("id") in tonight or not q.get("first_seen"):
+            continue
+        if {p.get("source"), q.get("source")} & {"manual", "hq"}:
+            continue
+        out[p["id"]] = q
+    return out
+
+
 def carry_first_seen(postings: list[dict], prev_postings: list[dict],
-                     nights: dict | None = None, cards: dict | None = None) -> None:
+                     nights: dict | None = None, cards: dict | None = None,
+                     boards: dict | None = None) -> dict:
     """Give every posting the earliest first_seen the previous board, or any
     snapshot in `nights` ({id: night}, from history_first_seen), held for it.
     `cards` ({posting id: card}, main() fills it from the rows) is the text
@@ -2926,8 +3006,17 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
     the night of the rename (blind review of 2026-11-24). The job id carries
     the day across. (The id itself still moves: keyed on the job id instead,
     ImageTrend's 7 postings on the board would all have moved ids the night
-    their company moved from html to jobscore.)"""
+    their company moved from html to jobscore.)
+
+    AND, LAST, BY ITS JOB LINK (2026-12-24), where `boards` is given
+    (board_addresses; the crawl gives it, a redraw has no new ids to match):
+    a posting no id, job id or posting key matched takes the dates of last
+    night's posting at the same company with the same link (same_link, which
+    says when a link names one job). Returns {tonight's id: last night's
+    row} for those, so carry_waited_since can carry `waited_since` the same
+    way; {} when `boards` is None."""
     prev, legacy, jobs, named = {}, {}, {}, {}
+    linked = same_link(postings, prev_postings, boards) if boards is not None else {}
     for p in prev_postings:
         seen = p.get("first_seen")
         if not seen:
@@ -2975,6 +3064,10 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         if not was and p.get("company_id"):
             key = posting_key(p.get("url"))
             was = named.get((p["company_id"], key)) if key else None
+        # the same job link under a new id (same_link): a title edited, a
+        # place list reordered. Last, so every narrower match above wins.
+        if not was and p.get("id") in linked:
+            was = linked[p["id"]].get("first_seen")
         # A CAPTURE IS DATED THE FIRST NIGHT A CRAWL LISTED IT (2026-12-08). A redraw draws a
         # new capture under the night of the crawl it redraws, and the review's redraw runs
         # after that night's digest has gone out, so carried from that board a capture found
@@ -3059,9 +3152,11 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         # fetcher first read it, fourth review 2026-10-08. The page prints `found_on` now.)
         if was:
             p["first_seen"] = was
+    return linked
 
 
-def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list) -> None:
+def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list,
+                       linked: dict | None = None) -> None:
     """`waited_since` (2026-12-08): the earliest night the board read a posting WHILE IT
     WAITED (data/held_roles.json), where that is before the night it first showed
     (first_seen). The alerts mail by first_seen, the night a role first shows; momentum's
@@ -3072,8 +3167,15 @@ def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: l
     is drawn, so the crawl and a redraw agree). One it does not takes the earliest of
     `notes` (the previous file's notes and `let_in` entries, each standing for its whole
     opening: by posting id, and by company + opening) and of the last board's
-    `waited_since` for its opening. build_site strips it from the public copy."""
+    `waited_since` for its opening. build_site strips it from the public copy.
+
+    `linked` is carry_first_seen's {tonight's id: last night's row} for a posting
+    that is last night's under a new id (same_link): it is held as that row was,
+    or a role let in from waiting whose title is then edited would lose the night
+    it first waited with its old id and count as one its company just opened."""
     held = {p.get("id"): p.get("waited_since") for p in prev_postings if p.get("id")}
+    for new_id, old in (linked or {}).items():
+        held.setdefault(new_id, old.get("waited_since"))
     by_id: dict = {}
     for r in notes:
         s = r.get("first_seen")
@@ -4059,8 +4161,10 @@ def main() -> int:
     nights, read_from = history_first_seen()
     on_board = (json.loads(prev_path.read_text()).get("postings", [])
                 if prev_path.exists() else [])
-    carry_first_seen(postings, on_board, nights, cards)
-    carry_waited_since(postings, on_board, prev_notes + prev_let)
+    # (`boards`: the same job link under a new id keeps its dates, same_link)
+    boards = board_addresses(companies)
+    linked = carry_first_seen(postings, on_board, nights, cards, boards=boards)
+    carry_waited_since(postings, on_board, prev_notes + prev_let, linked)
     carry_first_seen(held_rows, [dict(p, first_seen=first_read(p)) for p in on_board]
                      + prev_notes + prev_let, nights, cards)
 

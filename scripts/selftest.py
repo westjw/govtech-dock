@@ -65620,6 +65620,97 @@ def _import_momentum():
     return momentum
 
 
+def check_an_edited_posting_keeps_its_dates_by_its_job_link() -> int:
+    """A title edited or a place list reordered mints a new id (posting_id hashes all
+    three), and matched on ids alone the posting was dated the night of the edit: shown
+    as new on the front page and mailed again in the digest.
+
+    Measured on the nightly boards of 2026-12-16 to 12-23: 536 postings were dated that
+    night, and 52 of them had the same company and the same job link as a posting on the
+    board the night before (33 title edits, 16 place changes, 3 both; 13 sellers). Tyler
+    Technologies' "Account Executive", first seen 12-10, was re-dated 12-22 when its ten
+    places came back in another order.
+
+    carry_first_seen's last fallback (same_link): the same company and the same link,
+    the link not the company's board and on exactly one posting both nights, carries
+    first_seen and waited_since. The id is NOT changed. And never where the link cannot
+    name one job: a board's own address, an address two rows share, another company's
+    row, a hand capture, a row that is still on the board under its old id."""
+    import build_board as bb
+    errors = 0
+    day = dt.date.today()
+    tonight, old, older = day.isoformat(), (day - dt.timedelta(days=12)).isoformat(), \
+        (day - dt.timedelta(days=30)).isoformat()
+    co = {"id": "zz-link", "name": "Link Co", "website": "https://link.invalid",
+          "ats": {"type": "html", "ref": "https://link.invalid/careers"}}
+    other = {"id": "zz-other", "name": "Other Co", "website": "https://other.invalid",
+             "ats": {"type": "html", "ref": "https://other.invalid/careers"}}
+    boards = bb.board_addresses([co, other])
+
+    def row(cid, title, url, loc, seen, **more):
+        return dict({"id": bb.posting_id(cid, title, url, loc), "opening_id": bb.opening_id(cid, title),
+                     "company_id": cid, "title": title, "url": url, "location": loc,
+                     "first_seen": seen, "source": "ats"}, **more)
+    J = "https://jobs.link.invalid/job/"
+    places = "Austin, TX; Denver, CO; Boise, ID"
+    was = [row("zz-link", "Account Executive", J + "1", "Austin, TX", old, waited_since=older),
+           row("zz-link", "Account Manager", J + "2", places, old),
+           # one requisition address answered for two cities: never matched
+           row("zz-link", "Sales Engineer", J + "3", "Austin, TX", old),
+           row("zz-link", "Sales Engineer", J + "3", "Denver, CO", old),
+           # a row with no link of its own carries the board's
+           row("zz-link", "Office Manager", "https://link.invalid/careers", "", old),
+           row("zz-other", "Account Executive", J + "9", "", old),
+           row("zz-link", "Grants Manager", J + "5", "", old, source="manual"),
+           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", old)]
+    now = [row("zz-link", "Senior Account Executive", J + "1", "Austin, TX", tonight),      # 0 title edited
+           row("zz-link", "Account Manager", J + "2", "Denver, CO; Boise, ID; Austin, TX", tonight),  # 1 reordered
+           row("zz-link", "Sales Engineer", J + "3", "Boise, ID", tonight),                 # 2 a third city
+           row("zz-link", "Sales Engineer", J + "3", "Denver, CO", tonight),
+           row("zz-link", "Receptionist", "https://link.invalid/careers/", "", tonight),    # 4 the board's link
+           row("zz-link", "Account Executive", J + "9", "", tonight),                       # 5 another company's
+           row("zz-link", "Grants Lead", J + "5", "", tonight),                             # 6 was a capture
+           row("zz-link", "Solutions Consultant", J + "6", "Austin, TX", tonight),          # 7 the same row
+           row("zz-link", "Solutions Consultant II", J + "6", "Austin, TX", tonight),       # 8 beside it
+           row("zz-link", "Customer Success Manager", J + "7", "", tonight)]                # 9 new
+    ids_before = [p["id"] for p in now]
+    if len(set(ids_before)) != len(ids_before) or now[0]["id"] == was[0]["id"] or now[1]["id"] == was[1]["id"]:
+        return fail("the fixture is wrong: an edited title or a reordered place list must mint a new id")
+    linked = bb.carry_first_seen(now, was, {}, boards=boards)
+    bb.carry_waited_since(now, was, [], linked)
+    got = [p["first_seen"] for p in now]
+    if got[0] != old:
+        errors += fail(f"a posting whose title was edited is dated {got[0]}, not the night it was first "
+                       f"seen ({old}): the same job link at the same company is mailed again as new")
+    if got[1] != old:
+        errors += fail(f"a posting whose place list came back in another order is dated {got[1]}, not "
+                       f"{old}: Tyler's Account Executive was re-dated 2026-12-22 exactly so")
+    if now[0].get("waited_since") != older:
+        errors += fail(f"the night an edited posting first waited did not follow it "
+                       f"({now[0].get('waited_since')!r}, not {older}): momentum counts it as newly opened")
+    wrong = {2: "a third city of a requisition address two rows shared",
+             4: "a row whose link is the company's board (another role under the same list link)",
+             5: "another company's posting with the same link", 6: "a posting that was a hand capture",
+             8: "a second row beside one still on the board under its old id", 9: "a new posting"}
+    for i, what in wrong.items():
+        if got[i] != tonight:
+            errors += fail(f"{what} took an earlier night ({got[i]}): a link that cannot name one job "
+                           f"must never carry a date")
+    if got[7] != old:
+        errors += fail("a posting still on the board under its own id lost its night")
+    if [p["id"] for p in now] != ids_before:
+        errors += fail("the date carry changed a posting's id: ids are minted by posting_id alone")
+    # off unless the crawl hands over the boards' addresses: a redraw matches ids only
+    plain = [dict(p, first_seen=tonight) for p in now[:2]]
+    if bb.carry_first_seen(plain, was, {}) or [p["first_seen"] for p in plain] != [tonight, tonight]:
+        errors += fail("carry_first_seen matches by job link with no board addresses given: without "
+                       "them a company's one role under its list link takes the last role's date")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    if "carry_first_seen(postings, on_board, nights, cards, boards=boards)" not in src \
+            or "carry_waited_since(postings, on_board, prev_notes + prev_let, linked)" not in src:
+        errors += fail("build_board.main() no longer carries a posting's dates by its job link "
+                       "(carry_first_seen(..., boards=...) and its result into carry_waited_since)")
+    return errors
 def check_sitemap_offers_the_job_pages() -> int:
     """The sitemap must list the role pages, and gone roles must say noindex.
 
@@ -131924,6 +132015,7 @@ def main() -> int:
     errors += check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened()
     errors += check_a_coverage_jump_is_not_a_surge()
     errors += check_a_posting_keeps_the_night_we_first_saw_it()
+    errors += check_an_edited_posting_keeps_its_dates_by_its_job_link()
     errors += check_sitemap_offers_the_job_pages()
     errors += check_alerts_page_cannot_be_framed()
     errors += check_watchdog_is_independent()

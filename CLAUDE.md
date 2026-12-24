@@ -9928,6 +9928,15 @@ fires.
     data/history now count too (1,171 postings moved), and `read_since` on an
     org is the first night we held any of its postings, where that is
     earlier than its open ones. `check_a_posting_keeps_the_night_we_first_saw_it`.
+  - **An edited posting keeps its dates by its job link (2026-12-24).** A title
+    edit or a reordered place list mints a new id, and 52 of the 536 postings
+    dated "tonight" on the boards of 12-16 to 12-23 were last night's job link
+    re-dated (13 sellers), shown as new and mailed again. `carry_first_seen`'s
+    last fallback (`same_link`): same company, same link, the link not the
+    company's board and on exactly one posting both nights; first_seen and
+    waited_since follow it. THE ID IS NOT CHANGED, so a saved link to the old
+    id still breaks (that needs an alias map). Only the crawl passes `boards`.
+    `check_an_edited_posting_keeps_its_dates_by_its_job_link`.
   - **Ownership prints the ruling's sentence, never a stored year beside it.**
     The year was often another deal's (DTN "acquired 2025" was its own
     purchase), and the label said "their own announcement" over research.
