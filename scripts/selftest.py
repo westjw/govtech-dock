@@ -66756,6 +66756,127 @@ def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
     return errors
 
 
+def check_watchdog_sees_a_news_sweep_that_stopped() -> int:
+    """A news sweep that stopped opens the watchdog issue (engines audit, 2026-12-24).
+
+    Nothing watched news.yml: fifty-five of fifty-eight runs were cancelled from
+    2026-09-13 to 09-26 and nothing was committed for two weeks, and on 12-17
+    eight runs in a row failed over 40 hours, while every company page went on
+    printing the news it had. watchdog.news_faults asks two things, driven here
+    against a throwaway root and a fake GitHub: the newest checked_on in
+    data/news.json is no more than NEWS_STALE_DAYS days old (read everywhere),
+    and a commit shaped like news.yml's own ("news: <stamp> sweep") reached main
+    in NEWS_COMMIT_HOURS hours (asked only in Actions; a failed question is a
+    soft "could not ask GitHub"). It says nothing where news.yml has no
+    schedule, and check() carries what it finds."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    now = dt.datetime.now(dt.timezone.utc)
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    yml = (ROOT / ".github" / "workflows" / "news.yml").read_text()
+    if 'git commit -m "news: $(date -u +%Y-%m-%dT%H:%MZ) sweep"' not in yml:
+        errors += fail("news.yml no longer commits 'news: <UTC stamp> sweep': the watchdog's NEWS_COMMIT "
+                       "must still know a sweep's commit when it sees one")
+    sweep = {"commit": {"message": f"news: {now - dt.timedelta(hours=5):%Y-%m-%dT%H:%MZ} sweep"}}
+    other = [{"commit": {"message": m}} for m in ("Refresh 2099-01-01", "News: a fix to the news reader",
+                                                    "news: desk check of one company")]
+
+    def gh(window, pages=None):
+        def fetch(path):
+            asked.append(path)
+            if pages:
+                return pages[int(re.search(r"[?&]page=(\d+)", path).group(1)) - 1]
+            return window
+        return fetch
+
+    def day(back: int) -> str:
+        return (now.date() - dt.timedelta(days=back)).isoformat()
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t)
+        (root / "data").mkdir()
+        store = root / "data" / "news.json"
+
+        def records(*backs) -> None:
+            store.write_text(json.dumps({f"co-{i}": {"checked_on": day(b), "state": "items", "items": []}
+                                         for i, b in enumerate(backs)}))
+        records(9)
+        asked = []
+        if watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog spoke about a news sweep where news.yml is not there")
+        (root / ".github" / "workflows").mkdir(parents=True)
+        (root / ".github" / "workflows" / "news.yml").write_text("name: news\non:\n  workflow_dispatch: {}\n")
+        if watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog spoke about a news sweep nobody schedules")
+        (root / ".github" / "workflows" / "news.yml").write_text(
+            "name: news\non:\n  schedule:\n    - cron: '0 1 * * *'\n")
+        # the data, read everywhere
+        for label, backs, want in (("checked today and long ago", (40, 0), []),
+                                   (f"newest {watchdog.NEWS_STALE_DAYS} days old", (30, watchdog.NEWS_STALE_DAYS), []),
+                                   (f"newest {watchdog.NEWS_STALE_DAYS + 1} days old",
+                                    (30, watchdog.NEWS_STALE_DAYS + 1), [True])):
+            records(*backs)
+            got = watchdog.news_faults(env={}, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on a news store {label}: faults {got}, expected {want}")
+        store.write_text(json.dumps({"co-0": {"state": "items", "items": []}}))
+        got = watchdog.news_faults(env={}, now=now, root=root)
+        if [h for _, _, h in got] != [True] or "no company with a checked_on" not in got[0][0]:
+            errors += fail(f"watchdog on a news store with no checked_on at all: {got}")
+        store.unlink()
+        if watchdog.news_faults(env={}, now=now, root=root):
+            errors += fail("the watchdog spoke about a data/news.json that is not there (the sweep's own "
+                           "step fails on that)")
+        # the commit, asked in Actions only
+        records(0)
+        full_page = [other[0]] * 100
+        for label, fetch, want in (
+                ("a sweep's own commit on main", gh(other + [sweep]), []),
+                ("commits that only mention news", gh(other), [True]),
+                ("no commit at all", gh([]), [True]),
+                ("the sweep's commit on the second page", gh(None, pages=[full_page, [sweep]]), []),
+                ("no sweep in more commits than it asks for", gh(None, pages=[full_page] * watchdog.NEWS_PAGES),
+                 [False])):
+            asked = []
+            got = watchdog.news_faults(env=env, fetch=fetch, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on '{label}': faults {got}, expected {want}")
+        asked = []
+        watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root)
+        since = now - dt.timedelta(hours=watchdog.NEWS_COMMIT_HOURS)
+        if not asked or f"since={since:%Y-%m-%dT%H:%M:%SZ}" not in asked[0] or "sha=main" not in asked[0]:
+            errors += fail(f"the watchdog asked {asked[:1]}: main's commits of the last "
+                           f"{watchdog.NEWS_COMMIT_HOURS} hours")
+
+        def boom(path):
+            raise OSError("api down")
+        got = watchdog.news_faults(env=env, fetch=boom, now=now, root=root)
+        if [h for _, _, h in got] != [False] or "could not ask GitHub" not in got[0][0]:
+            errors += fail(f"a GitHub API failure is not a soft 'could not ask GitHub' note: {got}")
+        asked = []
+        if watchdog.news_faults(env={}, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("news_faults asked GitHub outside Actions, with no token")
+        # a stale store and a missing commit are two faults, both said
+        records(watchdog.NEWS_STALE_DAYS + 3)
+        got = watchdog.news_faults(env=env, fetch=gh(other), now=now, root=root)
+        if [h for _, _, h in got] != [True, True]:
+            errors += fail(f"watchdog on a stale news store with no sweep commit: {got}")
+    # check() carries it, and a hard one fails the watchdog
+    keep = (watchdog.news_faults, watchdog.scrub_faults, watchdog.role_review_faults,
+            watchdog.deploy_faults, watchdog.workday_snapshot_faults)
+    try:
+        watchdog.scrub_faults = watchdog.role_review_faults = watchdog.deploy_faults = \
+            watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.news_faults = lambda *a, **k: [("no news sweep has reached main in 36 hours", "x", True)]
+        got = watchdog.check()
+    finally:
+        (watchdog.news_faults, watchdog.scrub_faults, watchdog.role_review_faults,
+         watchdog.deploy_faults, watchdog.workday_snapshot_faults) = keep
+    if not any(f["what"].startswith("no news sweep") and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the news sweep's fault: {got}")
+    return errors
+
+
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -132607,6 +132728,7 @@ def main() -> int:
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
+    errors += check_watchdog_sees_a_news_sweep_that_stopped()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
