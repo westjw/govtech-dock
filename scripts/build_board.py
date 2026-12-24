@@ -1745,6 +1745,104 @@ def unreadable_since(failed, was: dict | None, prev_night: str | None, today: st
     return today
 
 
+def listed_last_night(prev_board: dict) -> set:
+    """The companies whose BOARD listed a posting on the last board: a row a
+    fetcher read (source "ats"), not a hand capture, an HQ job, a role the
+    page reader read off a careers page (its plain read is empty every night)
+    or a stored role standing in for a board that will not list. An empty
+    answer from one of these tonight is asked again (second_asks)."""
+    stored = {o.get("id") for o in prev_board.get("organizations") or []
+              if o.get("roles_from_storage")}
+    return {p.get("company_id") for p in prev_board.get("postings") or []
+            if p.get("source") == "ats" and not p.get("read_by")} - stored - {None}
+
+
+# a robots.txt 5xx as read_board keeps it (the first 60 characters of
+# robots.verdict's "robots.txt on <host> answered HTTP 504; kept out until ...")
+_ROBOTS_5XX = re.compile(r"robots\.txt on (\S+) answered HTTP 5\d\d")
+
+
+def second_asks(fetched: list, had: set, owns, ask, each=map, forget=None) -> dict:
+    """Ask two kinds of board once more, at the END of the fetch pass, and
+    put the second answer in `fetched` (in place). Returns what happened,
+    for second_ask_lines().
+
+    1. A BOARD THAT LISTED POSTINGS LAST NIGHT AND ANSWERS WITH AN EMPTY LIST
+    (2026-12-24). An empty 200 is a company with no openings, published the
+    same night with no "could not read" note, and one bad answer is enough:
+    Branching Minds' Workable board answered empty on 2026-12-23 with its
+    Account Executive role open every night from 11-21 and again on 12-24
+    ("Yes -> None found", off the board and out of search for a day); Optibus
+    did on 12-22 and MSAB on 12-17, 12-20 and 12-23. The zero is published
+    only if the second answer is empty too. A second answer that is an error
+    is kept as the error: we asked twice and could not confirm a zero, and a
+    board that will not read is never a company with no jobs.
+
+    2. A BOARD KEPT OUT BY A robots.txt THAT ANSWERED 5xx. A 5xx is not a
+    retry (read_board) and is held for an hour (robots.TTL_SERVER), which is
+    the rest of the pass: one 504 on www.comeet.co took seven companies out
+    on 2026-12-23. The host's held answer is forgotten once (robots.ask_again)
+    and its boards are read again; a 4xx or a Disallow stays final.
+
+    `ask` is read_board, so the second ask queues at the same host gates and
+    honours robots.txt exactly as the first did. One more request per board,
+    never a loop."""
+    if forget is None:
+        import robots                      # noqa: E402 - the crawler's own robots.txt cache
+        forget = robots.ask_again
+    empties, walled, hosts = set(), set(), set()
+    for i, (c, jobs, err, _enum, _may) in enumerate(fetched):
+        kind, ref = (c.get("ats") or {}).get("type"), (c.get("ats") or {}).get("ref")
+        if kind in (None, "unknown") or ref is None or c["id"] in owns:
+            continue
+        m = _ROBOTS_5XX.search(err or "")
+        if m:
+            walled.add(i)
+            hosts.add(m.group(1).rstrip(";,."))
+        elif not jobs and not err and c["id"] in had:
+            empties.add(i)
+    out = {"empties": len(empties), "answered": [], "failed": [], "still_empty": [],
+           "hosts": sorted(hosts), "walled": len(walled), "walled_read": []}
+    for host in sorted(hosts):
+        forget(host)
+    again = sorted(empties | walled)
+    for i, res in zip(again, list(each(lambda i: ask(fetched[i][0]), again))):
+        c, jobs, err = res[0], res[1], res[2]
+        name = c.get("name") or c["id"]
+        if i in empties and not jobs and not err:
+            out["still_empty"].append(name)
+            continue
+        fetched[i] = res
+        if i in empties:
+            out["answered" if jobs else "failed"].append(name)
+        elif not err:
+            out["walled_read"].append(name)
+    return out
+
+
+def second_ask_lines(got: dict) -> list[str]:
+    """The run summary's lines for second_asks(), or [] when nothing was asked."""
+    def some(names):
+        return ", ".join(sorted(names)[:8]) + (f" +{len(names) - 8} more" if len(names) > 8 else "")
+    lines = []
+    if got["empties"]:
+        lines.append(f"  {got['empties']} board(s) that listed postings last night answered with an "
+                     f"empty list and were asked once more: {len(got['answered'])} listed postings "
+                     f"the second time, {len(got['failed'])} failed (kept as could-not-read, not "
+                     f"published as a zero), {len(got['still_empty'])} still empty (published as no "
+                     f"openings)")
+        for label, key in (("listed the second time", "answered"), ("failed the second time", "failed"),
+                           ("empty twice", "still_empty")):
+            if got[key]:
+                lines.append(f"     {label}: {some(got[key])}")
+    if got["walled"]:
+        lines.append(f"  {got['walled']} board(s) were kept out by a robots.txt that answered 5xx "
+                     f"({', '.join(got['hosts'])}); asked once more at the end of the pass, "
+                     f"{len(got['walled_read'])} read"
+                     + (f": {some(got['walled_read'])}" if got["walled_read"] else ""))
+    return lines
+
+
 def load_manual() -> dict | None:
     """data/manual.json, or None when nothing has ever been captured."""
     p = DATA / "manual.json"
@@ -3750,6 +3848,13 @@ def main() -> int:
                 # progress line is invisible for the whole run. A 57-minute
                 # rebuild looked hung when it was working fine.
                 print(f"  fetched {i}/{len(companies)}...", flush=True)
+        # THE SECOND ASK, at the end of the pass and through the same door
+        # (second_asks): an empty answer from a board that listed postings
+        # last night, and a board a robots.txt 5xx kept out.
+        asked_twice = second_asks(fetched, listed_last_night(prev_board), owns,
+                                  read_board, each=ex.map)
+    for line in second_ask_lines(asked_twice):
+        print(line, flush=True)
 
     # ------------------------------------------------------------------
     # RENDER PRE-PASS. Two bugs lived in doing this inline, and both made the

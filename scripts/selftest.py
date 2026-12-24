@@ -69900,6 +69900,133 @@ def check_a_transport_failure_gets_a_second_chance() -> int:
 
 
 
+def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
+    """One empty answer from a board that listed postings last night is not a zero yet,
+    and one 5xx on a vendor's robots.txt is not a night without its boards.
+
+    Branching Minds' Workable board answered an empty list on 2026-12-23 with its Account
+    Executive role open every night from 11-21 and again on 12-24: the board published
+    "Yes -> None found" with no could-not-read note, because the vendor answered 200.
+    Optibus (12-22) and MSAB (12-17, 12-20, 12-23) did the same. And www.comeet.co's
+    robots.txt answered one 504 on 12-23, which robots.py holds for an hour, so seven
+    companies' boards were out for the whole forty-minute pass (twelve on 12-12).
+
+    build_board.second_asks asks both kinds once more at the end of the fetch pass,
+    through read_board (the same host gates, robots.txt asked as ever): the zero is
+    published only if the second answer is empty too, an error on the second ask stays
+    an error, and a robots.txt 5xx is forgotten once (robots.ask_again) while the file
+    as read (a Disallow, a 4xx) never is. Driven here with a fake reader: no board is
+    asked."""
+    import build_board as bb
+    errors = 0
+
+    def co(cid, kind="workable"):
+        return {"id": cid, "name": cid.upper(), "ats": {"type": kind, "ref": cid}}
+    wall = "robots.txt on www.comeet.invalid answered HTTP 504; kept out until"
+    first = {
+        "came-back": (co("came-back"), [], None, True, False),          # empty, listed last night
+        "really-empty": (co("really-empty"), [], None, True, False),    # empty twice
+        "then-failed": (co("then-failed"), [], None, True, False),      # empty, then an error
+        "never-listed": (co("never-listed"), [], None, True, False),    # empty, nothing last night
+        "hand-only": (co("hand-only"), [], None, True, False),          # only a capture last night
+        "stored": (co("stored"), [], None, True, False),                # a stored role stood in
+        "follower": (co("follower"), [], None, True, False),            # files under another's board
+        "walled-a": (co("walled-a", "comeet"), [], wall, True, False),
+        "walled-b": (co("walled-b", "comeet"), [], wall, True, False),
+        "refused": (co("refused"), [], "robots.txt asks crawlers not to read jobs.invalid", True, False),
+        "gone": (co("gone"), [], "HTTP 404 for https://jobs.invalid/gone", True, False),
+        "fine": (co("fine"), [{"title": "Account Executive"}], None, True, False),
+        "no-board": ({"id": "no-board", "name": "NO-BOARD", "ats": {"type": "unknown", "ref": None}},
+                     [], None, True, False),
+    }
+    second = {
+        "came-back": ([{"title": "Account Executive"}], None),
+        "really-empty": ([], None),
+        "then-failed": ([], "twice: network error: timed out"),
+        "walled-a": ([{"title": "Sales Engineer"}], None),
+        "walled-b": ([], wall),
+    }
+    prev = {"postings": [{"company_id": i, "source": "ats"} for i in
+                         ("came-back", "really-empty", "then-failed", "stored", "follower", "fine", "no-board")]
+            + [{"company_id": "hand-only", "source": "manual"},
+               {"company_id": "never-listed", "source": "ats", "read_by": "page-reader"}],
+            "organizations": [{"id": "stored", "roles_from_storage": True}, {"id": "came-back"}]}
+    had = bb.listed_last_night(prev)
+    if had != {"came-back", "really-empty", "then-failed", "follower", "fine", "no-board"}:
+        errors += fail(f"listed_last_night counts a hand capture, a page-reader row or a stored role as "
+                       f"a board that listed postings (those answer empty every night): {sorted(had)}")
+    asked, forgot = [], []
+
+    def ask(c):
+        asked.append(c["id"])
+        jobs, err = second.get(c["id"], ([], None))
+        return c, jobs, err, True, False
+    fetched = list(first.values())
+    got = bb.second_asks(fetched, had, {"follower": "came-back"}, ask, forget=forgot.append)
+    after = {r[0]["id"]: r for r in fetched}
+    if sorted(asked) != ["came-back", "really-empty", "then-failed", "walled-a", "walled-b"]:
+        errors += fail(f"the second ask went to {sorted(asked)}: once each to a board that listed postings "
+                       f"last night and answered empty, and to a board a robots.txt 5xx kept out; never "
+                       f"to a 404, a Disallow, a follower, a board that read, or twice to anyone")
+    if not after["came-back"][1] or after["came-back"][2]:
+        errors += fail("a board that answered empty and then listed its role is still published as a zero: "
+                       "Branching Minds' Account Executive was off the board for a night that way")
+    if after["really-empty"][1] or after["really-empty"][2]:
+        errors += fail(f"a board empty on both asks is not published as empty: {after['really-empty'][1:3]}")
+    if after["then-failed"][2] != "twice: network error: timed out":
+        errors += fail(f"an empty answer whose second ask FAILED is published as a zero "
+                       f"({after['then-failed'][1:3]}): asked twice and not confirmed is could-not-read")
+    if not after["walled-a"][1] or after["walled-a"][2] or after["walled-b"][2] != wall:
+        errors += fail(f"a board behind a robots.txt 5xx was not read on the second ask, or one whose "
+                       f"robots.txt still answers 5xx lost its refusal: {after['walled-a'][1:3]}, "
+                       f"{after['walled-b'][1:3]}")
+    if forgot != ["www.comeet.invalid"]:
+        errors += fail(f"the robots.txt answers forgotten were {forgot}: the one host that answered 5xx, "
+                       f"once, and never a host that said Disallow")
+    for cid in ("refused", "gone", "fine", "never-listed", "hand-only", "stored", "follower", "no-board"):
+        if after[cid] is not first[cid]:
+            errors += fail(f"the second ask changed {cid!r}, which it must not ask")
+    want = {"empties": 3, "answered": ["CAME-BACK"], "failed": ["THEN-FAILED"], "still_empty": ["REALLY-EMPTY"],
+            "hosts": ["www.comeet.invalid"], "walled": 2, "walled_read": ["WALLED-A"]}
+    if got != want:
+        errors += fail(f"second_asks reports {got}, not {want}")
+    said = "\n".join(bb.second_ask_lines(got))
+    for needle in ("3 board(s) that listed postings last night", "1 listed postings the second time",
+                   "1 failed", "1 still empty", "CAME-BACK", "2 board(s) were kept out by a robots.txt",
+                   "1 read"):
+        if needle not in said:
+            errors += fail(f"the run summary does not say {needle!r} about the second asks: {said!r}")
+    if bb.second_ask_lines(bb.second_asks([first["fine"]], had, {}, ask, forget=forgot.append)):
+        errors += fail("the run summary speaks of second asks on a night with none")
+
+    # the crawl does it, at the end of its fetch pass and through read_board
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
+    call = src.find("second_asks(fetched, listed_last_night(prev_board), owns,")
+    if call < 0 or "read_board, each=ex.map)" not in src[call:call + 200] \
+            or not (src.find("ex.map(read_board, companies)") < call < src.find("render_started = ")):
+        errors += fail("build_board.main() no longer asks again at the end of the fetch pass "
+                       "(second_asks(fetched, listed_last_night(prev_board), owns, read_board, ...) "
+                       "after the pass, before the render pre-pass)")
+
+    # robots.ask_again forgets a 5xx and nothing else
+    keep = dict(robots._CACHE)
+    try:
+        robots._CACHE.clear()
+        far = time.monotonic() + 3600
+        robots._CACHE["https://five.invalid"] = (far, robots._Answer(None, "server", "HTTP 504", None, 3600))
+        robots._CACHE["https://rules.invalid"] = (far, robots._Answer([(False, "/")]))
+        if not robots.ask_again("FIVE.invalid") or "https://five.invalid" in robots._CACHE:
+            errors += fail("robots.ask_again did not forget a host's 5xx answer, so the second ask at the "
+                           "end of the pass gets the cached refusal without a request (held for an hour)")
+        if robots.ask_again("rules.invalid") or "https://rules.invalid" not in robots._CACHE:
+            errors += fail("robots.ask_again forgot a robots.txt that was READ (a Disallow is an answer, "
+                           "not an outage)")
+        if robots.ask_again("never-asked.invalid"):
+            errors += fail("robots.ask_again says it forgot an answer for a host never asked")
+    finally:
+        robots._CACHE.clear()
+        robots._CACHE.update(keep)
+    return errors
 def check_workday_is_read_from_the_owners_mac() -> int:
     """The crawl takes Workday from the Mac's snapshot, and the snapshot hides nothing.
 
@@ -132252,6 +132379,7 @@ def main() -> int:
     errors += check_the_gate_sees_an_unreadable_cliff()
     errors += check_the_gate_sees_a_failed_read_under_a_stored_role()
     errors += check_a_transport_failure_gets_a_second_chance()
+    errors += check_an_empty_answer_is_asked_again_before_it_is_a_zero()
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()
     errors += check_a_refusal_is_not_a_search()

@@ -9785,6 +9785,18 @@ fires.
   is a fault naming the type, the count and the night; after 7 nights a note.
   The role page's chip says the night (`unreadSince`).
   `check_watchdog_sees_a_vendor_gone_dark`.
+- **An empty answer is asked again before it is a zero (2026-12-24).** A board
+  that listed postings last night and answers an empty 200 was published as
+  "no openings" the same night with no note (Branching Minds 12-23, Optibus
+  12-22, MSAB three times). `build_board.second_asks` asks it once more at the
+  END of the fetch pass, through `read_board` (same host gates, robots.txt as
+  ever): empty twice publishes the zero, an error on the second ask stays an
+  error. The same pass re-asks boards a robots.txt 5xx kept out, after
+  `robots.ask_again(host)` forgets that one answer (held an hour, so one 504
+  on Comeet's robots.txt cost 7 boards a night); a Disallow or 4xx is final.
+  One more request per board, counted in the run log. Not for hand captures,
+  page-reader rows or stored roles (`listed_last_night`).
+  `check_an_empty_answer_is_asked_again_before_it_is_a_zero`.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out
