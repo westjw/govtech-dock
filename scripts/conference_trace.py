@@ -57,8 +57,16 @@ whatever its floor says: the tab already leaves the event out.
 NOTHING IS DELETED. A held tag stays in companies.json (source and description); it is
 counted here, listed by conference for tracing, and the day a floor that lists the
 company is staged (the weekly scrub's floor recheck, a browser read, a reader) the tag
-traces and shows with no other step. There is no person's ruling for conference tags in
-the repo (2026-12-23); a person traces a held tag by staging the floor that lists it.
+traces and shows with no other step.
+
+THE OWNER'S RULING ON A NEAR MATCH (2026-12-23, "yes on all 13 near-match conference
+names"). data/conference_trace_rulings.json, keyed "<tag>::<company id>", holds
+{tag, company, floor_line, ruling: "listed", by: "owner", on, why}: the person held
+that very floor line against the company and said it is them. The trace takes it
+(`traces` -> "owner_ruling") only while the floor on file for that tag still carries
+the line word for word, only by the owner, and only for that tag and company. The
+misspelling is never added to also_known_as, which the board ships and other matchers
+read: the ruling is about one line on one floor, not a name the company goes by.
 
 build_board reads this for the organisations' `conferences`, the Conferences tab's
 counts and the "exhibited at" tail it ships in a description, so the company page's
@@ -96,6 +104,8 @@ OWN_LABEL_MIN = 5
 NEAR_RATIO = 0.86
 # second-level labels a registrable name sits under (x.co.uk is "x")
 _SLD = frozenset("co com org net gov ac edu ltd plc".split())
+# the owner's rulings on near matches (see the module docstring)
+RULINGS_FILE = "conference_trace_rulings.json"
 # why a tag is held, in the report's words
 WHY = {"no_floor": "no floor on file for this tag",
        "not_on_floor": "the floor on file does not list the company",
@@ -144,7 +154,7 @@ def _parts(name) -> list:
 
 def _floor() -> dict:
     return {"names": set(), "compact": set(), "lines": [], "hosts": set(), "files": [], "cands": [],
-            "raw": []}
+            "raw": [], "ruled": {}}
 
 
 def _add(fl: dict, name, website) -> None:
@@ -218,6 +228,14 @@ def floors_on_file(data: pathlib.Path | None = None) -> dict:
             t = str(r.get("source_event") or "").strip()
             if t in out:
                 out[t]["cands"].append((_norm(r.get("name") or r.get("company_name")), host(r.get("website"))))
+    # THE OWNER'S NEAR-MATCH RULINGS, on a floor that is on file (never one made up)
+    rul = _read(data / RULINGS_FILE)
+    for r in (rul.values() if isinstance(rul, dict) else []):
+        if not isinstance(r, dict) or r.get("by") != "owner" or r.get("ruling") != "listed":
+            continue
+        t, cid, line = str(r.get("tag") or ""), str(r.get("company") or ""), r.get("floor_line")
+        if t in out and cid and isinstance(line, str) and line:
+            out[t]["ruled"][cid] = line
     return dict(out)
 
 
@@ -286,6 +304,11 @@ def traces(c: dict, tag: str, floors: dict) -> str | None:
     for k, ch in fl["cands"]:
         if h and ch == h and k and _named_on(fl, {k}):
             return "candidate"
+    # the owner held this floor line against this company and said it is them;
+    # it counts only while the floor on file still carries the line as he saw it
+    line = (fl.get("ruled") or {}).get(c.get("id"))
+    if line and any(raw == line for raw, _k, _p, _h in fl.get("raw") or []):
+        return "owner_ruling"
     return None
 
 

@@ -120827,6 +120827,57 @@ def _trace_rule_problems(tmp: pathlib.Path) -> list:
     return out
 
 
+def check_an_owner_near_match_ruling_traces_only_its_own_line() -> int:
+    """The owner's yes on a near match traces that tag, on that floor line only.
+
+    The owner, 2026-12-23: "yes on all 13 near-match conference names" (Innovacer
+    Inc. is Innovaccer, Portqage Cybertech is Portage CyberTech, Blitz AI is Blitz).
+    data/conference_trace_rulings.json holds each; conference_trace.traces takes one
+    only while the floor on file for its tag carries the line word for word, only for
+    that company and tag, and only by the owner. The misspelling never goes into
+    also_known_as."""
+    import conference_trace as ct
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-trace-rule-"))
+    try:
+        _cat, companies = _trace_fixture(tmp)
+        co = {c["id"]: c for c in companies}
+        rule = {"tag": "Alpha 2099", "company": "innovaccor", "floor_line": "Innovacor Inc.",
+                "ruling": "listed", "by": "owner", "on": "2099-01-01", "why": "owner: yes"}
+
+        def shows(cid, rows, tag="Alpha 2099"):
+            (tmp / ct.RULINGS_FILE).write_text(json.dumps({f"{r['tag']}::{r['company']}": r for r in rows}))
+            return ct.traces(co[cid], tag, ct.floors_on_file(tmp))
+        if shows("innovaccor", []):
+            errors += fail("a near match traces with no ruling")
+        if shows("innovaccor", [rule]) != "owner_ruling":
+            errors += fail("the owner's yes on a near match does not trace it")
+        for why, cid, rows in (
+                ("an agent, not the owner, ruled", "innovaccor", [{**rule, "by": "agent:x"}]),
+                ("the line is not on the floor", "innovaccor", [{**rule, "floor_line": "Innovacor Labs"}]),
+                ("the ruling is a no", "innovaccor", [{**rule, "ruling": "not_listed"}]),
+                ("the ruling is for another company", "garaj", [rule])):
+            if shows(cid, rows):
+                errors += fail(f"a near-match ruling traces when {why}")
+        if shows("innovaccor", [{**rule, "tag": "Beta 2099"}], tag="Beta 2099"):
+            errors += fail("a near-match ruling traces on a floor that does not carry its line")
+        if "Innovacor Inc." in (co["innovaccor"].get("also_known_as") or []):
+            errors += fail("a ruled misspelling went into also_known_as")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    # THE COMMITTED RULINGS: each the owner's yes, keyed by its tag and company
+    try:
+        committed = json.loads((ROOT / "data" / ct.RULINGS_FILE).read_text())
+    except FileNotFoundError:
+        committed = {}
+    for k, r in committed.items():
+        if not isinstance(r, dict) or r.get("by") != "owner" or r.get("ruling") != "listed" \
+                or k != f"{r.get('tag')}::{r.get('company')}" \
+                or not all(r.get(x) for x in ("floor_line", "on", "why")):
+            errors += fail(f"data/{ct.RULINGS_FILE}: {k} is not an owner's yes keyed by tag and company: {r}")
+    return errors
+
+
 def check_a_tag_shows_only_where_a_floor_lists_it() -> int:
     """A conference tag shows on a company only where a floor on file lists it.
 
@@ -132351,6 +132402,7 @@ def main() -> int:
     errors += check_the_scrub_keeps_companies_json_in_mains_format()
     errors += check_the_conferences_box_check_fails_a_missing_or_misplaced_event()
     errors += check_a_tag_shows_only_where_a_floor_lists_it()
+    errors += check_an_owner_near_match_ruling_traces_only_its_own_line()
     errors += check_a_rolled_rows_city_is_its_own_editions_or_none()
     errors += check_the_desk_publisher_pauses_for_every_data_workflow()
     errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()

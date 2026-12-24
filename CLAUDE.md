@@ -10128,7 +10128,14 @@ tags until each one is traced to an exhibitor list."
   for withgarage.com). A near match (a misspelling on the floor, "Innovacer Inc."; a short
   name the rule does not take) is listed for a person (`--near`, the report's
   `near_matches`, open problem `conf-tags-near-match-hand-check`), never traced. A tag of a `sled: false` event (TechConnect) is held
-  whatever its floor says. There is no person's ruling for conference tags in the repo.
+  whatever its floor says.
+- **The owner's yes on a near match traces it (2026-12-23).** He said "yes on all 13
+  near-match conference names". `data/conference_trace_rulings.json`, keyed
+  `<tag>::<company id>`: `{tag, company, floor_line, ruling: "listed", by: "owner", on, why}`,
+  written through `admin.save_decisions`. `traces` returns "owner_ruling" only while the floor
+  on file for that tag carries `floor_line` word for word, only for that company, only
+  `by: "owner"`. The misspelling never goes into also_known_as. Held 631 -> 618; near
+  matches 13 -> 0. `check_an_owner_near_match_ruling_traces_only_its_own_line` holds it.
 - **build_board reads every tag through it**: `shown_tags` is the org's `conferences` (the
   Conferences box, the card's "on N exhibitor lists", the desk's on-board counts),
   `conference_rows` counts only traced tags, and `_shown_description` cuts the "exhibited at"

@@ -848,14 +848,14 @@
     "id": "conf-tags-held-untraced",
     "area": "conferences",
     "topic": "floors",
-    "subject": "640 conference tags held until a floor on file lists the company",
-    "says": "640 of the 2,993 conference tags on companies trace to no floor on file, on 515 companies (240 whose Conferences box empties). They are held: off the box, the card count, the story, the tab and the workbook, still in companies.json. 424 have no floor on file at all, 191 sit on a floor that does not list the company, 25 are TechConnect 2026 (ruled out of scope). By conference: IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA 2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 10, and 36 more across 25 others. Most date to f2a8c74b (2026-08-18), before the floor door existed. 13 of them have a near match on the floor on file: see conf-tags-near-match-hand-check.",
+    "subject": "618 conference tags held until a floor on file lists the company",
+    "says": "640 of the 2,993 conference tags on companies trace to no floor on file, on 515 companies (240 whose Conferences box empties). They are held: off the box, the card count, the story, the tab and the workbook, still in companies.json. 424 have no floor on file at all, 191 sit on a floor that does not list the company, 25 are TechConnect 2026 (ruled out of scope). By conference: IACP 2026 163, ICMA 2025 103, NSA 2026 90, NACo 2026 72, AAAE 2026 65, ICMA 2026 38, NIGP 2026 38, TechConnect 2026 25, APTA 2026 10, and 36 more across 25 others. Most date to f2a8c74b (2026-08-18), before the floor door existed. 13 of them have a near match on the floor on file: see conf-tags-near-match-hand-check. 2026-12-23 evening: 618 after the owner's yes on the 13 near matches (conference_trace_rulings.json).",
     "next": "Trace each held tag to an exhibitor list: stage the floor of the tagged edition itself (floor_recheck, a browser read, a reader) and the tag shows on the next redraw with no other step. The list must be that edition's own: a row like IACP 2026 now carries October 2027 dates under the tag IACP 2026, so a 2027 floor staged against it would trace 2026 tags it never listed. IACP 2026, NSA 2026 and Broadband Nation 2026 have no list yet; ICMA 2025 and AAAE 2026 are past editions. python3 scripts/conference_trace.py gives the live counts, --list TAG the companies.",
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
     "status": "open",
     "kind": "pile",
-    "count": 640,
+    "count": 618,
     "evidence": [
       "scripts/conference_trace.py",
       "data/conferences.json"
@@ -906,7 +906,7 @@
     "next": "A person holds each floor line against the company (python3 scripts/conference_trace.py --near lists tag, company and line) and rules yes or no. The trace reads no hand ruling yet, so a yes needs one built for it (a recorded ruling conference_trace reads, by tag and company); a misspelling is never added to the company's also_known_as, which the board ships and other matchers read. A no leaves the tag held.",
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 13,
     "evidence": [
@@ -925,7 +925,10 @@
       "MESC 2026",
       "NAMPI 2026",
       "Smart Cities Connect 2026"
-    ]
+    ],
+    "resolved_on": "2026-12-23",
+    "resolved_by": "owner",
+    "resolved_why": "owner 2026-12-23: 'yes on all 13 near-match conference names'. data/conference_trace_rulings.json holds 13 owner rulings (tag::company, the floor line he saw); conference_trace.traces takes each only while its floor carries that line. Held 631 -> 618, near matches 0, two more companies' Conferences boxes fill."
   },
   {
     "id": "conf-aci-na-2027-dates-disagree-with-source",
