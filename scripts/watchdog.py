@@ -54,6 +54,10 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
     so the owner re-signs it long before Cloudflare stops trusting it. See
     bot_directory_faults().
 
+  - the two weekly sweeps still run: discovery (Sundays) and the link check
+    (Wednesdays). A cancelled or displaced run sends no mail at all. See
+    weekly_sweep_faults().
+
 It asserts nothing about whether the numbers are GOOD. A quiet week is a quiet
 week. It only reports the shapes that mean the machinery stopped.
 """
@@ -770,6 +774,63 @@ def check() -> list[dict]:
         bad(what, why, hard)
     for what, why, hard in bot_directory_faults():
         bad(what, why, hard)
+    for what, why, hard in weekly_sweep_faults():
+        bad(what, why, hard)
+    return out
+
+
+# THE TWO WEEKLY SWEEPS (discovery.yml on Sundays, links.yml on Wednesdays).
+# Nothing here read either: a run that FAILS sends GitHub's red mail (discovery
+# on 2026-12-13), but both share the govtech-dock-data group with the nightly,
+# the news sweep and, from 2026-12-27, the conference scrub, and a queued run
+# that a newer one replaces is cancelled without a word. Nine days, as for the
+# scrub: one missed week is the next run's to catch up, two is the machinery.
+WEEKLY_STALE_DAYS = 9
+# A desk "look for its board now" writes ONE entry in discovery_log.json; the
+# weekly sweep writes hundreds (300 on 2026-12-06 and again on 2026-12-20).
+# So the sweep ran if at least this many entries are dated inside the window.
+# Read back over the log as it stood, this opens on 2026-12-16: the sweep of
+# 12-13 failed, and nothing but that one red mail said so until 12-20.
+WEEKLY_MIN_PROBES = 10
+
+
+def weekly_sweep_faults(log=None, health=None, on: dt.date | None = None
+                        ) -> list[tuple[str, str, bool]]:
+    """The weekly discovery sweep or the weekly link check has not run in
+    WEEKLY_STALE_DAYS days, read off the dates each writes into its own file
+    (data/discovery_log.json's `on`, data/link_health.json's `checked_on`).
+    Hard: each opens the rolling issue, as a stalled scrub does. A file that
+    is missing or does not read says nothing here (a sandboxed DATA has
+    neither); the files are tracked, and their absence is another fault's."""
+    on = on or today()
+    out = []
+    log = load(DATA / "discovery_log.json") if log is None else log
+    if isinstance(log, dict) and log:
+        cutoff = (on - dt.timedelta(days=WEEKLY_STALE_DAYS)).isoformat()
+        days = sorted((str(e.get("on") or "") for e in log.values() if isinstance(e, dict)), reverse=True)
+        recent = sum(1 for d in days if d >= cutoff)
+        if recent < WEEKLY_MIN_PROBES:
+            last = days[WEEKLY_MIN_PROBES - 1] if len(days) >= WEEKLY_MIN_PROBES else (days[-1] if days else "never")
+            out.append((f"the weekly board discovery has not run in {WEEKLY_STALE_DAYS} days",
+                        f"data/discovery_log.json holds {recent} probe(s) dated since {cutoff} and the "
+                        f"sweep's last full run reads {last or 'never'}: discovery.yml (Sundays) was "
+                        f"cancelled, displaced in the data queue, failed, or switched off. Companies "
+                        f"with no board are not being looked for; read its runs in Actions and run it "
+                        f"by hand (discovery, Run workflow)", True))
+    health = load(DATA / "link_health.json") if health is None else health
+    if isinstance(health, dict) and health:
+        stamp = str(health.get("checked_on") or "")
+        try:
+            age = (on - dt.date.fromisoformat(stamp)).days
+        except ValueError:
+            age = None
+        if age is None or age > WEEKLY_STALE_DAYS:
+            out.append((f"the weekly link check has not run in {WEEKLY_STALE_DAYS} days",
+                        f"data/link_health.json was last written {stamp or 'on no readable date'}: "
+                        f"links.yml (Wednesdays) was cancelled, displaced in the data queue, failed, "
+                        f"or switched off. A website that turned to spam or went up for sale since "
+                        f"then is still published; read its runs in Actions and run it by hand "
+                        f"(links, Run workflow)", True))
     return out
 
 

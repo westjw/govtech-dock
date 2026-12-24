@@ -14393,7 +14393,7 @@
     "year_founded": 2020,
     "sector": "General Gov",
     "category": "HR & Workforce",
-    "description": "Workforce management giant (Kronos + Ultimate merger) with large gov base - exhibited at GFOA 2026, APTA 2026, NLC City Summit 2026, ACA Congress 2026",
+    "description": "Workforce management giant (Kronos + Ultimate merger) with large gov base - exhibited at GFOA 2026, APTA 2026, NLC City Summit 2026, ACA Congress 2026, IAFC FRI 2026",
     "ats": {
       "type": "eightfold",
       "ref": "https://apply.ukg.com/careers?domain=ukg.com"
@@ -14532,7 +14532,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "APTA 2026; ICMA 2025; GFOA 2026; NLC City Summit 2026; ACA Congress 2026",
+    "source": "APTA 2026; ICMA 2025; GFOA 2026; NLC City Summit 2026; ACA Congress 2026; IAFC FRI 2026",
     "researched": true,
     "competitors": [
       {
@@ -21535,7 +21535,7 @@
     "year_founded": 2022,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Turnkey 'library of things' sharing programs sold to cities, property managers, and employers",
+    "description": "Turnkey 'library of things' sharing programs sold to cities, property managers, and employers - exhibited at NLC City Summit 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.partage.club/en-ca/about/career"
@@ -21555,7 +21555,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "TechConnect 2026",
+    "source": "TechConnect 2026; NLC City Summit 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -33666,7 +33666,7 @@
     "year_founded": 2011,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting and code enforcement platform licensed to local govs by quasi-governmental SCPDC (commission est. 1968) - exhibited at ICC 2026, Georgia Planning Association 2026",
+    "description": "Permitting and code enforcement platform licensed to local govs by quasi-governmental SCPDC (commission est. 1968) - exhibited at ICC 2026, Georgia Planning Association 2026, APA Planning 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -33679,7 +33679,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; ICC 2026; Georgia Planning Association 2026",
+    "source": "direct add; ICC 2026; Georgia Planning Association 2026; APA Planning 2026",
     "researched": true,
     "also": [
       {
@@ -38147,7 +38147,7 @@
     "year_founded": 1981,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "FASTER Web fleet maintenance and management, the government fleet standard",
+    "description": "FASTER Web fleet maintenance and management, the government fleet standard - exhibited at PWX 2026",
     "ats": {
       "type": "html",
       "ref": "https://fasterasset.com/careers"
@@ -38160,7 +38160,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; PWX 2026",
     "researched": true,
     "also_known_as": [
       "FASTER Asset Solutions",
@@ -39919,7 +39919,7 @@
     "year_founded": 2003,
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
-    "description": "GIS-integrated enterprise asset management for DOTs and public works (AtkinsRealis)",
+    "description": "GIS-integrated enterprise asset management for DOTs and public works (AtkinsRealis) - exhibited at PWX 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -39932,7 +39932,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; PWX 2026",
     "researched": true,
     "competitors": [
       {
@@ -57957,7 +57957,7 @@
     "year_founded": 1986,
     "sector": "Public Safety",
     "category": "Corrections",
-    "description": "The PIPE guard-tour hardware and software documenting inmate well-being checks (TimeKeeping Systems)",
+    "description": "The PIPE guard-tour hardware and software documenting inmate well-being checks (TimeKeeping Systems) - exhibited at NatCon 2026, Michigan Sheriffs Association 2026, ACA Congress 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.guard1.com/about/careers/"
@@ -57970,7 +57970,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add",
+    "source": "direct add; NatCon 2026; Michigan Sheriffs Association 2026; ACA Congress 2026",
     "researched": true,
     "profile": {
       "paragraphs": [

@@ -176,6 +176,71 @@ def read_companies() -> list:
     return data
 
 
+def last_read() -> list | None:
+    """companies.json as read_companies() last handed it out: the before-image
+    of the write in progress (None when nothing was read)."""
+    return _LAST_COMPANIES
+
+
+def web_address(value) -> bool:
+    """Whether a website field holds an address a visitor can follow: it starts
+    http:// or https://. "www.icma.org" does not, and the board would publish
+    it as a link that leads nowhere on the board's own domain."""
+    return str(value or "").strip().lower().startswith(("http://", "https://"))
+
+
+def without_website(before: list | None, after: list) -> str | None:
+    """The refusal for a write that would leave an in-scope company with no
+    website it did not already lack, or None.
+
+    THE WEBSITE RULE WAS THE OWNER'S WORDS AND NOBODY'S CODE ("nothing
+    publishes without a confirmed website", 2026-10-04). The 15 records that
+    broke it were cleaned by hand on 10-20 and nothing refused the next one:
+    validate() never asked for a website, and three doors that add a company
+    (a research candidate, an agent's card, an approved submission) wrote
+    whatever website they were handed, None included. On 2026-12-24 the only
+    four records with no website are out of scope; this keeps it so.
+
+    WHAT IT DOES NOT DECIDE: a company whose website is on file and dead, or
+    hidden by the link check, is untouched here (that is the owner's open
+    question). It refuses only the write that would put a record on the
+    board with the field empty: a NEW in-scope record with none, or an
+    in-scope record whose website the write blanks. A record that already
+    lacked one before the write is left alone, so an unrelated save is never
+    held hostage by it.
+
+    A WEBSITE IS A WEB ADDRESS (web_address), THE SAME QUESTION THE SELFTEST
+    ASKS OF THE FILE. The gate asked only "is it empty" while the selftest's
+    scan of companies.json asked "does it start http(s)://", so a write the
+    gate passed could fail the Self-test step that opens every workflow: 10
+    of the 695 suppliers stage_suppliers would land on 2026-12-24 carry a
+    website with no scheme ("www.wealthspire.com", "www.icma.org"). Both now
+    ask web_address; such a website is refused by name, with what to type."""
+    def bare(c) -> bool:
+        return isinstance(c, dict) and not c.get("out_of_scope") and not web_address(c.get("website"))
+    was = {c.get("id"): c for c in (before or []) if isinstance(c, dict)}
+    for c in after:
+        if not bare(c):
+            continue
+        old = was.get(c.get("id"))
+        if old is not None and bare(old):
+            continue
+        who = c.get("name") or c.get("id") or "?"
+        site = str(c.get("website") or "").strip()
+        if site:
+            return (f"{who}: its website is given as {site!r}, which is not a web address - the board "
+                    f"would publish a link that leads nowhere. Save it with https:// in front "
+                    f"(nothing publishes without a confirmed website: owner, 2026-10-04)")
+        if old is None:
+            return (f"{who}: a new company needs a website - nothing publishes without a "
+                    f"confirmed website (owner, 2026-10-04). Add its own website, or do not "
+                    f"add it")
+        return (f"{who}: this would leave a company on the board with no website - nothing "
+                f"publishes without a confirmed website (owner, 2026-10-04). Save its right "
+                f"website, or rule it out of scope in the same step")
+    return None
+
+
 def save_companies(companies: list, action: str, why: str = "",
                    by: str = "owner", force: bool = False,
                    extra: dict | None = None) -> str | None:
@@ -207,6 +272,12 @@ def save_companies(companies: list, action: str, why: str = "",
                 "there is no before-state to journal. Call admin.read_companies() "
                 "and modify what it returns.")
     before = _LAST_COMPANIES
+    # THE ONE DOOR EVERY ADDER USES. Three of the five scripts that append a
+    # company never call validate() at all, so the website rule is asked
+    # here, of the before-image only this function is sure to hold.
+    bare = without_website(before, companies)
+    if bare:
+        return "refused: " + bare
     _eid, refusal = journal.record("companies.json", before, companies,
                                    action, by, why, force, extra)
     if refusal:
@@ -251,12 +322,20 @@ def save_decisions(name: str, after, action: str, why: str = "",
     return None
 
 
-def validate(companies: list) -> str | None:
+def validate(companies: list, before: list | None = None) -> str | None:
     """The invariants selftest.py enforces, checked before a write lands.
 
     Returning the first failure rather than raising keeps the browser's error
     readable, and refusing the whole write keeps the file consistent.
+
+    `before` is the file as it was read (last_read()): given it, a write that
+    would leave an in-scope company with no website is refused here, in the
+    words save_companies() would use (without_website).
     """
+    if before is not None:
+        bare = without_website(before, companies)
+        if bare:
+            return bare
     schema = read("schema.json", {"sectors": []})
     cats = {s["name"]: set(s["categories"]) for s in schema["sectors"]}
     # OLD NAMES ARE ALIASES, NEVER LIVE VALUES (scripts/group_names.py). A
@@ -664,7 +743,17 @@ def _probe(cid: str, log: dict | None = None) -> dict:
     state = ("blocked" if e.get("retry_soon")
              or any(mk in note for mk in BLOCKED_MARKERS)
              else "none-found")
-    return {"state": state, "note": note, "on": e.get("on")}
+    # HOW MANY RUNS IN A ROW IT HAS FAILED (discover_ats.log_entry): what the
+    # Blocked boards tab sorts by, and why the sweep stopped asking weekly
+    try:
+        streak = int(e.get("failed_runs") or 0)
+    except (TypeError, ValueError):
+        streak = 0
+    # an entry from before the count was kept, itself a failure, is one
+    if not streak and discover_ats.failed(e):
+        streak = 1
+    return {"state": state, "note": note, "on": e.get("on"),
+            "streak": streak, "since": e.get("failing_since")}
 
 
 # A company somebody just worked by hand should not be back at the top of the
@@ -910,6 +999,7 @@ def _board_rows(companies, board):
                "events": _events(c.get("description")),
                "probe": pr["state"], "probe_note": pr["note"],
                "probed_on": pr["on"],
+               "streak": pr.get("streak") or 0, "failing_since": pr.get("since"),
                "tier": o.get("tier") or 3}
 
 
@@ -942,12 +1032,25 @@ def q_blocked(companies, board) -> list:
     """Blocked or unreachable when probed: a retry pile, not a worklist.
 
     A 403 or a timeout is not evidence of anything except that the fetcher
-    was turned away. These re-probe themselves after seven days; the button
-    here is for retrying one NOW, when you think the block was transient or
-    you just fixed the website field.
+    was turned away. These re-probe themselves after seven days (45 once a
+    company has failed four runs in a row; those sort first and say so); the
+    button here is for retrying one NOW, when you think the block was
+    transient or you just fixed the website field.
     """
     out = [r for r in _board_rows(companies, board) if r["probe"] == "blocked"]
-    out.sort(key=lambda r: (r["probed_on"] or "", r["name"]))
+    # THE LONGEST WALL FIRST, AND THE ROW SAYS SO. 128 boardless companies had
+    # failed five or more weekly probes in a row by 2026-12-20 and were asked
+    # again every Sunday with nothing to tell them from a site having a bad
+    # day. From discover_ats.STREAK_SLOW failures in a row the sweep asks every
+    # RETRY_DAYS, and the note (the line the tab prints) carries the count: these
+    # are the ones a hand board sweep or a browser should take.
+    for r in out:
+        if r["streak"] >= discover_ats.STREAK_SLOW:
+            r["probe_note"] = (f"{r['probe_note'] or 'blocked or unreachable'} - failed {r['streak']} "
+                               f"weekly probes in a row"
+                               + (f" since {r['failing_since']}" if r.get("failing_since") else "")
+                               + f", so it is now asked every {discover_ats.RETRY_DAYS} days")
+    out.sort(key=lambda r: (-r["streak"], r["probed_on"] or "", r["name"]))
     return out
 
 
@@ -3889,6 +3992,10 @@ def act_save_website(body: dict) -> dict:
     if c is None:
         return {"error": "no such company"}
 
+    def _site(u) -> str:
+        h = (urllib.parse.urlsplit(str(u or "").strip()).hostname or "").lower()
+        return h[4:] if h.startswith("www.") else h
+    same_site = bool(_site(url)) and _site(c.get("website")) == _site(url)
     c["website"] = url
     name = (body.get("name") or "").strip()
     if name and name.lower() != c["name"].lower():
@@ -3919,6 +4026,7 @@ def act_save_website(body: dict) -> dict:
 
     # 3. the board, verified before it is written
     got_board = None
+    crashed = ""
     try:
         ats_block, careers, notes = add_company.find_ats(url, paths=["/careers"])
         if ats_block:
@@ -3944,6 +4052,7 @@ def act_save_website(body: dict) -> dict:
                               "no board on the site yet"))
     except Exception as exc:  # noqa: BLE001
         steps.append("could not check for a job board just now")
+        crashed = f"probe crashed: {type(exc).__name__}"
 
     # THE ATTEMPT, NOT THE ANSWER. discovery_log records that we went
     # looking and what came back; the decision this ran alongside was
@@ -3952,12 +4061,41 @@ def act_save_website(body: dict) -> dict:
     # in check_admin_writes_are_journalled - and undoing a ruling should not
     # rewrite the history of having tried.
     log = read("discovery_log.json", {})
-    log[cid] = {"on": dt.date.today().isoformat(), "found": bool(got_board),
-                "note": f"after website saved in admin: {steps[-1][:90]}"}
+    # the streak on file is the OLD address's: it carries only when the
+    # website saved is on the host that was failing
+    log[cid] = _desk_probe_entry(cid, log.get(cid) if same_site else None,
+                                 "after website saved in admin", [crashed or steps[-1][:90]],
+                                 bool(got_board))
     write_atomic("discovery_log.json", log)
 
     return {"ok": True, "message": " \u00b7 ".join(steps),
             "logo": got_logo, "board": got_board}
+
+
+def _desk_probe_entry(cid: str, before: dict | None, lead: str, notes, found: bool) -> dict:
+    """discovery_log.json's entry for a probe run from the desk, written the way
+    the weekly sweep writes its own (discover_ats.log_entry).
+
+    THE DESK'S RETRY WIPED THE STREAK ITS OWN TAB SORTS BY. "Retry now" and the
+    probe after a website is saved wrote {on, found, note} and nothing else: no
+    retry_soon, no failed_runs. So a company blocked nine Sundays running that
+    the owner retried once dropped from the top of Blocked boards to the bottom
+    (discover_ats.failed() read the desk's entry as no failure at all, streak
+    0), and its next failed sweep counted as the first. A retry that is turned
+    away is one more failure in the row; one that reads the site, board or no
+    board, ends it, exactly as in the sweep. `before` is the entry on file, or
+    None when the probe was of a different address than the one that failed.
+
+    The failure's own words lead the note (it is cut to fit, and
+    discover_ats.failed reads the note), after `lead`, which says who asked."""
+    notes = [str(n) for n in (notes or []) if n]
+    walls = [n for n in notes if any(w in n for w in discover_ats.FAILURE_WORDS)]
+    walled = bool(walls) and not found
+    said = "; ".join(walls + [n for n in notes if n not in walls])
+    r = {"id": cid, "found": bool(found), "note": f"{lead}: {said[:120] or 'still nothing'}"}
+    if walled:
+        r["retry_soon"] = True
+    return discover_ats.log_entry(r, dt.date.today().isoformat(), before)
 
 
 def act_retry_board(body: dict) -> dict:
@@ -3995,13 +4133,12 @@ def act_retry_board(body: dict) -> dict:
                          by=(body.get("by") or "owner"))
             if bad:
                 return {"error": bad}
-            log[cid] = {"on": dt.date.today().isoformat(), "found": True,
-                        "note": f"retry: {'; '.join(notes)[:120]}"}
+            log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, True)
             write_atomic("discovery_log.json", log)
             return {"ok": True, "message": f"{c['name']}: board found and "
                                           f"verified ({ats_block['type']})"}
-    log[cid] = {"on": dt.date.today().isoformat(), "found": False,
-                "note": f"retry: {'; '.join(notes)[:120] or 'still nothing'}"}
+    # a retry that was turned away keeps the streak and adds to it
+    log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, False)
     write_atomic("discovery_log.json", log)
     return {"ok": True, "message": f"{c['name']}: still nothing readable - "
                                    f"{'; '.join(notes)[:90] or 'no marker found'}"}
@@ -4722,6 +4859,49 @@ def _merge_notes(keep_notes, drop_notes) -> list:
     return out
 
 
+def _issued_event_tags() -> set | None:
+    """Every event tag the conference catalogue has issued (event_tag and
+    prior_tags), or None when the catalogue cannot be read: then a tag is
+    anything with a year in it, the reading build_board._event_tags falls
+    back to, because a merge that carries nothing is the loss this prevents."""
+    confs = read("conferences.json", {"conferences": []}).get("conferences") or []
+    out = {c.get("event_tag") for c in confs if isinstance(c, dict) and c.get("event_tag")}
+    for c in confs:
+        if isinstance(c, dict):
+            out.update(c.get("prior_tags") or [])
+    return out or None
+
+
+def _merge_source(keep_source, drop_source, issued: set | None):
+    """The survivor's `source` with the dropped record's conference tags added.
+
+    THE TAGS LIVE IN `source`, AND THE SURVIVOR "KEEPS EVERY FIELD IT HAS". So
+    a merge threw the dropped record's tags away whenever the survivor had any
+    source at all: on 2026-12-23, 17 tags on 11 survivors (Guard1 by
+    TimeKeeping Systems' four floors against the survivor's "direct add"; UKG
+    TeleStaff's IACP and IAFC FRI), and each company's Conferences box went
+    short with nothing to re-derive it, since intake tags a company only when
+    a floor is read again. A tag is read as build_board._event_tags reads it
+    (after the last colon, split on semicolons, a year in it, one the
+    catalogue issued) and added as conference_intake.add_source_tag adds it:
+    the survivor's own words and order first, then the drop's tags it lacks."""
+    def tags(src) -> list:
+        out = []
+        for t in str(src or "").split(":")[-1].split(";"):
+            t = t.strip()
+            if t and any(ch.isdigit() for ch in t) and t not in out \
+                    and (issued is None or t in issued):
+                out.append(t)
+        return out
+    src = str(keep_source or "").strip()
+    have = tags(src)
+    for t in tags(drop_source):
+        if t not in have:
+            src = f"{src}; {t}" if src else f"conference sweep: {t}"
+            have.append(t)
+    return src if src != str(keep_source or "").strip() else keep_source
+
+
 def act_merge(body: dict) -> dict:
     """Fold one record into another. The survivor keeps every field it has and
     inherits the ones it is missing, so a merge never loses research."""
@@ -4777,6 +4957,11 @@ def act_merge(body: dict) -> dict:
     notes = _merge_notes(keep.get("notes"), drop.get("notes"))
     if notes:
         keep["notes"] = notes
+    # and the floors the dropped record was seen on (_merge_source)
+    source = _merge_source(keep.get("source"), drop.get("source"), _issued_event_tags())
+    if source != keep.get("source"):
+        keep["source"] = source
+        filled.append("source")
     # `also` is the third union field, and it carries the drop's PRIMARY
     # placement too. A duplicate pair is often the same vendor filed on two
     # shelves - that is frequently WHY there are two records - and the merge
@@ -5167,8 +5352,13 @@ def act_patch(body: dict) -> dict:
                 fields["year_founded"] = int(raw)
             else:
                 return {"error": f"year_founded must be a whole year, not {raw!r}"}
+    was = dict(c)
     for k in touched:
         c[k] = fields[k]
+    # said here, in the desk's words, before the journal's door says it
+    bare = without_website([was], [c])
+    if bare:
+        return {"error": bare + ". Nothing was written."}
     err = validate(companies)
     if err:
         return {"error": err}
@@ -5828,6 +6018,9 @@ def act_resolve_submission(body: dict) -> dict:
                        "added from a submission; board not discovered yet"},
             "source": "submission", "added_on": dt.date.today().isoformat(),
         })
+        bare = without_website([], companies[-1:])
+        if bare:
+            return {"error": bare + ". The submission stays pending."}
         err = validate(companies)
         if err:
             return {"error": err}

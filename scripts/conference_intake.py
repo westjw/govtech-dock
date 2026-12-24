@@ -29,6 +29,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -87,6 +88,39 @@ def add_source_tag(source: str | None, event: str) -> str:
     if event in [t.strip() for t in tail.split(";")]:
         return src
     return f"{src}; {event}"
+
+
+# the reader's verdicts that say a floor line is NOT a govtech vendor's
+NOT_A_VENDOR = ("supplier", "agency")
+
+
+def _host(url) -> str:
+    h = (urllib.parse.urlsplit(str(url or "").strip()).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def read_as_another(kind: str, row: dict, ex: dict) -> bool:
+    """Whether a reader read this floor line and said it is not the board
+    company whose name it matches.
+
+    A NAME MATCH IS NOT THE READER'S WORD. A hit tags the record on file by
+    name or alias alone, whatever was said of the line. NAYS 2026 lists
+    "Matterhorn", whose logo links to the association's own insurance page; the
+    reader filed it `supplier`, "not the board's Court Innovations Matterhorn
+    (court ODR); insurer" (2026-12-16) - and the tag went onto that company
+    anyway, then onto Catalis when the two were merged and it took the alias
+    "Matterhorn (Court Innovations)", which norm() reads as "matterhorn". Every
+    company on the board is a govtech vendor, so a reader's `supplier` or
+    `agency` on the line says it is someone else of that name. Measured over
+    every floor on file on 2026-12-24: 1,906 lines name a board company, and
+    this was the only one a reader had called anything but a vendor.
+
+    Only where the line does not link the company's own website: a floor that
+    links their site is them, whatever the reader made of the name."""
+    if kind != "company" or (ex.get("read") or {}).get("verdict") not in NOT_A_VENDOR:
+        return False
+    theirs = _host(row.get("website"))
+    return not (theirs and _host(ex.get("website")) == theirs)
 
 
 def issued_tags() -> set:
@@ -253,6 +287,7 @@ def main() -> int:
     no_verdict: list[str] = []
     older_verdict: list[str] = []
     contact: list[str] = []
+    another: list[str] = []
     tagged_ids: list[dict] = []
     seen_in_file: set[str] = set()
     for ex in staged["exhibitors"]:
@@ -287,6 +322,11 @@ def main() -> int:
             continue
         if hit:
             kind, row = hit
+            # THE READER SAID THIS LINE IS SOMEONE ELSE (read_as_another): the
+            # company on file is not tagged, and a person is told
+            if read_as_another(kind, row, ex):
+                another.append(ex["name"])
+                continue
             tagged_ids.append({"kind": kind, "id": row.get("id")})
             # A READER'S `agency` REACHES A SUPPLIER ALREADY ON FILE (blind
             # review, 2026-10-28): only a new row carried it, so a transit
@@ -344,7 +384,9 @@ def main() -> int:
           + (f", {len(unread)} unread (held back)" if unread else "")
           + (f", {len(no_verdict)} with no reader's verdict (held back)" if no_verdict else "")
           + (f", {len(older_verdict)} read in another run (held back)" if older_verdict else "")
-          + (f", {len(contact)} carrying an address or a phone number (never filed)" if contact else ""))
+          + (f", {len(contact)} carrying an address or a phone number (never filed)" if contact else "")
+          + (f", {len(another)} a reader called someone other than the company of that name "
+             f"on the board (not tagged)" if another else ""))
     # NAMES ONLY WHEN SOMEBODY IS READING THIS: --quiet prints the counts above and
     # nothing else, since an unread floor name can be a person's (IMLA's gave a
     # staff member) and the scrub's output may reach a public log
@@ -354,6 +396,9 @@ def main() -> int:
     if disputed:
         print(f"  {len(disputed)} name(s) a reader calls a supplier that an earlier reader called an "
               f"agency - left not_a_supplier, for a person" + ("" if a.quiet else f": {', '.join(disputed[:8])}"))
+    if another and not a.quiet:
+        print(f"  not tagged, for a person: a reader called {', '.join(another[:8])} a supplier or an "
+              f"agency, and a company on the board answers to that name")
     if unread and not a.quiet:
         print(f"  unread, not filed: {', '.join(unread[:8])}"
               + (f" and {len(unread) - 8} more" if len(unread) > 8 else ""))

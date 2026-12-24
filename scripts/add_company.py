@@ -40,6 +40,7 @@ issues, under the day's cap).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html as html_lib
 import json
 import pathlib
@@ -443,9 +444,133 @@ def lands_at(url: str) -> str:
             pass
 
 
+# WHOSE ADDRESS IS IT. "Already tracked" was `host in website`, a substring
+# test, so on 2026-12-24's file bi.com read as Masabi (masabi.com), rts.com as
+# 33alerts.com, box.com as PlotBox and way.com as Everway: the submitter is
+# told the wrong company's name, and a short address that is NOT on file is
+# turned away as a duplicate of a stranger. Two addresses are the
+# same site when their registrable hosts are EQUAL (www.acme.com, acme.com,
+# jobs.acme.com), and on a host that rents out names (acme.github.io) only
+# when the whole host is.
+SHARED_HOSTS = ("github.io", "wixsite.com", "wordpress.com", "squarespace.com", "webflow.io",
+                "weebly.com", "godaddysites.com", "myshopify.com", "azurewebsites.net",
+                "herokuapp.com", "netlify.app", "vercel.app", "google.com", "notion.site",
+                "carrd.co", "sharepoint.com")
+
+
+def site_key(url: str) -> str:
+    """What two addresses of one site have in common: the registrable host,
+    or the whole host on a shared one. "" for nothing readable."""
+    from link_check import registrable
+    u = (url or "").strip()
+    if not u:
+        return ""
+    host = (urllib.parse.urlparse(u if "://" in u else "https://" + u).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    reg = registrable(host)
+    return host if reg in SHARED_HOSTS else reg
+
+
+def already_tracked(url: str, records: list) -> dict | None:
+    """The record on file whose website, or a brand's (simpleviewinc.com is
+    Granicus's Simpleview: review, 2026-10-08), is this site."""
+    key = site_key(url)
+    if not key:
+        return None
+    for c in records:
+        sites = [c.get("website") or ""] + [b.get("website") or "" for b in (c.get("brands") or [])
+                                            if isinstance(b, dict)]
+        if any(site_key(s) == key for s in sites):
+            return c
+    return None
+
+
+def keep_file_format(path: pathlib.Path, like: str) -> str:
+    """Put companies.json back in the format it was read in. admin.write_atomic
+    writes indent=1 and the committed file is indent 2, so the bot's first
+    real pull request would have been one new company inside a 2,470-record
+    reformat that conflicts with every data commit after it. The same step the
+    conference scrub takes (conference_scrub.keep_main_format), through the
+    same serialiser; nothing is written unless the records come back equal.
+    "" when all is well, else why not."""
+    import merge_data
+    now = path.read_text()
+    if not like or now == like:
+        return ""
+    records = json.loads(now)
+    text = merge_data.dumps_like(records, like)
+    if json.loads(text) != records:
+        return "companies.json would not come back the same in the committed format: left as written"
+    if text != now:
+        tmp = path.with_suffix(".json.format.tmp")
+        tmp.write_text(text)
+        tmp.replace(path)
+    return ""
+
+
+# WHERE A RECORD THE PUBLIC FORM ADDED SAYS IT CAME FROM. The bot's write is
+# the only one whose journal entry cannot travel with it (journal_added), so
+# the record itself carries its origin and the day.
+FORM_SOURCE = "add-company form"
+
+
+def journal_added(by: str = "bot:add-company", why: str = "") -> tuple[list, str]:
+    """File the journal entry for each company the public form added that has
+    none. Returns (ids journalled, refusal). Writes the journal only;
+    companies.json is not touched.
+
+    THE ENTRY CANNOT RIDE IN THE PULL REQUEST. The bot's write is journalled
+    on the runner, and on 2026-12-24 the workflow was changed to stage the
+    journal with the record. But every journalled write prunes the journal's
+    oldest row into the month's archive and appends at its end, the journal
+    is deliberately not merge=union, and main's journal changed on 12 of the
+    17 days to 12-23 (7 commits that day): `git merge-file` of one appended
+    line against main's copy stops with a conflict, GitHub's merge button
+    cannot settle it by row, and the entry's id (the runner's count for the
+    day) would usually be one main had already issued. A pull request that
+    can never be merged with the button is no pull request.
+
+    So the pull request carries companies.json alone, the record says where
+    it came from (FORM_SOURCE, added_on), and the entry is written on main,
+    after a person merged it, with an id main issues: by the weekly discovery
+    run, or by hand (--journal-added). It is the add as it stands on file:
+    before nothing, after the record, so admin_undo can take it back.
+
+    NEVER TWICE. A record that any companies.json entry names is left alone,
+    in the live journal or, once its entry has been pruned, in the archive
+    (read only when the live journal does not settle it; the whole archive,
+    2,451 rows on 2026-12-24, reads in 1.2 s). A second "add" of the same
+    company would let an undo remove a record that months of work have since
+    been written onto. The mark is the FIRST tag of `source`: the conference
+    intake appends its floors after it."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import admin
+    import journal
+    companies = admin.read_companies()
+    live = journal.last_after_images(journal._entries())
+    todo = [c["id"] for c in companies if isinstance(c, dict) and c.get("id")
+            and str(c.get("source") or "").split(";")[0].strip() == FORM_SOURCE
+            and c["id"] not in live]
+    if todo:
+        archived = journal.last_after_images(journal.archived_rows())
+        todo = [cid for cid in todo if cid not in archived]
+    if not todo:
+        return [], ""
+    without = [c for c in companies if c.get("id") not in todo]
+    _eid, refusal = journal.record(
+        "companies.json", without, companies, "add-company", by,
+        why or f"added from the public form and merged by a person: {', '.join(todo)}")
+    return ([], refusal) if refusal else (todo, "")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("url")
+    ap.add_argument("url", nargs="?")
+    ap.add_argument("--journal-added", dest="journal_added", action="store_true",
+                    help="file the journal entry for each company the public form added "
+                         "that has none (the pull request carries companies.json alone); "
+                         "writes the journal only. No url")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--by", default=None,
                     help='who is adding it: "owner", or "bot:<label>"')
@@ -464,18 +589,21 @@ def main() -> int:
                          'but "run" reads nothing and asks nothing')
     a = ap.parse_args()
 
+    if a.journal_added:
+        filed, refusal = journal_added(a.by or "bot:add-company")
+        if refusal:
+            print(f"REFUSED by the journal: {refusal}", file=sys.stderr)
+            return 1
+        print(f"{len(filed)} add(s) from the public form journalled"
+              + (f": {', '.join(filed)}" if filed else ""))
+        return 0
+    if not a.url:
+        ap.error("a url is required")
     url = a.url if a.url.startswith("http") else "https://" + a.url
     companies = json.loads((DATA / "companies.json").read_text())
     suppliers_path = DATA / "suppliers.json"
     suppliers = json.loads(suppliers_path.read_text()) if suppliers_path.exists() else []
-    host = urllib.parse.urlparse(url).netloc.replace("www.", "")
-    # a BRAND's website is the company's too: simpleviewinc.com is Granicus's
-    # Simpleview brand (review, 2026-10-08)
-    def _sites(c):
-        return [c.get("website") or ""] + [b.get("website") or "" for b in (c.get("brands") or [])
-                                           if isinstance(b, dict)]
-    dupe = next((c for c in companies + suppliers
-                 if host and any(host in s for s in _sites(c))), None)
+    dupe = already_tracked(url, companies + suppliers)
     if dupe:
         # ALREADY ON THE BOARD IS NOT A FAILURE. Somebody submitted a company
         # we track; the honest answer is "we have it", and the caller needs to
@@ -604,7 +732,14 @@ def main() -> int:
         # json.loads never registers one. Every bot write was refused this
         # way, so the public form never once opened a pull request (review,
         # 2026-10-08).
+        on_file = admin.DATA / "companies.json"
+        like = on_file.read_text()
         companies = admin.read_companies()
+        by = a.by or "bot:add-company"
+        if by.startswith("bot:"):
+            # the bot's record says where it came from: its journal entry is
+            # written on main after the merge (journal_added), from this mark
+            entry.update(source=FORM_SOURCE, added_on=dt.date.today().isoformat())
         companies.append(entry)
         bad = admin.save_companies(companies, "add-company",
                                    why=f"added {entry['id']} from {url}",
@@ -612,6 +747,9 @@ def main() -> int:
         if bad:
             print(f"\nREFUSED by the journal: {bad}", file=sys.stderr)
             return 1
+        odd = keep_file_format(on_file, like)
+        if odd:
+            print(f"\n{odd}", file=sys.stderr)
         print(f"\nappended to companies.json ({len(companies)} companies)")
     return 0
 

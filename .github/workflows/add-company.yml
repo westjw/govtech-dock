@@ -195,11 +195,20 @@ jobs:
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$BR"
+          # THE RECORD ALONE. The journal entry add_company.py wrote on this
+          # runner cannot ride along: the journal is pruned at its head and
+          # appended at its tail by every write on main (12 of the 17 days to
+          # 2026-12-23), it is deliberately not merge=union, and one appended
+          # line conflicts with main's copy - so the pull request could never
+          # be merged with the button, and its entry id would repeat one main
+          # had issued. The record says where it came from (source, added_on)
+          # and the entry is written on main after the merge: by the weekly
+          # discovery run, or by hand (add_company.py --journal-added).
           git add data/companies.json
           git commit -m "Add company from #${{ github.event.issue.number }}"
           git push -u origin "$BR"
           gh pr create --title "Add company from #${{ github.event.issue.number }}" \
-            --body "$(printf 'Proposed from %s\n\nCloses #%s\n\n```\n%s\n```' \
+            --body "$(printf 'Proposed from %s\n\nCloses #%s\n\nOnly data/companies.json changes, so this merges with the button. The journal entry for the add is written on main afterwards, by the next weekly discovery run, or at once with: python3 scripts/add_company.py --journal-added\n\n```\n%s\n```' \
               "$SUBMITTED_URL" "${{ github.event.issue.number }}" \
               "$(cat proposal.txt)")"
 

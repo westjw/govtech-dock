@@ -1217,14 +1217,28 @@ code, which is the pattern that file exists to break.
   resurrection. (`conference_intake` and `wire_embedded` were moved onto
   `read_companies()`/`save_companies()` on 2026-09-02: intake tags hundreds
   of descriptions in one run, which is exactly the write the journal guard
-  flags when it is not journalled.) `selftest::check_merged_names_stay_merged` is the
+  flags when it is not journalled; `add_company`, `promote_candidates` and,
+  on 2026-12-24, the old hand tool `merge_companies` followed:
+  `check_the_list_merge_tool_writes_through_the_journal`.)
+  `selftest::check_merged_names_stay_merged` is the
   backstop, keyed on the ids a merge actually deleted rather than on
   `also_known_as` — the alias version flagged EagleView and Concourse, which
   are two live records legitimately carrying each other's name while somebody
   decides whether they are one company.
 - **A merge never loses research.** The survivor keeps what it has and inherits
   what it lacks; a discovered ATS always beats an `unknown` one; the dropped
-  name is kept in `also_known_as`.
+  name is kept in `also_known_as`. The dropped record's conference tags join
+  the survivor's `source` (`_merge_source`, 2026-12-24): the 12-23 merges lost
+  17 tags on 11 survivors, because a survivor with any source kept only its
+  own. `check_a_merge_keeps_the_dropped_records_conference_tags` (two mutants).
+  Eight of the 17 were put back from floors on file; a ninth, NAYS 2026 on
+  Catalis, was put back and withdrawn the same day: the floor's only line was
+  "Matterhorn", which its reader had filed as the association's insurer. A
+  name on a floor is not the reader's word: intake does not tag a board
+  company off a line a reader called a supplier or an agency
+  (`conference_intake.read_as_another`), and
+  `check_a_floor_line_read_as_someone_else_tags_no_board_company` holds the
+  door and every tag on file (four mutants).
 - **Evidence before the write.** Pasting a URL shows the page title, whether it
   is parked, whether it identifies the company, which ATS is behind it and
   whether the slug matches — then a person decides. A slug mismatch says so in
@@ -9647,6 +9661,40 @@ connections.
   `moved_to()` hands that to the Acquisitions queue.
 - A domain that is for sale over plain http is hidden like one over https.
 
+**The check remembers, and its answer reaches the desk (2026-12-24).** The file
+was rewritten whole each Wednesday and only the Acquisitions queue read it: 45
+published websites gave no answer in all eight weekly files to 12-23.
+- Every listed link carries `since` and `checks` (`carry`), kept while the
+  answer is the same kind (`state`): gone (no answer, 404, 410) or refused (any
+  other error status, or a dropped connection: a server that hangs up is there).
+- `piles` lists published websites gone or refused `PILE_CHECKS` (3) checks
+  running, never added together (12-23: 50 gone, 124 refused; all 40 dropped
+  connections began the same week). `sibling` is the www / no-www twin, asked
+  before a domain is called gone: only of a link with no answer at all, never
+  of a 403/429/5xx or a dropped connection (one request at a wall).
+- `names`: websites whose title and h1 never name the company, any alias,
+  brand, parent or its own address label (`name_suspicion`; no request, no
+  model). A suspicion only: a same-name stranger passes it, and an alias a
+  person adds settles it. Never changes or hides anything.
+- `hidden`: published websites the check hides (spam or for sale, by the link
+  or over plain http) that the owner has not cleared, listed from the first
+  check and never with the gone: Nuvei's own site was hidden on 12-09, 12-16
+  and 12-23 and no pile could hold it (it answered 200, its name in the title).
+- Each pile is one open-problems row (`keep_register`, ids in `REGISTER`).
+  `--write` updates the newest row that is open and not dismissed; a row a
+  person settled is never written again, and a new one is filed only for a
+  company the settled rows did not list. Settled means dismissed at the desk
+  or resolved by anyone but `REGISTER_BY`: the check's own "the pile is empty"
+  is nobody's ruling, and a company that comes back is filed again. No counted
+  row is resolved when the file the counts came from had none (`counted`):
+  from such a file every row reads two checks and both piles come out empty.
+  `--piles` prints them; `--recount` rebuilt the history from the weekly files
+  in git.
+- `check_the_link_check_remembers_and_files_its_piles`. A new behaviour gets
+  a case there: the blind review of 12-24 broke three it did not hold (the
+  twin asked at every wall, the name test on pages that did not answer ok,
+  the register's rules never asked) and all three passed.
+
 ## Jobs posted on SLED HQ reach the board through a feed (2026-10-05)
 
 The recruiter side lives in SLED HQ (owner, 2026-10-01), and HQ never writes
@@ -9924,6 +9972,10 @@ fires.
   stored role stands in for. The site gate's unread leg and
   `unreadable_since` read it, the run log names each page, and the public
   page still says its roles cannot be read automatically.
+- **The watchdog also reads the dates the two weekly sweeps write (2026-12-24).**
+  `watchdog.weekly_sweep_faults`: fewer than 10 discovery probes, or no link
+  check, in 9 days opens the issue. The failed discovery of 12-13 would have
+  opened it on 12-16. `check_watchdog_sees_a_weekly_sweep_that_never_ran`.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out
@@ -10690,6 +10742,20 @@ key is added).
   reviewed, the review off until the key) and that review's open edges
   (place and consumer words, one picked page of two unread, the report step
   run for every status with a stub `gh`) are held in the same two checks.
+- **The write, as it would land (2026-12-24).** No pull request has ever been
+  opened by this path (last run 2026-10-09). As written it would have saved
+  companies.json at indent 1 (a 2,470-record reformat), left the journal
+  entry on the runner, and read bi.com as Masabi (`host in website`).
+  `keep_file_format` puts the file back as it was read; `already_tracked`
+  compares `site_key` (the registrable host, the whole host on a shared one)
+  for equality. The pull request carries companies.json ALONE: a journal line
+  in it conflicts with main's (every write prunes the head and appends at the
+  tail, no merge=union; main's journal moved on 12 of 17 days) and could never
+  be merged with the button. The bot's record says where it came from
+  (`FORM_SOURCE`, `added_on`) and `add_company.py --journal-added` writes the
+  add's entry on main after the merge (discovery.yml runs it weekly; never
+  twice: a record the live journal or its archive names is left alone). Held
+  in check_add_company_journals_and_reports_already_tracked.
 
 ## Conventions
 
@@ -10768,6 +10834,17 @@ Two steps are done. Neither rewrites `suppliers.json`: each writes its own file.
     93% right website, 96% right sector and 76% exact category.
   - 40 of 87 HELD suppliers had a real website, so the held pile is partly
     a review queue.
+  - On the board it is a gate since 2026-12-24 (`admin.without_website`, asked
+    in `save_companies`): a new in-scope company with no website is refused,
+    and so is blanking one. A record that already lacked one, and any record
+    out of scope, is left alone. A website that is on file and dead or hidden
+    is NOT decided there (open problem `co-website-hidden-or-dead-what-then`).
+    `check_a_company_on_the_board_always_has_a_website` also holds the live file.
+    A website is a web address (`admin.web_address`: it starts http:// or
+    https://), and the gate, the check's scan of the file and
+    `stage_suppliers.proposals` all ask that one function: the gate used to
+    ask only "is it empty", so "www.icma.org" passed it and would then have
+    failed the Self-test step of every workflow (10 of 695 ready suppliers).
 - The export is written for SLED HQ, and **HQ does not read it yet** (checked
   in HQ's tree on 2026-10-22, every branch). The contract, the 10-05 taxonomy
   change and the 10-19 rebuild are in `docs/hq-supplier-export.md`. It has
@@ -10954,6 +11031,26 @@ retrying tells you what you found.
 The same shape appeared the same day in build_board: 47 boards "network error"
 in one build, and Civica, Career TEAM and BibliU all read perfectly minutes
 later.
+
+**The log counts failures in a row (2026-12-24).** It kept only the latest
+attempt, so a standing wall was re-probed weekly like a bad day: over the log's
+37 committed versions, 128 of 163 retry_soon companies had failed five or more
+attempts running, and the 12-20 run spent 97 of 300 probes on them.
+- `discover_ats.log_entry` writes every entry: `failed_runs` and
+  `failing_since` on a failure (`failed`: retry_soon and the note says blocked,
+  could not fetch, gave up or crashed), counted against the log as it stood
+  before the run. A clean read, or a retry the wiring door asked for, starts
+  the count again.
+- From `STREAK_SLOW` (4) `stale` waits `RETRY_DAYS`, and `q_blocked` lists the
+  longest streak first with the count in the note the tab prints: the worklist
+  for a hand board sweep.
+- The desk's two probes write the same entry (`admin._desk_probe_entry`):
+  "Retry now" used to write a bare {on, found, note}, so retrying a company
+  blocked nine Sundays wiped the streak the tab sorts by. A retry turned away
+  is one more failure; one that reads the site ends the streak; a website
+  saved on a new host starts clean (the streak was the old address's).
+- `check_discovery_counts_failures_in_a_row` (eleven mutants). The count starts
+  from 12-24; history was not back-filled.
 
 ## Two scheduled sweeps that had stopped, and the bound each needed (found 2026-09-26)
 

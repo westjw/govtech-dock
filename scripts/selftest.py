@@ -5788,11 +5788,16 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
     # parenthetical is a name too ("Simpleview (Granicus Destinations)"), and
     # a clean proposal must write - every bot write was refused by the journal
     # until add_company read companies through the admin (review, 2026-10-08).
-    def drive(url, title, desc, rows):
+    last = {}
+
+    def drive(url, title, desc, rows, committed_format=False):
         with _sandbox_admin({"companies.json": rows, "suppliers.json": []}) as tmp:
             keep = (add_company.DATA, add_company.fetch, add_company.find_ats,
                     add_company.verify, add_company.guess_sector, sys.argv)
             add_company.DATA = tmp
+            if committed_format:
+                # as refresh.py commits it: indent 2, ASCII, a trailing newline
+                (tmp / "companies.json").write_text(_json.dumps(rows, indent=2, ensure_ascii=True) + "\n")
             add_company.fetch = lambda u: (f"<html><head><title>{title}</title><meta name=\"description\" "
                                            f"content=\"{desc}\"></head></html>", None)
             add_company.find_ats = lambda u: ({"type": "html", "ref": u + "/careers"}, u, [])
@@ -5808,7 +5813,8 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
             finally:
                 (add_company.DATA, add_company.fetch, add_company.find_ats,
                  add_company.verify, add_company.guess_sector, sys.argv) = keep
-            return rc, out.getvalue(), json.loads((tmp / "companies.json").read_text())
+            last["text"] = (tmp / "companies.json").read_text()
+            return rc, out.getvalue(), json.loads(last["text"])
     # the brand's parenthetical shares no word with its parent's name, so only
     # reading inside the parentheses can find it
     brand = [dict(gran[1], brands=[{"name": "Simpleview (Destination Cloud)",
@@ -5824,10 +5830,161 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
         errors += fail(f"a clean proposal did not write through the journal (rc {rc}, "
                        f"{len(rows)} records): {said[-240:]!r}")
 
+    # IN THE COMMITTED FORMAT (2026-12-24). admin.write_atomic writes indent 1
+    # and the committed file is indent 2: the bot's first real pull request
+    # would have been one company inside a 2,470-record reformat. The file
+    # must come back as it was read, plus the one record.
+    accent = [dict(gran[1], id="zz-accent", name="Caf\u00e9 Civic", website="https://cafe-civic.example")]
+    rc, said, rows = drive("https://www.permitly.example", "Permitly", "Permits for cities",
+                           list(gran) + accent, committed_format=True)
+    want = _json.dumps(rows, indent=2, ensure_ascii=True) + "\n"
+    if rc != 0 or len(rows) != len(gran) + 2 or last.get("text") != want:
+        errors += fail(f"add_company --write did not leave companies.json in the format it was read in "
+                       f"(indent 2, ASCII): a one-company pull request would rewrite every line (rc {rc})")
+
+    # AND ONLY IF THE RECORDS COME BACK EQUAL (a mutant that wrote without
+    # comparing survived the blind review). The format step rewrites the whole
+    # file after the journal has recorded the write: a serialiser that changed
+    # one value would put a record on disk the journal never saw.
+    import merge_data
+    box = pathlib.Path(tempfile.mkdtemp(prefix="gtd-keep-format-"))
+    keep_dumps = merge_data.dumps_like
+    try:
+        f = box / "companies.json"
+        like = _json.dumps(gran, indent=2, ensure_ascii=True) + "\n"
+        as_written = _json.dumps(gran + accent, indent=1)
+        f.write_text(as_written)
+        merge_data.dumps_like = lambda records, like_: _json.dumps(records[:-1], indent=2) + "\n"
+        odd = add_company.keep_file_format(f, like)
+        if not odd or "would not come back the same" not in odd or f.read_text() != as_written:
+            errors += fail(f"keep_file_format rewrote companies.json from a serialiser that lost a record "
+                           f"(said {odd!r}): the file must stay as the journalled write left it")
+        merge_data.dumps_like = keep_dumps
+        if add_company.keep_file_format(f, like) or f.read_text() != _json.dumps(gran + accent, indent=2,
+                                                                                ensure_ascii=True) + "\n":
+            errors += fail("keep_file_format did not put an equal file back in the committed format")
+    finally:
+        merge_data.dumps_like = keep_dumps
+        shutil.rmtree(box, ignore_errors=True)
+
+    # WHOSE ADDRESS IT IS: equal registrable hosts, never a substring. On
+    # 2026-12-24's file bi.com read as Masabi, rts.com as 33alerts.com,
+    # box.com as PlotBox and way.com as Everway.
+    def on(site, **kw):
+        return dict(gran[1], id="zz-" + site.split("//")[1].split("/")[0], website=site, **kw)
+    for sub, filed in (("https://bi.com", "https://www.masabi.com"), ("https://rts.com", "https://33alerts.com"),
+                       ("https://www.box.com", "https://www.plotbox.com"), ("https://way.com", "https://everway.com"),
+                       ("https://beta.github.io", "https://alpha.github.io"), ("", "https://acme.example")):
+        if add_company.already_tracked(sub, [on(filed)]) is not None:
+            errors += fail(f"{sub!r} is read as already tracked because {filed} is on file: a different site")
+    for sub, filed in (("acme.example", "https://www.acme.example/products"),
+                       ("https://jobs.acme.example/openings", "https://acme.example"),
+                       ("https://www.acme.co.uk", "https://acme.co.uk/"),
+                       ("https://alpha.github.io/site", "https://alpha.github.io")):
+        if add_company.already_tracked(sub, [on(filed)]) is None:
+            errors += fail(f"{sub!r} is not read as already tracked though {filed} is on file: the same site")
+    branded = on("https://parent.example", brands=[{"name": "Brand", "website": "https://www.brand.example"}])
+    if add_company.already_tracked("https://brand.example", [branded]) is None:
+        errors += fail("a brand's website on file does not make its company already tracked")
+
     # THE WORKFLOW IS THE CALLER. A code nobody reads is a code that does
     # nothing: the yaml must branch on it, and its reporting step must run
     # whatever happened and never fail the run.
     wf = (ROOT / ".github" / "workflows" / "add-company.yml").read_text()
+    # THE PULL REQUEST CARRIES THE RECORD ALONE (blind review, 2026-12-24). The
+    # journal was staged with it for a day: every write on main prunes the
+    # journal's head and appends at its tail, the file is deliberately not
+    # merge=union, and one appended line conflicts with main's copy, so the
+    # pull request could never be merged with the button.
+    staged = next((ln for ln in wf.splitlines() if ln.strip().startswith("git add ")), "")
+    if staged.split() != ["git", "add", "data/companies.json"]:
+        errors += fail(f"add-company.yml stages {staged.strip()!r}: the pull request carries data/companies.json "
+                       f"alone, or a journal line in it conflicts with main's and it cannot be merged")
+    if "--journal-added" not in wf:
+        errors += fail("the pull request's body no longer says how the add's journal entry is written")
+    # ... AND THE ENTRY IS WRITTEN ON MAIN, AFTER THE MERGE, from the mark the
+    # bot's record carries: before nothing, after the record, never twice
+    if rows[-1].get("source") != add_company.FORM_SOURCE or rows[-1].get("added_on") != dt.date.today().isoformat():
+        errors += fail(f"the bot's record does not say it came from the form and when: "
+                       f"{rows[-1].get('source')!r}, {rows[-1].get('added_on')!r}")
+    import journal
+
+    def formed(cid, on, **kw):
+        return dict(gran[1], id=cid, name=cid.title(), website=f"https://{cid}.example",
+                    source=add_company.FORM_SOURCE, added_on=on, **kw)
+    today_s = dt.date.today().isoformat()
+    keep_n = journal.KEEP
+    with _sandbox_admin({"companies.json": list(gran), "suppliers.json": []}) as tmp:
+        try:
+            # two adds already journalled; with one row kept, the first one's
+            # entry is pruned into the archive by the second's
+            journal.KEEP = 1
+            for cid in ("zz-archived", "zz-journalled"):
+                cos = admin.read_companies()
+                cos.append(formed(cid, today_s))
+                bad = admin.save_companies(cos, "add-company", why="fixture", by="bot:add-company")
+                if bad:
+                    errors += fail(f"fixture: {bad}")
+            journal.KEEP = keep_n
+            if [e.get("changes", {}).keys() for e in journal._entries()] != [{"zz-journalled": 0}.keys()] \
+                    or "zz-archived" not in journal.last_after_images(journal.archived_rows()):
+                errors += fail("fixture: the first add's entry was not pruned into the archive")
+            # a person merged two pull requests (one tagged at a conference
+            # since) and added one company by hand: on file, no entry
+            merged = json.loads((tmp / "companies.json").read_text()) + [
+                formed("zz-merged", today_s),
+                dict(formed("zz-tagged", today_s), source=add_company.FORM_SOURCE + "; NAYS 2026"),
+                dict(gran[1], id="zz-by-hand", name="Zz By Hand", website="https://zz-by-hand.example",
+                     source="direct add")]
+            (tmp / "companies.json").write_text(_json.dumps(merged, indent=2, ensure_ascii=True) + "\n")
+            as_merged = (tmp / "companies.json").read_text()
+            n_before = len(journal._entries())
+            filed, refusal = add_company.journal_added("bot:add-company")
+            entries = journal._entries()
+            last_e = entries[-1] if entries else {}
+            if refusal or filed != ["zz-merged", "zz-tagged"]:
+                errors += fail(f"journal_added filed {filed} ({refusal!r}): the two merged adds with no entry "
+                               f"(a conference tag after the mark is still the form's); never one journalled "
+                               f"already, in the live journal or pruned into the archive, or one added by hand")
+            if len(entries) != n_before + 1 or last_e.get("file") != "companies.json" \
+                    or last_e.get("action") != "add-company" or last_e.get("by") != "bot:add-company" \
+                    or set(last_e.get("changes") or {}) != {"zz-merged", "zz-tagged"} \
+                    or (last_e["changes"]["zz-merged"].get("before") is not None) \
+                    or (last_e["changes"]["zz-merged"].get("after") or {}).get("website") != "https://zz-merged.example":
+                errors += fail(f"the entry written after the merge is not the add as it stands on file (before "
+                               f"nothing, after the record, by the bot): {str(last_e)[:300]}")
+            if len({e.get("id") for e in entries}) != len(entries):
+                errors += fail("the entry written after the merge repeats an id the journal had issued")
+            if (tmp / "companies.json").read_text() != as_merged:
+                errors += fail("journal_added rewrote companies.json: it files the entry and nothing else")
+            restored, moved_on = journal.plan_undo(last_e, merged) if last_e.get("changes") else ({}, ["?"])
+            if moved_on or "zz-merged" in restored or "zz-journalled" not in restored:
+                errors += fail(f"undoing the entry would not take the merged add back and leave the rest "
+                               f"({moved_on}): the way back is what the entry is for")
+            again = add_company.journal_added("bot:add-company")
+            if again[0] or len(journal._entries()) != n_before + 1:
+                errors += fail(f"a second run journalled the same add twice: {again}")
+            keep_argv = sys.argv
+            sys.argv = ["add_company.py", "--journal-added"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as said_j:
+                    rc = add_company.main()
+            except SystemExit as e:
+                rc = e.code
+            finally:
+                sys.argv = keep_argv
+            if rc != 0 or "0 add(s)" not in said_j.getvalue():
+                errors += fail(f"add_company.py --journal-added (no url) did not run and say what it filed: "
+                               f"rc {rc}, {said_j.getvalue()!r}")
+        finally:
+            journal.KEEP = keep_n
+    disc = (ROOT / ".github" / "workflows" / "discovery.yml").read_text()
+    at_step = disc.find('\n          python scripts/add_company.py --journal-added --by "bot:add-company"')
+    at_commit = disc.find("- name: Commit what changed")
+    if not 0 < at_step < at_commit or "data/admin_journal.jsonl" not in disc[at_commit:] \
+            or "data/journal_archive" not in disc[at_commit:]:
+        errors += fail("discovery.yml no longer journals the public form's merged adds before its commit (which "
+                       "stages the journal and its archive): the entry would be written by nobody")
     for needle, why in (
             ("This company is already on the board",
              "the workflow no longer tells a submitter their company is already "
@@ -5839,6 +5996,79 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
         if needle not in wf:
             errors += fail(why)
     return errors
+
+
+def check_the_list_merge_tool_writes_through_the_journal() -> int:
+    """merge_companies.py --write lands in the journal and the committed format, or not at all.
+
+    The oldest hand tool in the repo (last changed 2026-08-18, in no
+    workflow) replaced companies.json with its own json.dumps: no journal
+    entry and nothing for admin_undo to restore, which is how a merged-away
+    record once came back an hour after it was folded. It now writes through
+    admin.save_companies like every other door. Driven here in a sandbox: a
+    write names who made it, is refused past the journal's 25-record limit
+    without --force, refuses a new company with no website, and leaves the
+    file as the repo commits it.
+    """
+    import contextlib
+    import io
+    import merge_companies as MC
+    errors = 0
+
+    def co(cid, **kw):
+        return {"id": cid, "name": cid.title(), "sector": "Public Safety", "category": "Police",
+                "description": "x", "govtech": True, "vendor_type": "GovTech Product",
+                "website": f"https://{cid}.example", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "note": "not yet checked", "roles": [], "checked": None}, **kw}
+    old = [co("zz-one"), co("zz-two", ats={"type": "greenhouse", "ref": "zztwo"})]
+    committed = json.dumps(old, indent=2) + "\n"
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+
+    def run(incoming, *flags):
+        with _sandbox_admin({"companies.json": old, "schema.json": schema}) as tmp:
+            (tmp / "companies.json").write_text(committed)
+            (tmp / "incoming.json").write_text(json.dumps(incoming))
+            keep_argv, out = sys.argv, io.StringIO()
+            sys.argv = ["merge_companies.py", str(tmp / "incoming.json"), *flags]
+            try:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rc = MC.main()
+            except SystemExit as exc:
+                rc = exc.code
+            finally:
+                sys.argv = keep_argv
+            log = tmp / "admin_journal.jsonl"
+            entries = [json.loads(x) for x in log.read_text().splitlines() if x.strip()] if log.exists() else []
+            return rc, (tmp / "companies.json").read_text(), entries, out.getvalue()
+    plus_one = old + [co("zz-three")]
+    rc, text, entries, said = run(plus_one, "--write", "--by", "agent:selftest")
+    rows = json.loads(text)
+    if rc != 0 or [c["id"] for c in rows] != ["zz-one", "zz-two", "zz-three"]:
+        errors += fail(f"merge_companies --write did not land a clean list (rc {rc}): {said[-200:]}")
+    if len(entries) != 1 or entries[0].get("action") != "merge-list" or entries[0].get("by") != "agent:selftest":
+        errors += fail(f"merge_companies --write left {[(e.get('action'), e.get('by')) for e in entries]} in the "
+                       f"journal: one merge-list entry under --by, or admin_undo cannot see the write")
+    if text != json.dumps(rows, indent=2) + "\n":
+        errors += fail("merge_companies --write left companies.json out of the committed format (indent 2, "
+                       "trailing newline): the next data commit conflicts on every record")
+    for what, incoming, flags, want in (
+            ("with no --by", plus_one, ("--write",), "--by is required"),
+            ("a new company with no website", old + [co("zz-three", website=None)],
+             ("--write", "--by", "agent:selftest"), "needs a website"),
+            ("26 new companies and no --force", old + [co(f"zz-n{i}") for i in range(26)],
+             ("--write", "--by", "agent:selftest"), "REFUSED"),
+            ("a dry run", plus_one, (), "dry run")):
+        rc, text, entries, said = run(incoming, *flags)
+        if want not in said or text != committed or entries or (rc == 0) != (want == "dry run"):
+            errors += fail(f"merge_companies {what}: rc {rc}, journal {len(entries)}, file "
+                           f"{'changed' if text != committed else 'unchanged'}; wanted {want!r} and nothing "
+                           f"written: {said[-160:]}")
+    rc, text, entries, said = run(old + [co(f"zz-n{i}") for i in range(26)], "--write", "--by", "owner", "--force")
+    if rc != 0 or len(json.loads(text)) != 28 or len(entries) != 1:
+        errors += fail(f"merge_companies --force after the printed counts did not land 26 new companies "
+                       f"(rc {rc}): {said[-160:]}")
+    return errors
+
 
 
 def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
@@ -19915,6 +20145,78 @@ def check_merge_repoints_competitor_edges() -> int:
     return errors
 
 
+def check_a_merge_keeps_the_dropped_records_conference_tags() -> int:
+    """Merging two records keeps every conference floor either was seen on.
+
+    The tags live in `source`, and act_merge's survivor "keeps every field it
+    has", so the dropped record's tags vanished whenever the survivor had any
+    source: the 2026-12-23 merges lost 17 tags on 11 survivors (Guard1 by
+    TimeKeeping Systems' NSA, NatCon, Michigan Sheriffs and ACA Congress
+    against the survivor's "direct add"), and each Conferences box went short
+    with nothing to put it back until a floor is read again. Driven through
+    the real act_merge: the survivor's own words and order stand, the drop's
+    issued tags it lacks follow, a label the catalogue never issued is not
+    carried as an event, and the board reads the result as the union.
+    """
+    import admin
+    import build_board as bb
+    import conference_intake as ci
+    errors = 0
+    base = {"sector": "Public Safety", "category": "Police", "description": "x",
+            "govtech": True, "vendor_type": "product",
+            "ats": {"type": "unknown", "ref": None},
+            "hiring": {"status": "Unknown", "roles": [], "checked": None}}
+    issued = ["NSA 2026", "NatCon 2026", "APTA 2026", "ICMA 2025", "IACP 2026", "EDUCAUSE 2026",
+              "PLA 2026", "NAYS 2026"]
+    catalogue = {"conferences": [{"event_tag": t} for t in issued[:-1]]
+                 + [{"event_tag": "NAYS 2027", "prior_tags": ["NAYS 2026"]}]}
+    pairs = {
+        # survivor source, dropped source, what the survivor must carry
+        "a": ("direct add", "research pass: floor notes 2026-08-25; NSA 2026; NatCon 2026",
+              "direct add; NSA 2026; NatCon 2026"),
+        "b": ("APTA 2026; ICMA 2025", "IACP 2026; APTA 2026", "APTA 2026; ICMA 2025; IACP 2026"),
+        "c": ("conference sweep: EDUCAUSE 2026", "conference sweep: PLA 2026",
+              "conference sweep: EDUCAUSE 2026; PLA 2026"),
+        "d": (None, "direct add; NAYS 2026", "direct add; NAYS 2026"),
+        "e": ("competitor sweep", "direct add", "competitor sweep"),
+    }
+    companies = []
+    for k, (ks, ds, _want) in pairs.items():
+        keep = dict(base, id=f"keep-{k}", name=f"Keep {k.upper()}", website=f"https://keep-{k}.example")
+        if ks is not None:
+            keep["source"] = ks
+        companies += [keep, dict(base, id=f"drop-{k}", name=f"Drop {k.upper()}",
+                                 website=f"https://drop-{k}.example", source=ds)]
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    with _sandbox_admin({"companies.json": companies, "schema.json": schema,
+                         "conferences.json": catalogue}) as tmp:
+        for k in pairs:
+            r = admin.act_merge({"keep": f"keep-{k}", "drop": f"drop-{k}", "why": "fixture", "by": "owner"})
+            if r.get("error"):
+                return errors + fail(f"the merge itself failed: {r}")
+        cos = {c["id"]: c for c in json.loads((tmp / "companies.json").read_text())}
+    for k, (ks, ds, want) in pairs.items():
+        got = cos[f"keep-{k}"].get("source")
+        if got != want:
+            errors += fail(f"merging a record sourced {ds!r} into one sourced {ks!r} left {got!r}, not "
+                           f"{want!r}: the dropped record's conference tags must follow the survivor's own")
+            continue
+        union = list(dict.fromkeys(bb._event_tags(ks, set(issued)) + bb._event_tags(ds, set(issued))))
+        if bb._event_tags(got, set(issued)) != union:
+            errors += fail(f"the board reads {bb._event_tags(got, set(issued))} off {got!r}, not the union {union}")
+        door = ks
+        for t in bb._event_tags(ds, set(issued)):
+            door = ci.add_source_tag(door, t)
+        if ks is not None and got != door:
+            errors += fail(f"the merge wrote {got!r} where the intake door's add_source_tag writes {door!r}")
+    # with no catalogue to read, a tag is anything with a year in it: carrying
+    # a label too many is a smaller harm than carrying none
+    if admin._merge_source("direct add", "PWX 2026; direct add", None) != "direct add; PWX 2026":
+        errors += fail("with no catalogue the merge carried no tag at all")
+    return errors
+
+
+
 # the day the merge fixtures' builds run: their captures are found 2026-12-01, inside
 # manual.RECHECK_DAYS of it, whatever the real calendar says
 _MERGE_FIXTURE_DAY = dt.date(2026, 12, 15)
@@ -24965,6 +25267,168 @@ def check_discovery_probes_the_oldest_first() -> int:
                        "probe_order, so the oldest-first promise in "
                        "discovery.yml is not what runs")
     return errors
+
+
+def check_discovery_counts_failures_in_a_row() -> int:
+    """A site that fails every Sunday stops being asked every Sunday, and the desk lists it.
+
+    discovery_log.json kept only the latest attempt, so a wall that had stood
+    since August looked like a bad day and was re-probed weekly: read back
+    over the log's 37 committed versions (2026-08-19..12-20), 128 of the 163
+    boardless companies marked retry_soon had failed five or more attempts in
+    a row and the 12-20 run spent 97 of 300 probes on blocked or unreachable
+    sites. The entry now counts failures in a row; from STREAK_SLOW the
+    company waits RETRY_DAYS, and the Blocked boards tab lists the longest
+    streak first with the count in the line it prints. A retry the wiring
+    door asked for is not a failure, a run never counts its own checkpoint,
+    and a clean read starts the count again.
+    """
+    import datetime as dt
+    import admin as _admin
+    import discover_ats as da
+    errors = 0
+    today = dt.date.today()
+
+    def ago(days: int) -> str:
+        return (today - dt.timedelta(days=days)).isoformat()
+    wall = {"id": "zz-wall", "found": None, "retry_soon": True, "note": "blocked at the door (HTTP 403)"}
+    e = None
+    for n, days in enumerate((28, 21, 14, 7), 1):
+        e = da.log_entry(wall, ago(days), e)
+        if e.get("failed_runs") != n or e.get("failing_since") != ago(28):
+            errors += fail(f"failure {n} in a row reads failed_runs={e.get('failed_runs')} since "
+                           f"{e.get('failing_since')}, not {n} since {ago(28)}")
+    if da.STREAK_SLOW != 4 or da.stale(e):
+        errors += fail(f"a company that failed {da.STREAK_SLOW} runs in a row is due again after 7 days; it "
+                       f"waits {da.RETRY_DAYS} like any finished answer")
+    if not da.stale(dict(e, on=ago(da.RETRY_DAYS))):
+        errors += fail(f"a company on the slow cycle is never asked again; it is due after {da.RETRY_DAYS} days")
+    third = dict(e, failed_runs=3)
+    if not da.stale(third):
+        errors += fail("three failures in a row already stopped the weekly retry; a bad fortnight is not a wall")
+    same_day = da.log_entry(wall, e["on"], e)
+    if same_day.get("failed_runs") != 4:
+        errors += fail(f"a second run on the same day counted the failure twice: {same_day}")
+    ok = da.log_entry({"id": "zz-wall", "found": None, "note": "no board found"}, ago(0), e)
+    if "failed_runs" in ok or "failing_since" in ok:
+        errors += fail(f"a site that read cleanly kept its failure streak: {ok}")
+    door = da.log_entry({"id": "zz-wall", "found": None, "retry_soon": True,
+                         "note": "a greenhouse board named on a page read, for the wiring door's two checks"},
+                        ago(0), e)
+    if "failed_runs" in door:
+        errors += fail("a retry the wiring door asked for was counted as a failed probe")
+    for words in ("could not fetch the site (ConnectionError)", "gave up after 60s", "probe crashed: KeyError"):
+        if not da.failed({"retry_soon": True, "note": words}):
+            errors += fail(f"{words!r} is not read as a failure of the day")
+    legacy = {"on": ago(7), "found": False, "retry_soon": True, "note": "could not fetch the site (SSLError)"}
+    nxt = da.log_entry(wall, ago(0), legacy)
+    if (nxt.get("failed_runs"), nxt.get("failing_since")) != (2, ago(7)):
+        errors += fail(f"an entry written before streaks were counted, itself a failure, must count as "
+                       f"one: got {nxt}")
+    for kept in ("weak", "careers_link_to"):
+        got = da.log_entry({"id": "x", "found": None, "note": "n", kept: "v"}, ago(0), None)
+        if not got.get(kept):
+            errors += fail(f"log_entry dropped {kept!r}, which the log has always kept")
+    src = _code_only(ROOT / "scripts" / "discover_ats.py")
+    if src.count('log[r["id"]] = log_entry(r, today, log_before.get(r["id"]))') != 2 \
+            or "log_before = dict(log)" not in src:
+        errors += fail("discover_ats.main does not write both its checkpoint and its final log through "
+                       "log_entry against the log as it stood before the run")
+
+    def co(cid):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.example", "description": "",
+                "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": None}}
+    log = {"zz-bad-day": {"on": ago(3), "found": False, "retry_soon": True, "failed_runs": 1,
+                          "failing_since": ago(3), "note": "blocked at the door (HTTP 403)"},
+           "zz-old-wall": {"on": ago(2), "found": False, "retry_soon": True, "failed_runs": 9,
+                           "failing_since": ago(60), "note": "could not fetch the site (ConnectionError)"},
+           "zz-legacy": {"on": ago(20), "found": False, "retry_soon": True,
+                         "note": "blocked at the door (HTTP 403)"},
+           "zz-new-wall": {"on": ago(1), "found": False, "retry_soon": True, "failed_runs": 4,
+                           "failing_since": ago(22), "note": "gave up after 60s"}}
+    with _sandbox_admin({"companies.json": [co(c) for c in log],
+                         "manual.json": {"checks": {}, "postings": []},
+                         "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}):
+        rows = _admin.q_blocked(_admin.read_companies(), {"organizations": []})
+    order = [r["id"] for r in rows]
+    if order != ["zz-old-wall", "zz-new-wall", "zz-legacy", "zz-bad-day"]:
+        errors += fail(f"Blocked boards lists {order}: the longest failure streak first, then the oldest probe")
+    by = {r["id"]: r for r in rows}
+    said = (by.get("zz-old-wall") or {}).get("probe_note") or ""
+    if "failed 9 weekly probes in a row" not in said or ago(60) not in said or f"{da.RETRY_DAYS} days" not in said \
+            or "could not fetch the site" not in said:
+        errors += fail(f"a long-blocked row does not say its reason, its streak and its new cycle: {said!r}")
+    if "in a row" in ((by.get("zz-bad-day") or {}).get("probe_note") or ""):
+        errors += fail("a company blocked once is described as a standing wall")
+
+    # THE TAB'S OWN "RETRY NOW" MUST NOT WIPE THE STREAK IT SORTS BY (blind
+    # review, 2026-12-24). The desk wrote {on, found, note} with no retry_soon
+    # and no failed_runs: a company blocked nine Sundays that the owner retried
+    # once read streak 0, fell to the bottom of the tab, and its next failed
+    # sweep counted as the first. Driven through the two desk actions.
+    answers: dict = {}
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    keep = (_admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url)
+    turned_away = ["could not fetch https://zz.example/careers: HTTP 403"]
+    try:
+        _admin.add_company.find_ats = lambda url, paths=None: answers["find"]
+        _admin.add_company.verify = lambda block: (True, "3 posting(s) readable")
+        _admin.outward_url = lambda raw: (raw, None)
+        with _sandbox_admin({"companies.json": [co(c) for c in log], "schema.json": schema,
+                             "manual.json": {"checks": {}, "postings": []},
+                             "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}) as tmp:
+            def entry(cid):
+                return json.loads((tmp / "discovery_log.json").read_text()).get(cid) or {}
+            answers["find"] = (None, None, list(turned_away))
+            r = _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
+            e1 = entry("zz-old-wall")
+            if r.get("error") or (e1.get("failed_runs"), e1.get("failing_since"), e1.get("retry_soon")) \
+                    != (10, ago(60), True) or not da.failed(e1):
+                errors += fail(f"a desk retry that was turned away left {e1}: nine failures in a row and "
+                               f"one more is ten, since the same day ({r})")
+            _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
+            if entry("zz-old-wall").get("failed_runs") != 10:
+                errors += fail("a second desk retry on the same day counted the failure twice")
+            rows = _admin.q_blocked(_admin.read_companies(), {"organizations": []})
+            if not rows or rows[0]["id"] != "zz-old-wall" or "failed 10 weekly probes" not in rows[0]["probe_note"]:
+                errors += fail(f"after a failed desk retry the longest wall is no longer first on the tab: "
+                               f"{[(x['id'], x['streak']) for x in rows]}")
+            # the failure's words lead the note, however much else the probe said
+            answers["find"] = (None, None, ["x" * 150] + turned_away)
+            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
+            if entry("zz-new-wall").get("failed_runs") != 5:
+                errors += fail(f"a failure said after a long first note was cut out of the log's note and "
+                               f"not counted: {entry('zz-new-wall')}")
+            # a retry that READ the site ends the streak, board or no board
+            answers["find"] = (None, None, ["no ATS marker on the site or its careers page"])
+            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
+            if "failed_runs" in entry("zz-new-wall") or entry("zz-new-wall").get("retry_soon"):
+                errors += fail(f"a desk retry that read the site kept the failure streak: {entry('zz-new-wall')}")
+            answers["find"] = ({"type": "greenhouse", "ref": "zzbadday"}, None, ["found on /careers"])
+            r = _admin.act_retry_board({"id": "zz-bad-day", "by": "owner"})
+            e3 = entry("zz-bad-day")
+            if r.get("error") or e3.get("found") is not True or "failed_runs" in e3 or e3.get("retry_soon"):
+                errors += fail(f"a desk retry that found the board left {e3} ({r}): found, and no failure "
+                               f"left on the entry")
+            # THE SAVE-WEBSITE PROBE: the streak is the old address's
+            answers["find"] = (None, None, list(turned_away))
+            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://www.zz-old-wall.example/",
+                                         "by": "owner"})
+            e4 = entry("zz-old-wall")
+            if r.get("error") or (e4.get("failed_runs"), e4.get("failing_since")) != (10, ago(60)):
+                errors += fail(f"re-saving the same website, the probe turned away again, left {e4}: the "
+                               f"streak stands (and the same day is not counted twice) ({r})")
+            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://zz-new-home.example", "by": "owner"})
+            e5 = entry("zz-old-wall")
+            if r.get("error") or (e5.get("failed_runs"), e5.get("failing_since")) != (1, ago(0)):
+                errors += fail(f"a NEW website whose first probe was turned away reads {e5}: one failure, "
+                               f"today; the nine were the old address's ({r})")
+    finally:
+        _admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url = keep
+    return errors
+
 
 
 def check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge() -> int:
@@ -57300,6 +57764,166 @@ def check_save_needs_read() -> int:
 
 
 
+def check_a_company_on_the_board_always_has_a_website() -> int:
+    """No write can leave an in-scope company with no website, and none is on file.
+
+    The owner's rule (2026-10-04) is "nothing publishes without a confirmed
+    website". The 15 records breaking it were cleaned by hand on 10-20 and
+    nothing refused the next one: validate() never asked for a website, and
+    three doors that add a company wrote whatever website they were handed (a
+    research candidate, an agent's card, an approved submission; two of them
+    never call validate at all). So the rule is asked in save_companies, the
+    one writer every adder uses, of its own before-image: a NEW in-scope
+    record with no website is refused, and so is blanking an in-scope
+    record's website. What a dead or hidden website should do to a listing is
+    the owner's question and is not decided here: a record that already
+    lacked one is left alone, and out of scope is always allowed.
+    """
+    import admin
+    errors = 0
+    live = json.loads((ROOT / "data" / "companies.json").read_text())
+    # the gate's own question (admin.web_address), so the file and the door
+    # can never disagree again about what a website is
+    bare = [c["id"] for c in live if not c.get("out_of_scope") and not admin.web_address(c.get("website"))]
+    if bare:
+        errors += fail(f"{len(bare)} in-scope compan{'y has' if len(bare) == 1 else 'ies have'} no website on "
+                       f"file ({', '.join(bare[:6])}): nothing publishes without a confirmed website. Save "
+                       f"its website, or rule it out of scope")
+
+    def co(cid, **kw):
+        return {"id": cid, "name": cid.title(), "sector": "Public Safety", "category": "Police",
+                "description": "x", "govtech": True, "vendor_type": "GovTech Product",
+                "website": f"https://{cid}.example", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "checked": None}, **kw}
+    old = [co("zz-kept"), co("zz-legacy", website=None), co("zz-out", website=None, out_of_scope={"on": "x"}),
+           co("zz-bare", website="zz-bare.example")]
+    cases = (
+        ("a new company with no website", old + [co("zz-new", website=None)], "new company needs a website"),
+        ("a new company whose website is spaces", old + [co("zz-new", website="  ")], "new company needs a website"),
+        ("a new company with a website", old + [co("zz-new")], None),
+        ("a new company with none, out of scope", old + [co("zz-new", website=None, out_of_scope={"on": "x"})], None),
+        ("blanking an in-scope website", [co("zz-kept", website=None)] + old[1:], "with no website"),
+        ("blanking it and ruling it out in one step",
+         [co("zz-kept", website=None, out_of_scope={"on": "x"})] + old[1:], None),
+        ("a record that already lacked one, untouched", list(old), None),
+        ("a record ruled back into scope with no website",
+         old[:2] + [co("zz-out", website=None)], "with no website"),
+        # THE SCAN ABOVE AND THE GATE ASK ONE QUESTION (blind review,
+        # 2026-12-24): "www.wealthspire.com" passed the gate, which asked only
+        # whether the field was empty, and would then have failed this check
+        # in the Self-test step that opens every workflow
+        ("a new company whose website has no scheme", old + [co("zz-new", website="www.zz-new.example")],
+         "not a web address"),
+        ("a website replaced by one with no scheme", [co("zz-kept", website="zz-kept.example")] + old[1:],
+         "not a web address"),
+        ("a new company whose website is in capitals", old + [co("zz-new", website=" HTTPS://ZZ-NEW.EXAMPLE ")], None),
+        ("a record that already had no scheme, untouched", [dict(c, description="y") for c in old], None),
+    )
+    for site, want in (("https://a.example", True), ("http://a.example", True), (" HTTPS://A.EXAMPLE", True),
+                       ("www.a.example", False), ("a.example", False), ("", False), (None, False),
+                       ("//a.example", False), ("ftp://a.example", False)):
+        if admin.web_address(site) is not want:
+            errors += fail(f"web_address({site!r}) is {not want}")
+    for c in live:
+        if not c.get("out_of_scope") and admin.without_website([], [c]):
+            errors += fail(f"the gate would refuse {c['id']} as it stands on file and the scan above did not: "
+                           f"the two no longer ask the same question")
+            break
+    for what, after, want in cases:
+        got = admin.without_website(old, after)
+        if (want is None) != (got is None) or (want and want not in got):
+            errors += fail(f"without_website on {what}: {got!r}, wanted {want!r}")
+        via = admin.validate(after, before=old) if want else None
+        if want and (not via or want not in via):
+            errors += fail(f"validate(before=...) on {what} did not refuse it: {via!r}")
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    subs = {"items": [{"id": "zz-s1", "kind": "company", "name": "Zz Sent In", "url": None, "status": "pending"},
+                      {"id": "zz-s2", "kind": "company", "name": "Zz Sent Well", "url": "https://zz-sent-well.example",
+                       "status": "pending"}]}
+    with _sandbox_admin({"companies.json": old, "schema.json": schema, "submissions.json": subs}) as tmp:
+        if admin.validate(admin.read_companies()):
+            return errors + fail(f"fixture: the sandbox companies do not validate: {admin.validate(admin.read_companies())}")
+        fields = {"sector": "Public Safety", "category": "Police", "description": "x"}
+        r = admin.act_resolve_submission({"id": "zz-s1", "action": "approve", "by": "owner", "why": "fixture",
+                                          "fields": dict(fields, name="Zz Sent In")})
+        if not r.get("error") or "needs a website" not in r["error"]:
+            errors += fail(f"approving a submitted company with no website added it: {r}")
+        r = admin.act_resolve_submission({"id": "zz-s2", "action": "approve", "by": "owner", "why": "fixture",
+                                          "fields": dict(fields, name="Zz Sent Well")})
+        if r.get("error"):
+            errors += fail(f"approving a submitted company that has a website was refused: {r}")
+        on_file = {c["id"] for c in json.loads((tmp / "companies.json").read_text())}
+        if "zz-sent-in" in on_file or "zz-sent-well" not in on_file:
+            errors += fail(f"after the two approvals the file holds {sorted(on_file)}")
+        cos = admin.read_companies()
+        cos.append(co("zz-new", website=None))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if not bad or "needs a website" not in bad:
+            errors += fail(f"save_companies took a new in-scope company with no website: {bad!r}")
+        if any(c["id"] == "zz-new" for c in json.loads((tmp / "companies.json").read_text())):
+            errors += fail("the refused write reached companies.json")
+        cos = admin.read_companies()
+        cos.append(co("zz-new"))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if bad:
+            errors += fail(f"save_companies refused a new company that has a website: {bad}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": ""}, "why": "fixture", "by": "owner"})
+        if not r.get("error") or "no website" not in r["error"]:
+            errors += fail(f"the desk's patch blanked an in-scope company's website: {r}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": "https://kept-new.example"},
+                             "why": "fixture", "by": "owner"})
+        if r.get("error"):
+            errors += fail(f"the desk's patch could not correct a website: {r}")
+        r = admin.act_patch({"id": "zz-legacy", "fields": {"description": "y"}, "why": "fixture", "by": "owner"})
+        if r.get("error"):
+            errors += fail(f"a record that already lacked a website cannot be edited at all: {r}")
+        cos = admin.read_companies()
+        cos.append(co("zz-schemeless", website="www.zz-schemeless.example"))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if not bad or "not a web address" not in bad or "zz-schemeless" not in bad.lower():
+            errors += fail(f"save_companies took a new company whose website has no https:// in front, which "
+                           f"the scan of the file above refuses: {bad!r}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": "kept-new.example"}, "why": "fixture",
+                             "by": "owner"})
+        if not r.get("error") or "not a web address" not in r["error"]:
+            errors += fail(f"the desk's patch saved a website with no https:// in front: {r}")
+    # AND THE BATCH DOOR HOLDS THE ONE ROW, NOT THE BATCH: 10 of the 695
+    # suppliers ready to land on 2026-12-24 carry such a website, and
+    # save_companies refuses the whole write
+    import stage_suppliers as ss
+    real_read = admin.read_companies
+    try:
+        admin.read_companies = lambda: []
+        sup = {"sector": "Public Works", "category": "Suppliers & Services", "ats": {"type": "unknown"}}
+        land, held = ss.proposals([
+            dict(sup, id="zz-pipe", name="Zz Pipe", website="https://zz-pipe.example", description="PVC pipe"),
+            dict(sup, id="zz-valve", name="Zz Valve", website="www.zz-valve.example", description="Gate valves")])
+    finally:
+        admin.read_companies = real_read
+    if [r["id"] for r in land] != ["zz-pipe"] or [h["id"] for h in held] != ["zz-valve"] \
+            or "not a web address" not in held[0].get("why", ""):
+        errors += fail(f"stage_suppliers would land {[r['id'] for r in land]} and hold "
+                       f"{[(h['id'], h.get('why')) for h in held]}: a supplier whose website the gate refuses "
+                       f"is held by name, so it cannot stop the rest of the batch")
+    if any(admin.without_website([], [{k: v for k, v in r.items() if k not in ('tags_would_be', 'read_from')}])
+           for r in land):
+        errors += fail("stage_suppliers proposes a record the website gate refuses")
+    # the doors the 2026-12-24 audit named say it before the journal does
+    src = _code_only(ROOT / "scripts" / "admin.py")
+    if "without_website([was], [c])" not in src[src.find("def act_patch("):src.find("def clean_url(")]:
+        errors += fail("the desk's patch no longer asks the website rule of the record it edits")
+    if "without_website([], companies[-1:])" not in src:
+        errors += fail("approving a submitted company no longer asks the website rule of the record it adds")
+    if "admin.validate(companies, before=admin.last_read())" not in _code_only(ROOT / "scripts" / "promote_candidates.py"):
+        errors += fail("promote_candidates no longer hands validate() the before-image")
+    save = src[src.find("def save_companies("):src.find("def save_decisions(")]
+    if "without_website(before, companies)" not in save:
+        errors += fail("save_companies no longer asks the website rule: two adders (an agent's card, the "
+                       "public form) never call validate at all")
+    return errors
+
+
+
 def check_review_findings() -> int:
     """The 2026-08-28 admin review's confirmed findings, held closed.
 
@@ -67101,6 +67725,79 @@ def check_watchdog_sees_a_board_behind_mains_data() -> int:
     if "undrawn_faults()" not in body:
         errors += fail("watchdog.check() no longer asks whether the board is behind main's data")
     return errors
+
+
+def check_watchdog_sees_a_weekly_sweep_that_never_ran() -> int:
+    """A weekly discovery sweep or link check that silently did not run is a fault.
+
+    Nothing in the watchdog read either workflow. A run that fails sends
+    GitHub's red mail (discovery, 2026-12-13); a run cancelled in the shared
+    data queue, or displaced by a newer queued one, sends nothing, and from
+    2026-12-27 the conference scrub joins that queue on discovery's day.
+    weekly_sweep_faults reads the dates each sweep writes into its own file:
+    hard past WEEKLY_STALE_DAYS, quiet inside it, not fooled by the single
+    entry a desk probe writes, and silent where the files are not there.
+    """
+    import datetime as dt
+    import watchdog
+    errors = 0
+    today = dt.date.today()
+
+    def ago(days: int) -> str:
+        return (today - dt.timedelta(days=days)).isoformat()
+
+    def log(days_ago: int, n: int = 40, extra: dict | None = None) -> dict:
+        d = {f"zz-{i}": {"on": ago(days_ago), "found": False, "note": "no board found"} for i in range(n)}
+        d.update(extra or {})
+        return d
+    fresh = {"checked_on": ago(2), "links": {}}
+    # NINE DAYS, in numbers: one missed week is the next run's to catch up
+    # (a Sunday sweep is 7 days old on the next Sunday and GitHub starts it
+    # hours late), two is the machinery. A looser constant must fail here.
+    cases = (
+        ("both ran this week", log(3), fresh, []),
+        ("discovery last ran nine days ago", log(9), fresh, []),
+        ("discovery last ran ten days ago", log(10), fresh, ["discovery"]),
+        ("discovery missed, one desk probe yesterday", log(14, extra={"zz-desk": {"on": ago(1)}}), fresh,
+         ["discovery"]),
+        ("the link check last ran ten days ago", log(3), {"checked_on": ago(10), "links": {}}, ["link check"]),
+        ("the link check last ran nine days ago", log(3), {"checked_on": ago(9), "links": {}}, []),
+        ("a link file with no date", log(3), {"links": {"x": []}}, ["link check"]),
+        ("both stopped", log(30), {"checked_on": ago(30), "links": {}}, ["discovery", "link check"]),
+    )
+    for label, lg, health, want in cases:
+        got = watchdog.weekly_sweep_faults(log=lg, health=health, on=today)
+        said = [next((k for k in ("discovery", "link check") if k in what), what) for what, _why, _h in got]
+        if said != want:
+            errors += fail(f"watchdog on '{label}': faults {said}, expected {want}")
+        if any(not hard for _w, _y, hard in got):
+            errors += fail(f"watchdog on '{label}': a weekly sweep that stopped must be a hard fault")
+    keep = watchdog.DATA
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            watchdog.DATA = pathlib.Path(d)
+            if watchdog.weekly_sweep_faults(on=today):
+                errors += fail("with no discovery_log.json and no link_health.json the watchdog invents a fault")
+            (watchdog.DATA / "discovery_log.json").write_text(json.dumps(log(12)))
+            (watchdog.DATA / "link_health.json").write_text(json.dumps({"checked_on": ago(12), "links": {}}))
+            if len(watchdog.weekly_sweep_faults(on=today)) != 2:
+                errors += fail("the watchdog does not read the two sweeps' own files from data/")
+            (watchdog.DATA / "board.json").write_text(json.dumps({
+                "generated": today.isoformat(), "postings": [{"id": "x"}], "organizations": []}))
+            whats = [f["what"] for f in watchdog.check()]
+            if not any("discovery" in x for x in whats) or not any("link check" in x for x in whats):
+                errors += fail(f"watchdog.check() does not carry the weekly sweeps' faults: {whats}")
+    finally:
+        watchdog.DATA = keep
+    # the two workflows still write the dates this reads
+    for yml, need in (("discovery.yml", "data/discovery_log.json"), ("links.yml", "data/link_health.json")):
+        if need not in (ROOT / ".github" / "workflows" / yml).read_text():
+            errors += fail(f"{yml} no longer stages {need}, the file the watchdog reads its last run from")
+    return errors
+
+
+
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -89267,6 +89964,141 @@ def check_intake_writes_only_issued_tags() -> int:
     return errors
 
 
+def check_a_floor_line_read_as_someone_else_tags_no_board_company() -> int:
+    """A floor line a reader called a supplier or an agency does not tag the
+    board company that happens to answer to its name.
+
+    NAYS 2026 lists "Matterhorn": its logo links to the association's own
+    insurance page, and the floor's reader filed it `supplier`, "not the
+    board's Court Innovations Matterhorn (court ODR); insurer" (2026-12-16).
+    Intake tags a record on file by name or alias alone, so the tag went onto
+    that company anyway, was carried to Catalis by the 2026-12-23 merge (which
+    took the alias "Matterhorn (Court Innovations)"), dropped with the merged
+    record, and put back on 2026-12-24 by a restoration that asked only
+    whether the name was on the floor. Held here: the door does not tag a
+    board company off a line a reader called anything but a vendor (unless the
+    floor links the company's own website), says so, and no tag on file rests
+    on such a line.
+    """
+    import conference_intake as ci
+    errors = 0
+    board = {"id": "zz-court", "name": "Zz Court Systems", "website": "https://www.zz-court.example",
+             "also_known_as": ["Matterhorn (Zz Court Innovations)"]}
+    cases = (
+        ("a line the reader called a supplier", "company", board,
+         {"name": "Matterhorn", "website": None, "read": {"verdict": "supplier"}}, True),
+        ("a line the reader called an agency", "company", board,
+         {"name": "Matterhorn", "read": {"verdict": "agency"}}, True),
+        ("a line the reader called a vendor", "company", board,
+         {"name": "Matterhorn", "read": {"verdict": "vendor"}}, False),
+        ("a line nobody read", "company", board, {"name": "Matterhorn", "is_govtech": None}, False),
+        ("a line the name rule alone called not govtech", "company", board,
+         {"name": "Matterhorn", "is_govtech": False}, False),
+        ("a supplier's line that links the company's own website", "company", board,
+         {"name": "Matterhorn", "website": "https://zz-court.example/booth", "read": {"verdict": "supplier"}}, False),
+        ("a supplier's line that links another site", "company", board,
+         {"name": "Matterhorn", "website": "https://insurer.example", "read": {"verdict": "supplier"}}, True),
+        ("a supplier on file, read a supplier", "supplier", {"id": "zz-paving", "name": "Zz Paving"},
+         {"name": "Zz Paving", "read": {"verdict": "supplier"}}, False),
+    )
+    for what, kind, row, ex, want in cases:
+        if ci.read_as_another(kind, row, ex) is not want:
+            errors += fail(f"read_as_another on {what} is {not want}, wanted {want}")
+
+    # THE DOOR, driven: the board company is not tagged, and a person is told
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-read-as-another-"))
+    keep = (ci.DATA, ci.STAGE, ci.admin.read_companies, ci.admin.validate, ci.admin.save_companies,
+            ci.admin.write_atomic, sys.argv)
+    try:
+        tag = "Zz Floor 2026"
+        comps = [dict(board, source="direct add", description="Court case software"),
+                 {"id": "zz-linked", "name": "Zz Linked", "website": "https://zz-linked.example",
+                  "source": "direct add", "description": "Permits"},
+                 {"id": "zz-plain", "name": "Zz Plain", "website": "https://zz-plain.example",
+                  "source": "direct add", "description": "Budgets"}]
+        (tmp / "conferences.json").write_text(json.dumps({"conferences": [{"event_tag": tag, "conference": "Zz Floor"}]}))
+        (tmp / "suppliers.json").write_text(json.dumps([{"id": "zz-paving", "name": "Zz Paving", "website": None}]))
+        (tmp / "schema.json").write_text((ROOT / "data" / "schema.json").read_text())
+        staged = tmp / "exhibitors_Zz_Floor_2026.json"
+        staged.write_text(json.dumps({"event_tag": tag, "found": True, "quality": "read", "exhibitors": [
+            {"name": "Matterhorn", "website": None, "is_govtech": False, "read": {"verdict": "supplier"}},
+            {"name": "Zz Linked", "website": "https://www.zz-linked.example/", "is_govtech": False,
+             "read": {"verdict": "supplier"}},
+            {"name": "Zz Plain", "website": None, "is_govtech": True, "read": {"verdict": "vendor"}},
+            {"name": "Zz Paving", "website": None, "is_govtech": False, "read": {"verdict": "supplier"}}]}))
+        report = tmp / "report.json"
+        ci.DATA, ci.STAGE = tmp, tmp / "conference_intake"
+        ci.admin.read_companies = lambda: comps
+        ci.admin.validate = lambda companies: None
+        ci.admin.save_companies = lambda *a, **k: None
+        ci.admin.write_atomic = lambda name, obj: (tmp / name).write_text(json.dumps(obj))
+        sys.argv = ["conference_intake.py", str(staged), "--event-tag", tag, "--no-hq-export",
+                    "--report-json", str(report)]
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            rc = ci.main()
+        by = {c["id"]: c for c in comps}
+        if rc or tag in by["zz-court"]["source"] or tag in by["zz-court"]["description"]:
+            errors += fail(f"a floor line its reader called a supplier tagged the board company that carries "
+                           f"its name as an alias: {by['zz-court']['source']!r} (exit {rc})")
+        for cid in ("zz-linked", "zz-plain"):
+            if tag not in by[cid]["source"] or tag not in by[cid]["description"]:
+                errors += fail(f"{cid} was not tagged: a line that links the company's own website, or that "
+                               f"a reader called a vendor, is the company")
+        paving = json.loads((tmp / "suppliers.json").read_text())[0]
+        if tag not in (paving.get("description") or ""):
+            errors += fail("a supplier on file whose line was read a supplier was not tagged as before")
+        # the report's keys are pinned by the scrub's own check, so the count is
+        # said on the line every run prints (--quiet included), never as a new key
+        got = json.loads(report.read_text())
+        if got.get("tagged") != 3 or any(t.get("id") == "zz-court" for t in got.get("tagged_ids") or []):
+            errors += fail(f"the report counts the line with the tagged: {got}")
+        if "1 a reader called someone other than the company of that name" not in said.getvalue() \
+                or "for a person: a reader called Matterhorn" not in said.getvalue():
+            errors += fail(f"the door held the tag back and did not say so, or not which line it was: "
+                           f"{said.getvalue()[-300:]}")
+    except Exception as exc:                            # noqa: BLE001
+        errors += fail(f"intake would not run in a sandbox: {type(exc).__name__}: {exc}")
+    finally:
+        (ci.DATA, ci.STAGE, ci.admin.read_companies, ci.admin.validate, ci.admin.save_companies,
+         ci.admin.write_atomic, sys.argv) = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # AND NO TAG ON FILE RESTS ON SUCH A LINE (every floor the repo keeps)
+    companies = json.loads((ROOT / "data" / "companies.json").read_text())
+    by_name: dict = {}
+    for c in companies:
+        for n in [c.get("name")] + list(c.get("also_known_as") or []):
+            if isinstance(n, str) and ci.norm(n):
+                by_name[ci.norm(n)] = c
+    floors = sorted((ROOT / "data").glob("exhibitors_*.json")) \
+        + sorted((ROOT / "data" / "conference_intake" / "staged").glob("*.json"))
+    resting = []
+    for p in floors:
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        tag = str(d.get("event_tag") or "").strip() if isinstance(d, dict) else ""
+        rows = [e for e in (d.get("exhibitors") or []) if isinstance(e, dict)
+                and isinstance(e.get("name"), str)] if tag else []
+        named: dict = {}
+        for e in rows:
+            c = by_name.get(ci.norm(e["name"]))
+            if c:
+                named.setdefault(c["id"], []).append(ci.read_as_another("company", c, e))
+        for cid, verdicts in named.items():
+            c = next(x for x in companies if x["id"] == cid)
+            on = [t.strip() for t in str(c.get("source") or "").split(":")[-1].split(";")]
+            if all(verdicts) and tag in on:
+                resting.append(f"{cid} / {tag} ({p.name})")
+    if resting:
+        errors += fail(f"{len(resting)} conference tag(s) on file rest only on a floor line its reader said is "
+                       f"someone else: {', '.join(resting[:5])}. Take the tag off the company through the "
+                       f"journal, or have the line read again")
+    return errors
+
+
 def check_extension_holds_and_refuses() -> int:
     """The service worker, executed, with a fake chrome and a fake admin.
 
@@ -98497,6 +99329,398 @@ def check_every_published_link_is_rechecked() -> int:
     if "links" not in publish.DATA_WORKFLOWS:
         errors += fail("the desk publisher does not pause for the links job")
     return errors
+
+def check_the_link_check_remembers_and_files_its_piles() -> int:
+    """A website that stops answering is counted week over week and reaches a person.
+
+    The weekly check rewrote data/link_health.json whole, so a site dead for
+    eight weeks read like one that timed out once, and nothing but the
+    Acquisitions queue (redirects only) ever read the file: over the eight
+    weekly files to 2026-12-23, 45 published companies' websites gave no
+    answer every week and nobody was told. Held here: `since` and `checks`
+    carry from one file to the next for as long as the answer is the same
+    kind; a refusal (a 403, a dropped connection: 124 websites that day, a
+    site turning the runner's network away) is never counted with the ones
+    that are gone (50); the www / no-www twin is asked before a domain is
+    called gone (www.sspco.com); a page whose title and heading never name
+    the company is listed as a suspicion and changes nothing; and each pile
+    is one row of the open-problems register that a person's dismissal
+    settles for good.
+    """
+    import datetime as dt
+    import link_check as L
+    import open_problems as op
+    errors = 0
+    today = dt.date.today()
+
+    def day(weeks_ago: int) -> str:
+        return (today - dt.timedelta(days=7 * weeks_ago)).isoformat()
+
+    def row(url, **kw):
+        return {"field": "website", "url": url, "kind": "unread", "status": None,
+                "final": url, "title": "", **kw}
+
+    w1 = {"checked_on": day(2), "links": {
+        "zz-dead": [row("https://dead.example", why="no such domain")],
+        "zz-wall": [row("https://wall.example", status=403)],
+        "zz-blip": [row("https://blip.example", why="timed out")]}}
+    L.carry(None, w1["links"], day(2))
+    w2 = {"checked_on": day(1), "links": {
+        "zz-dead": [row("https://dead.example", why="timed out")],
+        "zz-wall": [row("https://wall.example", status=403)],
+        "zz-flip": [row("https://flip.example", status=403)]}}
+    L.carry(w1, w2["links"], day(1))
+    w3 = {"checked_on": day(0), "links": {
+        "zz-dead": [row("https://dead.example", status=404)],
+        "zz-wall": [row("https://wall.example", why="connection dropped")],
+        "zz-flip": [row("https://flip.example", why="timed out")],
+        "zz-out": [dict(row("https://out.example", why="no such domain"))],
+        "zz-fixed": [dict(row("https://old-address.example", why="no such domain"))]}}
+    L.carry(w2, w3["links"], day(0))
+    got = {cid: (rows[0].get("since"), rows[0].get("checks")) for cid, rows in w3["links"].items()}
+    if got.get("zz-dead") != (day(2), 3):
+        errors += fail(f"a website silent three checks running reads since/checks {got.get('zz-dead')}, "
+                       f"not ({day(2)}, 3): a different silence each week is still the same dead site")
+    if got.get("zz-wall") != (day(2), 3):
+        errors += fail(f"a website refusing three checks running reads {got.get('zz-wall')}: a 403 and a "
+                       f"dropped connection are both the site turning the check away")
+    if got.get("zz-flip") != (day(0), 1):
+        errors += fail(f"a link that went from refusing to silent kept its count: {got.get('zz-flip')}")
+    again = json.loads(json.dumps(w3))
+    L.carry(w3, again["links"], day(0))
+    if again["links"]["zz-dead"][0].get("checks") != 3:
+        errors += fail("a second run on the same day counted the same check twice")
+    old = {"checked_on": day(1), "links": {"zz-dead": [row("https://dead.example", why="timed out")]}}
+    new = {"zz-dead": [row("https://dead.example", why="timed out")]}
+    L.carry(old, new, day(0))
+    if (new["zz-dead"][0].get("since"), new["zz-dead"][0].get("checks")) != (day(1), 2):
+        errors += fail("a row from a file written before since/checks existed must count as one check, "
+                       "dated that file's day")
+    for bump in ("zz-out", "zz-fixed"):
+        w3["links"][bump][0].update(since=day(6), checks=7)
+    cos = [{"id": "zz-dead", "name": "Dead Co", "website": "https://dead.example"},
+           {"id": "zz-wall", "name": "Wall Co", "website": "https://wall.example"},
+           {"id": "zz-flip", "name": "Flip Co", "website": "https://flip.example"},
+           {"id": "zz-out", "name": "Out Co", "website": "https://out.example", "out_of_scope": {"on": day(9)}},
+           {"id": "zz-fixed", "name": "Fixed Co", "website": "https://new-address.example"}]
+    found = L.piles(w3, cos)
+    if [r["id"] for r in found["gone"]] != ["zz-dead"]:
+        errors += fail(f"the not-answering pile is {[r['id'] for r in found['gone']]}, not ['zz-dead']: three "
+                       f"checks running, in scope, and the website still the one on file")
+    if [r["id"] for r in found["refused"]] != ["zz-wall"]:
+        errors += fail(f"the refused pile is {[r['id'] for r in found['refused']]}, not ['zz-wall']: a site "
+                       f"that turns the check away is never counted with the ones that are gone")
+
+    # THE OTHER SPELLING, before a domain is called gone
+    if L.sibling_of("https://www.gone.example/about") != "https://gone.example/about" \
+            or L.sibling_of("https://example.co.uk") != "https://www.example.co.uk" \
+            or L.sibling_of("https://jobs.sub.example.com/x") is not None:
+        errors += fail("sibling_of does not swap www on and off (and only for a site's own two spellings)")
+    pages = {"https://www.gone.example": (None, "https://www.gone.example", "", "no such domain"),
+             "https://gone.example": (200, "https://gone.example/", "<title>Gone Co | Permits</title> software"),
+             "https://fine.example": (200, "https://fine.example/", "<title>Home</title><h1>Riverbend Steel "
+                                                                    "Fabricators</h1> structural steel"),
+             "https://named.example": (200, "https://named.example/", "<title>Named Co | Budgets</title>")}
+    asked: list = []
+
+    def stub(u):
+        asked.append(u)
+        return pages.get(u, (None, u, "", "connection refused"))
+    twins = [{"id": "zz-gone", "name": "Gone Co", "website": "https://www.gone.example"},
+             {"id": "zz-fine", "name": "Fine Ledger Systems", "website": "https://fine.example"},
+             {"id": "zz-named", "name": "Named Co", "website": "https://named.example"}]
+    names: dict = {}
+    try:
+        res = L.check(twins, get=stub, workers=1, names=names)
+    except Exception as exc:                               # noqa: BLE001
+        return errors + fail(f"link_check.check could not be driven: {exc!r}")
+    gone = res["zz-gone"][0]
+    if gone.get("kind") != "unread" or (gone.get("sibling") or {}).get("url") != "https://gone.example" \
+            or (gone.get("sibling") or {}).get("kind") != "ok":
+        errors += fail(f"a dead www address whose bare domain answers reads {gone}: the twin is evidence "
+                       f"on the row, and the published link stays unread")
+    if "https://www.fine.example" in asked or "https://www.named.example" in asked:
+        errors += fail("the www twin was asked of a link that answered")
+    gone.update(since=day(3), checks=4)
+    pile = L.piles({"links": {"zz-gone": [gone]}}, twins)["gone"]
+    if not pile or pile[0].get("answers_at") != "https://gone.example":
+        errors += fail(f"a row whose other spelling answers does not say so in the pile: {pile}")
+    # the row says what was MEASURED: nothing of a twin nobody asked (the
+    # history rebuilt on 2026-12-24 holds none, and the first row filed said
+    # "0 of them answer at the other spelling")
+    unasked = dict(pile[0]) if pile else {"id": "zz-gone", "why": "no such domain", "since": day(3)}
+    unasked.pop("answers_at", None), unasked.pop("twin_asked", None)
+    said_asked = L._register_row("gone", pile or [unasked], day(0))["says"]
+    said_unasked = L._register_row("gone", [unasked], day(0))["says"]
+    if "1 of the 1 whose other spelling" not in said_asked:
+        errors += fail(f"the pile row does not count the twins that answered among those asked: {said_asked}")
+    if "has not been asked yet" not in said_unasked or "answer there" in said_unasked:
+        errors += fail(f"the pile row speaks for a twin nobody asked: {said_unasked}")
+    dead = L.check([{"id": "zz-dead", "name": "Dead Co", "website": "https://www.dead.example"}],
+                   get=stub, workers=1)["zz-dead"][0]
+    if (dead.get("sibling") or {}).get("kind") != "unread":
+        errors += fail(f"a twin that was asked and did not answer leaves no mark on the row: {dead}")
+    # ONE REQUEST AT A WALL (blind review, 2026-12-24: a mutant that asked the
+    # twin of every unread link survived). A 403 is a server that is there, and
+    # so is one that hangs up: neither is about to be called gone, so neither
+    # gets a second request at its other spelling, every week
+    pages.update({
+        "https://www.wall.example": (403, "https://www.wall.example", "<title>Just a moment...</title>"
+                                     "<h1>Checking your browser before you reach Riverbend Steel</h1>", ""),
+        "https://www.busy.example": (503, "https://www.busy.example", "", ""),
+        "https://www.hangup.example": (None, "https://www.hangup.example", "", "connection dropped"),
+        "https://www.slow.example": (None, "https://www.slow.example", "", "timed out"),
+        "https://moved.example": (200, "https://buyer.example/", "<title>Riverbend Steel Fabricators | "
+                                  "Structural steel since 1961</title><h1>Riverbend Steel Fabricators</h1>"),
+        "https://casino.example": (200, "https://casino.example/", "<title>Casino slots online</title>"
+                                   "<h1>Riverbend Steel Fabricators jackpot sportsbook betting spins</h1>")})
+    walls = [{"id": "zz-wall", "name": "Wall Ledger Systems", "website": "https://www.wall.example"},
+             {"id": "zz-busy", "name": "Busy Ledger Systems", "website": "https://www.busy.example"},
+             {"id": "zz-hangup", "name": "Hangup Ledger Systems", "website": "https://www.hangup.example"},
+             {"id": "zz-slow", "name": "Slow Ledger Systems", "website": "https://www.slow.example"},
+             {"id": "zz-moved", "name": "Moved Ledger Systems", "website": "https://moved.example"},
+             {"id": "zz-casino", "name": "Casino Ledger Systems", "website": "https://casino.example"}]
+    del asked[:]
+    wall_names: dict = {}
+    got_w = L.check(walls, get=stub, workers=1, names=wall_names)
+    for cid, url in (("zz-wall", "https://www.wall.example"), ("zz-busy", "https://www.busy.example")):
+        if [u for u in asked if "wall.example" in u or "busy.example" in u].count(url) != 1 \
+                or url.replace("www.", "") in asked or got_w[cid][0].get("sibling"):
+            errors += fail(f"{url} answered HTTP {got_w[cid][0].get('status')} and was asked "
+                           f"{[u for u in asked if url.split('.')[1] in u]}: a site that turns the check away "
+                           f"gets exactly one request")
+    if "https://hangup.example" in asked or got_w["zz-hangup"][0].get("sibling"):
+        errors += fail("the twin was asked of a site that hung up: a dropped connection is a refusal "
+                       "(state()), never a domain about to be called gone")
+    if "https://slow.example" not in asked or (got_w["zz-slow"][0].get("sibling") or {}).get("url") != "https://slow.example":
+        errors += fail("the twin was not asked of a site that timed out: a silence other than a hang-up "
+                       "is what the other spelling is for")
+    # THE NAME TEST IS FOR PAGES THAT ANSWERED OK. A challenge page is titled
+    # "Just a moment", a moved link carries its buyer's title and a hijacked one
+    # a casino's: each has its own finding, and none is "never names the company"
+    if wall_names:
+        errors += fail(f"the name test ran on links that did not answer ok ({sorted(wall_names)}): the "
+                       f"suspicion pile would fill with challenge pages and redirects")
+    if [k for k in ("zz-wall", "zz-moved", "zz-casino") if got_w[k][0].get("kind") == "ok"]:
+        errors += fail("fixture: the wall, the moved link and the casino page must not read ok")
+
+    # DOES THE PAGE NAME THE COMPANY: a suspicion, off the title and h1 in hand
+    if set(names) != {"zz-fine"} or names["zz-fine"].get("kind") != "never_names" \
+            or "Riverbend" not in (names["zz-fine"].get("h1") or ""):
+        errors += fail(f"check() filled names with {names}: only the website whose title and heading never "
+                       f"name its company (the h1 counts: the title was 'Home')")
+    if res["zz-fine"][0].get("kind") != "ok" or "https://fine.example" in L.hidden({"links": res}):
+        errors += fail("a name suspicion changed what the link is or hid it; it is for a person only")
+    others = L._names_on_file([{"id": "zz-peak", "name": "Granite Peak Software"}, {"id": "zz-apex", "name": "Apex"}])
+    civic = {"id": "zz-civic", "name": "Civic Ledger Systems", "website": "https://www.cvl-site.example"}
+    cases = (
+        ("its own name", civic, "Civic Ledger | Budget software for towns", "", None),
+        ("a title that says nothing", civic, "Home", "", None),
+        ("another firm's page", civic, "Riverbend Steel Fabricators | Structural steel since 1961", "", "never_names"),
+        ("another company on file", civic, "Granite Peak | Permitting for counties", "", "names_another"),
+        ("a short name on file is anyone's word", civic, "Apex", "Welcome", None),
+        ("an alias a person added", dict(civic, also_known_as=["Riverbend Steel"]),
+         "Riverbend Steel Fabricators | Structural steel since 1961", "", None),
+        ("the parent on file", dict(civic, parent="Granite Peak Software"),
+         "Granite Peak | Permitting for counties", "", None),
+        ("its initials", {"id": "zz-nrc", "name": "National Research Center", "website": "https://www.n-r-c.example"},
+         "NRC | Surveys for local government", "", None),
+        ("the label of its own address", {"id": "zz-lab", "name": "Tyler Technologies", "website": "https://www.tylertech.example"},
+         "TylerTech Careers and Products", "", None),
+    )
+    for what, c, title, h1, want in cases:
+        g = L.name_suspicion(c, title, h1, others)
+        if (g or {}).get("kind") != want:
+            errors += fail(f"name_suspicion on {what} ({title!r}) gave {g}, wanted {want}")
+    g = L.name_suspicion(civic, "Granite Peak | Permitting for counties", "", others) or {}
+    if g.get("other") != "zz-peak":
+        errors += fail(f"a page naming another company on file does not say which: {g}")
+    named = {"names": {"zz-civic": {"url": civic["website"], "kind": "never_names",
+                                    "title": "Riverbend Steel Fabricators", "h1": "", "since": day(0), "checks": 1}}}
+    if [r["id"] for r in L.piles(named, [civic])["names"]] != ["zz-civic"]:
+        errors += fail("a name suspicion on a published company's website on file is not in the pile")
+    if L.piles(named, [dict(civic, also_known_as=["Riverbend Steel"])])["names"]:
+        errors += fail("an alias added since the check did not settle the suspicion")
+    if L.piles(named, [dict(civic, website="https://other.example")])["names"]:
+        errors += fail("a suspicion about a website no longer on file stayed in the pile")
+
+    # A WEBSITE THIS CHECK HIDES IS IN A PILE FROM THE FIRST CHECK (blind
+    # review, 2026-12-24): Nuvei's own site was flagged spam and hidden on
+    # 12-09, 12-16 and 12-23 before a person noticed, and it answered 200 with
+    # its name in the title, so no other pile could hold it
+    def flagged(url, kind, **kw):
+        return {"field": "website", "url": url, "kind": kind, "status": 200, "final": url + "/",
+                "title": "Slots and sportsbook payments", "since": day(0), "checks": 1, **kw}
+    hid = {"links": {
+        "zz-spam": [flagged("https://spam.example", "spam")],
+        "zz-sale": [flagged("https://sale.example", "for_sale", title="sale.example is for sale")],
+        "zz-plain": [dict(row("https://plain.example", why="certificate expired"), since=day(3), checks=4,
+                          plain_http={"kind": "for_sale", "final": "http://market.example/plain",
+                                      "title": "plain.example is for sale"})],
+        "zz-theirs": [flagged("https://theirs.example", "spam", title="Theirs | Payments for every merchant")],
+        "zz-outside": [flagged("https://outside.example", "spam")],
+        "zz-moved-on": [flagged("https://old-spam.example", "spam")]}}
+    owners = {"https://theirs.example": {"clears": "spam", "by": "owner", "final": "https://theirs.example/",
+                                         "title": "Theirs | Payments for every merchant"}}
+    hid_cos = [{"id": "zz-spam", "name": "Spam Co", "website": "https://spam.example"},
+               {"id": "zz-sale", "name": "Sale Co", "website": "https://sale.example"},
+               {"id": "zz-plain", "name": "Plain Co", "website": "https://plain.example"},
+               {"id": "zz-theirs", "name": "Theirs", "website": "https://theirs.example"},
+               {"id": "zz-outside", "name": "Outside Co", "website": "https://outside.example",
+                "out_of_scope": {"on": day(9)}},
+               {"id": "zz-moved-on", "name": "Moved On Co", "website": "https://new-site.example"}]
+    hp = L.piles(hid, hid_cos, rul=owners)
+    if [r["id"] for r in hp["hidden"]] != ["zz-plain", "zz-sale", "zz-spam"]:
+        errors += fail(f"the hidden pile is {[r['id'] for r in hp['hidden']]}, not ['zz-plain', 'zz-sale', "
+                       f"'zz-spam']: every published website the check hides, from the first check, and "
+                       f"never one the owner cleared, one out of scope or an address no longer on file")
+    if hp["gone"] or hp["refused"]:
+        errors += fail(f"a website hidden for what it serves over plain http is also counted with the ones "
+                       f"that do not answer: {[r['id'] for r in hp['gone'] + hp['refused']]}")
+    whys = {r["id"]: r["why"] for r in hp["hidden"]}
+    if "spam" not in whys.get("zz-spam", "") or "for-sale" not in whys.get("zz-sale", "") \
+            or "plain http" not in whys.get("zz-plain", ""):
+        errors += fail(f"a hidden row does not say what the check found: {whys}")
+    if {r["url"] for r in hp["hidden"]} != L.hidden(hid, owners) - {"https://outside.example", "https://old-spam.example"}:
+        errors += fail("the hidden pile and hidden() (what build_board drops) disagree")
+    reg_h: list = []
+    said = L.keep_register({"hidden": hp["hidden"]}, day(0), register=reg_h, dismissed=set(), history=False)
+    if len(reg_h) != 1 or reg_h[0].get("id") != f"{L.REGISTER['hidden']}-{day(0)}" or reg_h[0].get("count") != 3 \
+            or op.problems_with(reg_h[0]) or "no website" not in reg_h[0].get("subject", ""):
+        errors += fail(f"the first check that hides a website filed {reg_h} ({said}): one register row, that "
+                       f"day, saying the companies show no website")
+    try:
+        live_health = json.loads((ROOT / "data" / "link_health.json").read_text())
+        live_cos = json.loads((ROOT / "data" / "companies.json").read_text())
+    except (OSError, ValueError):
+        live_health, live_cos = None, []
+    for rul in ({}, None) if live_health else ():
+        on_board = {(c.get("website") or "").strip() for c in live_cos if not c.get("out_of_scope")}
+        want = L.hidden(live_health, rul) & on_board
+        got = {r["url"] for r in L.piles(live_health, live_cos, rul=rul)["hidden"]}
+        if not want <= got or len(got - want):
+            errors += fail(f"on the file as it stands the hidden pile holds {sorted(got)} and the board hides "
+                           f"{sorted(want)} published websites")
+
+    # ONE REGISTER ROW A PILE, and a person's word on it stands
+    def pile_of(n, start=0):
+        return [{"id": f"zz-co-{i}", "name": f"Co {i}", "url": f"https://co{i}.example", "since": day(4),
+                 "checks": 5, "why": "no such domain"} for i in range(start, start + n)]
+    reg: list = []
+    L.keep_register({"gone": pile_of(2), "refused": [dict(r, why="HTTP 403") for r in pile_of(3, 10)],
+                     "names": []}, day(1), register=reg, dismissed=set())
+    by = {r["id"]: r for r in reg}
+    gone_id, wall_id = f"{L.REGISTER['gone']}-{day(1)}", f"{L.REGISTER['refused']}-{day(1)}"
+    if set(by) != {gone_id, wall_id}:
+        errors += fail(f"the first check filed {sorted(by)}: one row for each pile that holds anything, none "
+                       f"for an empty one")
+    else:
+        if by[gone_id].get("count") != 2 or by[gone_id].get("subject_ids") != ["zz-co-0", "zz-co-1"] \
+                or by[wall_id].get("count") != 3 or set(by[gone_id]["subject_ids"]) & set(by[wall_id]["subject_ids"]):
+            errors += fail("the two piles' rows do not each carry their own count and companies")
+        for r in reg:
+            if op.problems_with(r) or r.get("kind") != "pile" or r.get("topic") != "websites":
+                errors += fail(f"the register refuses the row the link check files: {op.problems_with(r)}")
+        L.keep_register({"gone": pile_of(3), "refused": []}, day(0), register=reg, dismissed=set())
+        if len(reg) != 2 or by[gone_id].get("count") != 3 or by[gone_id].get("filed_on") != day(1):
+            errors += fail("the next check did not bring the open row up to date in place (its count, "
+                           "the day it was first filed)")
+        if by[wall_id].get("status") != "resolved" or by[wall_id].get("resolved_by") != L.REGISTER_BY:
+            errors += fail("a pile that emptied left its row open")
+        # he dismissed it at the desk: the same pile files nothing, a new company files a new row
+        before = json.dumps(reg, sort_keys=True)
+        said = L.keep_register({"gone": pile_of(3)}, today.isoformat(), register=reg, dismissed={gone_id})
+        if json.dumps(reg, sort_keys=True) != before:
+            errors += fail(f"a row the owner dismissed at the desk was written to again: {said}")
+        L.keep_register({"gone": pile_of(4)}, (today + dt.timedelta(days=7)).isoformat(), register=reg,
+                        dismissed={gone_id})
+        newer = [r for r in reg if r["id"].startswith(L.REGISTER["gone"]) and r["id"] != gone_id]
+        if len(newer) != 1 or newer[0].get("count") != 4 or by[gone_id].get("count") != 3:
+            errors += fail("a company that joined the pile after he settled its row did not get a new row "
+                           "(the settled one must stay as he left it)")
+    # THE CHECK'S OWN "THE PILE IS EMPTY" IS NOBODY'S RULING (blind review,
+    # 2026-12-24): a row it resolved itself still "settled" its companies, so
+    # one that came back weeks later was "in a row a person already settled"
+    name_base = L.REGISTER["names"]
+    reg2: list = []
+    L.keep_register({"names": pile_of(2)}, day(3), register=reg2, dismissed=set())
+    L.keep_register({"names": []}, day(2), register=reg2, dismissed=set())
+    first = reg2[0] if reg2 else {}
+    if first.get("status") != "resolved" or first.get("resolved_by") != L.REGISTER_BY:
+        errors += fail(f"fixture: an emptied name pile did not resolve its row in the check's own name: {first}")
+    said = L.keep_register({"names": pile_of(1)}, day(0), register=reg2, dismissed=set())
+    open_now = [r for r in reg2 if r.get("status") == "open"]
+    if len(open_now) != 1 or open_now[0].get("subject_ids") != ["zz-co-0"] \
+            or open_now[0].get("id") != f"{name_base}-{day(0)}":
+        errors += fail(f"a company that came back after the check itself had closed its pile's row was not "
+                       f"filed again ({said}): only a person's closing settles a company")
+    if first.get("status") != "resolved" or first.get("count") != 0 or len(reg2) != 2:
+        errors += fail("the row the check closed itself must stay closed, as the record of the empty pile")
+    reg3: list = []
+    L.keep_register({"names": pile_of(2)}, day(3), register=reg3, dismissed=set())
+    reg3[0].update(status="resolved", resolved_on=day(2), resolved_by="owner", resolved_why="both are theirs")
+    before = json.dumps(reg3, sort_keys=True)
+    said = L.keep_register({"names": pile_of(1)}, day(0), register=reg3, dismissed=set())
+    if json.dumps(reg3, sort_keys=True) != before or "nothing filed" not in " ".join(said):
+        errors += fail(f"a row a person resolved did not settle its companies: {said}")
+    reg4: list = []
+    for pile in (pile_of(2), [], pile_of(3)):
+        said = L.keep_register({"names": pile}, day(0), register=reg4, dismissed=set())
+    if len(reg4) != 1 or reg4[0].get("status") != "open" or reg4[0].get("count") != 3 \
+            or reg4[0].get("resolved_by") or op.problems_with(reg4[0]):
+        errors += fail(f"a pile that emptied and filled again on one day is {reg4}: its own row of that day, "
+                       f"open again, and nothing left on it that says resolved ({said})")
+    # A ROW THAT BREAKS THE REGISTER'S RULES STOPS THE WRITE (a mutant that
+    # never asked survived the blind review): the desk shows this file, and the
+    # register's own --check runs in every workflow's self-test
+    reg6: list = []
+    try:
+        L.keep_register({"gone": [dict(r, why="x" * 950) for r in pile_of(1)]}, day(0), register=reg6,
+                        dismissed=set())
+        errors += fail("keep_register kept a row whose `says` runs past the register's limit: its rules "
+                       "(open_problems.problems_with) are not asked before the write")
+    except SystemExit as exc:
+        if "breaks the register's rules" not in str(exc):
+            errors += fail(f"keep_register stopped on a bad row without saying why: {exc}")
+    # AND NOTHING IS RESOLVED FOR WANT OF A HISTORY: carried from a file with no
+    # since/checks every row is at two checks, both counted piles are empty, and
+    # the rows for 50 and 124 websites were marked resolved (the real files)
+    bare = {"checked_on": day(1), "links": {"zz-dead": [row("https://dead.example", why="timed out")]}}
+    if L.counted(bare) or L.counted(None) or not L.counted(w3):
+        errors += fail("counted() must be True only of a file whose links carry `checks`")
+    reg5: list = []
+    L.keep_register({"gone": pile_of(2), "refused": pile_of(2, 10), "names": pile_of(1, 20)}, day(1),
+                    register=reg5, dismissed=set())
+    said = L.keep_register({"gone": [], "refused": [], "names": []}, day(0), register=reg5, dismissed=set(),
+                           history=False)
+    state5 = {r["id"].rsplit("-20", 1)[0]: (r.get("status"), r.get("count")) for r in reg5}
+    if state5.get(L.REGISTER["gone"]) != ("open", 2) or state5.get(L.REGISTER["refused"]) != ("open", 2):
+        errors += fail(f"with no history to count from, the counted piles' rows were touched: {state5} ({said})")
+    if state5.get(name_base, ("", 0))[0] != "resolved":
+        errors += fail("the name pile is not a count of checks: an empty one resolves its row with or without "
+                       "a history")
+    L.keep_register({"gone": [], "refused": [], "names": []}, day(0), register=reg5, dismissed=set())
+    if any(r.get("status") != "resolved" for r in reg5):
+        errors += fail("with a history, an empty pile must still resolve its open row")
+    src_l = (ROOT / "scripts" / "link_check.py").read_text()
+    if "history=counted(prev)" not in src_l or "history=counted(now)" not in src_l:
+        errors += fail("link_check.main no longer tells keep_register whether the counts had a history "
+                       "(counted(prev) on --write, counted(now) on --piles --write)")
+    big = L._register_row("gone", [dict(r, why=w) for r, w in zip(pile_of(160), list(dict(L.SILENCES)) * 20)], day(0))
+    wall = L._register_row("refused", pile_of(160), day(0))
+    sus = L._register_row("names", [dict(r, why="names zz-peak") for r in pile_of(160)], day(0))
+    hide = L._register_row("hidden", [dict(r, why="reads as gambling spam") for r in pile_of(160)], day(0))
+    for r in (big, wall, sus, hide):
+        bad = op.problems_with(dict(r, id="co-websites-test", filed_on=day(0)))
+        if bad:
+            errors += fail(f"a large pile's row breaks the register's rules: {bad}")
+    if "SUSPICION" not in sus["says"] or "not a dead site" not in wall["says"]:
+        errors += fail("the name pile must say it is a suspicion, and the refused pile that it is not a dead site")
+    y = (ROOT / ".github" / "workflows" / "links.yml").read_text()
+    if "data/open_problems.json" not in y:
+        errors += fail("links.yml does not stage data/open_problems.json: the piles would stay on the runner")
+    return errors
+
 
 def check_a_pruned_row_cannot_leak_into_the_archive() -> int:
     """A sandboxed write must never reach the owner's real archive.
@@ -134037,6 +135261,7 @@ def main() -> int:
     errors += check_watchdog_sees_a_vendor_gone_dark()
     errors += check_watchdog_sees_a_red_selftest_on_main()
     errors += check_watchdog_sees_a_board_behind_mains_data()
+    errors += check_watchdog_sees_a_weekly_sweep_that_never_ran()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
@@ -134140,6 +135365,7 @@ def main() -> int:
     errors += check_the_shift_runs_right_under_its_own_script()
     errors += check_admin_guards()
     errors += check_save_needs_read()
+    errors += check_a_company_on_the_board_always_has_a_website()
     errors += check_role_promotion()
     errors += check_render_rotation()
     errors += check_page_reader_holds_every_role_to_the_page()
@@ -134271,6 +135497,7 @@ def main() -> int:
     errors += check_sweep_keeps_its_own_work()
     errors += check_extension_holds_and_refuses()
     errors += check_intake_writes_only_issued_tags()
+    errors += check_a_floor_line_read_as_someone_else_tags_no_board_company()
     errors += check_a_menu_is_not_a_directory()
     errors += check_a_table_that_says_it_is_the_floor_is_read()
     errors += check_a_site_builders_credit_is_not_an_exhibitor()
@@ -134477,6 +135704,7 @@ def main() -> int:
     errors += check_the_sign_in_secrets_are_made_and_shown_once()
     errors += check_the_claim_moves_to_hq_on_one_switch()
     errors += check_every_published_link_is_rechecked()
+    errors += check_the_link_check_remembers_and_files_its_piles()
     errors += check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw()
     errors += check_a_pruned_row_cannot_leak_into_the_archive()
     errors += check_a_pruned_row_lands_in_its_months_file()
@@ -134760,6 +135988,7 @@ def main() -> int:
     errors += check_two_rulings_never_share_a_journal_id()
     errors += check_a_shortlist_is_reachable_by_the_company_it_is_about()
     errors += check_discovery_probes_the_oldest_first()
+    errors += check_discovery_counts_failures_in_a_row()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
     errors += check_the_gate_shows_the_exceptions_and_rules_on_nothing()
@@ -134805,10 +136034,12 @@ def main() -> int:
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
     errors += check_merge_repoints_hand_captures()
+    errors += check_a_merge_keeps_the_dropped_records_conference_tags()
     errors += check_claiming_holds_the_domain_line()
     errors += check_ask_proposes_and_never_writes()
     errors += check_warm_leads_can_be_accepted()
     errors += check_add_company_journals_and_reports_already_tracked()
+    errors += check_the_list_merge_tool_writes_through_the_journal()
     errors += check_the_add_company_review_decides_on_the_sites_own_words()
     errors += check_what_people_type_stays_out_of_the_public_repo()
     errors += check_login_endpoint_names_a_handle_never_an_address()

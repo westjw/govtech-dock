@@ -72,6 +72,17 @@ jobs:
           # instead of the same fast sites being re-probed every week.
           python scripts/discover_ats.py --limit 300 --workers 4 --write
 
+      - name: Journal the companies the public form added
+        # add-company.yml's pull request carries companies.json alone (a
+        # journal line in it conflicts with main's and cannot be merged with
+        # the button). Once a person has merged one, the add is journalled
+        # here, on main, with an id main issues; the journal files are already
+        # in the commit below. Nothing to do on most Sundays, and a refusal
+        # is said, never the reason the sweep's own results are lost.
+        run: |
+          python scripts/add_company.py --journal-added --by "bot:add-company" \
+            || echo "::warning::the public form's adds were not journalled; run scripts/add_company.py --journal-added"
+
       - name: Commit what changed
         run: |
           git config user.name  "westjw"
