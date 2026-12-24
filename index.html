@@ -5930,8 +5930,10 @@ function drawJobs(){
      search from the one on screen. Silent when nothing is new - "0 new" is a
      number that teaches you to stop looking.
 
-     "FIRST READ HERE", not "posted" and not "appeared". first_seen is the day
-     this board first saw the row, and the board's own history starts in
+     "FIRST LISTED HERE", not "posted" and not "appeared" (and since 2026-12-24
+     not "first read": a role let in from waiting is dated the night it first
+     shows, though its board was read before). first_seen is the day
+     this board first listed the row, and the board's own history starts in
      August: a role a company has advertised since spring reads as first seen
      the day we first crawled that board. Saying "appeared" would file our
      crawl date as a fact about somebody's hiring, which is the same species of
@@ -5942,7 +5944,7 @@ function drawJobs(){
     const fresh=ss?groups.filter(g=>(g.lead.first_seen||"")>ss.on).length:0;
     sv.innerHTML=!ss?""
       :`<div class="note">${fresh
-        ? `<strong>${fresh.toLocaleString()} of these</strong> were first read here
+        ? `<strong>${fresh.toLocaleString()} of these</strong> were first listed here
            after you saved this search on ${esc(ss.on)}.`
         : `Saved search &mdash; nothing new since ${esc(ss.on)}.`}</div>`;
   }
@@ -7639,9 +7641,10 @@ function coRoles(posts,since){
    30-day window and always will be until the record is a month old: a delta
    that cannot come out any other way is not a measurement.
 
-   The rest of this page has said "first read here" rather than "appeared"
-   since the beginning, for exactly this reason. These two counters are the
-   place that forgot. */
+   The rest of this page has said "first read here" (since 2026-12-24 "first
+   listed here": a role let in from waiting is dated the night it first shows)
+   rather than "appeared" since the beginning, for exactly this reason. These
+   two counters are the place that forgot. */
 function coRecordDays(mine,since){
   /* `since` is the org's read_since: our snapshots can reach back further
      than its open postings, whose older siblings have closed */
@@ -7663,9 +7666,9 @@ function coOpenNote(mine,open,readable,state,since,last){
                   :readable?"none seen recently":"not measured";
   const span=coRecordDays(mine,since);
   if(span!==null&&span<30)
-    return `first read here ${span===0?"today":`${span} day${span===1?"":"s"} ago`}`;
+    return `first listed here ${span===0?"today":`${span} day${span===1?"":"s"} ago`}`;
   const n=coRoles(mine,Date.now()-30*864e5).size;
-  if(n)return `+${n} first read in the last 30 days`;
+  if(n)return `+${n} first listed in the last 30 days`;
   // a board only a person reads: not a claim about a month nobody looked at
   if(state==="unread"){
     const lt=Date.parse(last||"");

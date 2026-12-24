@@ -41551,8 +41551,8 @@ console.log(JSON.stringify({
                        f"carrying no date. No record is not a record of zero "
                        f"length; null is the honest answer and the callers "
                        f"branch on it")
-    if got["noteYoung"] != "first read here 0 days ago" \
-            and not got["noteYoung"].startswith("first read here"):
+    if got["noteYoung"] != "first listed here 0 days ago" \
+            and not got["noteYoung"].startswith("first listed here"):
         errors += fail(
             f"the open-roles evidence over a record that starts today reads "
             f"{got['noteYoung']!r}. It must say how long we have been reading "
@@ -41560,18 +41560,18 @@ console.log(JSON.stringify({
             f"393 in one night because the crawl widened; printed against a "
             f"fixed 30-day window that became '+357 in the last 30 days', "
             f"which is our start date wearing their hiring's name")
-    if got["noteAged"] != "+3 first read in the last 30 days":
+    if got["noteAged"] != "+3 first listed in the last 30 days":
         errors += fail(
             f"the open-roles evidence over a 200-day record reads "
-            f"{got['noteAged']!r}, expected '+3 first read in the last 30 "
+            f"{got['noteAged']!r}, expected '+3 first listed in the last 30 "
             f"days'. Three things have to hold at once: the delta counts "
             f"openings not postings, it only appears once the record spans "
-            f"the window, and it says FIRST READ - we are not told when a job "
-            f"was posted, only when we saw it")
-    if got["noteMid"] != "first read here 20 days ago":
+            f"the window, and it says FIRST LISTED - we are not told when a job "
+            f"was posted, only when it showed here")
+    if got["noteMid"] != "first listed here 20 days ago":
         errors += fail(
             f"the open-roles evidence over a 20-day record reads "
-            f"{got['noteMid']!r}, expected 'first read here 20 days ago'. "
+            f"{got['noteMid']!r}, expected 'first listed here 20 days ago'. "
             f"20 days is older than a week and younger than the 30-day "
             f"window: a threshold shrunk to something the data always clears "
             f"is the same bug as no threshold at all")
@@ -60670,7 +60670,7 @@ def check_static_company_page_matches_the_app() -> int:
              '<span class="smeta">written from their site</span>',
              "<p>Permit software for counties.</p>",
              f"<p>{P1}</p>", f"<p>{P2}</p>",
-             '<div class="v">3</div><dt>open roles</dt><dd>first read here 5 days ago</dd>',
+             '<div class="v">3</div><dt>open roles</dt><dd>first listed here 5 days ago</dd>',
              '<div class="v">1</div><dt>quota-carrying</dt><dd>33% of open roles</dd>',
              '<div class="v txt">Greenhouse</div><dt>source</dt><dd>read nightly · all 3 readable</dd>',
              'Permitting<span class="sep">&middot;</span>Austin, TX<span class="sep">&middot;</span>'
@@ -60712,7 +60712,7 @@ def check_static_company_page_matches_the_app() -> int:
              '<span class="smeta">from the record &middot; checked against www.rolesonly.test</span>',
              "<p>Permit software for towns.</p>",
              "This is the one-line record. The longer write-up the page is built for",
-             '<div class="v">1</div><dt>open roles</dt><dd>first read here 1 day ago</dd>',
+             '<div class="v">1</div><dt>open roles</dt><dd>first listed here 1 day ago</dd>',
              '<div class="v dim">&mdash;</div><dt>quota-carrying</dt><dd>nothing to count</dd>',
              '<div class="v txt acc">Board unreadable</div><dt>source</dt>'
              '<dd>custom HTML · a person checks it · last 2026-08-30</dd>',
@@ -60748,14 +60748,14 @@ def check_static_company_page_matches_the_app() -> int:
             bad += fail("/c/profonly claims a number of open roles with nothing open")
         # floor: a record 64 days deep, four openings inside the 60-day
         # window, three of them quota-carrying across three states - the
-        # 30-day counter counts openings rather than saying "first read here"
+        # 30-day counter counts openings rather than saying "first listed here"
         want("floor",
-             '<div class="v">5</div><dt>open roles</dt><dd>+4 first read in the last 30 days</dd>',
+             '<div class="v">5</div><dt>open roles</dt><dd>+4 first listed in the last 30 days</dd>',
              '<dd>60% of open roles</dd>',
              '<span class="ag">Jul 1</span>', '<span class="ag">14d</span>',
              '<h3>Sales &amp; marketing</h3><span class="n">5 roles &middot; 3 quota-carrying</span>',
              'Roles read from lever nightly.')
-        refuse("floor", "Not enough history", "first read here")
+        refuse("floor", "Not enough history", "first listed here", "first read")
         # the hiring-phase cell is gone from every page (owner, 2026-10-19)
         for k in pages:
             if "hiring phase" in pages[k]:
@@ -65564,8 +65564,8 @@ def check_a_posting_keeps_the_night_we_first_saw_it() -> int:
     now = dt.date(2026, 10, 9)
     if bs._co_record_days([new], now, "2026-08-24") != 46:
         errors += fail("the company page's record span ignores read_since")
-    if "first read here" in bs._co_open_note([new], 1, True, now, "read", "2026-08-24"):
-        errors += fail("the company page still says 'first read here' for a board "
+    if "first listed here" in bs._co_open_note([new], 1, True, now, "read", "2026-08-24"):
+        errors += fail("the company page still says 'first listed here' for a board "
                        "we have read since August")
     js = re.sub(r"/\*.*?\*/", "", (ROOT / "index.html").read_text(), flags=re.S)
     for call in ("coOpenNote(mine,open,readable,state,o.read_since,",):
@@ -65584,6 +65584,42 @@ def check_a_posting_keeps_the_night_we_first_saw_it() -> int:
         if needle not in code or "mark_read_since(" not in code:
             errors += fail(f"{f} does not carry dates from the snapshots and mark "
                            f"read_since, so its next run re-dates every returned posting")
+    return errors
+
+
+def check_the_site_says_first_listed_where_it_dates_a_role() -> int:
+    """FIRST LISTED, NOT FIRST READ (review of 2026-12-08, filed co-first-read-wording).
+
+    Since 2026-12-08 a role let in from waiting is dated the night it first shows on the
+    board (first_seen), the night it first waited riding beside it (waited_since). The
+    company page (build_site._co_open_note), the app's coOpenNote and the saved-search
+    note still said "first read here", so a company whose roles all waited and were let in
+    read "first read here today" though the board had read it for weeks. All three say
+    "first listed" now, in the same words on the static page and in the app."""
+    import build_site as bs
+    errors = 0
+    now = dt.date(2026, 12, 24)
+    young = [{"opening_id": "a::AE", "first_seen": "2026-12-24"}]
+    aged = [{"opening_id": f"a::R{i}", "first_seen": d}
+            for i, d in enumerate(("2026-06-01", "2026-12-20", "2026-12-21"))]
+    for what, got, want in (("a record that starts today", bs._co_open_note(young, 1, True, now, "read"),
+                             "first listed here today"),
+                            ("a record past 30 days", bs._co_open_note(aged, 3, True, now, "read"),
+                             "+2 first listed in the last 30 days")):
+        if got != want:
+            errors += fail(f"the company page over {what} says {got!r}, want {want!r}")
+    src = re.sub(r"/\*.*?\*/", "", (ROOT / "index.html").read_text(), flags=re.S)
+    note = src[src.find("function coOpenNote("):]
+    note = note[:note.find("\nfunction ")]
+    sv = src[src.find('$("#j-savednote")'):][:700]
+    if "first listed here ${span===0" not in note or "first listed in the last 30 days" not in note:
+        errors += fail("the app's coOpenNote does not say 'first listed' as the company page does")
+    if "were first listed here" not in sv:
+        errors += fail("the saved-search note does not say 'were first listed here'")
+    for where, text in (("coOpenNote", note), ("the saved-search note", sv),
+                        ("build_site._co_open_note", inspect.getsource(bs._co_open_note))):
+        if re.search(r"first read (here|in the last)", text):
+            errors += fail(f"{where} still says 'first read' of a role's first_seen")
     return errors
 
 
@@ -131910,6 +131946,7 @@ def main() -> int:
     errors += check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened()
     errors += check_a_coverage_jump_is_not_a_surge()
     errors += check_a_posting_keeps_the_night_we_first_saw_it()
+    errors += check_the_site_says_first_listed_where_it_dates_a_role()
     errors += check_sitemap_offers_the_job_pages()
     errors += check_alerts_page_cannot_be_framed()
     errors += check_watchdog_is_independent()

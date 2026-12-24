@@ -1611,6 +1611,9 @@ def last_looked(o: dict) -> "str | None":
 def _co_open_note(mine: list, open_: int, readable: bool, now: dt.date,
                   state: str = "", since: "str | None" = None,
                   last: "str | None" = None) -> str:
+    # "FIRST LISTED", not "first read" (review of 2026-12-08): a posting's first_seen is the
+    # night it first shows on the board, and a role let in from waiting is dated then while
+    # its board was read for weeks (waited_since). index.html's coOpenNote is the same words.
     if not open_:
         if state == "none":
             return "no board on file to count"
@@ -1618,10 +1621,10 @@ def _co_open_note(mine: list, open_: int, readable: bool, now: dt.date,
     span = _co_record_days(mine, now, since)
     if span is not None and span < 30:
         when = "today" if span == 0 else f"{span} day{'' if span == 1 else 's'} ago"
-        return f"first read here {when}"
+        return f"first listed here {when}"
     n = len(_co_roles(mine, now - dt.timedelta(days=30)))
     if n:
-        return f"+{n} first read in the last 30 days"
+        return f"+{n} first listed in the last 30 days"
     # a board only a person reads: "none added in 30 days" is a claim about a
     # month nobody may have looked at
     if state == "unread":

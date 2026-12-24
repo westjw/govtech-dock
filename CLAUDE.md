@@ -2589,7 +2589,11 @@ rulings on those counts:
      this branch) is dated the first night a crawl lists it, the day a person found it kept
      as `found_on` for "found by hand on" (`date_captures`): dated its own day, one captured
      after that night's digest reached no daily digest (143 of the 263 on file). The Jobs
-     footnote, the card's tooltip and the How page say "first listed", not "first read".
+     footnote, the card's tooltip and the How page say "first listed", not "first read",
+     and since 2026-12-24 so do the company page's open-roles line (`build_site.
+     _co_open_note`, the app's `coOpenNote`: "first listed here N days ago", "+N first
+     listed in the last 30 days") and the saved-search note
+     (`check_the_site_says_first_listed_where_it_dates_a_role`).
      `check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened`,
      `check_a_redraw_keeps_a_waiting_openings_earliest_date`,
      `check_a_role_shown_after_a_takeover_is_mailed_once`.
