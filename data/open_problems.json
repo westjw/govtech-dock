@@ -601,7 +601,10 @@
     ],
     "filed_by": "agent:conf-scrub-2026-12-15",
     "filed_on": "2026-12-15",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit eb60fdd7 makes floor_recheck skip, with the reason, a floor whose edition has ended unless its address or the page's own words name that edition, so a rolled-over sponsors page is no longer read into last year's floor."
   },
   {
     "id": "conf-chrome-filed-as-suppliers",
