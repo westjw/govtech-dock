@@ -3482,6 +3482,13 @@ same test the sweep and the intake use.
   companies. Only `good` is taken, only when the year in its link is the
   edition's (the year its dates describe or its tag carries); `mixed` is named
   for a person and a list for another year is never taken.
+- **A rolled row stages nothing unless the link or address names the TAG's
+  year** (`rolled_from`, 2026-12-24). A floor is filed under the tag and no
+  script rolls a tag, so on a row tagged 2026 whose dates are 2027's (115 of
+  179 rows) a "2027 Exhibitors" link, or an address on file that names no year
+  (31 rows), was staged under the 2026 tag by both paths. It now reads
+  `needs_person`, and a year-less address is not fetched. Rolling the tag (a
+  new tag for the new edition) is the owner's call: `conf-recheck-next-edition-page`.
 - **What it records on the row:** `floor_checked_on`, `floor_check` and
   `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
   address is filed with its source), `not_found_yet` (the pages we could read

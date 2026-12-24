@@ -61741,7 +61741,9 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
     }
     class R:
         def __init__(self, t): self.text = t
+    fetched = []
     def fake_page(url, **k):
+        fetched.append(url)
         if url not in pages:
             raise OSError("no answer")
         return R(pages[url])
@@ -61787,6 +61789,37 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         c = fr.check({**base, "url": "https://noyear.test/e"}, today)
         if c["kind"] != "floor_found":
             errors += fail(f"an upcoming edition's list that names no year was refused: {c['kind']}")
+        # A ROLLED ROW (engines audit, 2026-12-24): the tag says 2026 and the dates are
+        # 2027's, as on 115 of the catalogue's 179 rows, since nothing rolls a tag when
+        # the next edition's dates land. A floor is filed under the TAG, so next year's
+        # list (its link says 2027, or says no year) was staged under last year's show by
+        # both paths: 20 names each on this very row, before the guard. Only a list whose
+        # link or address names the tag's year is the tag's.
+        rolled = {"conference": "G", "event_tag": "G 2026", "dates": "October 1, 2027"}
+        if fr.rolled_from(rolled, D(2027, 10, 1)) != "2026" or fr.rolled_from(base, D(2027, 4, 5)) \
+                or fr.rolled_from(gone, D(2026, 10, 1)) or fr.rolled_from({"event_tag": "No Year"}, D(2027, 4, 5)):
+            errors += fail("floor_recheck.rolled_from does not tell a tag behind its dates from one that is not")
+        c = fr.check({**rolled, "url": "https://next.test/e"}, today)
+        if c["kind"] != "needs_person" or c.get("staged") or c.get("exhibitor_url"):
+            errors += fail(f"a rolled row's 2027 list was staged under its 2026 tag (discovery): {c['kind']}")
+        c = fr.check({**rolled, "url": "https://noyear.test/e"}, today)
+        if c["kind"] != "needs_person" or c.get("staged") or c.get("exhibitor_url"):
+            errors += fail(f"a rolled row's list that names no year was staged under its 2026 tag: {c['kind']}")
+        c = fr.check({**rolled, "url": "https://past.test/e"}, today)
+        if c["kind"] != "floor_found" or (c["staged"] or {}).get("event_tag") != "G 2026":
+            errors += fail(f"a rolled row's list whose address says the tag's year was refused: {c['kind']}")
+        del fetched[:]
+        c = fr.check({**rolled, "exhibitor_url": "https://onfile.test/floor"}, today)
+        if c["kind"] != "needs_person" or c.get("staged"):
+            errors += fail(f"a rolled row's address on file, naming no year, was re-read under its 2026 "
+                           f"tag: {c['kind']}")
+        if fetched:
+            errors += fail("a rolled row's address that names no year was fetched: nothing it lists may be staged")
+        if "2026" not in c["note"] or "2027" not in c["note"]:
+            errors += fail("a rolled row's note does not say which year its tag and its dates are")
+        c = fr.check({**rolled, "exhibitor_url": "https://past.test/exhibitors-2026"}, today)
+        if c["kind"] != "floor_read" or (c["staged"] or {}).get("event_tag") != "G 2026":
+            errors += fail(f"a rolled row's address on file that names the tag's year was refused: {c['kind']}")
         c = fr.check({**base}, today)
         if c["kind"] != "no_event_page":
             errors += fail(f"a row with no event page reads {c['kind']}")
