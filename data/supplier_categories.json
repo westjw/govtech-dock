@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-16",
+ "generated": "2026-12-24",
  "note": "Suppliers in the govtech sectors and categories (data/schema.json). Every assignment quotes its source; status follows the owner's rule that nothing is published without a confirmed website.",
  "sectors": [
   {
@@ -24968,16 +24968,6 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "cgi-federal",
-   "name": "CGI Federal",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "cgi-technologies-and-solutions-inc"
-    }
-   }
-  },
-  {
    "supplier_id": "clesia-ventures-llc",
    "name": "Clesia Ventures, LLC",
    "status": "publish",
@@ -28022,30 +28012,10 @@
    "website": "https://www.blackline.com/"
   },
   {
-   "supplier_id": "can-am-teller-cashiering",
-   "name": "Can/Am Teller Cashiering",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "can-am-technologies"
-    }
-   }
-  },
-  {
    "supplier_id": "costar-real-estate-manager-visual-lease",
    "name": "CoStar Real Estate Manager + Visual Lease",
    "status": "publish",
    "website": "https://costarmanager.com/"
-  },
-  {
-   "supplier_id": "dac-bond",
-   "name": "DAC Bond",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "digital-assurance-certification-llc"
-    }
-   }
   },
   {
    "supplier_id": "datacognyx",
@@ -29036,11 +29006,6 @@
    "name": "MURPHY TRACTOR & EQUIPMENT CO.",
    "status": "held",
    "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "national-association-of-counties",
-   "name": "National Association of Counties",
-   "status": "not_a_company"
   },
   {
    "supplier_id": "neapolitan-labs",
@@ -30478,30 +30443,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "beacon-crisis-dispatch",
-   "name": "Beacon Crisis Dispatch",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "beacon-by-trek-medics"
-    }
-   }
-  },
-  {
    "supplier_id": "mergent-by-ftse-russell",
    "name": "Mergent by FTSE Russell",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "playgarden-online",
-   "name": "Playgarden Online",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "playgarden-prep-online"
-    }
-   }
   },
   {
    "supplier_id": "today-s-business-solutions",
@@ -30524,11 +30469,6 @@
    "name": "572 Solutions",
    "status": "publish",
    "website": "https://www.572solutions.com/"
-  },
-  {
-   "supplier_id": "multistate-data-collaborative",
-   "name": "Multistate Data Collaborative",
-   "status": "not_a_company"
   },
   {
    "supplier_id": "abacus-health-solutions",
@@ -33896,16 +33836,6 @@
    "website": "https://www.palintest.com"
   },
   {
-   "supplier_id": "pani",
-   "name": "Pani",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "pani-energy"
-    }
-   }
-  },
-  {
    "supplier_id": "paques-environmental-technologies-inc",
    "name": "Paques Environmental Technologies, Inc.",
    "status": "held",
@@ -37230,16 +37160,6 @@
    "held": "no website"
   },
   {
-   "supplier_id": "axon-911-the-future-of-911",
-   "name": "Axon 911 - The Future of 911",
-   "status": {
-    "merged_into": {
-     "kind": "company",
-     "id": "axon"
-    }
-   }
-  },
-  {
    "supplier_id": "black-box",
    "name": "Black Box",
    "status": "held",
@@ -39317,12 +39237,6 @@
    "name": "Zurn",
    "status": "publish",
    "website": "https://www.zurn.com"
-  },
-  {
-   "supplier_id": "sound-strategies",
-   "name": "Sound Strategies",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "municipal-voluntary-benefits-alliance",
@@ -55790,6 +55704,76 @@
    "name": "Second Life Mac",
    "status": "publish",
    "website": "https://secondlifemac.com"
+  },
+  {
+   "supplier_id": "cgi-federal",
+   "name": "CGI Federal",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "cgi-technologies-and-solutions-inc"
+    }
+   }
+  },
+  {
+   "supplier_id": "can-am-teller-cashiering",
+   "name": "Can/Am Teller Cashiering",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "can-am-technologies"
+    }
+   }
+  },
+  {
+   "supplier_id": "dac-bond",
+   "name": "DAC Bond",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "digital-assurance-certification-llc"
+    }
+   }
+  },
+  {
+   "supplier_id": "beacon-crisis-dispatch",
+   "name": "Beacon Crisis Dispatch",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "beacon-by-trek-medics"
+    }
+   }
+  },
+  {
+   "supplier_id": "playgarden-online",
+   "name": "Playgarden Online",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "playgarden-prep-online"
+    }
+   }
+  },
+  {
+   "supplier_id": "pani",
+   "name": "Pani",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "pani-energy"
+    }
+   }
+  },
+  {
+   "supplier_id": "axon-911-the-future-of-911",
+   "name": "Axon 911 - The Future of 911",
+   "status": {
+    "merged_into": {
+     "kind": "company",
+     "id": "axon"
+    }
+   }
   },
   {
    "supplier_id": "telephone-town-hall-meeting",
@@ -96951,6 +96935,15 @@
    }
   },
   {
+   "supplier_id": "learnwell",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "LearnWell"
+   }
+  },
+  {
    "supplier_id": "locumtenens-com",
    "industry": "health-human-services/aging-and-veterans",
    "basis": "own_site",
@@ -117207,15 +117200,6 @@
    "source": {
     "url": "https://www.zurn.com",
     "quote": "Pressure Reducing Valve Sizing Calculator"
-   }
-  },
-  {
-   "supplier_id": "sound-strategies",
-   "industry": "courts-justice/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://imla.org/annual-conference/",
-    "quote": "Sound Strategies"
    }
   },
   {

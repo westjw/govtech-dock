@@ -26854,6 +26854,11 @@ FEDERAL_CASES = [
     ("Account Executive, Flood Defense and Government Partnerships", False),
     ("Senior Analyst, Threat Intelligence & Government Affairs", False),
     ("Account Executive, Campus Defense & Government", False),
+    # a listed vertical heads its clause after "&", "and" or ";" (blind review, 2026-12-24)
+    ("Account Executive, Aerospace & Defense and Government", True),
+    ("Regional Sales Manager - Aerospace and Defense & Government", True),
+    ("Account Executive; Defense & Government", True),
+    ("Account Executive, Public Safety and Revenue Intelligence & Government", False),
     # ...and the words that are NOT federal: a state's Department of Human Services, the
     # authorisations states buy on too, a secretary, a retailer's or a customs clearance
     ("Account Executive, Department of Human Services", False),
@@ -54331,6 +54336,12 @@ def _capture_listing_cases(today) -> list:
                          "scope_decisions.json": scope, "board.json": board}):
         rows = admin.q_rescrub([acme, other], board)
     held = {r["id"]: r.get("held_captures") for r in rows}
+    # the giants' job ids too, as the build reads them (review, 2026-12-24): a capture the
+    # build reads as a giant's by its id is no re-check, and the desk asks the same question
+    admin_src = (pathlib.Path(__file__).resolve().parent / "admin.py").read_text()
+    if 'giants=roles.giant_boards(companies, board.get("postings")' not in admin_src:
+        bad.append("the desk's rescrub list asks for the giants' boards without the job ids on "
+                   "their rows, so it lists captures the build already reads as a giant's")
     if held != {"gov": 1}:
         bad.append(f"the desk's rescrub queue lists {held}; the company of the one held capture a "
                    f"re-check would put back, counting that one")

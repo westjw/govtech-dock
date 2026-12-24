@@ -5945,7 +5945,9 @@ def q_rescrub(companies, board) -> list:
     for p in manual.held_captures({"postings": [x for x in man.get("postings") or []
                                                 if isinstance(x, dict)]},
                                   board, today, scope=read("scope_decisions.json", {}),
-                                  giants=roles.giant_boards(companies)):
+                                  # with the job ids on the giants' rows, as the build and
+                                  # manual's own default read them (review, 2026-12-24)
+                                  giants=roles.giant_boards(companies, board.get("postings") or [])):
         on = str(manual.last_checked(p) or "")
         n, oldest = held.get(p.get("company_id"), (0, on))
         held[p.get("company_id")] = (n + 1, min(oldest, on))
