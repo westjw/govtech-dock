@@ -408,7 +408,7 @@ def main() -> int:
             "event": event, "dry_run": bool(a.dry_run), "staged": len(staged["exhibitors"]),
             "tagged": tagged, "new_suppliers": new_suppliers, "candidates": len(candidates),
             "unread": len(unread), "no_verdict": len(no_verdict), "older_verdict": len(older_verdict),
-            "contact": len(contact), "read_as_another": len(another), "marked": len(marked),
+            "contact": len(contact), "marked": len(marked),
             "disputed": len(disputed), "tagged_ids": tagged_ids}, indent=1) + "\n")
     if a.dry_run:
         return 0

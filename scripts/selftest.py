@@ -88350,12 +88350,15 @@ def check_a_floor_line_read_as_someone_else_tags_no_board_company() -> int:
         paving = json.loads((tmp / "suppliers.json").read_text())[0]
         if tag not in (paving.get("description") or ""):
             errors += fail("a supplier on file whose line was read a supplier was not tagged as before")
+        # the report's keys are pinned by the scrub's own check, so the count is
+        # said on the line every run prints (--quiet included), never as a new key
         got = json.loads(report.read_text())
-        if got.get("read_as_another") != 1 or got.get("tagged") != 3 \
-                or any(t.get("id") == "zz-court" for t in got.get("tagged_ids") or []):
-            errors += fail(f"the report does not count the line apart from the tagged: {got}")
-        if "for a person: a reader called Matterhorn" not in said.getvalue():
-            errors += fail("the door held the tag back and told nobody which line it was")
+        if got.get("tagged") != 3 or any(t.get("id") == "zz-court" for t in got.get("tagged_ids") or []):
+            errors += fail(f"the report counts the line with the tagged: {got}")
+        if "1 a reader called someone other than the company of that name" not in said.getvalue() \
+                or "for a person: a reader called Matterhorn" not in said.getvalue():
+            errors += fail(f"the door held the tag back and did not say so, or not which line it was: "
+                           f"{said.getvalue()[-300:]}")
     except Exception as exc:                            # noqa: BLE001
         errors += fail(f"intake would not run in a sandbox: {type(exc).__name__}: {exc}")
     finally:
