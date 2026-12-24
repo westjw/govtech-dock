@@ -4091,22 +4091,30 @@ that was never the company's (a wrong website) never goes here.
 `check_news_shows_only_the_website_on_files_own_domain` holds the Code Four mutant, a
 subdomain, a look-alike host and the committed records.
 
-**Dates, headlines and the shelf (engines audit, 2026-12-24).** An article is dated from
-ITS OWN place: the JSON-LD node that is this page (its url or headline; never a
-hasPart/ItemList child; two own nodes that disagree name no date), a `<time>` only
-beside the `<h1>`, and the date PRINTED by the headline wins over any machine date.
-`news.shelf_door` then judges a company's items together: rule 7 refuses a machine date
-five or more items share unless a newsroom page prints that day (the template's date:
-722 stored items at 80 companies); rule 8 lets one headline stand once; card furniture
-(reading-time chips, sign-up calls, the Webflow placeholder) is refused as rule 5.
-THE FIRST DATE STICKS: `merge_items` never replaces a stored date, and no source is
-ranked above another (ranking JSON-LD over index text was wrong on its own example). So
-a wrong stored date is cured only by taking the item out: `scripts/news_door.py`
-(looks by default, `--write`; no network) holds the store to the door and forgets those
-newsrooms' sha in the index so the next sweep follows their articles (run 2026-12-24:
-1,334 of 22,423 items out). The article's own headline beats the card's and stays once
-stored (`headline_source: "article"`). A record carries `read_on`, the last day the
-newsroom ANSWERED, beside `checked_on`, the last day we asked; the page prints read_on.
+**Dates, headlines and the shelf (engines audit, 2026-12-24; repaired after its blind
+review the same day).** An article is dated from ITS OWN place: the JSON-LD node that
+names this page (the fetched address, its canonical link or og:url; else its headline;
+never a hasPart/ItemList child; two own nodes that disagree name no date), a `<time>`
+beside the `<h1>` or the only one the page has, and the date PRINTED beside the
+article's own `<h1>` (the short lines directly under it, a date chip in the three lines
+above it; never a notice bar, a neighbour's card, an "updated" date) wins over a machine
+date - unless the page's text also prints the machine day, which then stands and is
+recorded (`date_printed`). Rule 7 (`news.cluster_door`) refuses a machine date five or
+more of a company's items share and no page prints; it is asked ONCE, of an item being
+read for the first time (stored items count toward the five and are never refused by a
+sweep: asked of the whole store it deleted excused busy days). `news.shelf_door` judges
+headlines: one story at several addresses (same day or same slug) stands once, rule 8;
+one headline on different stories is a label and every copy is refused as furniture,
+rule 5, with reading-time chips and sign-up calls. THE FIRST DATE STICKS: `merge_items`
+never replaces a stored date, so a wrong stored date is cured only by taking the item
+out: `scripts/news_door.py` (looks by default, `--write`; no network) takes rules 5 and
+8 and forgets those newsrooms' sha so the next sweep follows their articles; the shared
+machine dates it only LISTS, and takes with `--dates` (`--not <id>` leaves a company) -
+read the list first, its first run took real days (CRIMEWATCH, Ease Health) and was
+reverted. The article's own headline beats the card's and stays once stored
+(`headline_source: "article"`). A record carries `read_on`, the last day the newsroom
+ANSWERED (a feed carried forward `failed` is not an answer), beside `checked_on`, the
+last day we asked; the page prints read_on.
 Checks: `check_an_article_is_dated_by_its_own_node_and_its_own_headline`,
 `check_a_machine_date_five_items_share_is_refused`, `check_a_stored_news_date_does_not_move`,
 `check_news_headline_is_the_articles_own_and_furniture_is_refused`,
