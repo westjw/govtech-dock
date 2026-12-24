@@ -19,6 +19,7 @@ a gap indistinguishable from never having looked.
         [--how H] [--evidence URL] [--quote Q] [--by B]
   python scripts/manual.py recheck --file rulings.json [--by B]
   python scripts/manual.py recheck --live [--company <id>] [--write] [--out report.json]
+  (a recheck that writes ends by redrawing the board: `--no-redraw` leaves that to you)
 
 A CAPTURE IS SHOWN ONLY WHILE A RECENT CHECK SAYS IT IS OPEN (owner, 2026-12-23:
 "Re-check each one and take down the closed ones"). Each posting carries the day
@@ -39,6 +40,7 @@ import json
 import pathlib
 import re
 import shlex
+import subprocess
 import sys
 import urllib.parse
 
@@ -555,7 +557,21 @@ def classify(p: dict, comp: dict | None, siblings: list, seen: dict) -> dict:
                      "(a list a script draws?)"}
 
 
-def cmd_recheck(a) -> int:
+# A RE-CHECK THAT WRITES ENDS WITH A REDRAW (2026-12-24). A capture taken down here
+# leaves data/manual.json and nothing else: the board is a drawn file, and until a crawl
+# or a redraw reads manual.json again the site lists the role as open. The owner's
+# 2026-12-23 re-check took 98 captures down (61 closed, 27 unreadable past 30 days, 10
+# another company's); the next morning all 98 were still on the live board, 11 of them
+# counted as quota-carrying roles, waiting on a nightly that had failed on 5 of its last
+# 11 runs. So the command that takes a capture down also draws the board without it.
+def redraw_board() -> int:
+    """`quick_rebuild.py --write` in its own process: no network, no model, about 20
+    seconds. Its own process because it imports the crawler, which imports this file."""
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / "quick_rebuild.py"),
+                           "--write"]).returncode
+
+
+def cmd_recheck(a, redraw=None) -> int:
     d = load()
     by = a.by or "owner"
     rulings = []
@@ -593,7 +609,22 @@ def cmd_recheck(a) -> int:
     save(d)
     for (res, what), n in sorted(did.items()):
         print(f"  {n} {res}: {what}")
-    return 1 if any(what == "no such posting" for _res, what in did) else 0
+    rc = 1 if any(what == "no such posting" for _res, what in did) else 0
+    # "recorded" changes nothing the board draws; a sighting moves a date it prints
+    if not any(what in ("kept", "taken down") for _res, what in did):
+        return rc
+    if getattr(a, "no_redraw", False):
+        print("  the board is NOT redrawn (--no-redraw): the site lists these captures as it did "
+              "until `python3 scripts/quick_rebuild.py --write` or the next crawl")
+        return rc
+    print("  redrawing the board from the files (quick_rebuild.py --write: no network) ...")
+    if (redraw or redraw_board)():
+        print("  data/manual.json is written and the board is NOT redrawn: the redraw failed (read "
+              "what it printed above). The site lists these captures as it did until "
+              "`python3 scripts/quick_rebuild.py --write` succeeds or the next crawl",
+              file=sys.stderr)
+        return 1
+    return rc
 
 
 def main() -> int:
@@ -610,6 +641,8 @@ def main() -> int:
     rc.add_argument("--how"); rc.add_argument("--evidence"); rc.add_argument("--quote")
     rc.add_argument("--by"); rc.add_argument("--file"); rc.add_argument("--live", action="store_true")
     rc.add_argument("--company"); rc.add_argument("--write", action="store_true")
+    rc.add_argument("--no-redraw", action="store_true",
+                    help="write data/manual.json only; you run quick_rebuild.py --write after")
     rc.add_argument("--out")
     a = p.parse_args()
     return {"worklist": cmd_worklist, "add": cmd_add, "none": cmd_none, "show": cmd_show,

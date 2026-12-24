@@ -54420,6 +54420,101 @@ def _calendar_moved(days: int):
         _d.date, _d.datetime = real_date, real_dt
 
 
+def check_a_recheck_that_writes_ends_by_redrawing_the_board() -> int:
+    """A hand capture taken down by `manual.py recheck` is off the BOARD when the command
+    ends, not at the next crawl.
+
+    The owner's 2026-12-23 re-check took 98 captures down in data/manual.json (61 closed,
+    27 unreadable past 30 days, 10 another company's). The board is a drawn file and
+    nothing drew it again: the next morning all 98 were still listed on the live site, 11
+    of them counted as quota-carrying roles, waiting on a nightly that had failed on 5 of
+    its last 11 runs. manual.cmd_recheck now ends with `quick_rebuild.py --write` (no
+    network, no model) whenever a check changed what the board draws, after manual.json is
+    on disk; a failed redraw fails the command and says the board is not redrawn;
+    `--no-redraw` says so too. This check never runs a real redraw."""
+    import argparse
+    import contextlib
+    import io
+    import manual
+    errors = 0
+    today = dt.date.today()
+    old = (today - dt.timedelta(days=manual.RECHECK_DAYS + 40)).isoformat()
+    new = (today - dt.timedelta(days=2)).isoformat()
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    real = manual.MANUAL
+    calls: list = []
+
+    def start():
+        (tmp / "manual.json").write_text(json.dumps({"checks": {}, "postings": [
+            {"id": "a::Gone", "company_id": "a", "title": "Gone", "first_seen": old},
+            {"id": "a::Here", "company_id": "a", "title": "Here", "first_seen": old},
+            {"id": "a::Fresh", "company_id": "a", "title": "Fresh", "first_seen": new}]}))
+        calls.clear()
+
+    def ids():
+        return sorted(p["id"] for p in json.loads((tmp / "manual.json").read_text())["postings"])
+
+    def redraw(rc=0):
+        def run():
+            calls.append(ids())             # what manual.json held when the board was drawn
+            return rc
+        return run
+
+    def recheck(runner, **kw):
+        a = argparse.Namespace(**dict(dict(
+            by="test", live=False, file=None, posting_id=None, result=None, how=None, evidence=None,
+            quote=None, company=None, write=False, out=None, no_redraw=False), **kw))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rc = manual.cmd_recheck(a, redraw=runner)
+        return rc, out.getvalue()
+    try:
+        manual.MANUAL = tmp / "manual.json"
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Gone", result="closed")
+        if rc != 0 or calls != [["a::Fresh", "a::Here"]]:
+            errors += fail(f"a capture taken down did not end with one redraw, run after manual.json was "
+                           f"written without it: rc {rc}, the redraw saw {calls}")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Here", result="open")
+        if rc != 0 or len(calls) != 1:
+            errors += fail(f"a capture seen open again (it was held off the board) did not redraw: {calls}")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Fresh", result="cannot-tell")
+        if rc != 0 or calls:
+            errors += fail(f"a cannot-tell that only records a check redrew the board ({calls}): about 20 "
+                           f"seconds for nothing the board draws")
+        start()
+        rc, _ = recheck(redraw(), posting_id="a::Nobody", result="closed")
+        if rc != 1 or calls:
+            errors += fail(f"a re-check of a capture that does not exist: rc {rc}, redraws {calls}")
+        start()
+        rulings = tmp / "rulings.json"
+        rulings.write_text(json.dumps([{"id": "a::Gone", "result": "closed"},
+                                       {"id": "a::Here", "result": "wrong-company"},
+                                       {"id": "a::Fresh", "result": "open"}]))
+        rc, _ = recheck(redraw(), file=str(rulings))
+        if rc != 0 or calls != [["a::Fresh"]]:
+            errors += fail(f"a file of three rulings did not end with ONE redraw after all three: {calls}")
+        start()
+        rc, said = recheck(redraw(1), posting_id="a::Gone", result="closed")
+        if rc != 1 or "NOT redrawn" not in said or ids() != ["a::Fresh", "a::Here"]:
+            errors += fail(f"a redraw that failed: rc {rc} (wanted 1), manual.json holds {ids()} (the take-down "
+                           f"stays written), and the command said {said[-160:]!r}")
+        start()
+        rc, said = recheck(redraw(), posting_id="a::Gone", result="closed", no_redraw=True)
+        if rc != 0 or calls or "NOT redrawn" not in said:
+            errors += fail(f"--no-redraw: rc {rc}, redraws {calls}, said {said[-160:]!r}")
+    finally:
+        manual.MANUAL = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    src = inspect.getsource(manual.redraw_board)
+    if "quick_rebuild.py" not in src or '"--write"' not in src:
+        errors += fail("manual.redraw_board no longer runs quick_rebuild.py --write")
+    if "(redraw or redraw_board)()" not in inspect.getsource(manual.cmd_recheck) \
+            or '"--no-redraw"' not in inspect.getsource(manual.main):
+        errors += fail("manual.py's recheck no longer redraws by default, or lost its --no-redraw switch")
+    return errors
 def check_capture_fixtures_hold_on_a_later_calendar() -> int:
     """THE CAPTURE CHECKS PASS ON A LATER CALENDAR TOO (review, 2026-12-23). The re-check
     hold (manual.RECHECK_DAYS) ages a capture by the build's `today`, and two checks whose
@@ -132806,6 +132901,7 @@ def main() -> int:
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_a_hand_capture_shows_only_while_a_recent_check_says_open()
+    errors += check_a_recheck_that_writes_ends_by_redrawing_the_board()
     errors += check_capture_fixtures_hold_on_a_later_calendar()
     errors += check_every_posting_is_filed_under_a_live_category()
     errors += check_the_sector_maps_follow_the_schema()

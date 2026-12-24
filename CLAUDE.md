@@ -4361,6 +4361,13 @@ careers index, and most of Aladtec's titles had left TCP Software's page. So:
 - **A capture off another company's board** (a parent's company-wide list:
   TCP Software's for Aladtec, Nedap's group vacancies for Nedap Identification
   Systems) stays only where its own page names the brand in the title or ad.
+- **A re-check that writes ends by redrawing the board (2026-12-24).** The
+  12-23 re-check took 98 captures down in manual.json and all 98 were still on
+  the live board the next morning: the board is a drawn file. `manual.py
+  recheck` now ends with `quick_rebuild.py --write` (`manual.redraw_board`,
+  about 20 seconds, no network) when a check took a capture down or saw one
+  open; a failed redraw fails the command; `--no-redraw` leaves it to you and
+  says so. `check_a_recheck_that_writes_ends_by_redrawing_the_board`.
 
 `check_a_hand_capture_shows_only_while_a_recent_check_says_open` pins all of it.
 
