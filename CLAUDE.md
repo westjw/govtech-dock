@@ -9822,6 +9822,8 @@ fires.
   error. The same pass re-asks boards a robots.txt 5xx kept out, after
   `robots.ask_again(host)` forgets that one answer (held an hour, so one 504
   on Comeet's robots.txt cost 7 boards a night); a Disallow or 4xx is final.
+  The host is read out of the refusal, so `read_board` keeps a robots.txt 5xx
+  whole (`kept`): cut to 60 characters, every host over 28 was skipped unsaid.
   One more request per board, counted in the run log. Not for hand captures,
   page-reader rows or stored roles (`listed_last_night`).
   `check_an_empty_answer_is_asked_again_before_it_is_a_zero`.

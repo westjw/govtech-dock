@@ -1757,8 +1757,9 @@ def listed_last_night(prev_board: dict) -> set:
             if p.get("source") == "ats" and not p.get("read_by")} - stored - {None}
 
 
-# a robots.txt 5xx as read_board keeps it (the first 60 characters of
-# robots.verdict's "robots.txt on <host> answered HTTP 504; kept out until ...")
+# a robots.txt 5xx as read_board keeps it: robots.verdict's whole sentence,
+# "robots.txt on <host> answered HTTP 504; kept out until it answers", never
+# a cut of it (read_board's kept(): the host is read out of this)
 _ROBOTS_5XX = re.compile(r"robots\.txt on (\S+) answered HTTP 5\d\d")
 
 
@@ -3790,6 +3791,23 @@ def main() -> int:
                 return ats.fetch_html_titles(ref)
             return ats.fetch(c["ats"])
 
+        # WHAT IS KEPT OF AN ERROR: its first `room` characters, except a
+        # robots.txt that answered 5xx, which is kept whole. second_asks reads
+        # the HOST out of that sentence to ask it once more at the end of the
+        # pass, and the sentence is 32 characters plus the host: cut to 60 it
+        # lost every host over 28 characters (20 behind "twice: "), so
+        # careers.<company>.com and <tenant>.wd5.myworkdayjobs.com were
+        # skipped with no log line (blind review, 2026-12-24; 35 of the 1,555
+        # boards on file are at a host that long). Tested on the sentence, not
+        # the exception's type: a reader that re-raises it in its own words
+        # still names the host. (Only `ats` and `time` are in reach here: a
+        # check runs this function on its own.)
+        def kept(exc, room):
+            said = str(exc)
+            if "robots.txt on " in said and " answered HTTP 5" in said:
+                return said[:300]
+            return said[:room]
+
         # ONE RETRY, AND ONLY FOR A TRANSPORT FAILURE. On 2026-08-26 this run
         # marked 64 boards unreadable against 18 the day before. 47 of the 64
         # were "network error" - a socket, not an answer - and Civica (89
@@ -3813,12 +3831,12 @@ def main() -> int:
             transient = ("network error" in str(exc) or "timed out" in str(exc).lower()
                          or isinstance(exc, ats.RateLimited))
             if not transient:
-                return c, [], str(exc)[:60], True, kind == "html"
+                return c, [], kept(exc, 60), True, kind == "html"
             time.sleep(1.5)
             try:
                 return c, once(), None, True, False
             except Exception as exc2:
-                return c, [], f"twice: {str(exc2)[:52]}", True, kind == "html"
+                return c, [], f"twice: {kept(exc2, 52)}", True, kind == "html"
 
     # Everything an org record reads that is not the company: shared-board
     # attribution (board_owners - a shared board is one board), claims, news,

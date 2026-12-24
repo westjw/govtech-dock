@@ -70218,10 +70218,16 @@ def check_a_transport_failure_gets_a_second_chance() -> int:
     and must not fire on everything.
     """
     src = (ROOT / "scripts" / "build_board.py").read_text()
-    i = src.find("def read_board(")
-    if i < 0:
+    # THE FUNCTION'S OWN SOURCE, whatever its length. This read 2,600 characters
+    # from "def read_board(", and a comment added above the retry (2026-12-24)
+    # pushed the retry past that mark: the check then failed on code that was
+    # whole, and would have passed on a neighbour's "transient" had one followed.
+    import ast as _ast
+    node = next((n for n in _ast.walk(_ast.parse(src))
+                 if isinstance(n, _ast.FunctionDef) and n.name == "read_board"), None)
+    if node is None:
         return fail("build_board.py: read_board is gone")
-    raw = src[i:i + 2600]
+    raw = _ast.get_source_segment(src, node)
     # Comments are stripped first. The comment explaining the retry contains
     # the words "retry" and "network error", so deleting the CODE left this
     # check reading its own explanation and passing. Second time today that
@@ -70266,7 +70272,14 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
     published only if the second answer is empty too, an error on the second ask stays
     an error, and a robots.txt 5xx is forgotten once (robots.ask_again) while the file
     as read (a Disallow, a 4xx) never is. Driven here with a fake reader: no board is
-    asked."""
+    asked.
+
+    THE HOST IS READ OUT OF THE REFUSAL, SO THE REFUSAL IS KEPT WHOLE (blind review,
+    2026-12-24). read_board cut every error to 60 characters (52 behind "twice: ") and
+    the sentence is 32 plus the host, so a host over 28 characters (35 of the 1,555
+    boards on file) was never asked again and no line said so; the first fixture's host
+    was 18. read_board itself is run here on a 40-character host, plain and behind
+    "twice: "."""
     import build_board as bb
     errors = 0
 
@@ -70348,6 +70361,59 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
             errors += fail(f"the run summary does not say {needle!r} about the second asks: {said!r}")
     if bb.second_ask_lines(bb.second_asks([first["fine"]], had, {}, ask, forget=forgot.append)):
         errors += fail("the run summary speaks of second asks on a night with none")
+
+    # ---- the refusal as read_board itself keeps it, for a host of forty characters ----
+    import ast as _ast
+    node = next((n for n in _ast.walk(_ast.parse((ROOT / "scripts" / "build_board.py").read_text()))
+                 if isinstance(n, _ast.FunctionDef) and n.name == "read_board"), None)
+    if node is None:
+        return errors + fail("build_board.py has no read_board to run")
+    long_host = "careers.a-company-with-a-long-name.invalid"
+    if len(long_host) < 40:
+        return errors + fail("the fixture is wrong: its host must be at least 40 characters")
+    said_5xx = f"robots.txt on {long_host} answered HTTP 504; kept out until it answers"
+    script: dict = {}          # company id -> the answers its reads get, in order
+
+    def fetch(spec):
+        answer = script[spec["ref"]].pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer
+    stand_in = type("Ats", (), {"fetch": staticmethod(fetch), "fetch_html_titles": staticmethod(fetch),
+                                "RateLimited": ats.RateLimited})
+    space = {"ats": stand_in, "time": type("NoWait", (), {"sleep": staticmethod(lambda s_: None)})}
+    exec(compile(_ast.Module(body=[node], type_ignores=[]), "build_board.py", "exec"), space)
+    read_board = space["read_board"]
+    script.update({
+        # a 5xx on the first ask; the board reads on the second
+        "long-plain": [ats.RobotsRefused(said_5xx, "server"), [{"title": "Account Executive"}]],
+        # the network first, then the 5xx: kept behind "twice: "; still 5xx on the second ask
+        "long-twice": [ats.AtsError("network error: connection reset"), ats.RobotsRefused(said_5xx, "server"),
+                       ats.RobotsRefused(said_5xx, "server")],
+        # a Disallow and a 404 on hosts as long: answers, kept short, never asked again
+        "long-refused": [ats.RobotsRefused(f"robots.txt asks crawlers not to read {long_host} at all, ever")],
+        "long-gone": [ats.AtsError(f"HTTP 404 for https://{long_host}/api/v1/postings/long-gone?all=1")],
+    })
+    night = [read_board(co(cid, "comeet")) for cid in ("long-plain", "long-twice", "long-refused", "long-gone")]
+    errs = {r[0]["id"]: r[2] for r in night}
+    if errs["long-plain"] != said_5xx or errs["long-twice"] != "twice: " + said_5xx:
+        errors += fail(f"read_board cuts a robots.txt 5xx short ({errs['long-plain']!r}, "
+                       f"{errs['long-twice']!r}): the host second_asks reads out of it is gone past 28 "
+                       f"characters, and that host's boards are never asked again")
+    if len(errs["long-refused"]) > 60 or len(errs["long-gone"]) > 60:
+        errors += fail(f"read_board keeps more than 60 characters of an error that is not a robots.txt "
+                       f"5xx: {errs['long-refused']!r}, {errs['long-gone']!r}")
+    forgot_long: list = []
+    got_long = bb.second_asks(night, set(), {}, read_board, forget=forgot_long.append)
+    after_long = {r[0]["id"]: r for r in night}
+    if forgot_long != [long_host] or got_long["walled"] != 2 or got_long["walled_read"] != ["LONG-PLAIN"] \
+            or not after_long["long-plain"][1] or after_long["long-plain"][2] \
+            or after_long["long-twice"][2] != said_5xx or script["long-plain"] or script["long-twice"]:
+        errors += fail(f"boards kept out by a 5xx on a {len(long_host)}-character host's robots.txt were not "
+                       f"asked once more (forgot {forgot_long}, {got_long}): www.comeet.co (13 characters) "
+                       f"was, a careers.<company>.com or <tenant>.wd5.myworkdayjobs.com host was skipped")
+    if long_host not in "\n".join(bb.second_ask_lines(got_long)):
+        errors += fail("the run summary does not name the long host whose robots.txt answered 5xx")
 
     # the crawl does it, at the end of its fetch pass and through read_board
     src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
