@@ -39017,16 +39017,21 @@ def check_news_labels_make_no_false_claims() -> int:
         if got != want:
             errors += fail(f"news.kind({headline!r}, {names}) = {got!r}, expected {want!r}")
     # AND THE BUILD RE-READS A STORED LABEL rather than trusting it
+    # (a website and an item on it: the board shows news only from the
+    # company's own site, check_news_shows_only_the_website_on_files_own_domain)
     rec = {"state": "items", "items": [{"headline": "5 Signs Your Fleet Needs an Upgrade",
                                         "date": "2026-09-01", "kind": "contract",
-                                        "kind_rule": "Signs"}]}
-    items, _, _ = bb.news_for_board({"id": "acme"}, {"acme": rec})
+                                        "kind_rule": "Signs",
+                                        "url": "https://acme.example/blog/5-signs"}]}
+    items, _, _ = bb.news_for_board({"id": "acme", "website": "https://acme.example"}, {"acme": rec})
     if not items or items[0].get("kind") != "press":
         errors += fail(f"news_for_board kept a stored label the rules no longer give: {items}")
     # and it tells the rules whose page this is
     rec = {"state": "items", "items": [{"headline": "Providence picks Passport to replace its "
-                                        "legacy enforcement systems", "date": "2026-09-01"}]}
-    items, _, _ = bb.news_for_board({"id": "passport", "name": "Passport"}, {"passport": rec})
+                                        "legacy enforcement systems", "date": "2026-09-01",
+                                        "url": "https://www.passport.example/news/providence"}]}
+    items, _, _ = bb.news_for_board({"id": "passport", "name": "Passport",
+                                     "website": "https://www.passport.example"}, {"passport": rec})
     if not items or items[0].get("kind") != "contract":
         errors += fail(f"news_for_board does not pass the company's name to the rules: {items}")
     return errors
