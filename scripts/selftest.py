@@ -5884,6 +5884,79 @@ def check_add_company_journals_and_reports_already_tracked() -> int:
     return errors
 
 
+def check_the_list_merge_tool_writes_through_the_journal() -> int:
+    """merge_companies.py --write lands in the journal and the committed format, or not at all.
+
+    The oldest hand tool in the repo (last changed 2026-08-18, in no
+    workflow) replaced companies.json with its own json.dumps: no journal
+    entry and nothing for admin_undo to restore, which is how a merged-away
+    record once came back an hour after it was folded. It now writes through
+    admin.save_companies like every other door. Driven here in a sandbox: a
+    write names who made it, is refused past the journal's 25-record limit
+    without --force, refuses a new company with no website, and leaves the
+    file as the repo commits it.
+    """
+    import contextlib
+    import io
+    import merge_companies as MC
+    errors = 0
+
+    def co(cid, **kw):
+        return {"id": cid, "name": cid.title(), "sector": "Public Safety", "category": "Police",
+                "description": "x", "govtech": True, "vendor_type": "GovTech Product",
+                "website": f"https://{cid}.example", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "note": "not yet checked", "roles": [], "checked": None}, **kw}
+    old = [co("zz-one"), co("zz-two", ats={"type": "greenhouse", "ref": "zztwo"})]
+    committed = json.dumps(old, indent=2) + "\n"
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+
+    def run(incoming, *flags):
+        with _sandbox_admin({"companies.json": old, "schema.json": schema}) as tmp:
+            (tmp / "companies.json").write_text(committed)
+            (tmp / "incoming.json").write_text(json.dumps(incoming))
+            keep_argv, out = sys.argv, io.StringIO()
+            sys.argv = ["merge_companies.py", str(tmp / "incoming.json"), *flags]
+            try:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rc = MC.main()
+            except SystemExit as exc:
+                rc = exc.code
+            finally:
+                sys.argv = keep_argv
+            log = tmp / "admin_journal.jsonl"
+            entries = [json.loads(x) for x in log.read_text().splitlines() if x.strip()] if log.exists() else []
+            return rc, (tmp / "companies.json").read_text(), entries, out.getvalue()
+    plus_one = old + [co("zz-three")]
+    rc, text, entries, said = run(plus_one, "--write", "--by", "agent:selftest")
+    rows = json.loads(text)
+    if rc != 0 or [c["id"] for c in rows] != ["zz-one", "zz-two", "zz-three"]:
+        errors += fail(f"merge_companies --write did not land a clean list (rc {rc}): {said[-200:]}")
+    if len(entries) != 1 or entries[0].get("action") != "merge-list" or entries[0].get("by") != "agent:selftest":
+        errors += fail(f"merge_companies --write left {[(e.get('action'), e.get('by')) for e in entries]} in the "
+                       f"journal: one merge-list entry under --by, or admin_undo cannot see the write")
+    if text != json.dumps(rows, indent=2) + "\n":
+        errors += fail("merge_companies --write left companies.json out of the committed format (indent 2, "
+                       "trailing newline): the next data commit conflicts on every record")
+    for what, incoming, flags, want in (
+            ("with no --by", plus_one, ("--write",), "--by is required"),
+            ("a new company with no website", old + [co("zz-three", website=None)],
+             ("--write", "--by", "agent:selftest"), "needs a website"),
+            ("26 new companies and no --force", old + [co(f"zz-n{i}") for i in range(26)],
+             ("--write", "--by", "agent:selftest"), "REFUSED"),
+            ("a dry run", plus_one, (), "dry run")):
+        rc, text, entries, said = run(incoming, *flags)
+        if want not in said or text != committed or entries or (rc == 0) != (want == "dry run"):
+            errors += fail(f"merge_companies {what}: rc {rc}, journal {len(entries)}, file "
+                           f"{'changed' if text != committed else 'unchanged'}; wanted {want!r} and nothing "
+                           f"written: {said[-160:]}")
+    rc, text, entries, said = run(old + [co(f"zz-n{i}") for i in range(26)], "--write", "--by", "owner", "--force")
+    if rc != 0 or len(json.loads(text)) != 28 or len(entries) != 1:
+        errors += fail(f"merge_companies --force after the printed counts did not land 26 new companies "
+                       f"(rc {rc}): {said[-160:]}")
+    return errors
+
+
+
 def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     """Before anything is proposed, the company's own site is read and asked
     whether it sells to US state and local government or schools - and only
@@ -133211,6 +133284,7 @@ def main() -> int:
     errors += check_ask_proposes_and_never_writes()
     errors += check_warm_leads_can_be_accepted()
     errors += check_add_company_journals_and_reports_already_tracked()
+    errors += check_the_list_merge_tool_writes_through_the_journal()
     errors += check_the_add_company_review_decides_on_the_sites_own_words()
     errors += check_what_people_type_stays_out_of_the_public_repo()
     errors += check_login_endpoint_names_a_handle_never_an_address()

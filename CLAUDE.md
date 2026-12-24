@@ -1217,7 +1217,10 @@ code, which is the pattern that file exists to break.
   resurrection. (`conference_intake` and `wire_embedded` were moved onto
   `read_companies()`/`save_companies()` on 2026-09-02: intake tags hundreds
   of descriptions in one run, which is exactly the write the journal guard
-  flags when it is not journalled.) `selftest::check_merged_names_stay_merged` is the
+  flags when it is not journalled; `add_company`, `promote_candidates` and,
+  on 2026-12-24, the old hand tool `merge_companies` followed:
+  `check_the_list_merge_tool_writes_through_the_journal`.)
+  `selftest::check_merged_names_stay_merged` is the
   backstop, keyed on the ids a merge actually deleted rather than on
   `also_known_as` — the alias version flagged EagleView and Concourse, which
   are two live records legitimately carrying each other's name while somebody

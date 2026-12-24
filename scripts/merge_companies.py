@@ -11,7 +11,19 @@ Precedence, in order:
   2. the incoming entry for everything else, since it is the researched source
   3. our hiring state, which the incoming list does not carry
 
-  python scripts/merge_companies.py <incoming.json> [--write]
+  python scripts/merge_companies.py <incoming.json> [--write --by agent:<label>]
+
+A HAND TOOL FROM THE FIRST WEEKS (last changed 2026-08-18), in no workflow.
+It REPLACES every record with the incoming list's own fields, so what the
+board has learned since (write-ups, competitors, scope rulings) survives only
+where the incoming list carries it. Until 2026-12-24 --write also wrote
+companies.json itself: no journal entry, nothing for admin_undo to restore,
+which is how a merged-away record once came back an hour after it was folded.
+It now writes through admin.save_companies like every other door: journalled
+under --by, refused past 25 changed records unless --force (the counts are
+printed first), refused for a new company with no website, and the file
+stays in the committed format. Two records that are one company are merged
+at the desk, never here.
 """
 from __future__ import annotations
 
@@ -34,7 +46,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("incoming")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--by", default="", help='who is writing: "owner" or "agent:<label>"')
+    ap.add_argument("--force", action="store_true",
+                    help="past 25 changed records, after reading the counts printed above")
     a = ap.parse_args()
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin
 
     incoming = json.loads(pathlib.Path(a.incoming).read_text())
     # Suppliers, equipment vendors and associations sell INTO government but are
@@ -42,7 +59,9 @@ def main() -> int:
     # software job board monitors, so they live in their own file and only the
     # govtech set drives the board.
     incoming = [c for c in incoming if c.get("govtech")]
-    current = json.loads((DATA / "companies.json").read_text())
+    on_file = admin.DATA / "companies.json"
+    like = on_file.read_text()
+    current = admin.read_companies()      # the before-image the journal needs
     by_name = {c["name"].lower(): c for c in current}
 
     merged, kept_ats, kept_hiring, new_count = [], 0, 0, 0
@@ -104,8 +123,28 @@ def main() -> int:
         print("\nrefusing to write while tracked companies would be dropped.",
               file=sys.stderr)
         return 1
-    (DATA / "companies.json").write_text(json.dumps(merged, indent=2) + "\n")
-    print(f"\nwrote data/companies.json ({len(merged)} companies)")
+    if not a.by.startswith(("owner", "agent:")):
+        print('\n--by is required to write: "owner", or "agent:<label>". The journal '
+              "is what admin_undo reads.", file=sys.stderr)
+        return 1
+    problem = admin.validate(merged, before=current)
+    if problem:
+        print(f"\nREFUSED: {problem}", file=sys.stderr)
+        return 1
+    bad = admin.save_companies(
+        merged, "merge-list",
+        why=f"merged an incoming list of {len(incoming)}: {new_count} new, "
+            f"{kept_ats} board(s) and {kept_hiring} hiring state(s) of ours kept",
+        by=a.by, force=a.force)
+    if bad:
+        print(f"\nREFUSED: {bad}", file=sys.stderr)
+        return 1
+    import add_company
+    odd = add_company.keep_file_format(on_file, like)
+    if odd:
+        print(f"\n{odd}", file=sys.stderr)
+        return 1
+    print(f"\nwrote data/companies.json ({len(merged)} companies), journalled as merge-list")
     return 0
 
 
