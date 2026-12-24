@@ -39064,7 +39064,11 @@ def check_a_role_page_shows_its_ad_as_text() -> int:
       - marked, its company's file not back yet: "One moment", and that is the
         ONLY request made - an unmarked posting never asks;
       - marked, and the file does not list it: "could not be loaded", never
-        "we have not been able to read this ad".
+        "we have not been able to read this ad";
+      - marked, and its company's file ANSWERS while the page is open: the
+        section then holds the ad (fillJd's own step, run with a held fetch);
+      - a second role opened before the first one's file answers: the late
+        answer is not drawn into the second role's page.
     """
     import html.parser as _hp
     if not shutil.which("node"):
@@ -39135,6 +39139,24 @@ def check_a_role_page_shows_its_ad_as_text() -> int:
             or "not been able to read" in not_listed:
         errors += fail("a marked posting its company's file does not list reads as 'we never read this ad'; "
                        "that is our failure to load it, and the page must say so")
+    # AFTER THE REQUEST ANSWERS (review, 2026-12-24: the harness's fetch never
+    # resolved, so fillJd's own step ran in no check - a slow answer for one
+    # role could be drawn into another's page, or every first visit could stay
+    # on "One moment." for good, and nothing failed).
+    before, filled = v.get("fillBefore") or "", v.get("fillAfter") or ""
+    if "One moment." not in before or "One moment." in filled \
+            or filled.count("The filled role sells to counties.") != 20 \
+            or 'data-role="fill-co::Fill::7"' not in filled or "Read 2026-12-24 from jobs.example.invalid." not in filled \
+            or v.get("heldOpen") != ["data/jd/fill-co.json", "data/jd/next-co.json", "data/jd/slow-co.json"]:
+        errors += fail("a marked role's page does not show its ad once its company's file answers: it says "
+                       "'One moment.' until then, and after it the section holds the ad, when it was read and "
+                       "from where (one request a company)")
+    late, own = v.get("lateAnswer") or "", v.get("ownAnswer") or ""
+    if "audits payroll" in late or "One moment." not in late or 'data-role="next-co::Next::9"' not in late:
+        errors += fail("a role opened before another role's ad came back shows THAT role's ad when it arrives: "
+                       "one job's description under another's title")
+    if own.count("The next role renews cities.") != 20 or "audits payroll" in own or "One moment." in own:
+        errors += fail("a role whose own ad answers after a late answer for another role does not show its own")
     a = v.get("answers") or {}
     if a.get("ok") != {"ads": {}} or a.get("missing") is not None or a.get("failed") is not None \
             or {a.get("ok_url"), a.get("missing_url"), a.get("failed_url")} != {"data/jd/a%26b%2Fc.json"}:
