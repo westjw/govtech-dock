@@ -70206,6 +70206,73 @@ def check_workday_is_read_from_the_owners_mac() -> int:
     return errors
 
 
+def check_the_workday_log_names_what_workday_answered() -> int:
+    """When the Mac's Workday read is refused, its log says what each board answered,
+    and the watchdog's issue no longer says to wake a Mac that is awake.
+
+    Six runs of the Mac's job from 2026-12-20 23:56 to 12-23 07:37 read 10 to 20 of 61
+    boards. Every other board kept its last rows with no error text, so each run logged
+    errors 0 and "most boards were not read tonight (offline? Workday refusing or
+    down?)". The answer was a 429 on every kept board, begun the night request signing
+    reached the Mac (its job runs main's newest ats.py). The watchdog had opened its
+    issue on 12-21, a day and a half before the board lost Workday, and it said "Wake
+    the Mac": the wrong remedy, with a log that named no cause.
+
+    workday_snapshot.build hands back what each kept board answered (for the log only:
+    the snapshot and the counts are as they were), the log prints it per board and by
+    kind, and watchdog.workday_snapshot_faults names both causes and the log."""
+    import workday_snapshot as ws
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    stale, fresh = "2026-11-15T07:00:00+00:00", "2026-11-17T07:00:00+00:00"
+    refs = {f"t{i}|wd1|S": [f"t{i}", "wd1", "S"] for i in range(5)}
+    old = {"boards": {k: {"read_at": stale, "rows": [{"title": "Account Executive"}]} for k in refs}}
+
+    def refused(block):
+        t = block["ref"][0]
+        if t == "t4":
+            raise ats.AtsError("HTTP 404 for https://t4.wd1.invalid/wday/cxs/t4/S/jobs")
+        if t == "t3":
+            raise ats.AtsError("network error: HTTPSConnectionPool(host='t3.wd1.invalid', port=443)")
+        raise ats.RateLimited(f"https://{t}.wd1.invalid/wday/cxs/{t}/S/jobs", None)
+    kept: dict = {}
+    snap, counts = ws.build(refs, old, fresh, fetch=refused, kept=kept)
+    plain, plain_counts = ws.build(refs, old, fresh, fetch=refused)
+    if snap != plain or counts != plain_counts or counts != {"read": 0, "kept": 4, "error": 1, "postings": 0}:
+        errors += fail(f"asking build for the kept boards' answers changed the snapshot or the counts: {counts}")
+    if any("429" in json.dumps(b) or "answered" in b for b in snap["boards"].values() if not b.get("error")):
+        errors += fail("a kept board's answer was written into the snapshot: the crawl reads that file")
+    if sorted(kept) != [f"t{i}|wd1|S" for i in range(4)] or "429" not in kept["t0|wd1|S"] \
+            or "network error" not in kept["t3|wd1|S"]:
+        errors += fail(f"build does not hand back what each kept board answered tonight: {kept}")
+    lines = ws.kept_lines(kept, snap)
+    if len(lines) != 4 or "t0|wd1|S" not in lines[0] or "429" not in lines[0] or stale[:16] not in lines[0]:
+        errors += fail(f"the log's line for a kept board does not name the board, the date of the rows it "
+                       f"keeps and what Workday answered: {lines[:1]}")
+    why = ws.why_not_read(kept, snap)
+    if not why.startswith("3 x HTTP 429 rate limited") or "1 x network error" not in why \
+            or "1 x HTTP 404" not in why or "invalid" in why:
+        errors += fail(f"the log's summary of a refused night is {why!r}: each kind of answer with its "
+                       f"count, most common first, and no board's address")
+    src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(ws.run).splitlines())
+    if "build(refs, old, now, kept=kept)" not in src or "kept_lines(kept, snap)" not in src \
+            or "why_not_read(kept, snap)" not in src or "offline?" in src:
+        errors += fail("workday_snapshot.run no longer prints what each kept board answered and the "
+                       "summary by kind (it guessed 'offline? Workday refusing or down?' for three days)")
+
+    # the watchdog's fault: both causes and the log, never one remedy
+    now = dt.datetime(2026, 11, 17, 14, 0, tzinfo=dt.timezone.utc)
+    late = watchdog.workday_snapshot_faults(
+        {"generated": stale, "boards": {str(i): {"read_at": stale, "rows": []} for i in range(4)}}, now=now)
+    text = " ".join(late[0][:2]) if late else ""
+    if not late or not late[0][2]:
+        errors += fail(f"a snapshot two days old raised no hard fault: {late}")
+    elif "Wake the Mac" in text or "did not run" not in text or "refused" not in text \
+            or "sledjobs-workday.log" not in text:
+        errors += fail(f"the Workday fault names one remedy, or not both causes and the log. On 2026-12-21 "
+                       f"it said 'Wake the Mac' while the Mac's job was running and being refused: {text!r}")
+    return errors
 def check_workday_is_paced_as_one_service_and_a_429_is_asked_again() -> int:
     """Workday's tenants share one gate, and "slow down" is not "no jobs".
 
@@ -132382,6 +132449,7 @@ def main() -> int:
     errors += check_an_empty_answer_is_asked_again_before_it_is_a_zero()
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()
+    errors += check_the_workday_log_names_what_workday_answered()
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
     errors += check_rating_scale()

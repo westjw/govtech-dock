@@ -12086,6 +12086,15 @@ crawl code changed between the last good run (11-15) and the first failure.
   (404, robots) is recorded; and when most boards were not read fresh tonight
   in any way, nothing is written, so the file's age stays honest. Known
   property: a kept board's rows (under 48h) reach the crawl like a fresh read.
+- The Mac's log names what Workday answered (2026-12-24): each kept board's
+  answer tonight (`workday_snapshot.kept_lines`, for the log only, never in
+  the snapshot) and, on a night nothing is written, the answers by kind
+  (`why_not_read`: "47 x HTTP 429 rate limited"). Six refused runs from 12-20
+  to 12-23 logged errors 0 and "offline? Workday refusing or down?", and the
+  watchdog's issue said "Wake the Mac" a day and a half before the board lost
+  Workday; its fault now names both causes (the job did not run, or ran and
+  was refused) and the log that tells them apart.
+  `check_the_workday_log_names_what_workday_answered`.
 - The watchdog judges every board's own `read_at`, never `generated`, and
   faults when the median board is 20h old (`watchdog.workday_snapshot_faults`):
   it runs once a day at 15:00 UTC and the crawl after it can read Workday ~23h

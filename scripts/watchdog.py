@@ -646,6 +646,14 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
     at 48 (ats.WORKDAY_SNAPSHOT_MAX_AGE). A healthy snapshot is under ~11
     hours old here, so 20 means two Mac runs missed and still fires a day
     before the board loses Workday. 36 fired after the loss.
+
+    IT NAMES NO SINGLE REMEDY (2026-12-24). It said "Wake the Mac", and on
+    2026-12-21 it opened its issue a day and a half before the board lost
+    Workday with exactly that advice - while the Mac was awake and its job
+    had run six times, each refused with a 429 (request signing had reached
+    the Mac the night it was pushed). A refused run writes nothing, so from
+    here an asleep Mac and a refused one look the same; the Mac's log tells
+    them apart (workday_snapshot.kept_lines), and the fault says so.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     snap = load(DATA / "workday_snapshot.json") if snap is None else snap
@@ -666,8 +674,15 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
         return [(f"the Mac has not read Workday in {median:.0f} hours",
                  f"half of the {len(boards)} Workday boards in data/workday_snapshot.json "
                  f"were last read {median:.0f}+ hours ago. At 48 hours the crawl asks "
-                 f"Workday live, Workday refuses GitHub, and about a quarter of the board "
-                 f"goes with it. Wake the Mac, or read ~/Library/Logs/sledjobs-workday.log", True)]
+                 f"Workday live, Workday refuses GitHub, and every Workday company's roles "
+                 f"go with it. Two causes look the same from here, because a run that reads "
+                 f"under half the boards writes nothing: the Mac's job did not run (asleep, "
+                 f"away, its launch agent unloaded), or it ran and Workday refused it. "
+                 f"~/Library/Logs/sledjobs-workday.log says which: a run that was refused "
+                 f"names what each board answered (a 429, a challenge page). If the job has "
+                 f"been running, the Mac being awake is not the fix; read what Workday "
+                 f"answered and what changed on main the night it began (the job runs "
+                 f"main's newest ats.py)", True)]
     stuck = sum(1 for h in ages if h > WORKDAY_BOARD_STUCK_HOURS)
     if stuck:
         return [(f"{stuck} Workday board(s) have not read on the Mac in {WORKDAY_BOARD_STUCK_HOURS}+ hours",
