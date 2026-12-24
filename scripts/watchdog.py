@@ -561,11 +561,24 @@ VENDOR_MIN_BOARDS = 3
 # rolling issue open with a comment every day, and a watchdog that is always red is one
 # nobody reads. After seven nights it is still said every night, as a note.
 VENDOR_HARD_NIGHTS = 7
+# A NIGHT THE CRAWL COULD ONLY PUT A FLOOR ON IS SAID AS "SINCE AT LEAST", AND AS A NOTE
+# (blind review, 2026-12-24). The first crawl to keep unreadable_since dates a board that
+# was already failing from the board before it (organizations[].unreadable_since_at_least,
+# build_board.since_at_least). Replayed on the 12-23 board, that made four hard faults on
+# the first night, each "have not read since 2026-12-23": iCIMS (12 of 12, dark since
+# 12-18), Jibe (7 of 7, 12-18), Gusto (7 of 7, 12-16 or before) and Workday (51 of 61).
+# The date was a week late, the seven nights a fault lasts would have been counted from
+# it, and all four were already known (the first three are rows in the open-problems
+# register, Workday is workday_snapshot_faults' own fault). How long such an outage has
+# run cannot be counted, so it is never a fault here: it is said every night as a note,
+# worded "since at least". An outage that starts after the field exists is dated exactly
+# and is a fault for its first week, as above.
 
 
 def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
     """Every board type whose boards have mostly failed to read two crawls running:
-    the type, how many of how many, and the first night 80% of them were dark."""
+    the type, how many of how many, and the first night 80% of them were dark ("since
+    at least" that night, and a note, where the crawl could only put a floor on it)."""
     board = board or {}
     gen = str(board.get("generated") or "")[:10]
     try:
@@ -594,6 +607,9 @@ def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
         if len(dark) < need or len(dark) < len(orgs) * VENDOR_DARK_SHARE:
             continue
         first = dark[need - 1][0]                # the night the 80% was reached
+        # ...or only the latest night it can have been: a board among those 80% was
+        # already failing on the first board that kept the night
+        floor = any(o.get("unreadable_since_at_least") for _, o in dark[:need])
         try:
             nights = (night - dt.date.fromisoformat(first)).days + 1
         except ValueError:
@@ -604,7 +620,16 @@ def vendor_outage_faults(board: dict | None) -> list[tuple[str, str, bool]]:
             why[w] = why.get(w, 0) + 1
         said = max(why, key=why.get)
         names = ", ".join(str(o.get("name") or o.get("id")) for _, o in dark[:4])
-        hard = nights <= VENDOR_HARD_NIGHTS
+        hard = nights <= VENDOR_HARD_NIGHTS and not floor
+        if floor:
+            out.append((
+                f"{len(dark)} of {len(orgs)} {kind} boards have not read since at least {first}",
+                f"they were already failing on the first board that kept the night, so when it "
+                f"began is not on the board ({names}{', ...' if len(dark) > 4 else ''}; most say: "
+                f"{said}). Their roles are off the board until it reads. Said as a note, not a "
+                f"fault: how long it has run cannot be counted from here. See the open-problems "
+                f"register for the vendor, and file it there if it has no row", False))
+            continue
         out.append((
             f"{len(dark)} of {len(orgs)} {kind} boards have not read since {first}",
             f"{nights} nights through {gen} ({names}{', ...' if len(dark) > 4 else ''}; "

@@ -9812,6 +9812,13 @@ fires.
   earlier read: on 12-23 it showed 7 Comeet boards as normal that the board
   marked unreadable): 80% of a type of 3+ boards dark on two crawls running
   is a fault naming the type, the count and the night; after 7 nights a note.
+  A BOARD ALREADY FAILING ON THE FIRST BOARD THAT KEPT THE NIGHT IS DATED
+  "SINCE AT LEAST" (`build_board.since_at_least`, key
+  `unreadable_since_at_least`, carried with the date): the crawl can only
+  date it from the board before, a week late for iCIMS and Jibe on 12-23.
+  The page and the watchdog word it so, and there it is a note, never a
+  fault counted from a late night. watchdog.yml's close step does not say
+  "Recovered" while the output still says "boards have not read since".
   The role page's chip says the night (`unreadSince`).
   `check_watchdog_sees_a_vendor_gone_dark`.
 - **An empty answer is asked again before it is a zero (2026-12-24).** A board

@@ -3058,10 +3058,14 @@ function openCount(o){
    is what a one-night blip gets, and every iCIMS and Jibe board had failed for
    six nights from 2026-12-18 under those words: Granicus and Ellucian read as
    companies to look at again tomorrow. The crawl keeps the first failing night
-   in a row; it is said only where that is before the board's own night. */
+   in a row; it is said only where that is before the board's own night.
+   "AT LEAST" where the crawl could only put a floor on it
+   (unreadable_since_at_least): a board already failing on the first board that
+   kept the night is dated that board's night, and on 2026-12-23 that was a
+   week after iCIMS and Jibe went dark. Every caller says "since " before it. */
 function unreadSince(o){
   const s=String((o&&o.unreadable_since)||"").slice(0,10), g=String((D&&D.generated)||"").slice(0,10);
-  return s&&g&&s<g?longDate(s):"";
+  return s&&g&&s<g?(o.unreadable_since_at_least?"at least ":"")+longDate(s):"";
 }
 function noBoardNote(o){
   if(!o)return null;

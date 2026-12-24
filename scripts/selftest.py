@@ -66360,7 +66360,16 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     cleared by a read that works, beside read_failed too). watchdog.vendor_outage_faults
     counts the board's own marks by board type: 80% of a type's boards dark on two
     crawls running is a fault naming the type, the count and the first night; one night,
-    a minority, or a type of one or two boards is not; after a week it is a note."""
+    a minority, or a type of one or two boards is not; after a week it is a note.
+
+    A NIGHT THE CRAWL COULD ONLY PUT A FLOOR ON (blind review, 2026-12-24). The first
+    crawl to keep the field dates a board already failing from the board before it.
+    Replayed on the 12-23 board that was four hard faults "since 2026-12-23" (iCIMS and
+    Jibe dark since 12-18, Gusto since 12-16 or before, Workday), a week late on the
+    public board too, and on the eighth night the issue would have closed as
+    "Recovered" with the vendors still dark. build_board.since_at_least marks such a
+    date; it is worded "since at least" by the page and the watchdog, where it is a
+    note; and the workflow never says "Recovered" over a vendor still unread."""
     import build_board as bb
     sys.path.insert(0, str(ROOT / "scripts"))
     import watchdog
@@ -66385,6 +66394,26 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
         got = bb.unreadable_since(failed, was, last, today)
         if got != want:
             errors += fail(f"unreadable_since for {label}: {got!r}, not {want!r}")
+    # ...and whether that night is only the latest it can have started
+    floors = [
+        ("a board already failing on a board written before the field", ("HTTP 503", {"unreadable": "x"}), True),
+        ("a failed read under a stored role on such a board", ("HTTP 503", {"read_failed": "x"}), True),
+        ("a floor carried while the read keeps failing",
+         ("HTTP 503", {"unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True}), True),
+        ("a board whose first failing night is on record",
+         ("HTTP 503", {"unreadable": "x", "unreadable_since": d(6)}), False),
+        ("a board that fails tonight for the first time", ("HTTP 503", {"unreadable": None}), False),
+        ("a company new to the board", ("HTTP 503", None), False),
+        ("a board that reads again",
+         (None, {"unreadable": "x", "unreadable_since": d(6), "unreadable_since_at_least": True}), False),
+    ]
+    for label, (failed, was), want in floors:
+        got = bb.since_at_least(failed, was)
+        if got is not want:
+            errors += fail(f"since_at_least for {label}: {got!r}, not {want!r}")
+    if "unreadable_since_at_least" not in bb.CRAWL_FIELDS:
+        errors += fail("unreadable_since_at_least is not one of build_board.CRAWL_FIELDS, so a redraw "
+                       "drops it and the date beside it reads as the night the outage began")
     if "unreadable_since" not in bb.CRAWL_FIELDS:
         errors += fail("unreadable_since is not one of build_board.CRAWL_FIELDS, so a redraw drops it "
                        "and the next crawl dates every dark board from its own night")
@@ -66397,6 +66426,17 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     if "unreadable_since" in bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable_since=d(6))):
         errors += fail("org_record keeps an unreadable_since on a company whose board read: the page "
                        "would say it has not read since a night it has read after")
+    if "unreadable_since_at_least" in o:
+        errors += fail("org_record writes unreadable_since_at_least on a board whose first failing "
+                       "night is on record")
+    o = bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable="HTTP 503", unreadable_since=d(1),
+                                        unreadable_since_at_least=True))
+    if o.get("unreadable_since_at_least") is not True:
+        errors += fail("org_record does not carry unreadable_since_at_least beside the date: a board "
+                       "dark for a week before the field existed reads as dark since last night")
+    if "unreadable_since_at_least" in bb.org_record(c, [c], ctx, dict(bb.NO_CRAWL, unreadable_since=d(1),
+                                                                     unreadable_since_at_least=True)):
+        errors += fail("org_record keeps unreadable_since_at_least on a company whose board read")
     src = "\n".join(ln.split("#")[0] for ln in inspect.getsource(bb.main).splitlines())
     if '"unreadable_since": unreadable_since(err or failed_read,' not in src \
             or "prev_orgs.get(c[\"id\"]), prev_night, today)" not in src \
@@ -66404,6 +66444,9 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
         errors += fail("build_board.main() no longer dates a failed read from last night's board "
                        "(unreadable_since(err or failed_read, prev_orgs.get(id), prev_night, today), "
                        "failed_read being read_failed(...) or page_went_dark(...))")
+    if '"unreadable_since_at_least": since_at_least(err or failed_read,' not in src:
+        errors += fail("build_board.main() no longer says when a failed read's first night is only a "
+                       "floor (since_at_least(err or failed_read, prev_orgs.get(id)))")
 
     # ---- the watchdog's half ------------------------------------------------------------
     def org(i, kind, since=None, **more):
@@ -66453,6 +66496,37 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
     if [h for _, _, h in old] != [False] or [h for _, _, h in young] != [True]:
         errors += fail(f"a vendor dark for {watchdog.VENDOR_HARD_NIGHTS - 1} nights should be a fault and "
                        f"one dark for {watchdog.VENDOR_HARD_NIGHTS + 3} a note: {young} / {old}")
+    # a floor: already failing on the first board that kept the night. Said, as a note,
+    # "since at least"; never a fault counted from a night that is a week late
+    legacy = faults(healthy + [org(i, "icims", last, unreadable_since_at_least=True) for i in range(12)])
+    if len(legacy) != 1 or legacy[0][2] or f"12 of 12 icims boards have not read since at least {last}" \
+            not in legacy[0][0]:
+        errors += fail(f"twelve boards already failing on the first board that kept the night should be "
+                       f"one NOTE worded 'since at least {last}': {legacy}")
+    # one floor among the boards that make the 80% is enough to make the night a floor
+    mixed = faults([org(0, "jibe", d(3), unreadable_since_at_least=True)]
+                   + [org(i, "jibe", d(2)) for i in range(1, 5)])
+    if len(mixed) != 1 or mixed[0][2] or "since at least" not in mixed[0][0]:
+        errors += fail(f"a vendor whose 80% includes a board dated by a floor is not said 'since at "
+                       f"least', as a note: {mixed}")
+    exact = faults([org(i, "jibe", d(2)) for i in range(5)])
+    if len(exact) != 1 or not exact[0][2] or "at least" in exact[0][0]:
+        errors += fail(f"a vendor whose boards all carry their own first night is not a fault dated "
+                       f"exactly: {exact}")
+    # the issue is never closed as "Recovered" over a vendor still unread
+    flow = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text()
+    close = flow[flow.find("- name: Close it when it recovers"):]
+    probe_at = close.find('if grep -q "boards have not read since" /tmp/watchdog.txt; then')
+    if probe_at < 0 or "NOT a recovery" not in close[probe_at:close.find("else", probe_at)] \
+            or not (probe_at < close.find('echo "Recovered on') < close.find("gh issue close")):
+        errors += fail("watchdog.yml closes the rolling issue with 'Recovered' while a vendor's boards "
+                       "are still unread: after seven nights the fault is a note, the job exits 0 and "
+                       "the close step runs (it must say it is not a recovery where the output still "
+                       "says 'boards have not read since')")
+    for what in (legacy[0][0] if legacy else "", exact[0][0] if exact else ""):
+        if "boards have not read since" not in what:
+            errors += fail(f"the vendor line no longer says 'boards have not read since', the words "
+                           f"watchdog.yml's close step looks for: {what!r}")
     if not (0.5 < watchdog.VENDOR_DARK_SHARE <= 0.9) or watchdog.VENDOR_MIN_BOARDS < 3:
         errors += fail(f"the vendor fault's line moved ({watchdog.VENDOR_DARK_SHARE:.0%} of at least "
                        f"{watchdog.VENDOR_MIN_BOARDS} boards): it was set on 12 of 12 and 7 of 7")
@@ -66472,17 +66546,22 @@ def check_watchdog_sees_a_vendor_gone_dark() -> int:
         probe = (mn.group(0) + ld.group(0) + "let D={generated:" + json.dumps(today) + "};" + m.group(0)
                  + "console.log(JSON.stringify([unreadSince({unreadable_since:" + json.dumps(d(6)) + "}),"
                  "unreadSince({unreadable_since:" + json.dumps(today) + "}),unreadSince({}),"
-                 "unreadSince(null)]))")
+                 "unreadSince(null),unreadSince({unreadable_since:" + json.dumps(d(6))
+                 + ",unreadable_since_at_least:true}),unreadSince({unreadable_since:" + json.dumps(today)
+                 + ",unreadable_since_at_least:true})]))")
         r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=30)
         try:
             said = json.loads(r.stdout)
         except ValueError:
             said = r.stderr[-300:]
         six = day - dt.timedelta(days=6)
-        if not (isinstance(said, list) and said[1:] == ["", "", ""] and str(six.year) in said[0]
+        if not (isinstance(said, list) and said[1:4] == ["", "", ""] and str(six.year) in said[0]
                 and said[0].startswith(f"{six.day} ")):
             errors += fail(f"index.html unreadSince: a board dark since {d(6)} on a board of {today} should "
                            f"say that night, and one that failed tonight (or never) nothing: {said}")
+        elif said[4:] != ["at least " + said[0], ""]:
+            errors += fail(f"index.html unreadSince: a night that is only a floor "
+                           f"(unreadable_since_at_least) should read 'at least {said[0]}': {said[4:]}")
     # check() carries it
     keep = (watchdog.vendor_outage_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults,
             watchdog.role_review_faults, watchdog.scrub_faults)

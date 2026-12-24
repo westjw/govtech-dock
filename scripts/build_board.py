@@ -1702,7 +1702,7 @@ def conference_rows(cat: list, orgs: list, companies: list, floors: dict | None 
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
                 "page_read", "on_giants_board", "read_failed",
-                "unreadable_since")
+                "unreadable_since", "unreadable_since_at_least")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1782,13 +1782,35 @@ def unreadable_since(failed, was: dict | None, prev_night: str | None, today: st
 
     Carried from last night's board while the read keeps failing, cleared by
     a read that works. A board already failing on the last board written
-    before this field existed is dated that board's night: the earliest
-    failing night on record, not a guess at an earlier one."""
+    before this field existed is dated that board's night, which is only the
+    latest night it can have started: since_at_least() says so beside it."""
     if not failed:
         return None
     if was and (was.get("unreadable") or was.get("read_failed")):
         return was.get("unreadable_since") or prev_night or today
     return today
+
+
+def since_at_least(failed, was: dict | None) -> bool:
+    """Whether unreadable_since() is a FLOOR for this company: the board was
+    already failing on a board that did not say since when, so the night
+    kept is the latest it can have started and not the night it did.
+
+    WHY (blind review, 2026-12-24). The first crawl to keep the field finds
+    last night's board with failures and no dates. Dated from that board,
+    every outage already running reads as one night old: on the 12-23 board
+    all 12 iCIMS and all 7 Jibe boards, dark since 12-18, and Gusto's 7, dark
+    since 12-16 or before, would each have been published as "has not been
+    read since 23 December", a week late, and counted by the watchdog as
+    outages in their second night. The true nights are in git, not in
+    anything the crawl can read (a run checks out one commit), so the date is
+    kept with this beside it and worded "since at least" wherever it is said
+    (index.html unreadSince, build_site.unread_since,
+    watchdog.vendor_outage_faults, which says it as a note). Carried with the
+    date while the read keeps failing; gone with it on a read that works."""
+    if not failed or not was or not (was.get("unreadable") or was.get("read_failed")):
+        return False
+    return bool(was.get("unreadable_since_at_least")) or not was.get("unreadable_since")
 
 
 def listed_last_night(prev_board: dict) -> dict:
@@ -2244,6 +2266,10 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # beside either mark above. A key only where there is one.
     if crawl.get("unreadable_since") and (crawl.get("unreadable") or crawl.get("read_failed")):
         o["unreadable_since"] = crawl["unreadable_since"]
+        # ...AND WHETHER THAT NIGHT IS ONLY THE LATEST IT CAN HAVE STARTED
+        # (since_at_least()). True or absent, never False.
+        if crawl.get("unreadable_since_at_least"):
+            o["unreadable_since_at_least"] = True
     # "SELLS TO: SCHOOLS" (owner, 2026-12-15), a label and never a filing: the
     # company stays out of the school groups. Its quote and link ride along so
     # the page can say where it comes from. A key only where there is one.
@@ -4356,6 +4382,8 @@ def main() -> int:
             "read_failed": failed_read,
             "unreadable_since": unreadable_since(err or failed_read,
                                                  prev_orgs.get(c["id"]), prev_night, today),
+            "unreadable_since_at_least": since_at_least(err or failed_read,
+                                                        prev_orgs.get(c["id"])) or None,
             "enumerable": enumerable,
             "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
