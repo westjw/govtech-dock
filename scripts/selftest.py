@@ -39650,7 +39650,7 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
     # the excerpt and the read mark, and THE AD GOES TO THE STORE, redacted,
     # through jd_store - never to the cache, never to a second file.
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
-    keep = (rd.DATA, rd.CACHE, rd.JD, rd.read_one, rd.PAUSE, sys.argv)
+    keep = (rd.DATA, rd.CACHE, rd.JD, dict(rd.READERS), rd.PAUSE, sys.argv)
     try:
         url = "https://acme.bamboohr.com/careers/41"
         (tmp / "board.json").write_text(json.dumps({"postings": [
@@ -39659,7 +39659,7 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
         (tmp / "companies.json").write_text(json.dumps([
             {"id": "acme", "name": "Acme", "ats": {"type": "bamboohr", "ref": "acme"}}]))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE = (tmp, tmp / "jd_cache.json", tmp / "jd", 0)
-        rd.read_one = lambda r: ad + f"\nQuestions to {someone}."
+        rd.READERS["bamboohr"] = lambda r: ad + f"\nQuestions to {someone}."
         sys.argv = ["read_descriptions.py", "--limit", "5"]
         with contextlib.redirect_stdout(io.StringIO()):
             rd.main()
@@ -39689,7 +39689,9 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
             errors += fail("a description read that stated no pay is no longer "
                            "'no salary stated'")
     finally:
-        rd.DATA, rd.CACHE, rd.JD, rd.read_one, rd.PAUSE, sys.argv = keep
+        rd.DATA, rd.CACHE, rd.JD, readers, rd.PAUSE, sys.argv = keep
+        rd.READERS.clear()
+        rd.READERS.update(readers)
         bb._JD_CACHE = None
         shutil.rmtree(tmp, ignore_errors=True)
     # the store is COMMITTED (a .gitignore line would silently keep every ad off
@@ -67090,10 +67092,9 @@ def check_ats_advice_covers_the_board() -> int:
 
 
 def check_jd_backfill_targets_real_pages() -> int:
-    """read_descriptions must only ask boards that have a page to ask for.
+    """read_descriptions must only ask for a page that is one posting's own.
 
-    A type belongs in DETAIL_TYPES only if its postings have distinct urls.
-    Rippling's do not: 65 postings across 13 urls, because every posting on a
+    Rippling's are not: 65 postings across 13 urls, because every posting on a
     Rippling board carries the BOARD's address. Asking it 65 times downloads
     the same JS shell 65 times, finds no JobPosting block in any of them, and
     stamps 65 postings as read-and-empty - which the board then publishes as
@@ -67101,8 +67102,12 @@ def check_jd_backfill_targets_real_pages() -> int:
     nobody ever opened. That is a false absence manufactured at scale, which is
     the one failure this project is built to refuse.
 
-    Re-derived FROM THE BOARD rather than trusting the constant, so a company
-    moving onto a shared-url ATS is caught before its postings are stamped.
+    The rule was a list of board types until 2026-12-24 and is held per
+    POSTING now (a company's own site is read too, and 94 postings there share
+    an address with another title or are the careers page itself). Re-derived
+    FROM THE BOARD rather than trusting the reader: no address the worklist
+    would ask is carried by two different titles at one company, is a
+    company's board or its ats ref, or is on a board type with no reader.
     """
     bad = 0
     import read_descriptions as rd
@@ -67111,27 +67116,388 @@ def check_jd_backfill_targets_real_pages() -> int:
     if isinstance(companies, dict):
         companies = companies.get("companies", [])
     by_id = {c.get("id"): c for c in companies}
-    counts: dict[str, list] = {}
+    titles: dict[tuple, set] = {}
     for p in board.get("postings", []):
-        if not p.get("url"):
-            continue
-        t = (((by_id.get(p.get("company_id")) or {}).get("ats") or {})
-             .get("type") or "").lower()
-        if t not in rd.DETAIL_TYPES:
-            continue
-        counts.setdefault(t, [0, set()])
-        counts[t][0] += 1
-        counts[t][1].add(p["url"])
-    for t, (n, urls) in sorted(counts.items()):
-        # A handful of genuine duplicate urls is normal - the same requisition
-        # cross-posted. One url standing in for many postings is not.
-        if n >= 10 and len(urls) < n * 0.8:
-            bad += fail(f"read_descriptions would fetch {n} {t} postings across "
-                        f"only {len(urls)} distinct urls - those postings share "
-                        f"a board address, so reading it would stamp them all "
-                        f"as read-and-empty and publish a pay silence nobody "
-                        f"checked. Drop {t!r} from DETAIL_TYPES.")
+        titles.setdefault((p.get("company_id"), p.get("url")), set()).add(p.get("title"))
+    boards = {}
+    for o in board.get("organizations", []):
+        boards.setdefault(o.get("id"), set()).add(str(o.get("board_url") or "").rstrip("/"))
+    for c in companies:
+        ref = (c.get("ats") or {}).get("ref")
+        if isinstance(ref, str):
+            boards.setdefault(c.get("id"), set()).add(ref.rstrip("/"))
+    rows = rd.worklist(board, companies, None)
+    shared = [r for r in rows if len(titles.get((r["company_id"], r["url"]), ())) > 1]
+    is_board = [r for r in rows if r["url"].rstrip("/") in boards.get(r["company_id"], ())]
+    if shared or is_board:
+        r = (shared or is_board)[0]
+        bad += fail(f"read_descriptions would ask {len(shared)} address(es) that two different titles carry "
+                    f"and {len(is_board)} that are the company's board itself (first: {r['url'][:90]}): "
+                    f"those have no page of the posting's own, and reading one stamps every posting on it "
+                    f"read-and-empty, a pay silence nobody checked")
+    if len({(r["company_id"], r["url"]) for r in rows}) != len(rows):
+        bad += fail("read_descriptions' worklist asks one address twice in a run")
+    for r in rows:
+        kind = (((by_id.get(r["company_id"]) or {}).get("ats") or {}).get("type") or "").lower()
+        if r["ats"] not in rd.READERS or (r["ats"] != "html" and r["ats"] != kind):
+            bad += fail(f"read_descriptions would read {r['url'][:80]} as {r['ats']!r}, which is not its "
+                        f"company's board type ({kind!r}) or has no reader")
+            break
+    if set(rd.READERS) & set(rd.NO_KEY_TYPES) or "rippling" in rd.READERS:
+        bad += fail("a board type is both read and listed as having no reader the board can call")
     return bad
+
+
+def check_the_description_reader_asks_each_board_its_own_way() -> int:
+    """The nightly description read: each board type by its own reader, every
+    attempt with a named outcome, and a run that can fail.
+
+    WHAT WAS WRONG, measured 2026-12-24. read_descriptions ran nowhere (all
+    918 cache entries stamped 2026-08-29); its one generic ld+json parse read
+    SmartRecruiters 0 of 100 and cannot read a SuccessFactors posting at all
+    (358 unread, the ad is microdata); read_one() turned every exception into
+    "no text" and main() exited 0 at any rate; a posting whose page failed was
+    asked again every night; and nothing capped how often one host was asked
+    (Gainwell: 347 on one host).
+
+    Driven, with the network stubbed at ats's own doors:
+      - each type's row reaches ITS reader at the right address (BambooHR's
+        /detail, SmartRecruiters' posting API, the SuccessFactors posting page
+        and its microdata, Jobvite's own-node rule, the JobPosting block for
+        the rest - in an @graph, with a list of types);
+      - which node is the posting's is never guessed: on a company's own site
+        a lone block under another title is "not this posting's";
+      - every failure is one of OUTCOMES;
+      - main() counts them per type, stamps why, and exits 2 when a type with
+        TYPE_FLOOR_N attempts reads under TYPE_FLOOR - but not for a company's
+        own site;
+      - the worklist: not Workday under the snapshot switch, never
+        linkedin.com, not a failure inside RETRY_DAYS, an ad read from its own
+        page asked again after REREAD_DAYS and one the crawl files never;
+      - one host is asked at most HOST_CAP times;
+      - the one-time fill asks nothing dry, files only a row that is the
+        posting (address and title), never a teaser, and leaves board.json.
+    """
+    import read_descriptions as rd
+    import jd_store
+    errors = 0
+    today = dt.date.today()
+    body = ("You will sell records software to county clerks across the region and keep the forecast honest. "
+            * 4).strip()
+    ld = lambda obj: f'<html><body><script type="application/ld+json">{json.dumps(obj)}</script></body></html>'  # noqa: E731
+    job = lambda title, **more: {"@type": "JobPosting", "title": title,  # noqa: E731
+                                 "description": f"<p>{body}</p><ul><li>Own {title}</li></ul>", **more}
+
+    class Resp:
+        def __init__(self, text):
+            self.text = text
+
+        def json(self):
+            return json.loads(self.text)
+    pages: dict = {}
+    asked: list = []
+
+    def page(url, **_kw):
+        asked.append(url)
+        got = pages.get(url)
+        if isinstance(got, BaseException):
+            raise got
+        if got is None:
+            raise ats.AtsError(f"HTTP 404 for {url}")
+        return Resp(got)
+    keep = {n: getattr(ats, n) for n in ("_page", "_get", "_jobvite_self", "WORKDAY_SNAPSHOT", "fetch")}
+    keep_rd = (rd.DATA, rd.CACHE, rd.JD, dict(rd.READERS), rd.PAUSE, rd.FILL_PAUSE, sys.argv)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        ats._page = page
+        ats._get = page
+        ats._jobvite_self = lambda url, slug: page(url).text
+        # ---- 1. each type, its own reader ---------------------------------
+        sf = "https://careers.acme.example/job/Austin-Account-Executive/1234/"
+        pages.update({
+            "https://acme.bamboohr.com/careers/41/detail": json.dumps(
+                {"result": {"jobOpening": {"description": f"<p>{body}</p>"}}}),
+            "https://api.smartrecruiters.com/v1/companies/Acme1/postings/744000111": json.dumps(
+                {"jobAd": {"sections": {"jobDescription": {"title": "The job", "text": f"<p>{body}</p>"}}}}),
+            sf: f'<html><body><span itemprop="title">AE</span><span itemprop="description"><p>{body}</p>'
+                f'<ul><li>Own a territory</li></ul></span></body></html>',
+            "https://jobs.jobvite.com/acme/job/oAbCdEf9": ld([job("Other", identifier="oZZZZZZ1"),
+                                                             job("Account Exec", identifier="oAbCdEf9")]),
+            "https://acme.applytojob.com/apply/x1/AE": ld({"@context": "https://schema.org", "@graph": [
+                {"@type": "Organization", "name": "Acme"}, job("Worded differently")]}),
+            "https://acme.example/careers/ae-77": ld({"@type": ["JobPosting", "Thing"], "title": "Account Executive",
+                                                      "description": f"<p>{body}</p>"}),
+            "https://acme.example/careers/two": ld([job("Sales Engineer"), job("Account Executive")]),
+            "https://acme.example/careers/section": ld(job("Sales Engineer")),
+            "https://acme.example/careers/named-778899": ld(
+                [job("AE (Remote)", url="https://acme.example/careers/named-778899"), job("Sales Engineer")]),
+            "https://acme.example/careers/none": "<html><body><h1>Account Executive</h1></body></html>",
+            "https://acme.example/careers/short": ld({"@type": "JobPosting", "title": "Account Executive",
+                                                      "description": "Apply now."}),
+        })
+        row = lambda kind, url, ref="acme", title="Account Executive": {  # noqa: E731
+            "ats": kind, "url": url, "ref": ref, "title": title, "company_id": "acme", "ids": []}
+        for kind, r, where, want in (
+                ("bamboohr", row("bamboohr", "https://acme.bamboohr.com/careers/41"),
+                 "https://acme.bamboohr.com/careers/41/detail", "read"),
+                ("smartrecruiters", row("smartrecruiters", "https://jobs.smartrecruiters.com/Acme1/744000111-ae"),
+                 "https://api.smartrecruiters.com/v1/companies/Acme1/postings/744000111", "read"),
+                ("successfactors", row("successfactors", sf, "https://careers.acme.example"), sf, "read"),
+                ("jobvite", row("jobvite", "https://jobs.jobvite.com/acme/job/oAbCdEf9"),
+                 "https://jobs.jobvite.com/acme/job/oAbCdEf9", "read"),
+                ("jazzhr @graph", row("jazzhr", "https://acme.applytojob.com/apply/x1/AE"),
+                 "https://acme.applytojob.com/apply/x1/AE", "read"),
+                ("own site, a list of types", row("html", "https://acme.example/careers/ae-77"), None, "read"),
+                ("own site, two blocks", row("html", "https://acme.example/careers/two"), None, "read"),
+                ("own site, another title", row("html", "https://acme.example/careers/section"), None,
+                 "not_this_posting"),
+                ("own site, named by its address", row("html", "https://acme.example/careers/named-778899"),
+                 None, "read"),
+                ("own site, no block", row("html", "https://acme.example/careers/none"), None, "no_ad"),
+                ("own site, a label for an ad", row("html", "https://acme.example/careers/short"), None, "no_ad"),
+                ("a 404", row("jazzhr", "https://acme.applytojob.com/apply/gone/AE"), None, "gone")):
+            asked.clear()
+            jd, kind_got = rd.read_one(r)
+            if kind_got != want or bool(jd) != (want == "read") or (where and asked != [where]):
+                errors += fail(f"the description reader, {kind}: answered {kind_got!r} asking {asked}, "
+                               f"not {want!r}" + (f" at {where}" if where else ""))
+            elif want == "read" and ("county clerks" not in jd or "- Own" in jd and "Other" in jd):
+                errors += fail(f"the description reader, {kind}: read another posting's ad or none")
+            elif kind == "own site, two blocks" and "Own Account Executive" not in ats.ad_shape(jd):
+                errors += fail("of two JobPosting blocks on a page the reader did not take the one under the "
+                               "posting's own title")
+            elif kind == "successfactors" and "- Own a territory" not in ats.ad_shape(jd):
+                errors += fail("the SuccessFactors posting page's microdata ad lost its shape")
+        # the SuccessFactors page saying the job is filled is the job gone
+        pages[sf] = "<html><body><p>Sorry, this position has been filled.</p></body></html>"
+        if rd.read_one(row("successfactors", sf, "https://careers.acme.example"))[1] != "gone":
+            errors += fail("a SuccessFactors page saying the position is filled is not counted as gone")
+        # ---- 2. every failure has a name ----------------------------------
+        for exc, want in ((ats.AtsError("HTTP 404 for x"), "gone"), (ats.AtsError("HTTP 410 for x"), "gone"),
+                          (ats.AtsError("HTTP 403 for x"), "refused"), (ats.RateLimited("429", 30), "refused"),
+                          (ats.RobotsRefused("robots"), "robots"), (ats.PostingClosed("x"), "gone"),
+                          (rd.NoAd("x"), "no_ad"), (rd.NotThisPosting("x"), "not_this_posting"),
+                          (ats.AtsError("HTTP 500 for x"), "error"), (ValueError("x"), "error")):
+            if rd.outcome_of(exc) != want or want not in rd.OUTCOMES:
+                errors += fail(f"a failed read ({exc!r}) is counted as {rd.outcome_of(exc)!r}, not {want!r}")
+        # ---- 3. the run: counted per type, and it can fail ------------------
+        def posting(cid, i, host, **more):
+            return {"id": f"{cid}::Role {i}::{i}", "title": f"Role {i}", "company": cid, "company_id": cid,
+                    "url": f"https://{host}/job/{i}", "source": "ats", "jd_seen": False, **more}
+        posts = ([posting("bam", i, "bam.bamboohr.com") for i in range(12)]
+                 + [posting("own", i, "own.example") for i in range(12)]
+                 + [posting("jazz", i, "jazz.applytojob.com") for i in range(3)])
+        posts.append(dict(posting("jazz", 0, "jazz.applytojob.com"), id="jazz::Role 0::second"))  # one ad, two places
+        posts += [posting("wd", 1, "wd.myworkdayjobs.com"),
+                  dict(posting("own", 99, "www.linkedin.com"), source="manual"),
+                  dict(posting("rip", 1, "ats.rippling.com"), url="https://ats.rippling.com/rip/jobs"),
+                  dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
+                  dict(posting("jazz", 51, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared")]
+        board = {"postings": posts, "organizations": []}
+        cos = [{"id": "bam", "ats": {"type": "bamboohr", "ref": "bam"}},
+               {"id": "own", "ats": {"type": "html", "ref": "https://own.example/careers"}},
+               {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}},
+               {"id": "wd", "ats": {"type": "workday", "ref": "wd"}},
+               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}}]
+        (tmp / "board.json").write_text(json.dumps(board))
+        (tmp / "companies.json").write_text(json.dumps(cos))
+        rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
+        ats.WORKDAY_SNAPSHOT = True
+        skipped: collections.Counter = collections.Counter()
+        work = rd.worklist(board, cos, None, today, skipped)
+        got = collections.Counter(r["ats"] for r in work)
+        twice = [r for r in work if r["url"] == "https://jazz.applytojob.com/job/0"]
+        if got != {"bamboohr": 12, "html": 12, "jazzhr": 3} or len(twice) != 1 or len(twice[0]["ids"]) != 2 \
+                or not any("workday" in k for k in skipped) or not any("linkedin" in k for k in skipped) \
+                or skipped.get("no reader for rippling") != 1 \
+                or skipped.get("no page of its own (shares its address)") != 2:
+            errors += fail(f"the description worklist asks {dict(got)} and skips {dict(skipped)}: it must ask each "
+                           f"address once (listing every posting on it), and never Workday under the snapshot "
+                           f"switch, linkedin.com, a board type with no reader or an address two titles share")
+        ats.WORKDAY_SNAPSHOT = False
+        if "workday" not in {r["ats"] for r in rd.worklist(board, cos, None, today)}:
+            errors += fail("the description worklist skips Workday on the machine that is allowed to ask it")
+        ats.WORKDAY_SNAPSHOT = True
+        ad = ats.Ad(body, body)
+
+        def run(readers, argv=("--limit", "100")):
+            rd.READERS.update(readers)
+            sys.argv = ["read_descriptions.py", *argv]
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = rd.main()
+            return code, out.getvalue() + err.getvalue()
+
+        def refuse(_r):
+            raise ats.AtsError("HTTP 403 for it")
+
+        def no_block(_r):
+            raise rd.NoAd("it")
+        some = lambda r: ad if r["url"].endswith(("/0", "/1", "/2", "/3", "/4", "/5")) else refuse(r)  # noqa: E731
+        code, said = run({"bamboohr": refuse, "html": no_block, "jazzhr": lambda r: ad})
+        cache = json.loads((tmp / "jd_cache.json").read_text())
+        if code != 2 or "bamboohr" not in said.split("FAILING:")[-1] or "html" in said.split("FAILING:")[-1] \
+                or not re.search(r"bamboohr\s+0 of 12\s+read\s+\(12 403/429\)", said) \
+                or not re.search(r"html\s+0 of 12\s+read\s+\(12 no ad on the page\)", said) \
+                or not re.search(r"jazzhr\s+3 of 3\s+read", said):
+            errors += fail(f"a board type read 0 of 12 and the description run answered {code} saying: "
+                           f"{said[-400:]!r} - it must count each outcome per type and exit 2 for the type under "
+                           f"the floor (never for a company's own site)")
+        if cache.get("https://bam.bamboohr.com/job/0", {}).get("why") != "refused" \
+                or cache.get("https://bam.bamboohr.com/job/0", {}).get("read_on") \
+                or not cache.get("https://jazz.applytojob.com/job/0", {}).get("read_on"):
+            errors += fail("the description run does not stamp why a posting was not read (or stamps it read)")
+        filed = jd_store.load(tmp / "jd", "jazz").get("https://jazz.applytojob.com/job/0") or {}
+        if filed.get("ids") != ["jazz::Role 0::0", "jazz::Role 0::second"] or filed.get("source") != "detail":
+            errors += fail("an ad read for an address two postings carry does not list both")
+        # a second run the same day asks nothing; three days on, a failure still waits
+        code, said = run({"bamboohr": lambda r: ad})
+        if code != 0 or "reading" in said:
+            errors += fail("a second description run the same day asked again what the first had asked")
+        def aged(days, read_days=None):
+            c = json.loads((tmp / "jd_cache.json").read_text())
+            for e in c.values():
+                e["tried"] = (today - dt.timedelta(days=days)).isoformat()
+                if e.get("read_on"):
+                    e["read_on"] = e["tried"]
+            (tmp / "jd_cache.json").write_text(json.dumps(c))
+            if read_days is not None:
+                for f in (tmp / "jd").glob("*.json"):
+                    d = json.loads(f.read_text())
+                    for e in d["ads"].values():
+                        e["read_on"] = (today - dt.timedelta(days=read_days)).isoformat()
+                    f.write_text(jd_store.body(d["ads"]))
+        aged(rd.RETRY_DAYS - 1)
+        if rd.worklist(board, cos, None, today):
+            errors += fail(f"a posting whose page failed is asked again inside {rd.RETRY_DAYS} days")
+        aged(rd.RETRY_DAYS)
+        again = collections.Counter(r["ats"] for r in rd.worklist(board, cos, None, today))
+        if again != {"bamboohr": 12, "html": 12}:
+            errors += fail(f"after {rd.RETRY_DAYS} days the failures are not asked again (and only they): {dict(again)}")
+        clock = time.monotonic
+        try:
+            ticks = iter(range(0, 100_000, 40))           # 40 seconds a look at the clock
+            time.monotonic = lambda: next(ticks)
+            code, said = run({"bamboohr": some, "html": no_block}, ("--limit", "100", "--minutes", "2"))
+        finally:
+            time.monotonic = clock
+        left = sum(1 for _ in rd.worklist(board, cos, None, today))
+        if "2 minutes are up" not in said or not 0 < left < 24:
+            errors += fail(f"--minutes did not end the description run cleanly part way ({left} of 24 left): "
+                           f"{said[-300:]!r}")
+        code, said = run({"bamboohr": some, "html": no_block})
+        cache = json.loads((tmp / "jd_cache.json").read_text())
+        read_now = sum(1 for u, e in cache.items() if "bamboohr" in u and e.get("read_on") == today.isoformat())
+        if code != 0 or read_now != 6:
+            errors += fail(f"the run after one --minutes cut short did not read the rest ({read_now} of 6, exit "
+                           f"{code})")
+        tally = lambda **k: {"bamboohr": collections.Counter(k)}  # noqa: E731
+        if rd.report(tally(read=4, refused=8))[1] or rd.report(tally(read=3, refused=9))[1] != ["bamboohr"] \
+                or rd.report(tally(no_ad=rd.TYPE_FLOOR_N - 1))[1] \
+                or rd.report({"html": collections.Counter(no_ad=40)})[1]:
+            errors += fail(f"the floor is {rd.TYPE_FLOOR:.0%} of {rd.TYPE_FLOOR_N}+ attempts for a board type with "
+                           f"its own reader: 4 of 12 passes, 3 of 12 fails, 9 attempts are too few to say, and a "
+                           f"company's own site never fails the run")
+        # an ad from its own page is read again when it is old; one the crawl files is not
+        aged(jd_store.REREAD_DAYS - 1, jd_store.REREAD_DAYS - 1)
+        fresh = [r for r in rd.worklist(board, cos, None, today) if r["ats"] != "html" and r["reread"]]
+        aged(jd_store.REREAD_DAYS, jd_store.REREAD_DAYS)
+        old = [r for r in rd.worklist(board, cos, None, today) if r["reread"]]
+        # ...and a re-read that FAILS waits like any failure, its old reading kept
+        run({"bamboohr": refuse, "jazzhr": refuse, "html": no_block})
+        waits = [r for r in rd.worklist(board, cos, None, today) if r["reread"]]
+        kept = sum(len(jd_store.load(tmp / "jd", c)) for c in ("bam", "jazz"))
+        if waits or kept != 9:
+            errors += fail(f"a re-read that failed is asked again the same night ({len(waits)}), or lost the "
+                           f"reading it had ({kept} of 9 kept)")
+        aged(jd_store.REREAD_DAYS, jd_store.REREAD_DAYS)
+        for f in (tmp / "jd").glob("*.json"):
+            d = json.loads(f.read_text())
+            for e in d["ads"].values():
+                e["source"] = "list"
+            f.write_text(jd_store.body(d["ads"]))
+        listed = [r for r in rd.worklist(board, cos, None, today) if r["reread"]]
+        if fresh or len(old) != 9 or listed:
+            errors += fail(f"re-reading: {len(fresh)} asked before {jd_store.REREAD_DAYS} days, {len(old)} of the 9 "
+                           f"read from their own page asked after, {len(listed)} of those the crawl files asked")
+        # ---- 4. one host, HOST_CAP a night ---------------------------------
+        rows = [{"url": f"https://big.example/job/{i}"} for i in range(rd.HOST_CAP + 30)] \
+            + [{"url": "https://small.example/job/1"}]
+        took, held = rd.capped(rows, 10_000)
+        if len(took) != rd.HOST_CAP + 1 or held != 30 or len(rd.capped(rows, 5)[0]) != 5:
+            errors += fail(f"one host was asked {len(took) - 1} times in a run (the cap is {rd.HOST_CAP}), or the "
+                           f"run's own limit is not kept")
+        # ---- 5. the one-time fill -------------------------------------------
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        long_ad = "<p>" + body + "</p>"
+        fposts = [dict(posting("gh", i, "gh.example"), jd_seen=True) for i in range(3)]
+        fposts += [dict(posting("own", 1, "own.example"), jd_seen=True), dict(posting("bam", 1, "b.example"), jd_seen=True)]
+        fboard = {"postings": fposts, "organizations": []}
+        fcos = cos + [{"id": "gh", "ats": {"type": "greenhouse", "ref": "gh"}}]
+        (tmp / "board.json").write_text(json.dumps(fboard))
+        (tmp / "companies.json").write_text(json.dumps(fcos))
+        before = (tmp / "board.json").read_bytes()
+        fetched: list = []
+
+        def fetch(a):
+            fetched.append(a.get("type"))
+            return [{"title": "Role 0", "url": "https://gh.example/job/0", "jd": ats.plain_html(long_ad)},
+                    {"title": "Another title", "url": "https://gh.example/job/1", "jd": ats.plain_html(long_ad)},
+                    {"title": "Role 2", "url": "https://gh.example/job/2", "jd": ats.plain_html(long_ad),
+                     "_jd_is_teaser": True}]
+        ats.fetch = fetch
+        code, said = run({}, ("--fill",))
+        if fetched or (tmp / "jd").exists() or "dry run" not in said:
+            errors += fail("the one-time fill asked a board or wrote a file without --write")
+        code, said = run({}, ("--fill", "--write"))
+        ads = jd_store.load(tmp / "jd", "gh")
+        if fetched != ["greenhouse"] or sorted(ads) != ["https://gh.example/job/0"] \
+                or ads["https://gh.example/job/0"].get("source") != "list" \
+                or ads["https://gh.example/job/0"].get("ids") != ["gh::Role 0::0"] \
+                or [f.name for f in (tmp / "jd").iterdir()] != ["gh.json"] \
+                or (tmp / "board.json").read_bytes() != before:
+            errors += fail(f"the one-time fill asked {fetched} and filed {sorted(ads)}: it asks each list-answer "
+                           f"board once (never a company's own site or a board read page by page), files only "
+                           f"the row that is the posting by address AND title, never a teaser, and leaves "
+                           f"board.json alone")
+    finally:
+        for n, v in keep.items():
+            setattr(ats, n, v)
+        rd.DATA, rd.CACHE, rd.JD, readers, rd.PAUSE, rd.FILL_PAUSE, sys.argv = keep_rd
+        rd.READERS.clear()
+        rd.READERS.update(readers)
+        shutil.rmtree(tmp, ignore_errors=True)
+    # ---- 6. and it RUNS: a step of the nightly, before the build ------------
+    # (it ran nowhere from 2026-08-29 to 2026-12-24, which is how 1,440 of
+    # 3,026 postings came to be unread with the reader sitting in the repo)
+    steps = [st for j in (_mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+                          .get("jobs") or {}).values() for st in ((j or {}).get("steps") or [])]
+    names = [st.get("name") for st in steps]
+    mine = [st for st in steps if "read_descriptions.py" in str(st.get("run") or "")]
+    if len(mine) != 1:
+        return errors + fail(f"refresh.yml runs scripts/read_descriptions.py in {len(mine)} step(s), not one: "
+                             f"the ads on posting pages are read by nothing")
+    st = mine[0]
+    if not names.index(st.get("name")) < names.index("Build the job board") \
+            or names.index(st.get("name")) < names.index("Refresh hiring data"):
+        errors += fail("the nightly reads the ads after it builds the board (or before the crawl), so a night's "
+                       "reads are not on that night's board")
+    said = re.fullmatch(r"python scripts/read_descriptions\.py --limit \d+ --minutes (\d+)",
+                        str(st.get("run")).strip())
+    if not said or int(said.group(1)) >= int(str(st.get("timeout-minutes") or 0) or 0):
+        errors += fail(f"the nightly's ad read runs {st.get('run')!r}: a bounded read that ends itself inside "
+                       f"the step's timeout, never the fill")
+    if str(st.get("continue-on-error")) != "true" or not str(st.get("timeout-minutes") or "").isdigit() \
+            or int(st["timeout-minutes"]) > 30:
+        errors += fail("the nightly's ad read can fail or stall the night's crawl: continue-on-error and a "
+                       "timeout of half an hour at most")
+    if set(st.get("env") or {}) - {"WEB_BOT_AUTH_KEY"}:
+        errors += fail(f"the nightly's ad read is handed {sorted(st.get('env') or {})}: it calls no model and "
+                       f"needs no key but the signing one")
+    commit = next((x for x in steps if x.get("name") == "Commit the refreshed data"), {})
+    if "git add -A" not in str(commit.get("run")):
+        errors += fail("the nightly's commit no longer stages everything: data/jd/ would be read and never kept")
+    return errors
 
 
 def check_public_csv_neutralises_formulas() -> int:
@@ -131670,7 +132036,8 @@ _WBA_CRAWLING_STEPS = {
     "links.yml": ("Check every link the board publishes",),
     "news.yml": ("Re-read the newsrooms and the feeds",),
     "page-read-trial.yml": ("Read the sampled pages",),
-    "refresh.yml": ("Refresh hiring data", "Find logos for hiring companies that have none", "Build the job board"),
+    "refresh.yml": ("Refresh hiring data", "Find logos for hiring companies that have none",
+                    "Read the job ads the board's list answer leaves out", "Build the job board"),
     "role-review.yml": ("Read the new roles",),
     "write-profiles.yml": ("Write the write-ups",),
 }
@@ -132262,6 +132629,7 @@ def main() -> int:
     errors += check_a_registry_cannot_be_saved_over_the_other()
     errors += check_ats_advice_covers_the_board()
     errors += check_jd_backfill_targets_real_pages()
+    errors += check_the_description_reader_asks_each_board_its_own_way()
     errors += check_public_csv_neutralises_formulas()
     errors += check_pay_band_is_not_an_estimate()
     errors += check_shared_board_links_open_the_board()

@@ -9731,7 +9731,13 @@ fires.
   drops an ad the night its posting leaves the board; a redraw re-marks and
   never writes the store, so after anything but the crawl files an ad, run
   `quick_rebuild.py --write`. A dropped ad is still in git history.
-  `check_job_ad_text_lives_in_data_jd_only`.
+  `check_job_ad_text_lives_in_data_jd_only`. Ads that are only on a posting's
+  own page are read by `read_descriptions.py`, a step of the nightly before
+  the build (it ran nowhere from 2026-08-29 to 12-24): each board type by its
+  own reader in `ats.py`, every attempt a named outcome, exit 2 when a type
+  with 10+ attempts reads under 30%; never Workday there, never linkedin.com,
+  never an address two titles share. `--fill` is the one-time, no-crawl fill
+  (dry unless `--write`). `check_the_description_reader_asks_each_board_its_own_way`.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in

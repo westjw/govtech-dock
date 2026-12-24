@@ -5860,33 +5860,38 @@ def fetch_jobvite(ref) -> list[dict]:
             "location": re.sub(r"\s*,\s*", ", ", where),
             "url": url} for url, title, where in jobvite_rows(page, slug)]
     if FETCH_DETAILS:
-        # the ad and any stated pay are each posting's own schema.org block,
-        # read from the posting as itself, never from the employer's page an
-        # embedded posting sends a browser to
-        def detail(row):
-            nodes = jobposting_nodes(jobvite_posting(row["url"], slug))
-            # ONLY THE NODE THAT IS THIS POSTING gives the row its ad and its
-            # pay. Jobvite's own block names its job by "identifier" (the
-            # job's id, measured 2026-11-22 on Gigamon's postings); a node
-            # that names another id is another job, even alone on the page
-            # (fifth blind review), and of several only one naming this id
-            # counts.
-            job = row["url"].rstrip("/").rsplit("/", 1)[-1]
-
-            def names(n):
-                return [x for x in (n.get("url"), n.get("@id"), n.get("identifier"))
-                        if x not in (None, "", [], {})]
-            mine = [n for n in nodes if job in json.dumps(names(n))]
-            if mine:
-                nodes = mine[:1]
-            elif len(nodes) == 1 and not names(nodes[0]):
-                pass                            # one node that names no job: this page's own
-            else:
-                nodes = []
-            return ((plain_html(nodes[0].get("description") or ""), _schema_comp(nodes[0]))
-                    if nodes else ("", None))
-        _details(out, detail)
+        _details(out, lambda row: jobvite_ad(row["url"], slug))
     return out
+
+
+def jobvite_ad(url: str, slug: str) -> tuple[str, dict | None]:
+    """One Jobvite posting's ad and any stated pay: the posting's own
+    schema.org block, read from the posting as itself, never from the
+    employer's page an embedded posting sends a browser to. Its own function
+    (2026-12-24) so the nightly description read asks one posting exactly as
+    the crawl does behind FETCH_DETAILS, with one rule for which node is the
+    posting's."""
+    nodes = jobposting_nodes(jobvite_posting(url, slug))
+    # ONLY THE NODE THAT IS THIS POSTING gives the row its ad and its
+    # pay. Jobvite's own block names its job by "identifier" (the
+    # job's id, measured 2026-11-22 on Gigamon's postings); a node
+    # that names another id is another job, even alone on the page
+    # (fifth blind review), and of several only one naming this id
+    # counts.
+    job = url.rstrip("/").rsplit("/", 1)[-1]
+
+    def names(n):
+        return [x for x in (n.get("url"), n.get("@id"), n.get("identifier"))
+                if x not in (None, "", [], {})]
+    mine = [n for n in nodes if job in json.dumps(names(n))]
+    if mine:
+        nodes = mine[:1]
+    elif len(nodes) == 1 and not names(nodes[0]):
+        pass                            # one node that names no job: this page's own
+    else:
+        nodes = []
+    return ((plain_html(nodes[0].get("description") or ""), _schema_comp(nodes[0]))
+            if nodes else ("", None))
 
 # ---- jobvitefeed: a Jobvite account's XML feed,
 # app.jobvite.com/CompanyJobs/Xml.aspx?c=<company id>

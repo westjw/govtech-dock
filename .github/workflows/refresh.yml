@@ -205,6 +205,29 @@ jobs:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: python scripts/fetch_logos.py --limit 80
 
+      - name: Read the job ads the board's list answer leaves out
+        # The owner, 2026-12-24: "I want the full jd for every job on our
+        # site". Half the board's ads are not in any list answer: they are on
+        # each posting's own page, which the crawl does not open (one request a
+        # posting, on other people's servers). This opens a bounded number a
+        # night, each board type through its own reader, at most 120 on one
+        # host, and files the text under data/jd/ for the build below to mark
+        # and the commit step to keep. It ran nowhere from 2026-08-29 to
+        # 2026-12-24: 1,440 of 3,026 postings were unread that night.
+        # Before the build, so tonight's reads are on tonight's board. Workday
+        # is skipped here (the job's GOVTECH_DOCK_WORKDAY_SNAPSHOT): only the
+        # owner's machine asks Workday. No model, no key but the signing one.
+        # continue-on-error because an ad is never worth a day's crawl; the
+        # step itself exits 2, and shows red here, when a board type with ten
+        # or more attempts reads under 30% - a reader that has stopped working.
+        # --minutes 12 ends it cleanly inside the timeout (measured 2026-12-24:
+        # about 1 to 2 seconds a posting with its robots.txt, so 300 can pass 12).
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+        run: python scripts/read_descriptions.py --limit 300 --minutes 12
+
       - name: Build the job board
         id: build
         # Keeps every posting, not only AE reqs: the board and the intel both
