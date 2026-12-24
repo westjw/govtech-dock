@@ -1005,6 +1005,91 @@ def check_the_company_detail_ships() -> int:
     return errors
 
 
+def check_the_job_ads_ship_with_the_board() -> int:
+    """A mark on the board with no ad file on the site is a 404 on every such role.
+
+    A posting carrying `jd_chars` makes its role page fetch
+    data/jd/<company_id>.json. build_site copies NAMED files out of data/, not
+    the tree, so the ads ship only because one function copies them, and the
+    build refuses a board whose marked postings have no file beside them. The
+    review of 2026-12-24 emptied the copy loop and switched the refusal off
+    (`if False:`) and every check passed: the one assertion was that two
+    strings appear in the source, which both mutants leave in place.
+
+    So the function is RUN here on a small tree, and main() is read as syntax
+    (not as text: a call in a comment, or under an `if`, is not a call) for a
+    plain statement that calls it with the real data/jd, the output folder and
+    the board. A whole site build costs minutes; this costs none.
+    """
+    import ast
+    import contextlib
+    import io
+    import build_site as bs
+    errors = 0
+    board = {"postings": [{"id": "a::1", "company_id": "ad-co", "jd_chars": 900},
+                          {"id": "a::2", "company_id": "ad-co", "jd_chars": 700},
+                          {"id": "b::1", "company_id": "bare-co"},
+                          {"id": "c::1", "company_id": "other-co", "jd_chars": 800}]}
+
+    def ship(src, out, b):
+        """(files shipped, "" or what it refused with)."""
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                return bs.ship_ads(src, out, b), ""
+            except SystemExit as stop:
+                return None, str(stop.code)
+    with tempfile.TemporaryDirectory(prefix="selftest-ship-ads-") as t:
+        tmp = pathlib.Path(t)
+        src = tmp / "data" / "jd"
+        src.mkdir(parents=True)
+        body = {"ad-co": '{"ads": {"https://a.example.invalid/1": {"text": "one"}}}',
+                "other-co": '{"ads": {}}', "unmarked-co": '{"ads": {}}'}
+        for cid, text in body.items():
+            (src / f"{cid}.json").write_text(text)
+        (src / "ad-co.json.tmp").write_text("half written")
+        out = tmp / "out"
+        (out / "data").mkdir(parents=True)
+        n, refused = ship(src, out, board)
+        got = {f.name: f.read_text() for f in (out / "data" / "jd").glob("*")} if (out / "data" / "jd").exists() else {}
+        if refused or n != 3 or got != {f"{cid}.json": text for cid, text in body.items()}:
+            errors += fail(f"build_site.ship_ads shipped {n} file(s) {sorted(got)} (refusing: {refused[:80]!r}) "
+                           f"from a data/jd/ of three company files and one half-written one: every "
+                           f"*.json, byte for byte, and nothing else")
+        # the file missing from data/jd: the build stops, naming the company
+        (src / "other-co.json").unlink()
+        out2 = tmp / "out2"
+        (out2 / "data").mkdir(parents=True)
+        n, refused = ship(src, out2, board)
+        if n is not None or "refusing to ship" not in refused or "other-co" not in refused \
+                or "ad-co" in refused.replace("data/jd/", "") or "1 company" not in refused:
+            errors += fail(f"build_site.ship_ads answered {n!r} / {refused[:120]!r} for a board that marks a "
+                           f"company's postings and has no ad file for it: it must refuse, naming the company")
+        # no data/jd at all (a checkout before the first read): marks refuse,
+        # a board with no marks ships nothing and says so
+        out3 = tmp / "out3"
+        (out3 / "data").mkdir(parents=True)
+        n, refused = ship(tmp / "nowhere", out3, board)
+        bare, said = ship(tmp / "nowhere", out3, {"postings": [{"id": "b::1", "company_id": "bare-co"}]})
+        if n is not None or "2 company" not in refused or bare != 0 or said:
+            errors += fail(f"build_site.ship_ads with no data/jd/ answered {n!r} / {refused[:80]!r} for a marked "
+                           f"board and {bare!r} / {said[:80]!r} for an unmarked one: refuse the first, ship "
+                           f"nothing for the second")
+    # and the build CALLS it: a plain statement of main(), on the real folders
+    tree = ast.parse((ROOT / "scripts" / "build_site.py").read_text())
+    main_fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
+    calls = []
+    for stmt in (main_fn.body if main_fn else []):
+        if isinstance(stmt, (ast.Expr, ast.Assign)):
+            calls += [c for c in ast.walk(stmt) if isinstance(c, ast.Call)
+                      and isinstance(c.func, ast.Name) and c.func.id == "ship_ads"]
+    args = [ast.unparse(a) for a in calls[0].args] if len(calls) == 1 else []
+    if args != ["ROOT / 'data' / 'jd'", "out", "board"] or (calls and calls[0].keywords):
+        errors += fail(f"build_site.main() calls ship_ads {len(calls)} time(s) as a plain statement, with "
+                       f"{args}: once, on (ROOT / 'data' / 'jd', out, board), or the ads never reach the site "
+                       f"and the board's marks are 404s")
+    return errors
+
+
 def check_news_reads_a_date_only_where_a_reader_would() -> int:
     """The two date rules that let 292 dead newsrooms speak, and their limits.
 
@@ -40012,10 +40097,8 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
     for name in ("read_descriptions.py", "build_board.py", "jd_store.py", "quick_rebuild.py", "build_site.py"):
         if "jd_local" in (ROOT / "scripts" / name).read_text().replace("data/jd_local.json that existed", ""):
             errors += fail(f"scripts/{name} still names data/jd_local.json, which no checkout ever held")
-    bs_src = (ROOT / "scripts" / "build_site.py").read_text()
-    if '"data" / "jd"' not in bs_src or "refusing to ship: board.json marks postings" not in bs_src:
-        errors += fail("build_site no longer ships data/jd/ to the site, or no longer refuses a board "
-                       "whose marked postings have no ad file beside them")
+    # (that the site build ships data/jd/ and refuses a marked board without
+    # it is RUN, not read: check_the_job_ads_ship_with_the_board)
     # the nightly's redraws commit through lists of paths that do not name
     # data/jd/: quick_rebuild must stay read-only there
     qr_src = (ROOT / "scripts" / "quick_rebuild.py").read_text()
@@ -133372,6 +133455,7 @@ def main() -> int:
     errors += check_a_rival_category_over_the_blast_limit_lands_whole()
     errors += check_jobposting_never_invents_a_country()
     errors += check_the_company_detail_ships()
+    errors += check_the_job_ads_ship_with_the_board()
     errors += check_news_reads_a_date_only_where_a_reader_would()
     errors += check_news_record_names_its_company_without_the_cache()
     errors += check_every_dismiss_names_its_row()
