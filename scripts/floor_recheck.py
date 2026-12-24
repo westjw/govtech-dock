@@ -47,6 +47,10 @@ WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
     the TAG's year: a floor is filed under the tag, and no script rolls a tag,
     so anything else would file next year's exhibitors under last year's show.
     It reads `needs_person`, and an address that names no year is not fetched.
+  - An edition that has BEGUN is held to the same proof by both paths: a found
+    link, or the address on file, that names no year of the edition is not
+    read (`needs_person`), since a sponsors page rolls over in place to the
+    next edition after the show (3CMA, 2026-12-15).
   - What a check records on the row is `floor_checked_on`, `floor_check` and
     `floor_check_note` - and `floor_check` is one of:
         floor_read       the address on file answered with names (staged)
@@ -318,11 +322,26 @@ def check(c: dict, today: dt.date) -> dict:
     old = rolled_from(c, start)
 
     if held:
-        if old and not _shows_year("", held, {old}):
-            return {"kind": "needs_person", "staged": None,
-                    "note": (f"the row is tagged {old} and its dates are {start.year}'s: the address on "
-                             f"file names no {old}, so what it lists today may be the {start.year} "
-                             f"edition's; not read under the {old} tag")[:190]}
+        # THE ADDRESS ON FILE gets the test the found link gets below (blind review,
+        # 2026-12-24). The first guard here covered the rolled row alone, and an
+        # edition that had ENDED without rolling was still re-read from an address
+        # naming no year: the 3CMA case itself (2026-12-15: its sponsors page had
+        # rolled to the 2027 list, and 5 names were merged into the 2026 floor), which
+        # the unattended scrub has no second reader to catch. On 2026-12-24 four rows
+        # had that shape (IAEM 2026, Kentucky League of Cities 2026, Michigan Sheriffs
+        # Association 2026, Vermont League of Cities and Towns 2027), one of them due
+        # on 2027-01-03. An edition still ahead is read from its address as before.
+        years = _years(c, start)
+        if (ended or old) and not _shows_year("", held, years):
+            if old:
+                note = (f"the row is tagged {old} and its dates are {start.year}'s: the address on "
+                        f"file names no {old}, so what it lists today may be the {start.year} "
+                        f"edition's; not read under the {old} tag")
+            else:
+                note = (f"this edition began {start.isoformat()} and the address on file names no "
+                        f"{'/'.join(sorted(years))}: what it lists today may be the next edition's; "
+                        f"not read under this tag")
+            return {"kind": "needs_person", "staged": None, "note": note[:190]}
         st = sweep.sweep(c)
         if st.get("found"):
             # A READER'S "THIS PAGE IS NOT A FLOOR" STANDS UNLESS THE PAGE NOW

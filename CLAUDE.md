@@ -3489,6 +3489,8 @@ same test the sweep and the intake use.
   (31 rows), was staged under the 2026 tag by both paths. It now reads
   `needs_person`, and a year-less address is not fetched. Rolling the tag (a
   new tag for the new edition) is the owner's call: `conf-recheck-next-edition-page`.
+  The address on file of an edition that has BEGUN is held to the same proof as a
+  found link (the 3CMA case, 12-15): naming no year of the edition, it is not read.
 - **What it records on the row:** `floor_checked_on`, `floor_check` and
   `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
   address is filed with its source), `not_found_yet` (the pages we could read

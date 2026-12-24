@@ -61667,6 +61667,13 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
     page taken as a floor; a found address replacing one a person put there;
     a write that touches a row nobody checked or reformats the catalogue; and
     anything from here reaching companies.json.
+
+    AND THE EDITION A LIST IS FILED UNDER (2026-12-24): a rolled row (its tag a
+    year behind its dates) and an edition that has begun stage nothing from a
+    link, or from the address on file, that does not name the edition's year.
+    Mutants it catches: the rolled guard taking the dates' year as well as the
+    tag's (an address naming 2027 read under a 2026 tag); the address on file
+    of an ended edition re-read whatever it names; either guard removed.
     """
     import floor_recheck as fr
     import find_event_directories as fed
@@ -61877,6 +61884,30 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         c = fr.check({**rolled, "exhibitor_url": "https://past.test/exhibitors-2026"}, today)
         if c["kind"] != "floor_read" or (c["staged"] or {}).get("event_tag") != "G 2026":
             errors += fail(f"a rolled row's address on file that names the tag's year was refused: {c['kind']}")
+        # BLIND REVIEW (2026-12-24). The address on file may name the NEXT edition's year
+        # (/2027/exhibitors on a row tagged 2026, the audit's own evidence shape): the two
+        # held cases above were a year-less address and one naming 2026, so a guard that
+        # also took the dates' year passed. It is not read, and not fetched.
+        del fetched[:]
+        c = fr.check({**rolled, "exhibitor_url": "https://next.test/exhibitors-2027"}, today)
+        if c["kind"] != "needs_person" or c.get("staged") or fetched:
+            errors += fail(f"a rolled row's address on file naming the NEXT edition's year (2027) was read "
+                           f"under its 2026 tag: {c['kind']}, fetched {fetched}")
+        # ...AND AN EDITION THAT ENDED WITHOUT ROLLING (the 3CMA case, 2026-12-15: its
+        # sponsors page had rolled to the 2027 list and 5 names were merged into the 2026
+        # floor). The found link was already held to proof of the year; the address on
+        # file was re-read whatever it named (4 rows on 2026-12-24, one due 2027-01-03).
+        del fetched[:]
+        c = fr.check({**gone, "exhibitor_url": "https://onfile.test/floor"}, today)
+        if c["kind"] != "needs_person" or c.get("staged") or fetched:
+            errors += fail(f"an ended edition's address on file, naming no year, was re-read under the "
+                           f"edition that was held: {c['kind']}, fetched {fetched}")
+        if "2026-10-01" not in c["note"] or "2026" not in c["note"].replace("2026-10-01", ""):
+            errors += fail(f"an ended edition's note does not say when it began and which year the address "
+                           f"does not name: {c['note']}")
+        c = fr.check({**gone, "exhibitor_url": "https://past.test/exhibitors-2026"}, today)
+        if c["kind"] != "floor_read" or (c["staged"] or {}).get("event_tag") != "G 2026":
+            errors += fail(f"an ended edition's address on file that names its year was refused: {c['kind']}")
         c = fr.check({**base}, today)
         if c["kind"] != "no_event_page":
             errors += fail(f"a row with no event page reads {c['kind']}")
