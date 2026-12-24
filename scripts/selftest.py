@@ -22706,6 +22706,197 @@ def check_a_machine_date_five_items_share_is_refused() -> int:
     return errors
 
 
+def check_a_stored_news_date_does_not_move() -> int:
+    """THE FIRST DATE STICKS, AND NO SOURCE OUTRANKS ANOTHER (engines audit, 2026-12-24).
+
+    news.merge_items replaced the stored item with the day's reading, and on
+    GitHub the day's reading is the index card on a run whose index did not
+    change (no article is fetched) and the article on a run whose index did: 70
+    urls changed date two or more times over 14 commits of data/news.json
+    (12-21 to 12-24), 67 moves index-text to json-ld and 56 back. The proposed
+    cure, ranking article JSON-LD above index text, is wrong on its own example
+    (Intangles: the index prints July 7, the JSON-LD says October 7), so the
+    skeptic's holds instead: a stored date is not replaced by a later reading.
+
+    Driven through news.main() as three sweeps of one newsroom: with the
+    article, with the index alone (GitHub on an unchanged index), with the
+    article again stamping a new day (A-Frame stamps the day of the fetch) - the
+    date and its source stay the first sweep's in both orders, first_seen stays,
+    checked_on moves, and a card's reworded headline still reaches the store."""
+    errors = 0
+    cid = "ns-stick"
+    (d_idx, said_idx), (d_art, _), (d_art2, _) = _ns_day(20), _ns_day(60), _ns_day(1)
+    url = f"{_ns_site(cid)}/news/county-picks-us"
+    head = "County Board Picks Acme For Its Dispatch Centre"
+
+    def rec(with_article: str = "", card: str = head) -> dict:
+        pages = [_ns_index(cid, [("county-picks-us", card, said_idx)])]
+        if with_article:
+            pages.append({"url": url, "from_index": pages[0]["url"],
+                          "html": _ns_article(head, ld={"@type": "NewsArticle", "url": url,
+                                                         "datePublished": with_article})})
+        return {"id": cid, "news": pages}
+    reworded = "County Board Chooses Acme For Its Dispatch Centre"
+    for label, sweeps, want in (
+            ("the article first, then the index alone, then the article on a new day",
+             [rec(d_art), rec(), rec(d_art2)], (d_art, "json-ld")),
+            ("the index alone first, then the article", [rec(), rec(d_art), rec()], (d_idx, "index-text"))):
+        records = {cid: sweeps[0]}
+        with _ns_sweep(records) as st:
+            seen = []
+            for i, r in enumerate(sweeps):
+                records[cid] = r
+                st["run"]("--write")
+                got = (st["store"]().get(cid) or {})
+                if i == 0:
+                    # age the record, so a moved first_seen or checked_on shows
+                    got["checked_on"] = d_art
+                    for it in got.get("items") or []:
+                        it["first_seen"] = d_art
+                    (st["tmp"] / "news.json").write_text(json.dumps({cid: got}))
+                seen.append([(it.get("date"), it.get("date_source"), it.get("first_seen"))
+                             for it in got.get("items") or []])
+            if any(x != [(want[0], want[1], d_art)] for x in seen[1:]) or seen[0][0][:2] != want:
+                errors += fail(f"news.py --write, {label}: the item read {seen}; the first date "
+                               f"{want} must stand through every later sweep, with its first_seen")
+            if (st["store"]().get(cid) or {}).get("checked_on") != dt.date.today().isoformat():
+                errors += fail(f"news.py --write, {label}: checked_on did not move to today")
+        errors += 1 if st.get("leaked") else 0
+    # a card reworded on the page still reaches the store (the CenterEdge rule):
+    # where no article was ever read, the headline is the card's and follows it
+    records = {cid: rec()}
+    with _ns_sweep(records) as st:
+        st["run"]("--write")
+        records[cid] = rec(card=reworded)
+        st["run"]("--write")
+        it = ((st["store"]().get(cid) or {}).get("items") or [{}])[0]
+        if (it.get("headline"), it.get("date")) != (reworded, d_idx):
+            errors += fail(f"news.py --write: a card's reworded headline did not reach the stored "
+                           f"item ({it.get('headline')!r}, {it.get('date')}); only the date sticks")
+    errors += 1 if st.get("leaked") else 0
+    return errors
+
+
+def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
+    """THE ARTICLE'S OWN HEADLINE, AND NO CARD FURNITURE (engines audit, 2026-12-24).
+
+    The article's <h1> was used only when the index gave no headline, so a card's
+    label, date and reading time stayed the headline of a post we had read
+    (A-Frame, 19 of 25: "Requirements December 2026 - 7 min read"), and nothing
+    refused "Sign up on our mailing list" (Harmari, thirteen times), "SUBSCRIBE
+    TO ... NEWS", Webflow's "This is some text inside of a div block." or the
+    same headline at a second address (556 items). Held here:
+
+    - news.extract takes the article's own headline over the card's, unless the
+      door refuses it or another article page read in the sweep prints the same
+      one (a template's <h1>), and says so on the item (headline_source);
+    - news.merge_items keeps a stored article headline when a later sweep reads
+      only the card (GitHub, on an unchanged index), and takes a new one from
+      the article itself;
+    - news._headline peels a trailing "<date> | N min read" and a bullet in
+      front, keeping the date as the card's;
+    - news.check_news_item refuses a reading-time chip left in a headline, a
+      call to sign up or subscribe, and the placeholder sentence, and keeps the
+      stories that merely contain those words;
+    - news.shelf_door lets one headline stand once per company (the newest, the
+      lowest address on a tie) and takes stored furniture out."""
+    import news
+    errors = 0
+    cid = "ns-head"
+    today = dt.date.today().isoformat()
+    (d, said), (d_old, said_old) = _ns_day(12), _ns_day(50)
+    co = {"id": cid, "website": _ns_site(cid)}
+    teaser = "A Long Teaser About Permits That Is Not The Headline"
+    real = ["SOW Against PWS: Which One Should Your County Use", "Five Counties Move Their Permit Desks To Acme"]
+
+    def rec(h1s: list, cards: list | None = None) -> dict:
+        cards = cards or [f"{teaser} {i}" for i in range(len(h1s))]
+        pages = [_ns_index(cid, [(f"story-number-{i}", cards[i], said) for i in range(len(h1s))])]
+        for i, h in enumerate(h1s):
+            if h is not None:
+                pages.append({"url": f"{_ns_site(cid)}/news/story-number-{i}", "from_index": pages[0]["url"],
+                              "html": _ns_article(h, under=said)})
+        return {"id": cid, "news": pages}
+
+    def heads(got) -> list:
+        return sorted((i["url"][-1], i["headline"], i.get("headline_source")) for i in got["items"])
+    got = news.extract(co, rec(real), today)
+    if heads(got) != [("0", real[0], "article"), ("1", real[1], "article")]:
+        errors += fail(f"news.extract kept the card's words over the article's own headline: {heads(got)}")
+    same = "Latest Updates From The Acme Team"
+    got = news.extract(co, rec([same, same]), today)
+    if heads(got) != [("0", f"{teaser} 0", None), ("1", f"{teaser} 1", None)]:
+        errors += fail(f"news.extract took an <h1> two article pages share as each one's headline: {heads(got)}")
+    got = news.extract(co, rec(["Acme Blog", real[1]]), today)
+    if heads(got) != [("0", f"{teaser} 0", None), ("1", real[1], "article")]:
+        errors += fail(f"news.extract: an article headline the door refuses must leave the card's "
+                       f"standing: {heads(got)}")
+    # through the sweep: the article's headline, once stored, is not the card's again
+    records = {cid: rec(real)}
+    with _ns_sweep(records) as st:
+        st["run"]("--write")
+        records[cid] = rec([None, None])                       # the index alone
+        st["run"]("--write")
+        after = sorted((i["url"][-1], i["headline"], i.get("headline_source"))
+                       for i in (st["store"]().get(cid) or {}).get("items") or [])
+        if after != [("0", real[0], "article"), ("1", real[1], "article")]:
+            errors += fail(f"news.py --write: a sweep that read only the card put its words back over "
+                           f"the article's stored headline: {after}")
+        fixed = "SOW Against PWS: Which One Should Your City Use"
+        records[cid] = rec([fixed, real[1]])
+        st["run"]("--write")
+        after = {i["url"][-1]: i["headline"] for i in (st["store"]().get(cid) or {}).get("items") or []}
+        if after.get("0") != fixed:
+            errors += fail(f"news.py --write: the article's own new headline did not replace its old "
+                           f"one: {after}")
+    errors += 1 if st.get("leaked") else 0
+    # the card's chips
+    story = "State College Chooses Acme To Check Its Course Pages"
+    for raw, want in ((f"{story} {said} | < 1 min read", (story, d)),
+                      (f"\u2022 2 min read PRESS RELEASE: {story}", (story, None)),
+                      (f"{story} {said} \u00b7 6 min read Read \u2192", (story, d)),
+                      (f"Requirements {dt.date.fromisoformat(d):%B %Y} \u00b7 7 min read", ("Requirements", None)),
+                      ("Acme Wins A Five Minute Read Award For Clarity",
+                       ("Acme Wins A Five Minute Read Award For Clarity", None))):
+        if news._headline(raw) != want:
+            errors += fail(f"news._headline({raw[:50]!r}) = {news._headline(raw)}, expected {want}")
+    # the door
+    ok = {"url": f"{_ns_site(cid)}/news/story-number-0", "date": d}
+    for head, refused in (("Requirements and more about this 7 min read", True),
+                          ("Sign up on our mailing list", True),
+                          ("SUBSCRIBE TO ACME NEWS", True),
+                          ("Join our mailing list for monthly updates", True),
+                          ("This is some text inside of a div block.", True),
+                          ("Lorem ipsum dolor sit amet consectetur", True),
+                          ("City Signs Up For The New Acme Permit Portal", False),
+                          ("Subscriber Growth Hits A Record At Acme", False),
+                          ("Acme Wins A Five Minute Read Award For Clarity", False)):
+        why = news.check_news_item({**ok, "headline": head}, {"u": head}, co, today)
+        if bool(why) != refused or (refused and not str(why).startswith("5.")):
+            errors += fail(f"the news door on {head!r}: {why!r}, expected "
+                           f"{'a furniture refusal' if refused else 'to keep it'}")
+
+    def item(slug: str, head: str, date: str = d, **kw) -> dict:
+        return {"url": f"{_ns_site(cid)}/{slug}", "headline": head, "date": date, "date_source": "index-text",
+                "first_seen": d_old, "kind": "press", "kind_rule": None, **kw}
+    # one headline, one item
+    twice = [item("post/county-picks-us", real[1]), item("blog/county-picks-us", real[1]),
+             item("news/an-older-copy", real[1], d_old), item("news/another-story", real[0])]
+    kept, off = news.shelf_door(twice)
+    if [i["url"].split(".example/")[1] for i in kept] != ["blog/county-picks-us", "news/another-story"] \
+            or len(off) != 2 or not all(str(x["why"]).startswith("8.") for x in off):
+        errors += fail(f"news.shelf_door on one headline at three addresses kept "
+                       f"{[i['url'] for i in kept]}: the newest stands, the lowest address on a tie")
+    store = {cid: {"checked_on": d_old, "state": "items",
+                   "items": [item("news/an-older-copy", real[1], d_old),
+                             item("news/sign-up", "Sign up on our mailing list", d_old)]}}
+    got = news.merge_items(store, cid, [item("blog/county-picks-us", real[1])], "items", today)
+    if [i["url"].split(".example/")[1] for i in got["items"]] != ["blog/county-picks-us"]:
+        errors += fail(f"news.merge_items left a stored duplicate or stored furniture standing: "
+                       f"{[i['url'] for i in got['items']]}")
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -128542,8 +128733,9 @@ def check_the_news_sweep_keeps_reader_items() -> int:
     times a day over every newsroom and finds nothing dated on the pages the
     reader was needed for; it merges (news.merge_items), so a sweep after a land
     leaves the reader's items where they are. Where the parser itself reads one
-    of those urls, the parser's headline and date win - today's reading, as for
-    any stored item - and first_seen stays the day the item was first shown."""
+    of those urls, the parser's headline wins - today's reading, as for any
+    stored item - while the date first stored stays (the first date sticks,
+    2026-12-24) and first_seen stays the day the item was first shown."""
     import fetch_profiles as fp
     import news
     import news_reader as nr
@@ -128575,10 +128767,15 @@ def check_the_news_sweep_keeps_reader_items() -> int:
             if (by.get(ub) or {}).get("date_source") != "reader":
                 errors += fail(f"news.py --write after a land lost the reader's item: {sorted(by)}")
             a = by.get(ua) or {}
-            want = ("reader", "2026-12-10") if page != html_page else ("index-text", "2026-12-11")
+            want = ("reader", "2026-12-10")
             if (a.get("date_source"), a.get("date")) != want or a.get("first_seen") != "2026-12-12":
                 errors += fail(f"news.py --write: the shared url is {a}; want source/date {want} and "
                                "first_seen the land's day")
+            want_head = ("Acme Opens New Regional Office In Ohio" if page != html_page
+                         else "Acme Opens Its New Regional Office In Ohio Today")
+            if a.get("headline") != want_head:
+                errors += fail(f"news.py --write: the shared url's headline is {a.get('headline')!r}, "
+                               f"want {want_head!r} (the parser's reading where it read one)")
     errors += 1 if st.get("leaked") else 0
     return errors
 
@@ -132910,6 +133107,8 @@ def main() -> int:
     errors += check_one_bad_news_page_does_not_stop_the_sweep()
     errors += check_an_article_is_dated_by_its_own_node_and_its_own_headline()
     errors += check_a_machine_date_five_items_share_is_refused()
+    errors += check_a_stored_news_date_does_not_move()
+    errors += check_news_headline_is_the_articles_own_and_furniture_is_refused()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()
