@@ -23011,6 +23011,103 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
     return errors
 
 
+def check_the_news_door_command_only_takes_out() -> int:
+    """news_door.py HOLDS THE STORE TO THE DOOR AND DOES NOTHING ELSE (2026-12-24).
+
+    A stored date sticks, so a rule about dates reaches a stored item only by
+    taking it out and letting the next sweep read it from nothing; that is this
+    command, run once on 2026-12-24 (1,334 of 22,423 items at 259 companies).
+    It is news.shelf_door with nothing known to be printed. Held on a sandbox
+    store: without --write nothing is written; with it the five items sharing a
+    machine date, the furniture headline and the repeated headline leave and
+    every other item is byte for byte what it was (nothing re-dated, re-worded
+    or added); a company it empties is none_found; checked_on does not move; a
+    company it does not touch is untouched; the newsroom pages of the companies
+    that lost an item to its date or its headline have their sha forgotten in
+    the committed index, so the next sweep follows their articles, and no other
+    entry is touched; a second run takes nothing; and the file imports no
+    fetcher and no model."""
+    import fetch_profiles as fp
+    import news
+    import news_door
+    errors = 0
+    d, _ = _ns_day(40)
+
+    def item(cid: str, slug: str, head: str, src: str = "index-text", date: str = d) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/{slug}", "headline": head, "date": date,
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None}
+    cluster = [item("ns-a", f"post-{i}", f"A Story About Town Number {i} And Its Permits", "json-ld")
+               for i in range(5)]
+    fine = [item("ns-a", "kept-one", "County Board Picks Acme For Its Dispatch Centre"),
+            item("ns-a", "kept-two", "Acme Opens A Second Office For Its Field Crews", "json-ld", _ns_day(41)[0])]
+    store = {
+        "ns-a": {"checked_on": d, "state": "items", "items": cluster + fine + [
+            item("ns-a", "sign-up", "Sign up on our mailing list"),
+            item("ns-a", "kept-one-again", "County Board Picks Acme For Its Dispatch Centre", date=_ns_day(45)[0])]},
+        "ns-b": {"checked_on": d, "state": "items",
+                 "items": [item("ns-b", f"post-{i}", f"B Story About Town Number {i} And Its Roads", "og:published")
+                           for i in range(6)]},
+        "ns-c": {"checked_on": d, "state": "items", "items": [item("ns-c", "only", "One Good Story About A County")]},
+        "ns-d": {"checked_on": d, "state": "unread", "items": []}}
+    before = _data_fingerprint()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-door-"))
+    keep = (news.STORE, fp.INDEX)
+    news.STORE, fp.INDEX = tmp / "news.json", tmp / "index.json"
+    index = {cid: {"news": [{"url": f"{_ns_site(cid)}/news", "chars": 900, "sha": "abc"},
+                            {"url": f"{_ns_site(cid)}/news/post-0", "chars": 900, "sha": "def",
+                             "from_index": f"{_ns_site(cid)}/news"}]} for cid in store}
+    # ns-e loses only a repeated headline: reading it again cures nothing
+    store["ns-e"] = {"checked_on": d, "state": "items", "items": [
+        item("ns-e", "one", "One Good Story About A County Road"),
+        item("ns-e", "one-again", "One Good Story About A County Road")]}
+    index["ns-e"] = {"news": [{"url": f"{_ns_site('ns-e')}/news", "chars": 900, "sha": "abc"}]}
+    try:
+        news.write_store(store)
+        fp.save_index(index)
+        raw, raw_index = news.STORE.read_bytes(), fp.INDEX.read_bytes()
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            news_door.main([])
+        if news.STORE.read_bytes() != raw or fp.INDEX.read_bytes() != raw_index \
+                or "LOOKED ONLY" not in said.getvalue():
+            errors += fail("news_door.py without --write changed the store or the index, or did not "
+                           "say it only looked")
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            news_door.main(["--write"])
+        got = json.loads(news.STORE.read_text())
+        a = got["ns-a"]["items"]
+        if sorted(a, key=lambda x: x["url"]) != sorted(fine, key=lambda x: x["url"]):
+            errors += fail(f"news_door.py --write left {[i['url'][-14:] for i in a]} at ns-a: the two "
+                           f"good items must stand exactly as stored and the other seven leave")
+        if got["ns-b"] != {"checked_on": d, "state": "none_found", "items": []}:
+            errors += fail(f"news_door.py --write: a company left with nothing is none_found with its "
+                           f"checked_on unmoved, not {got['ns-b']}")
+        if got["ns-c"] != store["ns-c"] or got["ns-d"] != store["ns-d"]:
+            errors += fail("news_door.py --write changed a company with nothing to take out")
+        out = said.getvalue()
+        if "14 of 18 item(s) at 3 of 4 companies" not in out or "ns-a" not in out or "ns-b" not in out:
+            errors += fail(f"news_door.py does not print what left, per company and in all: {out[-300:]!r}")
+        shas = {cid: [pg.get("sha") for pg in e["news"]] for cid, e in json.loads(fp.INDEX.read_text()).items()}
+        if shas != {"ns-a": [None, "def"], "ns-b": [None, "def"], "ns-c": ["abc", "def"],
+                    "ns-d": ["abc", "def"], "ns-e": ["abc"]}:
+            errors += fail(f"news_door.py --write must forget the newsroom sha of the companies that lost "
+                           f"an item to its date or headline, and of no other: {shas}")
+        once = news.STORE.read_bytes()
+        with contextlib.redirect_stdout(io.StringIO()):
+            news_door.main(["--write"])
+        if news.STORE.read_bytes() != once:
+            errors += fail("news_door.py --write a second time changed the store again")
+    finally:
+        news.STORE, fp.INDEX = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    if _data_fingerprint() != before:
+        errors += fail("the news_door check changed the real data/")
+    src = (ROOT / "scripts" / "news_door.py").read_text()
+    if re.search(r"^\s*(?:import|from)\s+(?:ats|llm|requests|fetch_profiles|news_reader|read_page)\b", src, re.M) \
+            or re.search(r"\bfp\.(?!index\(|save_index\(|INDEX\b)\w+", src):
+        errors += fail("news_door.py imports a fetcher or the model: it reads data/news.json and nothing else")
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -133295,6 +133392,7 @@ def main() -> int:
     errors += check_a_stored_news_date_does_not_move()
     errors += check_news_headline_is_the_articles_own_and_furniture_is_refused()
     errors += check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered()
+    errors += check_the_news_door_command_only_takes_out()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()
