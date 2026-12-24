@@ -9787,7 +9787,11 @@ fires.
 - **The nightly is scheduled 05:23 UTC** because GitHub starts it 4-9 hours
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
   out (`watchdog.deploy_faults`) and whether a role review reached main in the
-  last three days (`watchdog.role_review_faults`).
+  last three days (`watchdog.role_review_faults`). It also reads the dates the
+  two weekly sweeps write (`watchdog.weekly_sweep_faults`, 2026-12-24): fewer
+  than 10 discovery probes, or no link check, in 9 days opens the issue. The
+  failed discovery of 12-13 would have opened it on 12-16.
+  `check_watchdog_sees_a_weekly_sweep_that_never_ran`.
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out
@@ -10632,6 +10636,12 @@ Two steps are done. Neither rewrites `suppliers.json`: each writes its own file.
     93% right website, 96% right sector and 76% exact category.
   - 40 of 87 HELD suppliers had a real website, so the held pile is partly
     a review queue.
+  - On the board it is a gate since 2026-12-24 (`admin.without_website`, asked
+    in `save_companies`): a new in-scope company with no website is refused,
+    and so is blanking one. A record that already lacked one, and any record
+    out of scope, is left alone. A website that is on file and dead or hidden
+    is NOT decided there (open problem `co-website-hidden-or-dead-what-then`).
+    `check_a_company_on_the_board_always_has_a_website` also holds the live file.
 - The export is written for SLED HQ, and **HQ does not read it yet** (checked
   in HQ's tree on 2026-10-22, every branch). The contract, the 10-05 taxonomy
   change and the 10-19 rebuild are in `docs/hq-supplier-export.md`. It has

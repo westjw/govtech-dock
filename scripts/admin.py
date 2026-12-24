@@ -176,6 +176,52 @@ def read_companies() -> list:
     return data
 
 
+def last_read() -> list | None:
+    """companies.json as read_companies() last handed it out: the before-image
+    of the write in progress (None when nothing was read)."""
+    return _LAST_COMPANIES
+
+
+def without_website(before: list | None, after: list) -> str | None:
+    """The refusal for a write that would leave an in-scope company with no
+    website it did not already lack, or None.
+
+    THE WEBSITE RULE WAS THE OWNER'S WORDS AND NOBODY'S CODE ("nothing
+    publishes without a confirmed website", 2026-10-04). The 15 records that
+    broke it were cleaned by hand on 10-20 and nothing refused the next one:
+    validate() never asked for a website, and three doors that add a company
+    (a research candidate, an agent's card, an approved submission) wrote
+    whatever website they were handed, None included. On 2026-12-24 the only
+    four records with no website are out of scope; this keeps it so.
+
+    WHAT IT DOES NOT DECIDE: a company whose website is on file and dead, or
+    hidden by the link check, is untouched here (that is the owner's open
+    question). It refuses only the write that would put a record on the
+    board with the field empty: a NEW in-scope record with none, or an
+    in-scope record whose website the write blanks. A record that already
+    lacked one before the write is left alone, so an unrelated save is never
+    held hostage by it."""
+    def bare(c) -> bool:
+        return isinstance(c, dict) and not c.get("out_of_scope") \
+            and not str(c.get("website") or "").strip()
+    was = {c.get("id"): c for c in (before or []) if isinstance(c, dict)}
+    for c in after:
+        if not bare(c):
+            continue
+        old = was.get(c.get("id"))
+        if old is not None and bare(old):
+            continue
+        who = c.get("name") or c.get("id") or "?"
+        if old is None:
+            return (f"{who}: a new company needs a website - nothing publishes without a "
+                    f"confirmed website (owner, 2026-10-04). Add its own website, or do not "
+                    f"add it")
+        return (f"{who}: this would leave a company on the board with no website - nothing "
+                f"publishes without a confirmed website (owner, 2026-10-04). Save its right "
+                f"website, or rule it out of scope in the same step")
+    return None
+
+
 def save_companies(companies: list, action: str, why: str = "",
                    by: str = "owner", force: bool = False,
                    extra: dict | None = None) -> str | None:
@@ -207,6 +253,12 @@ def save_companies(companies: list, action: str, why: str = "",
                 "there is no before-state to journal. Call admin.read_companies() "
                 "and modify what it returns.")
     before = _LAST_COMPANIES
+    # THE ONE DOOR EVERY ADDER USES. Three of the five scripts that append a
+    # company never call validate() at all, so the website rule is asked
+    # here, of the before-image only this function is sure to hold.
+    bare = without_website(before, companies)
+    if bare:
+        return "refused: " + bare
     _eid, refusal = journal.record("companies.json", before, companies,
                                    action, by, why, force, extra)
     if refusal:
@@ -251,12 +303,20 @@ def save_decisions(name: str, after, action: str, why: str = "",
     return None
 
 
-def validate(companies: list) -> str | None:
+def validate(companies: list, before: list | None = None) -> str | None:
     """The invariants selftest.py enforces, checked before a write lands.
 
     Returning the first failure rather than raising keeps the browser's error
     readable, and refusing the whole write keeps the file consistent.
+
+    `before` is the file as it was read (last_read()): given it, a write that
+    would leave an in-scope company with no website is refused here, in the
+    words save_companies() would use (without_website).
     """
+    if before is not None:
+        bare = without_website(before, companies)
+        if bare:
+            return bare
     schema = read("schema.json", {"sectors": []})
     cats = {s["name"]: set(s["categories"]) for s in schema["sectors"]}
     # OLD NAMES ARE ALIASES, NEVER LIVE VALUES (scripts/group_names.py). A
@@ -5239,8 +5299,13 @@ def act_patch(body: dict) -> dict:
                 fields["year_founded"] = int(raw)
             else:
                 return {"error": f"year_founded must be a whole year, not {raw!r}"}
+    was = dict(c)
     for k in touched:
         c[k] = fields[k]
+    # said here, in the desk's words, before the journal's door says it
+    bare = without_website([was], [c])
+    if bare:
+        return {"error": bare + ". Nothing was written."}
     err = validate(companies)
     if err:
         return {"error": err}
@@ -5900,6 +5965,9 @@ def act_resolve_submission(body: dict) -> dict:
                        "added from a submission; board not discovered yet"},
             "source": "submission", "added_on": dt.date.today().isoformat(),
         })
+        bare = without_website([], companies[-1:])
+        if bare:
+            return {"error": bare + ". The submission stays pending."}
         err = validate(companies)
         if err:
             return {"error": err}

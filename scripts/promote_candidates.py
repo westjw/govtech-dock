@@ -309,7 +309,7 @@ def main() -> int:
 
     # Validate the whole file the way admin does, then land atomically. A bad
     # batch is refused entire rather than half-written.
-    problem = admin.validate(companies)
+    problem = admin.validate(companies, before=admin.last_read())
     if problem:
         print(f"REFUSED: {problem}", file=sys.stderr)
         return 1

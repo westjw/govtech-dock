@@ -57253,6 +57253,113 @@ def check_save_needs_read() -> int:
 
 
 
+def check_a_company_on_the_board_always_has_a_website() -> int:
+    """No write can leave an in-scope company with no website, and none is on file.
+
+    The owner's rule (2026-10-04) is "nothing publishes without a confirmed
+    website". The 15 records breaking it were cleaned by hand on 10-20 and
+    nothing refused the next one: validate() never asked for a website, and
+    three doors that add a company wrote whatever website they were handed (a
+    research candidate, an agent's card, an approved submission; two of them
+    never call validate at all). So the rule is asked in save_companies, the
+    one writer every adder uses, of its own before-image: a NEW in-scope
+    record with no website is refused, and so is blanking an in-scope
+    record's website. What a dead or hidden website should do to a listing is
+    the owner's question and is not decided here: a record that already
+    lacked one is left alone, and out of scope is always allowed.
+    """
+    import admin
+    errors = 0
+    live = json.loads((ROOT / "data" / "companies.json").read_text())
+    bare = [c["id"] for c in live if not c.get("out_of_scope")
+            and not str(c.get("website") or "").strip().lower().startswith(("http://", "https://"))]
+    if bare:
+        errors += fail(f"{len(bare)} in-scope compan{'y has' if len(bare) == 1 else 'ies have'} no website on "
+                       f"file ({', '.join(bare[:6])}): nothing publishes without a confirmed website. Save "
+                       f"its website, or rule it out of scope")
+
+    def co(cid, **kw):
+        return {"id": cid, "name": cid.title(), "sector": "Public Safety", "category": "Police",
+                "description": "x", "govtech": True, "vendor_type": "GovTech Product",
+                "website": f"https://{cid}.example", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "checked": None}, **kw}
+    old = [co("zz-kept"), co("zz-legacy", website=None), co("zz-out", website=None, out_of_scope={"on": "x"})]
+    cases = (
+        ("a new company with no website", old + [co("zz-new", website=None)], "new company needs a website"),
+        ("a new company whose website is spaces", old + [co("zz-new", website="  ")], "new company needs a website"),
+        ("a new company with a website", old + [co("zz-new")], None),
+        ("a new company with none, out of scope", old + [co("zz-new", website=None, out_of_scope={"on": "x"})], None),
+        ("blanking an in-scope website", [co("zz-kept", website=None)] + old[1:], "with no website"),
+        ("blanking it and ruling it out in one step",
+         [co("zz-kept", website=None, out_of_scope={"on": "x"})] + old[1:], None),
+        ("a record that already lacked one, untouched", list(old), None),
+        ("a record ruled back into scope with no website",
+         old[:2] + [co("zz-out", website=None)], "with no website"),
+    )
+    for what, after, want in cases:
+        got = admin.without_website(old, after)
+        if (want is None) != (got is None) or (want and want not in got):
+            errors += fail(f"without_website on {what}: {got!r}, wanted {want!r}")
+        via = admin.validate(after, before=old) if want else None
+        if want and (not via or want not in via):
+            errors += fail(f"validate(before=...) on {what} did not refuse it: {via!r}")
+    schema = json.loads((ROOT / "data" / "schema.json").read_text())
+    subs = {"items": [{"id": "zz-s1", "kind": "company", "name": "Zz Sent In", "url": None, "status": "pending"},
+                      {"id": "zz-s2", "kind": "company", "name": "Zz Sent Well", "url": "https://zz-sent-well.example",
+                       "status": "pending"}]}
+    with _sandbox_admin({"companies.json": old, "schema.json": schema, "submissions.json": subs}) as tmp:
+        if admin.validate(admin.read_companies()):
+            return errors + fail(f"fixture: the sandbox companies do not validate: {admin.validate(admin.read_companies())}")
+        fields = {"sector": "Public Safety", "category": "Police", "description": "x"}
+        r = admin.act_resolve_submission({"id": "zz-s1", "action": "approve", "by": "owner", "why": "fixture",
+                                          "fields": dict(fields, name="Zz Sent In")})
+        if not r.get("error") or "needs a website" not in r["error"]:
+            errors += fail(f"approving a submitted company with no website added it: {r}")
+        r = admin.act_resolve_submission({"id": "zz-s2", "action": "approve", "by": "owner", "why": "fixture",
+                                          "fields": dict(fields, name="Zz Sent Well")})
+        if r.get("error"):
+            errors += fail(f"approving a submitted company that has a website was refused: {r}")
+        on_file = {c["id"] for c in json.loads((tmp / "companies.json").read_text())}
+        if "zz-sent-in" in on_file or "zz-sent-well" not in on_file:
+            errors += fail(f"after the two approvals the file holds {sorted(on_file)}")
+        cos = admin.read_companies()
+        cos.append(co("zz-new", website=None))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if not bad or "needs a website" not in bad:
+            errors += fail(f"save_companies took a new in-scope company with no website: {bad!r}")
+        if any(c["id"] == "zz-new" for c in json.loads((tmp / "companies.json").read_text())):
+            errors += fail("the refused write reached companies.json")
+        cos = admin.read_companies()
+        cos.append(co("zz-new"))
+        bad = admin.save_companies(cos, "selftest-add", why="fixture", by="agent:selftest")
+        if bad:
+            errors += fail(f"save_companies refused a new company that has a website: {bad}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": ""}, "why": "fixture", "by": "owner"})
+        if not r.get("error") or "no website" not in r["error"]:
+            errors += fail(f"the desk's patch blanked an in-scope company's website: {r}")
+        r = admin.act_patch({"id": "zz-kept", "fields": {"website": "https://kept-new.example"},
+                             "why": "fixture", "by": "owner"})
+        if r.get("error"):
+            errors += fail(f"the desk's patch could not correct a website: {r}")
+        r = admin.act_patch({"id": "zz-legacy", "fields": {"description": "y"}, "why": "fixture", "by": "owner"})
+        if r.get("error"):
+            errors += fail(f"a record that already lacked a website cannot be edited at all: {r}")
+    # the doors the 2026-12-24 audit named say it before the journal does
+    src = _code_only(ROOT / "scripts" / "admin.py")
+    if "without_website([was], [c])" not in src[src.find("def act_patch("):src.find("def clean_url(")]:
+        errors += fail("the desk's patch no longer asks the website rule of the record it edits")
+    if "without_website([], companies[-1:])" not in src:
+        errors += fail("approving a submitted company no longer asks the website rule of the record it adds")
+    if "admin.validate(companies, before=admin.last_read())" not in _code_only(ROOT / "scripts" / "promote_candidates.py"):
+        errors += fail("promote_candidates no longer hands validate() the before-image")
+    save = src[src.find("def save_companies("):src.find("def save_decisions(")]
+    if "without_website(before, companies)" not in save:
+        errors += fail("save_companies no longer asks the website rule: two adders (an agent's card, the "
+                       "public form) never call validate at all")
+    return errors
+
+
+
 def check_review_findings() -> int:
     """The 2026-08-28 admin review's confirmed findings, held closed.
 
@@ -66266,6 +66373,77 @@ def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
     if not any(f["what"].startswith("no role review") and f["hard"] for f in got):
         errors += fail(f"watchdog.check() did not carry the role review's fault: {got}")
     return errors
+
+
+def check_watchdog_sees_a_weekly_sweep_that_never_ran() -> int:
+    """A weekly discovery sweep or link check that silently did not run is a fault.
+
+    Nothing in the watchdog read either workflow. A run that fails sends
+    GitHub's red mail (discovery, 2026-12-13); a run cancelled in the shared
+    data queue, or displaced by a newer queued one, sends nothing, and from
+    2026-12-27 the conference scrub joins that queue on discovery's day.
+    weekly_sweep_faults reads the dates each sweep writes into its own file:
+    hard past WEEKLY_STALE_DAYS, quiet inside it, not fooled by the single
+    entry a desk probe writes, and silent where the files are not there.
+    """
+    import datetime as dt
+    import watchdog
+    errors = 0
+    today = dt.date.today()
+
+    def ago(days: int) -> str:
+        return (today - dt.timedelta(days=days)).isoformat()
+
+    def log(days_ago: int, n: int = 40, extra: dict | None = None) -> dict:
+        d = {f"zz-{i}": {"on": ago(days_ago), "found": False, "note": "no board found"} for i in range(n)}
+        d.update(extra or {})
+        return d
+    fresh = {"checked_on": ago(2), "links": {}}
+    # NINE DAYS, in numbers: one missed week is the next run's to catch up
+    # (a Sunday sweep is 7 days old on the next Sunday and GitHub starts it
+    # hours late), two is the machinery. A looser constant must fail here.
+    cases = (
+        ("both ran this week", log(3), fresh, []),
+        ("discovery last ran nine days ago", log(9), fresh, []),
+        ("discovery last ran ten days ago", log(10), fresh, ["discovery"]),
+        ("discovery missed, one desk probe yesterday", log(14, extra={"zz-desk": {"on": ago(1)}}), fresh,
+         ["discovery"]),
+        ("the link check last ran ten days ago", log(3), {"checked_on": ago(10), "links": {}}, ["link check"]),
+        ("the link check last ran nine days ago", log(3), {"checked_on": ago(9), "links": {}}, []),
+        ("a link file with no date", log(3), {"links": {"x": []}}, ["link check"]),
+        ("both stopped", log(30), {"checked_on": ago(30), "links": {}}, ["discovery", "link check"]),
+    )
+    for label, lg, health, want in cases:
+        got = watchdog.weekly_sweep_faults(log=lg, health=health, on=today)
+        said = [next((k for k in ("discovery", "link check") if k in what), what) for what, _why, _h in got]
+        if said != want:
+            errors += fail(f"watchdog on '{label}': faults {said}, expected {want}")
+        if any(not hard for _w, _y, hard in got):
+            errors += fail(f"watchdog on '{label}': a weekly sweep that stopped must be a hard fault")
+    keep = watchdog.DATA
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            watchdog.DATA = pathlib.Path(d)
+            if watchdog.weekly_sweep_faults(on=today):
+                errors += fail("with no discovery_log.json and no link_health.json the watchdog invents a fault")
+            (watchdog.DATA / "discovery_log.json").write_text(json.dumps(log(12)))
+            (watchdog.DATA / "link_health.json").write_text(json.dumps({"checked_on": ago(12), "links": {}}))
+            if len(watchdog.weekly_sweep_faults(on=today)) != 2:
+                errors += fail("the watchdog does not read the two sweeps' own files from data/")
+            (watchdog.DATA / "board.json").write_text(json.dumps({
+                "generated": today.isoformat(), "postings": [{"id": "x"}], "organizations": []}))
+            whats = [f["what"] for f in watchdog.check()]
+            if not any("discovery" in x for x in whats) or not any("link check" in x for x in whats):
+                errors += fail(f"watchdog.check() does not carry the weekly sweeps' faults: {whats}")
+    finally:
+        watchdog.DATA = keep
+    # the two workflows still write the dates this reads
+    for yml, need in (("discovery.yml", "data/discovery_log.json"), ("links.yml", "data/link_health.json")):
+        if need not in (ROOT / ".github" / "workflows" / yml).read_text():
+            errors += fail(f"{yml} no longer stages {need}, the file the watchdog reads its last run from")
+    return errors
+
 
 
 def check_watchdog_is_independent() -> int:
@@ -132249,6 +132427,7 @@ def main() -> int:
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
     errors += check_watchdog_sees_a_role_review_that_did_not_run()
+    errors += check_watchdog_sees_a_weekly_sweep_that_never_ran()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
@@ -132348,6 +132527,7 @@ def main() -> int:
     errors += check_the_shift_runs_right_under_its_own_script()
     errors += check_admin_guards()
     errors += check_save_needs_read()
+    errors += check_a_company_on_the_board_always_has_a_website()
     errors += check_role_promotion()
     errors += check_render_rotation()
     errors += check_page_reader_holds_every_role_to_the_page()
