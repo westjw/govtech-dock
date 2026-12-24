@@ -4016,8 +4016,11 @@ Built in round 5 (2026-12-17), the facts stage:
     quote's words, an amount made of its quote's sums and nothing else, a head
     count's words in its quote - in the stage and at the strict door;
   - the facts stage never reads, and its strict door never lands, a conference a
-    person holds (`conference_facts.held_by_person`: a ruled tag, an open
-    conferences problem's subject, a "Held for owner" row), counted in the summary;
+    person holds (`conference_facts.held_by_person`: a ruled tag, the subject of an
+    open dates, process or facts problem, a "Held for owner" row), counted in the
+    summary. Only those topics (`HOLD_TOPICS`, the dates stage's own plus facts,
+    2026-12-24): the first rule was "whatever its topic", and one floors pile filed
+    12-23 with 34 subjects turned 1 hold into 20 (APTA, NACo, NIGP, NLC and more);
   - a floor name carrying a phone number is never harvested (`privacy.phone_in`, the
     role reviewer's patterns) nor filed by intake; a gate check reads every name
     field of the files the scrub writes (0 of 36,210 on 2026-12-17);

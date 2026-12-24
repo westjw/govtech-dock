@@ -127168,29 +127168,58 @@ def check_the_facts_stage_files_no_bare_name_and_only_the_pages_words() -> int:
 
 
 def _fx_held_problems() -> list:
-    """A live facts run over four conferences: one free, one the owner RULED on
-    (conference_date_rulings.json), one the subject of an OPEN conferences problem in the
-    register (whatever its topic), one whose dates_note says "Held for owner": [] when
-    only the free one is read, the other three are counted by their code in the report,
-    the summary and the --limits line, none of their pages is fetched, and the strict door
-    refuses a read of any of them while a hand read is not asked."""
+    """A live facts run over five conferences: one free, one the owner RULED on
+    (conference_date_rulings.json), one the subject of an OPEN facts problem in the
+    register, one whose dates_note says "Held for owner", and one the subject of an open
+    FLOORS problem: [] when the free one and the floors one are read, the other three are
+    counted by their code in the report, the summary and the --limits line, none of their
+    pages is fetched, and the strict door refuses a read of any of them while a hand read
+    is not asked.
+
+    THE FLOORS ONE IS NOT HELD (engines audit, 2026-12-24). This fixture's docstring said
+    "whatever its topic", and the rule it pinned was a session's, not the owner's: on
+    2026-12-23 one pile filing about held conference tags (conf-tags-held-untraced, topic
+    floors, 34 subjects) turned the facts stage's 1 hold into 20 (APTA, NACo, NIGP, NLC
+    City Summit and sixteen more). The hold is now the dates stage's own topics (dates,
+    process) plus facts, each tried here against scrub_dates.held_subjects, and a
+    resolved row of any topic holds nothing."""
     import conference_facts as cf
     import open_problems as op
+    import scrub_dates as sdx
     import scrub_facts as sfx
     held = {"Ruled Expo 2099": "ruled", "Problem Expo 2099": "open_problem", "Owner Expo 2099": "held_for_owner"}
-    sites = {t: f"https://{t.split()[0].lower()}-expo.test/" for t in held}
-    rows = [_fx_row(), *(_fx_row(t, t[:-5], sites[t]) for t in held)]
-    rows[-1]["dates_note"] = "Held for owner: which edition its tag follows is his to say."
+    free = "Floors Expo 2099"
+    sites = {t: f"https://{t.split()[0].lower()}-expo.test/" for t in (*held, free)}
+    rows = [_fx_row(), *(_fx_row(t, t[:-5], sites[t]) for t in held), _fx_row(free, free[:-5], sites[free])]
+    rows[-2]["dates_note"] = "Held for owner: which edition its tag follows is his to say."
     pages = dict(_fx_pages(), **{u: _sd_page(t, f"<h1>Exhibit at the {t}</h1><p>{_FX_BOOTH}</p>")
                                 for t, u in sites.items()})
     out = []
+
+    def register(topic: str = "facts") -> list:
+        return [{"id": "conf-fixture-open", "area": "conferences", "status": "open", "topic": topic,
+                 "subject_ids": ["Problem Expo 2099"]},
+                {"id": "conf-fixture-floors", "area": "conferences", "status": "open", "topic": "floors",
+                 "kind": "pile", "count": 34, "subject_ids": [free]},
+                {"id": "conf-fixture-closed", "area": "conferences", "status": "resolved", "topic": "facts",
+                 "subject_ids": ["Gamma Expo 2099"]}]
     with _fx_world(rows, pages, _fx_answer()) as w:
         (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
             {"Ruled Expo 2099": {"outcome": "ended", "by": "owner", "on": "2099-01-01"}}))
-        op.save([{"id": "conf-fixture-open", "area": "conferences", "status": "open", "topic": "facts",
-                  "subject_ids": ["Problem Expo 2099"]},
-                 {"id": "conf-fixture-closed", "area": "conferences", "status": "resolved", "topic": "facts",
-                  "subject_ids": ["Gamma Expo 2099"]}], op.FILE)
+        # each topic the register knows: the facts stage holds what the dates stage holds
+        # (an edition or a process question) and its own topic, and no other
+        for topic in op.TOPICS:
+            op.save(register(topic), op.FILE)
+            facts_holds = cf.held_by_person().get("Problem Expo 2099") == "open_problem"
+            dates_holds = "Problem Expo 2099" in sdx.held_subjects()
+            if facts_holds != (dates_holds or topic == "facts"):
+                out.append(f"an open {topic} problem's subject: the facts stage "
+                           f"{'holds' if facts_holds else 'reads'} it, the dates stage "
+                           f"{'holds' if dates_holds else 'reads'} it")
+            if free in cf.held_by_person():
+                out.append(f"the subject of an open floors problem is held from the facts stage "
+                           f"(beside an open {topic} problem)")
+        op.save(register(), op.FILE)
         got = cf.held_by_person()
         if got != held:
             out.append(f"held_by_person gives {got}, not {held}")
@@ -127200,9 +127229,14 @@ def _fx_held_problems() -> list:
         lines = "\n".join(sfx.summary_lines(rep))
         if not all(t in lines for t in held):
             out.append("the summary does not name the conferences a person holds")
-        asked = [t for t, u in sites.items() if any(str(f).startswith(u) for f in w.fetched)]
+        asked = [t for t in held if any(str(f).startswith(sites[t]) for f in w.fetched)]
         if asked:
             out.append(f"pages of conferences a person holds were fetched: {asked}")
+        if not any(str(f).startswith(sites[free]) for f in w.fetched):
+            out.append("the subject of an open floors problem was not read by the facts stage")
+        refusal = cf.apply_reads([{"tag": free}], False, "agent:selftest", strict=True, today=_FX_TODAY)
+        if any("a person holds" in str(x) for x in refusal["refused"]):
+            out.append("the strict door refuses the subject of an open floors problem as held")
         facts = _fx_facts(w)
         if sorted(facts) != ["Gamma Expo 2099"]:
             out.append(f"the facts filed are for {sorted(facts)}, not only the free conference")
@@ -127226,10 +127260,12 @@ def check_the_facts_stage_never_reads_what_a_person_holds() -> int:
     on the first Sunday's list, and CJJ 2026 - whose open problem asks the owner which
     event its tag follows - about fourth, so its prices would answer his question in
     public. Now conference_facts.held_by_person names them (a ruled tag, every subject of
-    an open conferences problem, a "Held for owner" row); the stage skips and counts them
-    (report, summary, --limits) and the scrub's strict door refuses them, while a hand
-    read is not asked. Mutants it catches: no holds at all; the stage's queue reading
-    them; the door landing them."""
+    an open dates, process or facts problem, a "Held for owner" row); the stage skips and
+    counts them (report, summary, --limits) and the scrub's strict door refuses them, while
+    a hand read is not asked. NOT the subject of a problem about something else (engines
+    audit, 2026-12-24: a floors pile filed 12-23 turned 1 hold into 20; _fx_held_problems
+    says how). Mutants it catches: no holds at all; the stage's queue reading them; the
+    door landing them; every topic holding again."""
     import conference_facts as cf
     import scrub_facts as sfx
     errors = 0
@@ -127259,6 +127295,14 @@ def check_the_facts_stage_never_reads_what_a_person_holds() -> int:
                 errors += fail(f"the facts held check passes {label}")
         finally:
             cf.held_by_person, sfx.queue = keep_held, keep_queue
+    keep_topics = cf.HOLD_TOPICS
+    try:
+        import open_problems as op
+        cf.HOLD_TOPICS = op.TOPICS
+        if not _fx_held_problems():
+            errors += fail("the facts held check passes every topic holding a conference again")
+    finally:
+        cf.HOLD_TOPICS = keep_topics
     errors += _scrub_real_unchanged(real, "the facts held check")
     return errors
 

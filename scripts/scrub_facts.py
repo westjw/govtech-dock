@@ -286,8 +286,8 @@ def queue(today: dt.date, tries: dict, cap: int) -> dict:
     """{items, waiting, resting, held {code: [tag]}}: the brief's conferences in the tries
     file's order - never tried first (in the brief's own order), then the longest since
     tried - less the resting ones, and less every conference A PERSON HOLDS
-    (conference_facts.held_by_person: a ruled tag, an open conferences problem's subject,
-    a "Held for owner" row), which is counted and named, never read (whole-scrub review,
+    (conference_facts.held_by_person: a ruled tag, the subject of an open dates, process
+    or facts problem, a "Held for owner" row), which is counted and named, never read (whole-scrub review,
     2026-12-17: MESC 2026, ruled ended, was ninth on the first Sunday's list, and CJJ
     2026, whose open problem asks him which event its tag follows, about the fourth)."""
     brief = cf.brief(None, today=today)["conferences"]
