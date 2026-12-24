@@ -23104,6 +23104,15 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
                        ("Acme Wins A Five Minute Read Award For Clarity", None))):
         if news._headline(raw) != want:
             errors += fail(f"news._headline({raw[:50]!r}) = {news._headline(raw)}, expected {want}")
+    # a card that is a long rule of dashes must not stall the sweep: the trailing-chip
+    # search re-read the run from every position in it (34 s for 20,000 dashes, measured
+    # 2026-12-24; main took none). Linear now, so this is far inside the allowance.
+    import time
+    began = time.monotonic()
+    ruled = news._headline("-" * 20000 + f" {story} " + "\u2014 " * 5000 + "6 min read")
+    if time.monotonic() - began > 5 or ruled[0].strip("- ") != story:
+        errors += fail(f"news._headline took {time.monotonic() - began:.1f}s on a card with long runs "
+                       f"of dashes, or lost its story: {ruled[0][-60:]!r}")
     # the door
     ok = {"url": f"{_ns_site(cid)}/news/story-number-0", "date": d}
     for head, refused in (("Requirements and more about this 7 min read", True),

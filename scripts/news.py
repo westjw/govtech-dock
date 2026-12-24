@@ -376,9 +376,15 @@ READ_TIME = re.compile(r"^\s*\d{1,3}\s*min(?:ute)?s?\s+read\b[\s:|\u00b7\u2013\u
 # RELEASE: <headline>" behind a bullet READ_TIME's ^ never got past: 54 stored
 # headlines at 8 companies carried a reading-time chip on 2026-12-24. The date
 # in a trailing chip is the card's date, as a leading one is.
+#
+# (the lookbehind: the chip is looked for from the START of a run of
+# separators only. Without it the search tried every position inside the run
+# and re-read the rest of it each time - a card whose text was a rule of
+# 20,000 dashes took 34 seconds here, 0.00 on main, and one page must not
+# cost the sweep. Blind review's timing probe, 2026-12-24.)
 LEAD_BULLET = re.compile(r"^[\s\u2022\u00b7|]+")
 TAIL_CHIP = re.compile(
-    r"[\s|\u00b7\u2022\u2013\u2014-]*"
+    r"(?<![\s|\u00b7\u2022\u2013\u2014-])[\s|\u00b7\u2022\u2013\u2014-]*"
     r"(?:(?P<date>(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+"
     r"(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?20\d\d)[\s|\u00b7\u2022\u2013\u2014-]*)?"
     r"(?:<\s*)?\d{1,3}\s*min(?:ute)?s?\.?\s+read\b[\s.]*"
