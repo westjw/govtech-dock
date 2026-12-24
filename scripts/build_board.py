@@ -1147,8 +1147,10 @@ def _abroad(row: dict) -> bool:
 _JD_CACHE: dict | None = None
 
 
-def jd_backfilled(row: dict, url: str) -> dict:
-    """`row`, with a cached description filled in if it has none of its own."""
+def jd_backfilled(row: dict, url: str, rid: str | None = None) -> dict:
+    """`row`, with a cached description filled in if it has none of its own.
+    An address two titles share is stamped per posting (`url#rid`,
+    read_descriptions.worklist), and that reading is this posting's alone."""
     global _JD_CACHE
     if _JD_CACHE is None:
         try:
@@ -1160,7 +1162,7 @@ def jd_backfilled(row: dict, url: str) -> dict:
     jd = row.get("jd")
     if isinstance(jd, str) and jd.strip():
         return row
-    hit = _JD_CACHE.get(url)
+    hit = (_JD_CACHE.get(f"{url}#{rid}") if rid else None) or _JD_CACHE.get(url)
     # THE CACHE HOLDS PAY EXCERPTS, NOT ADS (salary.pay_excerpt, 2026-10-08):
     # `read_on` says the description was read, `pay_text` is what parse() can
     # use from it - empty when it stated no pay, which is still a reading.
@@ -4430,7 +4432,7 @@ def main() -> int:
                 "location": published_location(loc), "is_us": us,
                 # pay and jd_seen, derived off j["jd"]. The text itself is not
                 # copied into this dict and does not leave this loop.
-                **derived(jd_backfilled(j, url)),
+                **derived(jd_backfilled(j, url, rid)),
                 "url": safe_url(url),
                 "sector": c["sector"], "category": c["category"],
                 # extra departments this vendor also sells into, so a

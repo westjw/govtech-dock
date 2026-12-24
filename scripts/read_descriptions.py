@@ -50,12 +50,32 @@ of refresh.yml now, before the build, and four things changed with that:
   a 403 is an answer for the rest of that host's rows, never a reason to try
   the next one.
 
-NOT READ HERE, and each is said in the run's own output: the boards whose
-reader needs a key the board does not keep (Rippling's record uuid, Oracle's
-requisition id, Eightfold's and Phenom's position ids), Paylocity and ADP
-(no reader), a posting that shares its address with another, linkedin.com
-(never asked), Workday whenever GOVTECH_DOCK_WORKDAY_SNAPSHOT is set (only
-the owner's Mac asks Workday), and TriNet Hire (the owner's call, open).
+THREE MORE THINGS IT READS, since the review of 2026-12-24 counted what was
+still unread after a fill and a night's batch (1,390 of 3,092):
+
+  A COMPANY'S OWN PAGE WITH NO JobPosting BLOCK (114 of the 157 asked had their
+  ad on the page all the same): the page's own text under the posting's own
+  heading (page_ad.posting_ad), from the one request already made. It refuses
+  rather than guesses: a listing, an error, a teaser, another title are "not
+  read". JazzHR's posting page falls back to it too.
+
+  FIVE VENDORS WHOSE POSTING'S ID WAS SAID TO BE MISSING. Four are in the
+  posting's own address (ADP, Oracle, Eightfold, Phenom). Rippling's is not -
+  every row carries the board's address - so the board's list is asked once a
+  night and the record found by its title; two records under one title are
+  filed only where their ads are the same words.
+
+  A CAREERS PAGE THAT PRINTS EVERY AD ON ITSELF (page_ad.sections): asked once
+  a night, each title's ad cut at the page's own boundary. A posting at an
+  address it shares with another title is filed and stamped under that address
+  and its own id (`key`, exactly jd_store.plan's), never the address alone.
+  No id and no link on the board changes for any of this.
+
+NOT READ HERE, and each is said in the run's own output: IBM (its page answers
+our crawler 202 and empty), Paylocity and TriNet Hire (the owner's call, open;
+by address as well as by board type), linkedin.com (never asked), Workday
+whenever GOVTECH_DOCK_WORKDAY_SNAPSHOT is set (only the owner's Mac asks
+Workday), and a posting on any other board type at an address it shares.
 
 WHAT READING ONE BUYS. Three things, and they compound:
 
@@ -73,7 +93,8 @@ WHY A CACHE FILE AND NOT A WRITE INTO board.json. board.json is rebuilt from
 scratch by every crawl, so anything written into it directly is destroyed on
 the next run - and hand-editing it would be the same class of mistake as
 hand-editing a history snapshot. What the build needs from each description
-lands in data/jd_cache.json keyed by the posting's own url, and build_board
+lands in data/jd_cache.json keyed by the posting's own url (`url#posting id`
+where two titles share it), and build_board
 reads that cache for any row whose fetcher returned no description. A cache
 entry is therefore always a FALLBACK: a fresher reading from the board itself
 always wins.
@@ -116,6 +137,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import ats                                                  # noqa: E402
 import jd_store                                             # noqa: E402
+import page_ad                                              # noqa: E402
 import salary                                               # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -153,6 +175,9 @@ NO_FLOOR = {"html"}
 # between companies.
 FILL_PAUSE = 1.0
 NEVER_HOSTS = ("linkedin.com",)          # manual.py: LinkedIn is never scraped
+# Vendors waiting on the owner's ruling: not asked, whatever board type the
+# posting's company is filed as (NO_KEY_TYPES holds the same two by type).
+WAITING_HOSTS = ("paylocity.com", "trinethire.com")
 
 
 def on_workday(url: str) -> bool:
@@ -223,8 +248,13 @@ def _schema_ad(row: dict, *, alone_is_mine: bool) -> str:
     section page - and filing one job's description under another's title is
     worse than having none.
     """
+    return _schema_ad_on(ats._page(row["url"]).text or "", row, alone_is_mine=alone_is_mine)
+
+
+def _schema_ad_on(page: str, row: dict, *, alone_is_mine: bool) -> str:
+    """_schema_ad, of a page already read."""
     url = row["url"]
-    nodes = ats.jobposting_nodes(ats._page(url).text or "")
+    nodes = ats.jobposting_nodes(page)
     described = [n for n in nodes if isinstance(n.get("description"), str) and n["description"].strip()]
     if not described:
         raise NoAd(url)
@@ -278,45 +308,156 @@ def _jobvite(row: dict) -> str:
     return ats.jobvite_ad(row["url"], ats.jobvite_slug(row["ref"]))[0]
 
 
+# One answer several rows are read from (a Rippling board's list, a careers page
+# that prints every ad): asked once a run, a failure included, or the second row
+# would ask a host that has just refused the first.
+_ONCE: dict = {}
+
+
+def _once(key: tuple, ask):
+    if key not in _ONCE:
+        try:
+            _ONCE[key] = (ask(), None)
+        except Exception as exc:          # noqa: BLE001 - raised again below, for every row
+            _ONCE[key] = (None, exc)
+    got, exc = _ONCE[key]
+    if exc is not None:
+        raise exc
+    return got
+
+
+def _own_text(page: str, row: dict) -> str:
+    """The ad as the page prints it, where it carries no JobPosting block
+    (page_ad.posting_ad), with its refusals under this script's names."""
+    try:
+        return page_ad.posting_ad(page, row.get("title") or "", row.get("others") or (), row["url"])
+    except page_ad.Closed as exc:
+        raise Gone(row["url"]) from exc
+    except page_ad.NotThisPosting as exc:
+        raise NotThisPosting(row["url"]) from exc
+    except page_ad.NoAd as exc:
+        raise NoAd(row["url"]) from exc
+
+
+_BAMBOO_URL = re.compile(r"https://[a-z0-9-]+\.bamboohr\.com/careers/\d+/?\Z")
+
+
+def _own_site(row: dict) -> str:
+    """A posting on a company's own site. Its JobPosting block where the page
+    has one that names it, else the page's own text. An address that is another
+    vendor's posting page is read as that vendor's. A page several postings
+    share (`shares`) is asked once and each title's own section taken."""
+    url = row["url"]
+    if row.get("shares"):
+        ads = _once(("page", url), lambda: page_ad.sections(ats._page(url).text or "", row.get("titles") or ()))
+        ad = ads.get(ats.plain(str(row.get("title") or "")))
+        if ad is None:
+            raise NoAd(url)
+        return ad
+    if _BAMBOO_URL.match(url):
+        return _bamboohr(row)
+    if url.startswith(ats.ADP_POSTING + "?"):
+        return _adp(row)
+    page = ats._page(url).text or ""
+    try:
+        return _schema_ad_on(page, row, alone_is_mine=False)
+    except NoAd:
+        return _own_text(page, row)
+
+
+def _jazzhr(row: dict) -> str:
+    page = ats._page(row["url"]).text or ""
+    try:
+        return _schema_ad_on(page, row, alone_is_mine=True)
+    except NoAd:
+        return _own_text(page, row)
+
+
+def _adp(row: dict) -> str:
+    return ats.adp_ad(row["url"], row.get("title") or "")
+
+
+# The most records asked to settle which of several under one title is ours.
+RIPPLING_TWINS = 3
+
+
+def _rippling(row: dict) -> str:
+    """The record found by title on the board's list (asked once a run). Two
+    records under one title are told apart by nothing the board keeps, so the
+    ad is filed only where all of them carry the same words."""
+    slug, want = row["ref"], ats.plain(str(row.get("title") or ""))
+
+    def listed():
+        got = ats.rippling_records(slug)
+        time.sleep(PAUSE)                 # (the record is the next request to the same host)
+        return got
+    ids = [uuid for title, uuid in _once(("rippling", slug), listed) if title == want]
+    if not ids:
+        raise Gone(row["url"])            # the list answered and no longer carries it
+    if len(ids) > RIPPLING_TWINS:
+        raise NotThisPosting(row["url"])
+    ads = []
+    for i, uuid in enumerate(ids):
+        if i:
+            time.sleep(PAUSE)
+        ads.append(_once(("rippling", slug, uuid), lambda: ats.rippling_ad(slug, uuid, want)))
+    if len(set(ads)) != 1:
+        raise NotThisPosting(row["url"])
+    return ads[0]
+
+
 READERS = {
     "successfactors": _successfactors,
     "bamboohr": _bamboohr,
     "smartrecruiters": _smartrecruiters,
     "jobvite": _jobvite,
     # an ATS's own posting page carries that posting and no other
-    "jazzhr": lambda r: _schema_ad(r, alone_is_mine=True),
+    "jazzhr": _jazzhr,
     "breezy": lambda r: _schema_ad(r, alone_is_mine=True),
     "applicantpro": lambda r: _schema_ad(r, alone_is_mine=True),
     "icims": lambda r: _schema_ad(r, alone_is_mine=True),
     "workday": lambda r: _schema_ad(r, alone_is_mine=True),
-    # a company's own careers site: only a node that names this posting
-    "html": lambda r: _schema_ad(r, alone_is_mine=False),
+    # a company's own careers site: only a node, or a heading, that names this posting
+    "html": _own_site,
+    # the posting's id is in its own address; each answer is held to it and to the title
+    "adp": _adp,
+    "oracle": lambda r: ats.oracle_ad_at(r["url"], r["ref"], r.get("title") or ""),
+    "phenom": lambda r: ats.phenom_ad_at(r["url"], r["ref"], r.get("title") or ""),
+    "eightfold": lambda r: ats.eightfold_ad_at(r["url"], r["ref"], r.get("title") or ""),
+    # its id is not on the board: looked up on the board's own list
+    "rippling": _rippling,
 }
+# The types whose reader can tell postings at ONE address apart, and so the
+# only ones asked about an address two titles share, or the board's own.
+SHARED_TYPES = {"html", "rippling"}
+# Where a type's requests go when it is not the posting's address: what the
+# host cap and the refusal rule count.
+ASKED_HOST = {"rippling": urllib.parse.urlsplit(ats.RIPPLING_API).hostname}
 # Boards that publish the description only on the posting page, AND give that
 # posting a page of its own. Everything else either hands the description over
 # in the list response we already make - those are free and already read - or
 # has nothing a second request would find.
 #
-# RIPPLING IS THE INSTRUCTIVE EXCLUSION, and it is why this is not just "every
+# RIPPLING IS THE INSTRUCTIVE CASE, and it is why this is not just "every
 # type ats.py has a detail reader for". Its postings all carry the BOARD's url
 # - 90 postings across 21 urls, `ats.rippling.com/<slug>/jobs` - so there is no
 # per-posting page to open. Fetching it 90 times would download the same JS
 # shell 90 times, find no JobPosting block in any of them, and record 90
 # postings as read-and-empty, which is a false "they stated no pay" written 90
 # times over. Caught by a real run returning 1 of 12; the eleven were all
-# Rippling asking the same url.
+# Rippling asking the same url. It was excluded for that until 2026-12-24; it
+# is read now by its own reader, which never opens that address (_rippling).
 #
-# The rule this encodes is held per POSTING now, not per type (worklist): an
+# The rule this encodes is held per POSTING, not per type (worklist): an
 # address that two different titles at one company carry, or that is the
-# company's board itself, is never asked. check_jd_backfill_targets_real_pages
-# re-derives that from the board rather than trusting this set.
+# company's board itself, is asked only by a reader that finds each posting's
+# own ad there (SHARED_TYPES), and every such row is keyed per posting.
+# check_jd_backfill_targets_real_pages re-derives that from the board rather
+# than trusting this set.
 DETAIL_TYPES = set(READERS)
-# Unread, with a reader in ats.py that needs a key the BOARD does not keep (or
-# no reader at all): counted and said by every run, never asked.
-NO_KEY_TYPES = {"rippling": "the record's uuid", "oracle": "the requisition id",
-                "eightfold": "the position id", "phenom": "the job's ids",
-                "paylocity": "no reader: the list sends no description and no posting link",
-                "adp": "no reader", "trinethire": "the owner's call (robots content signals)",
+# Unread, with no reader: counted and said by every run, never asked.
+NO_KEY_TYPES = {"paylocity": "the owner's call; the list sends no description and no posting link",
+                "trinethire": "the owner's call (robots content signals)",
                 "ibmcareers": "its page answers our crawler 202 and empty"}
 
 
@@ -337,6 +478,15 @@ def _host(url: str) -> str:
     return (urllib.parse.urlsplit(url or "").hostname or "").lower()
 
 
+def asked_host(row: dict) -> str:
+    """The host a row's requests go to."""
+    return ASKED_HOST.get(row.get("ats")) or _host(row["url"])
+
+
+def _under(url: str, hosts) -> bool:
+    return any(_host(url) == h or _host(url).endswith("." + h) for h in hosts)
+
+
 def _days_since(day: str, today: dt.date) -> int:
     try:
         return (today - dt.date.fromisoformat(day)).days
@@ -346,7 +496,12 @@ def _days_since(day: str, today: dt.date) -> int:
 
 def worklist(board: dict, companies: list, only: str | None, today: dt.date | None = None,
              skipped: collections.Counter | None = None) -> list[dict]:
-    """One row per posting ADDRESS that should be asked, in rotation order.
+    """One row per posting ADDRESS that should be asked, in rotation order - or
+    per posting, where an address carries more than one title.
+
+    `key` is what a row is filed and stamped under: its address, or
+    `address#posting id` where two titles share it (jd_store.plan's own rule,
+    so the build finds the ad where it looks).
 
     WHAT IS ASKED: a posting on a board type with a reader here, at an address
     of its own, whose ad is not on file (data/jd/) - or is on file from the
@@ -355,8 +510,9 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     crawl refreshes it at no cost.
 
     WHAT IS NOT, counted into `skipped` by reason: an address two different
-    titles at the company carry or that is the company's board (no page of the
-    posting's own: see DETAIL_TYPES), linkedin.com, Workday under the snapshot
+    titles at the company carry or that is the company's board, on a type whose
+    reader cannot tell them apart (SHARED_TYPES), linkedin.com, the vendors
+    waiting for the owner (WAITING_HOSTS), Workday under the snapshot
     switch - the board type AND any address on Workday's hosts (on_workday) -
     one whose last attempt failed inside RETRY_DAYS (so a killed run picks up
     where it stopped: what it read is on file, what failed waits).
@@ -374,8 +530,10 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     by_id = {c.get("id"): c for c in companies}
     boards = {o.get("id"): o.get("board_url") for o in board.get("organizations") or [] if isinstance(o, dict)}
     titles: dict[tuple, set] = collections.defaultdict(set)
+    open_at: dict[str, set] = collections.defaultdict(set)    # company -> every title it has open
     for p in board.get("postings", []):
         titles[(p.get("company_id"), p.get("url"))].add(p.get("title"))
+        open_at[p.get("company_id")].add(p.get("title"))
     docs: dict[str, dict] = {}
     rows: dict[tuple, dict] = {}
     for p in board.get("postings", []):
@@ -399,7 +557,11 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             continue
         if cid not in docs:
             docs[cid] = jd_store.load(JD, cid)
-        have = docs[cid].get(url)
+        many = len(titles[(cid, url)]) > 1
+        if many and not p.get("id"):
+            continue                      # (nothing to file it under)
+        key = f"{url}#{p['id']}" if many else url
+        have = docs[cid].get(key)
         if jd_store.has_text(have) and (have.get("source") != "detail"
                                         or _days_since(have.get("read_on"), today) < jd_store.REREAD_DAYS):
             continue
@@ -408,15 +570,19 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
         if ats.WORKDAY_SNAPSHOT and (atype == "workday" or on_workday(url)):
             skipped["workday (only the owner's machine asks Workday)"] += 1
             continue
-        if any(_host(url) == h or _host(url).endswith("." + h) for h in NEVER_HOSTS):
+        if _under(url, NEVER_HOSTS):
             skipped["linkedin.com (never asked)"] += 1
             continue
+        if _under(url, WAITING_HOSTS):
+            skipped["waiting for the owner (Paylocity, TriNet Hire)"] += 1
+            continue
         ref = a.get("ref")
-        if len(titles[(cid, url)]) > 1 or url.rstrip("/") in {str(boards.get(cid) or "").rstrip("/"),
-                                                             str(ref if isinstance(ref, str) else "").rstrip("/")}:
+        shares = many or url.rstrip("/") in {str(boards.get(cid) or "").rstrip("/"),
+                                             str(ref if isinstance(ref, str) else "").rstrip("/")}
+        if shares and atype not in SHARED_TYPES:
             skipped["no page of its own (shares its address)"] += 1
             continue
-        prev = cache.get(url) or {}
+        prev = cache.get(key) or {}
         tried = prev.get("tried") or ""
         # (`why` is the last attempt's failure: a re-read that fails keeps the
         # old reading's `read_on`, and must wait like any other failure rather
@@ -424,13 +590,14 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
         if tried and (prev.get("why") or not prev.get("read_on")) and _days_since(tried, today) < RETRY_DAYS:
             skipped[f"failed inside {RETRY_DAYS} days"] += 1
             continue
-        row = rows.setdefault((cid, url), {
-            "url": url, "title": p.get("title"), "company": p.get("company"),
+        row = rows.setdefault((cid, key), {
+            "url": url, "key": key, "shares": shares, "titles": sorted(t for t in titles[(cid, url)] if t),
+            "others": sorted(t for t in open_at[cid] if t and t != p.get("title")), "title": p.get("title"), "company": p.get("company"),
             "company_id": cid, "ats": atype, "ref": ref, "ids": [],
             "reread": jd_store.has_text(have), "tried": tried})
         if p.get("id"):
             row["ids"].append(p["id"])
-    out = sorted(rows.values(), key=lambda r: (r["tried"] or "", r["url"]))
+    out = sorted(rows.values(), key=lambda r: (r["tried"] or "", r["key"]))
     return interleave(out)
 
 
@@ -466,17 +633,22 @@ def interleave(rows: list[dict]) -> list[dict]:
 
 def capped(rows: list[dict], limit: int, host_cap: int = HOST_CAP) -> tuple[list[dict], int]:
     """The first `limit` rows with no host asked more than `host_cap` times,
-    and how many rows the host cap held back for another night."""
+    and how many rows the host cap held back for another night. A Rippling
+    board's first row costs two: its list, then its record."""
     per: collections.Counter = collections.Counter()
     out, held = [], 0
+    listed: set = set()
     for r in rows:
         if len(out) >= max(0, limit):
             break
-        h = _host(r["url"])
-        if per[h] >= host_cap:
+        h = asked_host(r)
+        cost = 2 if r.get("ats") == "rippling" and r.get("ref") not in listed else 1
+        if per[h] + cost > host_cap:
             held += 1
             continue
-        per[h] += 1
+        per[h] += cost
+        if cost == 2:
+            listed.add(r.get("ref"))
         out.append(r)
     return out, held
 
@@ -490,12 +662,12 @@ def outcome_of(exc: BaseException) -> str:
         return "gone"                     # (a hop to the site's list is the posting closed)
     if isinstance(exc, NoAd):
         return "no_ad"
-    if isinstance(exc, NotThisPosting):
+    if isinstance(exc, (NotThisPosting, ats.OtherPosting)):
         return "not_this_posting"
     if isinstance(exc, ats.RobotsRefused):
         return "robots"
-    if isinstance(exc, ats.RateLimited):
-        return "refused"
+    if isinstance(exc, ats.RateLimited) or ats._rippling_refused(exc):
+        return "refused"                  # (a Cloudflare challenge is one, whatever its status)
     m = re.match(r"HTTP (\d{3})\b", str(exc)) if isinstance(exc, ats.AtsError) else None
     if m:
         return "gone" if m.group(1) in ("404", "410") else "refused" if m.group(1) in ("401", "403", "429") else "error"
@@ -723,6 +895,7 @@ def main() -> int:
         return 0
 
     cache = load(CACHE, {})
+    _ONCE.clear()
     today = today_d.isoformat()
     got = asked = 0
     counts: dict = collections.defaultdict(collections.Counter)
@@ -731,7 +904,7 @@ def main() -> int:
     started = time.monotonic()
     try:
         for i, r in enumerate(todo):
-            host = _host(r["url"])
+            host = asked_host(r)
             if host in shut:
                 counts[r["ats"]][HELD] += 1                   # not stamped: asked another night
                 continue
@@ -756,7 +929,7 @@ def main() -> int:
                 # store ended the step with the row unstamped, so it was asked
                 # again FIRST every night (review, 2026-12-24).
                 try:
-                    filed = jd_store.put(JD, r["company_id"], r["url"], ats.ad_shape(jd), "detail",
+                    filed = jd_store.put(JD, r["company_id"], r["key"], ats.ad_shape(jd), "detail",
                                          today, r.get("ids") or [])
                 except Exception:         # noqa: BLE001 - named: not_filed
                     filed = None
@@ -786,10 +959,10 @@ def main() -> int:
                     got += 1
             else:
                 entry["why"] = kind
-                if (cache.get(r["url"]) or {}).get("read_on"):
+                if (cache.get(r["key"]) or {}).get("read_on"):
                     # a previous run read it; keep that reading and only restamp
-                    entry = dict(cache[r["url"]], tried=today, why=kind)
-            cache[r["url"]] = entry
+                    entry = dict(cache[r["key"]], tried=today, why=kind)
+            cache[r["key"]] = entry
             if i and i % 25 == 0:
                 write_atomic(CACHE, cache)
                 print(f"  {i}/{len(todo)} - {got} description(s) so far")
