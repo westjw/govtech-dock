@@ -1153,6 +1153,8 @@ def limits(st) -> int:
         print(f"dates             : {len(q['items'])} row(s) to read this run of {q['waiting']} due; "
               f"{q['resting']} resting, {q['not_due']} not due on the clock; never read, a person holds them: "
               + (", ".join(f"{len(v)} {k}" for k, v in sorted(q["held"].items())) or "none"))
+        print(f"dates still ahead : {len(q['ahead'])} row(s) to re-check this run of {q['ahead_waiting']} due "
+              f"(no model, no dollar: is the date on file still on the organiser's page)")
     except (OSError, ValueError, KeyError) as exc:
         print(f"dates             : unreadable ({type(exc).__name__})")
     try:

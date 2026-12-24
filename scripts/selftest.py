@@ -124582,6 +124582,204 @@ def check_the_dates_queue_skips_held_rows_and_keeps_its_clock() -> int:
     return errors
 
 
+def _sd_ahead_rows() -> list:
+    """Dated-ahead rows as of _SD_TODAY (2099-01-04), each last looked at 2098-10-01 unless
+    it says otherwise: seven the slice may take (nearest first), and five it may not."""
+    def r(tag, dates, **kw):
+        return _sd_row(tag, tag[:-5], f"https://{tag.split()[0].lower()}-fair.test/", dates=dates, **kw)
+    return [r("Near Fair 2099", "February 9-12, 2099"), r("Moved Fair 2099", "March 2-5, 2099"),
+            r("Loose Fair 2099", "March 9-11, 2099"), r("Walled Fair 2099", "March 16-18, 2099"),
+            r("Cut Fair 2099", "March 23-25, 2099"), r("Sixth Fair 2099", "April 6-8, 2099"),
+            r("Seventh Fair 2099", "April 13-15, 2099"),
+            r("Fresh Fair 2099", "February 2-4, 2099", dates_checked_on="2098-12-20"),      # looked at 15 days ago
+            r("Far Fair 2099", "October 9-12, 2099"),                                      # 278 days out
+            r("Owner Fair 2099", "February 3-5, 2099",
+              dates_note="read 2098-10-01 - Held for owner: whether this edition is on is his to say."),
+            r("Ruled Fair 2099", "February 4-6, 2099"), r("Problem Fair 2099", "February 5-7, 2099")]
+
+
+def _sd_ahead_pages() -> dict:
+    import ats
+    def site(tag):
+        return f"https://{tag.split()[0].lower()}-fair.test/"
+    private = " ".join(_SD_PRIVATE)
+    return {
+        site("Near"): _sd_page("Near Fair", "<h1>Near Fair</h1><p>Join us February 9-12, 2099 in Mesa, AZ.</p>"),
+        # the organiser moved it: the page reads whole and carries another date, beside a
+        # contact's name, address and phone, none of which may be written anywhere
+        site("Moved"): _sd_page("Moved Fair", f"<h1>Moved Fair 2099</h1><p>New dates: May 4-7, 2099. Ask {private}.</p>"),
+        # the year only in the page's title, the day in its words (ICMA's programme)
+        site("Loose"): _sd_page("Loose Fair 2099", "<h1>Loose Fair</h1><p>Doors open Tuesday, March 9 at noon.</p>"),
+        site("Walled"): ats.AtsError(f"HTTP 403 for {site('Walled')}"),
+        # longer than a page is read: the date may sit below the cut, so it is never "gone"
+        site("Cut"): _sd_page("Cut Fair", "<h1>Cut Fair 2099</h1>", pad=45_000),
+        site("Sixth"): _sd_page("Sixth Fair", "<p>April 6-8, 2099</p>"),
+        site("Seventh"): _sd_page("Seventh Fair", "<p>April 13-15, 2099</p>"),
+    }
+
+
+def _sd_ahead_problems() -> list:
+    """The dates stage's slice for dates STILL AHEAD, on fake pages and no answers at all:
+    [] when it takes the nearest five due rows and no held, fresh or far one, asks no model
+    and spends nothing, says "still on its page" / "not on it" / "did not read" as the pages
+    do, files the one flag for the desk and nothing private, never touches the catalogue or
+    a row's own tries key, and a dry run writes nothing."""
+    import conference_dates as cd
+    import scrub_common as sc
+    import scrub_dates as sd
+    out = []
+    rows = _sd_ahead_rows()
+
+    def none(system, user, kind):
+        raise AssertionError("the dates-ahead slice asked a model")
+
+    def hold(w):
+        (w.tmp / "conference_date_rulings.json").write_text(json.dumps(
+            {"Ruled Fair 2099": {"outcome": "ok", "on": "2099-01-01", "by": "owner"}}))
+        (w.tmp / "open_problems.json").write_text(json.dumps([
+            {"id": "conf-fixture-dates", "area": "conferences", "topic": "dates", "status": "open",
+             "subject": "x", "says": "x", "next": "x", "filed_by": "selftest", "filed_on": "2099-01-01",
+             "subject_ids": ["Problem Fair 2099"]}]))
+    took = ["Near Fair 2099", "Moved Fair 2099", "Loose Fair 2099", "Walled Fair 2099", "Cut Fair 2099"]
+    # ---- the queue
+    with _sd_world(rows, _sd_ahead_pages(), _sd_answer(none)) as w:
+        hold(w)
+        q = sd.queue(_SD_TODAY, sc.empty_tries(), 15)
+        got = [c["event_tag"] for c in q["ahead"]]
+        if got != took or q["ahead_waiting"] != 7 or q["items"] or q["held"]:
+            out.append(f"the slice picked {got} of {q['ahead_waiting']} due (and the next-edition queue "
+                       f"{len(q['items'])}, holding {q['held']}): the nearest five of seven, never a row a person "
+                       f"holds, one looked at 15 days ago or one 278 days out, and no row of the queue above")
+        if sd.queue(_SD_TODAY, sc.empty_tries(), 0)["ahead"]:
+            out.append("a limit of 0 (the stage switched off) still re-checks dates ahead")
+        # ---- a dry run: it looks, and writes nothing
+        before = _cs_bytes(w.tmp)
+        dry = _sd_run(w, dry=True)
+        if _cs_changed(before, _cs_bytes(w.tmp)) or len(dry["ahead"]["not_on_page"]) != 1:
+            out.append(f"a dry run of the slice changed {_cs_changed(before, _cs_bytes(w.tmp))} or did not look "
+                       f"({dry['ahead']})")
+        # ---- a live run
+        catalogue = (w.tmp / "conferences.json").read_bytes()
+        del w.fetched[:]
+        rep = _sd_run(w)
+        ah = rep["ahead"]
+        said = {k: [x["event"] for x in ah[k]] for k in ("on_page", "not_on_page", "unread")}
+        if said != {"on_page": ["Near Fair 2099", "Loose Fair 2099"], "not_on_page": ["Moved Fair 2099"],
+                    "unread": ["Walled Fair 2099", "Cut Fair 2099"]}:
+            out.append(f"the slice said {said}: a page that states the date (or its month and day, the year in "
+                       f"its title) is on_page, one read whole without it is not_on_page, and a 403 or a page cut "
+                       f"at the cap is unread, never 'not on its page'")
+        if rep["calls"] or rep["spent"] or w.asks or _sd_kinds(w):
+            out.append(f"the slice asked a model: {rep['calls']} call(s), ${rep['spent']}")
+        if rep["queued"] or rep["asked"] or rep["read"] or rep["selected"] or rep["held"] or rep["did_land"]:
+            out.append("the slice changed the next-edition queue's own counts (the week's stamp reads them)")
+        if (w.tmp / "conferences.json").read_bytes() != catalogue:
+            out.append("the slice changed the catalogue: it may flag a date, never move one")
+        if len(w.fetched) != 5 or any("sixth" in u or "seventh" in u or "owner" in u for u in w.fetched):
+            out.append(f"the slice fetched {w.fetched}: one page for each of its five rows and no other row's")
+        report = json.loads(_cs_read(w.tmp / "conference_date_report.json") or "{}")
+        filed = {x["conference"]: x for x in report.get("confirmed") or []}
+        moved = filed.get("Moved Fair") or {}
+        if {k: v.get("state") for k, v in filed.items()} != {"Near Fair": "confirmed", "Loose Fair": "confirmed",
+                                                             "Moved Fair": "not found"} \
+                or moved.get("held") != "2099-03-02" or moved.get("other_dates_on_the_page") != ["May 4-7, 2099"]:
+            out.append(f"the report's confirmations are {filed}: the two found, the one flag with the date held "
+                       f"and the date its page carries, and nothing for a row that did not read")
+        desk = {x["id"]: x["kind"] for x in cd.q_calendar(today=_SD_TODAY)}
+        if desk.get("Moved Fair 2099") != "not_found" or "Near Fair 2099" in desk or "Walled Fair 2099" in desk:
+            out.append(f"the desk's Conference dates queue shows {desk}: the moved conference flagged, alone")
+        tries = sc.read_tries()["dates"]
+        e = {t: tries.get("ahead:" + t) or {} for t in took}
+        rest = (_SD_TODAY + dt.timedelta(days=sd.REST_DAYS)).isoformat()
+        if [e[t].get("outcome") for t in took] != ["read", "held", "read", "refused", "unread"] \
+                or e["Moved Fair 2099"].get("counts") != {"date_not_on_page": 1} \
+                or e["Walled Fair 2099"].get("rest_until") != rest or e["Cut Fair 2099"].get("rest_until") != rest \
+                or e["Walled Fair 2099"].get("refused") != [{"host": "walled-fair.test", "status": "http_403"}] \
+                or "rest_until" in e["Near Fair 2099"] or "rest_until" in e["Moved Fair 2099"]:
+            out.append(f"the tries file's dates-ahead stamps are {e}")
+        if any(t in tries for t in took):
+            out.append("the slice stamped a row's OWN tries key: its next-edition read, due once the dates have "
+                       "passed, would rest or lose its page digest")
+        lines = "\n".join(sd.summary_lines(rep))
+        if "held for you: Moved Fair 2099" not in lines or "2 still on its page, 1 not on it, 2 did not read" not in lines:
+            out.append(f"the summary does not say what the slice found: {lines[-400:]}")
+        text = lines + "".join(p.read_text(errors="replace") for p in sc.written(w.tmp))
+        leaked = [x for x in _SD_PRIVATE if x in text]
+        if leaked:
+            out.append(f"the slice wrote a page's private words: {leaked}")
+        # ---- the clock: not again for 60 days, the unread ones after their rest, the next two now
+        again = [c["event_tag"] for c in sd.queue(_SD_TODAY + dt.timedelta(days=7), sc.read_tries(), 15)["ahead"]]
+        month = [c["event_tag"] for c in sd.queue(_SD_TODAY + dt.timedelta(days=30), sc.read_tries(), 15)["ahead"]]
+        if again != ["Sixth Fair 2099", "Seventh Fair 2099"] or "Moved Fair 2099" in month \
+                or not {"Walled Fair 2099", "Cut Fair 2099"} <= set(month):
+            out.append(f"a week later the slice takes {again}, a month later {month}: a row it answered waits "
+                       f"{sd.AHEAD_EVERY} days, one that did not read {sd.REST_DAYS}")
+        # ---- once its dates have passed, the row is the next-edition queue's, at once
+        after = _SD_TODAY + dt.timedelta(days=61)                # March 6: Moved Fair ended the day before
+        q2 = sd.queue(after, sc.read_tries(), 15)
+        if "Moved Fair 2099" not in [it["row"]["event_tag"] for it in q2["items"]]:
+            out.append("a row the slice flagged is not read for its next edition once its dates have passed")
+    # ---- a host that turned the crawler away earlier this run is not asked again
+    with _sd_world(rows[:1], _sd_ahead_pages(), _sd_answer(none)) as w:
+        with contextlib.redirect_stderr(io.StringIO()):
+            rep = sd.run(sc.Budget(max_usd=5.0), w.work, today=_SD_TODAY, turned={"near-fair.test": "http_429"})
+        if w.fetched or [x["event"] for x in rep["ahead"]["unread"]] != ["Near Fair 2099"]:
+            out.append(f"a host that turned an earlier stage away was asked again by the slice ({w.fetched})")
+    return out
+
+
+def check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags() -> int:
+    """ENGINES AUDIT (2026-12-24). The dates queue took only rows that had passed or had
+    no dates, so a conference with dates ahead was never read again until it was over: 104
+    of the 127 dated-ahead rows had not been looked at for over 60 days, the hand check
+    of "is our date still on their page" ran in no workflow, and the 12-23 review found
+    one wrong end date by hand (ACI-NA 2027). The stage now ends with a small slice: at
+    most five rows whose edition starts within 120 days and whose dates nobody has looked
+    at for 60, nearest first, asked of the organiser's own pages by CODE (conference_dates.
+    seen_in), with no model and no dollar.
+
+    CONFIRM-ONLY. It never changes a date. "Not on its page" is filed as the "not found"
+    flag the desk's Conference dates queue already shows, for a person; a page that did
+    not read, or was cut at the cap, is "we learned nothing" and never that flag. Its
+    stamps sit under their own tries keys (ahead:<tag>), so the row's next-edition read,
+    due the week its dates pass, is neither rested nor re-timed by them.
+
+    Mutants it catches: "not on its page" said of a row whose page did not read or was
+    cut; a stamp under the row's own key; the hold rule skipped; the cap ignored; the
+    60-day clock removed; a dry run that files its flag."""
+    import scrub_dates as sd
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _sd_ahead_problems():
+        errors += fail(f"the dates still ahead: {p}")
+    still_real, due_real, run_real = sd.still_there, sd.ahead_due, sd.run
+
+    def never_unread(c, f):
+        got = still_real(c, f)
+        return dict(got, state="not_on_page") if got["state"] == "unread" else got
+
+    def no_holds(today, tries, rows, ruled, subjects, walled, picked=()):
+        return due_real(today, tries, [dict(c, dates_note="") for c in rows], set(), set(), walled, picked)
+
+    def dry_files(budget, work, *, dry_run=False, **kw):
+        return run_real(budget, work, dry_run=False, **kw)
+    for name, fake, what in (("still_there", never_unread, "'not on its page' said of a page that did not read"),
+                             ("_akey", lambda tag: sd._tkey(tag), "a stamp under the row's own key"),
+                             ("ahead_due", no_holds, "the hold rule skipped"),
+                             ("AHEAD_CAP", 99, "the cap ignored"),
+                             ("AHEAD_EVERY", 0, "the 60-day clock removed"),
+                             ("run", dry_files, "a dry run that files its flag")):
+        keep = getattr(sd, name)
+        try:
+            setattr(sd, name, fake)
+            if not _sd_ahead_problems():
+                errors += fail(f"the dates-ahead check passes {what}")
+        finally:
+            setattr(sd, name, keep)
+    errors += _scrub_real_unchanged(real, "the dates-ahead check")
+    return errors
+
+
 def _sd_door(tmp: pathlib.Path, reads, *flags) -> tuple:
     """apply_conference_reads on `reads` in `tmp`: (exit, its report, the rows after)."""
     import apply_conference_reads as acr
@@ -124694,13 +124892,19 @@ def _sd_door_problems() -> list:
 
 
 _SD_FORBIDDEN = ("write_atomic", "cd.confirm", "--confirm", "save_conferences", "RULED", "op.add(", "op.resolve(",
-                 "conference_date_rulings")
+                 "conference_date_rulings", "--apply")
 
 
 def _sd_source_problems(text: str) -> list:
     """What scrub_dates.py must never say: a write past the door, a ruling or an open
-    problem of its own; and its one door call carries every unattended flag."""
+    problem of its own, conference_dates' own fetch-and-confirm of every page or its
+    --apply (which folds rulings into the catalogue); its one door call carries every
+    unattended flag; and conference_dates.main is called only to write the report
+    (--json): after a landing, and with what the dates-ahead slice's own code found."""
     out = [f"it says {w!r}" for w in _SD_FORBIDDEN if w in text]
+    reports = re.findall(r"cd\.main\(\[([^\]]*)\]", text)
+    if not reports or not all(r.startswith('"--json", "--today"') for r in reports):
+        out.append(f"conference_dates.main is called with {reports}: only ever --json --today")
     calls = re.findall(r"acr\.main\(([^)]*)\)", text)
     flags = ("--strict", "--require-check", "--unattended")
     if calls != ["argv"] or not all(f'"{f}"' in text.split("def door(", 1)[-1].split("def _door(", 1)[0]
@@ -124724,8 +124928,12 @@ def check_the_dates_door_counts_every_refusal_and_keeps_a_held_row() -> int:
     without the scrub's flags lands as it always did (the owner's G1.4 is unanswered).
 
     And scrub_dates.py calls the door once, always with --strict, --require-check and
-    --unattended, and never writes a ruling, a confirmation, an open problem or the
-    catalogue itself (a source check).
+    --unattended, and never writes a ruling, an open problem or the catalogue itself,
+    nor runs conference_dates' own confirm over every page (a source check). Since
+    2026-12-24 it does file ONE kind of confirmation, through conference_dates' report
+    writer and no other way: what the dates-ahead slice's code found on a row's own
+    pages ("still there" or "not found", a flag for the desk), which
+    check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags pins.
 
     ROUND-4 REVIEW: a tag read twice by hand lands its LAST read, as it did on main
     (the earlier one is counted, so --strict says no); and under --unattended a city
@@ -124746,6 +124954,8 @@ def check_the_dates_door_counts_every_refusal_and_keeps_a_held_row() -> int:
     for what, bad in (("a second door call with no flags", text + '\nacr.main(["--in", "x", "--write"])\n'),
                       ("a write past the door", text + "\nsc.write_atomic(cd.DATA, rows)\n"),
                       ("a confirmation of its own", text + "\ncd.confirm(tag)\n"),
+                      ("rulings folded into the catalogue", text + '\ncd.main(["--apply"])\n'),
+                      ("a report call that is not --json", text + '\ncd.main(["--today", "x"])\n'),
                       ("a door call without --require-check", text.replace('"--require-check", ', ""))):
         if not _sd_source_problems(bad):
             errors += fail(f"the dates source check passes {what}")
@@ -132589,6 +132799,7 @@ def main() -> int:
     errors += check_held_dates_keep_the_next_editions_rules()
     errors += check_the_dates_reader_follows_one_link_on_the_organisers_site()
     errors += check_the_dates_queue_skips_held_rows_and_keeps_its_clock()
+    errors += check_the_dates_stage_rechecks_dates_still_ahead_and_only_flags()
     errors += check_the_dates_door_counts_every_refusal_and_keeps_a_held_row()
     errors += check_the_dates_stage_writes_no_page_words_or_people()
     errors += check_held_floor_names_reach_the_desk()

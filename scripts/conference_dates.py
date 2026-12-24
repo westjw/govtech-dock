@@ -162,11 +162,40 @@ def confirm(c: dict) -> dict:
         # and recording it as a change would be a fact about our fetcher
         # published as a fact about their conference.
         return {"conference": c["conference"], "state": "unreadable", "why": why}
+    got = seen_in(text, held)
+    if got:
+        return {"conference": c["conference"], "state": "confirmed",
+                "held": held.isoformat(), **got}
+    return {"conference": c["conference"], "state": "not found",
+            "held": held.isoformat(), "url": url,
+            "other_dates_on_the_page": dates_in(text),
+            "note": NOT_FOUND_NOTE}
+
+
+NOT_FOUND_NOTE = ("the page does not carry our date. It may have been "
+                  "redesigned, or the date may be in an image. This is a "
+                  "flag for a person, not a change.")
+
+
+def dates_in(text: str, most: int = 4) -> list:
+    """The first few date-shaped strings in a page's words, sorted: what a
+    "not found" shows a person beside the date we hold. Only what _DATE
+    matches (a month, days, a year), never the words around it."""
+    return sorted({m.group(0) for m in _DATE.finditer(text or "")})[:most]
+
+
+def seen_in(text: str, held: dt.date) -> dict | None:
+    """Do a page's words (its tags already off) carry the date `held`?
+    {"saw": ...} and, for the weaker match, {"how": ...}; None when they do not.
+
+    The text half of confirm(), apart from its fetch, so the weekly scrub's
+    dates stage can ask the same question of pages its own crawler read
+    (scrub_dates.still_there, 2026-12-24) and the two never drift.
+    """
     for m in _DATE.finditer(text):
         d = parsed(m.group(0))
         if d == held:
-            return {"conference": c["conference"], "state": "confirmed",
-                    "held": held.isoformat(), "saw": m.group(0)}
+            return {"saw": m.group(0)}
     # THE YEAR IS OFTEN NOT BESIDE THE MONTH, and requiring it there called
     # nine of fourteen events "not found" that had not moved at all. ARMA
     # writes "ARMA InfoCon 2026 October 25-28" - year first, then the range -
@@ -187,17 +216,9 @@ def confirm(c: dict) -> dict:
     loose = re.compile(
         rf"\b(?:{'|'.join(names)})\.?\s+0?{held.day}\b", re.I)
     if loose.search(text) and str(held.year) in text:
-        return {"conference": c["conference"], "state": "confirmed",
-                "held": held.isoformat(),
-                "saw": loose.search(text).group(0) + f" (+{held.year} on the page)",
+        return {"saw": loose.search(text).group(0) + f" (+{held.year} on the page)",
                 "how": "month and start day, with the year elsewhere on the page"}
-    seen = sorted({m.group(0) for m in _DATE.finditer(text)})[:4]
-    return {"conference": c["conference"], "state": "not found",
-            "held": held.isoformat(), "url": url,
-            "other_dates_on_the_page": seen,
-            "note": "the page does not carry our date. It may have been "
-                    "redesigned, or the date may be in an image. This is a "
-                    "flag for a person, not a change."}
+    return None
 
 
 RULED = DATA / "conference_date_rulings.json"
@@ -392,7 +413,11 @@ def apply_rulings(rows: list | None = None) -> dict:
     return {"changed": changed, "skipped": skipped, "rows": rows}
 
 
-def main(argv: list | None = None) -> int:
+def main(argv: list | None = None, *, confirmed: list | None = None) -> int:
+    """`confirmed`: confirm()-shaped answers another caller already has (the
+    weekly scrub's dates stage, which asked seen_in of pages its own crawler
+    read), filed with --json exactly as a --confirm --limit run's would be:
+    each replaces the answer on file for its conference, the rest are kept."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--confirm", action="store_true",
                     help="also re-read each event page (slow, one fetch each)")
@@ -474,6 +499,8 @@ def main(argv: list | None = None) -> int:
               "several\n    events on one site and picking which date is THE "
               "date is judgement.")
         report["confirmed"] = got
+    elif confirmed:
+        report["confirmed"] = [r for r in confirmed if isinstance(r, dict) and r.get("conference")]
 
     if a.json:
         out = DATA / "conference_date_report.json"

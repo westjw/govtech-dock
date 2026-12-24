@@ -3780,6 +3780,17 @@ Built in round 4 (2026-12-17), the dates stage:
   dates or process problem in data/open_problems.json (CJJ 2026), or a row whose
   dates_note says "Held for owner" anywhere in it (CJJ's says it after a "read ... -"
   prefix): those are counted and named in the summary, never read.
+- **Dates still ahead** (2026-12-24): the stage ends with at most 5 rows
+  (`AHEAD_CAP`) whose edition starts within 120 days and whose dates nobody has
+  looked at for 60, nearest first (27 due on 12-27; until then a dated-ahead row was
+  never re-read: 104 of 127 unlooked-at for 60 days). NO MODEL, no dollar: code asks
+  whether the row's own pages still carry the dates on file
+  (`conference_dates.seen_in`). It never changes a date. "Not on its page" - only
+  when every page read whole - is filed as the report's "not found", the flag the
+  desk's Conference dates queue already shows; a page that did not read or was cut
+  is "unread" and rests 28 days. Its stamps sit under `ahead:<tag>` in the tries
+  file, never the row's own key (whose rest and digest belong to the next-edition
+  read due once the dates pass). A dry run looks and writes nothing.
 - **The pages** are `read_page.read` through the honest crawler: the row's url, its
   dates_source when that is another page, and at most two links on the ORGANISER'S
   registered domain (the row url's) whose words or address name a later year or say
