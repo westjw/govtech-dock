@@ -818,6 +818,41 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
     return {"state": state, "items": kept[:KEEP], "refused": refused}
 
 
+# ONE COMPANY'S PAGE MUST NOT COST THE SWEEP. The extract ran every company in
+# one bare loop and wrote the store only after it, so a parser exception on any
+# one of 1,796 newsrooms ended the run with nothing written: on 2026-12-17 a
+# single href ("https://[link%20removed]") raised ValueError and eight runs in a
+# row went red over 40 hours, each reading 600 of 600 sites first. It repeated
+# because a red extract skips the commit step, so the index's fetched_on was
+# never committed and the same 600 companies sorted first on the next run. The
+# fetch stage has had this guard since September (fetch_profiles guarded());
+# that fix (cde50199) guarded one call, this guards the stage.
+#
+# A company whose page raised HAS NOT BEEN READ: it is recorded unread with the
+# exception as its reason and keeps what the store already holds for it. More
+# than RAISED_SHARE of a run raising is no longer one bad page but a broken
+# parser, and that still fails the run - after the others are written.
+RAISED_SHARE = 0.05
+
+
+def extract_all(ids: list, by_id: dict, today: str, load=None) -> tuple[dict, list]:
+    """({cid: extract result}, [(cid, why)] for every company whose page raised)."""
+    load = load or fp.load
+    results, raised = {}, []
+    for cid in ids:
+        rec = load(cid)
+        c = by_id.get(cid)
+        if not rec or not c:
+            continue
+        try:
+            results[cid] = extract(c, rec, today)
+        except Exception as exc:                           # noqa: BLE001
+            why = f"{type(exc).__name__}: {exc}"[:200]
+            raised.append((cid, why))
+            results[cid] = {"state": "unread", "items": [], "refused": [], "error": why}
+    return results, raised
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--measure", action="store_true")
@@ -834,13 +869,7 @@ def main() -> int:
     ids = a.id or [cid for cid, e in idx.items() if e.get("news")]
     today = dt.date.today().isoformat()
 
-    results = {}
-    for cid in ids:
-        rec = fp.load(cid)
-        c = by_id.get(cid)
-        if not rec or not c:
-            continue
-        results[cid] = extract(c, rec, today)
+    results, raised = extract_all(ids, by_id, today)
 
     if a.measure or not a.write:
         tot_items = tot_ref = 0
@@ -890,6 +919,17 @@ def main() -> int:
             merge_items(store, cid, r["items"], r["state"], today)
         write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
+    if raised:
+        print(f"\n{len(raised)} of {len(results)} company page(s) RAISED and were recorded "
+              f"unread rather than ending the run:")
+        for cid, why in raised[:20]:
+            print(f"    {cid}: {why}")
+        if len(raised) > 20:
+            print(f"    ... and {len(raised) - 20} more")
+        if len(raised) > RAISED_SHARE * len(results):
+            print(f"\nFAIL: that is more than {RAISED_SHARE:.0%} of the run: a parser is "
+                  f"broken, not one page")
+            return 1
     return 0
 
 

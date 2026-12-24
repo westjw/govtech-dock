@@ -22408,6 +22408,121 @@ def check_news_index_skips_a_link_python_cannot_parse() -> int:
     return 0
 
 
+def _ns_day(back: int) -> tuple:
+    """(iso, as a newsroom prints it) for the day `back` days before today, so a
+    news fixture is never in the future and never ages into a rule."""
+    d = dt.date.today() - dt.timedelta(days=back)
+    return d.isoformat(), f"{d:%B} {d.day}, {d.year}"
+
+
+def _ns_site(cid: str) -> str:
+    return f"https://{cid}.example"
+
+
+def _ns_index(cid: str, rows: list) -> dict:
+    """One newsroom page as the sweep stores it: rows are (slug, headline, printed date)."""
+    lis = "".join(f'<li><a href="/news/{slug}">{head}</a> <span>{said}</span></li>'
+                  for slug, head, said in rows)
+    return {"url": f"{_ns_site(cid)}/news", "html": f"<html><body><h1>News</h1><ul>{lis}</ul></body></html>"}
+
+
+@contextlib.contextmanager
+def _ns_sweep(records: dict, store: dict | None = None, index: dict | None = None):
+    """news.py's sweep with its three ways out pointed at a throwaway folder: the
+    companies and the committed index are fixtures (`records` is {company id:
+    its stored body}), fp.load answers from `records`, and news.STORE is a file
+    in the folder. Yields {tmp, store(): the written store, run(*argv): (exit
+    code, what it printed)}; the real data/ is fingerprinted round it."""
+    import admin
+    import fetch_profiles as fp
+    import news
+    before = _data_fingerprint()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-sweep-"))
+    if store is not None:
+        (tmp / "news.json").write_text(json.dumps(store))
+    cos = [{"id": cid, "name": cid.replace("-", " ").title(), "website": _ns_site(cid)}
+           for cid in records]
+    keep = (news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv)
+    news.STORE, news.ROOT = tmp / "news.json", tmp
+    admin.read_companies = lambda: [dict(c) for c in cos]
+    fp.index = lambda: (index if index is not None
+                        else {cid: {"news": [{"url": f"{_ns_site(cid)}/news"}]} for cid in records})
+    fp.load = lambda cid: records.get(cid)
+    st = {"tmp": tmp, "leaked": False}
+
+    def run(*argv):
+        sys.argv = ["news.py", *argv]
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = news.main()
+        return code, said.getvalue()
+    st["run"] = run
+    st["store"] = lambda: json.loads((tmp / "news.json").read_text()) if (tmp / "news.json").exists() else {}
+    try:
+        yield st
+    finally:
+        news.STORE, news.ROOT, admin.read_companies, fp.index, fp.load, sys.argv = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+        if _data_fingerprint() != before:
+            print("FAIL: a news sweep check changed the real data/")
+            st["leaked"] = True
+
+
+def check_one_bad_news_page_does_not_stop_the_sweep() -> int:
+    """ONE COMPANY'S PAGE COSTS THAT COMPANY, NOT THE RUN (engines audit, 2026-12-24).
+
+    news.py ran every company's extract in one bare loop and wrote the store
+    after it, so one parser exception among 1,796 newsrooms wrote nothing: on
+    2026-12-17 one href cost eight runs in a row over 40 hours, because a red
+    extract also skips the commit of the index's fetched_on and the same 600
+    companies met the same page on the next run. The earlier fix guarded the one
+    call that raised that day. Driven through news.main() with a stored record
+    that makes extract raise (a page with no url): the other companies are
+    written, the bad one is recorded unread and keeps the items it had, the run
+    says which company raised and exits 0; when more than news.RAISED_SHARE of
+    the run raises it exits 1 - after writing the rest."""
+    import news
+    errors = 0
+    iso, said = _ns_day(3)
+    old_iso, _ = _ns_day(40)
+    good = [f"ns-good-{i:02d}" for i in range(30)]
+    records = {cid: {"id": cid, "news": [_ns_index(cid, [("council-picks-us", f"City Council Picks {cid} For Dispatch", said)])]}
+               for cid in good}
+    bad = {"id": "ns-bad-00", "news": [{"html": "<html><body><a href='/news/a-story-here'>x</a></body></html>"}]}
+    held = {"url": f"{_ns_site('ns-bad-00')}/news/an-older-story", "headline": "An Older Story From Before",
+            "date": old_iso, "date_source": "index-text", "first_seen": old_iso, "kind": "press",
+            "kind_rule": None}
+    for n_bad, want_code in ((1, 0), (3, 1)):
+        recs = dict(records)
+        for i in range(n_bad):
+            recs[f"ns-bad-{i:02d}"] = dict(bad, id=f"ns-bad-{i:02d}")
+        with _ns_sweep(recs, store={"ns-bad-00": {"checked_on": old_iso, "state": "items",
+                                                   "items": [held]}}) as st:
+            try:
+                code, out = st["run"]("--write")
+            except Exception as e:                         # noqa: BLE001
+                errors += fail(f"news.py --write: one company's page raised {type(e).__name__} "
+                               f"and ended the run for {len(good)} others (12-17: eight red runs)")
+                continue
+            got = st["store"]()
+            wrote = [cid for cid in good if (got.get(cid) or {}).get("items")]
+            if len(wrote) != len(good):
+                errors += fail(f"news.py --write with {n_bad} raising page(s): {len(wrote)} of "
+                               f"{len(good)} other companies were written")
+            b = got.get("ns-bad-00") or {}
+            if b.get("state") != "unread" or [i.get("url") for i in b.get("items") or []] != [held["url"]]:
+                errors += fail(f"a company whose page raised is not recorded unread with the items "
+                               f"it had: {b}")
+            if "ns-bad-00" not in out or "KeyError" not in out:
+                errors += fail("news.py --write did not say which company raised, and why")
+            if code != want_code:
+                errors += fail(f"news.py --write with {n_bad} of {len(recs)} raising exited {code}, "
+                               f"not {want_code}: only more than {news.RAISED_SHARE:.0%} of a run "
+                               f"raising fails it")
+        errors += 1 if st.get("leaked") else 0
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -132609,6 +132724,7 @@ def main() -> int:
     errors += check_group_placer_review_sheet()
     errors += check_news_extractor_refuses_undated()
     errors += check_news_index_skips_a_link_python_cannot_parse()
+    errors += check_one_bad_news_page_does_not_stop_the_sweep()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()
