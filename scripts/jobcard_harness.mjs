@@ -1025,4 +1025,121 @@ try {
     return { groups: { now: ts(g.now), ahead: ts(g.ahead), undated: ts(g.undated), went: ts(g.went) },
              html: coConfs(__confOrg), none: coConfs({ id: "x", name: "X", conferences: [] }) }; })()`, ctx);
 } catch (e) { errors.push(`running coConfs: ${e && e.message}`); }
-console.log(JSON.stringify({ errors, cards: out, boards, views, front, jobsTab, ratings, fresh, staleNews, acts, paySentence, coCards, flags, factsPanel, coConfBox }));
+/* THE ROLE'S PAGE, WITH ITS AD (owner, 2026-12-24: the full description of
+   every job, shown). roleView() is RUN on four postings: one whose ad is on
+   file and long enough to fold, one whose ad is hostile (a script tag, an
+   image with a handler, an entity, typed into the ad), one marked whose
+   company's file has not come back, and one with no ad at all. Then loadJd()
+   is run against a fetch that answers, one that answers 404 and one that
+   fails, so the three answers are held apart. selftest asserts on the text. */
+let jdView = null;
+try {
+  const jp = (over) => post({ company: "Ad Co", company_id: "ad-co", url: "https://jobs.example.invalid/ad-co/1",
+                              sector: "Public Safety", category: "Police", ...over });
+  const para = "You will sell records software to county clerks across the region. ";
+  const longAd = ["## About the role", para.repeat(12).trim(), "## What you will do",
+                  ["- Own a territory", "- Renew what you sold", "- Keep the forecast honest"].join("\n"),
+                  para.repeat(14).trim(), "## Who you are", para.repeat(9).trim(),
+                  "Base salary: $120,000 - $140,000 per year"].join("\n\n");
+  const hostileAd = ["<script>alert(1)</" + "script> and <img src=x onerror=alert(2)> &amp; \"quotes\"",
+                     "- <b>bold</b> item", "## <i>Heading</i>"].join("\n\n") + "\n\n" + para.repeat(3);
+  const rows = [
+    jp({ id: "ad-co::Long::1", title: "Long Ad", jd_chars: longAd.length }),
+    jp({ id: "ad-co::Hostile::2", title: "Hostile Ad", jd_chars: hostileAd.length,
+         url: "https://jobs.example.invalid/ad-co/2" }),
+    // (at a company whose file was never loaded: a posting with no jd_chars must not ask for it)
+    jp({ id: "bare-co::None::3", title: "No Ad", jd_seen: false, company: "Bare Co", company_id: "bare-co",
+         url: "https://jobs.example.invalid/ad-co/3" }),
+    jp({ id: "ad-co::Pay::4", title: "Pay Only", jd_seen: true, url: "javascript:alert(3)" }),
+    jp({ id: "wait-co::Wait::5", title: "Waiting", company: "Wait Co", company_id: "wait-co", jd_chars: 900 }),
+    jp({ id: "gone-co::Gone::6", title: "Not Listed", company: "Gone Co", company_id: "gone-co", jd_chars: 900 }),
+    // (three whose company file ANSWERS while the page is open: fillJd's own step)
+    jp({ id: "fill-co::Fill::7", title: "Filled", company: "Fill Co", company_id: "fill-co", jd_chars: 900,
+         url: "https://jobs.example.invalid/fill-co/7" }),
+    jp({ id: "slow-co::Slow::8", title: "Slow", company: "Slow Co", company_id: "slow-co", jd_chars: 900,
+         url: "https://jobs.example.invalid/slow-co/8" }),
+    jp({ id: "next-co::Next::9", title: "Next", company: "Next Co", company_id: "next-co", jd_chars: 900,
+         url: "https://jobs.example.invalid/next-co/9" }),
+  ];
+  ctx.__jdFix = { generated: "2026-12-24", logos: {}, postings: rows, conferences: [],
+    organizations: ["ad-co", "wait-co", "gone-co", "bare-co", "fill-co", "slow-co", "next-co"].map(id => ({ id, name: id, sector: "Public Safety",
+      category: "Police", ats: "greenhouse", enumerable: true })) };
+  ctx.__jdDoc = { ads: {
+    "https://jobs.example.invalid/ad-co/1": { text: longAd, chars: longAd.length, read_on: "2026-12-24",
+      source: "list", ids: ["ad-co::Long::1"] },
+    "https://jobs.example.invalid/ad-co/2": { text: hostileAd, chars: hostileAd.length, read_on: "2026-12-23",
+      source: "detail", ids: ["ad-co::Hostile::2"], cut_from: 45000 } } };
+  const rec = { innerHTML: "" };
+  const viewEl = new Proxy(rec, { get(t, k) { return k in t ? t[k] : S; },
+                                  set(t, k, v) { t[k] = v; return true; } });
+  /* THE AD'S SECTION AS AN ELEMENT, so fillJd's own step can be run: the role
+     it was drawn for (data-role) and an outerHTML that replaces it in the
+     view. Until the review of 2026-12-24 getElementById answered a stub and
+     fetch never resolved, so the step that puts the ad on the page after the
+     request answers was never executed by any check. */
+  const jdSection = () => { const h = String(rec.innerHTML), a = h.indexOf('<section id="r-jd"');
+    const b = a < 0 ? -1 : h.indexOf("</section>", a);
+    return a < 0 || b < 0 ? null : { h, a, b: b + 10, html: h.slice(a, b + 10) }; };
+  const jdEl = () => { const s = jdSection(); if (!s) return null;
+    const m = /^<section id="r-jd" data-role="([^"]*)"/.exec(s.html);
+    return { dataset: { role: m ? m[1] : undefined },
+             set outerHTML(v) { rec.innerHTML = s.h.slice(0, s.a) + String(v) + s.h.slice(s.b); } }; };
+  ctx.document = new Proxy(S, { get(_t, k) {
+    if (k === "querySelector") return (sel) => (sel === "#view" ? viewEl : S);
+    if (k === "getElementById") return (id) => (id === "view" ? viewEl : id === "r-jd" ? jdEl() : S);
+    return S;
+  } });
+  const asked = [];
+  ctx.fetch = (u) => { asked.push(String(u)); return new Promise(() => {}); };
+  const draw = (id) => { rec.innerHTML = "";
+    vm.runInContext(`D = __jdFix; JD["ad-co"] = __jdDoc; JD["gone-co"] = { ads: {} }; delete JD["wait-co"]; delete JD["bare-co"];
+      ROLE = ${JSON.stringify(id)}; roleView(${JSON.stringify(id)});`, ctx);
+    const h = String(rec.innerHTML), a = h.indexOf('<section id="r-jd"'), b = h.indexOf("</section>", a);
+    return a < 0 ? "" : h.slice(a, b + 10); };
+  jdView = { long: draw("ad-co::Long::1"), hostile: draw("ad-co::Hostile::2"), none: draw("bare-co::None::3"),
+             payOnly: draw("ad-co::Pay::4"), waiting: draw("wait-co::Wait::5"), notListed: draw("gone-co::Gone::6"),
+             asked: asked.slice(), longChars: longAd.length };
+  // where the section sits: after the posting link, before "Before you apply"
+  rec.innerHTML = "";
+  vm.runInContext(`D = __jdFix; JD["ad-co"] = __jdDoc; roleView("ad-co::Long::1");`, ctx);
+  const whole = String(rec.innerHTML);
+  jdView.order = [whole.indexOf("Open the posting"), whole.indexOf('id="r-jd"'), whole.indexOf("Before you apply")];
+  // the three answers of the request itself
+  const answers = {};
+  for (const [name, f] of [["ok", () => Promise.resolve({ ok: true, status: 200, json: async () => ({ ads: {} }) })],
+                           ["missing", () => Promise.resolve({ ok: false, status: 404, json: async () => ({}) })],
+                           ["failed", () => Promise.reject(new Error("offline"))]]) {
+    ctx.fetch = (u) => { answers[name + "_url"] = String(u); return f(); };
+    answers[name] = await vm.runInContext(`(() => { delete JD["a&b/c"]; return loadJd("a&b/c"); })()`, ctx);
+  }
+  jdView.answers = answers;
+  /* AFTER THE REQUEST ANSWERS. (1) A marked role is opened, its company's file
+     answers, and the section must now hold the ad. (2) A role is opened, a
+     SECOND role is opened before the first one's file answers, and that late
+     answer must not be drawn into the second role's page: one job's ad under
+     another's title. Each fetch is held open here and released by hand. */
+  const held = {};
+  ctx.fetch = (u) => new Promise((res) => { held[String(u)] = (doc) => res({ ok: true, status: 200, json: async () => doc }); });
+  const turns = async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0)); };
+  const open = (id) => { rec.innerHTML = "";
+    vm.runInContext(`D = __jdFix; ROLE = ${JSON.stringify(id)}; roleView(${JSON.stringify(id)});`, ctx); };
+  const adFor = (id, url, words) => ({ ads: { [url]: { text: (words + " ").repeat(20).trim(), chars: 900,
+    read_on: "2026-12-24", source: "detail", ids: [id] } } });
+  vm.runInContext(`delete JD["fill-co"]; delete JD["slow-co"]; delete JD["next-co"];`, ctx);
+  open("fill-co::Fill::7");
+  jdView.fillBefore = (jdSection() || {}).html || "";
+  held["data/jd/fill-co.json"](adFor("fill-co::Fill::7", "https://jobs.example.invalid/fill-co/7", "The filled role sells to counties."));
+  await turns();
+  jdView.fillAfter = (jdSection() || {}).html || "";
+  open("slow-co::Slow::8");
+  open("next-co::Next::9");
+  held["data/jd/slow-co.json"](adFor("slow-co::Slow::8", "https://jobs.example.invalid/slow-co/8", "The slow role audits payroll."));
+  await turns();
+  jdView.lateAnswer = (jdSection() || {}).html || "";
+  held["data/jd/next-co.json"](adFor("next-co::Next::9", "https://jobs.example.invalid/next-co/9", "The next role renews cities."));
+  await turns();
+  jdView.ownAnswer = (jdSection() || {}).html || "";
+  jdView.heldOpen = Object.keys(held).sort();
+  ctx.fetch = () => new Promise(() => {});
+} catch (e) { errors.push(`running the role's ad: ${e && e.message}`); }
+console.log(JSON.stringify({ errors, cards: out, boards, views, front, jobsTab, ratings, fresh, staleNews, acts, paySentence, coCards, flags, factsPanel, coConfBox, jdView }));

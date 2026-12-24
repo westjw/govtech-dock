@@ -4211,6 +4211,33 @@ def write_crawl_files(out: pathlib.Path, board: dict, brand: dict) -> dict:
     return {"urls": len(urls), "companies": len(hiring)}
 
 
+def ship_ads(src_jd: pathlib.Path, out: pathlib.Path, board: dict) -> int:
+    """Copy the job ads, one file a company, to the site; how many went.
+
+    REFUSES TO SHIP A BOARD WHOSE MARKED POSTINGS HAVE NO AD FILE BESIDE THEM:
+    a posting carrying `jd_chars` makes its role page fetch
+    <out>/data/jd/<company_id>.json, and a mark with nothing behind it is a 404
+    on every such page ("could not be loaded") on a build that is otherwise
+    correct. The test is on what is IN THE OUTPUT, not on what was in data/:
+    the failure this stops is a copy that did not happen.
+    """
+    dst = out / "data" / "jd"
+    n = 0
+    if src_jd.exists():
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in sorted(src_jd.glob("*.json")):
+            shutil.copy2(f, dst / f.name)
+            n += 1
+    marked_cos = {p.get("company_id") for p in board.get("postings", []) if p.get("jd_chars")}
+    unshipped = sorted(str(c) for c in marked_cos if not (dst / f"{c}.json").exists())
+    if unshipped:
+        raise SystemExit(
+            f"refusing to ship: board.json marks postings at {len(unshipped)} company(ies) as "
+            f"having their ad on file (jd_chars) and no data/jd/ file went with them "
+            f"({', '.join(unshipped[:5])}). Each of those role pages would fetch a 404.")
+    return n
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="public")
@@ -4338,6 +4365,18 @@ def main() -> int:
     else:
         print("  NO data/detail/ - run build_board first, or every company "
               "page will say its write-up could not be loaded")
+
+    # THE JOB ADS, one file a company (jd_store; the owner's ruling of
+    # 2026-12-24, "Show it, text in the public repo"). The role's page fetches
+    # data/jd/<company_id>.json when a posting carries `jd_chars`, so they ship
+    # for the same reason the detail files do: this function copies named
+    # files, not the tree, and a mark with no file behind it is a 404 the page
+    # would have to report as our failure. Copied whole, no edit: jd_store
+    # already took every address and number out before it wrote them.
+    # (ship_ads, above main: its own function so the self-test can RUN the
+    # copy and the refusal on a small tree; they were lines of this function,
+    # which no single check runs, until the review of 2026-12-24.)
+    print(f"  shipped {ship_ads(ROOT / 'data' / 'jd', out, board)} company ad file(s)")
 
     # THE BUILD REFUSES TO SHIP A BOARD WITH ITS DETAIL MISSING.
     #

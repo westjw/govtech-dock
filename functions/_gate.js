@@ -176,6 +176,7 @@ export const BOARD = [
   /^\/(conferences\.ics|feed\.xml)$/,
   /^\/data\/(board|company-names)\.json$/,
   new RegExp(`^/data/detail/${SEG}\\.json$`),
+  new RegExp(`^/data/jd/${SEG}\\.json$`),      // a company's job ads, fetched when a role opens
   new RegExp(`^/assets/logos/${SEG}\\.(png|svg|jpe?g|webp|gif|ico)$`),
   /^\/assets\/og\/[a-z]+\.png$/,
 ];

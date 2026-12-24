@@ -205,6 +205,34 @@ jobs:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
         run: python scripts/fetch_logos.py --limit 80
 
+      - name: Read the job ads the board's list answer leaves out
+        # The owner, 2026-12-24: "I want the full jd for every job on our
+        # site". Half the board's ads are not in any list answer: they are on
+        # each posting's own page, which the crawl does not open (one request a
+        # posting, on other people's servers). This opens a bounded number a
+        # night, each board type through its own reader, at most 120 on one
+        # host, and files the text under data/jd/ for the build below to mark
+        # and the commit step to keep. It ran nowhere from 2026-08-29 to
+        # 2026-12-24: 1,440 of 3,026 postings were unread that night.
+        # Before the build, so tonight's reads are on tonight's board. Workday
+        # is skipped here (the job's GOVTECH_DOCK_WORKDAY_SNAPSHOT): only the
+        # owner's machine asks Workday. No model, no key but the signing one.
+        # continue-on-error because an ad is never worth a day's crawl; the
+        # step itself exits 2 when a board type with ten or more attempts reads
+        # under 30% - a reader that has stopped working, or a board that has
+        # started refusing us. THAT EXIT REACHES NOBODY BY ITSELF: with
+        # continue-on-error the job and the run still end green and the owner
+        # is mailed only about a failed run, so the step "Say if the job-ad
+        # read failed" below reads this step's outcome (its id) and says it.
+        # --minutes 12 ends it cleanly inside the timeout (measured 2026-12-24:
+        # about 1 to 2 seconds a posting with its robots.txt, so 300 can pass 12).
+        id: ads
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+        run: python scripts/read_descriptions.py --limit 300 --minutes 12
+
       - name: Build the job board
         id: build
         # Keeps every posting, not only AE reqs: the board and the intel both
@@ -533,6 +561,39 @@ jobs:
             gh issue comment "$N" --body "$BODY" || echo "Could not comment on issue #$N; the warning above stands."
           else
             gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || echo "Could not open an issue; the warning above stands."
+          fi
+
+      - name: Say if the job-ad read failed
+        # THE READER'S FAILING EXIT, SAID (review, 2026-12-24). On 2026-08-29
+        # the ad read took SmartRecruiters 0 of 100 and exited 0; it exits 2
+        # now, but its step is continue-on-error, so the run ended green and
+        # nothing read the outcome: the exit code existed and reached nobody.
+        # SAID, NEVER FAILED, by this file's own rule of 2026-12-14 (the alert
+        # digests' step above): role-review.yml runs only after a daily-refresh
+        # that SUCCEEDED, so failing the run over an ad would also skip the
+        # night's role review and its rebuild. The owner hears it as a warning
+        # on the run, a line in its summary and ONE open issue, assigned
+        # (GitHub mails the owner about an issue only when assigned), with a
+        # comment for each later night until he closes it. Nothing here can
+        # fail. Here, after the data commit and the digests, so it costs
+        # neither; it also fires when the step timed out or crashed, which is
+        # as silent as a reader that reads nothing.
+        if: ${{ always() && steps.ads.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAY=$(date +%F)
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          SAID="$DAY: the nightly's job-ad read failed (the step 'Read the job ads the board's list answer leaves out' of $RUN). Either a board type with ten or more postings asked had under 30% read, which is a reader that has stopped working or a board that has started refusing us, or the step crashed or timed out. Its log names the board type on the line that starts FAILING, with the count of each outcome above it. The board was still built and published; the roles on that board type keep saying their ad has not been read until this is fixed."
+          echo "::warning::$SAID"
+          echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="The job-ad read needs a look"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$SAID" || echo "Could not comment on issue #$N; the warning above stands."
+          else
+            gh issue create --title "$TITLE" --body "$SAID" --assignee "$GITHUB_REPOSITORY_OWNER" \
               || echo "Could not open an issue; the warning above stands."
           fi
 

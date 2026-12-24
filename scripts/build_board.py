@@ -16,9 +16,12 @@ engineers and no sellers is in a different phase than one hiring eight AEs, and
 that difference is invisible if you only ever counted AEs.
 
 The fetchers also hand back each posting's description text and, where a board
-publishes one, a pay range. The pay range is kept. **The description text is
-not**: see derived() for the two facts that survive it and why the prose itself
-never reaches data/board.json.
+publishes one, a pay range. The pay range is kept on the posting. **The
+description text is kept too, but never in data/board.json**: it goes to
+data/jd/<company_id>.json through jd_store (the owner's ruling of 2026-12-24,
+"Show it, text in the public repo"), and a posting carries only `jd_chars`. See
+derived() for the two facts a posting keeps and why the prose stays out of the
+file every visitor downloads.
 
 Two units, kept apart everywhere: a POSTING is one advertisement and a row on
 the site, an OPENING is one company advertising one title and what every count
@@ -53,6 +56,7 @@ import salary         # noqa: E402
 import tags           # noqa: E402
 import group_names    # noqa: E402
 import hq_employers   # noqa: E402
+import jd_store       # noqa: E402  (the ads themselves: data/jd/, never board.json)
 import manual         # noqa: E402  (a hand capture's re-check: RECHECK_DAYS, recheck_due)
 import conference_trace  # noqa: E402
 from conference_sectors import CROSSWALK as CONF_SECTORS  # noqa: E402
@@ -974,10 +978,12 @@ def derived(row: dict) -> dict:
 
     ats.py hands every row a `jd` (the description as plain text) and a `comp`
     (a pay range, from the board's own field or parsed out of that text). The
-    jd is the input to this function and goes no further: 4,355 descriptions
-    average ~6,000 characters, so shipping them would put roughly 25MB into a
-    5.7MB file, and it would republish other companies' job-ad copy wholesale,
-    which is not this project's to do. Facts out, prose in the bin.
+    jd is the input to this function and never reaches a POSTING: 4,355
+    descriptions average ~6,000 characters, so shipping them on the rows would
+    put roughly 25MB into a file every visitor downloads before the board
+    draws. Facts out here; the prose itself is filed apart, one file a company,
+    by jd_store (data/jd/, the owner's ruling of 2026-12-24: "Show it, text in
+    the public repo"; until then, from 2026-10-08, it was dropped).
 
     Two facts come back, in four keys.
 
@@ -1076,6 +1082,16 @@ def derived(row: dict) -> dict:
             # same reason as the type checks above: a malformed description
             # costs its own pay range, never the whole board
             comp = None
+    # A TEASER IS NOT A READING (audit, 2026-12-24). Paylocity's list sends the
+    # first ~110 characters of an ad and Zoho Recruit a line ending "...";
+    # their fetchers flag the row `_jd_is_teaser` so pay is never parsed from
+    # it, and this function did not look: derived() on a flagged 108-character
+    # preview answered jd_seen True, which the page prints as "We read this
+    # posting and it gave no figure". Paylocity's preview is empty today, so
+    # its 151 rows say "not read" by luck alone. A flagged row is read only if
+    # something else read it (the cache's `_jd_read`, a capture's `jd_read`).
+    if row.get("_jd_is_teaser"):
+        jd = None
     out = {"jd_seen": (bool(jd.strip()) if isinstance(jd, str) else bool(cap))
                       or row.get("_jd_read") is True or row.get("jd_read") is True,
            "comp": comp}
@@ -1112,16 +1128,22 @@ def _abroad(row: dict) -> bool:
 # --- descriptions read outside the crawl ---------------------------------
 
 # read_descriptions.py reads the ad text for postings whose board publishes it
-# only on the posting page - seven ATS types, one extra request each, which is
-# why the crawl does not do it. Its results land in data/jd_cache.json keyed by
-# the posting url, and are folded in here.
+# only on the posting page - one extra request each, which is why the crawl
+# does not do it. What the BUILD needs from each reading (that it was read,
+# and the text around its pay figures) lands in data/jd_cache.json keyed by
+# the posting url, and is folded in here. The ad itself goes to data/jd/
+# (jd_store), which this function never reads: pay is parsed from the excerpt,
+# as it has been since 2026-10-08.
 #
 # A FALLBACK, NEVER AN OVERRIDE. If the board handed us a description in this
 # run's own fetch, that is the fresher reading and it wins; the cache only ever
 # fills a silence. A cached description for a posting that has since been
 # rewritten is stale by definition, and the way that staleness is bounded is
-# that the posting url is the key: a rewritten posting at a new url simply has
-# no cache entry, and one at the same url is re-read by the next rotation.
+# that the posting url is the key and the reader asks again after
+# jd_store.REREAD_DAYS: a rewritten posting at a new url simply has no cache
+# entry, and one at the same url is re-read within a month. (Until 2026-12-24
+# this said "re-read by the next rotation" while the reader skipped every
+# posting already read: 15 postings rested on a reading 117 days old.)
 _JD_CACHE: dict | None = None
 
 
@@ -3812,6 +3834,23 @@ def giants_elsewhere_lines(tally) -> list:
                         for (name, g), n in sorted(tally.items(), key=lambda x: (-x[1], str(x[0]))))]
 
 
+def jd_plan_lines(jc: dict) -> list[str]:
+    """What the build says about the ads on file (jd_store.plan's counts). An
+    ad that was NOT kept is said on its own line: one that still carried an
+    address or a number after cleaning is refused rather than committed (a
+    file holding it fails the repository's address check and stops the next
+    night), and one the store raised on costs only itself - both would
+    otherwise be a role page quietly saying "we do not have this ad"."""
+    lines = [f"  {jc.get('marked', 0)} posting(s) have their ad on file (data/jd: "
+             f"{jc.get('new', 0)} new, {jc.get('changed', 0)} changed, "
+             f"{jc.get('dropped', 0)} gone with their job)"]
+    leak, unfiled = jc.get("refused_leak", 0), jc.get("unfiled", 0)
+    if leak or unfiled:
+        lines.append(f"  {leak + unfiled} ad(s) NOT kept: {leak} still carried an address or a number after "
+                     f"cleaning, {unfiled} could not be filed")
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -3820,9 +3859,10 @@ def main() -> int:
     ap.add_argument("--no-render", action="store_true",
                     help="skip the browser fallback even if Playwright is installed")
     ap.add_argument("--details", action="store_true",
-                    help="read the posting page on the seven boards that only "
-                         "publish the description there (~971 extra requests at "
-                         "today's counts). Off by default: the daily run must "
+                    help="read the posting page on the boards that only "
+                         "publish the description there (one extra request a "
+                         "posting; read_descriptions.py does the same work a "
+                         "bounded number a night). Off by default: the daily run must "
                          "not get slower, and the boards that hand the "
                          "description over in the list response are read either "
                          "way. GOVTECH_DOCK_JD_DETAILS=1 does the same thing.")
@@ -3903,6 +3943,8 @@ def main() -> int:
 
     today = dt.date.today().isoformat()
     postings, orgs, unreadable, rendered = [], [], 0, 0
+    # one row per posting drawn from a board tonight, for jd_store.plan (the ads)
+    jd_rows: list[dict] = []
     # {posting id: the careers page card a reader row says it reads}: what
     # carry_first_seen looks an earlier night up by (ats.eightfold_card)
     cards: dict = {}
@@ -4397,6 +4439,17 @@ def main() -> int:
                 "also": c.get("also") or None,
                 "first_seen": today, "source": "ats",
             })
+            # THE AD ITSELF, for data/jd/ (jd_store, the owner's ruling of
+            # 2026-12-24). Taken from the FETCHER'S row, never from the copy
+            # jd_backfilled() made: that copy's `jd` is a pay excerpt out of
+            # the cache, and filing an excerpt as "the full ad" is the one
+            # thing the store must never do. A flagged teaser is no ad either.
+            # A row with no text still goes: its address is how an ad read
+            # from the posting's own page stays attached to tonight's id.
+            ad = j.get("jd") if isinstance(j.get("jd"), str) and not j.get("_jd_is_teaser") else ""
+            jd_rows.append({"company_id": c["id"], "id": rid,
+                            "key": jd_store.key_of(j, postings[-1]["url"]),
+                            "text": ats.ad_shape(ad) if ad.strip() else "", "source": "list"})
             if j.get("read_by"):
                 # who read this row off the page, where it was not a board's
                 # own feed or links: the role review reads this
@@ -4506,6 +4559,14 @@ def main() -> int:
 
     groups = count_openings(postings, orgs)
 
+    # THE ADS ON FILE AFTER TONIGHT, and each posting's `jd_chars` (jd_store.plan:
+    # tonight's text where a board gave it, the reading already on file where
+    # the ad lives on the posting's own page, nothing for a job that is off the
+    # board). Planned here, over the final rows, and written with board.json
+    # below - never before it, or a run that stops in between leaves ads on
+    # file for a board that was not written.
+    jd_plan = jd_store.plan(DATA / "jd", postings, jd_rows, today)
+
     # The totals, the logo manifest, the city coordinates and the conference
     # rows are all derived from what is already here: board_payload() and the
     # functions it calls, which a redraw calls too.
@@ -4611,9 +4672,13 @@ def main() -> int:
     print(f"  {t['pay_stated']} state pay ({t['pay_stated_postings']} postings: {src})")
     # Said as two separate facts on purpose. Reading these as one number - "the
     # rest pay nothing" - is the failure this field exists to prevent.
+    # (this line ended "(--details reads ~971 more)" until 2026-12-24: a number
+    # typed in August, printed every night since, 1,440 unread on the night it
+    # was audited. The count of ads on file is counted.)
     print(f"  {t['jd_read_postings']} descriptions read, "
-          f"{t['jd_unread_postings']} postings not read"
-          f"{'' if ats.FETCH_DETAILS else ' (--details reads ~971 more)'}")
+          f"{t['jd_unread_postings']} postings not read")
+    for line in jd_plan_lines(jd_plan["counts"]):
+        print(line)
     for f, n in fam_totals.most_common():
         print(f"  {n:>4}  {roles.LABEL.get(f, f)}")
     if a.dry_run:
@@ -4695,6 +4760,9 @@ def main() -> int:
     print(f"  wrote data/detail/ for {wrote} company(ies); "
           f"news and profile are no longer in board.json")
 
+    # the ads, beside the board that marks them (jd_store.write: only what
+    # changed is rewritten, and a company with no ad left loses its file)
+    jd_store.write(jd_plan["bodies"], DATA / "jd")
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
     waiting = write_held_roles(held_rows, today, let_in=let_in, since=prev_notes + prev_let)
     if waiting:
