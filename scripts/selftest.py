@@ -22523,6 +22523,189 @@ def check_one_bad_news_page_does_not_stop_the_sweep() -> int:
     return errors
 
 
+def _ns_article(head: str, *, ld=None, og: str = "", above: str = "", under: str = "",
+                body: str = "", aside: str = "") -> str:
+    """One article page: `ld` is its JSON-LD document, `og` its
+    article:published_time, `above` / `under` what is printed on its own line
+    over and under the <h1>, `aside` markup far below the story."""
+    head_tags = ""
+    if ld is not None:
+        head_tags += f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    if og:
+        head_tags += f'<meta property="article:published_time" content="{og}">'
+    filler = "<div class='wrap'>" + ("<span class='pad'></span>" * 400) + "</div>"
+    return (f"<html><head>{head_tags}</head><body><nav><p>Products</p><p>About</p></nav>"
+            f"{'<p>' + above + '</p>' if above else ''}<h1>{head}</h1>"
+            f"{'<p>' + under + '</p>' if under else ''}"
+            f"<p>{body or 'The county board voted on Tuesday to move its dispatch centre onto the new system, after a year of trials in three precincts and a public hearing that ran late.'}</p>"
+            f"{filler}{aside}</body></html>")
+
+
+def check_an_article_is_dated_by_its_own_node_and_its_own_headline() -> int:
+    """AN ARTICLE'S DATE COMES FROM ITS OWN PLACE ON ITS OWN PAGE (engines audit, 2026-12-24).
+
+    news.item_from_article took the first "datePublished" in any JSON-LD and the
+    first <time datetime> anywhere. A post's JSON-LD is often the BLOG, whose
+    hasPart lists other posts (Holly: 18 of 18 items stored on the date of the
+    first post that list names), and the first <time> is often a "Recent posts"
+    card (Jenzabar: 23 of 25 on 2026-12-09). 96 companies held 5 or more items on
+    one machine-read date, 893 items. The fixtures are those shapes:
+
+    - a datePublished listed under hasPart / itemListElement is not the page's;
+    - the node whose url or headline is this page is, and one naming another
+      address is not; with nothing matching, a date only when every node agrees;
+    - a <time> far from the <h1> is not the article's;
+    - the date printed on its own line beside the headline wins over the markup
+      (Intangles prints July 7 and stamps October 7), except a date the page
+      calls an update, a numeric date that reads two ways, and the body's own
+      first sentence;
+    - a month printed there with no day, against markup in another month, is no
+      date at all (A-Frame stamps the day of the fetch)."""
+    import news
+    errors = 0
+    url = "https://ns-acme.example/blog/county-picks-acme-for-dispatch"
+    head = "County Board Picks Acme For Its Dispatch Centre"
+    (d_own, said_own), (d_other, _), (d_print, said_print) = _ns_day(200), _ns_day(700), _ns_day(90)
+    other = [{"@type": "BlogPosting", "url": f"/blog/an-older-post-{i}", "headline": f"An Older Post Number {i}",
+              "datePublished": d_other} for i in range(3)]
+    blog = {"@context": "https://schema.org", "@type": "Blog", "name": "Acme Blog", "hasPart": other}
+    listed = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "item": o} for o in other]}
+    mine = {"@type": "BlogPosting", "headline": head, "datePublished": d_own + "T09:00:00+00:00",
+            "mainEntityOfPage": {"@type": "WebPage", "@id": url + "/"}}
+    by_title = {"@type": "NewsArticle", "headline": head + " | Acme", "datePublished": d_own}
+    elsewhere = {"@type": "Blog", "url": "https://ns-acme.example/blog", "datePublished": d_other}
+    recent = f'<aside><h3>Recent posts</h3><time datetime="{d_other}T16:13:16Z">x</time></aside>'
+    cases = [
+        ("a Blog whose hasPart lists other posts, the date printed over the headline",
+         dict(ld=blog, above=said_print), (d_print, "near-h1")),
+        ("a Blog whose hasPart lists other posts, nothing printed", dict(ld=blog), (None, None)),
+        ("an ItemList of other posts, nothing printed", dict(ld=listed), (None, None)),
+        ("a Blog whose hasPart posts name no address and share a date",
+         dict(ld={"@type": "Blog", "hasPart": [{"@type": "BlogPosting", "datePublished": d_other}] * 3}),
+         (None, None)),
+        ("its own node among the blog's", dict(ld={"@graph": [blog, mine]}), (d_own, "json-ld")),
+        ("its own node, matched by headline", dict(ld=[elsewhere, by_title]), (d_own, "json-ld")),
+        ("only a node that names another page", dict(ld=elsewhere), (None, None)),
+        ("two unmatched nodes that disagree",
+         dict(ld=[{"datePublished": d_own}, {"datePublished": d_other}]), (None, None)),
+        ("one unmatched node", dict(ld={"datePublished": d_own}), (d_own, "json-ld")),
+        ("a <time> in a Recent posts card far below", dict(aside=recent), (None, None)),
+        ("that <time>, and the date printed under the headline",
+         dict(aside=recent, under=f"{said_print} | Cloud | Dispatch"), (d_print, "near-h1")),
+        ("its own node says one day, the page prints another under the headline",
+         dict(ld=mine, under=said_print), (d_print, "near-h1")),
+        ("an og date, the page prints another over the headline",
+         dict(og=d_own + "T00:00:00Z", above=said_print), (d_print, "near-h1")),
+        ("its own node, and a date the page calls an update",
+         dict(ld=mine, under=f"Pat Roe Last updated: {said_print}"), (d_own, "json-ld")),
+        ("its own node, and a numeric date that reads two ways",
+         dict(ld=mine, under=f"{d_print[5:7]}/{d_print[8:]}/{d_print[:4]}"), (d_own, "json-ld")),
+        ("its own node, and a date in the body's first sentence",
+         dict(ld=mine, body=f"On {said_print} the county board voted to move its dispatch centre onto "
+                            "the new system, after a year of trials in three precincts and a hearing."),
+         (d_own, "json-ld")),
+        ("its own node in one month, the page prints another month and no day",
+         dict(ld=mine, under=f"Acme &middot; {dt.date.fromisoformat(d_print):%B %Y} &middot; 7 min read"),
+         (None, None)),
+        ("its own node, the page prints that same month and no day",
+         dict(ld=mine, under=f"{dt.date.fromisoformat(d_own):%B %Y}"), (d_own, "json-ld")),
+    ]
+    for label, kw, want in cases:
+        got = news.item_from_article(_ns_article(head, **kw), url)
+        if (got.get("date"), got.get("date_source")) != want:
+            errors += fail(f"news.item_from_article, {label}: dated {got.get('date')} by "
+                           f"{got.get('date_source')}, expected {want}")
+        if got.get("headline") != head:
+            errors += fail(f"news.item_from_article, {label}: the headline became {got.get('headline')!r}")
+    # the <time> inside the article that holds the headline is the article's
+    inside = (f'<html><body><article><h1>{head}</h1><div class="meta"><time datetime="{d_own}">x</time>'
+              f'</div><p>The board voted on Tuesday after a year of trials in three precincts and a long '
+              f'public hearing that ran well past its scheduled end.</p></article></body></html>')
+    got = news.item_from_article(inside, url)
+    if (got.get("date"), got.get("date_source")) != (d_own, "time"):
+        errors += fail(f"a <time> inside the article that holds the <h1> was not read: {got}")
+    return errors
+
+
+def check_a_machine_date_five_items_share_is_refused() -> int:
+    """A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S (engines audit, 2026-12-24).
+
+    The skeptic's cheapest guard that holds: news.shelf_door refuses a date read
+    from markup a reader does not see (JSON-LD, article:published_time, a <meta>,
+    a <time>) when news.CLUSTER or more of one company's items carry it, unless
+    a newsroom page prints that day. 96 companies / 893 items on 2026-12-24
+    (sepco 25 of 25, proofpoint 17 on one og:published). Driven through
+    news.extract (six articles behind one index) and news.merge_items (a cluster
+    that forms across sweeps): refused at five, kept at four, kept when the index
+    prints the day (Netchex's ten posts on one day are real), kept when each
+    article prints it beside its own headline, and not asked at all when no
+    newsroom page was read."""
+    import news
+    errors = 0
+    cid = "ns-cluster"
+    today = dt.date.today().isoformat()
+    (d, said), (d2, said2) = _ns_day(30), _ns_day(31)
+    co = {"id": cid, "website": _ns_site(cid)}
+    heads = [f"Acme Signs City Number {i} For Its Permit Desk" for i in range(6)]
+
+    def rec(n: int, index_says: str = "", under: str = "") -> dict:
+        idx = ("<html><body><h1>News</h1><ul>" + "".join(
+            f'<li><a href="/news/story-number-{i}">{heads[i]}</a> <span>{index_says}</span></li>'
+            for i in range(n)) + "</ul></body></html>")
+        pages = [{"url": f"{_ns_site(cid)}/news", "html": idx}]
+        for i in range(n):
+            pages.append({"url": f"{_ns_site(cid)}/news/story-number-{i}", "from_index": pages[0]["url"],
+                          "html": _ns_article(heads[i], og=d + "T08:00:00Z", under=under)})
+        return {"id": cid, "news": pages}
+    for label, r, want_kept, want_rule7 in (
+            ("six articles, one og:published, the index prints nothing", rec(6), 0, 6),
+            ("four articles, one og:published", rec(4), 4, 0),
+            ("six, and the index prints that day", rec(6, index_says=said), 6, 0),
+            ("six, and each article prints the day under its headline", rec(6, under=said), 6, 0),
+            ("six, and the index prints another day beside each", rec(6, index_says=said2), 6, 0)):
+        got = news.extract(co, r, today)
+        n7 = sum(1 for x in got["refused"] if str(x.get("why")).startswith("7."))
+        if "another day" in label and {(x["date"], x["date_source"]) for x in got["items"]} != {(d2, "index-text")}:
+            errors += fail(f"news.extract, {label}: rule 7 refuses the markup's date, and each item keeps "
+                           f"the date its own card printed: {[(x['date'], x['date_source']) for x in got['items']]}")
+        if any("_card" in x for x in got["items"] + got["refused"]):
+            errors += fail("news.extract left its working field _card on an item")
+        if (len(got["items"]), n7) != (want_kept, want_rule7):
+            errors += fail(f"news.extract, {label}: {len(got['items'])} kept and {n7} refused by rule 7, "
+                           f"expected {want_kept} and {want_rule7} "
+                           f"({[x.get('why') for x in got['refused']][:2]})")
+    if any(news.machine_date(x) for x in ("index-text", "card-date", "near-h1", "feed", "reader",
+                                          "dateline", "byline", None)) \
+            or not all(news.machine_date(x) for x in ("json-ld", "og:published", "time", "meta:date")):
+        errors += fail("news.machine_date: only JSON-LD, og:published, <meta> and <time> are markup "
+                       "a reader does not see")
+
+    def item(i: int, src: str = "json-ld", date: str = d) -> dict:
+        return {"url": f"{_ns_site(cid)}/news/story-number-{i}", "headline": heads[i], "date": date,
+                "date_source": src, "first_seen": d, "kind": "press", "kind_rule": None}
+    for label, stored, printed, want in (
+            ("four stored and a fifth read, nothing printed", 4, set(), 0),
+            ("three stored and a fourth read", 3, set(), 4),
+            ("four stored and a fifth, the index prints the day", 4, news.printed_days(f"x {said} y"), 5),
+            ("four stored and a fifth, the index prints the day with no year", 4,
+             news.printed_days(f"x {dt.date.fromisoformat(d):%b} {int(d[8:])} y"), 5),
+            ("four stored and a fifth, no newsroom page read", 4, None, 5)):
+        store = {cid: {"checked_on": d, "state": "items", "items": [item(i) for i in range(stored)]}}
+        got = news.merge_items(store, cid, [dict(item(stored), first_seen=None)], "items", today,
+                               printed=printed)
+        if len(got["items"]) != want:
+            errors += fail(f"news.merge_items, {label}: {len(got['items'])} items stand, expected {want}")
+        if want == 0 and got.get("state") != "none_found":
+            errors += fail(f"news.merge_items, {label}: a newsroom read with nothing standing is "
+                           f"'none_found', not {got.get('state')!r}")
+    # a date read off the page's own text is never a cluster
+    store = {cid: {"checked_on": d, "state": "items", "items": [item(i, "index-text") for i in range(5)]}}
+    if len(news.merge_items(store, cid, [], "items", today, printed=set())["items"]) != 5:
+        errors += fail("news.merge_items refused five items dated from the index's own text: a busy "
+                       "day is not a cluster")
+    return errors
+
+
 def check_news_extractor_refuses_undated() -> int:
     """A news item is a headline the site printed and a date the site stated.
 
@@ -132725,6 +132908,8 @@ def main() -> int:
     errors += check_news_extractor_refuses_undated()
     errors += check_news_index_skips_a_link_python_cannot_parse()
     errors += check_one_bad_news_page_does_not_stop_the_sweep()
+    errors += check_an_article_is_dated_by_its_own_node_and_its_own_headline()
+    errors += check_a_machine_date_five_items_share_is_refused()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_spot_check_drops_the_company()

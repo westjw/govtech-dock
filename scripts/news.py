@@ -546,12 +546,173 @@ def _metas(html: str) -> dict:
     return d
 
 
-def _ld_date(html: str) -> str | None:
+# THE ARTICLE'S OWN NODE, NOT THE FIRST DATE IN THE BLOB (engines audit,
+# 2026-12-24). This took the first "datePublished" anywhere in any JSON-LD on
+# the page. A blog post's JSON-LD is very often the BLOG: one CollectionPage
+# whose hasPart lists other posts, so every Holly post was stored on 2025-01-22,
+# the date of the first post the list names (18 of 18 items). Whole store that
+# day: 96 companies held 5 or more items on one machine-read date, 893 items.
+#
+# A node can be this page's only where the document says so: at the top, in
+# @graph, or under mainEntity / mainEntityOfPage. Anything nested under another
+# key (hasPart, itemListElement, blogPost, isPartOf, author ...) is something
+# the page MENTIONS. Of those, the node whose url or headline is this page's
+# is the article; a node that names another address is not; and when nothing
+# matches, a date is taken only if every remaining node states the same one.
+_LD_OWN = ("@graph", "mainentity", "mainentityofpage")
+_LD_LISTED = re.compile(r'"(?:hasPart|itemListElement|blogPosts?|isPartOf)"', re.I)
+
+
+def _ld_nodes(html: str) -> list[dict]:
+    """Every JSON-LD node on the page that states a datePublished and is not
+    listed under something else."""
+    out = []
     for blob in LD.findall(html or ""):
-        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', blob)
-        if m:
-            return parse_date(m.group(1))
-    return None
+        try:
+            todo = [json.loads(blob)]
+        except ValueError:
+            # JSON a strict parser refuses (a trailing comma, a raw newline)
+            # is still read when it can only mean one thing: one date, no list
+            said = set(re.findall(r'"datePublished"\s*:\s*"([^"]+)"', blob))
+            if len(said) == 1 and not _LD_LISTED.search(blob):
+                out.append({"datePublished": said.pop()})
+            continue
+        while todo:
+            n = todo.pop(0)
+            if isinstance(n, list):
+                todo[:0] = n
+            elif isinstance(n, dict):
+                if isinstance(n.get("datePublished"), str):
+                    out.append(n)
+                todo[:0] = [v for k, v in n.items()
+                            if k.lower() in _LD_OWN and isinstance(v, (dict, list))]
+    return out
+
+
+def _same_page(u: str, page: str) -> bool:
+    try:
+        return _norm_url(up.urljoin(page, u.split("#")[0])) == _norm_url(page)
+    except ValueError:
+        return False
+
+
+def _ld_date(html: str, url: str = "", head: str = "") -> str | None:
+    """The datePublished of the JSON-LD node that is THIS page, or None."""
+    want = norm(head)
+    own, loose = [], []
+    for n in _ld_nodes(html):
+        date = parse_date(n["datePublished"])
+        if not date:
+            continue
+        me = n.get("mainEntityOfPage")
+        named = [v for v in ([n.get("url"), me] if not isinstance(me, dict)
+                             else [n.get("url"), me.get("@id"), me.get("url")])
+                 if isinstance(v, str) and v.strip()]
+        ident = named + ([n["@id"]] if isinstance(n.get("@id"), str) else [])
+        title = norm(str(n.get("headline") or n.get("name") or ""))
+        if url and any(_same_page(v, url) for v in ident):
+            own.append(date)
+        elif len(want) >= MIN_HEAD and len(title) >= MIN_HEAD and (want in title or title in want):
+            own.append(date)
+        elif url and named:
+            continue                      # it names another page: that page's date
+        else:
+            loose.append(date)
+    if own:
+        return own[0]
+    return loose[0] if len(set(loose)) == 1 else None
+
+
+# A <time> IS THE ARTICLE'S ONLY WHERE IT STANDS WITH THE HEADLINE. The first
+# <time datetime> anywhere on the page was taken, and on Jenzabar's posts that
+# is a "Recent Blogs" card 25,000 characters below the <h1>: 23 of its 25 items
+# were stored on 2026-12-09 while each page prints its own date under its
+# headline. Inside the <article> that holds the <h1> when there is one, else
+# within this many characters of markup round the <h1>.
+TIME_BEFORE, TIME_AFTER = 600, 3000
+
+
+def _time_date(html: str, h1) -> str | None:
+    if not h1:
+        return None
+    lo, hi = max(0, h1.start() - TIME_BEFORE), h1.end() + TIME_AFTER
+    a = html.rfind("<article", 0, h1.start())
+    if a >= 0 and html.find("</article>", a, h1.start()) < 0:
+        z = html.find("</article>", h1.end())
+        if z >= 0:
+            lo, hi = a, z
+    m = TIME_DT.search(html, lo, hi)
+    return parse_date(m.group(1)) if m else None
+
+
+# THE DATE A READER SEES BESIDE THE HEADLINE IS THE DATE. The ruling is a date
+# the company's own site PRINTED; markup is how we usually find it, and where
+# the two differ the markup is the one that is wrong. Measured live 2026-12-24:
+# Intangles prints "July 7, 2026" under its headline and its JSON-LD says
+# 2026-10-07 (a migration stamp); A-Frame's JSON-LD datePublished is the day
+# the page was fetched and moves on every read.
+#
+# RENDERED TEXT, anchored on the headline already established, like
+# byline_date: Intangles puts 2,693 characters of markup between its <h1> and
+# the date printed directly under it. Below the headline the date must stand
+# on a short line of its own (a byline, a chip), never in the body's first
+# sentence, which names events; above it, the byline window. Only month-name
+# and ISO forms: 08/10/2026 is August in one country and October in another,
+# and a date that can be read two ways does not overrule anything. A date the
+# page itself calls an update ("Last updated: December 1, 2026", JerseyWatch,
+# on a post its JSON-LD dates 2024-05-24) is not when it was published.
+BESIDE_AFTER = 160       # chars of text below the headline a date line may start in
+BESIDE_LINE = 100        # a line longer than this is a sentence, not a byline
+_UPDATED = re.compile(r"\b(updated|modified|revised|reviewed|edited)\b[^.\n]{0,20}$", re.I)
+MONTH_YEAR = re.compile(
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+(20\d\d)\b", re.I)
+
+
+def _plain_dates(s: str) -> list[tuple[int, str]]:
+    """[(where, iso)] for every month-name or ISO date in `s`, in order."""
+    out = []
+    for rx in (TEXT_DATE, ISO_DATE):
+        for m in rx.finditer(s or ""):
+            d = parse_date(m.group(0))
+            if d and not _UPDATED.search(s[:m.start()]):
+                out.append((m.start(), d))
+    return sorted(out)
+
+
+def printed_by_headline(text: str, headline: str) -> tuple[str | None, str | None]:
+    """(the full date printed against the headline, else the 'YYYY-MM' of a
+    month printed there with no day), either or both None."""
+    head = " ".join((headline or "").split())[:60]
+    if not text or len(head) < MIN_HEAD:
+        return None, None
+    month, at = None, -1
+    for _ in range(3):                    # a breadcrumb repeats it above the <h1>
+        at = text.find(head, at + 1)
+        if at < 0:
+            break
+        end = at + len(head)
+        seen, lines = 0, []
+        for line in text[end:end + 600].split("\n"):
+            if seen > BESIDE_AFTER or len(lines) == 3:
+                break
+            seen += len(line) + 1
+            if line.strip() and len(line.strip()) <= BESIDE_LINE:
+                lines.append(line)
+            elif line.strip():
+                break                     # the body began
+        for line in lines:
+            hits = _plain_dates(line)
+            if hits:
+                return hits[0][1], None
+        before = text[max(0, at - 90):at]
+        hits = _plain_dates(before)
+        if hits:
+            return hits[-1][1], None      # the one nearest the headline
+        for chunk in lines + [before]:
+            m = MONTH_YEAR.search(chunk)
+            if m and not month:
+                month = f"{m.group(2)}-{MONTHS[m.group(1)[:3].lower()]:02d}"
+    return None, month
 
 
 def _headline_of(html: str, metas: dict) -> str:
@@ -575,9 +736,11 @@ def _headline_of(html: str, metas: dict) -> str:
 
 def item_from_article(html: str, url: str) -> dict:
     """{url, headline, date, date_source}; date None when the page states none."""
+    html = html or ""
     metas = _metas(html)
     head_guess = _headline_of(html, metas)
-    date, src = _ld_date(html), "json-ld"
+    h1 = H1.search(html)
+    date, src = _ld_date(html, url, head_guess), "json-ld"
     if not date:
         date, src = parse_date(metas.get("article:published_time", "")), "og:published"
     if not date:
@@ -587,17 +750,29 @@ def item_from_article(html: str, url: str) -> dict:
                 if date:
                     break
     if not date:
-        tm = TIME_DT.search(html or "")
-        date, src = (parse_date(tm.group(1)) if tm else None), "time"
-    if not date:
-        h1 = H1.search(html or "")
-        if h1:
-            i = h1.start()
-            date, src = parse_date(_clean((html or "")[max(0, i - 300):i + 600])), "near-h1"
+        date, src = _time_date(html, h1), "time"
+    body = text_of(html)
+    said, month = printed_by_headline(body, head_guess)
+    if said:
+        # what the page prints beside its own headline, whatever its markup says
+        date, src = said, "near-h1"
+    elif date and month and date[:7] != month:
+        # THE PAGE PRINTS A MONTH AND THE MARKUP NAMES ANOTHER ONE. A-Frame
+        # prints "December 2026 - 7 min read" and stamps datePublished with the
+        # day of the fetch: inside December the two agree, and in January the
+        # markup would move the post to January. No day is printed, so there is
+        # no date to publish.
+        return {"url": url, "headline": privacy.redact(cut_tail(head_guess))[:MAX_HEAD],
+                "date": None, "date_source": None}
+    if not date and h1:
+        # (the JSON-LD is cut out first: a <script> printed just above the
+        # <h1> put another post's datePublished inside this window of markup)
+        bare = LD.sub(" ", html)
+        i = (H1.search(bare) or h1).start()
+        date, src = parse_date(_clean(bare[max(0, i - 300):i + 600])), "near-h1"
     if not date:
         # last, and only in shapes a reader would read AS the date: the wire
         # dateline, then a byline printed against this article's own headline
-        body = text_of(html or "")
         date, src = dateline_date(body), "dateline"
         if not date and head_guess:
             date, src = byline_date(body, head_guess), "byline"
@@ -727,6 +902,76 @@ def check_news_item(item: dict, texts: dict[str, str], company: dict,
     return None
 
 
+# ------------------------------------------------------------- the shelf --
+# THE RULES THAT NEED A COMPANY'S WHOLE LIST. check_news_item judges one item
+# against the pages it came from; these judge the list a company's page would
+# show, and they run wherever that list is put together: in extract() on what
+# one sweep read, in merge_items() on what the store then holds, and in
+# news_door.py over the whole store. One function, so the three cannot drift.
+#
+# 7. A MACHINE DATE SHARED BY FIVE OF ONE COMPANY'S ITEMS IS THE TEMPLATE'S,
+# not five articles'. A date nobody sees - JSON-LD, article:published_time, a
+# <meta>, a <time datetime> - is trusted because a reader could check it
+# against the page, and when a site stamps one value on every post nobody can.
+# 2026-12-24: 96 companies held 5 or more items on one such date, 893 items
+# (sepco 25 of 25 on 2024-10-01, jenzabar 23 on 2026-12-09, holly 18 of 18 on
+# 2025-01-22, proofpoint 17 on one og:published). The skeptic's wording: the
+# cheapest guard that holds. It is NOT a rule against a busy day: Netchex
+# prints "Dec 23, 2026" on ten posts and its items stand, because the index
+# page prints that day too (`printed`, from printed_days) - and a date read off
+# the page's own text (index-text, card-date, near-h1, a feed, the reader) is
+# never counted here at all.
+CLUSTER = 5
+MONTH_DAY = re.compile(
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b"
+    r"|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b",
+    re.I)
+
+
+def machine_date(src) -> bool:
+    """Whether a date_source is markup a reader does not see."""
+    src = str(src or "")
+    return src in ("json-ld", "og:published", "time") or src.startswith("meta:")
+
+
+def printed_days(text: str) -> set:
+    """Every day a page's text prints: 'YYYY-MM-DD' for a full date, and
+    '--MM-DD' for a month and a day however the year is given ("Dec 23")."""
+    out = set()
+    for rx in (TEXT_DATE, ISO_DATE, US_DATE):
+        for m in rx.finditer(text or ""):
+            d = parse_date(m.group(0))
+            if d:
+                out.add(d)
+    for m in MONTH_DAY.finditer(text or ""):
+        mo, day = MONTHS.get((m.group(1) or m.group(4))[:3].lower()), int(m.group(2) or m.group(3))
+        if mo and 1 <= day <= 31:
+            out.add(f"--{mo:02d}-{day:02d}")
+    return out
+
+
+def shelf_door(items: list, printed: set | None = None) -> tuple[list, list]:
+    """(kept, refused) for one company's whole list; each refused item carries
+    `why`. `printed` is printed_days() of the newsroom pages just read; None
+    means no newsroom page was read, and rule 7 - which needs one - is not
+    asked."""
+    kept, refused = list(items), []
+    if printed is not None:
+        same: dict[str, list] = {}
+        for it in kept:
+            if machine_date(it.get("date_source")) and it.get("date"):
+                same.setdefault(it["date"], []).append(it)
+        for date, group in same.items():
+            if len(group) < CLUSTER or date in printed or f"--{date[5:]}" in printed:
+                continue
+            why = (f"7. {len(group)} items share the machine-read date {date} and no "
+                   f"newsroom page prints it")
+            gone = {id(it) for it in group}
+            refused += [{**it, "why": why} for it in group]
+            kept = [it for it in kept if id(it) not in gone]
+    return kept, refused
+
+
 def _host(u: str) -> str:
     h = (up.urlsplit(u or "").hostname or "").lower()
     return h[4:] if h.startswith("www.") else h
@@ -799,7 +1044,14 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
         k = _norm_url(pg["url"])
         cur = by_url.get(k)
         if cur:
-            if art["date"] and (not cur["date"] or art["date_source"] in ("json-ld", "og:published")):
+            # near-h1 is the date printed beside the article's own headline,
+            # which is what a card's date is a copy of
+            if art["date"] and (not cur["date"] or art["date_source"] in ("json-ld", "og:published",
+                                                                          "near-h1")):
+                if cur["date"] and machine_date(art["date_source"]):
+                    # what the card itself printed, in case the shelf refuses
+                    # the markup's date (rule 7)
+                    cur["_card"] = (cur["date"], cur["date_source"])
                 cur["date"], cur["date_source"] = art["date"], art["date_source"]
             if not cur.get("headline") and art["headline"]:
                 cur["headline"] = art["headline"]
@@ -813,9 +1065,22 @@ def extract(company: dict, rec: dict, today: str | None = None) -> dict:
             continue
         k_, rule = kind(it["headline"])
         kept.append({**it, "kind": k_, "kind_rule": rule})
+    # what the newsroom pages themselves print, for the shelf's rule 7
+    printed = printed_days(" ".join(texts.get(pg["url"]) or "" for pg in pages
+                                    if not pg.get("from_index")))
+    kept, off = shelf_door(kept, printed)
+    for it in off:
+        # rule 7 refuses the MARKUP'S date. An item whose card printed a date
+        # of its own keeps that one; an item with nothing else is refused.
+        card = it.pop("_card", None)
+        if card and it["why"].startswith("7."):
+            kept.append({k: v for k, v in it.items() if k != "why"} | {"date": card[0], "date_source": card[1]})
+        else:
+            refused.append(it)
+    kept = [{k: v for k, v in it.items() if k != "_card"} for it in kept]
     kept.sort(key=lambda x: x["date"], reverse=True)
     state = "items" if kept else "none_found"
-    return {"state": state, "items": kept[:KEEP], "refused": refused}
+    return {"state": state, "items": kept[:KEEP], "refused": refused, "printed": printed}
 
 
 # ONE COMPANY'S PAGE MUST NOT COST THE SWEEP. The extract ran every company in
@@ -916,7 +1181,7 @@ def main() -> int:
     if a.write:
         store = read_store()
         for cid, r in results.items():
-            merge_items(store, cid, r["items"], r["state"], today)
+            merge_items(store, cid, r["items"], r["state"], today, printed=r.get("printed"))
         write_store(store)
         print(f"\nwrote {STORE.relative_to(ROOT)}: {len(store)} companies")
     if raised:
@@ -936,16 +1201,20 @@ def main() -> int:
 # ------------------------------------------------------------------ store --
 # ONE MERGE, TWO WRITERS. This sweep and the model reader's land step
 # (news_reader.py --land) both put items into data/news.json, and they put
-# them in the same way, through these three functions: what is stored is
-# never removed, a stored url keeps its first_seen, the 25 newest are kept.
+# them in the same way, through these three functions: a stored url keeps its
+# first_seen, the 25 newest are kept, and nothing stored is removed except by
+# the shelf door (shelf_door) when its newsroom is read again.
 # STORE is read at call time, so a check can point it at a sandbox.
 def read_store() -> dict:
     return json.loads(STORE.read_text()) if STORE.exists() else {}
 
 
-def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str) -> dict:
+def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str,
+                printed: set | None = None) -> dict:
     """Merge one company's newly read items into `store` (in place) and return
-    its new record: {checked_on: today, state, items}."""
+    its new record: {checked_on: today, state, items}. `printed` is what the
+    newsroom pages just read print (extract's), for the shelf door; a caller
+    that read no newsroom page leaves it None."""
     cur = store.get(cid) or {"items": []}
     have = {_norm_url(x["url"]): x for x in cur.get("items") or []}
     for x in found:
@@ -962,9 +1231,16 @@ def merge_items(store: dict, cid: str, found: list[dict], state: str, today: str
         # that removes exactly that had shipped, because the item was
         # stored the day before.
         have[k] = {**x, "first_seen": (have.get(k) or {}).get("first_seen", today)}
-    items = sorted(have.values(), key=lambda x: x["date"], reverse=True)[:KEEP]
-    store[cid] = {"checked_on": today, "state": state if items or state != "items" else "items",
-                  "items": items}
+    # THE SHELF DOOR, ON WHAT THE STORE WOULD NOW HOLD: a cluster can form
+    # across sweeps (four items one day, the fifth the next), and what was
+    # stored before a rule existed is held to it the next time its newsroom is
+    # read. An item this refuses leaves the store; if its page still lists it,
+    # the next sweep reads it again from nothing.
+    shelf, _off = shelf_door(list(have.values()), printed)
+    items = sorted(shelf, key=lambda x: x["date"], reverse=True)[:KEEP]
+    if state == "items" and not items:
+        state = "none_found"          # read, and nothing on it stands
+    store[cid] = {"checked_on": today, "state": state, "items": items}
     return store[cid]
 
 
