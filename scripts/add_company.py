@@ -515,10 +515,10 @@ def keep_file_format(path: pathlib.Path, like: str) -> str:
 FORM_SOURCE = "add-company form"
 
 
-def journal_added(by: str = "bot:add-company", why: str = "") -> tuple[list, list, str]:
+def journal_added(by: str = "bot:add-company", why: str = "") -> tuple[list, str]:
     """File the journal entry for each company the public form added that has
-    none. Returns (ids journalled, ids left alone as too old to tell, refusal).
-    Writes the journal only; companies.json is not touched.
+    none. Returns (ids journalled, refusal). Writes the journal only;
+    companies.json is not touched.
 
     THE ENTRY CANNOT RIDE IN THE PULL REQUEST. The bot's write is journalled
     on the runner, and on 2026-12-24 the workflow was changed to stage the
@@ -537,32 +537,31 @@ def journal_added(by: str = "bot:add-company", why: str = "") -> tuple[list, lis
     run, or by hand (--journal-added). It is the add as it stands on file:
     before nothing, after the record, so admin_undo can take it back.
 
-    NEVER TWICE. A record any companies.json entry in the live journal names
-    is left alone. One added before the live journal's oldest row is left
-    alone too and counted: its entry may have been pruned into the archive,
-    and a second "add" of the same company would let an undo remove a record
-    that months of work have since been written onto."""
+    NEVER TWICE. A record that any companies.json entry names is left alone,
+    in the live journal or, once its entry has been pruned, in the archive
+    (read only when the live journal does not settle it; the whole archive,
+    2,451 rows on 2026-12-24, reads in 1.2 s). A second "add" of the same
+    company would let an undo remove a record that months of work have since
+    been written onto. The mark is the FIRST tag of `source`: the conference
+    intake appends its floors after it."""
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import admin
     import journal
     companies = admin.read_companies()
-    rows = journal._entries()
-    held = journal.last_after_images(rows)
-    oldest = min((str(r.get("at") or "")[:10] for r in rows if isinstance(r, dict) and r.get("at")),
-                 default="")
-    marked = [c for c in companies if isinstance(c, dict) and c.get("source") == FORM_SOURCE
-              and c.get("id") not in held]
-    too_old = [c["id"] for c in marked if oldest and str(c.get("added_on") or "") < oldest]
-    todo = [c["id"] for c in marked if c["id"] not in too_old]
+    live = journal.last_after_images(journal._entries())
+    todo = [c["id"] for c in companies if isinstance(c, dict) and c.get("id")
+            and str(c.get("source") or "").split(";")[0].strip() == FORM_SOURCE
+            and c["id"] not in live]
+    if todo:
+        archived = journal.last_after_images(journal.archived_rows())
+        todo = [cid for cid in todo if cid not in archived]
     if not todo:
-        return [], too_old, ""
+        return [], ""
     without = [c for c in companies if c.get("id") not in todo]
     _eid, refusal = journal.record(
         "companies.json", without, companies, "add-company", by,
         why or f"added from the public form and merged by a person: {', '.join(todo)}")
-    if refusal:
-        return [], too_old, refusal
-    return todo, too_old, ""
+    return ([], refusal) if refusal else (todo, "")
 
 
 def main() -> int:
@@ -591,15 +590,12 @@ def main() -> int:
     a = ap.parse_args()
 
     if a.journal_added:
-        filed, too_old, refusal = journal_added(a.by or "bot:add-company")
+        filed, refusal = journal_added(a.by or "bot:add-company")
         if refusal:
             print(f"REFUSED by the journal: {refusal}", file=sys.stderr)
             return 1
         print(f"{len(filed)} add(s) from the public form journalled"
               + (f": {', '.join(filed)}" if filed else ""))
-        if too_old:
-            print(f"{len(too_old)} left alone, added before the live journal's oldest row (their entry "
-                  f"may be in the archive): {', '.join(too_old)}")
         return 0
     if not a.url:
         ap.error("a url is required")

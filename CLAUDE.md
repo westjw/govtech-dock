@@ -10585,7 +10585,7 @@ key is added).
   be merged with the button. The bot's record says where it came from
   (`FORM_SOURCE`, `added_on`) and `add_company.py --journal-added` writes the
   add's entry on main after the merge (discovery.yml runs it weekly; never
-  twice, never for a record older than the live journal's oldest row). Held
+  twice: a record the live journal or its archive names is left alone). Held
   in check_add_company_journals_and_reports_already_tracked.
 
 ## Conventions
