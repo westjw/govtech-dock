@@ -218,10 +218,15 @@ jobs:
         # is skipped here (the job's GOVTECH_DOCK_WORKDAY_SNAPSHOT): only the
         # owner's machine asks Workday. No model, no key but the signing one.
         # continue-on-error because an ad is never worth a day's crawl; the
-        # step itself exits 2, and shows red here, when a board type with ten
-        # or more attempts reads under 30% - a reader that has stopped working.
+        # step itself exits 2 when a board type with ten or more attempts reads
+        # under 30% - a reader that has stopped working, or a board that has
+        # started refusing us. THAT EXIT REACHES NOBODY BY ITSELF: with
+        # continue-on-error the job and the run still end green and the owner
+        # is mailed only about a failed run, so the step "Say if the job-ad
+        # read failed" below reads this step's outcome (its id) and says it.
         # --minutes 12 ends it cleanly inside the timeout (measured 2026-12-24:
         # about 1 to 2 seconds a posting with its robots.txt, so 300 can pass 12).
+        id: ads
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -556,6 +561,39 @@ jobs:
             gh issue comment "$N" --body "$BODY" || echo "Could not comment on issue #$N; the warning above stands."
           else
             gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              || echo "Could not open an issue; the warning above stands."
+          fi
+
+      - name: Say if the job-ad read failed
+        # THE READER'S FAILING EXIT, SAID (review, 2026-12-24). On 2026-08-29
+        # the ad read took SmartRecruiters 0 of 100 and exited 0; it exits 2
+        # now, but its step is continue-on-error, so the run ended green and
+        # nothing read the outcome: the exit code existed and reached nobody.
+        # SAID, NEVER FAILED, by this file's own rule of 2026-12-14 (the alert
+        # digests' step above): role-review.yml runs only after a daily-refresh
+        # that SUCCEEDED, so failing the run over an ad would also skip the
+        # night's role review and its rebuild. The owner hears it as a warning
+        # on the run, a line in its summary and ONE open issue, assigned
+        # (GitHub mails the owner about an issue only when assigned), with a
+        # comment for each later night until he closes it. Nothing here can
+        # fail. Here, after the data commit and the digests, so it costs
+        # neither; it also fires when the step timed out or crashed, which is
+        # as silent as a reader that reads nothing.
+        if: ${{ always() && steps.ads.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAY=$(date +%F)
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          SAID="$DAY: the nightly's job-ad read failed (the step 'Read the job ads the board's list answer leaves out' of $RUN). Either a board type with ten or more postings asked had under 30% read, which is a reader that has stopped working or a board that has started refusing us, or the step crashed or timed out. Its log names the board type on the line that starts FAILING, with the count of each outcome above it. The board was still built and published; the roles on that board type keep saying their ad has not been read until this is fixed."
+          echo "::warning::$SAID"
+          echo "$SAID" >> "$GITHUB_STEP_SUMMARY"
+          TITLE="The job-ad read needs a look"
+          N=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$SAID" || echo "Could not comment on issue #$N; the warning above stands."
+          else
+            gh issue create --title "$TITLE" --body "$SAID" --assignee "$GITHUB_REPOSITORY_OWNER" \
               || echo "Could not open an issue; the warning above stands."
           fi
 

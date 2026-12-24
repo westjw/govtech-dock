@@ -67845,6 +67845,73 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
     commit = next((x for x in steps if x.get("name") == "Commit the refreshed data"), {})
     if "git add -A" not in str(commit.get("run")):
         errors += fail("the nightly's commit no longer stages everything: data/jd/ would be read and never kept")
+    # ---- 7. and its failing exit REACHES SOMEBODY ---------------------------
+    # (review, 2026-12-24: the step is continue-on-error, it had no id and no
+    # later step read its outcome, so the exit 2 that replaced August's silent
+    # 0 of 100 ended a green run and reached nobody.) A later step reads the
+    # outcome and SAYS it - a warning, the summary, one assigned issue - and
+    # never fails: role-review.yml runs only after a refresh that succeeded.
+    sid = st.get("id")
+    want_if = re.compile(rf"\$\{{\{{\s*always\(\)\s*&&\s*steps\.{re.escape(str(sid))}\.outcome\s*==\s*'failure'\s*\}}\}}\Z")
+    after = steps[steps.index(st) + 1:]
+    says = [x for x in after if sid and want_if.match(str(x.get("if") or "").strip())]
+    if not sid or len(says) != 1:
+        return errors + fail(f"refresh.yml's ad read has id {sid!r} and {len(says)} later step(s) that run "
+                             f"`if: always() && steps.<id>.outcome == 'failure'`: with continue-on-error the "
+                             f"run ends green, so a reader that has stopped working is said to nobody")
+    say = says[0]
+    if not all(names.index(n) < names.index(say.get("name")) for n in ("Commit the refreshed data",
+                                                                       "Send alert digests")):
+        errors += fail("the step that says the ad read failed runs before the data commit or the digests: "
+                       "it must cost neither")
+    if say.get("continue-on-error") or not shutil.which("bash"):
+        return errors + fail("the step that says the ad read failed is continue-on-error (a warning nobody "
+                             "is mailed about), or bash is missing here and it cannot be tried")
+    gh = ('#!/bin/sh\nprintf \'%s\' "$*" | tr \'\\n\' \' \' >> "$GH_LOG"\necho >> "$GH_LOG"\n'
+          'if [ "$1 $2" = "issue list" ]; then echo "$FAKE_OPEN"; exit 0; fi\nexit "$GH_EXIT"\n')
+
+    def ring(open_: str = "", gh_exit: str = "0"):
+        with tempfile.TemporaryDirectory(prefix="selftest-ad-alarm-") as t:
+            box = pathlib.Path(t)
+            (box / "bin").mkdir()
+            (box / "home").mkdir()
+            (box / "bin" / "gh").write_text(gh)
+            (box / "bin" / "gh").chmod(0o755)
+            env = {"PATH": f"{box / 'bin'}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(box / "home"),
+                   "TZ": "America/New_York", "GITHUB_STEP_SUMMARY": str(box / "summary.md"),
+                   "GH_LOG": str(box / "gh.log"), "GITHUB_REPOSITORY_OWNER": "selftest-owner",
+                   "GH_TOKEN": "selftest-not-a-token", "FAKE_OPEN": open_, "GH_EXIT": gh_exit,
+                   "GITHUB_SERVER_URL": "https://git.example.invalid", "GITHUB_REPOSITORY": "o/r",
+                   "GITHUB_RUN_ID": "77"}
+            try:
+                r = subprocess.run(["bash", "-eo", "pipefail", "-c", str(say.get("run") or "")], cwd=t, env=env,
+                                   capture_output=True, text=True, timeout=60)
+            except subprocess.TimeoutExpired:
+                return "a hang", "", "", []
+            log = box / "gh.log"
+            calls = [c for c in (log.read_text().splitlines() if log.exists() else [])
+                     if c.startswith(("issue create", "issue comment"))]
+            summary = box / "summary.md"
+            return r.returncode, r.stdout + r.stderr, summary.read_text() if summary.exists() else "", calls
+    for label, open_, gh_exit in (("no issue open", "", "0"), ("its issue already open", "7", "0"),
+                                  ("GitHub refusing the issue", "", "1")):
+        rc, out, summary, issued = ring(open_, gh_exit)
+        what = f"refresh.yml's step that says the ad read failed, {label}"
+        if rc != 0:
+            errors += fail(f"{what}: exited {rc} ({out.strip()[-160:]!r}). It never fails the nightly: a "
+                           f"failed refresh skips the night's role review")
+            continue
+        if len(issued) != 1 or "::warning::" not in out or "job-ad read failed" not in out \
+                or "job-ad read failed" not in summary or "https://git.example.invalid/o/r/actions/runs/77" not in out:
+            errors += fail(f"{what}: asked gh {issued} and said {out.strip()[:160]!r}: one issue call, a warning "
+                           f"on the run and a line in its summary, naming the run")
+            continue
+        if open_ and not issued[0].startswith(f"issue comment {open_} "):
+            errors += fail(f"{what}: {issued[0][:80]!r}; a comment on the open issue, not a second one")
+        if not open_ and not (issued[0].startswith("issue create ") and "--assignee selftest-owner" in issued[0]
+                              and "--title The job-ad read needs a look" in issued[0]):
+            errors += fail(f"{what}: {issued[0][:160]!r}; one issue, assigned (GitHub mails the owner about "
+                           f"an issue only when assigned)")
     return errors
 
 
