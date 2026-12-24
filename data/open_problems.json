@@ -104,8 +104,11 @@
     "next": "Add the allow rules for the scrub's commands in the owner's Claude settings (a session cannot edit them), then run the task once and watch it finish.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
-    "kind": "one"
+    "status": "resolved",
+    "kind": "one",
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "The weekly scrub moved to GitHub Actions on 2026-12-22, commit 1800ee72, and no longer waits on a local permission prompt."
   },
   {
     "id": "co-no-writeup",
@@ -229,7 +232,7 @@
     "next": "Run scripts/merge_supplier_twins.py --write to land the 7 clean merges, and look at the 3 held ones by hand.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 10,
     "subject_ids": [
@@ -239,7 +242,10 @@
     ],
     "evidence": [
       "scripts/merge_supplier_twins.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 95d7fcf1 folded the 7 clean supplier twins into their board companies with merge_supplier_twins.py --write; the 3 held rows are filed again as co-supplier-twins-held."
   },
   {
     "id": "co-held-cards",
@@ -267,7 +273,7 @@
     "next": "Update the website to the VertexOne address, and check the careers board address still reads before changing it.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "subject_ids": [
       "watersmart-software"
@@ -275,7 +281,10 @@
     "evidence": [
       "https://www.vertexone.ai/home"
     ],
-    "work_in": "websites"
+    "work_in": "websites",
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 95d7fcf1 set WaterSmart's website to https://www.vertexone.ai, where www.watersmart.com now redirects, and kept the old domain in former_websites; the careers board was left because its VertexOne page lists nothing and links a Dayforce portal for the whole company."
   },
   {
     "id": "co-competitors-nothing-sourced",
@@ -303,12 +312,15 @@
     "next": "The owner sets the repository secret from his key file with gh secret set, and raises the Console monthly limit (worst case about $3 a night: reader $1 plus role review $2). Then start role-review once by hand with dry_run ticked and read its summary.",
     "filed_by": "agent:session-2026-12-08",
     "filed_on": "2026-12-08",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/review_roles.py",
       "scripts/page_reader.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "The ANTHROPIC_API_KEY repository secret is set and the Console limit was raised to $200 on 12-11; the GitHub role review ran green on 2026-12-23."
   },
   {
     "id": "co-writeup-round-stopped-at-limit",
@@ -622,8 +634,11 @@
     ],
     "filed_by": "agent:conf-scrub-2026-12-15",
     "filed_on": "2026-12-15",
-    "status": "open",
-    "count": 4
+    "status": "resolved",
+    "count": 4,
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:session-2026-12-24",
+    "resolved_why": "Commit 95d7fcf1 set the four floor verdicts to not_a_company, removed the three supplier rows made from the site links and took Multistate Data Collaborative off the govtech candidate queue."
   },
   {
     "id": "reader-backlog-cap",
@@ -971,5 +986,26 @@
     "resolved_on": "2026-12-23",
     "resolved_by": "agent:news-host-2026-12-23",
     "resolved_why": "Hand read of the future-events table 2026-12-23 (date, event, location order): October 4 - 6, 2027, Annual Conference & Exhibition, New Orleans, LA. Landed through apply_conference_reads (read file data/conference_intake/reads/ACI_NA_2027_dates_2026-12-23.json); the unattended rules refuse a same-edition correction, so it went as a hand read."
+  },
+  {
+    "id": "co-supplier-twins-held",
+    "area": "companies",
+    "topic": "duplicates",
+    "kind": "pile",
+    "count": 3,
+    "subject": "3 supplier rows share a board company's name but sit on another website",
+    "says": "offender-watch, paytel and via-path-technologies carry the name of a board company (OffenderWatch, Pay Tel Communications, ViaPath Technologies), but each row's website is a page on misheriff.org, not the company's own site, so merge_supplier_twins.py holds them. The 7 clean twins were folded on 2026-12-24.",
+    "next": "A person opens each row's misheriff.org page; where it is the same company, run python3 scripts/merge_supplier_twins.py --pair SUPPLIER_ID=COMPANY_ID --write.",
+    "filed_by": "agent:session-2026-12-24",
+    "filed_on": "2026-12-24",
+    "status": "open",
+    "subject_ids": [
+      "offender-watch",
+      "paytel",
+      "via-path-technologies"
+    ],
+    "evidence": [
+      "scripts/merge_supplier_twins.py"
+    ]
   }
 ]
