@@ -3717,6 +3717,20 @@ def main() -> int:
     # a listed giant's posting filed under another company (roles.giants_posting), left off
     # there: {(company name, giant id): postings}, said below
     giants_elsewhere: collections.Counter = collections.Counter()
+    # ...and by its JOB ID (2026-12-24): a page that embeds a giant's Greenhouse board
+    # names no board of the giant's (<its own host>/careers?gh_jid=<id>), so the boards are
+    # read again with the ids on every row the giant's own board listed tonight, before any
+    # cut, and on its rows on file (the board and the notes), as the redraw reads them
+    giant_rows = [{"company_id": c["id"], "url": j.get("url")}
+                  for c, jobs, *_ in fetched if roles.sled_giant(c["id"])
+                  for j in [*(jobs or ()), *rendered_rows.get(c["id"], ())] if isinstance(j, dict)]
+    try:
+        _prev_board = DATA / "board.json"
+        giant_rows += (json.loads(_prev_board.read_text()).get("postings") or []
+                       if _prev_board.exists() else [])
+    except (OSError, json.JSONDecodeError, AttributeError):
+        pass
+    giants_boards = roles.giant_boards(every_company.values(), giant_rows + prev_notes + prev_let)
     for c, jobs, err, enumerable, may_render in fetched:
         # THE ANSWER OFF THE WIRE, taken before anything below can rewrite it.
         # Three separate lines in this loop set `err = None`, and only one of

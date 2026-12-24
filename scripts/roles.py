@@ -166,17 +166,70 @@ _SLUG_HOSTS = {"greenhouse": "greenhouse.io", "lever": "lever.co", "ashby": "ash
 _SHARED_HOSTS = (*_SLUG_HOSTS.values(), "smartrecruiters.com", "workable.com", "myworkdaysite.com")
 
 
-def giant_boards(companies) -> dict:
-    """{giant id: (ats type, ats ref, website host)} for each listed giant on file with a
-    board, read off its record in data/companies.json (never a list kept by hand). The
-    website host is None where the record has none, or one on a host many employers share."""
+# A GIANT'S POSTING EMBEDDED ON ANOTHER COMPANY'S OWN SITE (2026-12-24, open problem
+# co-giant-board-address-only): the address rule above reads a posting's host and path, so
+# a page that embeds the giant's Greenhouse board (the shape Esri's own site uses:
+# <its host>/careers?gh_jid=<id>) names no board of the giant's, and Axon's non-sellers
+# would come back under Prepared the night its page switched. A Greenhouse job id (gh_jid,
+# the number after /jobs/ on a Greenhouse address, the embed's token) and a Lever or Ashby
+# job id (a UUID, or ashby_jid) is that one posting wherever it is shown, so a posting
+# carrying an id that is on the giant's OWN rows (the rows its own board listed in the
+# crawl, before any cut, and those on file) is the giant's too. Only the giants on
+# Greenhouse, Lever or Ashby have such ids. A REDRAW knows the ids on file only (the
+# giant's non-sellers are cut at its read and never stored), so it is the crawl that
+# recognises an embedded non-seller; every redraw after it draws what that crawl kept.
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+
+
+def _job_ids(host: str, parts: list, query: dict) -> set:
+    """The Greenhouse, Lever and Ashby job ids an address (lower-cased) carries."""
+    ids = {v.strip() for v in query.get("gh_jid", []) if v.strip().isdigit()}
+    if host == "greenhouse.io" or host.endswith(".greenhouse.io"):
+        # /<board>/jobs/<id>, and the embed's job_app?for=<board>&token=<id>
+        ids.update(parts[i + 1] for i, p in enumerate(parts[:-1])
+                   if p == "jobs" and parts[i + 1].isdigit())
+        ids.update(v.strip() for v in query.get("token", []) if v.strip().isdigit())
+    for text in (*parts, *(v for vs in query.values() for v in vs)):
+        ids.update(_UUID.findall(text))
+    return ids
+
+
+def _url_parts(url):
+    """(host without "www.", path segments, query) of an address, lower-cased, or None."""
+    if not isinstance(url, str):
+        return None
+    try:
+        u = urllib.parse.urlsplit(url.strip())
+    except ValueError:
+        return None
+    host = (u.hostname or "").lower().removeprefix("www.")
+    if not host:
+        return None
+    parts = [p for p in u.path.lower().split("/") if p]
+    query = {k.lower(): [v.lower() for v in vs] for k, vs in urllib.parse.parse_qs(u.query).items()}
+    return host, parts, query
+
+
+def giant_boards(companies, rows=()) -> dict:
+    """{giant id: (ats type, ats ref, website host, job ids)} for each listed giant on file
+    with a board, read off its record in data/companies.json (never a list kept by hand).
+    The website host is None where the record has none, or one on a host many employers
+    share. The job ids are the Greenhouse, Lever or Ashby ids on the giant's own `rows`
+    (dicts with company_id and url: the rows its board listed in a crawl, before any cut,
+    and its rows on file), for a giant whose board is one of those; empty for the rest."""
+    found: dict = {}
+    for r in rows or ():
+        cid = r.get("company_id") if isinstance(r, dict) else None
+        if cid and sled_giant(cid) and (got := _url_parts(r.get("url"))):
+            found.setdefault(cid, set()).update(_job_ids(*got))
     out = {}
     for c in companies or ():
         if not isinstance(c, dict) or not sled_giant(c.get("id")):
             continue
         a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
         if a.get("type") not in (None, "unknown") and a.get("ref") is not None:
-            out[c["id"]] = (a["type"], a["ref"], _site_host(c.get("website")))
+            ids = frozenset(found.get(c["id"], ())) if a["type"] in _SLUG_HOSTS else frozenset()
+            out[c["id"]] = (a["type"], a["ref"], _site_host(c.get("website")), ids)
     return out
 
 
@@ -240,26 +293,25 @@ def _on_board(kind, ref, host: str, parts: list, query: dict) -> bool:
 
 
 def giants_posting(company_id, url, boards) -> str | None:
-    """The listed giant whose own board this posting's address is on, when the posting is
+    """The listed giant whose own board this posting's address is on, or whose own rows
+    carry this posting's Greenhouse, Lever or Ashby job id, when the posting is
     filed under another company (so it is left off there: the giant's own read carries it),
     or None. `boards` is giant_boards(); a giant's own posting is None (giant_drops judges
     it)."""
     if not boards or not isinstance(url, str) or sled_giant(company_id):
         return None
-    try:
-        u = urllib.parse.urlsplit(url.strip())
-    except ValueError:
+    got = _url_parts(url)
+    if not got:
         return None
-    host = (u.hostname or "").lower().removeprefix("www.")
-    if not host:
-        return None
-    parts = [p for p in u.path.lower().split("/") if p]
-    query = {k.lower(): [v.lower() for v in vs] for k, vs in urllib.parse.parse_qs(u.query).items()}
+    host, parts, query = got
+    carried = _job_ids(host, parts, query)
     for gid, board in sorted(boards.items()):
         kind, ref = board[0], board[1]
         site = board[2] if len(board) > 2 else None
+        ids = board[3] if len(board) > 3 else ()
         if gid != company_id and (_on_board(kind, ref, host, parts, query)
-                                  or bool(site) and (host == site or host.endswith("." + site))):
+                                  or bool(site) and (host == site or host.endswith("." + site))
+                                  or bool(carried) and not carried.isdisjoint(ids)):
             return gid
     return None
 

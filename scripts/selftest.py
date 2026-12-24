@@ -73194,7 +73194,8 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
     import build_site as bs
     errors = 0
     boards = roles.giant_boards(list(on_file.values()))
-    if boards.get("axon") != ("greenhouse", "axon", "axon.com") or boards.get("esri", ())[2:] != ("esri.com",) \
+    if boards.get("axon", ())[:3] != ("greenhouse", "axon", "axon.com") \
+            or boards.get("esri", ())[2:3] != ("esri.com",) \
             or not set(boards) <= set(roles.SLED_GIANTS) \
             or roles.giant_boards([{"id": "big-co", "ats": {"type": "greenhouse", "ref": "bigco"}}]):
         errors += fail(f"roles.giant_boards does not read each listed giant's own board and "
@@ -73246,6 +73247,53 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
         errors += fail(f"{len(stray)} of the listed giants' own postings on file are on no board "
                        f"roles.giants_posting knows as theirs, e.g. {stray[:3]}")
 
+    # BY JOB ID (2026-12-24, open problem co-giant-board-address-only): a page that EMBEDS a
+    # giant's Greenhouse board shows its postings at the page's own address with the job id
+    # (<host>/careers?gh_jid=<id>, the shape Esri's own site uses), naming no board of the
+    # giant's; the posting is the giant's when a row of the giant's own carries that id
+    # (Greenhouse's gh_jid or /jobs/<id>, a Lever or Ashby UUID), and nobody else's
+    lv, ab = "0f3c8a8e-1b2c-4d5e-8f90-a1b2c3d4e5f6", "9a8b7c6d-5e4f-4a3b-9c2d-1e0f9a8b7c6d"
+    cos_ = [{"id": "axon", "ats": {"type": "greenhouse", "ref": "axon"}, "website": "https://www.axon.com"},
+            {"id": "esri", "ats": {"type": "greenhouse", "ref": "esri"}, "website": "https://www.esri.com"},
+            {"id": "jacobs", "ats": {"type": "lever", "ref": "jacobsx"}},
+            {"id": "salesforce", "ats": {"type": "ashby", "ref": "sfx"}},
+            {"id": "trimble", "ats": {"type": "workday", "ref": ["trimble", "wd1", "TrimbleCareers"]}},
+            {"id": "big-co", "ats": {"type": "greenhouse", "ref": "bigco"}}]
+    own = [{"company_id": "axon", "url": "https://job-boards.greenhouse.io/axon/jobs/8194118003?gh_src=x"},
+           {"company_id": "axon", "url": "https://boards.greenhouse.io/axon/jobs/8194118004"},
+           {"company_id": "esri", "url": "https://www.esri.com/careers/5067149007?gh_jid=5067149007"},
+           {"company_id": "jacobs", "url": f"https://jobs.lever.co/jacobsx/{lv}"},
+           {"company_id": "salesforce", "url": f"https://jobs.ashbyhq.com/sfx/{ab}"},
+           {"company_id": "trimble", "url": "https://trimble.wd1.myworkdayjobs.com/x/job/R1?gh_jid=77"},
+           {"company_id": "big-co", "url": "https://job-boards.greenhouse.io/bigco/jobs/6000000001"},
+           {"company_id": "axon"}, "not a row"]
+    by_id = roles.giant_boards(cos_, own)
+    if by_id.get("axon", ())[3:] != (frozenset({"8194118003", "8194118004"}),) \
+            or by_id.get("esri", ())[3:] != (frozenset({"5067149007"}),) \
+            or by_id.get("trimble", ())[3:] != (frozenset(),) or "big-co" in by_id \
+            or roles.giant_boards(cos_).get("axon", ())[3:] != (frozenset(),):
+        errors += fail(f"roles.giant_boards does not read the job ids off the listed giants' own "
+                       f"rows (Greenhouse, Lever, Ashby only), and nobody else's: {by_id}")
+    for url, want in (("https://www.prepared911.example/careers?gh_jid=8194118003", "axon"),
+                      ("https://prep.example/careers/open-roles?gh_jid=8194118004&gh_src=p", "axon"),
+                      ("https://prep.example/careers?gh_jid=5067149007", "esri"),
+                      ("https://boards.greenhouse.io/embed/job_app?for=prepx&token=8194118003", "axon"),
+                      ("https://boards.greenhouse.io/embed/job_app?for=prepx&token=8194118009", None),
+                      ("https://job-boards.greenhouse.io/prepx/jobs/8194118003", "axon"),
+                      (f"https://prep.example/careers/{lv}", "jacobs"),
+                      (f"https://prep.example/careers?ashby_jid={ab}", "salesforce"),
+                      ("https://prep.example/careers?gh_jid=8194118005", None),
+                      ("https://prep.example/careers?gh_jid=6000000001", None),
+                      ("https://prep.example/careers?gh_jid=77", None),
+                      ("https://prep.example/jobs/8194118003", None),
+                      ("https://prep.example/careers/0f3c8a8e-1b2c-4d5e-8f90-a1b2c3d4e5f7", None)):
+        got = roles.giants_posting("zz-other", url, by_id)
+        if got != want:
+            errors += fail(f"roles.giants_posting reads {url!r} as {got!r}'s by its job id; it is "
+                           f"{want!r}'s")
+    if roles.giants_posting("axon", "https://prep.example/careers?gh_jid=8194118003", by_id) is not None:
+        errors += fail("roles.giants_posting takes a giant's own posting as filed under another company")
+
     tmpl = on_file["salesforce"]
 
     def co(cid, name, kind, ref, site):
@@ -73264,6 +73312,9 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
              ("prep-co", "Staff Accountant", gh.format(3) + "?gh_src=prep"),
              # the giant's board as it publishes on the giant's own site
              ("prep-co", "Fabrication Specialist", "https://www.axonx.example/careers/8?gh_jid=8"),
+             # ...and EMBEDDED on the other company's own page, by the giant's job id
+             # (2026-12-24): on no board of the giant's, its id is on the giant's own row
+             ("prep-co", ae, "https://prep.example/careers?gh_jid=1"),
              ("prep-co", "Implementation Specialist", "https://prep.example/jobs/9")]
     source = {"organizations": [{"id": "held-co", "unreadable": "selftest: no answer"},
                                 {"id": "gov-co", "unreadable": "selftest: no answer"}],
@@ -73293,7 +73344,7 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
                  for o in b["organizations"]})
     with _board_sandbox(files) as tmp:
         keep = roles.giant_boards
-        roles.giant_boards = lambda companies: {}    # the rule off: the board as it was drawn before
+        roles.giant_boards = lambda companies, rows=(): {}   # the rule off: the board as it was drawn before
         try:
             _offline_crawl(source)
         finally:
@@ -73322,7 +73373,7 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
                        f"name, or its notes would not wait or be let in, so this proves nothing: "
                        f"{shown(old_text)[0]}")
     want = ([("axon", ae), ("prep-co", "Implementation Specialist")],
-            {"axon": (1, None, 1), "prep-co": (None, {"Axon": 4}, 1),
+            {"axon": (1, None, 1), "prep-co": (None, {"Axon": 5}, 1),
              "held-co": (None, None, 0), "gov-co": (None, None, 0)})
     if shown(crawl_text) != want:
         errors += fail(f"the crawl published {shown(crawl_text)}: a listed giant's postings filed "
@@ -73333,8 +73384,8 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
     if notes_doc.get("roles") or notes_doc.get("let_in"):
         errors += fail(f"a listed giant's posting under another company was noted as waiting or "
                        f"let in: {notes_doc.get('roles')} {notes_doc.get('let_in')}")
-    if "4 posting(s) on a listed giant's own board left off under another company" not in out \
-            or "Prep Co 4 (Axon's)" not in out:
+    if "5 posting(s) on a listed giant's own board left off under another company" not in out \
+            or "Prep Co 5 (Axon's)" not in out:
         errors += fail(f"the nightly does not say what it left off as a giant's:\n{out[-700:]}")
     if rc != 0:
         errors += fail(f"quick_rebuild --write failed ({rc}) over the old board:\n{text[-400:]}")
@@ -73345,11 +73396,23 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
         if redraw_notes != crawl_notes:
             errors += fail(f"the redraw's data/held_roles.json is not the crawl's:\n"
                            f"{redraw_notes[:600]!r}\n{crawl_notes[:600]!r}")
+    # AN EMBEDDED NON-SELLER, which the giant's own read cuts and never stores: only the crawl
+    # sees its id, on the row the giant's board listed tonight, and it is left off under the
+    # other company on a board with nothing on file (the redraw draws what this kept)
+    emb = {"organizations": [], "postings": [
+        {"company_id": cid, "title": eng, "location": "Austin, TX", "source": "ats", "url": u}
+        for cid, u in (("axon", gh.format(2)), ("prep-co", "https://prep.example/careers?gh_jid=2"))]}
+    with _board_sandbox(dict(files, **{"companies.json": cos[:2]})) as tmp_:
+        _offline_crawl(emb)
+        emb_shown = shown((tmp_ / "board.json").read_text())
+    if emb_shown != ([], {"axon": (1, None, 0), "prep-co": (None, {"Axon": 1}, 0)}):
+        errors += fail(f"a listed giant's non-seller embedded on another company's page by its "
+                       f"job id was kept there, or not counted by the giant's name: {emb_shown}")
     # THE CARD SAYS WHOSE BOARD IT IS, and never that our title filter dropped them; the
     # app's scopeNote() says what build_site.scope_note() says
     prep = next((o for o in json.loads(crawl_text)["organizations"] if o["id"] == "prep-co"), {})
     note = bs.scope_note(prep)
-    if "Their board lists 4 postings from Axon's own job board, which we read under Axon." not in note \
+    if "Their board lists 5 postings from Axon's own job board, which we read under Axon." not in note \
             or "title filter" in note:
         errors += fail(f"the card of a company whose board lists a giant's postings says {note!r}")
     cards = [prep, {"on_giants_board": {"Axon": 1}},

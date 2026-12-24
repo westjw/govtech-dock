@@ -206,7 +206,8 @@ def held_captures(d: dict, board: dict, today: dt.date | None = None, *,
     if scope is None:
         scope = scope_rulings()
     if giants is None:
-        giants = roles.giant_boards(companies())
+        # with the job ids on the giant's rows the board carries (roles.giant_boards)
+        giants = roles.giant_boards(companies(), board.get("postings") or [])
     orgs = list(board.get("organizations") or [])
     crawled = [r for r in board.get("postings") or [] if r.get("source") != "manual"]
     # one opening (company::title) for each role the crawl carries; a posting it carries by

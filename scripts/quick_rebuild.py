@@ -399,9 +399,6 @@ def let_in_notes(prev_let: list, prev_held: list, lets_in, on_file: set) -> list
 def redraw() -> dict:
     """Everything a redraw would write, and what it did to get there. Writes nothing."""
     companies = json.loads((bb.DATA / "companies.json").read_text())
-    # each listed giant's own board, off the whole file as the crawl reads it: a posting on
-    # one filed under another company is the giant's (roles.giants_posting)
-    giants = bb.roles.giant_boards(companies)
     prev = json.loads((bb.DATA / "board.json").read_text())
     scope_path = bb.DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
@@ -417,6 +414,11 @@ def redraw() -> dict:
         prev_let = held_doc.get("let_in") or []
     except (OSError, json.JSONDecodeError, AttributeError):
         prev_held, prev_let = [], []
+    # each listed giant's own board, off the whole file as the crawl reads it, with the job
+    # ids on the giant's rows on file (the board and the notes): a posting on one, or
+    # carrying one of those ids, filed under another company is the giant's
+    # (roles.giants_posting)
+    giants = bb.roles.giant_boards(companies, (prev.get("postings") or []) + prev_held + prev_let)
     # The same people's rulings a crawl honours (build_board.ruled_out): a
     # company ruled out of scope is not on file as far as the board knows.
     companies, man, ruled = bb.ruled_out(companies, man)
