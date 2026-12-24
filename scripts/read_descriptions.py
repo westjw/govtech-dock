@@ -150,6 +150,19 @@ NO_FLOOR = {"html"}
 FILL_PAUSE = 1.0
 NEVER_HOSTS = ("linkedin.com",)          # manual.py: LinkedIn is never scraped
 
+
+def on_workday(url: str) -> bool:
+    """Is `url` on Workday's own hosts, whatever board its company is filed as?
+
+    THE SKIP WAS BY BOARD TYPE ONLY until the review of 2026-12-24, and a
+    Workday page is not always a Workday company's: a company whose board is
+    its own careers page (type html) links two of its roles on its parent's
+    Workday tenant, and both stood at rows 36 and 150 of the first night's
+    300. The rule is about WHO IS ASKED - GitHub's runners draw Workday's 429
+    from the first request, and only the owner's Mac asks Workday - so it is
+    held on the address."""
+    return bool(ats._WORKDAY_HOST.search(_host(url)))
+
 OUTCOMES = ("read", "gone", "refused", "robots", "no_ad", "not_this_posting", "error")
 OUTCOME_WORDS = {"read": "read", "gone": "404/410 or closed", "refused": "403/429",
                  "robots": "robots.txt", "no_ad": "no ad on the page",
@@ -322,8 +335,9 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     WHAT IS NOT, counted into `skipped` by reason: an address two different
     titles at the company carry or that is the company's board (no page of the
     posting's own: see DETAIL_TYPES), linkedin.com, Workday under the snapshot
-    switch, one whose last attempt failed inside RETRY_DAYS (so a killed run
-    picks up where it stopped: what it read is on file, what failed waits).
+    switch - the board type AND any address on Workday's hosts (on_workday) -
+    one whose last attempt failed inside RETRY_DAYS (so a killed run picks up
+    where it stopped: what it read is on file, what failed waits).
 
     ROTATION, NOT A QUEUE. Ordered by when we last TRIED - never attempted
     first, then oldest attempt - so a posting whose page fails every night
@@ -369,7 +383,7 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             continue
         if p.get(jd_store.MARK) and not jd_store.has_text(have):
             continue                      # its ad is on file under another address of the same job
-        if atype == "workday" and ats.WORKDAY_SNAPSHOT:
+        if ats.WORKDAY_SNAPSHOT and (atype == "workday" or on_workday(url)):
             skipped["workday (only the owner's machine asks Workday)"] += 1
             continue
         if any(_host(url) == h or _host(url).endswith("." + h) for h in NEVER_HOSTS):

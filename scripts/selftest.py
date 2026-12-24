@@ -67145,6 +67145,23 @@ def check_jd_backfill_targets_real_pages() -> int:
             break
     if set(rd.READERS) & set(rd.NO_KEY_TYPES) or "rippling" in rd.READERS:
         bad += fail("a board type is both read and listed as having no reader the board can call")
+    # AND NO WORKDAY ADDRESS FROM THE NIGHTLY, re-derived from the hosts and not
+    # from the board types (review, 2026-12-24: the skip tested the company's
+    # type, and an html-type company's two roles on its parent's Workday tenant
+    # were in the first night's 300). The nightly runs with the snapshot switch.
+    import ats as _ats
+    keep_switch = _ats.WORKDAY_SNAPSHOT
+    try:
+        _ats.WORKDAY_SNAPSHOT = True
+        nightly = rd.worklist(board, companies, None)
+    finally:
+        _ats.WORKDAY_SNAPSHOT = keep_switch
+    on_wd = [r["url"] for r in nightly
+             if re.search(r"(^|\.)myworkday(jobs|site)\.com$", (up.urlsplit(r["url"]).hostname or "").lower())]
+    if on_wd:
+        bad += fail(f"the nightly's description read would ask Workday for {len(on_wd)} page(s) from GitHub "
+                    f"(first: {on_wd[0][:90]}): only the owner's machine asks Workday, whatever board type "
+                    f"the posting's company is filed as")
     return bad
 
 
@@ -67289,6 +67306,12 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                  + [posting("jazz", i, "jazz.applytojob.com") for i in range(3)])
         posts.append(dict(posting("jazz", 0, "jazz.applytojob.com"), id="jazz::Role 0::second"))  # one ad, two places
         posts += [posting("wd", 1, "wd.myworkdayjobs.com"),
+                  # A WORKDAY PAGE AT A COMPANY THAT IS NOT A WORKDAY BOARD (review,
+                  # 2026-12-24: an html-type company's two roles on its parent's
+                  # tenant stood at rows 36 and 150 of the first night's 300), and
+                  # a hand-captured card that links one
+                  posting("own", 97, "parent.wd3.myworkdayjobs.com"),
+                  dict(posting("jazz", 98, "wd5.myworkdaysite.com"), source="manual"),
                   dict(posting("own", 99, "www.linkedin.com"), source="manual"),
                   dict(posting("rip", 1, "ats.rippling.com"), url="https://ats.rippling.com/rip/jobs"),
                   dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
@@ -67307,6 +67330,11 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         work = rd.worklist(board, cos, None, today, skipped)
         got = collections.Counter(r["ats"] for r in work)
         twice = [r for r in work if r["url"] == "https://jazz.applytojob.com/job/0"]
+        on_wd = [r["url"] for r in work if re.search(r"(^|\.)myworkday(jobs|site)\.com$", rd._host(r["url"]))]
+        if on_wd or skipped.get("workday (only the owner's machine asks Workday)") != 3:
+            errors += fail(f"under the snapshot switch the description worklist would ask {on_wd} (skipped: "
+                           f"{dict(skipped)}): no address on Workday's hosts is asked from the nightly, "
+                           f"whatever board type its company is filed as - only the owner's machine asks Workday")
         if got != {"bamboohr": 12, "html": 12, "jazzhr": 3} or len(twice) != 1 or len(twice[0]["ids"]) != 2 \
                 or not any("workday" in k for k in skipped) or not any("linkedin" in k for k in skipped) \
                 or skipped.get("no reader for rippling") != 1 \
@@ -67315,7 +67343,9 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                            f"address once (listing every posting on it), and never Workday under the snapshot "
                            f"switch, linkedin.com, a board type with no reader or an address two titles share")
         ats.WORKDAY_SNAPSHOT = False
-        if "workday" not in {r["ats"] for r in rd.worklist(board, cos, None, today)}:
+        free = rd.worklist(board, cos, None, today)
+        if "workday" not in {r["ats"] for r in free} \
+                or sum(1 for r in free if "myworkday" in rd._host(r["url"])) != 3:
             errors += fail("the description worklist skips Workday on the machine that is allowed to ask it")
         ats.WORKDAY_SNAPSHOT = True
         ad = ats.Ad(body, body)
