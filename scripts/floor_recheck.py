@@ -35,7 +35,10 @@ the intake use.
 WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
   - A row WITH an exhibitor_url is re-swept (sweep_exhibitors.sweep) and the
     result staged through sweep_exhibitors' own rules: a re-read ADDS names and
-    never replaces a find, and a refusal never overwrites one.
+    never replaces a find, and a refusal never overwrites one. When the floor's
+    edition has ended (the dates are past, or rolled on past the tag's year), the
+    address is re-read only if it names the edition's year or the page's own words
+    do (and name no later year); otherwise the row is `skipped`, with the reason.
   - A row WITHOUT one has its own event page read for a link to an exhibitor
     list (the words find_event_directories already uses), and each such page is
     asked whether it is a list of companies by the sweep's own harvest and
@@ -53,6 +56,10 @@ WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
         not_a_floor      the address on file answered but is not a list today
         unreadable       we could not fetch a page; we learned nothing
         no_event_page    the row has no event page to look at
+        skipped          the address on file was not re-read: the floor's edition
+                         has ended (its dates are past, or have rolled on past the
+                         tag's year) and neither the address nor the page's own
+                         words name that edition, so the page may be next year's
   - It writes nothing to companies.json, and no name reaches the board from
     here: a staged floor goes on through the reader and intake exactly as it
     did (read_floor.py, conference_intake.py).
@@ -105,7 +112,7 @@ DIRECTORY_LINK = fed.DIRECTORY_LINK
 BROWSER_ONLY = {"js-walled", "image", "picture", "pdf"}
 
 KINDS = ("floor_read", "floor_found", "not_found_yet", "needs_person",
-         "not_a_floor", "unreadable", "no_event_page")
+         "not_a_floor", "unreadable", "no_event_page", "skipped")
 
 
 # ---------------------------------------------------------------- the clock
@@ -232,6 +239,75 @@ def _shows_year(text: str, url: str, years: set) -> bool:
     return any(y in years for y in found)
 
 
+# A YEAR IN AN ADDRESS, written short: weftec26.mapyourshow.com, ncsl.expocad.com/ncsl26/,
+# /Events/26aasa/. Two digits count only beside a run of three letters, so a host
+# like s23.a2zinc.net or a page number names no year.
+_SHORT_YEAR = re.compile(r"(?:(?<=[a-z]{3})(\d\d)(?![\d])|(?<![\w])(\d\d)(?=[a-z]{3}))", re.I)
+# "(c) 2026" and "Copyright 2026" on a page are the site's year, not the edition's.
+_COPYRIGHT_YEAR = re.compile(r"(?:\u00a9|&copy;|&#169;|copyright)\s*(?:\d{4}\s*[-\u2013]\s*)?(20\d\d)", re.I)
+
+
+def _address_years(url: str) -> set:
+    """The years an address names, written in full or short."""
+    u = up.unquote(url or "")
+    ys = set(re.findall(r"(?<!\d)(20\d\d)(?!\d)", u))
+    ys.update("20" + (a or b) for a, b in _SHORT_YEAR.findall(u))
+    return ys
+
+
+def _page_years(page: str) -> set:
+    """The years a page's own words name, the site's copyright line left out."""
+    return set(re.findall(r"(?<!\d)(20\d\d)(?!\d)", _COPYRIGHT_YEAR.sub(" ", page or "")))
+
+
+def ended_edition(c: dict, start: dt.date, today: dt.date) -> tuple[set, str] | None:
+    """(the years of the floor's own edition, why it is over) when the edition the
+    row's floor is filed under has ended, else None.
+
+    The floor is staged under the row's tag (exhibitors_<tag>.json), so its edition
+    is the tag's. It has ended when the row's dates are past, OR when the dates have
+    rolled on to a later year than the tag names (3CMA 2026 carries September 8-10,
+    2027): show_conferences_box files that tag under "Went to", so a name staged
+    under it reads as a company that was at the edition already held."""
+    tag_years = set(re.findall(r"\b(20\d\d)\b", str(c.get("event_tag") or "")))
+    if tag_years and all(int(y) < start.year for y in tag_years):
+        return tag_years, (f"the row's dates have rolled on to {start.year}, so its "
+                           f"{'/'.join(sorted(tag_years))} edition has been held")
+    if start < today:
+        return _years(c, start), f"this edition began {start.isoformat()}"
+    return None
+
+
+def rolled_over(c: dict, start: dt.date, today: dt.date, page: str | None) -> str | None:
+    """Why the address on file must NOT be re-read into this row's floor, or None.
+
+    A FLOOR WHOSE EDITION HAS ENDED is re-read only from an address that names the
+    edition (its year in the host or path, in full or short) or a page whose own
+    words name the edition's year and no later one. A page that is not edition-
+    specific (a sponsors page, imla.org/annual-conference/) rolls over to the next
+    edition after the event: on 2026-12-15 3cma.org/401/Conference-Sponsors showed
+    the 2027 sponsors and 5 of them were merged into the 3CMA 2026 floor. `page` is
+    the page's text, or None when it could not be read (then the sweep says why)."""
+    ed = ended_edition(c, start, today)
+    if ed is None:
+        return None
+    years, why = ed
+    url = str(c.get("exhibitor_url") or "")
+    if _address_years(url) & years:
+        return None
+    if page is None:
+        return None
+    on_page = _page_years(page)
+    later = sorted(y for y in on_page if int(y) > max(int(y) for y in years))
+    if on_page & years and not later:
+        return None
+    shows = (f"the page shows {'/'.join(later)}" if later else
+             "the page names no year of its own" if not on_page else
+             f"the page shows {'/'.join(sorted(on_page))}, not {'/'.join(sorted(years))}")
+    return (f"skipped: {why}, and the address on file names no {'/'.join(sorted(years))} - "
+            f"{shows}, so a re-read could file the next edition's names under this one")
+
+
 def candidates(page: str, base: str) -> list:
     """Links on the event's own page that look like a way to its floor."""
     seen, out = set(), []
@@ -283,6 +359,14 @@ def check(c: dict, today: dt.date) -> dict:
     held = c.get("exhibitor_url")
 
     if held:
+        ed = ended_edition(c, start, today)
+        if ed and not (_address_years(str(held)) & ed[0]):
+            # THE EDITION HAS ENDED AND THE ADDRESS NAMES NONE OF ITS YEARS: read the
+            # page first, and re-read it into this floor only if its own words name
+            # that edition (rolled_over says why not, as a skip)
+            skip = rolled_over(c, start, today, _text(str(held)))
+            if skip:
+                return {"kind": "skipped", "staged": None, "note": skip[:190]}
         st = sweep.sweep(c)
         if st.get("found"):
             # A READER'S "THIS PAGE IS NOT A FLOOR" STANDS UNLESS THE PAGE NOW

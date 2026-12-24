@@ -119773,6 +119773,104 @@ def check_floor_recheck_reports_a_refusal_never_not_a_floor() -> int:
     return errors
 
 
+def check_floor_recheck_never_rereads_an_ended_floor_from_a_rolled_over_page() -> int:
+    """A floor whose edition has ended is re-read only from a page that names it.
+
+    On 2026-12-15 floor_recheck re-read 3CMA 2026's floor from
+    3cma.org/401/Conference-Sponsors, a page that by then showed the 2027 sponsors
+    (Sept. 8-10, 2027), and merged 5 of them into the 3CMA 2026 floor; a second reader
+    caught it. A page that is not edition-specific rolls over to the next edition
+    after the event, and a 2026 tag on a 2027 name shows the company as "Went to" a
+    show it skipped. The row's dates had rolled on to 2027 while its tag stayed 2026
+    (show_conferences_box files such a tag under "Went to"), so "ended" is the
+    tag's edition, not only dates in the past. Fake pages, no network, real data/
+    untouched.
+
+    Broken readers this catches: an ended floor re-read from an address that names no
+    year while the page shows the next one (rolled-on dates or past dates); a page with
+    no year at all taken as the edition's; a skip said as anything but `skipped` with
+    its reason; and, the other way, a re-read refused where the address names the year
+    (in full or short, weftec26), where the page's own words name it (a copyright line
+    of a later year is not the edition's), or where the edition is still ahead."""
+    import floor_recheck as fr
+    import sweep_exhibitors as sw
+    errors = 0
+    real = _scrub_real_bytes()
+    today = dt.date(2026, 12, 15)
+    names = ["Alder Systems Inc", "Birch Water Technologies LLC", "Cedar Fleet Solutions Inc",
+             "Dune Analytics Corp", "Elm Traffic Systems Inc", "Fir Permitting Software LLC",
+             "Gum Records Inc", "Hazel Utility Billing Corp", "Ivy Paving Co", "Juniper GIS Inc",
+             "Kauri Courts Software LLC", "Larch Transit Systems Inc", "Maple Telematics Inc",
+             "Neem Waste Technologies LLC", "Oak Radio Corp", "Pine Parking Solutions Inc",
+             "Quince Assessors Inc", "Rowan Permit Systems LLC", "Spruce 911 Technologies Inc",
+             "Teak Sensors Corp"]
+    good = "".join(f'<a href="https://x{i}.example.com">{n}</a>' for i, n in enumerate(names))
+    sponsors = "https://3cma.org/401/Conference-Sponsors"
+    pages = {
+        sponsors: "<h1>2027 Conference Sponsors</h1><p>Sept. 8-10, 2027</p>" + good,
+        "https://bare.test/sponsors": "<h1>Conference Sponsors</h1>" + good,
+        "https://named.test/2026-exhibitors": "<h1>2027 Exhibitors</h1>" + good,
+        "https://weftec26.mapyourshow.test/exhview": "<h1>Exhibitors</h1>" + good,
+        "https://onpage.test/exhibitors": "<h1>2026 Exhibitors</h1>" + good + "<p>&copy; 2027 Org</p>",
+    }
+    fetched: list = []
+
+    class R:
+        def __init__(self, t): self.text = t
+
+    def fake_page(url, **k):
+        fetched.append(url)
+        if url not in pages:
+            raise OSError("no answer")
+        return R(pages[url])
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-rolled-"))
+    keep = (fr.ats._page, sw.DATA)
+    try:
+        fr.ats._page, sw.DATA = fake_page, tmp
+        rolled = {"conference": "3CMA", "event_tag": "3CMA 2026", "dates": "September 8-10, 2027",
+                  "exhibitor_url": sponsors}
+        past = {**rolled, "dates": "September 9-11, 2026"}
+        for what, c in (("its dates rolled on to 2027", rolled), ("its dates past", past)):
+            fetched.clear()
+            o = fr.check(c, today)
+            if o["kind"] != "skipped" or o["staged"] is not None:
+                errors += fail(f"3CMA 2026 ({what}) was re-read from {sponsors}, a page showing 2027: "
+                               f"{o['kind']} {o['note'][:90]}")
+            elif "skipped" not in o["note"] or "2027" not in o["note"] or "2026" not in o["note"]:
+                errors += fail(f"a skip does not say why (the edition, and the year the page shows): {o['note']}")
+            if fetched.count(sponsors) > 1:
+                errors += fail(f"a skipped floor was fetched {fetched.count(sponsors)} times")
+        o = fr.check({**past, "exhibitor_url": "https://bare.test/sponsors"}, today)
+        if o["kind"] != "skipped":
+            errors += fail(f"an ended floor was re-read from a page that names no year: {o['kind']}")
+        for url, what in (("https://named.test/2026-exhibitors", "an address naming 2026"),
+                          ("https://weftec26.mapyourshow.test/exhview", "an address naming 26"),
+                          ("https://onpage.test/exhibitors", "a page whose own words say 2026")):
+            for c in (rolled, past):
+                o = fr.check({**c, "exhibitor_url": url}, today)
+                if o["kind"] != "floor_read" or not (o["staged"] or {}).get("found"):
+                    errors += fail(f"an ended floor was not re-read from {what} ({c['dates']}): "
+                                   f"{o['kind']} {o['note'][:90]}")
+        ahead = {"conference": "3CMA", "event_tag": "3CMA 2027", "dates": "September 8-10, 2027",
+                 "exhibitor_url": sponsors}
+        o = fr.check(ahead, today)
+        if o["kind"] != "floor_read":
+            errors += fail(f"an edition still ahead was refused its re-read: {o['kind']} {o['note'][:90]}")
+        if "skipped" not in fr.KINDS:
+            errors += fail("floor_recheck.KINDS does not carry `skipped`, so a run's tally drops it")
+        row = dict(rolled)
+        fr.apply_outcomes([row], {"3CMA 2026": {"kind": "skipped", "note": "skipped: x", "staged": None}}, today)
+        if row.get("floor_check") != "skipped" or row.get("floor_checked_on") != today.isoformat():
+            errors += fail(f"a skipped row was not stamped, so it would be due again every run: {row}")
+        if list(tmp.iterdir()):
+            errors += fail(f"a check staged a file: {[p.name for p in tmp.iterdir()]}")
+    finally:
+        fr.ats._page, sw.DATA = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    errors += _scrub_real_unchanged(real, "the rolled-over floor check")
+    return errors
+
+
 def check_an_unattended_floor_recheck_files_its_find_as_a_candidate() -> int:
     """A floor address found with nobody watching is a candidate, held.
 
@@ -132613,6 +132711,7 @@ def main() -> int:
     errors += check_the_scrub_with_no_key_changes_nothing()
     errors += check_the_scrub_writes_no_page_words_or_people()
     errors += check_floor_recheck_reports_a_refusal_never_not_a_floor()
+    errors += check_floor_recheck_never_rereads_an_ended_floor_from_a_rolled_over_page()
     errors += check_an_unattended_floor_recheck_files_its_find_as_a_candidate()
     # (round 2: the orchestrator and its workflow, the floor stage only; nothing pressed)
     errors += check_the_scrub_workflow_waits_for_the_owner_and_holds_the_key()

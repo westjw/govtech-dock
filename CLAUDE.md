@@ -3506,8 +3506,20 @@ same test the sweep and the intake use.
   `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
   address is filed with its source), `not_found_yet` (the pages we could read
   have no list YET; never "there is none"), `needs_person`, `not_a_floor`,
-  `unreadable` (we learned nothing) or `no_event_page`. An address is filed
-  only where the row has none.
+  `unreadable` (we learned nothing), `no_event_page` or `skipped` (below). An
+  address is filed only where the row has none.
+- **An ended floor is re-read only from a page that names its edition**
+  (2026-12-24; open problem conf-recheck-next-edition-page). On 2026-12-15 the
+  re-read of 3cma.org/401/Conference-Sponsors, a page by then showing the 2027
+  sponsors, merged 5 names into the 3CMA 2026 floor. The floor is filed under the
+  row's tag, so its edition is the tag's, and it has ended when the dates are past
+  OR have rolled on past the tag's year (3CMA 2026 carries Sept. 8-10, 2027;
+  show_conferences_box files such a tag under "Went to"). Such a floor is re-read
+  only when the address names the edition's year (in full, or short beside three
+  letters: weftec26, ncsl26) or the page's own words name it and no later year (a
+  copyright line is not counted); otherwise the row is stamped `skipped` with the
+  reason and nothing is staged. A row without an address is unchanged (its found
+  links already need their year).
 - **What it will not do:** write to the board's companies, name a company
   govtech, or fetch a floor drawn by a script, an image or a PDF (rows with
   `fetchability` js-walled / image / picture / pdf and an address are listed
