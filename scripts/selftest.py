@@ -121449,7 +121449,7 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
         if tries.get("last_run") != {"on": _CS_TODAY.isoformat(), "dry_run": False} \
                 or gh != "changed=true\nlanded=true\n" \
                 or not msg.startswith(f"Weekly conference scrub {_CS_TODAY.isoformat()}: ") \
-                or "1 tag(s) on 1 compan" not in msg or "\n" in msg.strip():
+                or "1 new tag(s) on 1 compan" not in msg or "\n" in msg.strip():
             errors += fail(f"a live run: stamp {tries.get('last_run')}, outputs {gh!r}, message {msg.strip()!r}")
         for need in ("Floor recheck (no model)", "### Floors", "### Cards", "### Dates", "### Facts",
                      "What landed: a 5% sample", "Spend: $"):
@@ -121481,7 +121481,7 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
             cs.RUNNERS.clear()
             cs.RUNNERS.update(keep)
         tries = sc.read_tries(w.tmp / "conference_scrub_tries.json")
-        if seen.get("gh") != "changed=true\nlanded=true\n" or "tag(s) on 1 compan" not in seen.get("msg", "") \
+        if seen.get("gh") != "changed=true\nlanded=true\n" or "new tag(s) on 1 compan" not in seen.get("msg", "") \
                 or "stopped inside the cards stage" not in seen.get("msg", "") \
                 or seen.get("tagged") != [{"id": "zq-fixture-permit-cloud", "event": "Recheck Expo 2099"}] \
                 or not seen.get("fmt") \
@@ -121491,6 +121491,88 @@ def check_the_scrub_runs_end_to_end_on_fake_pages_and_answers() -> int:
                            f"in main's format {seen.get('fmt')}, exit {rc}, stamp {tries.get('last_run')}: floors "
                            f"settled before the next stage began, the run fails, and the week is not stamped")
     errors += _scrub_real_unchanged(real, "the end-to-end scrub check")
+    return errors
+
+
+def _cs_gained_problems() -> list:
+    """A live run over a floor that lists two board companies, one that carried the
+    event's tag already and one that did not: [] when the commit message, the summary and
+    the owner's sample count the ONE tag the data gained, and the box check's list
+    (tagged.json) still names both."""
+    import conference_scrub as cs
+    import scrub_common as sc
+    out = []
+    old = dict(_cs_company(), id="zq-fixture-alder", name="Alder Permit Cloud", website="https://zq-alder.example",
+               source="conference sweep: Recheck Expo 2099")
+    new_id, old_id, event = "zq-fixture-permit-cloud", "zq-fixture-alder", "Recheck Expo 2099"
+    vendor = _sf_answer(lambda n, second: ("supplier", "high") if "Paving" in n else ("vendor", "high"))
+    keep_sample = sc.sample
+    with _cs_world(vendor, companies=[_cs_company(), old]) as w:
+        try:
+            sc.sample = lambda items, today, share=sc.SAMPLE: list(items)     # the whole list, to read it
+            _cs_main(w, "--recheck")
+            rc, said = _cs_keyed(w)
+        finally:
+            sc.sample = keep_sample
+        msg, summ = _cs_read(w.out["msg"]), _cs_read(w.out["summary"])
+        tagged = json.loads(_cs_read(w.work / "tagged.json") or "null")
+        cos = {c.get("id"): c for c in json.loads((w.tmp / "companies.json").read_text())}
+        if rc != 0 or event not in str((cos.get(new_id) or {}).get("source")):
+            out.append(f"the run did not tag the company the floor newly lists (exit {rc}): {said.strip()[-200:]}")
+        if "1 new tag(s) on 1 compan" not in msg:
+            out.append(f"the commit message counts more than the one tag the data gained: {msg.strip()!r}")
+        if "1 new event tag(s) filed on 1 board compan" not in summ \
+                or "1 more on 1 board compan(y/ies) were on file already" not in summ:
+            out.append("the summary does not say one new tag and one on file already")
+        if f"{event}: tagged on {new_id}" not in summ or f"tagged on {old_id}" in summ:
+            out.append("the owner's sample is drawn from a list that leaves out the new tag or holds the old one")
+        if sorted(map(str, tagged or [])) != sorted(map(str, [{"id": old_id, "event": event},
+                                                              {"id": new_id, "event": event}])):
+            out.append(f"the box check's list is {tagged}: both companies the floor lists, the old tag too")
+    # and the counting itself, on a report with two stages' tags
+    g1, g2, o1 = {"id": "a", "event": "E 2099"}, {"id": "b", "event": "F 2099"}, {"id": "c", "event": "E 2099"}
+    rep = {"usd": 0.0, "stages": {"floors": {"tagged": [g1], "box": [o1, g1]}, "cards": {"tagged": [g2, g1]}}}
+    st = cs.parse(["--today", _CS_TODAY.isoformat()])
+    if cs.gained_in(rep) != [g1, g2] or cs.for_the_box(rep) != [o1, g1, g2]:
+        out.append(f"gained_in gives {cs.gained_in(rep)} and for_the_box {cs.for_the_box(rep)}")
+    if "2 new tag(s) on 2 compan" not in cs.commit_message(st, rep):
+        out.append(f"the commit message of two gained tags and one on file: {cs.commit_message(st, rep)!r}")
+    return out
+
+
+def check_the_scrub_counts_only_the_tags_the_data_gained() -> int:
+    """ENGINES AUDIT (2026-12-24). The 12-22 live run's commit read "163 tag(s) on 142
+    compan(y/ies)" and its diff of companies.json was 24 lines, the one new company: the
+    floor stage counted every on-file match intake listed (a board company a filed floor
+    names, tagged long ago) as a tag of this run, and the owner's 5% sample drew 8 of
+    those unchanged old tags and 1 date row from 173 items, so the 11 real changes were
+    barely sampled and the log overstated the week about a hundred times. Now the message,
+    the summary and the sample count tags_gained (companies.json before and after the
+    stage) and the on-file list is kept for the box check alone, which must still read
+    every one of them.
+
+    Mutants it catches: the floor stage counting intake's whole list again; the box
+    check's list cut down to the gained tags; the commit message counting the box list."""
+    import conference_scrub as cs
+    errors = 0
+    real = _scrub_real_bytes()
+    for p in _cs_gained_problems():
+        errors += fail(f"the scrub's tag counts: {p}")
+    keep = (cs.tags_gained, cs.for_the_box, cs.gained_in)
+
+    def whole_list(like, now, issued=None):
+        # the old count: every board company carrying an issued tag, gained or not
+        return [t for t in keep[0]("[]", now, issued)]
+    for label, name, mutant in (("the floor stage counting every on-file match", "tags_gained", whole_list),
+                                ("the box check's list cut to the gained tags", "for_the_box", lambda rep: keep[2](rep)),
+                                ("the commit message counting the box list", "gained_in", lambda rep: keep[1](rep))):
+        try:
+            setattr(cs, name, mutant)
+            if not _cs_gained_problems():
+                errors += fail(f"the tag-count check passes {label}")
+        finally:
+            cs.tags_gained, cs.for_the_box, cs.gained_in = keep
+    errors += _scrub_real_unchanged(real, "the tag-count check")
     return errors
 
 
@@ -132483,6 +132565,7 @@ def main() -> int:
     errors += check_a_rolled_rows_city_is_its_own_editions_or_none()
     errors += check_the_desk_publisher_pauses_for_every_data_workflow()
     errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()
+    errors += check_the_scrub_counts_only_the_tags_the_data_gained()
     errors += check_a_scrub_killed_inside_a_stage_is_still_self_tested_and_formatted()
     errors += check_the_scrub_marks_the_week_done_only_when_it_read_every_built_stage()
     errors += check_the_scrub_reach_check_asks_no_model_and_writes_nothing()

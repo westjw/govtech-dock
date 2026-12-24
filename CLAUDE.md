@@ -3622,7 +3622,11 @@ Built in round 2 (2026-12-17), the floor stage only:
   outputs (`changed`, `landed`) and commit message are written BEFORE each stage as
   if it landed (a live run: changed=true, landed=true, "stopped inside the floors
   stage") and again after it with what it did, along with the list of events it
-  tagged (`tagged.json` in the work folder). After intake, data/companies.json is put
+  tagged (`tagged.json` in the work folder). The commit message, the summary and
+  the 5% sample count only the tags the data GAINED (`tags_gained`, `gained_in`);
+  `tagged.json` keeps every on-file match too (`for_the_box`), for the box check
+  alone: the 12-22 run's commit said 163 tags on 142 companies over a diff of one
+  company, and his sample drew 8 unchanged old tags of 9. After intake, data/companies.json is put
   back in main's format (indent 2, ASCII, a trailing newline:
   `merge_data.dumps_like`, the parsed records asserted unchanged), since
   admin.write_atomic's indent 1 made 570,000-line diffs on 12-03, 12-15 and 12-16.
