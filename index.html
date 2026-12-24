@@ -437,6 +437,15 @@
     background:none;border:0;padding:var(--space-1) 0;cursor:pointer;
     border-bottom:1px solid transparent}
   .blowup:hover{border-bottom-color:var(--accent)}
+  /* The employer's ad, on a role's page: their words as plain text, set like
+     the company story so a long one reads as prose and not as a data dump. */
+  .jdtext{max-width:74ch;margin-top:var(--space-3)}
+  .jdtext p{font-size:14px;line-height:1.6;color:var(--dim);margin:0 0 var(--space-3);
+    overflow-wrap:anywhere}
+  .jdtext h3{font-size:13.5px;font-weight:600;color:var(--ink);
+    margin:var(--space-4) 0 var(--space-2)}
+  .jdtext ul{margin:0 0 var(--space-3);padding-left:var(--space-4);color:var(--dim)}
+  .jdtext li{font-size:14px;line-height:1.55;margin:0 0 var(--space-1);overflow-wrap:anywhere}
 
   /* ------------------------------------------------------- home: the front page
      Option 3 of round 2 of the home page canvas (owner, 2026-10-25: "r2 3
@@ -2229,6 +2238,7 @@ const ACTS=Object.freeze({
   openRole:el=>openRole(el.dataset.arg),
   alertOnCompany:el=>alertOnCompany(el.dataset.arg),
   coShowAll:el=>coShowAll(el.dataset.arg),
+  jdMore:el=>jdMore(el),
   deskCadence:el=>deskCadence(el.dataset.arg),
   reload:()=>location.reload(),
   nearChanged:()=>nearChanged(), milesChanged:()=>milesChanged(),
@@ -3238,6 +3248,122 @@ function goneWhy(companyId,short){
   return short?"it may have been filled or the board stopped listing it"
     :"It may have been filled, or the company’s board stopped listing it.";
 }
+/* THE EMPLOYER'S AD, on the role's page (owner, 2026-12-24: "Show it" - the
+ * full description of every job, where we have read it).
+ *
+ * The text is NOT in board.json: 3,000 ads would take the file every visitor
+ * downloads past what Pages will serve. A posting carries only `jd_chars`, the
+ * length of the ad on file, and the ad itself is in data/jd/<company>.json,
+ * fetched when a role at that company is opened and kept for the visit.
+ *
+ * FOUR STATES, AND NONE MAY PASS FOR ANOTHER (the rule loadDetail states):
+ * no `jd_chars` is "we do not have this ad" and says so with the link to the
+ * employer's own posting, with no request made; undefined is "asked, not back
+ * yet"; null is "asked and our request failed", a problem at our end and never
+ * a fact about the job; and an answer is the ad - or, where the file does not
+ * list this posting (a board a night newer than the file), the same "could
+ * not be loaded", because "not read" would be untrue.
+ *
+ * IT IS SOMEBODY ELSE'S TEXT AND IT IS DRAWN AS TEXT. The store keeps plain
+ * text with three conventions (a blank line between paragraphs, "- " before a
+ * list item, "## " before a heading: scripts/jd_store.py) and jdBlocks() below
+ * turns exactly those into <p>, <li> and <h3>, every character through esc().
+ * Nothing from the ad is ever parsed as markup, so a tag typed into an ad
+ * shows as the characters the employer typed. */
+const JD={};
+const JD_FOLD=1400;          // characters shown before "Show the whole ad"
+function loadJd(cid){
+  if(cid in JD) return Promise.resolve(JD[cid]);
+  return fetch("data/jd/"+encodeURIComponent(cid)+".json")
+    .then(r=>{ if(r.ok) return r.json(); throw new Error(r.status); })
+    .then(d=>{JD[cid]=(d&&typeof d==="object")?d:null; return JD[cid];})
+    .catch(()=>{JD[cid]=null; return null;});
+}
+/* The entry that lists this posting. The store is keyed by the posting's own
+   address (an edited title must not orphan the ad), so the id is looked up in
+   each entry's `ids`, never used as the key. */
+function jdEntry(p,doc){
+  const ads=doc&&typeof doc==="object"?doc.ads:null;
+  if(!ads||typeof ads!=="object")return null;
+  for(const k of Object.keys(ads)){
+    const e=ads[k];
+    if(e&&typeof e.text==="string"&&e.text&&Array.isArray(e.ids)&&e.ids.includes(p.id))return e;
+  }
+  return null;
+}
+/* [html, characters] for each block of the ad, in order. */
+function jdBlocks(text){
+  const out=[];
+  String(text||"").split(/\n{2,}/).forEach(block=>{
+    const lines=block.split("\n").map(x=>x.trim()).filter(Boolean);
+    if(!lines.length)return;
+    const n=lines.join(" ").length;
+    if(lines.length===1&&lines[0].startsWith("## ")){
+      out.push([`<h3>${esc(lines[0].slice(3))}</h3>`,n]);return;
+    }
+    let html="", para=[], items=[];
+    const flush=()=>{
+      if(para.length){html+=`<p>${para.map(esc).join("<br>")}</p>`;para=[];}
+      if(items.length){html+=`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;items=[];}
+    };
+    lines.forEach(l=>{
+      if(l.startsWith("- ")){ if(para.length)flush(); items.push(l.slice(2)); }
+      else{ if(items.length)flush(); para.push(l.startsWith("## ")?l.slice(3):l); }
+    });
+    flush();
+    out.push([html,n]);
+  });
+  return out;
+}
+function jdHost(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch{return ""}}
+function jdHTML(p,doc){
+  const purl=safeUrl(p.url), host=jdHost(purl);
+  const theirs=purl?`<a href="${esc(purl)}" target="_blank" rel="noopener">${
+    host?"Read it on "+esc(host):"Read it on their posting"} &rarr;</a>`:"";
+  const head=`<h2 style="font-size:13px;margin-top:22px">The job description</h2>`;
+  const wrap=inner=>`<section id="r-jd">${head}${inner}</section>`;
+  if(!p.jd_chars) return wrap(`<div class="kv" style="max-width:74ch">${p.jd_seen
+    ? "<strong>We do not have this ad&rsquo;s text.</strong> We read the posting for its pay and kept no copy of the description."
+    : "<strong>We have not been able to read this ad.</strong> Its description never reached us, so there is nothing of it to show here."}
+    ${theirs?" "+theirs:""}</div>`);
+  if(doc===undefined) return wrap(`<div class="kv">One moment.</div>`);
+  const e=doc?jdEntry(p,doc):null;
+  if(!e) return wrap(`<div class="kv" style="max-width:74ch"><strong>The description could not be
+    loaded just now.</strong> That is a problem at our end, not a fact about the job. Reload to
+    try again${theirs?", or "+theirs.replace("Read it","read it"):""}.</div>`);
+  const blocks=jdBlocks(e.text);
+  let lead=[], rest=[], shown=0;
+  blocks.forEach(b=>{ if(!rest.length&&(shown<JD_FOLD||!lead.length)){lead.push(b[0]);shown+=b[1];} else rest.push(b[0]); });
+  /* a fold that hides two lines is a click for nothing */
+  if(rest.length&&e.text.length-shown<300){lead=lead.concat(rest);rest=[];}
+  const day=/^\d{4}-\d\d-\d\d$/.test(e.read_on||"")?e.read_on:"";
+  return wrap(`<div class="kv" style="max-width:74ch">${day?"Read "+esc(day):"Read"}${host?" from "+esc(host):""}.
+      This is the employer&rsquo;s ad as their posting gave it, as plain text, with any contact
+      address or phone number taken out. Their posting is the source and may have changed
+      since${theirs?": "+theirs.replace("Read it","read it"):"."}</div>
+    <div class="jdtext">${lead.join("")}${rest.length?`<div id="r-jdmore" hidden>${rest.join("")}</div>`:""}</div>
+    ${rest.length?`<button type="button" class="blowup" data-click="jdMore" aria-expanded="false"
+      aria-controls="r-jdmore">Show the whole ad</button>`:""}
+    ${e.cut_from?`<div class="kv" style="max-width:74ch">This ad runs to ${Number(e.cut_from).toLocaleString()}
+      characters and we keep the first ${Number(e.chars||e.text.length).toLocaleString()}; the rest is on their posting.</div>`:""}`);
+}
+function jdMore(btn){
+  const more=document.getElementById("r-jdmore");
+  if(!more)return;
+  const open=more.hasAttribute("hidden");
+  if(open)more.removeAttribute("hidden"); else more.setAttribute("hidden","");
+  btn.setAttribute("aria-expanded",String(open));
+  btn.textContent=open?"Show less":"Show the whole ad";
+}
+/* Called by roleView once the page is on screen: fetch the company's ads and
+   put this role's in, only if the reader is still on that role. */
+function fillJd(p){
+  if(!p.jd_chars||p.company_id in JD)return;
+  loadJd(p.company_id).then(doc=>{
+    const at=document.getElementById("r-jd");
+    if(at&&at.dataset.role===p.id)at.outerHTML=jdHTML(p,doc).replace('id="r-jd"','id="r-jd" data-role="'+esc(p.id)+'"');
+  });
+}
 function roleView(id){
   let p=D.postings.find(x=>x.id===id), older=0;
   if(!p){
@@ -3305,6 +3431,8 @@ function roleView(id){
       ${p.source==="manual"?`<span class="chip">${esc(byHandText(p,o))}</span>`
         :p.source==="hq"?'<span class="chip">posted on SLED HQ</span>':""}</p>`:""}
 
+    ${jdHTML(p,p.jd_chars?JD[p.company_id]:undefined).replace('id="r-jd"','id="r-jd" data-role="'+esc(p.id)+'"')}
+
     <h2 style="font-size:13px;margin-top:22px">Before you apply</h2>
     ${(()=>{
       const k=ATSHOW[(o.ats||"").toLowerCase()];
@@ -3361,6 +3489,7 @@ function roleView(id){
     ${siblings.length?`<h2 style="font-size:13px;margin-top:22px">Also open at ${esc(p.company)}</h2>
       <div class="list" id="r-sibs"></div>`:""}`;
   wireBack();
+  fillJd(p);
   const blow=$("#r-blow"), more=$("#r-more");
   if(blow&&more)blow.onclick=()=>{
     const open=more.hasAttribute("hidden");

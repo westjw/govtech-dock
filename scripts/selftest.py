@@ -39041,6 +39041,108 @@ def check_news_labels_make_no_false_claims() -> int:
     return errors
 
 
+def check_a_role_page_shows_its_ad_as_text() -> int:
+    """A role's page shows the employer's ad where we hold it, as text, and says
+    plainly where we do not.
+
+    THE OWNER'S ASK, 2026-12-24: "I want the full jd for every job on our site"
+    - and his ruling the same day, "Show it". The ad is other people's text
+    fetched from data/jd/<company>.json when the role opens, so three things
+    can go wrong without any error: a tag typed into an ad runs as markup, a
+    role with no ad on file shows an empty box or asks for a file that is not
+    there, and a failed request reads as "we never read this posting".
+
+    index.html's own roleView() is RUN by jobcard_harness on six postings:
+      - an ad on file, long enough to fold: headings, paragraphs and list items
+        drawn, "Read <day> from <host>", the link to the employer's posting,
+        the rest behind one "Show the whole ad" control (ACTS, no inline code);
+      - a HOSTILE ad (a script tag, an image with a handler, bold inside a list
+        item, an entity): every character shown as typed, and the section's
+        markup holds only the tags the page itself writes;
+      - no ad and never read / read for pay only: the honest sentence for each
+        and the link (dropped where the posting's address is not http);
+      - marked, its company's file not back yet: "One moment", and that is the
+        ONLY request made - an unmarked posting never asks;
+      - marked, and the file does not list it: "could not be loaded", never
+        "we have not been able to read this ad".
+    """
+    import html.parser as _hp
+    if not shutil.which("node"):
+        print("  (node not installed: the role page's ad not run)")
+        return 0
+    out = _harness()
+    v = out.get("jdView")
+    mine = [e for e in out.get("errors") or [] if "role's ad" in e]
+    if mine or not isinstance(v, dict):
+        return fail(f"jobcard_harness could not draw a role page with its ad: {mine or 'no jdView'}")
+    errors = 0
+    long_ = v.get("long") or ""
+    fold = long_.find('<div id="r-jdmore" hidden>')
+    if not ("<h3>About the role</h3>" in long_
+            and "<ul><li>Own a territory</li><li>Renew what you sold</li><li>Keep the forecast honest</li></ul>" in long_
+            and "Read 2026-12-24 from jobs.example.invalid." in long_
+            and 'href="https://jobs.example.invalid/ad-co/1" target="_blank" rel="noopener"' in long_):
+        errors += fail("a role page with its ad on file does not draw the ad's headings, list items and "
+                       "paragraphs, or does not say when it was read, from where, with the link to the posting")
+    if not (0 < long_.find("<h3>About the role</h3>") < fold < long_.find("Base salary: $120,000")
+            and 'data-click="jdMore" aria-expanded="false"' in long_ and 'aria-controls="r-jdmore"' in long_
+            and long_.count("You will sell records software") == 35):
+        errors += fail("a long ad is not folded behind one 'Show the whole ad' control with the whole text "
+                       "on the page (or the control is not an ACTS action)")
+    order = v.get("order") or []
+    if len(order) != 3 or min(order) < 0 or order != sorted(order):
+        errors += fail(f"the ad is not drawn between the posting's link and 'Before you apply' ({order})")
+
+    hostile = v.get("hostile") or ""
+
+    class Tags(_hp.HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.tags, self.attrs, self.text = set(), set(), []
+
+        def handle_starttag(self, tag, attrs):
+            self.tags.add(tag)
+            self.attrs.update(k.lower() for k, _ in attrs)
+        handle_startendtag = handle_starttag
+
+        def handle_data(self, data):
+            self.text.append(data)
+    t = Tags()
+    t.feed(hostile)
+    said = "".join(t.text)
+    if t.tags - {"section", "h2", "h3", "div", "a", "p", "ul", "li", "strong", "br", "button"} \
+            or any(a.startswith("on") for a in t.attrs) \
+            or "<script>alert(1)</script> and <img src=x onerror=alert(2)> &amp; \"quotes\"" not in said \
+            or "<li>&lt;b&gt;bold&lt;/b&gt; item</li>" not in hostile \
+            or "<h3>&lt;i&gt;Heading&lt;/i&gt;</h3>" not in hostile:
+        errors += fail(f"markup typed into an ad reaches the page as markup, or is not shown as the characters "
+                       f"typed (tags drawn: {sorted(t.tags)})")
+    if "45,000" not in hostile or "the rest is on their posting" not in hostile:
+        errors += fail("an ad that was cut does not say so, with its full length")
+
+    none, pay_only = v.get("none") or "", v.get("payOnly") or ""
+    if "We have not been able to read this ad." not in none or "One moment" in none \
+            or 'href="https://jobs.example.invalid/ad-co/3"' not in none:
+        errors += fail("a role whose ad we never read does not say so with the link to the employer's posting")
+    if "We do not have this ad" not in pay_only or "href" in pay_only or "javascript" in pay_only:
+        errors += fail("a role read for its pay only does not say we hold no text, or links an address "
+                       "that is not http")
+    if "One moment." not in (v.get("waiting") or "") or v.get("asked") != ["data/jd/wait-co.json"]:
+        errors += fail(f"the page asked for {v.get('asked')}: exactly one request, for the one marked posting "
+                       f"whose company file was not loaded - never for a posting with no jd_chars")
+    not_listed = v.get("notListed") or ""
+    if "could not be" not in not_listed or "problem at our end" not in not_listed \
+            or "not been able to read" in not_listed:
+        errors += fail("a marked posting its company's file does not list reads as 'we never read this ad'; "
+                       "that is our failure to load it, and the page must say so")
+    a = v.get("answers") or {}
+    if a.get("ok") != {"ads": {}} or a.get("missing") is not None or a.get("failed") is not None \
+            or {a.get("ok_url"), a.get("missing_url"), a.get("failed_url")} != {"data/jd/a%26b%2Fc.json"}:
+        errors += fail(f"loadJd does not ask data/jd/<encoded company id>.json, or does not hold a missing or "
+                       f"failed answer apart from an ad: {a}")
+    return errors
+
+
 def check_the_page_works_without_javascript() -> int:
     """The shipped index.html carries a real page for a reader without JS.
 
@@ -132612,6 +132714,7 @@ def main() -> int:
     errors += check_white_logos_stay_visible()
     errors += check_no_markup_carries_code()
     errors += check_outside_text_never_becomes_markup()
+    errors += check_a_role_page_shows_its_ad_as_text()
     errors += check_every_page_carries_a_policy_built_from_itself()
     errors += check_admin_has_one_spelling()
     errors += check_a_company_page_never_shows_another_companys_newsroom()
