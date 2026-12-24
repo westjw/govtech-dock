@@ -9738,6 +9738,17 @@ fires.
   with 10+ attempts reads under 30%; never Workday there, never linkedin.com,
   never an address two titles share. `--fill` is the one-time, no-crawl fill
   (dry unless `--write`). `check_the_description_reader_asks_each_board_its_own_way`.
+  After the review of 2026-12-24: the store takes out what a reader cannot
+  see (zero-width characters, lone surrogates) BEFORE it looks for an
+  address, and an ad that still leaks is refused and counted, never stored;
+  where two titles share an address each ad is keyed `address#posting id`;
+  no address on Workday's hosts is asked, whatever type its company is filed
+  as; a host that answers one 429 or two refusals running is not asked again
+  that night (its rows are "held", and count against the floor); the reader's
+  exit 2 is said by the step "Say if the job-ad read failed" (a warning and
+  one assigned issue, never a failed run); and `build_site.ship_ads` is the
+  copy to the site and the refusal of a marked board without its files
+  (`check_the_job_ads_ship_with_the_board`).
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in
