@@ -23532,7 +23532,9 @@ def check_news_headline_is_the_articles_own_and_furniture_is_refused() -> int:
              item("de/blog/landkreis-waehlt-uns", real[1], day_after)]
     kept, off = news.shelf_door(twice)
     if [i["url"].split(".example/")[1] for i in kept] != ["news/another-story", "de/blog/landkreis-waehlt-uns"] \
-            or len(off) != 4 or not all(str(x["why"]).startswith("8.") for x in off):
+            or len(off) != 4 or not all(str(x["why"]).startswith("5.") for x in off):
+        # (5, not 8, since 2026-12-24: at an address that says something else the
+        # article is read once more before the words are taken for its headline)
         errors += fail(f"news.shelf_door on one story at five addresses kept "
                        f"{[i['url'] for i in kept]}: the newest stands, then the shortest address, "
                        f"then the lowest ({[x['why'][:20] for x in off]})")
@@ -23746,6 +23748,37 @@ def check_the_news_shelf_never_drops_a_real_story() -> int:
     kept, off = news.shelf_door(copies)
     if [x["date"] for x in kept] != ["2026-11-12"]:
         errors += fail(f"one post printed three times (-2, -4) stands {len(kept)} times: the newest is the one kept")
+    # ---- what an address says comes first (blind review, 2026-12-24)
+    def stands(items, want, why):
+        nonlocal errors
+        for order in (items, items[::-1], items[1:] + items[:1]):
+            got = sorted(x["url"].rsplit("/", 1)[-1] for x in news.shelf_door([dict(x) for x in order])[0])
+            again = sorted(x["url"].rsplit("/", 1)[-1] for x in news.shelf_door(news.shelf_door([dict(x) for x in order])[0])[0])
+            if got != sorted(want) or again != got:
+                errors += fail(f"{why}: {got} stand (and {again} on the next sweep), not {sorted(want)}")
+                return
+    day = "2026-12-08"
+    stands([dict(x, date=day) for x in two], [x["url"].rsplit("/", 1)[-1] for x in two],
+           "two appointments of one day under one headline")
+    stands([dict(two[0], date=day), dict(two[1], date="2026-12-09"), stray], [x["url"].rsplit("/", 1)[-1] for x in two],
+           "two appointments a day apart, with a stray between them")
+    limit = "Piloting a Speed Limit on Field Upgrades"
+    stands([it("policy", limit, day), it("piloting-a-speed-limit", limit, day)], ["piloting-a-speed-limit"],
+           "a story at its own address and at a category page")
+    town = lambda n, s: {"url": f"https://zephyr.test/us/{n}/post/{s}", "headline": "Theft from Motor Vehicles", "date": day}  # noqa: E731
+    stands([town(21193, "theft-motor-vehicles-0"), town(8720, "theft-motor-vehicles")],
+           ["theft-motor-vehicles-0", "theft-motor-vehicles"], "two towns' posts of one day under one title")
+    region = "Evergreen Region Selects SportZephyr as Event Management Partner"
+    stands([it("evergreen-sportzephyr-event-management-partner", region, day),
+            it("excelsior-empire-sportzephyr-event-management-partner", region, "2026-11-02")],
+           ["evergreen-sportzephyr-event-management-partner"], "another region's story under this one's headline")
+    fr = "Z\u00e9phyr nomme une administratrice ind\u00e9pendante"
+    stands([it("zephyr-nomme-une-administratrice-independante-lea", fr, day),
+            it("zephyr-nomme-une-administratrice-independante-ana", fr, "2026-05-02")],
+           ["zephyr-nomme-une-administratrice-independante-lea", "zephyr-nomme-une-administratrice-independante-ana"],
+           "an accented headline whose address drops the accents")
+    stands([it("what-is-a-hybrid-pac", "What Is a Hybrid PAC?", day), it("pac-basics", "What Is a Hybrid PAC?", "2024-01-05")],
+           ["what-is-a-hybrid-pac"], "a headline of short words that its address spells out")
     more = [it(s, "Want to learn more?", d) for s, d in (("series-b", "2026-01-05"), ("translink", "2026-05-06"))]
     if news.shelf_door(more)[0]:
         errors += fail("a label heading two different stories stands")
@@ -23799,7 +23832,7 @@ def check_the_news_door_command_only_takes_out() -> int:
         "ns-b": {"checked_on": d, "state": "items", "items": busy},
         "ns-c": {"checked_on": d, "state": "items", "items": [item("ns-c", "only", "One Good Story About A County")]},
         "ns-d": {"checked_on": d, "state": "unread", "items": []},
-        # ns-e loses only one story's second address: reading it again cures nothing
+        # ns-e loses only one story's second address
         "ns-e": {"checked_on": d, "state": "items", "items": [
             item("ns-e", "one", "One Good Story About A County Road"),
             item("ns-e", "one-again", "One Good Story About A County Road")]},
@@ -23859,7 +23892,8 @@ def check_the_news_door_command_only_takes_out() -> int:
                 or not all(c in out for c in ("ns-a", "ns-b", "ns-e", "ns-f")) or "ns-g" in out:
             errors += fail(f"news_door.py does not print what left, per company and in all, and the "
                            f"shared machine dates it left in: {out[-500:]!r}")
-        if shas() != kept | {"ns-a": [None, "def"], "ns-f": [None, "def"]}:
+        # (ns-e's second address says something else, "one-again": its article is read once more)
+        if shas() != kept | {"ns-a": [None, "def"], "ns-f": [None, "def"], "ns-e": [None]}:
             errors += fail(f"news_door.py --write must forget the newsroom sha of the companies that lost "
                            f"an item as furniture, and of no other: {shas()}")
         # --dates, one company left alone
@@ -23876,7 +23910,7 @@ def check_the_news_door_command_only_takes_out() -> int:
         if got["ns-b"] != {"checked_on": d, "state": "none_found", "items": []} or got["ns-g"] != store["ns-g"]:
             errors += fail(f"news_door.py --dates --write: a company left with nothing is none_found with "
                            f"its checked_on unmoved, not {got['ns-b']}; and date_printed items stand")
-        if shas() != kept | {c: [None, "def"] for c in ("ns-a", "ns-b", "ns-f")}:
+        if shas() != kept | {c: [None, "def"] for c in ("ns-a", "ns-b", "ns-f")} | {"ns-e": [None]}:
             errors += fail(f"news_door.py --dates --write must forget the newsroom sha of the company "
                            f"that lost items to their date: {shas()}")
         once = news.STORE.read_bytes()
@@ -41309,6 +41343,20 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
     # prints where it hides an address from robots
     e = jd_store.entry(pad + "Sales &amp; marketing. Write to [email\u00a0protected] or [email protected].", "list",
                        today, ["co::AE::1"])
+    for odd in ("R&amp;amp;amp;amp;amp;amp; D", "[email&amp;amp;amp;amp;amp;nbsp;protected]", "&lt;b&gt; and &#60;i&#62;",
+                "AT&T; and R&D; and &copy; 2026"):
+        once = jd_store.clean(pad + odd)[0]
+        if jd_store.clean(once)[0] != once or "&amp;" in once or "<b>" in once or "<i>" in once:
+            errors += fail(f"jd_store.clean leaves {odd!r} half undone, or as markup: {once[-60:]!r}")
+    for gap in ("&#160;", "&#8209;", "&ndash;", "&nbsp;"):
+        if "0187" in jd_store.clean(pad + f"Call (602){gap}555{gap}0187 today.")[0]:
+            errors += fail(f"a telephone number written with {gap} between its parts passes the mask")
+    own_line = jd_store.entry(pad + "Our mail comes only from:\n" + at + "agency-hr.org\nand no other.", "list", today, ["co::AE::1"])
+    if not own_line:
+        errors += fail("an ad with the company's domain on a line of its own is refused whole")
+    half = jd_store.body({"https://x.test/1": {"text": pad, "chars": len(pad), "ids": ["co::AE \ud83d::1"]}})
+    if json.loads(half.encode("utf-8"))["ads"]["https://x.test/1"]["ids"] != ["co::AE \ud83d::1"]:
+        errors += fail("half an emoji in a posting's title does not come back from its ad file as it went in")
     if not e or "Sales & marketing. Write to [address removed] or [address removed]." not in e["text"]:
         errors += fail(f"an ad is filed with a page's markup in its words: {(e or {}).get('text', '')[-90:]!r}")
     for label, text in hidden:
@@ -71241,6 +71289,21 @@ def check_a_company_page_gives_only_this_postings_ad() -> int:
         if how != "read" or "Zephyr duty two" not in jd or len(asked) != 1:
             errors += fail(f"a block with only the ad's opening paragraph was filed as the whole ad ({how}, "
                            f"{len(jd)} characters): the duties and requirements stand on the same page")
+        # ...and a block that states duties and requirements is the ad, whatever else stands under the title
+        whole = ("<p>You will be responsible for county accounts. Requirements: five years of experience in public "
+                 "sector sales, and a degree in business. " + "The team is small and kind. " * 8 + "</p>")
+        tail = ("<h2>Payroll Clerk</h2><p>You will be responsible for payroll duties and report to the controller. "
+                "Requirements: two years of experience with payroll. " + "Payroll runs weekly. " * 40 + "</p>")
+        jd, how = drive(page("Account Executive", whole + tail + short(whole)), others=[])
+        if how != "read" or "payroll" in jd.lower():
+            errors += fail(f"another job's ad under this one's was filed with it, though the block was whole ({how})")
+        jd, how = drive(page("Account Executive", f"<p>This position has been filled.</p><p>{lead}</p>" + ad + short(lead)))
+        if how != "gone" or jd:
+            errors += fail(f"a page that says the position is filled was read from its block all the same ({how})")
+        for said in ("Click here for a detailed description of our benefits.", "For a full description of the product, see our site."):
+            jd, how = drive(page("Account Executive", short(whole + said)))
+            if how != "read":
+                errors += fail(f"an ad that also says {said!r} is refused ({how})")
         # THE FULL DESCRIPTION IS SOMEWHERE ELSE, and the posting says so (2 of 236)
         for said in ("Click here to view the full job description", "For a full job description or to apply, write to us"):
             jd, how = drive(page("Account Executive", ad + short(f"{said}. " + "Conditions of employment apply. " * 30)))

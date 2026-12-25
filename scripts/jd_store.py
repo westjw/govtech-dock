@@ -74,6 +74,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -112,7 +113,7 @@ _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u2028\u2029]")
 # CHARACTERS NOBODY SEES, taken out (not spaced) before anything is looked for.
 # The review of 2026-12-24 put a zero-width space between an address's name
 # and its @: the address pattern saw no address, the ad was filed, and the
-# file - written ASCII-escaped, so the character is the six letters \u200b -
+# file - then written ASCII-escaped, so the character is the six letters \u200b -
 # read as an address to check_no_person_in_the_repo, which would have failed
 # the nightly's closing self-test and stopped the next night before its crawl.
 # 3 of 29 real ads sampled that day carried a zero-width character. And A LONE
@@ -128,8 +129,9 @@ _UNSEEN = re.compile("[\u00ad\u034f\u061c\u180b-\u180f\u200b\u200c\u200e\u200f\u
 # a hyphen typed as U+2010 or U+2011 is a hyphen to a reader and to a phone number
 _HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-"})
 _SPACES = re.compile(r"[^\S\n]+")
-_PLAIN = {"amp": "&", "nbsp": " ", "quot": '"', "#39": "'"}
-_ESCAPED = re.compile(r"&(amp|nbsp|quot|#39);", re.I)
+_HALF = re.compile("[\ud800-\udfff]")
+# every entity but the angle brackets, whose escape is left as the words it is
+_ESCAPED = re.compile(r"&(?!(?:lt|gt|#0*6[02]|#x0*3[ce]);)(?:#\d{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,30});", re.I)
 _HIDDEN_ADDRESS = re.compile(r"\[email\s*protected\]", re.I)
 
 def digest(text: str) -> str:
@@ -152,6 +154,11 @@ def leaks(text: str) -> bool:
         or ad_contacts.carries(text)
 
 
+def _unescaped(m: re.Match) -> str:
+    got = html.unescape(m.group(0))
+    return m.group(0) if got.endswith(";") or len(got) >= len(m.group(0)) else got
+
+
 def _scrub(t: str) -> str:
     """One pass of clean(): what nobody sees out, whitespace settled, THEN the
     addresses and numbers (ad_contacts). In that order because a number is found
@@ -162,12 +169,20 @@ def _scrub(t: str) -> str:
     # A page's own markup left in its words, seen in 4 of 1,754 ads read by eye
     # (2026-12-24): an ampersand escaped twice, and the words a site prints where
     # it hides an address from robots, which mean what our own mask says.
-    t = _ESCAPED.sub(lambda m: _PLAIN[m.group(1).lower()], t)
+    # Undone until nothing is left to undo: a page escapes again on every save, and
+    # a text half undone is not as clean() leaves it (blind review, 2026-12-24). Each
+    # turn shortens the text, so it ends.
+    was = None
+    while was != t:
+        was, t = t, _ESCAPED.sub(_unescaped, t)
     t = _HIDDEN_ADDRESS.sub("[address removed]", t)
     t = _UNSEEN.sub("", t).translate(_HYPHENS)
     t = _CONTROL.sub(" ", t)
     t = "\n".join(_SPACES.sub(" ", line).strip() for line in t.split("\n"))
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    # a company's domain on a line of its own joins the line before it: JSON writes
+    # the line's end as a backslash and an n, and "n@company.com" is an address there
+    t = re.sub(r"\n+(?=@)", " ", t)
     return ad_contacts.scrub_numbers(ad_contacts.scrub_addresses(t))
 
 
@@ -266,16 +281,19 @@ def reclean(jd_dir: pathlib.Path) -> tuple[dict[str, str], int, int]:
 
 
 def body(ads: dict) -> str:
-    """One company's file, as written: stable key order, ASCII, a final newline
+    """One company's file, as written: stable key order, UTF-8, a final newline
     (the shape data/detail/ files have, so a diff is only what changed)."""
-    return json.dumps({"ads": ads}, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    out = json.dumps({"ads": ads}, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    # (half an emoji in a posting's title is in its id: utf-8 will not encode it, and
+    # the write comes after the whole crawl. It is written as the escape it came as.)
+    return _HALF.sub(lambda m: "\\u%04x" % ord(m.group(0)), out)
 
 
 def load(jd_dir: pathlib.Path, cid: str) -> dict:
     """One company's ads, {key: entry}; {} for no file or one that will not read."""
     try:
         doc = json.loads((jd_dir / f"{cid}.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         return {}
     ads = doc.get("ads") if isinstance(doc, dict) else None
     return {k: v for k, v in ads.items() if isinstance(v, dict)} if isinstance(ads, dict) else {}
@@ -636,7 +654,7 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
                 continue
             try:
                 doc = json.loads(f.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, ValueError):
                 out.append(f"{rel}: does not read as JSON")
                 continue
             ads = doc.get("ads") if isinstance(doc, dict) else None
@@ -797,7 +815,7 @@ def main() -> int:
     check = "--check" in sys.argv[1:]
     try:
         board = json.loads((ROOT / "data" / "board.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         print("no data/board.json to read the store against", file=sys.stderr)
         return 1
     if "--reclean" in sys.argv[1:]:

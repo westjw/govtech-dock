@@ -200,11 +200,11 @@
    {
     "date": "2026-10-15",
     "date_source": "index-text",
-    "first_seen": "2026-10-15",
+    "first_seen": "2026-10-26",
     "headline": "LCRR Annual Notification Requirements: Who Gets a Letter, What It Must Say, and When It's Due",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.120water.com/blog/lcri-annual-notification-requirements-who-gets-a-letter-what-it-must-say-and-when-its-due"
+    "url": "https://www.120water.com/blog/lcrr-annual-notification-requirements-who-gets-a-letter-what-it-must-say-and-when-its-due"
    },
    {
     "date": "2026-09-29",
@@ -1332,13 +1332,13 @@
     "url": "https://3aminnovations.com/post/3am-innovations-named-to-govtech-100-for-sixth-consecutive-year/"
    },
    {
-    "date": "2024-12-12",
-    "date_source": "index-text",
+    "date": "2024-12-11",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "3AM Innovations and Epic Blue Redefine Real-Time 3D Localization",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://3aminnovations.com/post/3am-epic-blue-partnership/"
+    "url": "https://3aminnovations.com/post/3am-epic-blue-3d-localization/"
    },
    {
     "date": "2024-10-15",
@@ -11852,21 +11852,21 @@
   "items": [
    {
     "date": "2026-12-21",
-    "date_source": "index-text",
-    "first_seen": "2026-10-21",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-22",
     "headline": "Piloting a speed limit on AI self-improvement",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.anthropic.com/news/policy"
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
    },
    {
     "date": "2026-12-18",
-    "date_source": "index-text",
-    "first_seen": "2026-10-21",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-19",
     "headline": "Expanding our safeguards on AI research",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.anthropic.com/news/safeguards"
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    },
    {
     "date": "2026-12-16",
@@ -11879,12 +11879,12 @@
    },
    {
     "date": "2026-12-15",
-    "date_source": "index-text",
-    "first_seen": "2026-10-21",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-16",
     "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.anthropic.com/news/security"
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
    },
    {
     "date": "2026-12-15",
@@ -11906,12 +11906,12 @@
    },
    {
     "date": "2026-12-05",
-    "date_source": "index-text",
-    "first_seen": "2026-10-21",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-06",
     "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.anthropic.com/news/announcements"
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography"
    },
    {
     "date": "2026-12-02",
@@ -11983,7 +11983,7 @@
     "headline": "Donating Agent Skills to the Agentic AI Foundation",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.anthropic.com/news/product"
+    "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
    },
    {
     "date": "2026-10-22",
@@ -13424,6 +13424,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aristotle.com/fundraising/2024/11/campaign-financing-hard-money-vs-soft-money/"
+   },
+   {
+    "date": "2024-10-30",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-05",
+    "headline": "What Is a Hybrid PAC?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.aristotle.com/blog/2024/10/what-is-a-hybrid-pac/"
    },
    {
     "date": "2024-10-29",
@@ -15320,11 +15329,11 @@
    {
     "date": "2026-10-28",
     "date_source": "near-h1",
-    "first_seen": "2026-10-29",
+    "first_seen": "2026-11-17",
     "headline": "What Child Welfare IT Leaders Should Ask When Evaluating AI",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.augintel.us/posts/what-child-welfare-agencies-should-ask-when-evaluating-ai"
+    "url": "https://www.augintel.us/blog/what-child-welfare-it-leaders-should-ask-when-evaluating-ai"
    },
    {
     "date": "2026-10-22",
@@ -15365,11 +15374,11 @@
    {
     "date": "2026-08-19",
     "date_source": "near-h1",
-    "first_seen": "2026-09-05",
+    "first_seen": "2026-11-16",
     "headline": "How Illinois DCFS Uses AI to Uncover Bias in Child Welfare Case Notes",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.augintel.us/posts/how-illinois-dcfs-used-ai-to-uncover-bias-in-child-welfare-case-notes"
+    "url": "https://www.augintel.us/resources/how-illinois-dcfs-uses-ai-to-uncover-bias-in-child-welfare-case-notes"
    },
    {
     "date": "2026-05-26",
@@ -17283,7 +17292,7 @@
     "headline": "B2Gnow DRIVE Conference 2027",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://b2gnow.com/resources/drive-user-training/"
+    "url": "https://b2gnow.com/resources/b2gnow-drive-conference/"
    }
   ],
   "state": "items"
@@ -26149,11 +26158,11 @@
    {
     "date": "2026-09-10",
     "date_source": "json-ld",
-    "first_seen": "2026-09-11",
+    "first_seen": "2026-09-28",
     "headline": "Spot 5.2 Delivers Embodied AI for the Factory Floor",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://bostondynamics.com/blog/the-missing-piece-of-your-ai-stack/"
+    "url": "https://bostondynamics.com/news/spot-5-2-delivers-embodied-ai-for-the-factory-floor/"
    },
    {
     "date": "2026-09-08",
@@ -26971,20 +26980,20 @@
    {
     "date": "2026-10-01",
     "date_source": "json-ld",
-    "first_seen": "2026-12-15",
-    "headline": "AI aspirations vs. operational reality: Overcoming implementation anxieties",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.brightlysoftware.com/index%2Ephp/blog/launching-a-cmms-in-two-weeks-a-practical-guide-for-manufacturers"
-   },
-   {
-    "date": "2026-10-01",
-    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Launching a CMMS in two weeks: A practical guide for manufacturers",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.brightlysoftware.com/blog/launching-a-cmms-in-two-weeks-a-practical-guide-for-manufacturers"
+   },
+   {
+    "date": "2026-09-30",
+    "date_source": "json-ld",
+    "first_seen": "2026-10-05",
+    "headline": "AI aspirations vs. operational reality: Overcoming implementation anxieties",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.brightlysoftware.com/blog/ai-aspirations-vs-operational-reality-overcoming-implementation-anxieties"
    },
    {
     "date": "2026-09-28",
@@ -27303,6 +27312,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.briskteaching.com/post/boost-whiteboard"
+   },
+   {
+    "date": "2026-09-11",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-12",
+    "headline": "30 Fun First-Day-of-School Activities [2026 Edition]",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.briskteaching.com/fr-fr/post/fun-first-day-of-school-activities-for-the-class"
    }
   ],
   "state": "items"
@@ -46673,6 +46691,15 @@
     "headline": "Theft from Motor Vehicles",
     "kind": "press",
     "kind_rule": null,
+    "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/theft-motor-vehicles-0"
+   },
+   {
+    "date": "2026-12-24",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-24",
+    "headline": "Theft from Motor Vehicles",
+    "kind": "press",
+    "kind_rule": null,
     "url": "https://crimewatch.net/us/pa/york/carroll-twp-pd/8720/post/theft-motor-vehicles"
    },
    {
@@ -50688,11 +50715,11 @@
    {
     "date": "2026-10-13",
     "date_source": "json-ld",
-    "first_seen": "2026-11-19",
+    "first_seen": "2026-10-08",
     "headline": "Financial wellness benefits for your employees",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.dailypay.com/resource-center/blog/employee-financial-wellness-benefits/"
+    "url": "https://www.dailypay.com/resource-center/blog/financial-wellness-benefits-for-your-employees/"
    },
    {
     "date": "2026-09-29",
@@ -53120,12 +53147,12 @@
    },
    {
     "date": "2024-04-23",
-    "date_source": "index-text",
+    "date_source": "near-h1",
     "first_seen": "2026-09-05",
     "headline": "Department of Homeland Security Awards Dedrone Designation Status as Only Counter-Drone Company Currently Acknowledged Under the SAFETY Act",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.dedrone.com/resources/newsroom-archive"
+    "url": "https://www.dedrone.com/press/department-of-homeland-security-awards-dedrone-designation-status-as-only-counter-drone-company-currently-acknowledged-under-the-safety-act"
    },
    {
     "date": "2023-05-08",
@@ -54418,15 +54445,6 @@
     "url": "https://www.demosphere.com/press/sportwrench-becomes-otto-event"
    },
    {
-    "date": "2026-08-20",
-    "date_source": "index-text",
-    "first_seen": "2026-09-05",
-    "headline": "Evergreen Region Selects SportWrench as Event Management Partner",
-    "kind": "contract",
-    "kind_rule": "Selects",
-    "url": "https://www.demosphere.com/press/excelsior-empire-sportwrench-event-management-partner"
-   },
-   {
     "date": "2026-08-18",
     "date_source": "near-h1",
     "first_seen": "2026-09-05",
@@ -54452,6 +54470,15 @@
     "kind": "contract",
     "kind_rule": "Selects",
     "url": "https://www.demosphere.com/press/north-country-sportwrench-event-management-partner"
+   },
+   {
+    "date": "2026-08-11",
+    "date_source": "near-h1",
+    "first_seen": "2026-09-05",
+    "headline": "Columbia Empire Region Selects SportWrench as Event Management Partner",
+    "kind": "contract",
+    "kind_rule": "Selects",
+    "url": "https://www.demosphere.com/press/ceva-sportwrench-event-management-partner"
    },
    {
     "date": "2026-06-11",
@@ -63158,30 +63185,30 @@
    },
    {
     "date": "2025-12-08",
-    "date_source": "card-date",
-    "first_seen": "2026-11-05",
+    "date_source": "near-h1",
+    "first_seen": "2026-09-05",
     "headline": "A Day in The Life: Officers Using Ekin Patrol G2 in the Field",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.ekin.com/press/a-day-in-the-life-ekin-patrol-g2.html"
+    "url": "https://www.ekin.com/press/a-day-in-the-life-officers-using-ekin-patrol-g2-in-the-field"
    },
    {
     "date": "2025-10-23",
-    "date_source": "index-text",
-    "first_seen": "2026-10-19",
+    "date_source": "near-h1",
+    "first_seen": "2026-09-05",
     "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.ekin.com/press/jobs.html"
+    "url": "https://www.ekin.com/press/5-ways-ekin-maestro-simplifies-real-time-policing"
    },
    {
     "date": "2025-09-29",
-    "date_source": "card-date",
-    "first_seen": "2026-11-05",
+    "date_source": "near-h1",
+    "first_seen": "2026-09-05",
     "headline": "Coral Gables Elevates Public Safety with Ekin Spotter Smart Poles",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.ekin.com/press/coral-gables-ekin-spotter-smart-poles.html"
+    "url": "https://www.ekin.com/press/coral-gables-elevates-public-safety-with-ekin-spotter-smart-poles"
    },
    {
     "date": "2025-09-10",
@@ -69835,11 +69862,11 @@
    {
     "date": "2026-12-01",
     "date_source": "og:published",
-    "first_seen": "2026-12-01",
+    "first_seen": "2026-12-02",
     "headline": "A Comprehensive Guide to Planned Gifts for Nonprofits",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.evertrue.com/blog/planned-gifts/"
+    "url": "https://www.evertrue.com/blog/planned-gifts-complete-guide/"
    },
    {
     "date": "2026-11-30",
@@ -72131,13 +72158,13 @@
     "url": "https://www.facilitron.com/resources/news/types-of-maintenance-strategies-comparison-guide"
    },
    {
-    "date": "2026-07-01",
+    "date": "2026-06-30",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Facilitron University 6 to Convene National Leaders on School Facility Stewardship",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.facilitron.com/resources/news/a-turning-point-for-public-school-facilities"
+    "url": "https://www.facilitron.com/resources/news/facilitron-university-6-convene-national-leaders"
    },
    {
     "date": "2026-05-29",
@@ -72664,15 +72691,6 @@
     "url": "https://fido.tech/news/david-archard-takes-key-fido-us-business-development-role/"
    },
    {
-    "date": "2026-09-01",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "David Archard takes key FIDO US business development role",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://fido.tech/news/david-archard-joins-fido-tech-as-us-business-development-consultant/"
-   },
-   {
     "date": "2026-07-21",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
@@ -72943,7 +72961,7 @@
     "headline": "Avert Delays and Boost Court Attendance with SaaS Subpoena Software & Mobile App",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://fieldware.com/blog/data-analysis-increase-efficiency-public-safety-scheduling"
+    "url": "https://fieldware.com/blog/avert-delays-and-boost-court-attendance-with-saas-subpoena-software-mobile-app"
    },
    {
     "date": "2024-04-01",
@@ -74219,12 +74237,12 @@
    },
    {
     "date": "2024-03-20",
-    "date_source": "index-text",
-    "first_seen": "2026-09-09",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-05",
     "headline": "First Student to Boost Student Safety with Deployment of 40 New Electric School Buses in Pontiac, Michigan",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://firststudentinc.com/resources/electric/"
+    "url": "https://firststudentinc.com/resources/newsroom/first-student-to-boost-student-safety-with-deployment-of-40-new-electric-school-buses-in-pontiac-michigan/"
    }
   ],
   "state": "items"
@@ -78525,6 +78543,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.fybr.com/post/modernparkingbestpractices"
+   },
+   {
+    "date": "2025-06-09",
+    "date_source": "dateline",
+    "first_seen": "2026-09-09",
+    "headline": "Fybr CEO Bob Glatz Announces Retirement; Patrick Stephens Named Successor",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.fybr.com/news/gatz-retires-stephens-named-successor"
    },
    {
     "date": "2025-06-09",
@@ -85921,6 +85948,15 @@
     "url": "https://graphaware.com/blog/the-importance-of-connected-data-analytics-in-modern-military-intelligence/"
    },
    {
+    "date": "2026-08-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-05",
+    "headline": "Graph visualisation Understanding graph visualization",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://graphaware.com/blog/understanding-graph-viz/"
+   },
+   {
     "date": "2026-07-27",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
@@ -88080,11 +88116,11 @@
    {
     "date": "2026-10-19",
     "date_source": "json-ld",
-    "first_seen": "2026-10-15",
+    "first_seen": "2026-10-20",
     "headline": "Handtevy Completes SOC 2 Type 2 Examination, Reinforcing Its Commitment to Security and Trust in Emergency Care",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.handtevy.com/news/handtevy-soc-2-compliant/"
+    "url": "https://www.handtevy.com/news/handtevy-completes-soc-2-type-2-examination-reinforcing-its-commitment-to-security-and-trust-in-emergency-care/"
    },
    {
     "date": "2026-10-14",
@@ -90751,6 +90787,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.hhaexchange.com/press-releases/hhaexchange-recognizes-caregivers-with-2026-caregiving-champions-wards"
+   },
+   {
+    "date": "2026-12-03",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-09",
+    "headline": "HHAeXchange Recognizes Home-Based Care Excellence with 2026 Caregiving Champions Awards",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.hhaexchange.com/press-releases/hhaexchange-recognizes-caregivers-with-2026-caregiving-champions-awards"
    },
    {
     "date": "2026-11-13",
@@ -95596,10 +95641,28 @@
     "date": "2026-09-30",
     "date_source": "json-ld",
     "first_seen": "2026-10-28",
+    "headline": "IEP system vs. IEP implementation platform: what is the difference? Your IEP system writes the plan. An implementation platform shows whether it happened. Leadership",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.iepassure.com/resources/iep-system-vs-implementation-platform"
+   },
+   {
+    "date": "2026-09-30",
+    "date_source": "json-ld",
+    "first_seen": "2026-10-28",
     "headline": "Working alongside your IEP system, not replacing it Connect, do not replace. How the daily layer fits with what you already have. Leadership",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.iepassure.com/resources/working-alongside-your-iep-system"
+   },
+   {
+    "date": "2026-09-30",
+    "date_source": "json-ld",
+    "first_seen": "2026-10-28",
+    "headline": "Supporting 504 and Emergent Bilingual students alongside IEPs Accommodations from every plan, tracked together. 504 & EB",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.iepassure.com/resources/supporting-504-and-eb-students"
    }
   ],
   "state": "none_found"
@@ -97827,12 +97890,12 @@
    },
    {
     "date": "2026-11-17",
-    "date_source": "time",
-    "first_seen": "2026-11-19",
-    "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
+    "date_source": "json-ld",
+    "first_seen": "2026-11-17",
+    "headline": "Incode launches Incode Know Your Agent to anchor AI agent trust in verified human identity",
     "kind": "product",
-    "kind_rule": "Launches",
-    "url": "https://incode.com/press/afp-incode-know-your-agent-agentic-fraud/"
+    "kind_rule": "launches",
+    "url": "https://incode.com/newsroom/incode-launches-incode-know-your-agent-to-anchor-ai-agent-trust-in-verified-human-identity/"
    },
    {
     "date": "2026-11-17",
@@ -98193,6 +98256,15 @@
    },
    {
     "date": "2026-12-09",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-09",
+    "headline": "Plastics industry ERP buyer\u2019s guide",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.infor.com/resources/plastics-industry-erp-buyer-s-guide"
+   },
+   {
+    "date": "2026-12-09",
     "date_source": "og:published",
     "first_seen": "2026-12-11",
     "headline": "Revenue management built for today\u2019s hospitality industry",
@@ -98208,15 +98280,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.infor.com/blog/moving-healthcare-interoperability-connection-to-action"
-   },
-   {
-    "date": "2026-12-09",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-15",
-    "headline": "Plastics industry ERP buyer\u2019s guide",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.infor.com/resources/plastics-industry-erp-buyers-guide"
    },
    {
     "date": "2026-12-08",
@@ -99927,15 +99990,6 @@
     "date": "2026-07-16",
     "date_source": "json-ld",
     "first_seen": "2026-09-05",
-    "headline": "Fuel Theft Detection System: The Complete Guide to Intangles\u2019 AI-Powered System for Fleets",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.intangles.ai/blog/gps-fuel-tracking-systems-how-to-prevent-fuel-theft-and-monitor-your-fleet-in-real-time/"
-   },
-   {
-    "date": "2026-07-16",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
     "headline": "How to Choose the Best Fleet Safety Solution: Features and Tips for 2025",
     "kind": "press",
     "kind_rule": null,
@@ -99949,6 +100003,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.intangles.ai/blog/how-to-build-a-fleet-safety-program-8-step-guide-for-2026/"
+   },
+   {
+    "date": "2026-07-16",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-09",
+    "headline": "Fuel Theft Detection System: The Complete Guide to Intangles\u2019 AI-Powered System for Fleets",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.intangles.ai/blog/fuel-theft-detection-system-the-complete-guide-to-intangles-ai-powered-system-for-fleets/"
    },
    {
     "date": "2026-07-16",
@@ -100138,12 +100201,12 @@
    },
    {
     "date": "2026-08-03",
-    "date_source": "time",
-    "first_seen": "2026-09-05",
+    "date_source": "card-date",
+    "first_seen": "2026-12-15",
     "headline": "Integrated Biometrics Introduces Danno Desktop: A Compact, FBI-Certified Fingerprint Scanner for Desktop Applications",
     "kind": "product",
     "kind_rule": "Introduces",
-    "url": "https://integratedbiometrics.com/press-releases/danno-desktop-available-now"
+    "url": "https://integratedbiometrics.com/news/integrated-biometrics-introduces-danno-desktop-a-compact-fbi-certified-fingerprint-scanner-for-desktop-applications/"
    },
    {
     "date": "2026-07-01",
@@ -101151,12 +101214,12 @@
    },
    {
     "date": "2026-05-15",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-21",
     "headline": "Command and Control: How Radio Dispatch Consoles Elevate Your Security Communications",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://intertalksystems.com/blog/category/news/industry-writings/"
+    "url": "https://intertalksystems.com/blog/dispatch-consoles-security-communications/"
    },
    {
     "date": "2026-04-07",
@@ -101400,12 +101463,12 @@
    },
    {
     "date": "2026-10-14",
-    "date_source": "index-text",
-    "first_seen": "2026-10-15",
+    "date_source": "json-ld",
+    "first_seen": "2026-11-24",
     "headline": "Why Scheduling Is the Foundation of Public Safety Workforce Modernization",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://intime.com/category/resources/article/"
+    "url": "https://intime.com/resources/public-safety-scheduling-modernization/"
    },
    {
     "date": "2026-07-15",
@@ -103387,15 +103450,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://itineris.net/from-data-rich-to-insight-driven-us/"
-   },
-   {
-    "date": "2026-06-30",
-    "date_source": "feed",
-    "first_seen": "2026-12-19",
-    "headline": "From data-rich to insight-driven",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://itineris.net/from-data-rich-to-insight-driven/"
    },
    {
     "date": "2026-06-30",
@@ -106829,6 +106883,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.justappraised.com/resources/articles/just-appraised-is-now-alltus/"
+   },
+   {
+    "date": "2026-10-20",
+    "date_source": "index-text",
+    "first_seen": "2026-10-22",
+    "headline": "Imran Khoja Why building Alltus is the most meaningful work of my career",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.justappraised.com/resources/articles/building-alltus/"
    },
    {
     "date": "2025-12-17",
@@ -112268,6 +112331,15 @@
     "date": "2026-06-24",
     "date_source": "card-date",
     "first_seen": "2026-10-21",
+    "headline": "Hidden AI exposure could leave insurers facing growing accumulation risk, warns KYND",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.kynd.io/news/ai_risk_whitepaper/"
+   },
+   {
+    "date": "2026-06-24",
+    "date_source": "card-date",
+    "first_seen": "2026-10-21",
     "headline": "Insurers look beyond exposure assessment with new insight into risk remediation",
     "kind": "press",
     "kind_rule": null,
@@ -112283,6 +112355,15 @@
     "url": "https://www.kynd.io/news/kynd_named_as_one_of_top_100_aifintech100/"
    },
    {
+    "date": "2026-05-27",
+    "date_source": "card-date",
+    "first_seen": "2026-10-21",
+    "headline": "KYND launches industry-first 15 language cyber risk analytics platform for SMB insurance markets worldwide",
+    "kind": "product",
+    "kind_rule": "launches",
+    "url": "https://www.kynd.io/news/kynd_available_in_15_languages/"
+   },
+   {
     "date": "2026-05-12",
     "date_source": "card-date",
     "first_seen": "2026-10-21",
@@ -112290,6 +112371,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.kynd.io/news/global_smb_exposure_revealed_kynd_2026/"
+   },
+   {
+    "date": "2026-04-02",
+    "date_source": "card-date",
+    "first_seen": "2026-10-21",
+    "headline": "AI exposure and cyber underwriting: We want your view",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.kynd.io/news/kynd_ai_survey_cyber_underwriting/"
    }
   ],
   "state": "items"
@@ -128974,15 +129064,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://muni-link.com/blog/transitioning-manual-to-automated-billing/"
-   },
-   {
-    "date": "2026-05-22",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Why Data Integrity Fails in Utility Billing and How Automated Workflows Fix It",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://muni-link.com/blog/why-data-integrity-fails-in-utility-billing-and-how-automated-workflows-fix-it/"
    }
   ],
   "state": "items"
@@ -129756,15 +129837,6 @@
     "url": "https://www.myoneflow.com/blog/case-management-software-benefits-for-better-workforce-outcomes"
    },
    {
-    "date": "2026-06-11",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "preparing for Workforce Pell implementation",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.myoneflow.com/blog/2026-workforce-pell-eligibility-implementation-guide"
-   },
-   {
     "date": "2026-05-15",
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
@@ -129781,15 +129853,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.myoneflow.com/blog/preparing-for-workforce-pell"
-   },
-   {
-    "date": "2025-11-26",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-16",
-    "headline": "Preparing for Workforce Pell implementation",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.myoneflow.com/blog/preparing-for-workforce-pell-strategies-for-successful-implementation"
    },
    {
     "date": "2025-10-22",
@@ -130343,7 +130406,7 @@
     "headline": "How to Use Office Online with Azure Files After Office Online Server End of Life",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.myworkdrive.com/blog/is-myworkdrive-only-for-on-premises"
+    "url": "https://www.myworkdrive.com/blog/office-online-server-end-of-life-azure-files"
    },
    {
     "date": "2026-10-07",
@@ -138067,12 +138130,12 @@
    },
    {
     "date": "2025-01-02",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-12",
+    "date_source": "index-text",
+    "first_seen": "2026-09-05",
     "headline": "How Will AI Trucking Disrupt the Supply Chain?",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.omnitracs.com/blog/ai-trucking/"
+    "url": "https://www.omnitracs.com/blog/how-will-ai-trucking-disrupt-the-supply-chain"
    },
    {
     "date": "2024-12-26",
@@ -142117,7 +142180,7 @@
     "headline": "Announcing Kelsey Behringer as the next CEO of Packback",
     "kind": "leadership",
     "kind_rule": "as the next CEO",
-    "url": "https://packback.co/newsroom/press-releases/"
+    "url": "https://packback.co/newsroom/announcing-kelsey-behringer-as-the-next-ceo-of-packback/"
    },
    {
     "date": "2023-03-15",
@@ -143241,15 +143304,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.panoramaed.com/blog/how-to-build-individual-graduation-plans-free-template"
-   },
-   {
-    "date": "2026-07-06",
-    "date_source": "index-text",
-    "first_seen": "2026-09-05",
-    "headline": "Panorama Solara Named 2026 EdTech AI Platform of the Year by EdTech Breakthrough",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.panoramaed.com/blog/ai-platform-of-the-year-2026-edtech-breakthrough-awards"
    },
    {
     "date": "2026-07-02",
@@ -149926,16 +149980,16 @@
     "headline": "Addressing AI-Enabled Cybersecurity Threats",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.portagecybertech.com/en/news/preparing-for-the-post-quantum-era/"
+    "url": "https://www.portagecybertech.com/en/news/addressing-ai-enabled-cybersecurity-threats/"
    },
    {
     "date": "2026-10-23",
     "date_source": "index-text",
-    "first_seen": "2026-12-19",
+    "first_seen": "2026-10-26",
     "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.portagecybertech.com/en/blog/building-canadas-skilled-trades-workforce-starts-with-strong-digital-foundations/"
+    "url": "https://www.portagecybertech.com/en/blog/if-youre-not-ahead-youre-behind-5-signs-your-government-website-identity-model-is-already-outdated/"
    },
    {
     "date": "2026-09-22",
@@ -154456,19 +154510,19 @@
     "date": "2026-11-15",
     "date_source": "near-h1",
     "first_seen": "2026-11-05",
-    "headline": "Franklin County, Illinois Wins 2026 PulsePoint AED Contest",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.pulsepoint.org/news/event"
-   },
-   {
-    "date": "2026-11-15",
-    "date_source": "near-h1",
-    "first_seen": "2026-11-05",
     "headline": "advisory or news release",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.pulsepoint.org/news/press-release"
+   },
+   {
+    "date": "2026-11-15",
+    "date_source": "index-text",
+    "first_seen": "2026-11-15",
+    "headline": "Franklin County, Illinois Wins 2026 PulsePoint AED Contest",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.pulsepoint.org/news/franklin-county-illinois-wins-2026-pulsepoint-aed-contest"
    },
    {
     "date": "2026-11-03",
@@ -154517,12 +154571,12 @@
    },
    {
     "date": "2026-01-15",
-    "date_source": "near-h1",
-    "first_seen": "2026-11-05",
+    "date_source": "index-text",
+    "first_seen": "2026-10-21",
     "headline": "Alachua County\u2019s bystander CPR rates save lives, study finds",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.pulsepoint.org/news/case-study"
+    "url": "https://www.pulsepoint.org/news/alachua-countys-bystander-cpr-rates-save-lives-study-finds"
    },
    {
     "date": "2025-12-04",
@@ -157789,6 +157843,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.readerzone.com/blog/librarians-to-the-rescue"
+   },
+   {
+    "date": "2022-01-03",
+    "date_source": "card-date",
+    "first_seen": "2026-09-05",
+    "headline": "Librarians to the Rescue (again)!",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.readerzone.com/blog/librarians-to-the-rescue-2"
    },
    {
     "date": "2021-09-14",
@@ -170635,12 +170698,12 @@
    },
    {
     "date": "2026-09-09",
-    "date_source": "index-text",
-    "first_seen": "2026-10-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-09-10",
     "headline": "View 10 OSINT analysis techniques to accelerate investigations",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://shadowdragon.io/resources/osint-analysis/"
+    "url": "https://shadowdragon.io/resources/osint-analysis-techniques/"
    },
    {
     "date": "2026-08-28",
@@ -175881,6 +175944,15 @@
    {
     "date": "2026-12-02",
     "date_source": "json-ld",
+    "first_seen": "2026-11-24",
+    "headline": "Sophos named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.sophos.com/blog/sophos-named-leader-2026-gartner-magic-quadrant-for-integrated-security-operations-center-systems"
+   },
+   {
+    "date": "2026-12-02",
+    "date_source": "json-ld",
     "first_seen": "2026-12-02",
     "headline": "Sophos Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
     "kind": "press",
@@ -177420,7 +177492,7 @@
     "headline": "Video & Webinar Library",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.sportsengine.com/resources/blog/webinar-library"
+    "url": "https://www.sportsengine.com/resources/blog/video-webinar-library/"
    },
    {
     "date": "2023-10-25",
@@ -183522,11 +183594,11 @@
    {
     "date": "2026-12-07",
     "date_source": "json-ld",
-    "first_seen": "2026-12-08",
+    "first_seen": "2026-12-10",
     "headline": "Rethinking public service in the age of agentic AI",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.talkdesk.com/blog/rethinking-pubic-service-agentic-ai/"
+    "url": "https://www.talkdesk.com/blog/rethinking-public-service-agentic-ai/"
    },
    {
     "date": "2026-12-03",
@@ -188857,15 +188929,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://tranquility.ai/insights/elizabeth-holmes-says-we-misunderstood-theranos.-we-investigated-her-claims-with-timepilot"
-   },
-   {
-    "date": "2026-10-26",
-    "date_source": "time",
-    "first_seen": "2026-10-27",
-    "headline": "Elizabeth Holmes Says We Misunderstood Theranos. We Investigated Her Claims with TimePilot.",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://tranquility.ai/insights/elizabeth-holmes-says-we-misunderstood-theranos.-we-investigated-her-claims-with-timepilot."
    },
    {
     "date": "2026-09-04",
@@ -197278,11 +197341,11 @@
    {
     "date": "2026-10-21",
     "date_source": "index-text",
-    "first_seen": "2026-10-25",
+    "first_seen": "2026-10-24",
     "headline": "VertiGIS Accelerates Enterprise GIS Modernization for the City of Houston",
     "kind": "press",
     "kind_rule": null,
-    "url": "https://www.vertigis.com/news/vertigis-studio"
+    "url": "https://www.vertigis.com/news/enterprise-gis-modernization-houston/"
    },
    {
     "date": "2026-09-07",

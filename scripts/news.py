@@ -37,6 +37,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 import urllib.parse as up
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1186,32 +1187,60 @@ def _slug(u: str) -> str:
 
 def _copy_slug(u: str) -> str:
     """The last path segment without the "-2" a site adds to a second copy."""
-    return re.sub(r"-\d{1,2}\Z", "", _slug(u))
+    return re.sub(r"-\d{1,2}\Z", "", _folded(_slug(u)).strip(" .,-_"))
 
 
 _WORD4 = re.compile(r"[^\W\d_]{4,}")
+_WORD3 = re.compile(r"[^\W\d_]{3,}")
+
+
+def _folded(s: str) -> str:
+    """Lower case, percent-escapes undone, accents off: a headline keeps its accents
+    and its address drops them."""
+    s = unicodedata.normalize("NFKD", up.unquote(str(s or "")))
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def _address_words(url: str) -> set:
+    return set(_WORD4.findall(_folded(_slug(url))))
 
 
 def names_its_address(head: str, url: str) -> bool:
     """Whether a headline is this address's own: three words or more of it stand in
-    the address's last segment, and they are most of the one or of the other. A
-    label ("Want to learn more?", a site's own name) is in no story's address."""
-    said, at = set(_WORD4.findall(norm(head))), set(_WORD4.findall(_slug(url).lower()))
+    the address's last segment and are most of the one or of the other, or the
+    segment is the headline ("what-is-a-hybrid-pac"). A label ("Want to learn
+    more?", a site's own name) is in no story's address."""
+    said, at = set(_WORD4.findall(_folded(head))), _address_words(url)
     both = said & at
-    return len(both) >= 3 and (len(both) >= 0.6 * len(at) or len(both) >= 0.8 * len(said))
+    if len(both) >= 3 and (len(both) >= 0.6 * len(at) or len(both) >= 0.8 * len(said)):
+        return True
+    slug, own = _copy_slug(url), re.sub(r"[^a-z0-9]+", "-", _folded(head)).strip("-")
+    return min(len(slug), len(own)) >= 12 and min(slug.count("-"), own.count("-")) >= 3 \
+        and (own.startswith(slug) or slug == own)
+
+
+def _ids(url: str) -> set:
+    """The numbers that are whole parts of a path, years and months aside: a town's
+    number on a site that serves many (crimewatch, 21193 and 8720)."""
+    path = up.urlsplit(str(url or "")).path
+    return {s for s in path.split("/") if s.isdigit() and len(s) >= 3 and not re.fullmatch(r"(?:19|20)\d\d", s)}
+
+
+def _apart(a: dict, b: dict) -> bool:
+    x, y = _ids(a.get("url")), _ids(b.get("url"))
+    return bool(x and y and x != y)
 
 
 def without_chip(it: dict) -> dict | None:
     """The item with the card's date and reading time taken off its headline, or
-    None where what is left is not that story's headline: four words, no chip,
-    and named by the item's own address."""
+    None where what is left is a label ("Requirements", "Year in Review") and not
+    a headline: four words, no chip left, no half of a date."""
     head = str(it.get("headline") or "")
     if not READ_CHIP.search(norm(head)):
         return None
     left = _headline(head)[0]
-    # (a long one is a card's title and its teaser run together: read again instead)
-    if left == head or not MIN_HEAD <= len(left) <= 160 or len(left.split()) < 4 or furniture(left) \
-            or not names_its_address(left, str(it.get("url") or "")):
+    if left == head or len(left) < MIN_HEAD or len(left.split()) < 4 or furniture(left) \
+            or re.search(r"\d[\d/.-]*\Z", left):
         return None
     return {**it, "headline": left}
 
@@ -1219,15 +1248,12 @@ def without_chip(it: dict) -> dict | None:
 def _one_story(group: list) -> bool:
     """Whether items sharing a headline are one story at several addresses:
     every one reachable from the first through a pair dated within a day of
-    each other (a time zone) or standing at the same last path segment (a
-    site's "-2" for a second copy of it aside)."""
+    each other (a time zone) or standing at the same last path segment, and no
+    pair on two towns' pages of one site (_apart)."""
     def near(a: dict, b: dict) -> bool:
+        if _apart(a, b):
+            return False
         if _slug(a.get("url")) and _slug(a.get("url")) == _slug(b.get("url")):
-            return True
-        # ("-2" is a copy only of an address that says the headline: /release-1
-        # and /release-2 under one label are two releases)
-        if _copy_slug(a.get("url")) == _copy_slug(b.get("url")) \
-                and names_its_address(a.get("headline") or "", str(a.get("url") or "")):
             return True
         try:
             return abs((dt.date.fromisoformat(str(a.get("date")))
@@ -1242,6 +1268,40 @@ def _one_story(group: list) -> bool:
                 seen.add(j)
                 todo.append(j)
     return len(seen) == len(group)
+
+
+def _newest_first(items: list) -> list:
+    """The newest, on a tie the shortest address (/news/x before /au/news/x), then
+    the lowest: the same order on every sweep, whatever order they came in."""
+    got = sorted(items, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
+                                       _norm_url(str(x.get("url") or ""))))
+    got.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+    return got
+
+
+def _own_stories(group: list) -> tuple[list, list]:
+    """(those of a shared headline's items that stand because their own address says
+    it, the second copies of those). Two addresses are one story where neither says
+    a word the other lacks beyond the other's own; two that each say something more
+    are two ("...-director-lynne-saint" and "...-director-richard-dammery")."""
+    own = [it for it in group if names_its_address(it.get("headline") or "", str(it.get("url") or ""))]
+    more = {id(it): _address_words(it.get("url")) - set(_WORD4.findall(_folded(it.get("headline") or "")))
+            for it in own}
+    if any(not m for m in more.values()):
+        # (a sibling's address says exactly this headline; one that says something
+        # else too is another story under it: "excelsior-empire-..." under
+        # "Evergreen Region Selects ...")
+        own = [it for it in own if not more[id(it)]]
+    stand: list = []
+    copies: list = []
+    for it in _newest_first(own):
+        # (three letters here: "-lea" and "-ana" are two people)
+        mine = set(_WORD3.findall(_copy_slug(it.get("url"))))
+        twin = next((k for k in stand if not _apart(k, it) and (
+            mine <= set(_WORD3.findall(_copy_slug(k.get("url"))))
+            or set(_WORD3.findall(_copy_slug(k.get("url")))) <= mine)), None)
+        copies.append((it, twin)) if twin else stand.append(it)
+    return stand, copies
 
 
 def shelf_door(items: list) -> tuple[list, list]:
@@ -1284,36 +1344,37 @@ def shelf_door(items: list) -> tuple[list, list]:
     groups: dict[str, list] = {}
     for it in kept:
         groups.setdefault(norm(it.get("headline") or ""), []).append(it)
+    #
+    # WHAT AN ADDRESS SAYS COMES BEFORE BOTH (2026-12-24, two blind looks at the
+    # 681 items the rules above took out of the store). Real stories left with no
+    # copy: both of DroneShield's "Appoints Non-Executive Director", one police
+    # department's "Theft from Motor Vehicles" for another's of the same day; and
+    # 30 stories stood at a category page's address or another story's while the
+    # copy at their own left. So where an address says the headline, that item
+    # stands and the rest are judged against it; only where none does are dates
+    # and slugs all there is to go by.
+    #
+    # An item that leaves at an address of its own is refused as a label (5: it is
+    # read again from its article); only a true second copy is refused as one (8).
     gone: set = set()
     for group in groups.values():
         if len(group) < 2:
             continue
-        if not _one_story(group):
-            # EXCEPT THE STORIES WHOSE OWN ADDRESS SAYS THE SAME WORDS: "DroneShield
-            # Appoints Non-Executive Director" is both of two appointments' headline,
-            # at .../non-executive-director-lynne-saint and at the other's name, and
-            # both were due to leave (2026-12-24). One is kept per address, its
-            # "-2" copies aside.
-            own: dict[str, dict] = {}
-            for it in sorted(group, key=lambda x: (str(x.get("date") or ""), str(x.get("url") or ""))):
-                if names_its_address(it.get("headline") or "", str(it.get("url") or "")):
-                    own[_copy_slug(it.get("url"))] = it          # (the newest copy)
-            stays = {id(it) for it in own.values()}
-            group = [it for it in group if id(it) not in stays]
-            if not group:
-                continue
-            head = str(group[0].get("headline") or "")[:40]
-            why = (f"5. headline {head!r} stands on {len(group)} items of different dates: "
-                   f"a label, not any one story's headline")
-            refused += [{**it, "why": why} for it in group]
-            gone |= {id(it) for it in group}
-            continue
-        ranked = sorted(group, key=lambda x: (len(_norm_url(str(x.get("url") or ""))),
-                                              _norm_url(str(x.get("url") or ""))))
-        ranked.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
-        refused += [{**it, "why": f"8. the same headline already stands for this company "
-                                  f"({ranked[0].get('url')})"} for it in ranked[1:]]
-        gone |= {id(it) for it in ranked[1:]}
+        head = str(group[0].get("headline") or "")[:40]
+        label = f"5. headline {head!r} stands on {len(group)} items"
+        stand, copies = _own_stories(group)
+        if not stand and _one_story(group):
+            stand = _newest_first(group)[:1]
+            copies = [(it, stand[0]) for it in group
+                      if it is not stand[0] and _copy_slug(it.get("url")) == _copy_slug(stand[0].get("url"))]
+        out = {id(it): (it, f"8. the same headline already stands for this company ({k.get('url')})")
+               for it, k in copies}
+        for it in group:
+            if id(it) not in out and not any(it is k for k in stand):
+                out[id(it)] = (it, f"{label}, and this address says something else: another story's headline"
+                               if stand else f"{label} of different dates: a label, not any one story's headline")
+        refused += [{**it, "why": why} for it, why in out.values()]
+        gone |= set(out)
     return [it for it in kept if id(it) not in gone], refused
 
 

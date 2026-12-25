@@ -401,9 +401,19 @@ def _own_site(row: dict) -> str:
     # A BLOCK MAY HOLD ONLY THE AD'S OPENING (Firescape, 2026-12-24: 442
     # characters in the block, the duties and the requirements on the page under
     # it). The page's own text is taken where it is much longer AND holds the
-    # block's opening words, so it is the same ad and more of it.
+    # block's opening words, so it is the same ad and more of it. A BLOCK THAT
+    # STATES DUTIES AND REQUIREMENTS IS THE AD, whatever else stands under the
+    # title (blind review, 2026-12-24: another opening the board does not carry,
+    # an equal-opportunity form and a customer story were filed with it); and the
+    # titles of the page's other blocks are other openings.
+    if {"duties", "needs"} <= page_ad.signs(str(block)):
+        return block
+    more = [ats.plain(str(n.get("title") or "")) for n in ats.jobposting_nodes(page)]
+    others = [*(row.get("others") or ()), *(t for t in more if t and not page_ad.same_title(row.get("title") or "", t))]
     try:
-        whole = _own_text(page, row)
+        whole = _own_text(page, dict(row, others=others))
+    except Gone:
+        raise                             # the page says the posting has closed
     except Exception:                     # noqa: BLE001 - the block was read and stands
         return block
     opening = _squashed(block)[:120]
@@ -760,7 +770,8 @@ def rate_limited(exc) -> bool:
 # here to view the full job description" (2 of 236 read by eye, 2026-12-24). A long
 # ad that also offers a PDF of itself is an ad.
 _ELSEWHERE = re.compile(r"\b(?:click here|follow (?:this|the) link|for (?:a|the|our))\b[^.\n]{0,40}"
-                        r"\b(?:full|complete|detailed) (?:job |position |role )?description\b", re.I)
+                        r"\b(?:full|complete|detailed) (?:job |position |role )description\b"
+                        r"(?! of (?!(?:the|this) (?:job|position|role)))", re.I)
 ELSEWHERE_MAX = 4000
 
 
