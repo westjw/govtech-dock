@@ -2178,8 +2178,12 @@ def _request(url: str):
 
 PEEK = 4096      # enough of a body to know a bot-check page from a real one
 # 202 is SiteGround's challenge; the rest are the usual refusals. A refusal
-# is an answer: nothing asks that site again this run, in either mode.
-REFUSALS = (202, 403, 429, 503)
+# is an answer: nothing asks that site again this run, in either mode. 401
+# too, and any answer with a cf-mitigated header whatever its status (a
+# Cloudflare challenge: render_fetch.refused_answer), since 2026-12-25 and
+# the owner's "comply with cloudflare" - a 401 was filed as an error, which
+# a browser might then be sent to.
+REFUSALS = (202, 401, 403, 429, 503)
 
 
 def _hang_up(resp) -> None:
@@ -2298,7 +2302,10 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
         out["final"] = asked[-1] if asked else url
         code = getattr(resp, "status_code", 200)
         ctype = (getattr(resp, "headers", None) or {}).get("content-type", "") or ""
-        if code in REFUSALS:
+        mitigated = str((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+        if mitigated:
+            out.update(status="blocked", note=f"a Cloudflare challenge (cf-mitigated: {mitigated[:40]})")
+        elif code in REFUSALS:
             out.update(status="blocked", note=f"HTTP {code}")
         elif code != 200:
             out.update(note=f"HTTP {code}")
@@ -2564,7 +2571,12 @@ class _Session:
           - anybody else's frame is asked of its own robots.txt at its
             first address. Where it redirects after that the router cannot
             see (the limit render_fetch documents), so where each frame
-            ENDED is asked again before anything is kept of it (`_Watch`).
+            ENDED is asked again before anything is kept of it (`_Watch`);
+          - EVERYTHING ELSE the page asks for (a script, a stylesheet, an XHR
+            or fetch) is asked of robots.txt before it goes, and a refused
+            one is aborted (2026-12-25, the owner's "comply with cloudflare":
+            only documents were asked). Pictures, video and fonts are not
+            loaded at all (_SKIP_RESOURCES).
 
         Nothing is submitted: a navigation that is not a GET is refused.
         """
@@ -2578,7 +2590,13 @@ class _Session:
             await route.abort("blockedbyclient")
             return
         if req.resource_type != "document":
-            await route.continue_()
+            # A SCRIPT, A STYLESHEET, AN XHR OR fetch ASKS robots.txt TOO
+            # (2026-12-25, the owner's "comply with cloudflare"): they went
+            # out unasked, a page's calls to a board's JSON API among them
+            if await _allowed(req.url):
+                await route.continue_()
+            else:
+                await route.abort("blockedbyclient")
             return
         url, top = req.url, frame == page.main_frame
         if req.method != "GET":
@@ -2849,6 +2867,13 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
                     "note": "the browser ended on a page robots.txt closes"}
         resp = watch.answer(final)
         code = resp.status if resp is not None else None
+        try:
+            mitigated = str((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
+        except Exception:                    # noqa: BLE001 - an answer with no headers to read
+            mitigated = ""
+        if mitigated:
+            return {**pr, "status": "blocked", "final": final, "html": "",
+                    "note": f"a Cloudflare challenge (cf-mitigated: {mitigated[:40]}), answered to the browser"}
         if code in REFUSALS:
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": f"HTTP {code}, answered to the browser"}

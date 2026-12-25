@@ -118866,6 +118866,472 @@ def check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word() ->
     return errors
 
 
+class _RefusalRoute:
+    """A Playwright route, sync or async, that logs what was done with it."""
+
+    def __init__(self, url, kind, log, frame=None, method="GET"):
+        self.request = types.SimpleNamespace(url=url, resource_type=kind, frame=frame, method=method)
+        self.log = log
+
+    def abort(self, why=None):
+        self.log.append(("abort", self.request.url))
+        return _RefusalDone()
+
+    def continue_(self):
+        self.log.append(("continue", self.request.url))
+        return _RefusalDone()
+
+
+class _RefusalDone:
+    """What a route's abort/continue_ return: awaitable for the async readers,
+    ignored by the sync one."""
+
+    def __await__(self):
+        return iter(())
+
+
+def _refusal_answer(url, kind, status, headers=None):
+    return types.SimpleNamespace(url=url, status=status, headers=dict(headers or {}),
+                                 request=types.SimpleNamespace(resource_type=kind))
+
+
+class _RefusalPage:
+    """The part of a Playwright page (sync, or async with `aio`) the browser
+    readers use, over `spec`: "events" are played in order when the page is
+    opened - ("ask", url, resource type) goes through the page's route,
+    ("answer", url, resource type, status, headers) to its response listener -
+    and goto answers spec["status"] with spec["headers"]. Every read off the
+    page is logged ("read", what), so a refusal that was read is seen."""
+
+    def __init__(self, spec, log, aio=False):
+        self.spec, self.log, self.aio, self.rule, self.heard = spec, log, aio, None, None
+        self.frames = [self]
+        self.main_frame = self
+        self.mouse = types.SimpleNamespace(move=self._nothing, wheel=self._nothing)
+
+    def _nothing(self, *a, **k):
+        return _RefusalDone() if self.aio else None
+
+    @property
+    def url(self):
+        return self.spec["landed"]
+
+    def _give(self, value):
+        if not self.aio:
+            return value
+
+        async def now():
+            return value
+        return now()
+
+    def route(self, pattern, rule):
+        self.rule = rule
+        return self._give(None)
+
+    def on(self, event, heard):
+        if event == "response":
+            self.heard = heard
+
+    def _play(self):
+        for ev in self.spec.get("events", ()):
+            if ev[0] == "ask":
+                yield self.rule(_RefusalRoute(ev[1], ev[2], self.log))
+            elif self.heard is not None:
+                self.heard(_refusal_answer(*ev[1:]))
+
+    def goto(self, url, **kw):
+        self.log.append(("goto", url))
+        reply = types.SimpleNamespace(status=self.spec.get("status", 200),
+                                      headers=dict(self.spec.get("headers") or {}))
+        if not self.aio:
+            for _ in self._play():
+                pass
+            return reply
+
+        async def now():
+            for step in self._play():
+                if step is not None:
+                    await step
+            return reply
+        return now()
+
+    def title(self):
+        return self._give(self.spec.get("title", "Careers"))
+
+    def wait_for_load_state(self, *a, **k):
+        return self._give(None)
+
+    def wait_for_timeout(self, *a, **k):
+        return self._give(None)
+
+    def eval_on_selector_all(self, selector, script):
+        self.log.append(("read", selector))
+        return self._give(list(self.spec.get("links") or []) if selector == "a[href]" else [])
+
+    def evaluate(self, script, arg=None):
+        if "querySelectorAll('a, li, tr" in script:
+            return self._give(1)                  # render_floor's size of the page
+        if "scrollTo" in script and "scrollHeight" in script and "localName" not in script:
+            return self._give(None)
+        self.log.append(("read", "evaluate"))
+        return self._give({} if "localName" in script else self.spec.get("text", "Careers\n"))
+
+    def query_selector_all(self, selector):
+        return self._give([])
+
+    def content(self):
+        self.log.append(("read", "content"))
+        return self._give("<html><body>" + self.spec.get("text", "") + "</body></html>")
+
+    def inner_text(self, selector):
+        self.log.append(("read", "inner_text"))
+        return self._give(self.spec.get("text", ""))
+
+    def close(self):
+        return self._give(None)
+
+
+@contextlib.contextmanager
+def _refusal_browser(spec, log, aio=False):
+    """`playwright.sync_api.sync_playwright` (or the async one, `aio`) gets a
+    browser whose every page is a _RefusalPage over `spec`, and ats.resolve
+    is told the address is its own (the walk asks the network)."""
+    names = ("playwright", "playwright.async_api" if aio else "playwright.sync_api")
+    keep = {k: sys.modules.get(k) for k in names}
+    resolve = ats.resolve
+
+    class Ctx:
+        def new_page(self):
+            page = _RefusalPage(spec, log, aio)
+            return page._give(page)
+
+        def close(self):
+            return _RefusalDone() if aio else None
+
+    class Browser:
+        def new_context(self, **kw):
+            ctx = Ctx()
+            return _RefusalPage(spec, log, aio)._give(ctx)
+
+        def close(self):
+            return _RefusalDone() if aio else None
+
+    class Playwright:
+        def __init__(self, *a):
+            self.chromium = types.SimpleNamespace(launch=self.launch)
+
+        def launch(self, **kw):
+            return _RefusalPage(spec, log, aio)._give(Browser())
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    pkg, api = types.ModuleType("playwright"), types.ModuleType(names[1])
+    if aio:
+        api.async_playwright, pkg.async_api = Playwright, api
+    else:
+        api.sync_playwright, pkg.sync_api = Playwright, api
+    sys.modules.update({names[0]: pkg, names[1]: api})
+    ats.resolve = lambda u, may=None: u
+    try:
+        yield
+    finally:
+        ats.resolve = resolve
+        for name, was in keep.items():
+            if was is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = was
+
+
+def check_a_refused_page_is_never_drawn_and_every_browser_request_asks_robots() -> int:
+    """A SITE THAT SAYS NO IS LEFT ALONE, AND A BROWSER ASKS robots.txt OF
+    EVERYTHING (2026-12-25, the owner's "comply with cloudflare", answering
+    Cloudflare's verified-bot review: obey robots.txt for every request, JSON
+    and API endpoints included, and never retry a refused target by another
+    door).
+
+    Until today: build_board's render pre-pass, refresh's render fallback and
+    the page reader handed a board whose plain read answered 403 (a bot wall,
+    a Cloudflare challenge) or a lasting 429 to headless Chromium; the browser
+    never looked at the status it was given; and every browser reader asked
+    robots.txt of a 'document' only, so a page's scripts called JSON
+    endpoints robots.txt closes. Each of these FAILS here if it comes back:
+
+      1. render_fetch.refusal tells the site saying no (robots.txt, HTTP 401,
+         403, 429, a challenge) from a page that drew nothing or a network
+         failure;
+      2. build_board.read_board never marks a refused html board for the
+         browser, and the render pre-pass and the page reader take only what
+         it marks; refresh never renders a refused board; the page reader
+         never draws a page whose plain read was refused, and its trial
+         neither;
+      3. a drawn page (render_fetch) that answered 401/403/429, carried a
+         cf-mitigated header or drew a challenge page raises Refused, and
+         nothing is read off it;
+      4. every request a drawn page makes - a script, an XHR, a fetch, a
+         stylesheet, a frame - is asked of robots.txt and a disallowed one is
+         never sent, in render_fetch, render_floor, discover_js and
+         find_site_boards; and a host that answered the page with a refusal
+         is asked nothing more from it.
+    """
+    import asyncio
+    import render_fetch
+    errors = 0
+    closed, open_ = "https://api.closed.robots-fixture", "https://cdn.open.robots-fixture"
+    frames = "https://frames.open.robots-fixture"
+    hosts = (closed, open_, frames)
+    asked: list = []
+
+    def rules(base, fetch=None):
+        asked.append(base)
+        body = "User-agent: *\nDisallow: /\n" if "closed" in base else "User-agent: *\nAllow: /\n"
+        return _ROBOTS_RULES(base, lambda url: (200, body))
+    kept_rules = robots._rules
+    robots._rules = rules
+    for h in hosts:
+        robots._CACHE.pop(h, None)
+    try:
+        # ---- 1. what a refusal is ---------------------------------------------
+        for exc, want in ((ats.AtsError("HTTP 403 for https://x.example/careers"), True),
+                          (ats.AtsError("HTTP 401 for https://x.example/careers"), True),
+                          (ats.RateLimited("https://x.example/careers", 30), True),
+                          (ats.AtsError("https://x.example answered with a Cloudflare challenge "
+                                        "(cf-mitigated: challenge)"), True),
+                          (ats.RobotsRefused("robots.txt asks crawlers not to read x.example"), True),
+                          (render_fetch.Refused("x.example answered the browser with HTTP 403"), True),
+                          (ats.AtsError("no enumerable job links on the page"), False),
+                          (ats.AtsError("page too small - likely JS-rendered"), False),
+                          (ats.AtsError("network error: connection reset"), False),
+                          (ats.AtsError("HTTP 404 for https://x.example/careers"), False),
+                          (ats.AtsError("HTTP 503 for https://x.example/careers"), False)):
+            if bool(render_fetch.refusal(exc)) != want:
+                errors += fail(f"render_fetch.refusal reads {exc!r} as "
+                               f"{'a refusal' if not want else 'no refusal'}: a 401/403/429, a "
+                               f"challenge or robots.txt is the site saying no, and only that is")
+
+        # ---- 2. no caller draws a refused board -------------------------------
+        import ast
+        src = (ROOT / "scripts" / "build_board.py").read_text()
+        node = next((n for n in ast.walk(ast.parse(src))
+                     if isinstance(n, ast.FunctionDef) and n.name == "read_board"), None)
+        if node is None:
+            errors += fail("build_board.py has no read_board to ask what it would draw")
+        else:
+            space = {"ats": ats, "time": type("NoWait", (), {"sleep": staticmethod(lambda s: None)})}
+            exec(compile(ast.Module(body=[node], type_ignores=[]), "build_board.py", "exec"), space)
+            keep_titles = ats.fetch_html_titles
+            comp = {"id": "selftest-refused", "ats": {"type": "html",
+                                                      "ref": "https://refused.example/careers"}}
+            try:
+                for exc, draw in ((ats.AtsError("HTTP 403 for https://refused.example/careers"), False),
+                                  (ats.RateLimited("https://refused.example/careers", None), False),
+                                  (ats.AtsError("https://refused.example answered with a Cloudflare "
+                                                "challenge (cf-mitigated: challenge)"), False),
+                                  (ats.RobotsRefused("robots.txt asks crawlers not to read "
+                                                     "refused.example"), False),
+                                  (ats.AtsError("no enumerable job links on the page"), True)):
+                    ats.fetch_html_titles = lambda url, exc=exc: (_ for _ in ()).throw(exc)
+                    got = space["read_board"](comp)
+                    if got[2] is None or bool(got[4]) != draw:
+                        errors += fail(f"read_board marks a board whose plain read raised {exc!r} as "
+                                       f"{'drawable' if got[4] else 'not drawable'} (err {got[2]!r}): a "
+                                       f"refused board is never handed to the browser")
+            finally:
+                ats.fetch_html_titles = keep_titles
+        body = "\n".join(ln.split("#")[0] for ln in src.split("\n"))
+        if "if err and may_render and c[\"id\"] not in owns" not in body \
+                or "and not (err and not may_render)" not in body:
+            errors += fail("build_board's render pre-pass or page reader takes boards read_board "
+                           "did not mark as drawable: a refused board would be drawn")
+        import refresh
+        keep = (refresh.ats.fetch, refresh._try_render)
+        drew = []
+        try:
+            refresh._try_render = lambda kind, ref, cid="": drew.append(ref)
+            for exc, draw in ((ats.AtsError("HTTP 403 for https://refused.example/careers"), False),
+                              (ats.RateLimited("https://refused.example/careers", None), False),
+                              (ats.AtsError("page too small - likely JS-rendered"), True)):
+                drew.clear()
+                refresh.ats.fetch = lambda entry, exc=exc: (_ for _ in ()).throw(exc)
+                res = refresh.check_company({"id": "selftest-refused", "ats": {
+                    "type": "html", "ref": "https://refused.example/careers"}})
+                if bool(drew) != draw or res.get("status") != "Unknown":
+                    errors += fail(f"refresh, a plain read that raised {exc!r}: "
+                                   f"{'rendered' if drew else 'not rendered'}, {res.get('status')} - "
+                                   f"a refused board stays Unknown and is never rendered")
+        finally:
+            refresh.ats.fetch, refresh._try_render = keep
+        import page_reader as pr
+        co = {"id": "selftest-pr-refused", "website": "https://acmegov.example.invalid",
+              "ats": {"type": "html", "ref": _PR_HOME}}
+        drawn = _pr_view(_PR_LISTING, _PR_LISTING_LINKS, drawn=True)
+        entry = {"url": _PR_HOME, "via": "drawn", "hash": "0" * 64, "kind": "rejected", "roles": [],
+                 "dropped": 0, "why": "selftest", "asked": "2026-11-20", "checked": "2026-11-20",
+                 "tried": "2026-11-20"}
+        for exc in (pr.ats.AtsError(f"HTTP 403 for {_PR_HOME}"),
+                    pr.ats.RateLimited(_PR_HOME, None),
+                    pr.ats.AtsError(f"{_PR_HOME} answered with a Cloudflare challenge")):
+            with _pr_world({_PR_HOME: {"plain": exc, "drawn": drawn}},
+                           lambda user: _PR_LISTING_ANSWER) as w:
+                rd = pr.Reader({co["id"]: dict(entry)}, today="2026-12-16", budget=pr.Budget(),
+                               homes={co["id"]: co["website"]})
+                rd.read(co["id"], _PR_HOME)
+                opened = [h for h, _ in w.fetched]
+                trial = pr._trial_page(_PR_HOME, co["website"], pr.Budget(), pr.MODEL, "", co, {})
+                opened_trial = [h for h, _ in w.fetched][len(opened):]
+            if opened != ["plain"] or w.asks or pr.REFUSED_NOT_DRAWN not in rd.stats:
+                errors += fail(f"the page reader, a plain page that raised {exc!r}: opened {opened}, "
+                               f"{len(w.asks)} call(s), counted {rd.stats} - a page that refused the "
+                               f"plain request is never drawn")
+            if opened_trial != ["plain"] or trial[-1] != pr.REFUSED_NOT_DRAWN:
+                errors += fail(f"the page reader's trial, a plain page that raised {exc!r}: opened "
+                               f"{opened_trial}, said {trial[-1]!r} - it is never drawn either")
+
+        # ---- 3 and 4. render_fetch: the browser's answer, and every request ----
+        jobs = [["/jobs/1", "Account Executive"], ["/jobs/2", "Solutions Engineer"]]
+        base = "https://acmegov.example.invalid/careers"
+        events = [("ask", f"{closed}/v1/jobs", "xhr"), ("ask", f"{closed}/app.js", "script"),
+                  ("ask", f"{closed}/data", "fetch"), ("ask", f"{closed}/frame", "document"),
+                  ("ask", f"{open_}/app.js", "script"), ("ask", f"{open_}/site.css", "stylesheet"),
+                  ("answer", f"{frames}/widget", "document", 403, {}),
+                  ("ask", f"{frames}/widget.js", "script")]
+        log: list = []
+        with _refusal_browser({"landed": base, "status": 200, "links": jobs, "events": events}, log):
+            try:
+                got = render_fetch.fetch_rendered(base)
+            except Exception as exc:              # noqa: BLE001
+                got = exc
+        went = [u for k, u in log if k == "continue"]
+        stopped = [u for k, u in log if k == "abort"]
+        if not isinstance(got, list) or len(got) != 2:
+            errors += fail(f"a drawn page whose answer was 200 was not read: {got!r}")
+        if any(u.startswith(closed) for u in went) or sorted(stopped) != sorted(
+                [f"{closed}/v1/jobs", f"{closed}/app.js", f"{closed}/data", f"{closed}/frame",
+                 f"{frames}/widget.js"]) or sorted(went) != sorted([f"{open_}/app.js", f"{open_}/site.css"]):
+            errors += fail(f"render_fetch's browser let through {went} and aborted {stopped}: every "
+                           f"request robots.txt closes (an XHR, a fetch, a script, a frame) is aborted, "
+                           f"and a host that answered the page with a refusal is asked nothing more")
+        if frames in asked:
+            errors += fail("render_fetch asked robots.txt of a host that had refused the page: a refused "
+                           "host is left alone, its robots.txt included")
+        for label, spec in (("HTTP 403", {"status": 403}), ("HTTP 401", {"status": 401}),
+                            ("HTTP 429", {"status": 429}),
+                            ("a cf-mitigated header", {"status": 200, "headers": {"cf-mitigated": "challenge"}}),
+                            ("a challenge page", {"status": 200, "title": "Just a moment..."})):
+            for name, read in (("fetch_rendered", render_fetch.fetch_rendered),
+                               ("fetch_page", render_fetch.fetch_page)):
+                log = []
+                with _refusal_browser({"landed": base, "links": jobs, "text": "Careers\nAccount "
+                                       "Executive\n", **spec}, log):
+                    try:
+                        read(base)
+                        errors += fail(f"render_fetch.{name} read a page that answered the browser "
+                                       f"with {label}")
+                    except render_fetch.Refused:
+                        pass
+                    except Exception as exc:      # noqa: BLE001
+                        errors += fail(f"render_fetch.{name}, a page that answered with {label}, raised "
+                                       f"{exc!r}, not Refused: a refusal is said as one")
+                if any(k == "read" for k, _ in log):
+                    errors += fail(f"render_fetch.{name} read {[w for k, w in log if k == 'read']} off a "
+                                   f"page that answered the browser with {label}")
+
+        # ---- 4. the async readers: render_floor, discover_js -------------------
+        import render_floor as rfl
+        for h in hosts:
+            robots._CACHE.pop(h, None)
+        asked.clear()
+        floor = "https://floor.example.invalid/exhibitors"
+        log = []
+        with _refusal_browser({"landed": floor, "status": 200, "text": "Acme Gov",
+                               "events": events}, log, aio=True):
+            html, why = asyncio.run(rfl.render(floor))
+        went = [u for k, u in log if k == "continue"]
+        if why is not None or any(u.startswith((closed, frames)) for u in went) \
+                or sorted(went) != sorted([f"{open_}/app.js", f"{open_}/site.css"]):
+            errors += fail(f"render_floor's browser let through {went} ({why!r}): every request "
+                           f"robots.txt closes is aborted, its floor app's API calls included")
+        for spec in ({"status": 403}, {"status": 200, "headers": {"cf-mitigated": "challenge"}},
+                     {"status": 200, "title": "Just a moment..."}):
+            log = []
+            with _refusal_browser({"landed": floor, "text": "Acme Gov", **spec}, log, aio=True):
+                html, why = asyncio.run(rfl.render(floor))
+            if html or not why or any(k == "read" for k, _ in log):
+                errors += fail(f"render_floor read a floor that refused the browser ({spec}): "
+                               f"{why!r}, {len(html)} characters")
+        sys.modules.pop("discover_js", None)
+        log = []
+        with _refusal_browser({"landed": base, "status": 200, "text": "Careers",
+                               "events": events}, log, aio=True):
+            import discover_js as dj
+            from playwright.async_api import async_playwright as ap
+
+            async def drive(spec_log):
+                seen = []
+                async with ap() as p:
+                    browser = await p.chromium.launch()
+                    ctx = await browser.new_context()
+                    got = await dj.load(ctx, base, seen)
+                return got, seen
+            (dom, text, links, err), seen = asyncio.run(drive(log))
+        sys.modules.pop("discover_js", None)
+        went = [u for k, u in log if k == "continue"]
+        if err is not None or any(u.startswith((closed, frames)) for u in went + seen) \
+                or sorted(went) != sorted([f"{open_}/app.js", f"{open_}/site.css"]):
+            errors += fail(f"discover_js's browser let through {went}, wrote down {seen} ({err!r}): "
+                           f"every request robots.txt closes is aborted and never read")
+        for spec in ({"status": 403}, {"status": 200, "title": "Just a moment..."}):
+            log = []
+            with _refusal_browser({"landed": base, "text": "Careers", **spec}, log, aio=True):
+                import discover_js as dj
+                from playwright.async_api import async_playwright as ap
+
+                async def drive2():
+                    async with ap() as p:
+                        browser = await p.chromium.launch()
+                        return await dj.load(await browser.new_context(), base, [])
+                dom, text, links, err = asyncio.run(drive2())
+            sys.modules.pop("discover_js", None)
+            if dom or text or links or not err or any(k == "read" for k, _ in log):
+                errors += fail(f"discover_js read a page that refused the browser ({spec}): {err!r}")
+
+        # ---- 4. find_site_boards: the context's one rule ----------------------
+        import find_site_boards as fsb
+        for h in hosts:
+            robots._CACHE.pop(h, None)
+        sess = fsb._Session()
+        page = types.SimpleNamespace(main_frame=object(), url="https://www.acmegov.example/careers")
+        sess.begin(page, "https://www.acmegov.example", None)
+        frame = types.SimpleNamespace(page=page)
+        log = []
+
+        async def walk():
+            for u, kind in ((f"{closed}/v1/jobs", "xhr"), (f"{closed}/app.js", "script"),
+                            (f"{closed}/data", "fetch"), (f"{open_}/app.js", "script"),
+                            (f"{open_}/site.css", "stylesheet"), (f"{open_}/logo.png", "image")):
+                await sess.rule(_RefusalRoute(u, kind, log, frame=frame))
+        asyncio.run(walk())
+        if sorted(u for k, u in log if k == "continue") != sorted([f"{open_}/app.js", f"{open_}/site.css"]):
+            errors += fail(f"find_site_boards' browser let through "
+                           f"{[u for k, u in log if k == 'continue']}: every request robots.txt "
+                           f"closes is aborted, and pictures are not loaded at all")
+    finally:
+        robots._rules = kept_rules
+        for h in hosts:
+            robots._CACHE.pop(h, None)
+    return errors
+
+
 def check_no_browser_is_launched_with_a_secret() -> int:
     """No browser this repository launches has a secret in its environment.
 
@@ -140139,6 +140605,7 @@ def main() -> int:
     errors += check_every_coverage_reader_knows_page_read()
     errors += check_page_read_trial_is_inert_and_holds_no_text()
     errors += check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word()
+    errors += check_a_refused_page_is_never_drawn_and_every_browser_request_asks_robots()
     errors += check_no_browser_is_launched_with_a_secret()
     errors += check_page_reader_reads_only_the_companys_own_page()
     errors += check_page_reader_gives_every_page_its_turn()

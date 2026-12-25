@@ -4069,6 +4069,26 @@ def main() -> int:
                 return said[:300]
             return said[:room]
 
+        # WHETHER THE BROWSER MAY DRAW IT: an html board whose plain read
+        # FAILED, and never one whose plain read was REFUSED (2026-12-25, the
+        # owner's "comply with cloudflare"). Every non-transient html error
+        # used to go to the render pre-pass and the page reader's browser, a
+        # 403 bot wall, a Cloudflare challenge and a 429 among them, so a site
+        # that said no to the crawler was asked again by Chromium - the
+        # "another door" Cloudflare's review asks us to close. A refusal
+        # (render_fetch.refusal: robots.txt, HTTP 401/403/429, a challenge)
+        # is the night's answer: the board is unread, never drawn. A page that
+        # answered 200 and drew nothing without its scripts still is. (Imported
+        # here, not above: a check runs this function on its own.)
+        def drawable(exc):
+            if kind != "html":
+                return False
+            try:
+                import render_fetch as _rf
+            except ImportError:
+                return False
+            return not _rf.refusal(exc)
+
         # ONE RETRY, AND ONLY FOR A TRANSPORT FAILURE. On 2026-08-26 this run
         # marked 64 boards unreadable against 18 the day before. 47 of the 64
         # were "network error" - a socket, not an answer - and Civica (89
@@ -4092,12 +4112,12 @@ def main() -> int:
             transient = ("network error" in str(exc) or "timed out" in str(exc).lower()
                          or isinstance(exc, ats.RateLimited))
             if not transient:
-                return c, [], kept(exc, 60), True, kind == "html"
+                return c, [], kept(exc, 60), True, drawable(exc)
             time.sleep(1.5)
             try:
                 return c, once(), None, True, False
             except Exception as exc2:
-                return c, [], f"twice: {kept(exc2, 52)}", True, kind == "html"
+                return c, [], f"twice: {kept(exc2, 52)}", True, drawable(exc2)
 
     # Everything an org record reads that is not the company: shared-board
     # attribution (board_owners - a shared board is one board), claims, news,
@@ -4158,6 +4178,8 @@ def main() -> int:
     if not a.no_render and render_fetch is not None and render_fetch.available():
         attempts = _load_render_attempts()
         today = dt.date.today().isoformat()
+        # (may_render: an html board whose plain read failed and was not
+        # refused - read_board's drawable; a refused board is never drawn)
         wanted = [c for c, jobs, err, enumerable, may_render in fetched
                   if err and may_render and c["id"] not in owns]
         # Recent yielders first, then least recently attempted (render_order).
@@ -4208,10 +4230,15 @@ def main() -> int:
     if a.page_reader and not a.dry_run:
         import page_reader
         if page_reader.enabled(a.page_reader):
+            # (never a board whose plain read tonight was REFUSED - an error
+            # that read_board says may not be drawn: the reader would ask the
+            # page again, plain and then in a browser. 2026-12-25, the
+            # owner's "comply with cloudflare")
             unread = [c for c, jobs, err, enumerable, may_render in fetched
                       if (c.get("ats") or {}).get("type") == "html"
                       and isinstance((c.get("ats") or {}).get("ref"), str)
                       and c["id"] not in owns
+                      and not (err and not may_render)
                       and not jobs and not rendered_rows.get(c["id"])]
             # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
             # that has already read every board; whatever goes wrong inside it

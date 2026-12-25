@@ -124,7 +124,8 @@ def fingerprint(text):
 async def load(ctx, url, seen):
     # every page this opens asks robots.txt first, the start page and every
     # careers link it follows, at every redirect hop, the way render_fetch
-    # does and for the same reasons (owner's ruling, 2026-10-09; robots.py)
+    # does and for the same reasons (owner's ruling, 2026-10-09; robots.py),
+    # and every request the page makes after it (only_allowed, 2026-12-25)
     if REPO + "/scripts" not in sys.path:
         sys.path.insert(0, REPO + "/scripts")
     import ats
@@ -136,19 +137,34 @@ async def load(ctx, url, seen):
     except Exception as e:
         return "", "", [], str(e)[:60]
     page = await ctx.new_page()
-    page.on("request", lambda r: seen.append(r.url)
-            if r.resource_type in ("xhr", "fetch", "document", "script") else None)
+    # hosts that answered this page with a refusal (render_fetch.note_refusal)
+    refused: dict = {}
 
     async def only_allowed(route):
+        # EVERY REQUEST ASKS robots.txt, not only a document (2026-12-25, the
+        # owner's "comply with cloudflare"): a JS board's list is an XHR to a
+        # JSON endpoint, and api.smartrecruiters.com, for one, closes itself
+        # to every crawler. A refused request is aborted, and only a request
+        # that went out is written down (`seen`): what robots.txt did not let
+        # through is never read, its address included.
         req = route.request
-        if req.resource_type == "document" and not await asyncio.to_thread(
+        if render_fetch.host_of(req.url) in refused or not await asyncio.to_thread(
                 robots.allowed, req.url):
             await route.abort("blockedbyclient")
-        else:
-            await route.continue_()
+            return
+        if req.resource_type in ("xhr", "fetch", "document", "script"):
+            seen.append(req.url)
+        await route.continue_()
     await page.route("**/*", only_allowed)
+    page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
     try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        reply = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        no = render_fetch.refused_answer(getattr(reply, "status", 0), getattr(reply, "headers", None))
+        if no:
+            # A PAGE THAT REFUSED THE BROWSER is a refusal, not a page to read
+            # (2026-12-25): nothing is kept off it
+            await page.close()
+            return "", "", [], f"the page answered the browser with {no}"
         try:
             await page.wait_for_load_state("networkidle", timeout=12000)
         except Exception:
@@ -157,6 +173,10 @@ async def load(ctx, url, seen):
         if not await asyncio.to_thread(robots.allowed, page.url):
             await page.close()
             return "", "", [], "robots.txt asks crawlers not to read this site"
+        no = await render_fetch.challenge_seen(page, refused)
+        if no:
+            await page.close()
+            return "", "", [], no[:60]
         dom = await page.content()
         try:
             text = await page.inner_text("body")
