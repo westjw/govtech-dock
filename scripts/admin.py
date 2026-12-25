@@ -1029,13 +1029,14 @@ def q_boards(companies, board) -> list:
 
 
 def q_blocked(companies, board) -> list:
-    """Blocked or unreachable when probed: a retry pile, not a worklist.
+    """Blocked or unreachable when probed: a read-only list, not a worklist.
 
     A 403 or a timeout is not evidence of anything except that the fetcher
     was turned away. These re-probe themselves after seven days (45 once a
-    company has failed four runs in a row; those sort first and say so); the
-    button here is for retrying one NOW, when you think the block was
-    transient or you just fixed the website field.
+    company has failed four runs in a row; those sort first and say so). The
+    desk's "Retry now" button is gone (owner, 2026-12-25: "comply with
+    cloudflare"): a site that turned the crawler away is not asked again from
+    the owner's machine, only by discovery's own schedule (act_retry_board).
     """
     out = [r for r in _board_rows(companies, board) if r["probe"] == "blocked"]
     # THE LONGEST WALL FIRST, AND THE ROW SAYS SO. 128 boardless companies had
@@ -4098,50 +4099,22 @@ def _desk_probe_entry(cid: str, before: dict | None, lead: str, notes, found: bo
     return discover_ats.log_entry(r, dt.date.today().isoformat(), before)
 
 
-def act_retry_board(body: dict) -> dict:
-    """Re-probe one blocked company right now, instead of waiting a week.
+# A BLOCKED SITE IS LEFT ALONE (owner, 2026-12-25: "comply with cloudflare").
+# Cloudflare's verified-bot review asked that the crawler not retry refused
+# targets from another machine or network. This desk button re-probed, from
+# the owner's Mac, a company GitHub's discovery had been turned away from -
+# that retry exactly. So the action refuses and asks nothing; the Blocked
+# queue is a read-only list, and discovery asks each company again on its own
+# schedule (discover_ats.RETRY_DAYS). Kept registered, so a desk page loaded
+# before this change gets this answer instead of an unknown action.
+RETRY_BOARD_REFUSED = ("A blocked site is left alone: the crawler was turned away there, and it "
+                       "is not asked again from this machine. GitHub discovery asks it again on "
+                       "its own schedule (owner, 2026-12-25: \"comply with cloudflare\").")
 
-    For when the block looked transient, or the website field was just
-    fixed. Same probe, same verification: a slug is written only after a
-    real fetch confirmed the board reads.
-    """
-    cid = body.get("id")
-    companies = read_companies()
-    c = next((x for x in companies if x["id"] == cid), None)
-    if c is None:
-        return {"error": "no such company"}
-    if not c.get("website"):
-        return {"error": "no website on file - add one first"}
-    # the website came off the record rather than out of this request, and a
-    # record can be older than any rule about what may go in it
-    url, bad = outward_url(c["website"])
-    if not url:
-        return {"error": f"the website on file is not fetchable: {bad}"}
-    # two paths only: this runs inside a single-threaded server, and a
-    # deliberate button press may wait seconds, not minutes
-    ats_block, careers, notes = add_company.find_ats(url, paths=["/careers"])
-    log = read("discovery_log.json", {})
-    if ats_block:
-        okay, why = add_company.verify(ats_block)
-        if okay:
-            c["ats"] = ats_block
-            err = validate(companies)
-            if err:
-                return {"error": err}
-            bad = save_companies(companies, "retry-board",
-                         why=(body.get("why") or ""),
-                         by=(body.get("by") or "owner"))
-            if bad:
-                return {"error": bad}
-            log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, True)
-            write_atomic("discovery_log.json", log)
-            return {"ok": True, "message": f"{c['name']}: board found and "
-                                          f"verified ({ats_block['type']})"}
-    # a retry that was turned away keeps the streak and adds to it
-    log[cid] = _desk_probe_entry(cid, log.get(cid), "retry", notes, False)
-    write_atomic("discovery_log.json", log)
-    return {"ok": True, "message": f"{c['name']}: still nothing readable - "
-                                   f"{'; '.join(notes)[:90] or 'no marker found'}"}
+
+def act_retry_board(body: dict) -> dict:
+    """Refused, asking nothing and writing nothing: see RETRY_BOARD_REFUSED."""
+    return {"error": RETRY_BOARD_REFUSED}
 
 
 def act_vendor_scope(body: dict) -> dict:

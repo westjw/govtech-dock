@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+  PAUSED since 2026-12-25 - do not install or load. The owner: "comply with
+  cloudflare, pause the mac workday read until we are authorized". A target
+  that refused the crawler is not read again from another machine or network;
+  scripts/workday_snapshot.py refuses to run. See README.md beside this file.
+
   Read every Workday board from this machine and push data/workday_snapshot.json
   (scripts/workday_snapshot.py --push). Owner, 2026-11-17: "Read Workday from my
   Mac" - Workday refuses GitHub's runners, so the nightly crawl reads Workday

@@ -32,6 +32,19 @@ in a search around Springfield, IL.
 
   python3 scripts/geocode_cities.py            # only cities not yet on file
   python3 scripts/geocode_cities.py --recheck  # ask again about everything
+
+ROBOTS.TXT IS ASKED, AND TODAY IT SAYS NO (owner, 2026-12-25: "comply with
+cloudflare"). Cloudflare's verified-bot review asked that the crawler obey
+robots.txt for every request, its JSON and API requests included. This asked
+nobody, under a private agent string, and retried a 429 or a 503 three
+times. Now every lookup is asked of nominatim.openstreetmap.org's robots.txt
+first, goes out under the crawler's own name (ats.UA) through the host gate,
+and a refusal - robots.txt, a 401, 403 or 429, a 503 - ends the run with
+what it found so far: no retry, and nothing else is tried for it. That
+robots.txt disallows /search for every crawler, so as it stands this script
+says so and exits non-zero without asking about a single city. The cities
+already on file stay as they are; a new city waits until a gazetteer that
+lets crawlers ask is chosen, which is the owner's call.
 """
 from __future__ import annotations
 
@@ -46,6 +59,7 @@ import time
 import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ats  # noqa: E402
 import roles  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,9 +68,18 @@ OUT = DATA / "cities.json"
 
 ENDPOINT = "https://nominatim.openstreetmap.org/search"
 # Their policy asks for an identifying agent with contact details. A generic
-# one gets the whole project blocked and deserves to be.
-UA = "sled-jobs-board/1.0 (+https://github.com/westjw/govtech-dock)"
+# one gets the whole project blocked and deserves to be. ONE NAME, THE
+# CRAWLER'S (2026-12-25, "comply with cloudflare"): ats.UA, which names the
+# crawler page, never a second private string.
+UA = ats.UA["User-Agent"]
 PAUSE = 1.1        # their policy is 1/sec; this is deliberately over it
+# A REFUSAL ENDS THE RUN (2026-12-25): asked once, never again tonight.
+REFUSED_STATUS = (401, 403, 429, 503)
+
+
+class Refused(Exception):
+    """The geocoder turned us away: robots.txt, or a refusal status. The run
+    stops at it, keeps what it found, and asks nothing more."""
 
 
 def cities_on_board() -> collections.Counter:
@@ -146,29 +169,38 @@ def ask(city: str, state: str):
     never proves absence - and the cost is the same shape: a distance filter
     silently answering "nothing near you" about a city it was rate-limited
     out of asking about.
+
+    ASKED ONCE, AND ONLY WHERE robots.txt ALLOWS IT (2026-12-25, "comply
+    with cloudflare"). The exact address is asked of robots.txt first, and a
+    refusal there - or a 401, 403, 429 or 503 from the geocoder - raises
+    Refused: the run ends, nothing is retried, and the city is still never
+    written as a place that does not exist. Any other failure is None, as
+    before, with no second try.
     """
     q = f"{city}, {state}, United States"
-    hits = None
-    for attempt in range(3):
-        try:
-            r = requests.get(ENDPOINT, params={"q": q, "format": "json",
-                                               "limit": 1,
-                                               "countrycodes": "us"},
-                             headers={"User-Agent": UA}, timeout=20)
-        except Exception:
-            time.sleep(2 * (attempt + 1))
-            continue
-        if r.status_code in (429, 503, 502, 504):
-            # being asked to slow down is not an answer about the city
-            time.sleep(5 * (attempt + 1))
-            continue
-        if not r.ok:
-            return None
-        try:
-            hits = r.json()
-        except Exception:
-            return None
-        break
+    url = requests.Request("GET", ENDPOINT, params={"q": q, "format": "json",
+                                                    "limit": 1,
+                                                    "countrycodes": "us"}).prepare().url
+    try:
+        ats.ask_robots(url)
+    except ats.RobotsRefused as exc:
+        raise Refused(str(exc)) from exc
+    except Exception:                                   # noqa: BLE001
+        return None                      # robots.txt did not answer: not asked
+    try:
+        r = ats._one(url)
+    except Exception:                                   # noqa: BLE001
+        return None
+    if r.status_code in REFUSED_STATUS:
+        # being turned away is not an answer about the city, and it is not
+        # asked again: the run stops here
+        raise Refused(f"{ENDPOINT} answered HTTP {r.status_code}")
+    if not r.ok:
+        return None
+    try:
+        hits = r.json()
+    except Exception:
+        return None
     if hits is None:
         return None                      # never asked successfully
     if not hits:
@@ -206,6 +238,7 @@ def main() -> int:
     print(f"asking about {len(todo)}, one a second\n", flush=True)
 
     found = missed = unasked = refused = 0
+    refusal = ""
     for i, (city, state) in enumerate(todo, 1):
         key = f"{city}|{state}"
         if looks_like_a_title(city):
@@ -215,7 +248,11 @@ def main() -> int:
             print(f"  not a city: {city!r}, {state} (a title word; refused)",
                   flush=True)
             continue
-        got = ask(city, state)
+        try:
+            got = ask(city, state)
+        except Refused as exc:
+            refusal = str(exc)
+            break
         if got is None:
             # WE NEVER ASKED. Write nothing: an absent row is one the next run
             # picks up, and a "no match" row is one it skips forever.
@@ -237,6 +274,12 @@ def main() -> int:
             print(f"  ... {i}/{len(todo)} ({found} found)", flush=True)
         time.sleep(PAUSE)
 
+    if refusal and not found and not missed:
+        # NOTHING ASKED, NOTHING WRITTEN: the file stays as it was
+        print(f"\nREFUSED: {refusal}. The geocoder does not let this crawler ask, so no city "
+              f"was asked and {OUT.name} is unchanged. Nothing else is tried for it "
+              f"(owner, 2026-12-25: \"comply with cloudflare\").", file=sys.stderr)
+        return 2
     OUT.write_text(json.dumps(have, indent=1, sort_keys=True) + "\n")
     live = sum(1 for v in have.values() if v.get("lat") is not None)
     print(f"\n{found} resolved, {missed} genuinely not found, "
@@ -245,6 +288,10 @@ def main() -> int:
     print(f"{OUT.name} now holds {len(have)} cities, {live} with coordinates")
     print("\nA city with no coordinate is left with lat null. It is NOT at "
           "0,0 and must never be filtered as though it were somewhere.")
+    if refusal:
+        print(f"\nREFUSED part way: {refusal}. The run stopped there; nothing was retried "
+              f"and nothing else is tried for it.", file=sys.stderr)
+        return 2
     return 0
 
 

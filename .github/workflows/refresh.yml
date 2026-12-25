@@ -50,15 +50,17 @@ jobs:
     # would otherwise be stamped tomorrow and sort ahead of a same-evening
     # local run. Pin to the owner's clock so dates match their calendar.
     #
-    # WORKDAY IS READ ON THE OWNER'S MAC (owner, 2026-11-17). Workday answers
-    # 429 to GitHub's runners from the first request; the Mac's nightly job
-    # (scripts/workday_snapshot.py --push, deploy/launchd/) commits
-    # data/workday_snapshot.json and every step here that reads a board takes
-    # Workday from it. A board the Mac has not read in 48h is asked live, and
-    # its failure says how old the snapshot is (ats.WORKDAY_SNAPSHOT).
+    # WORKDAY IS NO LONGER READ ON THE OWNER'S MAC (owner, 2026-12-25: "comply
+    # with cloudflare, pause the mac workday read until we are authorized").
+    # From 2026-11-17 the Mac's nightly job read Workday, which refused
+    # GitHub's runners, and every step here took Workday from its snapshot.
+    # Cloudflare's verified-bot review asked that a refused target not be
+    # read again from another machine or network, so the Mac's job is paused
+    # (scripts/workday_snapshot.py refuses to run) and this job sets no
+    # GOVTECH_DOCK_WORKDAY_SNAPSHOT: Workday is asked from here, like every
+    # other board, and a board it refuses is unread, never zero roles.
     env:
       TZ: America/New_York
-      GOVTECH_DOCK_WORKDAY_SNAPSHOT: "1"
     steps:
       - uses: actions/checkout@v5
 
@@ -215,8 +217,9 @@ jobs:
         # and the commit step to keep. It ran nowhere from 2026-08-29 to
         # 2026-12-24: 1,440 of 3,026 postings were unread that night.
         # Before the build, so tonight's reads are on tonight's board. Workday
-        # is skipped here (the job's GOVTECH_DOCK_WORKDAY_SNAPSHOT): only the
-        # owner's machine asks Workday. No model, no key but the signing one.
+        # is no longer skipped here (2026-12-25: the Mac's read is paused and
+        # the job sets no GOVTECH_DOCK_WORKDAY_SNAPSHOT), so its postings are
+        # asked from here like any board's. No model, no key but the signing one.
         # continue-on-error because an ad is never worth a day's crawl; the
         # step itself exits 2 when a board type with ten or more attempts reads
         # under 30% - a reader that has stopped working, or a board that has

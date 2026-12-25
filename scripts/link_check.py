@@ -48,8 +48,18 @@ build_board reads link_health.json and does not publish a link flagged spam or
 for_sale (the record is untouched; a person fixes it from the admin), unless the
 owner cleared that spam flag in data/link_rulings.json for the page as it was
 (the same title and final host; see cleared()). Paced
-per host through ats._get, identified, live (no HTTP cache - a cached 304
+per host through ats._page, identified, live (no HTTP cache - a cached 304
 hides the redirect that is the whole finding).
+
+ROBOTS.TXT AT EVERY HOP, AND A REFUSAL IS LEFT ALONE (owner, 2026-12-25:
+"comply with cloudflare"). Cloudflare's verified-bot review asked that the
+crawler obey robots.txt for every request and never try a refused target by
+another door. A liveness check was exempt from robots.txt; it is not any
+more: each link is walked through ats._page, robots.txt asked before every
+hop is sent. A link robots.txt refuses is `unread` with why "refused by
+robots.txt" and is a refusal in its pile, never a dead site - and a refused
+link (robots.txt, or a connection the site hung up) is never asked again over
+plain http or at its other spelling: those are other doors to the same site.
 """
 from __future__ import annotations
 
@@ -182,6 +192,13 @@ SILENCES = (
 )
 
 
+# The answers that are a site turning this check away rather than a site
+# being gone (2026-12-25, "comply with cloudflare"): counted as refusals, and
+# never asked again by another door (plain http, the other spelling).
+ROBOTS_REFUSED = "refused by robots.txt"
+REFUSALS = ("connection dropped", ROBOTS_REFUSED)
+
+
 def why_unanswered(err: str) -> str:
     """The reason a fetch got no HTTP answer at all, from the error's text."""
     for why, pat in SILENCES:
@@ -195,8 +212,12 @@ def fetch(url: str) -> tuple[int | None, str, str, str]:
     HTTP cache."""
     ats.HTTP_CACHE = None
     try:
-        r = ats._get(url)
+        # (every hop asked of robots.txt before it is sent: ats._page walks
+        # the redirects itself - 2026-12-25, "comply with cloudflare")
+        r = ats._page(url)
         return 200, getattr(r, "url", url) or url, getattr(r, "text", "") or "", ""
+    except ats.RobotsRefused:
+        return None, url, "", ROBOTS_REFUSED
     except ats.AtsError as exc:
         m = re.search(r"HTTP (\d{3})", str(exc))
         if m:
@@ -270,7 +291,9 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         # - that is what a visitor gets - but where the same address goes over
         # http says whether the company moved, was bought, or let the domain
         # go to a for-sale page. A dead domain has nothing to ask.
-        if status is None and res["why"] != "no such domain" \
+        # NEVER OF A LINK THAT WAS REFUSED (2026-12-25, "comply with
+        # cloudflare"): plain http is another door to the same site.
+        if status is None and res["why"] != "no such domain" and res["why"] not in REFUSALS \
                 and url.lower().startswith("https://"):
             s2, f2, b2, _w = (tuple(get("http://" + url[8:])) + ("",))[:4]
             if s2 == 200 and b2:
@@ -286,7 +309,8 @@ def check(companies: list, get=fetch, workers: int = 8, names: dict | None = Non
         # all 40 on 2026-12-23 began the same week, a wall hanging up on this
         # network): no domain is about to be called gone, and a second
         # request at every wall, every week, is what gets a crawler refused.
-        twin = sibling_of(url) if status is None and res["why"] != "connection dropped" else None
+        # (nor of one robots.txt refused: 2026-12-25, "comply with cloudflare")
+        twin = sibling_of(url) if status is None and res["why"] not in REFUSALS else None
         if twin:
             s3, f3, b3, _w = (tuple(get(twin)) + ("",))[:4]
             # written either way: a pile row can only say "the other
@@ -412,7 +436,7 @@ def state(r: dict) -> str:
         return str(r.get("kind"))
     status = r.get("status")
     if status is None:
-        return "refused" if r.get("why") == "connection dropped" else "gone"
+        return "refused" if r.get("why") in REFUSALS else "gone"
     if status in (404, 410):
         return "gone"
     return "refused" if isinstance(status, int) and status >= 400 else "unread"
