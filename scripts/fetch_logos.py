@@ -490,7 +490,14 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
                                f"sent there", refusal=True)
 
         def one(u):
+            # PACED AT THE HOST GATE like every other reader (2026-12-25,
+            # "comply with cloudflare"): its pace, a 429's hold - this job's
+            # earlier steps' included - and a host refused this run, before
+            # anything is sent; a 429 is then held there (ats._held).
+            ats._host_gate(u)
             r = sess.get(u, headers=ats.UA, timeout=timeout, allow_redirects=False)
+            if r.status_code == 429:
+                ats._held(u, r)
             ats._answer_refuses(u, r, read=True)
             return r
         try:
@@ -710,6 +717,22 @@ def svg_runs(text: str) -> bool:
                 or re.search(r"=\s*[\"']?[\x00-\x20]*javascript:", u, re.I))
 
 
+# THE NOTES A REFUSAL LEAVES IN THE LOG (fetch_one's words, and the words
+# of the logs written before 2026-12-25): robots.txt or the run refusing
+# ("refused: ...", "refused earlier this run ..."), a 401/403/429 ("blocked
+# to non-browser clients (403)"), a bot wall's page, and any note that
+# names a 401/403/429 or a challenge (robots.txt itself answering one).
+_REFUSED_LOGGED = re.compile(r"^(?:refused\b|blocked to non-browser clients\b|bot wall\b)|"
+                             r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
+
+
+def refused_logged(e) -> bool:
+    """Was this log entry's last failure the site refusing us (robots.txt,
+    a 401/403/429, a challenge, a bot wall, a host refused that run)? A
+    transport failure - no answer at all - is not."""
+    return isinstance(e, dict) and not e.get("ok") and bool(_REFUSED_LOGGED.search(str(e.get("note") or "")))
+
+
 def due(cid: str, log: dict, have: set, parked: set, retry: bool,
         site: str = "") -> bool:
     """Whether a run should look for this company's logo.
@@ -719,15 +742,27 @@ def due(cid: str, log: dict, have: set, parked: set, retry: bool,
     (the desk's website save fetches nothing itself), or when the last thing
     found was parked and is gone - the desk refused it, so the page's next
     candidate gets its turn (the refused image is skipped by its hash).
+
+    A SITE THAT REFUSED US IS NEVER ASKED AGAIN BY --retry (2026-12-25, the
+    owner: "comply with cloudflare"). --retry re-asks a failure; a refusal is
+    not one - robots.txt, a 401/403/429, a challenge, a bot wall - and asking
+    it again from another run, or from a person's Mac, is the retry
+    Cloudflare's review asked us not to make. Only a transport failure (and
+    the outcomes that are no refusal) is retried; a refused company is asked
+    again only once its website on file names another host.
     """
     if cid in have or cid in parked:
         return False
     e = log.get(cid)
-    if e is None or retry:
+    if e is None:
         return True
     if not isinstance(e, dict):
         return True
-    if site and e.get("site") and e["site"] != site:
+    moved = bool(site and e.get("site") and e["site"] != site)
+    if refused_logged(e):
+        import ats
+        return moved and ats.refusal_key(site) != ats.refusal_key(e["site"])
+    if retry or moved:
         return True
     return bool(e.get("review"))
 

@@ -175,10 +175,23 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
     (find_embedded_ats; review of the posting change, 2026-11-23)."""
     import requests
 
+    asked: list = []                  # (every hop sent, whether or not the caller keeps them)
+
     def one(u):
+        asked.append(u)
         if hops is not None:
             hops.append(u)
-        return requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        # PACED, AND EVERY ANSWER READ FOR A REFUSAL AT THE HOP THAT GAVE IT
+        # (2026-12-25, the owner: "comply with cloudflare"): the host gate
+        # first (its pace, a 429's hold, a host refused this run); then a 429
+        # is held there (ats._held), a challenge raises ats.Challenged, and a
+        # 401 or 403 notes the host that answered refused for the run.
+        ats._host_gate(u)
+        r = requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        if r.status_code == 429:
+            ats._held(u, r)
+        ats._answer_refuses(u, r, read=True)
+        return r
     try:
         # every hop asks robots.txt first (owner's ruling, 2026-10-09)
         r = ats.follow(url, one)
@@ -194,7 +207,11 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
             return "", "robots.txt asks crawlers not to read this site"
         return "", str(exc)
     except ats.AtsError as exc:
-        # (a host refused earlier this run is asked nothing: ats.follow says so)
+        # (a host refused earlier this run is asked nothing: ats.follow says so;
+        # a challenge is said in fetch's own words for a refusal, so the caller
+        # stops at this host - refused_note)
+        if isinstance(exc, ats.Challenged):
+            return "", f"HTTP {exc.status}: {REFUSED_NOTE} ({str(exc.said)[:60]})"
         if getattr(exc, "refusal", False):
             return "", " ".join(str(exc).split())[:200]
         note = _why_unreachable(exc.__cause__ or exc)
@@ -228,13 +245,17 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
     # the site turning the crawler away: its body is not read, however large,
     # and the host is noted for the run (ats._note_seen) so nothing more is
     # sent there. zencity.io answers 403 with its whole 75KB homepage; that was
-    # read "for identification purposes" until today, and is not now.
+    # read "for identification purposes" until today, and is not now. The
+    # refusal is noted under the host that ANSWERED - the last hop, where a
+    # redirect took the read - never the address first asked, whose own host
+    # may have said nothing but "go there".
+    where = str(getattr(r, "url", None) or (asked[-1] if asked else url))
     said = ats.robots.challenge(r.status_code, getattr(r, "headers", None) or {}, (r.text or "")[:ats.CHALLENGE_SNIFF])
     if said:
-        ats._note_seen(url, f"HTTP {r.status_code}: a challenge ({said})")
+        ats._note_seen(where, f"HTTP {r.status_code}: a challenge ({said})")
         return "", f"HTTP {r.status_code}: {REFUSED_NOTE} ({said[:60]})"
     if r.status_code in REFUSING_STATUSES:
-        ats._note_seen(url, f"HTTP {r.status_code}")
+        ats._note_seen(where, f"HTTP {r.status_code}")
         return "", f"HTTP {r.status_code}: {REFUSED_NOTE}"
     if r.status_code == 200:
         return r.text, ""

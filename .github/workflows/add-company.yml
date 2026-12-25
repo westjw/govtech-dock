@@ -133,6 +133,7 @@ jobs:
         id: propose
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
           REVIEWS_TODAY: ${{ steps.gate.outputs.today }}
           GATE: ${{ steps.gate.outputs.review }}
@@ -168,6 +169,7 @@ jobs:
         if: steps.propose.outputs.status == '0'
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
         run: |
           set +e

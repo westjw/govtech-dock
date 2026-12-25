@@ -913,6 +913,15 @@ HOLD_MAX = 300.0
 # When each host's last 429 hold ends (monotonic), by refusal key: a 429
 # that arrives after it came again once its hold was honoured (_held).
 _HOST_429_UNTIL: dict[str, float] = {}
+# A 429 HOLD IS THE JOB'S, NOT ONE STEP'S (2026-12-25, the owner: "comply
+# with cloudflare"). Each 429's hold is written, with the wall-clock time it
+# ends, into the job's file of refusals ("holds", by refusal key, with the
+# gate it holds), beside the refusals: a later step of the same job that
+# asks the host honours the rest of the wait at its gate, and a 429 it is
+# answered once that wait has passed is "429 again" - a refusal - as it is
+# within one process. {refusal key: {"until": epoch seconds, "gate": gate
+# key, "why": ...}}, the file's as this process last read or wrote it.
+_HOLDS: dict[str, dict] = {}
 
 
 # A REFUSAL IS REMEMBERED FOR THE RUN, ACROSS STEPS (owner, 2026-12-25:
@@ -925,12 +934,14 @@ _HOST_429_UNTIL: dict[str, float] = {}
 # (note_refused), and nothing is sent to a noted host again: _asked, follow
 # and the host gate refuse it before anything leaves (RefusedEarlier,
 # "refused earlier this run: ..."). Kept in memory for the process, and in
-# the JSON file GOVTECH_DOCK_REFUSED_HOSTS names (refresh.yml names one in
-# the runner's temp directory, never committed, for its crawling steps), so
-# refresh.py, fetch_logos.py, read_descriptions.py and build_board.py of one
-# night share it. One host is one target whatever form its address takes:
-# the key is the host name, lower case, any port, trailing dot and leading
-# 'www.' dropped, so the www/apex twin and http are the same refused host.
+# the JSON file GOVTECH_DOCK_REFUSED_HOSTS names (every crawling step of
+# every workflow names one in the job's runner temp directory, never
+# committed), so refresh.py, fetch_logos.py, read_descriptions.py and
+# build_board.py of one night share it - the steps of one job, and no more:
+# it is not kept across workflows or days. One host is one target whatever
+# form its address takes: the key is the host name, lower case, any port,
+# trailing dot and leading 'www.' dropped, so the www/apex twin and http are
+# the same refused host.
 # robots.txt saying 'Disallow' is about a path, not the host, and is never
 # noted. NOTE_REFUSALS_SEEN: whether what a response shows is noted (the
 # suite turns it off, since its stand-ins answer 403s on real hosts' names
@@ -989,7 +1000,34 @@ def _refused_read() -> None:
             why = entry.get("why") if isinstance(entry, dict) else entry
             _REFUSED[key] = {"why": str(why or "refused")[:300],
                              "at": str((entry or {}).get("at") or "") if isinstance(entry, dict) else ""}
+    holds = got.get("holds") if isinstance(got, dict) else None
+    for key, entry in (holds.items() if isinstance(holds, dict) else ()):
+        _hold_take(key, entry)
     _REFUSED_READ = sig
+
+
+def _hold_take(key, entry) -> None:
+    """One 429 hold the job's file carries, taken in: kept in _HOLDS (the
+    later end wins), and set at this process's gate (_HOST_NOT_BEFORE, by
+    the gate it names) and in its "429 again" memory (_HOST_429_UNTIL, by
+    refusal key), so this process waits it out and reads the next 429 after
+    it as one that came again. Under _REFUSED_LOCK; takes _HOST_TABLE."""
+    key = refusal_key(key)
+    try:
+        until = float((entry or {}).get("until"))
+    except (AttributeError, TypeError, ValueError):
+        return
+    if not key or until != until:                # (no host, or NaN: nothing to hold)
+        return
+    gate = str((entry or {}).get("gate") or key)
+    have = _HOLDS.get(key)
+    if have is None or until > float(have.get("until") or 0.0):
+        _HOLDS[key] = {"until": until, "gate": gate, "why": str((entry or {}).get("why") or "HTTP 429")[:200]}
+    mono = time.monotonic() + (until - time.time())
+    with _HOST_TABLE:
+        _HOST_LOCKS.setdefault(gate, threading.Lock())
+        _HOST_NOT_BEFORE[gate] = max(_HOST_NOT_BEFORE.get(gate, 0.0), mono)
+        _HOST_429_UNTIL[key] = max(_HOST_429_UNTIL.get(key, 0.0), mono)
 
 
 def _refused_write() -> None:
@@ -1015,7 +1053,8 @@ def _refused_write() -> None:
         tmp_fd, tmp = tempfile.mkstemp(prefix=p.name + ".", suffix=".tmp", dir=str(p.parent))
         try:
             with os.fdopen(tmp_fd, "w", encoding="utf-8") as fh:
-                json.dump({"hosts": dict(sorted(_REFUSED.items()))}, fh, indent=1, sort_keys=True)
+                json.dump({"hosts": dict(sorted(_REFUSED.items())), "holds": dict(sorted(_HOLDS.items()))},
+                          fh, indent=1, sort_keys=True)
                 fh.write("\n")
                 fh.flush()
                 os.fsync(fh.fileno())
@@ -1095,19 +1134,30 @@ def _forget_refusals() -> None:
     global _REFUSED_READ
     with _REFUSED_LOCK:
         _REFUSED.clear()
+        _HOLDS.clear()
         _REFUSED_READ = None
     with _HOST_TABLE:
         _HOST_429_UNTIL.clear()
 
 
 def _gate_key(url: str) -> str:
-    """The gate a request queues at: its host, or the service it shares."""
+    """The gate a request queues at: the service it shares, or its host as
+    the run refuses it (refusal_key).
+
+    ONE HOST, ONE GATE, WHATEVER ITS ADDRESS FORM (2026-12-25, the owner:
+    "comply with cloudflare"). The gate was the address's netloc, so a 429
+    from www.acme.com held www.acme.com only, and acme.com, http://acme.com
+    and acme.com:443 were asked at once beside it - the same target asked
+    again by another door while it had said to wait. Its pace, its 429 hold
+    and the "429 again" memory are kept by refusal_key now: the www/apex
+    twin, the port and http are one gate. A shared gate (Workday's, Jobvite's
+    feed host) is kept as it was."""
     host = urllib.parse.urlsplit(url).netloc.lower()
     name = host.rsplit("@", 1)[-1].split(":")[0]
     for rx, key in _SHARED_GATES:
         if rx.search(name):
             return key
-    return host
+    return refusal_key(url) or host
 
 
 def _host_gate(url: str) -> None:
@@ -1159,10 +1209,11 @@ def _host_gate(url: str) -> None:
 
 def _held(url: str, resp) -> float | None:
     """A 429 is an instruction: recorded where the gate reads it, and as the
-    gate's last 429 (_LAST_429). The Retry-After in seconds, where it named
-    one. robots.py records a robots.txt 429 here too (review of 2026-11-28:
-    filed as "no robots.txt", it held nothing and the requests it governed
-    went out half a second later).
+    gate's last 429 (_LAST_429), and in the job's file of refusals (_HOLDS).
+    The Retry-After in seconds, where it named one. robots.py records a
+    robots.txt 429 here too (review of 2026-11-28: filed as "no robots.txt",
+    it held nothing and the requests it governed went out half a second
+    later).
 
     A 429 THAT PERSISTS IS A REFUSAL (2026-12-25, the owner: "comply with
     cloudflare"). The host is refused for the run (note_refused) when this
@@ -1170,10 +1221,36 @@ def _held(url: str, resp) -> float | None:
     the server's wait was honoured, and still "too many" - or when its
     Retry-After is longer than HOLD_MAX, which the gate does not wait out
     and a caller must not ask early."""
-    wait = _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After"))
+    return _hold(url, _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After")))
+
+
+def hold_429(url, retry_after_seconds) -> float | None:
+    """A 429 seen by a caller that holds no requests response - a browser's
+    request, the page reader's - recorded exactly as _held records one: the
+    host's gate held (at most HOLD_MAX), the job's file told, and the host
+    refused for the run where the 429 came again after its hold or asked for
+    longer than HOLD_MAX (ats.refused_host says so afterwards).
+    `retry_after_seconds`: the wait the server named, in seconds, or None
+    where it named none (RATE_LIMIT_PAUSE is held then). Returns it, as
+    _held returns the Retry-After (2026-12-25, "comply with cloudflare")."""
+    try:
+        wait = None if retry_after_seconds is None else max(0.0, float(retry_after_seconds))
+    except (TypeError, ValueError):
+        wait = None
+    if wait is not None and wait != wait:          # (NaN names no wait)
+        wait = None
+    return _hold(url, wait)
+
+
+def _hold(url, wait: float | None) -> float | None:
+    """_held and hold_429's one body: `wait` is the Retry-After in seconds."""
     hold = wait or RATE_LIMIT_PAUSE
     host = _gate_key(url)
     key = refusal_key(url)
+    with _REFUSED_LOCK:
+        # (a hold an earlier step of the job set counts here: its end is this
+        # 429's "again" line too)
+        _refused_read()
     with _HOST_TABLE:
         now = time.monotonic()
         _LAST_429[host] = (now, dt.datetime.now().astimezone())
@@ -1183,7 +1260,16 @@ def _held(url: str, resp) -> float | None:
                                          now + min(hold, HOLD_MAX))
         until = _HOST_429_UNTIL.get(key)
         again = until is not None and now >= until
-        _HOST_429_UNTIL[key] = max(until or 0.0, now + min(hold or 0.0, HOLD_MAX))
+        ends = max(until or 0.0, now + min(hold or 0.0, HOLD_MAX))
+        _HOST_429_UNTIL[key] = ends
+        ends_at = time.time() + (ends - now)
+    if key and os.environ.get(REFUSED_HOSTS_ENV, ""):
+        with _REFUSED_LOCK:
+            have = _HOLDS.get(key)
+            if have is None or ends_at > float(have.get("until") or 0.0) or have.get("gate") != host:
+                _HOLDS[key] = {"until": round(ends_at, 3), "gate": host,
+                               "why": "HTTP 429" + (f", Retry-After {wait:g}s" if wait is not None else "")}
+                _refused_write()
     if wait is not None and wait > HOLD_MAX:
         _note_seen(url, f"HTTP 429 asking us to wait {wait:g}s, longer than the {HOLD_MAX:g}s "
                         f"this crawler holds a host")

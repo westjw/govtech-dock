@@ -98,6 +98,7 @@ jobs:
       - name: Re-read the newsrooms and the feeds
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           CACHE_HIT: ${{ steps.http-cache.outputs.cache-hit }}
         run: |
           # BOUNDED BY THE CLOCK, because that is what the job is bounded by.

@@ -84,11 +84,19 @@ def landing(url: str, one=None) -> tuple[str | None, int | None]:
         if len(hops) > 1:
             return up.urlsplit(hops[-1]).netloc.lower(), None
         return None, None
+    # A 429 IS HELD AT ITS HOST'S GATE, as every reader holds one (2026-12-25,
+    # "comply with cloudflare"): ats._held records the Retry-After where the
+    # gate and the job's file read it, and refuses the host for the run when
+    # it came again after its hold or asked for longer than ats.HOLD_MAX - so
+    # the next homepage on that host waits, or is not asked at all.
+    where = str(getattr(r, "url", None) or (hops[-1] if hops else url))
+    if getattr(r, "status_code", None) == 429:
+        ats._held(where, r)
     try:
         r.close()
     except Exception:                                   # noqa: BLE001
         pass
-    return up.urlsplit(str(r.url or hops[-1])).netloc.lower(), r.status_code
+    return up.urlsplit(where).netloc.lower(), r.status_code
 
 
 def sweep_rows(boardless: list, blocked: list) -> list:

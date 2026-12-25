@@ -141702,27 +141702,39 @@ def check_the_detail_loop_stops_at_the_first_refusal() -> int:
     return errors
 
 
-def check_the_nightlys_crawling_steps_share_one_file_of_refusals() -> int:
-    """refresh.yml's crawling steps (the four handed the signing key) each name
-    the run's one file of refusals, GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp
-    }}/refused_hosts.json, in their own env (the runner context is not given to
-    a job's env, so it cannot be named there), and nothing names it anywhere
-    else in the workflow."""
+def check_every_crawling_step_shares_its_jobs_file_of_refusals() -> int:
+    """Every crawling step of every workflow that crawls (_WBA_CRAWLING_STEPS:
+    the steps handed the signing key - the nightly's four, discovery, the
+    links check, the newsrooms, the board sweep, the add-company review, the
+    conference scrub's, the page-read trial, the role review, the write-ups)
+    names its job's one file of refusals, GOVTECH_DOCK_REFUSED_HOSTS:
+    ${{ runner.temp }}/refused_hosts.json, in its own env (the runner context
+    is not given to a job's env, so it cannot be named there), and nothing
+    names it anywhere else (2026-12-25, "comply with cloudflare": a host one
+    step saw refuse, or answer 429, is held for the job's later steps)."""
     errors = 0
     want = "${{ runner.temp }}/refused_hosts.json"
-    text = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
-    wf = _mini_yaml(text)
-    steps = [st for j in (wf.get("jobs") or {}).values() for st in ((j or {}).get("steps") or [])]
-    crawling = _WBA_CRAWLING_STEPS["refresh.yml"]
-    for name in crawling:
-        st = [s for s in steps if s.get("name") == name]
-        if len(st) != 1 or (st[0].get("env") or {}).get("GOVTECH_DOCK_REFUSED_HOSTS") != want:
-            errors += fail(f"refresh.yml's step {name!r} does not name the run's refusals "
-                           f"(GOVTECH_DOCK_REFUSED_HOSTS: {want}): a host refused in an earlier step is asked again")
-    if text.count("GOVTECH_DOCK_REFUSED_HOSTS") != len(crawling):
-        errors += fail("refresh.yml names GOVTECH_DOCK_REFUSED_HOSTS somewhere other than its crawling steps' env")
-    if any("GOVTECH_DOCK_REFUSED_HOSTS" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
-        errors += fail("refresh.yml names the run's refusals in a job's env, where ${{ runner.temp }} is not given")
+    wf_dir = ROOT / ".github" / "workflows"
+    for wf_name, crawling in sorted(_WBA_CRAWLING_STEPS.items()):
+        text = (wf_dir / wf_name).read_text()
+        wf = _mini_yaml(text)
+        steps = [st for j in (wf.get("jobs") or {}).values() for st in ((j or {}).get("steps") or [])]
+        for name in crawling:
+            st = [s for s in steps if s.get("name") == name]
+            if len(st) != 1 or (st[0].get("env") or {}).get("GOVTECH_DOCK_REFUSED_HOSTS") != want:
+                errors += fail(f"{wf_name}'s step {name!r} does not name the job's refusals "
+                               f"(GOVTECH_DOCK_REFUSED_HOSTS: {want}): a host refused in an earlier step is "
+                               f"asked again")
+        if text.count("GOVTECH_DOCK_REFUSED_HOSTS") != len(crawling):
+            errors += fail(f"{wf_name} names GOVTECH_DOCK_REFUSED_HOSTS somewhere other than its crawling "
+                           f"steps' env")
+        if "GOVTECH_DOCK_REFUSED_HOSTS" in (wf.get("env") or {}) or any(
+                "GOVTECH_DOCK_REFUSED_HOSTS" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
+            errors += fail(f"{wf_name} names the job's refusals in a workflow's or job's env, where "
+                           f"${{{{ runner.temp }}}} is not given")
+    for wf_name in _WBA_NEVER:
+        if "GOVTECH_DOCK_REFUSED_HOSTS" in (wf_dir / wf_name).read_text():
+            errors += fail(f"{wf_name} crawls nothing, yet names the job's refusals")
     return errors
 
 
@@ -141759,6 +141771,420 @@ def check_a_refusal_is_held_for_the_hours_the_crawler_page_says() -> int:
                     errors += fail(f"{host}, refused within {ats.REFUSED_FOR}, was sent {went} ({exc!r})")
                 if not held and exc is not None:
                     errors += fail(f"{host}, refused more than {ats.REFUSED_FOR} ago, was not asked again: {exc!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+# ---- A 429 HOLD, AND EVERY DOOR'S REFUSALS, ARE THE JOB'S (2026-12-25, "comply with cloudflare") ----
+#
+# A 429's hold and its "429 again" memory are kept by ats.refusal_key (the
+# www/apex twin, the port and http are one gate; a shared gate such as
+# Workday's stays shared) and written into the job's file beside the
+# refusals, so a later step honours the wait; ats.hold_429 records a 429 a
+# browser saw. Discovery, the add-company review, the logo finder and the
+# redirect sweep read every answer for a refusal at the hop that gave it;
+# --retry and blocked_sources --check never re-ask a refusal; the scrub files
+# every refusal as one that turns a host away; the desk holds the scheduled
+# checks' refusals. Run on hosts under the unregistered _CFR name.
+
+
+class _CfgResp:
+    """A response with only what the gate and a sweep read."""
+
+    def __init__(self, url, status, headers=None):
+        self.url, self.status_code, self.headers = url, status, dict(headers or {})
+
+    def close(self):
+        pass
+
+
+def check_a_429_hold_is_one_host_whatever_its_address_form() -> int:
+    """A 429 from www.<host> holds the ONE gate that <host>, http://<host> and
+    <host>:443 queue at (ats._gate_key is ats.refusal_key for a host of its
+    own), and a 429 from the apex once the www twin's hold has passed is "429
+    again" - the host refused for the run; Workday's tenants still share the
+    one "workday" gate. FAILS if any address form of a held host is free of
+    its hold, or the second 429 is not a refusal."""
+    import ats
+    errors = 0
+    host = f"twin.{_CFR}"
+    forms = (f"https://www.{host}/jobs", f"https://{host}/careers", f"http://{host}/x",
+             f"https://{host}:443/y", f"https://WWW.{host.upper()}./z")
+    keys = {ats._gate_key(u) for u in forms}
+    if keys != {host}:
+        errors += fail(f"one host's address forms queue at {sorted(keys)}, not the one gate {host!r}: a 429's "
+                       f"hold on one form leaves the others asked at once")
+    if {ats._gate_key("https://acme.wd5.myworkdayjobs.com/x"), ats._gate_key("https://b.wd1.myworkdaysite.com/y")} \
+            != {"workday"}:
+        errors += fail("Workday's tenants no longer share the one 'workday' gate")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "twin.json", {forms[0]: (429, "slow", {"Retry-After": "1"}),
+                                         f"https://{host}/careers": (429, "slow", {"Retry-After": "1"})}) as net:
+            _, first = _cfr_raised(lambda: ats._get(forms[0]))
+            hold = ats._HOST_NOT_BEFORE.get(host, 0.0) - time.monotonic()
+            if not isinstance(first, ats.RateLimited) or first.refusal or not 0 < hold <= 1.0:
+                errors += fail(f"a 1 s 429 from the www twin is not held at {host}'s gate ({hold:.2f} s): {first!r}")
+            time.sleep(1.1)                              # (the hold honoured)
+            _, again = _cfr_raised(lambda: ats._get(f"https://{host}/careers"))
+            if not isinstance(again, ats.RateLimited) or not again.refusal or not ats.refused_host(forms[2]):
+                errors += fail(f"a 429 from the apex after the www twin's 429 was honoured is not '429 again' "
+                               f"(a refusal of the host): {again!r}")
+            n_sent = len(net.sent)
+            for u in forms[2:]:
+                _cfr_raised(lambda u=u: ats._get(u))
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host that answered 429 twice was asked again at another address form: "
+                               f"{net.sent[n_sent:]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_429_hold_is_honoured_by_the_jobs_later_steps() -> int:
+    """A 429's hold is written, with its end, into the job's file of refusals
+    ("holds"), so a later step - a fresh process's memory, the file as the
+    earlier step left it - waits the rest of it at the gate; a 429 that later
+    step is answered once the hold has passed is "429 again", a refusal; and
+    ats.hold_429(url, retry_after_seconds), for a 429 no requests response
+    carries, records one the same way (a Retry-After past HOLD_MAX refuses the
+    host). FAILS if a later step of the job may ask a host inside its hold."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    run = tmp / "refused_hosts.json"
+    host, url = f"held.{_CFR}", f"https://www.held.{_CFR}/api/jobs"
+    try:
+        with _CfrNet(run, {url: (429, "slow", {"Retry-After": "120"})}):
+            _cfr_raised(lambda: ats._get(url))
+            saved = (json.loads(run.read_text()) if run.exists() else {}).get("holds") or {}
+            entry = saved.get(host) or {}
+            left = float(entry.get("until") or 0) - time.time()
+            if entry.get("gate") != host or not 100 < left <= 121:
+                errors += fail(f"a 120 s 429 is not in the job's file with its end and gate: {saved}")
+            # a later step: this process's memory gone, the file as the step left it
+            ats._forget_refusals()
+            with ats._HOST_TABLE:
+                ats._HOST_NOT_BEFORE.pop(host, None)
+            ats.refused_host(f"https://{host}/other")            # (what the gate asks first)
+            hold = ats._HOST_NOT_BEFORE.get(host, 0.0) - time.monotonic()
+            if not 100 < hold <= 121:
+                errors += fail(f"a later step of the job holds {host} {hold:.0f} s, not the rest of its 120 s 429: "
+                               f"it would ask inside the hold")
+            if ats.refused_host(host):
+                errors += fail("a 429 inside its hold refused the host for the run: it is a hold, not a refusal")
+        # the hold passed in an earlier step: this step's 429 is "429 again"
+        run2 = tmp / "again.json"
+        host2, url2 = f"again.{_CFR}", f"https://again.{_CFR}/jobs"
+        with _CfrNet(run2, {url2: (429, "slow", {"Retry-After": "5"})}) as net:
+            run2.write_text(json.dumps({"hosts": {}, "holds": {host2: {
+                "until": time.time() - 30, "gate": host2, "why": "HTTP 429, Retry-After 5s"}}}))
+            _, exc = _cfr_raised(lambda: ats._get(url2))
+            if not isinstance(exc, ats.RateLimited) or not exc.refusal or not ats.refused_host(url2):
+                errors += fail(f"a 429 after the hold an earlier step of the job honoured is not '429 again' "
+                               f"(a refusal): {exc!r}")
+            n_sent = len(net.sent)
+            _cfr_raised(lambda: ats._get(url2))
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host refused by '429 again' was asked a third time: {net.sent[n_sent:]}")
+        # hold_429: a browser's 429
+        sig = inspect.signature(getattr(ats, "hold_429", None) or (lambda: None))
+        if list(sig.parameters) != ["url", "retry_after_seconds"]:
+            errors += fail(f"ats.hold_429 is not hold_429(url, retry_after_seconds): {sig}")
+        else:
+            run3 = tmp / "browser.json"
+            with _CfrNet(run3, {}):
+                b, long_ = f"https://drawn.{_CFR}/page", f"https://waits.{_CFR}/page"
+                got = ats.hold_429(b, 40)
+                hold = ats._HOST_NOT_BEFORE.get(f"drawn.{_CFR}", 0.0) - time.monotonic()
+                held = (json.loads(run3.read_text()) if run3.exists() else {}).get("holds") or {}
+                if got != 40 or not 30 < hold <= 40 or f"drawn.{_CFR}" not in held or ats.refused_host(b):
+                    errors += fail(f"ats.hold_429(url, 40) did not hold the gate 40 s and tell the job's file: "
+                                   f"{got!r}, {hold:.0f} s, {held}")
+                ats.hold_429(long_, 3600)
+                ats.hold_429(f"https://none.{_CFR}/p", None)
+                if not ats.refused_host(long_) or ats.refused_host(f"https://none.{_CFR}/p"):
+                    errors += fail("ats.hold_429 with a Retry-After past HOLD_MAX did not refuse the host, or one "
+                                   "with no Retry-After did")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_discovery_and_the_add_company_review_read_every_answer_for_a_refusal() -> int:
+    """discover_ats.get and add_company.fetch queue every hop at the host gate
+    before it is sent, and read every answer: a 401 or a challenge is
+    "blocked" in discovery (never an error, never "no board"), a 429 is held at
+    the gate, a 401/403 refuses the host for the run, a challenge raises; the
+    add-company review notes a refusal under the host that ANSWERED (a
+    redirect's last hop), never the address first asked, and says a challenge
+    in its own refusal words. FAILS if either sends a hop unpaced, or files a
+    refusal under the wrong host."""
+    import ats
+    import add_company
+    import discover_ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    real_gate = ats._host_gate
+    try:
+        for n, (why, status, headers, outcome) in enumerate((
+                ("a 401", 401, {}, "blocked"), ("a 403", 403, {}, "blocked"),
+                ("a Cloudflare challenge at 200", 200, {"cf-mitigated": "challenge"}, "blocked"),
+                ("a 429", 429, {"Retry-After": "90"}, "blocked"))):
+            start, end = f"https://d{n}.{_CFR}/", f"https://door{n}.{_CFR}/careers"
+            with _CfrNet(tmp / f"d{n}.json", {start: (301, "", {"Location": end}),
+                                              end: (status, "<html>no</html>", headers)}) as net:
+                gated: list = []
+                ats._host_gate = lambda u, real=real_gate: (gated.append(u), real(u))[1]
+                try:
+                    got = discover_ats.get(start)
+                finally:
+                    ats._host_gate = real_gate
+                pages = [u for m, u in net.sent if not u.endswith("/robots.txt")]
+                if got.outcome != outcome:
+                    errors += fail(f"discovery read {why} as {got.outcome!r}, not {outcome!r}")
+                if [u for u in pages if u not in gated]:
+                    errors += fail(f"discovery sent {[u for u in pages if u not in gated]} without the host gate")
+                if status in (401, 403) or "cf-mitigated" in headers:
+                    if not ats.refused_host(end) or ats.refused_host(start):
+                        errors += fail(f"discovery's {why} did not refuse the host that answered it, or refused "
+                                       f"the one that only redirected")
+                if status == 429 and ats._HOST_NOT_BEFORE.get(f"door{n}.{_CFR}", 0.0) < time.monotonic() + 60:
+                    errors += fail("discovery's 429 was not held at the host's gate (ats._held)")
+                if status == 429:
+                    continue                             # (held 90 s: asked again it would wait them out)
+                n_sent = len(net.sent)
+                again = discover_ats.get(end)
+                if len(net.sent) != n_sent or again.outcome != "blocked":
+                    errors += fail(f"after {why}, discovery asked the host again or read it as "
+                                   f"{again.outcome!r}: {net.sent[n_sent:]}")
+        for n, (why, status, headers) in enumerate((("a 403", 403, {}), ("a 401", 401, {}),
+                                                     ("a challenge", 200, {"cf-mitigated": "challenge"}),
+                                                     ("a 429", 429, {"Retry-After": "90"}))):
+            start, end = f"https://a{n}.{_CFR}/", f"https://lands{n}.{_CFR}/home"
+            with _CfrNet(tmp / f"a{n}.json", {start: (302, "", {"Location": end}),
+                                              end: (status, "<html>" + "x" * 5000 + "</html>", headers)}) as net:
+                gated = []
+                ats._host_gate = lambda u, real=real_gate: (gated.append(u), real(u))[1]
+                try:
+                    html_, note = add_company.fetch(start)
+                finally:
+                    ats._host_gate = real_gate
+                pages = [u for m, u in net.sent if not u.endswith("/robots.txt")]
+                if html_ or not add_company.refused_note(note):
+                    errors += fail(f"the add-company review read {why} as a page, or not in its refusal words: "
+                                   f"{note!r}")
+                if [u for u in pages if u not in gated]:
+                    errors += fail(f"the add-company review sent {[u for u in pages if u not in gated]} without "
+                                   f"the host gate")
+                if not ats.refused_host(end) or ats.refused_host(start):
+                    errors += fail(f"the add-company review noted {why} under the address asked "
+                                   f"({ats.refused_host(start)!r}) or not under the host that answered "
+                                   f"({ats.refused_host(end)!r})")
+                if status == 429 and ats._HOST_NOT_BEFORE.get(f"lands{n}.{_CFR}", 0.0) < time.monotonic() + 60:
+                    errors += fail("the add-company review's 429 was not held at the host's gate (ats._held)")
+        for name, mod in (("discover_ats.get", discover_ats.get), ("add_company.fetch", add_company.fetch)):
+            src = inspect.getsource(mod)
+            if not all(w in src for w in ("ats._host_gate(u)", "ats._held(u, r)", "ats._answer_refuses(u, r")):
+                errors += fail(f"{name}'s one-request callback no longer gates, holds a 429 and reads the answer")
+    finally:
+        ats._host_gate = real_gate
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_logo_finder_never_retries_a_refusal() -> int:
+    """fetch_logos.due never re-asks, --retry or not, a company whose last
+    failure was a refusal - robots.txt or the run refusing, a 401/403/429, a
+    challenge, a bot wall - unless its website now names another host; a
+    transport failure is retried. And its reads queue at the host gate, a 429
+    held there. FAILS if --retry would ask a site that refused us again."""
+    import ats
+    import fetch_logos as fl
+    errors = 0
+    site = "https://www.acme-logo.test"
+    for note in ("blocked to non-browser clients (403)", "blocked to non-browser clients (429)",
+                 "refused: robots.txt on acme-logo.test asks crawlers not to read /",
+                 "refused earlier this run (HTTP 403): not asked", "bot wall, not the site (200, 900b)",
+                 "robots.txt on www.acme-logo.test answered HTTP 403; kept out",
+                 "refused: HTTP 200: acme-logo.test answered a challenge (a Cloudflare challenge, cf-mitigated)"):
+        log = {"c": {"ok": False, "note": note, "site": site, "on": "2026-12-20"}}
+        for retry in (False, True):
+            if fl.due("c", log, set(), set(), retry, site):
+                errors += fail(f"--retry={retry} asks again a site whose last answer was {note!r}")
+        if fl.due("c", log, set(), set(), True, "https://acme-logo.test/"):
+            errors += fail(f"a refused site's other address form ({note!r}) is asked again: one host is one target")
+        if not fl.due("c", log, set(), set(), False, "https://another-site.test"):
+            errors += fail("a refused company whose website now names another host is never looked at again")
+    for note in ("site unreachable (ConnectTimeout)", "site unreachable (SSLError)",
+                 "robots.txt on acme-logo.test answered HTTP 503; kept out"):
+        log = {"c": {"ok": False, "note": note, "site": site}}
+        if not fl.due("c", log, set(), set(), True, site):
+            errors += fail(f"--retry no longer re-asks a transport failure ({note!r})")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    real_gate = ats._host_gate
+    try:
+        url = f"https://logo.{_CFR}/"
+        with _CfrNet(tmp / "logo.json", {url: (429, "slow", {"Retry-After": "90"})}) as net:
+            gated: list = []
+            ats._host_gate = lambda u, real=real_gate: (gated.append(u), real(u))[1]
+            try:
+                res = fl.fetch_one(("c", url, "Acme", False))
+            finally:
+                ats._host_gate = real_gate
+            pages = [u for m, u in net.sent if not u.endswith("/robots.txt")]
+            if not pages or [u for u in pages if u not in gated]:
+                errors += fail(f"the logo finder sent {pages} past the host gate ({gated})")
+            if ats._HOST_NOT_BEFORE.get(f"logo.{_CFR}", 0.0) < time.monotonic() + 60:
+                errors += fail("the logo finder's 429 was not held at the host's gate (ats._held)")
+            if res.get("ok") or not fl.refused_logged({"ok": False, "note": res.get("note")}):
+                errors += fail(f"the logo finder's 429 is logged as {res.get('note')!r}, which --retry would re-ask")
+    finally:
+        ats._host_gate = real_gate
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_blocked_sources_check_runs_on_github_only_and_skips_refusals() -> int:
+    """blocked_sources.py --check refuses to run unless GITHUB_ACTIONS is
+    'true' (exit 2, nothing asked, nothing written: a person's Mac run is a
+    retry from another machine), and on GitHub leaves alone every source whose
+    last answer was a refusal, asking only one that last gave no answer.
+    FAILS if --check asks a refused source again, or runs off GitHub."""
+    import blocked_sources as bs
+    errors = 0
+    rows = [{"id": "walled.test", "status": "blocked", "answer": "HTTP 403 for https://www.walled.test/",
+             "pages_tried": ["https://www.walled.test/"]},
+            {"id": "challenged.test", "status": "blocked",
+             "answer": "HTTP 200: challenged.test answered a challenge (a Cloudflare challenge, cf-mitigated)",
+             "pages_tried": ["https://challenged.test/"]},
+            {"id": "slow.test", "status": "blocked", "answer": "HTTP 429 rate limited for https://slow.test/",
+             "pages_tried": ["https://slow.test/"]},
+            {"id": "robots.test", "status": "blocked", "answer": "robots.txt asks crawlers not to read /",
+             "pages_tried": ["https://robots.test/"]},
+            {"id": "silent.test", "status": "blocked", "answer": "network error: ConnectTimeout",
+             "pages_tried": ["https://silent.test/"]}]
+    asked: list = []
+    keep = (bs.FILE, bs.answer, sys.argv[:], os.environ.get("GITHUB_ACTIONS"))
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        bs.FILE = tmp / "blocked_sources.json"
+        bs.answer = lambda u: (asked.append(u), ("read (1 characters)", True))[1]
+        for env in (None, "false", "1"):
+            bs.FILE.write_text(json.dumps(rows))
+            before = bs.FILE.read_text()
+            if env is None:
+                os.environ.pop("GITHUB_ACTIONS", None)
+            else:
+                os.environ["GITHUB_ACTIONS"] = env
+            sys.argv = ["blocked_sources.py", "--check"]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = bs.main()
+            if code != 2 or asked or bs.FILE.read_text() != before:
+                errors += fail(f"blocked_sources --check ran with GITHUB_ACTIONS={env!r}: exit {code}, asked "
+                               f"{asked}: a Mac's run is a retry from another machine")
+            asked.clear()
+        os.environ["GITHUB_ACTIONS"] = "true"
+        bs.FILE.write_text(json.dumps(rows))
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = bs.main()
+        if code != 0 or asked != ["https://silent.test/"]:
+            errors += fail(f"on GitHub, --check asked {asked} (exit {code}): only the source that gave no answer "
+                           f"may be asked; a refused one is left alone")
+    finally:
+        bs.FILE, bs.answer, sys.argv = keep[0], keep[1], keep[2]
+        if keep[3] is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = keep[3]
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_scrub_files_every_refusal_as_one_that_turns_a_host_away() -> int:
+    """read_page._status_of (the scrub's fetch log reads it, scrub_common) files
+    a challenge at any status, a host refused earlier this run and any error
+    marked a refusal (Rippling's) under a status in scrub_dates.REFUSALS - the
+    set that turns a host away - never "network", which the scrub would ask
+    again. FAILS if a refusal reads as the network."""
+    import ats
+    import read_page
+    import scrub_dates
+    errors = 0
+    for exc in (ats.Challenged(f"https://c.{_CFR}/x", 200, "cf-mitigated: challenge"),
+                ats.Challenged(f"https://c.{_CFR}/x", 202, "sgcaptcha"),
+                ats.Challenged(f"https://c.{_CFR}/x", 403, "cf-mitigated: challenge"),
+                ats.RefusedEarlier(f"https://r.{_CFR}/x", f"r.{_CFR}", "HTTP 403"),
+                ats.AtsError("Rippling answered our crawler a Cloudflare challenge: left alone", refusal=True),
+                ats.AtsError(f"HTTP 401 for https://k.{_CFR}/x"),
+                ats.RateLimited(f"https://s.{_CFR}/x", 3600)):
+        status = read_page._status_of(exc)[0]
+        if status not in scrub_dates.REFUSALS:
+            errors += fail(f"{type(exc).__name__} {str(exc)[:60]!r} is filed {status!r}, not a status that turns "
+                           f"a host away ({scrub_dates.REFUSALS}): the scrub would ask it again")
+    if read_page._status_of(ats.AtsError("network error: timed out"))[0] != "network" \
+            or read_page._status_of(ats.AtsError(f"HTTP 404 for https://g.{_CFR}/x"))[0] != "http_404":
+        errors += fail("a network error or a 404 is filed as a refusal now")
+    return errors
+
+
+def check_the_desk_holds_the_scheduled_checks_refusals() -> int:
+    """admin.desk_refusal names a reason for any address on a host the weekly
+    link check (link_health.json: 401, 403, 429, SiteGround's 202, or filed
+    'refused') or the conference scrub's tries (a host in its refused list,
+    its rest not run out) recorded refusing GitHub's runner - every address
+    form - so no desk probe asks it from the Mac; a 404 or a timeout there, or
+    a scrub rest run out, holds nothing. FAILS if the desk may probe a host
+    the link check saw refuse."""
+    import admin
+    errors = 0
+    health = {"checked_on": "2026-12-23", "links": {
+        "a": [{"kind": "unread", "status": 403, "url": "https://www.lh403.test/", "final": "https://www.lh403.test/"}],
+        "b": [{"kind": "unread", "status": None, "why": "refused", "url": "https://lhref.test/careers",
+               "final": "https://lhref.test/careers"}],
+        "c": [{"kind": "unread", "status": 429, "url": "https://start.test/", "final": "https://lh429.test/"}],
+        "d": [{"kind": "unread", "status": 404, "url": "https://lh404.test/", "final": "https://lh404.test/"},
+              {"kind": "unread", "status": None, "why": "timed out", "url": "https://lhslow.test/",
+               "final": "https://lhslow.test/"}]}}
+    tries = {"facts": {"Fair 2026": {"outcome": "refused", "rest_until": "2999-01-01",
+                                     "refused": [{"host": "www.fair403.test", "status": "http_403"}]},
+                       "Old 2025": {"outcome": "refused", "rest_until": "2000-01-01",
+                                    "refused": [{"host": "rested.test", "status": "http_403"}]}},
+             "dates": {"Thin 2026": {"outcome": "thin", "rest_until": "2999-01-01",
+                                     "refused": [{"host": "thin.test", "status": "thin"}]}}}
+    keep = admin.read
+    try:
+        admin.read = lambda name, default: (health if name == "link_health.json" else tries
+                                            if name == "conference_scrub_tries.json" else default)
+        for u in ("https://lh403.test/careers", "http://www.lh403.test/", "https://lhref.test/",
+                  "https://www.lh429.test/x", "https://start.test/", "https://fair403.test/agenda"):
+            if not admin.desk_refusal(None, [u], companies=[], board={}):
+                errors += fail(f"the desk may probe {u}, a host the scheduled checks recorded refusing GitHub")
+        for u in ("https://lh404.test/", "https://lhslow.test/", "https://rested.test/", "https://thin.test/"):
+            why = admin.desk_refusal(None, [u], companies=[], board={})
+            if why:
+                errors += fail(f"the desk refuses {u}, which no check recorded refusing: {why!r}")
+    finally:
+        admin.read = keep
+    return errors
+
+
+def check_the_redirect_sweep_holds_a_429() -> int:
+    """redirect_sweep.landing's 429 goes through ats._held: the host's gate is
+    held for its Retry-After (and the job's file told), so the next homepage
+    on that host waits. FAILS if a 429's Retry-After is ignored."""
+    import ats
+    import redirect_sweep
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfg-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        url = f"https://sweep.{_CFR}/"
+        with _CfrNet(tmp / "sweep.json", {}):
+            host, code = redirect_sweep.landing(url, one=lambda u: _CfgResp(u, 429, {"Retry-After": "90"}))
+            if code != 429 or ats._HOST_NOT_BEFORE.get(f"sweep.{_CFR}", 0.0) < time.monotonic() + 60:
+                errors += fail(f"the redirect sweep's 429 ({host}, {code}) did not hold the host's gate: "
+                               f"its Retry-After is not honoured")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
@@ -143429,8 +143855,16 @@ def main() -> int:
     errors += check_a_robots_txt_that_refuses_lets_nothing_out()
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
     errors += check_the_detail_loop_stops_at_the_first_refusal()
-    errors += check_the_nightlys_crawling_steps_share_one_file_of_refusals()
+    errors += check_every_crawling_step_shares_its_jobs_file_of_refusals()
     errors += check_a_refusal_is_held_for_the_hours_the_crawler_page_says()
+    errors += check_a_429_hold_is_one_host_whatever_its_address_form()
+    errors += check_a_429_hold_is_honoured_by_the_jobs_later_steps()
+    errors += check_discovery_and_the_add_company_review_read_every_answer_for_a_refusal()
+    errors += check_the_logo_finder_never_retries_a_refusal()
+    errors += check_blocked_sources_check_runs_on_github_only_and_skips_refusals()
+    errors += check_the_scrub_files_every_refusal_as_one_that_turns_a_host_away()
+    errors += check_the_desk_holds_the_scheduled_checks_refusals()
+    errors += check_the_redirect_sweep_holds_a_429()
     errors += check_a_lasting_429_is_never_asked_again_by_a_board_reader()
     errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()

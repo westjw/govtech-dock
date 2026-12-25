@@ -205,6 +205,7 @@ jobs:
         timeout-minutes: 25
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           SCRUB_DRY_RUN: ${{ inputs.dry_run }}
           SCRUB_REACH_ONLY: ${{ inputs.reach_only }}
           SCRUB_STAGES: ${{ inputs.stages }}
@@ -231,6 +232,7 @@ jobs:
         timeout-minutes: 100
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SCRUB_MAX_USD: ${{ inputs.max_usd }}
           SCRUB_DRY_RUN: ${{ inputs.dry_run }}

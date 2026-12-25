@@ -379,6 +379,13 @@ class Fetch:
 BODY_CAP = 600_000
 
 
+def said_at_door(f: Fetch) -> str:
+    """What a blocked fetch was told, for its note: "HTTP <status>", or - a
+    host refused earlier this run, which was sent nothing - the refusal's own
+    words (2026-12-25, "comply with cloudflare")."""
+    return f"HTTP {f.status}" if f.status else (" ".join(str(f.text or "").split())[:120] or "refused")
+
+
 def get(url: str) -> Fetch:
     import requests
     # PACED, like every other fetch here. This function keeps its own body
@@ -394,8 +401,18 @@ def get(url: str) -> Fetch:
         # (connect, read) rather than one number. A bare timeout still let an
         # ssl.read sit for over a minute, which stalls a worker and - with an
         # in-order result iterator - stalled the entire sweep's reporting.
-        return requests.get(u, headers=ats.UA, timeout=(5, PROBE_TIMEOUT),
-                            allow_redirects=False, stream=True)
+        r = requests.get(u, headers=ats.UA, timeout=(5, PROBE_TIMEOUT),
+                         allow_redirects=False, stream=True)
+        # EVERY ANSWER IS READ FOR A REFUSAL, AT EVERY HOP (2026-12-25, the
+        # owner: "comply with cloudflare"): a 429 is held at the host's gate
+        # (ats._held: its Retry-After honoured, the job's file told, and a
+        # 429 that comes again refuses the host); a challenge raises
+        # ats.Challenged; a 401 or 403 notes the host refused for the run, so
+        # no other probe of this sweep - nor a later step of the job - asks it.
+        if r.status_code == 429:
+            ats._held(u, r)
+        ats._answer_refuses(u, r, read=False)
+        return r
     try:
         # robots.txt first, at every redirect hop (owner's ruling, 2026-10-09).
         # A refusal is its own outcome: it says nothing about the company's
@@ -409,6 +426,16 @@ def get(url: str) -> Fetch:
         r.close()
     except ats.RobotsRefused as exc:
         return Fetch(url=url, outcome="robots", status=0, text=str(exc))
+    except ats.AtsError as exc:
+        # A CHALLENGE, OR A HOST REFUSED EARLIER THIS RUN, IS THE DOOR SHUT
+        # (2026-12-25, "comply with cloudflare"): "blocked", never "no board"
+        # and never an error retried as the network's - nothing was read.
+        if ats.refused_us(exc):
+            st = getattr(exc, "status", 0)
+            return Fetch(url=url, outcome="blocked", status=st if isinstance(st, int) else 0,
+                         text=str(exc)[:200])
+        return Fetch(url=url, outcome="error", status=0,
+                     text=type(exc.__cause__ or exc).__name__)
     except Exception as exc:
         return Fetch(url=url, outcome="error", status=0,
                      text=type(exc.__cause__ or exc).__name__)
@@ -421,8 +448,9 @@ def get(url: str) -> Fetch:
         body = raw.decode(enc, errors="replace")
     except LookupError:
         body = raw.decode("utf-8", errors="replace")
-    # 202 is SiteGround's tell; the rest are the usual refusals.
-    if r.status_code in (202, 403, 429, 503):
+    # 202 is SiteGround's tell; the rest are the usual refusals (a 401 one
+    # too since 2026-12-25, "comply with cloudflare": it was read as a page).
+    if r.status_code in (202, 401, 403, 429, 503):
         return Fetch(status=r.status_code, url=str(r.url), outcome="blocked")
     # The size gate is load-bearing: a real 135KB page can carry "Just a moment"
     # inside a Turnstile widget on its contact form. Only a small body that is
@@ -1007,7 +1035,7 @@ def probe(company: dict) -> dict:
                 "note": f"could not fetch the site: {home.text[:80]}"}
     if home.outcome == "blocked":
         return {"id": company["id"], "found": None, "retry_soon": True,
-                "note": f"blocked at the door (HTTP {home.status})"}
+                "note": f"blocked at the door ({said_at_door(home)})"}
     if home.outcome != "ok":
         return {"id": company["id"], "found": None, "retry_soon": True,
                 "note": f"could not fetch the site ({home.text or home.status})"}
@@ -1262,7 +1290,7 @@ def probe(company: dict) -> dict:
             # is tried. A careers page read before the refusal was still
             # read (Caliper's /jobs.htm, 2026-11-29).
             blocked_note = {"id": company["id"], "found": None, "retry_soon": True,
-                            "note": f"blocked at {place(target)} (HTTP {r.status})"}
+                            "note": f"blocked at {place(target)} ({said_at_door(r)})"}
             stopped = True
             return None
         if r.outcome == "notfound":

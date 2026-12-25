@@ -115,6 +115,7 @@ jobs:
       - name: Read each company's own site in a browser
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           PART: ${{ matrix.part }}
           PARTS: ${{ strategy.job-total }}
           BUDGET: ${{ inputs.budget }}

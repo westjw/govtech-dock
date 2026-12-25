@@ -19,9 +19,17 @@ instead.
 WHAT IT IS NOT. It is not the "Blocked boards" queue, which is a retry pile of
 COMPANIES whose own website turned a probe away. These are SOURCES - pages we
 cite, not companies we monitor - so they sit in their own tab, and nothing
-here is retried on a clock. `--check` is run by a person (or a research pass)
-and asks each site once, with the repo's own fetcher, which honours
-robots.txt and says who it is.
+here is retried on a clock. `--check` asks each site once, with the repo's
+own fetcher, which honours robots.txt and says who it is.
+
+`--check` RUNS ON GITHUB ONLY, AND NEVER RE-ASKS A REFUSAL (2026-12-25, the
+owner: "comply with cloudflare"). Cloudflare's verified-bot review asked that
+a target that refused us is not asked again from another machine or network:
+a person's hand-run on the Mac is exactly that, so --check refuses to run
+anywhere GITHUB_ACTIONS is not 'true' (exit 2, nothing asked), and even there
+a source whose last answer was a refusal (a 401/403/429, a challenge,
+robots.txt, a host refused earlier) is left alone. Only a source that last
+gave no answer at all (a network error) is asked again.
 
 A SITE THAT ANSWERS AGAIN is marked `open` and stays in the log until a person
 dismisses it in the admin, so a block that lifted is seen and not assumed.
@@ -32,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import pathlib
 import sys
 
@@ -67,11 +76,33 @@ def answer(url: str) -> tuple[str, bool]:
     return f"read ({len(getattr(page, 'text', '') or '')} characters)", True
 
 
+def refused_before(row: dict) -> bool:
+    """Was this source's last answer a refusal: a 401/403/429, a challenge,
+    robots.txt, a host refused earlier? (Its words, as answer() kept them;
+    a network error is no refusal.)"""
+    import ats
+    said = " ".join(str(row.get("answer") or "").split())
+    if not said or row.get("status") == "open":
+        return False
+    low = said.lower()
+    return (ats.refused_us(ats.AtsError(said)) or low.startswith(("robots.txt", "refused earlier"))
+            or "challenge" in low or "cf-mitigated" in low)
+
+
+def on_github() -> bool:
+    """Is this GitHub's runner (GITHUB_ACTIONS is 'true' there, and only there)?"""
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
 def check(rows: list) -> list:
     today = dt.date.today().isoformat()
     for r in rows:
         pages = r.get("pages_tried") or []
         if not pages:
+            continue
+        if refused_before(r):
+            # (a refused source is not asked again, from any machine)
+            print(f"  {r['id']}: left alone, its last answer was a refusal ({str(r.get('answer'))[:60]})")
             continue
         said, ok = answer(pages[0])
         r["answer"] = said
@@ -107,6 +138,11 @@ def main() -> int:
         rows = add(rows, a.add, a.name or a.add, a.kind, a.why, a.page)
         save(rows)
     elif a.check:
+        if not on_github():
+            print("blocked_sources.py --check runs on GitHub only: asking these sites again from this "
+                  "machine is asking a site that refused us from another machine (owner, 2026-12-25: "
+                  "\"comply with cloudflare\"). Nothing was asked.", file=sys.stderr)
+            return 2
         rows = check(rows)
         save(rows)
     for r in rows:

@@ -140,6 +140,17 @@ def _status_of(exc: Exception) -> tuple[str, float | None, str]:
         return "robots", None, why
     if isinstance(exc, ats.RateLimited):
         return "http_429", exc.retry_after, why
+    # A REFUSAL BY ITS OWN MARK, BEFORE ITS WORDS (2026-12-25, the owner:
+    # "comply with cloudflare"). A challenge ("HTTP 200: <host> answered a
+    # challenge ..."), a host refused earlier this run ("refused earlier this
+    # run: ..."), Rippling's refusal: none reads "HTTP <n> for", so each fell
+    # to "network" - which the scrub retries and never counts as the host
+    # turning it away. Each is filed under the status it names where that is
+    # a 401/403/429, else as a 403: all in the scrub's set of statuses that
+    # turn a host away (scrub_dates.REFUSALS), so it is never asked again.
+    if isinstance(exc, ats.AtsError) and (getattr(exc, "refusal", False) or ats.refused_us(exc)):
+        named = re.match(r"HTTP (401|403|429)\b", str(exc))
+        return (f"http_{named.group(1)}" if named else "http_403"), None, why
     m = re.match(r"HTTP (\d{3}) for ", str(exc))
     if isinstance(exc, ats.AtsError) and m:
         return f"http_{m.group(1)}", None, why

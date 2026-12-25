@@ -65,6 +65,7 @@ jobs:
       - name: Probe the companies that have come due
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: |
           # BOUNDED, like the news sweep. Unbounded, one slow Sunday runs into
           # the timeout and the whole sweep is lost rather than partly done.

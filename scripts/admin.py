@@ -4164,6 +4164,9 @@ def act_retry_board(body: dict) -> dict:
 #     browser reads by;
 #   - any Workday, Rippling or Gusto board, while those refuse (DESK_PLATFORMS_REFUSED;
 #     Workday for as long as workday_snapshot.PAUSED holds the Mac's read paused);
+#   - any address on a host the weekly link check (data/link_health.json) or
+#     the conference scrub's tries (data/conference_scrub_tries.json) recorded
+#     refusing GitHub's runner (recorded_refusals);
 #   - a host this process has seen refuse (ats.refused_host).
 # An edit the person made is still saved; the answer says plainly that the probe
 # was skipped and why. A reason is a sentence the desk shows as it stands.
@@ -4239,6 +4242,56 @@ def last_run_refusals(companies: list, board: dict) -> tuple[dict, dict]:
     return by_co, by_host
 
 
+# THE SCHEDULED CHECKS' REFUSALS HOLD AT THE DESK TOO (2026-12-25, the owner:
+# "comply with cloudflare"). The weekly link check (data/link_health.json)
+# and the conference scrub (data/conference_scrub_tries.json) each record
+# the sites that turned GitHub's runner away; a desk probe of one is the
+# same target asked again from another machine. A link check row is a
+# refusal where it answered 401, 403 or 429, SiteGround's 202, or was filed
+# "refused" (a challenge, robots.txt itself refusing, a host the run held
+# refused); a scrub try is one where a host it names is in the scrub's
+# statuses that turn a host away, while its rest has not run out.
+_LINK_REFUSED_STATUSES = (202, 401, 403, 429)
+_SCRUB_TURNED = ("robots", "http_401", "http_403", "http_429", "challenge")
+
+
+def recorded_refusals(today: str | None = None) -> dict:
+    """{host key: why} for every host the last link check or the conference
+    scrub's tries recorded refusing GitHub's runner, keyed as the run keys
+    them (ats.refusal_key: the www/apex twin and http are one host)."""
+    today = today or dt.date.today().isoformat()
+    out: dict = {}
+    health = read("link_health.json", {})
+    links = health.get("links") if isinstance(health.get("links"), dict) else {}
+    for rows in links.values():
+        for r in rows if isinstance(rows, list) else ():
+            if not isinstance(r, dict) or r.get("kind") != "unread":
+                continue
+            status = r.get("status")
+            if not (status in _LINK_REFUSED_STATUSES or (status is None and r.get("why") == "refused")):
+                continue
+            said = (f"the link check of {health.get('checked_on') or 'last week'} was answered "
+                    + (f"HTTP {status}" if status is not None else "with a refusal"))
+            for u in (r.get("final"), r.get("url")):
+                k = ats.refusal_key(u) if isinstance(u, str) and u else ""
+                if k:
+                    out.setdefault(k, said)
+    tries = read("conference_scrub_tries.json", {})
+    for part in ("cards", "dates", "facts", "floors"):
+        sec = tries.get(part) if isinstance(tries.get(part), dict) else {}
+        for name, t in sec.items():
+            if not isinstance(t, dict) or str(t.get("rest_until") or "9999") < today:
+                continue
+            for h in t.get("refused") or []:
+                if not isinstance(h, dict) or h.get("status") not in _SCRUB_TURNED:
+                    continue
+                k = ats.refusal_key(h.get("host") or "")
+                if k:
+                    out.setdefault(k, f"the conference scrub of {t.get('tried') or 'its last run'} was "
+                                      f"answered {h.get('status')} for {str(name)[:60]}")
+    return out
+
+
 def _platform_of(url) -> str:
     try:
         host = (urllib.parse.urlsplit(str(url or "")).hostname or "").lower()
@@ -4294,6 +4347,7 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
                         f"site is not asked again from this machine")
         address = _block_address(block)
         urls = list(urls) + ([address] if address else [])
+    recorded = None                       # (recorded_refusals(), read once if an address is asked about)
     for u in urls:
         if not u:
             continue
@@ -4303,6 +4357,11 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
         k = ats.refusal_key(u)
         if k and k in by_host:
             return (f"{k} refused the last GitHub run ({by_host[k][:120]}): a refused site is not asked "
+                    f"again from this machine")
+        if recorded is None:
+            recorded = recorded_refusals()
+        if k and k in recorded:
+            return (f"{k} refused GitHub's runner ({recorded[k][:120]}): a refused site is not asked "
                     f"again from this machine")
         why = ats.refused_host(u)
         if why:
