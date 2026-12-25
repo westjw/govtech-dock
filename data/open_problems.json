@@ -1727,10 +1727,10 @@
     "area": "companies",
     "topic": "descriptions",
     "kind": "pile",
-    "count": 198,
-    "status": "open",
-    "subject": "198 roles on board types the nightly ad reader cannot ask",
-    "says": "Counted on the board of 2026-12-24. The nightly ad reader works from a posting's public address. These types need a key the board does not keep, or have no reader: Rippling 91 (the record's uuid; every posting carries the board's address), Eightfold 32 (the position id), ADP 36 (no ad reader), Phenom 31 (the job's ids), Oracle 7 (the requisition id), IBM 1 (its page answers our crawler 202 and empty). Besides these, 133 roles, 129 of them on companies' own sites, share one address with another title or carry the careers page's own, so there is no page of their own to ask. Each of these roles says 'we have not been able to read this ad' with a link. Paylocity, Workday and TriNet Hire have rows of their own.",
+    "count": 197,
+    "status": "resolved",
+    "subject": "197 roles on board types the nightly ad reader cannot ask",
+    "says": "Counted on the board of 2026-12-24. The nightly ad reader works from a posting's public address. These types need a key the board does not keep, or have no reader: Rippling 90 (the record's uuid; every posting carries the board's address), Eightfold 34 (the position id), ADP 34 (no ad reader), Phenom 31 (the job's ids), Oracle 7 (the requisition id), IBM 1 (its page answers our crawler 202 and empty). Besides these, 94 roles on companies' own sites share one address with another title or sit on the careers page itself, so there is no page of their own to ask. Each of these roles says 'we have not been able to read this ad' with a link. Paylocity, Workday and TriNet Hire have rows of their own.",
     "next": "An agent has each fetcher hand its private posting address to the store beside the row (jd_store.key_of already takes a _jd_key; no fetcher sets one yet) and adds a reader per type to read_descriptions.READERS, Rippling first. Every run prints these counts under 'not asked'.",
     "filed_by": "agent:descriptions-lane-2026-12-24",
     "filed_on": "2026-12-24",
@@ -1738,7 +1738,10 @@
       "scripts/read_descriptions.py",
       "scripts/jd_store.py",
       "scripts/ats.py"
-    ]
+    ],
+    "resolved_on": "2026-12-24",
+    "resolved_by": "agent:descriptions-lane-2026-12-24",
+    "resolved_why": "The nightly ad reader asks Rippling, ADP, Eightfold, Phenom and Oracle now, each answer held to the posting's own id and title, and careers pages several titles share (scripts/read_descriptions.py, scripts/page_ad.py). IBM's one role stays unread: its page answers our crawler 202 and empty. What the page reader refuses has a row of its own."
   },
   {
     "id": "co-jd-role-review-reads-ads-twice",
@@ -1774,5 +1777,22 @@
     "filed_by": "agent:session-2026-12-24",
     "filed_on": "2026-12-24",
     "status": "open"
+  },
+  {
+    "id": "co-jd-company-pages-with-no-readable-ad",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "pile",
+    "count": 68,
+    "status": "open",
+    "subject": "68 roles on companies' own sites whose page gives no ad a reader can prove",
+    "says": "Counted on the 108 company pages read by eye on 2026-12-24. 53 roles sit on careers pages that print a line a job, draw the ads with script, or print a text too short to call the ad (22 of them on one company's page). 15 more have a page of their own that the reader refuses: 5 are PDFs, 2 draw the ad with script, 1 is the company's list and not the posting, and the rest carry a title worded differently from the board's or almost no text. The reader says 'not read' on purpose: a wrong ad under a job is worse than none. The pages not looked at yet will add to this; the nightly run prints its own counts by outcome.",
+    "next": "An agent looks at the script-drawn pages first (does the page load a public list the crawl could read?), then the PDFs (a PDF text reader held to the same title test), and corrects the board titles that differ from the company's own.",
+    "filed_by": "agent:descriptions-lane-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "scripts/page_ad.py",
+      "scripts/read_descriptions.py"
+    ]
   }
 ]

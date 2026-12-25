@@ -330,6 +330,11 @@ class AtsError(Exception):
     pass
 
 
+class OtherPosting(AtsError):
+    """A posting's own address answered, and not as the posting asked about:
+    another id, or another title. Its ad is never filed under ours."""
+
+
 class RobotsRefused(AtsError, robots.Refused):
     """robots.txt asks crawlers not to read the page, or its server would not
     say (a 5xx). scripts/robots.py. A robots.txt that did not answer at all is
@@ -2830,9 +2835,20 @@ def oracle_ad(host: str, site: str, req_id: str, title: str) -> str:
     items = _ora_json(url).get("items")
     it = items[0] if isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict) else None
     if it is None or it.get("Id") != req_id or _text(it.get("Title")) != _text(title):
-        raise AtsError(f"the detail does not answer as that posting ({req_id}) on {site} ({url})")
+        raise OtherPosting(f"the detail does not answer as that posting ({req_id}) on {site} ({url})")
     parts = [plain_html(it[k]) for k in ORACLE_AD_FIELDS if isinstance(it.get(k), str)]
     return ad_join(p for p in parts if p)
+
+
+def oracle_ad_at(url: str, ref, title: str) -> str:
+    """oracle_ad for the posting a board row's own address names (the address
+    ends in the requisition's Id: oracle_posting_url), or AtsError for an
+    address that is not a posting of this site."""
+    host, site = oracle_ref(ref)
+    rid = (url or "").rstrip("/").rsplit("/", 1)[-1]
+    if not _ORA_ID.fullmatch(rid) or oracle_posting_url(host, site, rid) != (url or "").rstrip("/"):
+        raise AtsError(f"{url} is not a posting of {site} on {host}")
+    return oracle_ad(host, site, rid, title)
 
 
 def fetch_oracle(ref) -> list[dict]:
@@ -3108,6 +3124,11 @@ def _rippling_detail(url: str) -> tuple[str, dict | None]:
     post = _json(resp)
     if not isinstance(post, dict) or post.get("uuid") != url.rsplit("/", 1)[-1]:
         return "", None
+    return _rippling_text(post), _rippling_comp(post.get("payRangeDetails"))
+
+
+def _rippling_text(post: dict) -> str:
+    """The ad in one record: its `description`, one HTML text or named parts."""
     body = post.get("description")
     if isinstance(body, dict):
         jd = ad_join([plain_html(v) for v in body.values() if isinstance(v, str)])
@@ -3115,7 +3136,42 @@ def _rippling_detail(url: str) -> tuple[str, dict | None]:
         jd = plain_html(body if isinstance(body, str) else "")
     # (stripped only where there is something to strip: str.strip() hands back a
     # plain str, and the ad's shape rides on the Ad)
-    return (jd if jd == jd.strip() else jd.strip()), _rippling_comp(post.get("payRangeDetails"))
+    return jd if jd == jd.strip() else jd.strip()
+
+
+def rippling_records(slug: str) -> list[tuple[str, str]]:
+    """[(title, uuid)] of a board's own list, each posting once, in its order -
+    one request - or AtsError. FOR THE NIGHTLY READER of ads
+    (read_descriptions): a Rippling row carries the BOARD's address on purpose
+    (fetch_rippling: promoting the posting's own would move every id), so the
+    posting's record id is looked up here, the night it is wanted, and never
+    kept on the board. A board only its hosted page knows is not read."""
+    api = RIPPLING_API.format(slug=slug)
+    resp = _page(api, same_host=True)
+    _rippling_not_challenged(resp, api)
+    items = _json(resp)
+    if not isinstance(items, list):
+        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
+    out: dict[str, str] = {}
+    for item in items:
+        if isinstance(item, dict) and isinstance(item.get("name"), str) \
+                and _rippling_detail_api(slug, item.get("uuid")):
+            out.setdefault(item["uuid"], plain(item["name"]))
+    return [(title, uuid) for uuid, title in out.items() if title]
+
+
+def rippling_ad(slug: str, uuid: str, title: str) -> str:
+    """One posting's ad from its record (one request), or AtsError for a record
+    that is not that posting under that title."""
+    url = _rippling_detail_api(slug, uuid)
+    if not url:
+        raise AtsError(f"{str(uuid)[:60]!r} is not a Rippling posting's id")
+    resp = _page(url, same_host=True)
+    _rippling_not_challenged(resp, url)
+    post = _json(resp)
+    if not isinstance(post, dict) or post.get("uuid") != uuid or plain(str(post.get("name") or "")) != plain(title):
+        raise OtherPosting(f"{url} does not answer as that posting")
+    return _rippling_text(post)
 
 
 def _rippling_comp(ranges) -> dict | None:
@@ -3694,7 +3750,8 @@ def fetch_html(url: str) -> list[dict]:
 # (customFieldGroup.numberFields; 0.0 on every list row, 73 in a posting's
 # detail answer), a count of the people who applied - the employer's
 # internal data - and InternalPostingFlag; no row carries anything but the
-# fields named here. The detail answer (one request a posting) is not asked.
+# fields named here. The detail answer (one request a posting) is asked by the
+# nightly's ad reader alone (adp_ad, 2026-12-24), for the ad and nothing else.
 #
 # EVERY REQUEST IS ASKED IN PLACE (_adp_api): robots.txt asked at the hop
 # (_page; the host's robots.txt is an HTML sign-in page with no rule in it,
@@ -4162,6 +4219,36 @@ def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
 def fetch_adp(ref) -> list[dict]:
     cid, cc, lang = adp_ref(ref)
     return adp_rows(adp_requisitions(cid, cc, lang), cid, cc, lang)
+
+
+def adp_posting(url: str) -> tuple[str, str, str, str]:
+    """(cid, ccId, language, itemID) an ADP posting's address names
+    (adp_posting_url), each held to its own form, or AtsError."""
+    try:
+        parts = urllib.parse.urlsplit(url or "")
+        q = dict(urllib.parse.parse_qsl(parts.query))
+    except ValueError:
+        parts, q = None, {}
+    if parts is None or f"{parts.scheme}://{parts.netloc}{parts.path}" != ADP_POSTING \
+            or not _ADP_ITEM.fullmatch(q.get("jobId") or ""):
+        raise AtsError(f"{str(url)[:200]} is not an ADP posting's address")
+    return (*adp_ref("|".join((q.get("cid") or "", q.get("ccId") or "", q.get("lang") or ""))), q["jobId"])
+
+
+def adp_ad(url: str, title: str) -> str:
+    """The ad of one ADP posting, by its address: the career centre's public
+    record of it (the list's own address with the itemID after it, one request,
+    _adp_api; measured 2026-12-24), or AtsError for a record that is not that
+    posting under that title. ONLY requisitionDescription IS READ: the record
+    also counts the people who applied (ApplicantCount), which is the
+    employer's own."""
+    cid, cc, lang, item = adp_posting(url)
+    ask = f"{ADP_LIST}/{item}?cid={cid}&ccId={cc}&lang={lang}&locale={lang}"
+    d = _adp_api(ask)
+    if d.get("itemID") != item or plain(str(d.get("requisitionTitle") or "")).casefold() != plain(title or "").casefold():
+        raise OtherPosting(f"{ask} does not answer as that posting")
+    jd = d.get("requisitionDescription")
+    return plain_html(jd) if isinstance(jd, str) else ""
 
 
 def adp_links(ref) -> tuple[str, list[tuple[str, str]]]:
@@ -8597,6 +8684,26 @@ def phenom_ad(url: str, base: str, job_id: str, seq: str) -> str:
     return plain_html(desc) if isinstance(desc, str) else ""
 
 
+def phenom_ad_at(url: str, ref, title: str) -> str:
+    """The same ad for a posting known by its address and title alone, as the
+    board keeps it (the nightly reader, read_descriptions): the page's one job
+    states the id the address carries - its jobId, or its jobSeqNo - and this
+    very title, on this site, or AtsError. Nothing else on the page is read."""
+    base = phenom_base(ref)
+    m = _PH_POSTING.fullmatch(url or "")
+    if not m or m.group(1) != base:
+        raise AtsError(f"{url} is not a posting of {base}")
+    page = _ph_read(url)
+    app = phenom_app(page)
+    job = _ph_ddo(page, url).get("jobDetail") if app and app.get("baseUrl") == base else None
+    job = ((job.get("data") if isinstance(job, dict) else None) or {}).get("job")
+    if (not isinstance(job, dict) or m.group(2) not in (job.get("jobId"), job.get("jobSeqNo"))
+            or _text(job.get("title") if isinstance(job.get("title"), str) else "") != _text(title)):
+        raise OtherPosting(f"{url} does not answer as that posting on {base}")
+    desc = job.get("description")
+    return plain_html(desc) if isinstance(desc, str) else ""
+
+
 def fetch_phenom(ref) -> list[dict]:
     """The rows of the site's two searches, each read whole in one answer of
     its own API (see the notes above): the unfiltered page once - none inside
@@ -9872,17 +9979,32 @@ def eightfold_details_url(host: str, group: str, pid: int) -> str:
             f"&hl=en")
 
 
-def _ef_ad(host: str, group: str, pid: int) -> tuple[str, None]:
+def _ef_ad(host: str, group: str, pid: int, title: str | None = None) -> tuple[str, None]:
     """One posting's ad: data.jobDescription of its position_details, and
     nothing else of that answer (it can name the people a candidate would
-    work with: see THE AD ONLY BEHIND FETCH_DETAILS above)."""
+    work with: see THE AD ONLY BEHIND FETCH_DETAILS above) - but its `name`,
+    held to `title` where the caller has one."""
     url = eightfold_details_url(host, group, pid)
     d = _json(_page(url, same_host=True, may=_ef_stay(url)))
     data = d.get("data") if isinstance(d, dict) else None
     if not isinstance(data, dict) or _ef_id(data) != pid:
         raise AtsError(f"{url} is not this posting's details")
+    if title is not None and _text(data.get("name") if isinstance(data.get("name"), str) else "") != _text(title):
+        raise OtherPosting(f"{url} answers under another title than the board's row")
     jd = data.get("jobDescription")
     return (plain_html(jd) if isinstance(jd, str) else ""), None
+
+
+def eightfold_ad_at(url: str, ref, title: str) -> str:
+    """The ad of the posting a board row's own address names
+    (https://<host>/careers/job/<id>), one request, or AtsError for an address
+    on another host, or details that are not this posting's under this title (a
+    shared host answers for every tenant: _ef_ad holds the id, this the name)."""
+    host, group = eightfold_ref(ref)
+    key = eightfold_posting_key(url)
+    if key is None or not key.startswith(f"eightfold:{host}/"):
+        raise AtsError(f"{url} is not a posting on {host}")
+    return _ef_ad(host, group, int(key.rsplit("/", 1)[-1]), title)[0]
 
 
 _EF_KEPT: dict | None = None

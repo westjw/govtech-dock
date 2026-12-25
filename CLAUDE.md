@@ -9923,7 +9923,7 @@ fires.
   the build (it ran nowhere from 2026-08-29 to 12-24): each board type by its
   own reader in `ats.py`, every attempt a named outcome, exit 2 when a type
   with 10+ attempts reads under 30%; never Workday there, never linkedin.com,
-  never an address two titles share. `--fill` is the one-time, no-crawl fill
+  never Paylocity or TriNet Hire (the owner's call, by address too). `--fill` is the one-time, no-crawl fill
   (dry unless `--write`). `check_the_description_reader_asks_each_board_its_own_way`.
   After the review of 2026-12-24: the store takes out what a reader cannot
   see (zero-width characters, lone surrogates) BEFORE it looks for an
@@ -9969,6 +9969,25 @@ fires.
   copy with no line break never replaces that reading (a page flat itself waits
   `REREAD_DAYS` like any other).
   `check_an_ad_keeps_its_words_and_its_shape`.
+  The last unread types (2026-12-24, the owner: "the full jd for every
+  job"): ADP, Oracle, Eightfold and Phenom carry the posting's id in its own
+  address and Rippling's is looked up by title on the board's list, asked once
+  a night; an answer is filed only under the same id AND title
+  (`ats.OtherPosting`, `check_each_vendor_ad_is_held_to_its_posting`). A
+  company's own page with no JobPosting block is read by `scripts/page_ad.py`,
+  which refuses rather than guesses (another title, a list, a teaser, an
+  error, a closed job): `check_a_company_page_gives_only_this_postings_ad`.
+  A careers page that prints every ad is asked once and cut at the page's own
+  boundary (`check_a_careers_page_is_cut_where_each_ad_ends`); an address two
+  titles share, and the board's or careers page's own address EVEN WITH ONE
+  JOB ON IT (the next job there would be shown the first one's ad and pay), is
+  asked only by those two readers (`SHARED_TYPES`), and its ads, stamps and pay
+  are all keyed `address#posting id`; `build_board.own_board_addresses` is the
+  one answer to "is this the company's board"
+  (`check_a_shared_address_is_read_posting_by_posting`). After changing
+  page_ad, READ its output on real pages: 109 ads were checked by eye before
+  it shipped (79 own pages, 30 on careers pages; opening, headings, end),
+  none of them another job's.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in

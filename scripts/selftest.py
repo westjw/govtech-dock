@@ -70856,9 +70856,12 @@ def check_jd_backfill_targets_real_pages() -> int:
     The rule was a list of board types until 2026-12-24 and is held per
     POSTING now (a company's own site is read too, and 94 postings there share
     an address with another title or are the careers page itself). Re-derived
-    FROM THE BOARD rather than trusting the reader: no address the worklist
-    would ask is carried by two different titles at one company, is a
-    company's board or its ats ref, or is on a board type with no reader.
+    FROM THE BOARD rather than trusting the reader: an address that two
+    different titles at one company carry, or that is the company's board or
+    its ats ref, is asked only by the two readers that find each posting's own
+    ad there (Rippling's, by the record's id; a careers page's, section by
+    section: 2026-12-24), its rows say so, and each is filed and stamped under
+    the address AND its own posting id - never two postings under one key.
     """
     bad = 0
     import read_descriptions as rd
@@ -70870,32 +70873,53 @@ def check_jd_backfill_targets_real_pages() -> int:
     titles: dict[tuple, set] = {}
     for p in board.get("postings", []):
         titles.setdefault((p.get("company_id"), p.get("url")), set()).add(p.get("title"))
+    # (www.x.test/careers on file and x.test/careers/ on the posting are one page)
+    bare = lambda u: re.sub(r"^(https?://)?(www\.)?", "", str(u or "")).rstrip("/")  # noqa: E731
     boards = {}
     for o in board.get("organizations", []):
-        boards.setdefault(o.get("id"), set()).add(str(o.get("board_url") or "").rstrip("/"))
+        boards.setdefault(o.get("id"), set()).add(bare(o.get("board_url")))
     for c in companies:
         ref = (c.get("ats") or {}).get("ref")
         if isinstance(ref, str):
-            boards.setdefault(c.get("id"), set()).add(ref.rstrip("/"))
+            boards.setdefault(c.get("id"), set()).add(bare(ref))
+        if (c.get("ats") or {}).get("type") == "rippling":
+            boards.setdefault(c.get("id"), set()).add(f"ats.rippling.com/{ref}/jobs")
     rows = rd.worklist(board, companies, None)
     shared = [r for r in rows if len(titles.get((r["company_id"], r["url"]), ())) > 1]
-    is_board = [r for r in rows if r["url"].rstrip("/") in boards.get(r["company_id"], ())]
-    if shared or is_board:
-        r = (shared or is_board)[0]
-        bad += fail(f"read_descriptions would ask {len(shared)} address(es) that two different titles carry "
-                    f"and {len(is_board)} that are the company's board itself (first: {r['url'][:90]}): "
-                    f"those have no page of the posting's own, and reading one stamps every posting on it "
-                    f"read-and-empty, a pay silence nobody checked")
-    if len({(r["company_id"], r["url"]) for r in rows}) != len(rows):
-        bad += fail("read_descriptions' worklist asks one address twice in a run")
+    is_board = [r for r in rows if bare(r["url"]) in boards.get(r["company_id"], ())]
+    blind = [r for r in shared + is_board if r["ats"] not in ("html", "rippling")]
+    if blind:
+        bad += fail(f"read_descriptions would ask {len(blind)} row(s) at an address two titles carry, or the "
+                    f"company's board itself (first: {blind[0]['url'][:90]}), with a reader that cannot tell the "
+                    f"postings there apart: that stamps every posting on it read-and-empty, a pay silence nobody "
+                    f"checked")
+    # (a job ALONE at its board's address included: the next job there is another)
+    loose = [r for r in shared + is_board if len(r["ids"]) != 1 or r["key"] != f"{r['url']}#{r['ids'][0]}"]
+    if loose:
+        bad += fail(f"read_descriptions would file {len(loose)} posting(s) at a shared address or the company's "
+                    f"board under {loose[0].get('key')!r} for {loose[0]['ids'][:3]}: one job's ad would stand under "
+                    f"another's title. The key is the address and the posting's own id")
+    unsaid = [r for r in rows if bool(r.get("shares")) != (r in shared or r in is_board)]
+    if unsaid:
+        bad += fail(f"{len(unsaid)} row(s) of the description worklist do not say whether their address is the "
+                    f"posting's own (first: {unsaid[0]['url'][:90]}): the reader would take a careers page for "
+                    f"one posting's page")
+    plain = [r for r in rows if r not in shared and r not in is_board and r["key"] != r["url"]]
+    if plain or len({(r["company_id"], r["key"]) for r in rows}) != len(rows):
+        bad += fail("read_descriptions' worklist asks one posting twice in a run, or files one at an address of "
+                    "its own under another key")
     for r in rows:
         kind = (((by_id.get(r["company_id"]) or {}).get("ats") or {}).get("type") or "").lower()
         if r["ats"] not in rd.READERS or (r["ats"] != "html" and r["ats"] != kind):
             bad += fail(f"read_descriptions would read {r['url'][:80]} as {r['ats']!r}, which is not its "
                         f"company's board type ({kind!r}) or has no reader")
             break
-    if set(rd.READERS) & set(rd.NO_KEY_TYPES) or "rippling" in rd.READERS:
-        bad += fail("a board type is both read and listed as having no reader the board can call")
+    waiting = {"paylocity", "trinethire"}
+    if set(rd.READERS) & (set(rd.NO_KEY_TYPES) | waiting) or not waiting <= set(rd.NO_KEY_TYPES) \
+            or any(re.search(r"(^|\.)(paylocity|trinethire|linkedin)\.com$", (up.urlsplit(r["url"]).hostname or "").lower())
+                   for r in rows):
+        bad += fail("a board type is both read and listed as having no reader, or a vendor waiting for the owner "
+                    "(Paylocity, TriNet Hire) or LinkedIn would be asked")
     # AND NO WORKDAY ADDRESS FROM THE NIGHTLY, re-derived from the hosts and not
     # from the board types (review, 2026-12-24: the skip tested the company's
     # type, and an html-type company's two roles on its parent's Workday tenant
@@ -70914,6 +70938,724 @@ def check_jd_backfill_targets_real_pages() -> int:
                     f"(first: {on_wd[0][:90]}): only the owner's machine asks Workday, whatever board type "
                     f"the posting's company is filed as")
     return bad
+
+
+_PAGE_AD_DUTIES = ("Responsibilities include running the county renewal book, meeting clerks in person, writing the "
+                   "weekly forecast and training the two people who will join you on the road this spring. ")
+_PAGE_AD_NEEDS = ("You have five years of experience selling software to local government, a clean driving record and the "
+                  "patience for a procurement calendar that nobody in the room controls. ")
+
+
+def _page_ad_body(word: str) -> str:
+    """An invented ad's markup, `word` in every part of it."""
+    return (f"<h2>What you will do</h2><p>{word} works from Boise. {_PAGE_AD_DUTIES}</p>"
+            f"<ul><li>{word} duty one</li><li>{word} duty two</li></ul>"
+            f"<h2>Requirements</h2><p>{_PAGE_AD_NEEDS}{word} is paid a salary of $90,000.</p>")
+
+
+def check_a_company_page_gives_only_this_postings_ad() -> int:
+    """page_ad.posting_ad: the ad printed on a company's own posting page, or a
+    refusal by name - never a listing, an error, a teaser, another job's text.
+
+    114 of the 157 company-site postings asked on 2026-12-24 had their ad on
+    the page and no JobPosting block. The reader was judged by reading what it
+    took from 95 real pages (79 read, 16 refused, none wrong); these are the
+    shapes those pages came in, invented.
+    """
+    import page_ad
+    errors = 0
+    nav = ('<nav><a href="/">Home</a><a href="/careers">Careers</a></nav><div class="cookie-banner">We use cookies '
+           'to analyse traffic.</div>')
+    foot = ('<div class="related-jobs"><h3>Other jobs</h3><p>Payroll Clerk</p></div><form><label>First name</label>'
+            '<input></form><footer>Zephyr Records, all rights reserved. Privacy policy</footer>')
+    page = lambda title, body, doc=None, h="h1": (  # noqa: E731
+        f"<html><head><title>{doc if doc is not None else title + ' | Zephyr'}</title></head><body>{nav}"
+        f"<main><{h}>{title}</{h}>{body}</main>{foot}</body></html>")
+    ad = _page_ad_body("Zephyr")
+    others = ["Payroll Clerk", "Sales Engineer", "Field Trainer"]
+
+    def ask(html_, title="Account Executive", also=others, url="https://zephyr.test/careers/ae"):
+        try:
+            got = page_ad.posting_ad(html_, title, also, url)
+        except (page_ad.NoAd, page_ad.NotThisPosting, page_ad.Closed) as exc:
+            return type(exc).__name__, ""
+        return "read", ats.ad_shape(got)
+    # ---- read, whole, in shape, and nothing of the page round it
+    how, text = ask(page("Account Executive", ad))
+    if how != "read" or not text.startswith("## What you will do\n\nZephyr works") \
+            or "\n\n- Zephyr duty one\n- Zephyr duty two\n\n## Requirements\n\n" not in text \
+            or not text.endswith("$90,000."):
+        errors += fail(f"a company's own posting page: {how}, {text[:120]!r} ... {text[-80:]!r}: the ad comes whole, "
+                       f"with its headings, bullets and paragraphs, and ends where the ad ends")
+    for furniture in ("Home", "cookies", "Payroll Clerk", "First name", "rights reserved"):
+        if furniture in text:
+            errors += fail(f"the ad read from a company's own page carries the page's {furniture!r}")
+    reads = {
+        "the title with its place after it": ask(page("Account Executive (Boise, ID)", ad)),
+        "the title in an h2 the <title> repeats": ask(page("Account Executive", ad, h="h2")),
+        "'Apply now' in the middle of the ad": ask(page("Account Executive", ad.replace(
+            "<h2>Requirements", "<p>Apply now</p><h2>Requirements"))),
+    }
+    for what, (how, text) in reads.items():
+        if how != "read" or "Zephyr duty two" not in text or "$90,000" not in text:
+            errors += fail(f"a company's own page, {what}: {how}, {len(text)} characters: the whole ad was there")
+    twice = ask(page("Account Executive", f"<div>{ad}</div><div>{ad}</div>"))[1]
+    if twice.count("Zephyr duty one") != 1:
+        errors += fail(f"an ad the page prints twice (a desk copy and a phone copy) is filed "
+                       f"{twice.count('Zephyr duty one')} times over")
+    tail = ask(page("Account Executive", ad * 3 + "<p>Sales Engineer</p><p>Come and sell with us in Reno.</p>"))
+    if tail[0] != "read" or "Reno" in tail[1] or "Sales Engineer" in tail[1]:
+        errors += fail(f"a link to another opening after the ad: {tail[0]}, ending {tail[1][-60:]!r}: the ad ends "
+                       f"where the next job begins")
+    # ---- refused, each by its name
+    listing = "".join(f"<h3>{t}</h3><p>{_PAGE_AD_DUTIES}{_PAGE_AD_NEEDS}</p>" for t in others)
+    refused = {
+        "another job's page": (ask(page("Sales Engineer", ad)), "NotThisPosting"),
+        "a senior role's page": (ask(page("Senior Account Executive", ad)), "NotThisPosting"),
+        "the manager's page": (ask(page("Account Executive Manager", ad)), "NotThisPosting"),
+        "the careers page": (ask(page("Careers", listing + "<h3>Account Executive</h3><p>" + _PAGE_AD_DUTIES * 3 + "</p>",
+                                      doc="Careers | Zephyr"), url="https://zephyr.test/careers"), "NotThisPosting"),
+        "a list under the title": (ask(page("Account Executive", listing + ad)), "NotThisPosting"),
+        "a not-found page": (ask(page("Page not found", "<p>404</p>", doc="404")), "NoAd"),
+        "a sign-in page under the title": (ask(page("Account Executive", "<p>Sign in to continue. "
+                                                    + (_PAGE_AD_DUTIES + _PAGE_AD_NEEDS) * 2 + "</p>")), "NoAd"),
+        "a teaser": (ask(page("Account Executive", "<p>" + _PAGE_AD_DUTIES * 2 + _PAGE_AD_NEEDS + "Read more</p>")),
+                     "NoAd"),
+        "a label": (ask(page("Account Executive", "<p>Responsibilities and requirements: ask us.</p>")), "NoAd"),
+        "the company's story": (ask(page("Account Executive", "<p>" + "Zephyr was founded in a garage beside a river "
+                                         "and has moved twice since then. " * 12 + "</p>")), "NoAd"),
+        "the company's story and its benefits": (ask(page("Account Executive", "<p>" + "Zephyr was founded in a garage "
+                                                          "and its dental plan is the envy of the valley. " * 12
+                                                          + "</p>")), "NoAd"),
+        "a filled job": (ask(page("Account Executive", "<p>This position has been filled.</p>" + ad)), "Closed"),
+        "the title on forty lines": (ask(page("Account Executive", f"<h3>Account Executive</h3>{ad}" * 40)),
+                                     "NotThisPosting"),
+        "an empty shell": (ask("<html><head><title>Zephyr</title></head><body><div id=root></div></body></html>"),
+                           "NotThisPosting"),
+    }
+    for what, ((how, text), want) in refused.items():
+        if how != want or text:
+            errors += fail(f"a company's own page that is {what}: {how} ({len(text)} characters), not {want}: 'not "
+                           f"read' is always better than a wrong ad")
+    # A TEASER'S LINK IS A LINE OF ITS OWN (blind review, 2026-12-24: only words
+    # inside the last paragraph were ever tested, and 538 characters were filed)
+    some = f"<p>{_PAGE_AD_DUTIES * 2}{_PAGE_AD_NEEDS}</p>"
+    full = page_ad.MIN_AD < len(_PAGE_AD_DUTIES * 2 + _PAGE_AD_NEEDS) and ask(page("Account Executive", some))[0] == "read"
+    for what, more in {
+            "a link": '<a class="btn" href="/x">Read more</a>', "a link in a paragraph": '<p><a href="/x">Read more</a></p>',
+            "'Learn more'": '<p><a href="/x">Learn more</a></p>',
+            "'View full job description'": '<p><a href="/x">View full job description</a></p>',
+            "a button in a link": '<a href="/x"><button>Read more</button></a>',
+            "a link with the place under it": '<p><a href="/x">Read more</a></p><p>Boise, Idaho</p>',
+            "words in the paragraph": None}.items():
+        how, text = ask(page("Account Executive", some + more if more else some.replace("</p>", "View full job description</p>")))
+        if how != "NoAd" or not full:
+            errors += fail(f"a company's own page, a teaser that ends in {what}: {how} ({len(text)} characters): the "
+                           f"rest of the ad is a click away, and part of an ad is never filed as the whole")
+    outside = f"<div><h1>Account Executive</h1>{some}</div>"
+    how, _t = ask(f'<html><head><title>Account Executive</title></head><body><main>{outside}<a href="/x">Read more</a>'
+                  f'</main></body></html>')
+    if how != "NoAd":
+        errors += fail(f"a teaser whose 'Read more' stands just outside the box the text is in: {how}")
+    how, text = ask(page("Account Executive", '<p><a href="/x">Learn more</a></p>' + ad))
+    if how != "read" or "Learn more" in text:
+        errors += fail(f"'Learn more' above a whole ad: {how}: it is the page's, and the ad under it is whole")
+    # A CLOSED JOB, in the words sites use, under the title and as a banner above it
+    whole = "".join(_page_ad_body(f"Zephyr {w}") for w in "one two three four five six seven eight nine".split())
+    top = lambda line: page("Account Executive", whole).replace("<main>", f"<main><p>{line}</p>")  # noqa: E731
+    for line in ("This position has now been filled.", "This position has already been filled.",
+                 "This vacancy has now closed.", "This role has closed.", "Applications have now closed.",
+                 "This posting has expired.", "This job is closed.", "This vacancy is closed", "Position filled",
+                 "Applications closed", "This position is currently not open.", "Status: Closed",
+                 "We are no longer accepting applications for this role.", "This job is no longer available."):
+        got = [ask(page("Account Executive", f"<p>{line}</p>{whole}"))[0], ask(top(line))[0],
+               ask(page("Account Executive", f"{whole}<p>{line}</p>"))[0]]
+        if got != ["Closed"] * 3:
+            errors += fail(f"a page that says {line!r} under the title, above it and after the ad: {got}: a closed "
+                           f"job's ad is not filed as an open one's")
+    for line in ("Open until the position is filled.", "Applications close once the role has been filled.",
+                 "This role is not open to applicants outside Idaho.", "This position is not available for relocation."):
+        got = [ask(page("Account Executive", f"<p>{line}</p>{ad}"))[0], ask(top(line))[0]]
+        if got != ["read"] * 2:
+            errors += fail(f"a page that says {line!r}: {got}: that job is open")
+    if ask(page("Account Executive (Filled)", ad))[0] != "Closed":
+        errors += fail("a page headed 'Account Executive (Filled)' was read as an open job's")
+    # ANOTHER OPEN TITLE THAT ONLY ADDS WORDS TO OURS IS ANOTHER JOB
+    longer = ["Payroll Clerk", "Account Executive, Federal"]
+    for what, html_, title, also, want in (
+            ("another open title's page", page("Account Executive, Federal", ad), "Account Executive", longer, "NotThisPosting"),
+            ("the same, with a place after it", page("Account Executive, Federal - Boise", ad), "Account Executive", longer,
+             "NotThisPosting"),
+            ("the shorter title's page", page("Account Executive", ad), "Account Executive, Federal", ["Account Executive"],
+             "NotThisPosting"),
+            ("another title's page that names ours lower down", page("Account Executive, Federal",
+             f"<h3>Account Executive</h3>{ad}"), "Account Executive", longer, "NotThisPosting"),
+            ("our own, with a longer one open", page("Account Executive", ad), "Account Executive", longer, "read"),
+            ("our own with a place no title has", page("Account Executive, Boise", ad), "Account Executive", longer, "read")):
+        how, _t = ask(html_, title, also)
+        if how != want:
+            errors += fail(f"asked for {title!r} with {also} open too, {what}: {how}, not {want}")
+    # WHAT THE PAGE HIDES, ITS FORMS AND ITS FURNITURE, each between the ad and its
+    # last paragraph in words that say nothing else about what they are
+    last = "<p>The last line asks for ability to travel to Boise.</p>"
+    for what, box in {
+            "text hidden by its style": '<div style="display: none">Wombat waffles.</div>',
+            "text hidden by its attribute": "<div hidden>Wombat waffles.</div>",
+            "text hidden from a screen reader": '<div aria-hidden="true">Wombat waffles.</div>',
+            "a form": "<form><p>Wombat waffles.</p></form>",
+            "a newsletter box": '<div class="siteNewsletter">Wombat waffles.</div>',
+            "a consent box": '<div id="cookie-consent">Wombat waffles.</div>',
+            "a header with no heading": "<header><p>Wombat waffles.</p></header>",
+            "a link that says nothing": "<p>Back to all jobs</p><p>Posted 3 days ago</p>",
+            "a banner after the ad": None}.items():
+        how, text = ask(page("Account Executive", ad + box + last if box else
+                             ad + last + "<h3>Testing before the vote</h3><p>Wombat waffles.</p>"))
+        if how != "read" or not text.endswith("travel to Boise.") or re.search("Wombat|Back to|Posted|the vote", text):
+            errors += fail(f"a company's own page with {what}: {how}, ending {text[-90:]!r}: the ad whole and none of it")
+    aspnet = ask(f'<html><head><title>Account Executive</title></head><body><form><h1>Account Executive</h1>{ad}</form></body></html>')
+    inside = ask(page("Account Executive", f"<form>{ad}</form>"))
+    if aspnet[0] != "read" or inside[0] != "read":
+        errors += fail(f"a page wrapped whole in one form (ASP.NET), or all of it but the title: {aspnet[0]}, {inside[0]}")
+    for end in ("<p>Next step</p>", "<p>See it for yourself</p>", "<p>150 +</p><p>Counties</p><p>2x</p><p>Growth a year</p>"):
+        how, text = ask(page("Account Executive", ad + end))
+        if how != "read" or not text.endswith("$90,000."):
+            errors += fail(f"a company's own page, {end} under the ad: ends {text[-60:]!r}")
+    # NO <h1>, NOTHING IN THE <title>: only the page's address can say it is this one
+    bare = page("Account Executive", ad, doc="Zephyr", h="h2")
+    got = [ask(bare, url=u)[0] for u in ("https://zephyr.test/jobs/account-executive", "https://zephyr.test/jobs/17")]
+    if got != ["read", "NotThisPosting"]:
+        errors += fail(f"a page with no <h1>, whose address names the title and then does not: {got}")
+    # A PAGE BUILT TO COST TIME IS REFUSED, not read for the rest of the night
+    began = time.monotonic()
+    deep = ask(page("Account Executive", '<div class="x">' * 20_000 + ad))
+    wide = ask(page("Account Executive", ad + "<i></i>" * page_ad.MAX_NODES))
+    nest = ask(page("Account Executive", ('<div class="nav x">' * 280 + "<p>w</p>" + "</div>" * 280) * 150 + ad))
+    if deep[0] != "NoAd" or wide[0] != "NoAd" or nest[0] != "read" or time.monotonic() - began > 20:
+        errors += fail(f"pages nested 20,000 deep, of 60,000 empty tags, and nested 280 deep 150 times over: {deep[0]}, "
+                       f"{wide[0]}, {nest[0]} in {time.monotonic() - began:.0f} seconds")
+    # ---- and through the nightly reader: the block first, then the page, one request
+    import read_descriptions as rd
+    keep, asked = ats._page, []
+    row = {"ats": "html", "url": "https://zephyr.test/careers/ae", "title": "Account Executive", "others": others}
+
+    def drive(html_, kind="html", **more):
+        asked.clear()
+        ats._page = lambda url, **_k: asked.append(url) or types.SimpleNamespace(text=html_)
+        return rd.read_one(dict(row, ats=kind, **more))
+    try:
+        block = json.dumps({"@type": "JobPosting", "title": "Account Executive", "description": f"<p>{'The block says so. ' * 30}</p>"})
+        jd, how = drive(page("Account Executive", ad + f'<script type="application/ld+json">{block}</script>'))
+        if how != "read" or "The block says so" not in jd or len(asked) != 1:
+            errors += fail(f"a company page with a JobPosting block of its own: {how}, {len(asked)} request(s): the "
+                           f"block is the ad")
+        for kind in ("html", "jazzhr"):
+            jd, how = drive(page("Account Executive", ad), kind)
+            if how != "read" or "Zephyr duty two" not in jd or len(asked) != 1:
+                errors += fail(f"a {kind} page with no JobPosting block: {how} in {len(asked)} request(s): the ad the "
+                               f"page prints is read from the one answer")
+        for html_, want in ((page("Sales Engineer", ad), "not_this_posting"), (page("Account Executive",
+                            "<p>This position has been filled.</p>"), "gone"),
+                            (page("Account Executive", "<p>Ask us.</p>"), "no_ad")):
+            jd, how = drive(html_)
+            if how != want or jd:
+                errors += fail(f"a refusal of the page reader is counted {how!r}, not {want!r}")
+        jd, how = drive(page("Account Executive", listing + ad))
+        if how != "not_this_posting":
+            errors += fail(f"the nightly read hands the page reader none of the company's other titles ({how}): a "
+                           f"list was filed as one job's ad")
+    finally:
+        ats._page = keep
+    return errors
+
+
+def check_a_careers_page_is_cut_where_each_ad_ends() -> int:
+    """page_ad.sections: a careers page that prints every ad on itself gives
+    each title its own text, cut at the page's own boundary, or nothing.
+
+    129 postings of 2026-12-24 had no page of their own; 13 of their 41 pages
+    were read by eye: 30 ads on 6 of them, all right, and none from the other
+    7, which print a line a job, or draw the ads with script."""
+    import page_ad
+    errors = 0
+    three = ["Account Executive", "Payroll Clerk", "Sales Engineer"]
+    words_ = {"Account Executive": "Quail", "Payroll Clerk": "Otter", "Sales Engineer": "Heron"}
+    wrap = lambda body: f"<html><head><title>Careers</title></head><body><main><h1>Careers</h1>{body}</main></body></html>"  # noqa: E731
+    box = lambda t, body, cls="accordion-item": f'<div class="{cls}"><h3 class="t">{t}</h3><div>{body}</div></div>'  # noqa: E731
+
+    def ask(body, titles=three):
+        return {t: ats.ad_shape(a) for t, a in page_ad.sections(wrap(body), titles).items()}
+
+    def right(got, want, what):
+        n = 0
+        if sorted(got) != sorted(want):
+            n += fail(f"a careers page, {what}: ads for {sorted(got)}, not {sorted(want)}")
+        for t, text in got.items():
+            mixed = [w for o, w in words_.items() if o != t and w in text]
+            if mixed or words_[t] not in text:
+                n += fail(f"a careers page, {what}: {t!r} was given {mixed or 'no'} words of another job")
+        return n
+    ads = {t: _page_ad_body(words_[t]) for t in three}
+    errors += right(ask("".join(box(t, ads[t]) for t in three)), three, "an accordion")
+    # (one under another: the last has no next heading to end at, so it is not read)
+    flow = "".join(f'<h3 class="t">{t}</h3>{ads[t]}' for t in three)
+    errors += right(ask(flow), three[:2], "one column of ads")
+    # ONE JOB WE DO NOT LIST STANDS BETWEEN TWO WE DO: its text is not the first's
+    odd = (f'<h3 class="t">Account Executive</h3>{ads["Account Executive"]}<h3 class="t">Dog Walker</h3>'
+           f'<p>Heron walks. {_PAGE_AD_DUTIES}{_PAGE_AD_NEEDS}</p><h3 class="t">Payroll Clerk</h3>{ads["Payroll Clerk"]}'
+           f'<h3 class="t">Sales Engineer</h3>')
+    got = ask(odd)
+    if "Account Executive" in got or "Payroll Clerk" not in got:
+        errors += fail(f"a careers page with a job we do not list between two we do gave ads for {sorted(got)}: where "
+                       f"the first one's text ends cannot be told, so it is not read")
+    boxed_odd = box("Account Executive", ads["Account Executive"]) + box("Dog Walker", _page_ad_body("Heron")) \
+        + box("Payroll Clerk", ads["Payroll Clerk"])
+    errors += right(ask(boxed_odd), three[:2], "a box we do not list between two we do")
+    # ...and in one section with the first, where the next title of ours is in another
+    grouped = (f'<section>{box("Account Executive", ads["Account Executive"])}{box("Dog Walker", _page_ad_body("Heron"))}'
+               f'</section><section>{box("Payroll Clerk", ads["Payroll Clerk"])}</section>')
+    errors += right(ask(grouped), three[:2], "a box we do not list in the same section")
+    same = "".join(box(t, _page_ad_body("Quail")) for t in three[:2])
+    if ask(same):
+        errors += fail("a careers page that prints one text under two titles filed it as both jobs' ad")
+    errors += right(ask(box(three[0], ads[three[0]]) + box(three[0], _page_ad_body("Quail elsewhere"))
+                        + box(three[1], ads[three[1]])), [three[1]], "one title over two different ads")
+    # A SHORT AD IS AN AD ONLY WHERE THE PAGE SHOWS IT IS THE WHOLE OF IT
+    brief = lambda w: f"<p>{w}: you must have hands-on experience with the county ledger and be able to travel to Boise twice a month, all year round. </p>" * 2 + f"<p>{w}.</p>"  # noqa: E731
+    errors += right(ask("".join(box(t, brief(words_[t])) for t in three)), three, "short ads in boxes that open")
+    if ask("".join(box(t, brief(words_[t]), "card") for t in three)):
+        errors += fail("a careers page's cards, a short text a job and nothing saying it is the whole of it, were "
+                       "filed as the full ads")
+    if ask("".join(box(t, brief(words_[t]) + "<p>Learn more</p>") for t in three)):
+        errors += fail("a short text with 'Learn more' under it was filed as the full ad")
+    # ...HOWEVER LONG THE TEASER, and whatever box it stands in
+    long_ = lambda w: f"<p>{w}. {_PAGE_AD_DUTIES * 2}{_PAGE_AD_NEEDS}</p>"  # noqa: E731
+    for cls in ("card", "accordion-item"):
+        errors += right(ask("".join(box(t, long_(words_[t]), cls) for t in three)), three, f"long texts in {cls} boxes")
+        for link in ('<a href="/x">Read more</a>', '<p><a href="/x">Learn more</a></p>', "<p>View full job description</p>"):
+            if ask("".join(box(t, long_(words_[t]) + link, cls) for t in three)):
+                errors += fail(f"careers page boxes ({cls}) that each end in {link} were filed as the full ads")
+    # a box that opens on a line and nothing else is a label; a job closed, no ad
+    errors += right(ask("".join(box(t, f"<p>{words_[t]}: you must have experience with the county ledger.</p>" if t == three[0]
+                                    else ads[t]) for t in three)), three[1:], "a box that opens on 60 characters")
+    errors += right(ask("".join(box(t, ("<p>This role has now been filled.</p>" if t == three[0] else "") + ads[t])
+                                for t in three)), three[1:], "one job closed")
+    # ONE TITLE ALONE, IN NO ROW OF OTHERS: nothing says the column is its ad
+    if ask(f'<h3 class="t">Account Executive</h3>{ads["Account Executive"]}<p>Otter runs the payroll desk.</p>',
+           three[:1]):
+        errors += fail("a careers page with one title of ours and nothing drawn like it gave the rest of the page as its ad")
+    # ...and one title heading two parts of one column: where its ad ends is not said
+    if "Account Executive" in ask(f'<h3 class="t">Account Executive</h3>{ads["Account Executive"]}<h3 class="t">Account '
+                                  f'Executive</h3><p>The rest of it, on Quail pay.</p><h3 class="t">Payroll Clerk</h3>'
+                                  f'{ads["Payroll Clerk"]}<h3 class="t">Sales Engineer</h3>'):
+        errors += fail("a careers page that heads two parts of one column with one title gave the first part as the ad")
+    # A HEADING THAT IS ANOTHER OPEN TITLE WITH A PLACE ADDED is not ours with words added
+    pair = ["Account Executive", "Account Executive, Federal"]
+    got = ask("".join(box(t, _page_ad_body(w)) for t, w in (("Account Executive, Federal (Boise)", "Otter"),
+                                                             ("Dog Walker", "Heron"))), pair)
+    if "Account Executive" in got:
+        errors += fail("a careers page's 'Account Executive, Federal (Boise)' was filed as the Account Executive's ad, "
+                       "with 'Account Executive, Federal' open too")
+    if ask("".join(box(t, "") for t in three)) or ask(""):
+        errors += fail("a careers page that prints no ad gave one")
+    return errors
+
+
+def check_each_vendor_ad_is_held_to_its_posting() -> int:
+    """ADP, Oracle, Eightfold, Phenom and Rippling: the ad from the vendor's own
+    public record, by the id in the posting's address (Rippling: by its title
+    on the board's list), and only where the answer IS that posting, id and
+    title. 197 postings on the board of 2026-12-24 were "no reader" or "a key
+    the board does not keep"; four of the five carry the key in their address.
+    """
+    import read_descriptions as rd
+    errors = 0
+    body = "<p>You will sell to counties.</p><ul><li>Own a territory</li></ul>" + "<p>Clerks buy it. </p>" * 20
+    title, u1, u2, u3 = "Account Executive", *(f"0000000{n}-1111-4222-8333-444455556666" for n in (1, 2, 3))
+    cid = "12345678-1234-4234-8234-123456789012"
+    asked: list = []
+    answers: dict = {}
+
+    class Resp:
+        def __init__(self, d, headers=None):
+            self.d, self.text, self.headers = d, d if isinstance(d, str) else json.dumps(d), headers or {}
+
+        def json(self):
+            return json.loads(self.text)
+
+    def page(url, **_k):
+        asked.append(url)
+        got = answers.get(url, ats.AtsError(f"HTTP 404 for {url}"))
+        if isinstance(got, BaseException):
+            raise got
+        return got if isinstance(got, Resp) else Resp(got)
+    keep = {n: getattr(ats, n) for n in ("_page", "_get", "_ora_json", "_ph_read")}
+    keep_pause = rd.PAUSE
+    try:
+        rd.PAUSE = 0
+        ats._page = ats._get = page
+        ats._ora_json = lambda url: page(url).json()
+        ats._ph_read = lambda url: page(url).text
+        host, group, base = "jobs.zephyr.test", "zephyr.test", "https://jobs.zephyr.test/us/en/"
+        ohost = "zeph.fa.us2.oraclecloud.com"
+        adp = ats.adp_posting_url(cid, "19000101_000001", "en_US", "9200000000001_1")
+        api = f"{ats.ADP_LIST}/9200000000001_1?cid={cid}&ccId=19000101_000001&lang=en_US&locale=en_US"
+        ora = ats.oracle_posting_url(ohost, "CX_1", "4411")
+        ph = lambda **k: ('<html><script>var phApp = phApp || ' + json.dumps({"baseUrl": k.pop("base", base)})  # noqa: E731
+                          + '; phApp.ddo = ' + json.dumps({"jobDetail": {"data": {"job": {
+                              "jobId": "R77", "jobSeqNo": "ZEPHUSR77", "title": title, "description": body, **k}}}})
+                          + ';</script></html>')
+        good = {
+            "adp": (adp, cid, api, lambda **k: {"itemID": "9200000000001_1", "requisitionTitle": title,
+                                                "requisitionDescription": body, "ApplicantCount": 7, **k},
+                    {"requisitionTitle": "Payroll Clerk"}, {"itemID": "9200000000009_1"}),
+            "oracle": (ora, f"{ohost}|CX_1", ats.oracle_detail_url(ohost, "CX_1", "4411"),
+                       lambda **k: {"items": [{"Id": "4411", "Title": title, ats.ORACLE_AD_FIELDS[0]: body, **k}]},
+                       {"Title": "Payroll Clerk"}, {"Id": "4412"}),
+            "eightfold": (f"https://{host}/careers/job/880011", f"https://{host}/careers?domain={group}",
+                          ats.eightfold_details_url(host, group, 880011),
+                          lambda **k: {"data": {"id": 880011, "name": title, "jobDescription": body, **k}},
+                          {"name": "Payroll Clerk"}, {"id": 880012}),
+            "phenom": (f"{base}job/R77/Account-Executive", base, f"{base}job/R77/Account-Executive", ph,
+                       {"title": "Payroll Clerk"}, {"jobId": "R78", "jobSeqNo": "ZEPHUSR78"}),
+        }
+        for kind, (url, ref, at, answer, other_title, other_id) in good.items():
+            row = {"ats": kind, "url": url, "ref": ref, "title": title}
+            answers.clear(), asked.clear()
+            answers[at] = answer()
+            jd, how = rd.read_one(row)
+            if how != "read" or asked != [at] or "- Own a territory" not in ats.ad_shape(jd):
+                errors += fail(f"a {kind} posting: {how} asking {asked}, not its ad, in shape, in one request at {at}")
+            for what, more in (("another title", other_title), ("another id", other_id)):
+                answers[at] = answer(**more)
+                jd, how = rd.read_one(row)
+                if jd or how not in ("not_this_posting", "error"):
+                    errors += fail(f"a {kind} record under {what} was filed as this posting's ad ({how})")
+            answers.clear(), asked.clear()
+            jd, how = rd.read_one(dict(row, url="https://elsewhere.test/careers/job/880011"))
+            if jd or asked:
+                errors += fail(f"a {kind} row whose address is not this board's was asked about at {asked}")
+        # ---- rippling: the list once, the record by title -----------------------
+        lst = ats.RIPPLING_API.format(slug="zephyr")
+        rec = lambda u, t=title, b=body: {"uuid": u, "name": t, "description": {"company": "<p>Zephyr.</p>", "role": b}}  # noqa: E731
+        row = {"ats": "rippling", "url": ats.RIPPLING_BOARD.format(slug="zephyr"), "ref": "zephyr", "title": title,
+               "shares": True}
+
+        def rip(names, records, r=row, fresh=True):
+            if fresh:
+                rd._ONCE.clear(), asked.clear()
+            answers.clear()
+            answers[lst] = names if isinstance(names, (BaseException, Resp)) else [{"uuid": u, "name": t} for u, t in names]
+            answers.update({f"{lst}/{u}": a for u, a in records.items()})
+            return rd.read_one(r)
+        jd, how = rip([(u1, title + " "), (u1, title), (u2, "Payroll Clerk")], {u1: rec(u1), u2: rec(u2, "Payroll Clerk")})
+        if how != "read" or asked != [lst, f"{lst}/{u1}"] or "Own a territory" not in jd or "Zephyr." not in jd:
+            errors += fail(f"a Rippling posting: {how} asking {asked}: the board's list, then the one record under its "
+                           f"title")
+        rip([(u1, title), (u2, "Payroll Clerk")], {u1: rec(u1), u2: rec(u2, "Payroll Clerk")})
+        rip([(u1, title), (u2, "Payroll Clerk")], {u1: rec(u1), u2: rec(u2, "Payroll Clerk")},
+            dict(row, title="Payroll Clerk"), fresh=False)
+        if asked.count(lst) != 1 or len(asked) != 3:
+            errors += fail(f"two postings of one Rippling board asked {asked}: its list is asked once a run")
+        twin = [(u1, title), (u2, title)]
+        same = rip(twin, {u1: rec(u1), u2: rec(u2)})
+        differ = rip(twin, {u1: rec(u1), u2: rec(u2, b=body.replace("counties", "schools"))})
+        if same[1] != "read" or differ != ("", "not_this_posting"):
+            errors += fail(f"two Rippling records under one title: {same[1]} where they say the same, {differ[1]} where "
+                           f"they differ: which is this posting's is never guessed")
+        many = rip([(u1[:-1] + str(i), title) for i in range(rd.RIPPLING_TWINS + 1)], {})
+        if many[1] != "not_this_posting" or len(asked) != 1:
+            errors += fail(f"{rd.RIPPLING_TWINS + 1} Rippling records under one title were asked for one by one ({asked})")
+        if rip([(u3, "Payroll Clerk")], {})[1] != "gone" or rip([(u1, title)], {u1: rec(u2)})[0]:
+            errors += fail("a posting its Rippling board no longer lists is not counted gone, or another record's "
+                           "answer was filed")
+        for wall in (ats.AtsError(f"HTTP 403 for {lst}"), Resp("<html>", {"cf-mitigated": "challenge"})):
+            first = rip(wall, {})[1]
+            second = rip(wall, {}, dict(row, title="Payroll Clerk"), fresh=False)[1]
+            if (first, second) != ("refused", "refused") or asked != [lst]:
+                errors += fail(f"a Rippling board that refuses is counted {first}/{second} and asked {len(asked)} "
+                               f"time(s): a challenge is a refusal, and it is an answer for every row of the board")
+        # ---- another vendor's posting linked from a company's own page ------------
+        rd._ONCE.clear(), asked.clear(), answers.clear()
+        answers[api] = good["adp"][3]()
+        bam = "https://zephyr.bamboohr.com/careers/41"
+        answers[bam + "/detail"] = {"result": {"jobOpening": {"description": body}}}
+        for url, at in ((adp, api), (bam, bam + "/detail")):
+            asked.clear()
+            jd, how = rd.read_one({"ats": "html", "url": url, "title": title, "ref": "https://zephyr.test/careers"})
+            if how != "read" or asked != [at]:
+                errors += fail(f"a company page's link to {url[:40]} is read as {how} asking {asked}, not by that "
+                               f"vendor's own reader")
+    finally:
+        rd.PAUSE = keep_pause
+        rd._ONCE.clear()
+        for n, v in keep.items():
+            setattr(ats, n, v)
+    return errors
+
+
+def _the_next_job_at_an_address(tmp: pathlib.Path) -> int:
+    """One job alone on a board, then another alone, then both: night after
+    night through the reader, the store and the pay lookup, as the nightly runs
+    them (ats._page, rd's paths and bb._JD_CACHE are the caller's to put back).
+
+    Blind review, 2026-12-24: a job alone at its board's address was filed and
+    stamped under the bare address. The Chief of Staff's ad and pay stood under
+    the Payroll Clerk who came after, for up to 30 days, because the reader saw
+    an ad on file; and a second job beside the first was published with the
+    first one's pay. 19 rows of that day's board stood ready for it.
+    """
+    import build_board as bb
+    import read_descriptions as rd
+    import jd_store
+    errors = 0
+    today = dt.date.today().isoformat()
+    one, two = "Chief of Staff", "Payroll Clerk"
+    said = {one: "Quail", two: "Otter"}
+    pay = {one: "$90,000", two: "$41,000"}
+    ad = lambda t: _page_ad_body(said[t]).replace("$90,000", pay[t])  # noqa: E731
+    rip, api = "https://ats.rippling.com/holly/jobs", ats.RIPPLING_API.format(slug="holly")
+    uid = {one: "00000001-1111-4222-8333-444455556666", two: "00000002-1111-4222-8333-444455556666"}
+    # (the careers page is on file with www. and without the slash its postings carry)
+    kinds = {"a Rippling board": (rip, {"type": "rippling", "ref": "holly"}),
+             "a careers page": ("https://holly.test/careers/", {"type": "html", "ref": "https://www.holly.test/careers"})}
+    for what, (url, board_ref) in kinds.items():
+        co = {"id": "holly", "ats": board_ref}
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+
+        def night(open_, read=True):
+            """What each open posting shows after one night: (ad, pay text)."""
+            rows = [{"id": f"holly::{t}", "title": t, "company": "holly", "company_id": "holly", "url": url,
+                     "source": "ats", "jd_seen": False} for t in open_]
+            orgs = [{"id": "holly", "board_url": bb.board_url(co)}]
+            (tmp / "board.json").write_text(json.dumps({"postings": rows, "organizations": orgs}))
+            (tmp / "companies.json").write_text(json.dumps([co]))
+            web = {api: [{"uuid": uid[t], "name": t} for t in open_],
+                   **{f"{api}/{uid[t]}": {"uuid": uid[t], "name": t, "description": {"role": ad(t)}} for t in open_}}
+            page = "<html><head><title>Careers</title></head><body><h1>Careers</h1>" + "".join(
+                f'<div class="accordion-item"><h3>{t}</h3><div>{ad(t)}</div></div>' for t in open_) \
+                + '<div class="accordion-item"><h3>Come and see us</h3><div>Any day.</div></div></body></html>'
+            ats._page = lambda u, **_k: types.SimpleNamespace(
+                text=page, json=lambda: web[u], headers={}) if u in (url, *web) else refuse(u)
+            if read:
+                sys.argv = ["read_descriptions.py", "--limit", "50"]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rd.main()
+            fresh = [{"company_id": "holly", "key": url, "id": q["id"], "text": "", "source": "list"} for q in rows]
+            plan = jd_store.plan(tmp / "jd", rows, fresh, today, bb.own_board_addresses([co], orgs))
+            jd_store.write(plan["bodies"], tmp / "jd")
+            bb._JD_CACHE = load_json(tmp / "jd_cache.json")
+            none = bb.shared_addresses(co, rows)
+            got = {}
+            for q in rows:
+                texts = [e["text"] for e in (plan["docs"].get("holly") or {}).values() if q["id"] in e["ids"]]
+                got[q["title"]] = (" ".join(texts), bb.jd_backfilled({"title": q["title"]}, url, q["id"], url in none)
+                                   .get("jd") or "")
+            return got
+
+        def refuse(u):
+            raise ats.AtsError(f"HTTP 404 for {u}")
+
+        def holds(when, got, want):
+            n = 0
+            for t, (text, paid) in got.items():
+                other = two if t == one else one
+                if said[other] in text or pay[other] in paid:
+                    n += fail(f"{what}, {when}: {t!r} is shown {other!r}'s "
+                              f"{'ad' if said[other] in text else 'pay'}")
+                if (said[t] in text, pay[t] in paid) != (t in want,) * 2:
+                    n += fail(f"{what}, {when}: {t!r} has {'its' if said[t] in text else 'no'} ad and "
+                              f"{'its' if pay[t] in paid else 'no'} pay, where {sorted(want)} have been read")
+            return n
+        errors += holds("one job alone", night([one]), {one})
+        errors += holds("the next job alone, before it is read", night([two], read=False), set())
+        errors += holds("the next job, once it is read", night([two]), {two})
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+        night([one])
+        errors += holds("a second job beside the first, before it is read", night([one, two], read=False), {one})
+        errors += holds("both, once read", night([one, two]), {one, two})
+    # AN ADDRESS THAT WAS ONE POSTING'S until a second title came to it: the ad and
+    # the pay read there stay with the first, and reach no other
+    url = "https://holly.test/jobs/17"
+    co = {"id": "holly", "ats": {"type": "html", "ref": "https://holly.test/careers"}}
+    rows = [{"id": f"holly::{t}", "title": t, "company": "holly", "company_id": "holly", "url": url, "source": "ats"}
+            for t in (one, two)]
+    shutil.rmtree(tmp / "jd", ignore_errors=True)
+    (tmp / "jd_cache.json").unlink(missing_ok=True)
+    (tmp / "board.json").write_text(json.dumps({"postings": rows[:1], "organizations": []}))
+    (tmp / "companies.json").write_text(json.dumps([co]))
+    ats._page = lambda u, **_k: types.SimpleNamespace(text=(
+        f"<html><head><title>{one}</title></head><body><h1>{one}</h1>{ad(one)}</body></html>"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rd.main()
+    bb._JD_CACHE = load_json(tmp / "jd_cache.json")
+    none = bb.shared_addresses(co, rows)
+    paid = [bb.jd_backfilled({"title": q["title"]}, url, q["id"], url in none).get("jd") for q in rows]
+    paid = [next((k for k, v in pay.items() if v in (t or "")), t) for t in paid]
+    if paid != [one, None] or list(bb._JD_CACHE) != [url] or bb.shared_addresses(co, rows[:1]):
+        errors += fail(f"a reading made while one job stood alone at an address gives {paid} once a second is there: "
+                       f"the first job's own, and nothing for the second")
+    # ...an edited title at an address of its own is the same job, and keeps its reading
+    if bb.jd_backfilled({"title": "Chief of Staff II"}, url, "holly::edited").get("jd") != bb._JD_CACHE[url]["pay_text"]:
+        errors += fail("a posting whose title was edited lost the reading of its own page")
+    # A READING OR AN AD LEFT UNDER A BOARD'S BARE ADDRESS (the careers page itself
+    # handed the ad over while one job stood there; a reading made before the
+    # address was the company's board) goes to nobody it was not read for
+    site = "https://holly.test/careers"
+    at_site = [dict(r, url=site) for r in rows]
+    bb._JD_CACHE = {site: {"tried": today, "read_on": today, "pay_text": pay[one]}}
+    if bb.jd_backfilled({"title": two}, site, "holly::" + two, site in bb.shared_addresses(co, at_site[1:])).get("jd"):
+        errors += fail(f"a reading stamped under a careers page's own address priced the job that stands there now")
+    own = bb.own_board_addresses([co])
+    for how in ("filed by the crawl", "left from before"):
+        store = tmp / "jd"
+        shutil.rmtree(store, ignore_errors=True)
+        if how == "left from before":
+            jd_store.put(store, "holly", site, ats.ad_shape(ats.plain_html(ad(one))), "detail", today, ["holly::" + one])
+        for text, row in ((ats.ad_shape(ats.plain_html(ad(one))) if how == "filed by the crawl" else "", at_site[0]),
+                          ("", at_site[1])):
+            for asked in (True, False):                       # (a board that did not answer sends no row)
+                plan = jd_store.plan(store, [dict(row)], [{"company_id": "holly", "key": site, "id": row["id"],
+                                                           "text": text, "source": "list"}] if asked else [], today, own)
+                ads = list((plan["docs"].get("holly") or {}).values())
+                if [e["ids"] for e in ads] != ([[row["id"]]] if row is at_site[0] else []):
+                    errors += fail(f"an ad at a careers page's own address, {how}: with {row['title']!r} alone there "
+                                   f"tonight the store lists it for {[e['ids'] for e in ads]}")
+                if row is at_site[0]:
+                    jd_store.write(plan["bodies"], store)
+    shutil.rmtree(tmp / "jd", ignore_errors=True)
+    long_ = ats.ad_shape(ats.plain_html(ad(one)))
+    jd_store.put(tmp / "jd", "holly", url, long_, "detail", today, ["holly::" + one])
+    b = {"postings": rows, "organizations": []}
+    rd.CACHE.unlink(missing_ok=True)
+    now = [r["title"] for r in rd.worklist(b, [co], None)]
+    later = sorted(r["title"] for r in rd.worklist(
+        b, [co], None, dt.date.today() + dt.timedelta(days=jd_store.REREAD_DAYS)))
+    if now != [two] or later != sorted((one, two)):
+        errors += fail(f"an ad read before a second title came to its address: the reader asks {now} tonight and "
+                       f"{later} in {jd_store.REREAD_DAYS} days, not the second title now and both then")
+    return errors
+
+
+def load_json(p: pathlib.Path) -> dict:
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def check_a_shared_address_is_read_posting_by_posting() -> int:
+    """Two titles at one address: asked once, each filed, stamped and priced
+    under the address and its own id, exactly where the build looks for it.
+
+    Until 2026-12-24 such a posting was "no page of its own" and never read
+    (133 that night, and 91 of Rippling's). Reading one is only right if (a)
+    the store's key is jd_store.plan's, or the build would re-file it; (b) the
+    build's pay lookup is per posting, or one job's salary stands under
+    another; (c) the page is asked once, whatever it answers; (d) the host cap
+    counts what is really asked.
+    """
+    import build_board as bb
+    import read_descriptions as rd
+    import jd_store
+    errors = 0
+    today = dt.date.today()
+    site = "https://zephyr.test/careers"
+    p = lambda cid, t, url, n=1: {"id": f"{cid}::{t}::{n}", "title": t, "company": cid, "company_id": cid,  # noqa: E731
+                                  "url": url, "source": "ats", "jd_seen": False}
+    rip = "https://ats.rippling.com/rip/jobs"
+    posts = [p("zeph", "Account Executive", site), p("zeph", "Payroll Clerk", site), p("zeph", "Sales Engineer", site),
+             p("rip", "Account Executive", rip), p("rip", "Payroll Clerk", rip),
+             p("lone", "Account Executive", "https://ats.rippling.com/lone/jobs"),
+             p("jazz", "Account Executive", "https://jazz.applytojob.com/all"),
+             p("jazz", "Payroll Clerk", "https://jazz.applytojob.com/all"),
+             dict(p("lone", "Field Trainer", "https://recruiting.paylocity.com/x/1"), source="manual")]
+    cos = [{"id": "zeph", "ats": {"type": "html", "ref": site}}, {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}},
+           {"id": "lone", "ats": {"type": "rippling", "ref": "lone"}}, {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}}]
+    board = {"postings": posts, "organizations": [
+        {"id": "lone", "board_url": "https://ats.rippling.com/lone/jobs"}, {"id": "rip", "board_url": rip}]}
+    box = lambda t, w: f'<div class="accordion-item"><h3>{t}</h3><div>{_page_ad_body(w)}</div></div>'  # noqa: E731
+    careers = (f"<html><head><title>Careers</title></head><body><h1>Careers</h1>{box('Account Executive', 'Quail')}"
+               f"{box('Payroll Clerk', 'Otter').replace('$90,000', '$41,000')}{box('Sales Engineer', '').replace(_PAGE_AD_NEEDS, '')[:60]}"
+               f"</body></html>")
+    asked: list = []
+
+    def page(url, **_k):
+        asked.append(url)
+        if url == site:
+            return types.SimpleNamespace(text=careers)
+        raise ats.AtsError(f"HTTP 403 for {url}")
+    keep = (ats._page, rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, sys.argv, bb._JD_CACHE)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        ats._page = page
+        rd.DATA, rd.CACHE, rd.JD, rd.PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0
+        (tmp / "board.json").write_text(json.dumps(board))
+        (tmp / "companies.json").write_text(json.dumps(cos))
+        skipped: collections.Counter = collections.Counter()
+        rows = {r["key"]: r for r in rd.worklist(board, cos, None, today, skipped)}
+        want = {f"{q['url']}#{q['id']}" for q in posts[:6]}
+        if set(rows) != want or any(r["ids"] != [r["key"].split("#")[1]] for k, r in rows.items() if "#" in k) \
+                or not all(r["shares"] for r in rows.values()) \
+                or skipped.get("no page of its own (shares its address)") != 2 \
+                or skipped.get("waiting for the owner (Paylocity, TriNet Hire)") != 1:
+            errors += fail(f"the description worklist asks {sorted(rows)} and skips {dict(skipped)}: one row a posting "
+                           f"where two titles share an address and the reader can tell them apart, keyed by the "
+                           f"address and its id; never where it cannot; never Paylocity, whatever the company's type")
+        first = rows.get(f"{site}#{posts[0]['id']}") or {}
+        if first.get("others") != ["Payroll Clerk", "Sales Engineer"] or first.get("titles") != sorted(q["title"] for q in posts[:3]):
+            errors += fail("a description row does not carry the company's other titles, which the page reader needs to "
+                           "know a list when it sees one")
+        sys.argv = ["read_descriptions.py", "--limit", "100"]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rd.main()
+        lists = [u for u in asked if "rippling" in u]
+        if asked.count(site) != 1 or len(lists) > rd.REFUSALS_SHUT or any(lists.count(u) > 1 for u in lists):
+            errors += fail(f"three postings on one careers page, and Rippling boards that refuse, asked {asked}: a "
+                           f"shared page is asked once a run, and so is a list, a refusal included")
+        ads = jd_store.load(tmp / "jd", "zeph")
+        k0, k1, k2 = (f"{site}#{q['id']}" for q in posts[:3])
+        if sorted(ads) != sorted((k0, k1)) or "Otter" in ads[k0]["text"] or "Quail" in ads[k1]["text"] \
+                or ads[k0]["ids"] != [posts[0]["id"]]:
+            errors += fail(f"two ads on one careers page were filed as {sorted(ads)}: each under its own posting, and "
+                           f"the third, which the page does not print, not at all")
+        cache = json.loads((tmp / "jd_cache.json").read_text())
+        if not {k0, k1, k2} <= set(cache) or site in cache or cache[k2].get("why") != "no_ad" or cache[k2].get("read_on"):
+            errors += fail(f"the readings of one careers page are stamped {sorted(cache)}: each posting its own, the "
+                           f"one with no ad as not read, and never the bare address")
+        # ...where the build looks for each: the ad kept at its key, the pay its own
+        fresh = [{"company_id": q["company_id"], "key": q["url"], "id": q["id"], "text": "", "source": "list"} for q in posts]
+        own = bb.own_board_addresses(cos, board["organizations"])
+        plan = jd_store.plan(tmp / "jd", [dict(q) for q in posts], fresh, today.isoformat(), own)
+        if sorted(plan["docs"].get("zeph") or {}) != sorted((k0, k1)) or plan["counts"].get("dropped"):
+            errors += fail(f"the build does not find the ads read at a shared address where they were filed "
+                           f"({plan['counts']}): it would drop or re-file them the same night")
+        bb._JD_CACHE = cache
+        paid = [bb.jd_backfilled({"title": q["title"]}, site, q["id"], True).get("jd") or "" for q in posts[:3]]
+        if "90,000" not in paid[0] or "41,000" not in paid[1] or paid[2]:
+            errors += fail(f"the pay read at a shared address reached the postings as {[t[-40:] for t in paid]}: each "
+                           f"one's own, and nothing for the one not read")
+        code = pathlib.Path(bb.__file__).read_text()
+        if "jd_backfilled(j, url, rid, url in no_ones)" not in code or "no_ones = shared_addresses(c, jobs)" not in code \
+                or not re.search(r"jd_store\.plan\(DATA / \"jd\", postings, jd_rows, today,\s+"
+                                 r"own_board_addresses\(companies, orgs\)\)", code):
+            errors += fail("build_board folds a cached reading in, or files the ads, without the posting's id or "
+                           "without saying which addresses are a company's own board: what is read there would "
+                           "never reach the board, or reach the next job that stands there")
+        errors += _the_next_job_at_an_address(tmp)
+        # the cap counts what a Rippling board costs: its list, then a record a row
+        rrows = [{"ats": "rippling", "ref": f"b{i % 40}", "url": f"https://ats.rippling.com/b{i % 40}/jobs"} for i in range(200)]
+        took, held = rd.capped(rrows, 10_000)
+        cost = len(took) + len({r["ref"] for r in took})
+        if cost > rd.HOST_CAP or cost < rd.HOST_CAP - 1 or held != 200 - len(took) \
+                or rd.asked_host(rrows[0]) != "api.rippling.com":
+            errors += fail(f"200 Rippling postings on 40 boards: {len(took)} taken, {cost} requests to one host (the "
+                           f"cap is {rd.HOST_CAP})")
+    finally:
+        ats._page, rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, sys.argv, bb._JD_CACHE = keep
+        rd._ONCE.clear()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
 
 
 def check_the_description_reader_asks_each_board_its_own_way() -> int:
@@ -71082,12 +71824,12 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                   posting("own", 97, "parent.wd3.myworkdayjobs.com"),
                   dict(posting("jazz", 98, "wd5.myworkdaysite.com"), source="manual"),
                   dict(posting("own", 99, "www.linkedin.com"), source="manual"),
-                  dict(posting("rip", 1, "ats.rippling.com"), url="https://ats.rippling.com/rip/jobs"),
                   # a type whose list answer carries the ads, and gave none for one of
                   # these two: neither asked nor, until 2026-12-24, listed as not asked
                   posting("com", 1, "www.comeet.com"),
                   dict(posting("com", 2, "www.comeet.com"), jd_chars=900),
                   posting("off", 1, "off.example"),
+                  posting("pay", 1, "recruiting.paylocity.com"),
                   dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
                   dict(posting("jazz", 51, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared")]
         board = {"postings": posts, "organizations": []}
@@ -71095,8 +71837,8 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                {"id": "own", "ats": {"type": "html", "ref": "https://own.example/careers"}},
                {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}},
                {"id": "wd", "ats": {"type": "workday", "ref": "wd"}},
-               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}},
-               {"id": "com", "ats": {"type": "comeet", "ref": "com"}}, {"id": "off"}]
+               {"id": "com", "ats": {"type": "comeet", "ref": "com"}}, {"id": "off"},
+               {"id": "pay", "ats": {"type": "paylocity", "ref": "pay"}}]
         (tmp / "board.json").write_text(json.dumps(board))
         (tmp / "companies.json").write_text(json.dumps(cos))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
@@ -71116,7 +71858,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                            f"whatever board type its company is filed as - only the owner's machine asks Workday")
         if got != {"bamboohr": 12, "html": 12, "jazzhr": 3} or len(twice) != 1 or len(twice[0]["ids"]) != 2 \
                 or not any("workday" in k for k in skipped) or not any("linkedin" in k for k in skipped) \
-                or skipped.get("no reader for rippling") != 1 \
+                or skipped.get("no reader for paylocity") != 1 \
                 or skipped.get("no page of its own (shares its address)") != 2:
             errors += fail(f"the description worklist asks {dict(got)} and skips {dict(skipped)}: it must ask each "
                            f"address once (listing every posting on it), and never Workday under the snapshot "
@@ -71322,8 +72064,10 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         # one ad is never two titles', so each is filed under its own posting
         fposts += [dict(posting("gh", i, "gh.example"), jd_seen=True, url="https://gh.example/job/pair")
                    for i in (7, 8)]
+        # ...and one ALONE at the company's board: the next job there is another
+        fposts += [dict(posting("gh", 9, "gh.example"), jd_seen=True, url="https://gh.example/job/board")]
         fposts += [dict(posting("own", 1, "own.example"), jd_seen=True), dict(posting("bam", 1, "b.example"), jd_seen=True)]
-        fboard = {"postings": fposts, "organizations": []}
+        fboard = {"postings": fposts, "organizations": [{"id": "gh", "board_url": "https://www.gh.example/job/board/"}]}
         fcos = cos + [{"id": "gh", "ats": {"type": "greenhouse", "ref": "gh"}}]
         (tmp / "board.json").write_text(json.dumps(fboard))
         (tmp / "companies.json").write_text(json.dumps(fcos))
@@ -71337,17 +72081,20 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                     {"title": "Role 2", "url": "https://gh.example/job/2", "jd": ats.plain_html(long_ad),
                      "_jd_is_teaser": True},
                     {"title": "Role 7", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)},
-                    {"title": "Role 8", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)}]
+                    {"title": "Role 8", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)},
+                    {"title": "Role 9", "url": "https://gh.example/job/board", "jd": ats.plain_html(long_ad)}]
         ats.fetch = fetch
         code, said = run({}, ("--fill",))
         if fetched or (tmp / "jd").exists() or "dry run" not in said:
             errors += fail("the one-time fill asked a board or wrote a file without --write")
         code, said = run({}, ("--fill", "--write"))
         ads = jd_store.load(tmp / "jd", "gh")
-        pair = {k: e.get("ids") for k, e in ads.items() if k.startswith("https://gh.example/job/pair")}
+        pair = {k: e.get("ids") for k, e in ads.items() if k.startswith(("https://gh.example/job/pair",
+                                                                                   "https://gh.example/job/board"))}
         if pair != {"https://gh.example/job/pair#gh::Role 7::7": ["gh::Role 7::7"],
-                    "https://gh.example/job/pair#gh::Role 8::8": ["gh::Role 8::8"]}:
-            errors += fail(f"the one-time fill filed two titles at one address as {pair}: one entry a posting, "
+                    "https://gh.example/job/pair#gh::Role 8::8": ["gh::Role 8::8"],
+                    "https://gh.example/job/board#gh::Role 9::9": ["gh::Role 9::9"]}:
+            errors += fail(f"the one-time fill filed two titles at one address, and one at the board's own, as {pair}: one entry a posting, "
                            f"keyed as the nightly build keys them (or the build re-files both the next night)")
         ads = {k: e for k, e in ads.items() if k not in pair}
         if fetched != ["greenhouse"] or sorted(ads) != ["https://gh.example/job/0"] \
@@ -138905,6 +139652,10 @@ def main() -> int:
     errors += check_a_registry_cannot_be_saved_over_the_other()
     errors += check_ats_advice_covers_the_board()
     errors += check_jd_backfill_targets_real_pages()
+    errors += check_a_company_page_gives_only_this_postings_ad()
+    errors += check_a_careers_page_is_cut_where_each_ad_ends()
+    errors += check_each_vendor_ad_is_held_to_its_posting()
+    errors += check_a_shared_address_is_read_posting_by_posting()
     errors += check_the_description_reader_asks_each_board_its_own_way()
     errors += check_public_csv_neutralises_formulas()
     errors += check_pay_band_is_not_an_estimate()

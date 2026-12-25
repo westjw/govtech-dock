@@ -1147,8 +1147,44 @@ def _abroad(row: dict) -> bool:
 _JD_CACHE: dict | None = None
 
 
-def jd_backfilled(row: dict, url: str) -> dict:
-    """`row`, with a cached description filled in if it has none of its own."""
+def own_board_addresses(companies: list, orgs=()) -> dict[str, set]:
+    """{company_id: the addresses that are its board or its careers page, as
+    jd_store.at writes them}: where a person is sent to look (board_url, as
+    computed and as `orgs`, the board's own records, publish it) and its ats
+    ref where that is an address. ONE ANSWER FOR THE THREE THAT KEY AN AD OR A
+    READING (read_descriptions.worklist and --fill, jd_store.plan by way of
+    main(), jd_backfilled): two of them disagreeing files an ad where the
+    third never looks, or gives one job's to the next."""
+    out: dict[str, set] = collections.defaultdict(set)
+    for c in companies:
+        ref = (c.get("ats") or {}).get("ref")
+        out[c.get("id")] |= {jd_store.at(board_url(c)), jd_store.at(ref if isinstance(ref, str) else "")}
+    for o in orgs or ():
+        if isinstance(o, dict):
+            out[o.get("id")].add(jd_store.at(o.get("board_url")))
+    return {cid: urls - {""} for cid, urls in out.items()}
+
+
+def shared_addresses(c: dict, jobs: list) -> set:
+    """The addresses among tonight's rows of one company that are no one
+    posting's: more than one title stands there, or it is the board itself."""
+    own = own_board_addresses([c]).get(c.get("id"), set())
+    titles_at: dict = collections.defaultdict(set)
+    for j in jobs:
+        titles_at[j.get("url") or board_url(c)].add((j.get("title") or "").strip())
+    return {u for u, titles in titles_at.items() if len(titles) > 1 or jd_store.at(u) in own}
+
+
+def jd_backfilled(row: dict, url: str, rid: str | None = None, shared: bool = False) -> dict:
+    """`row`, with a cached description filled in if it has none of its own.
+
+    An address two titles share, or that is the company's board, is stamped per
+    posting (`url#rid`, read_descriptions.worklist), and that reading is this
+    posting's alone. `shared` says this is such an address: a reading stamped
+    under the bare address (made while one job stood there alone) then reaches
+    only the postings it was made for (`ids`). It used to reach every posting
+    there, so a job that opened beside another was published with the other's
+    pay until it was read itself (blind review, 2026-12-24)."""
     global _JD_CACHE
     if _JD_CACHE is None:
         try:
@@ -1160,7 +1196,11 @@ def jd_backfilled(row: dict, url: str) -> dict:
     jd = row.get("jd")
     if isinstance(jd, str) and jd.strip():
         return row
-    hit = _JD_CACHE.get(url)
+    hit = _JD_CACHE.get(f"{url}#{rid}") if rid else None
+    if not hit:
+        hit = _JD_CACHE.get(url)
+        if shared and not (isinstance(hit, dict) and rid in (hit.get("ids") or ())):
+            hit = None
     # THE CACHE HOLDS PAY EXCERPTS, NOT ADS (salary.pay_excerpt, 2026-10-08):
     # `read_on` says the description was read, `pay_text` is what parse() can
     # use from it - empty when it stated no pay, which is still a reading.
@@ -4328,6 +4368,7 @@ def main() -> int:
                 t, jd = j.get("title"), j.get("jd")
                 if isinstance(t, str) and t == t.strip() and isinstance(jd, str) and jd:
                     opening_ad.setdefault(opening_id(c["id"], t), jd)
+        no_ones = shared_addresses(c, jobs)
         for j in jobs:
             title = (j.get("title") or "").strip()
             if roles.not_a_listing(title, c.get("name")):
@@ -4440,7 +4481,7 @@ def main() -> int:
                 "location": published_location(loc), "is_us": us,
                 # pay and jd_seen, derived off j["jd"]. The text itself is not
                 # copied into this dict and does not leave this loop.
-                **derived(jd_backfilled(j, url)),
+                **derived(jd_backfilled(j, url, rid, url in no_ones)),
                 "url": safe_url(url),
                 "sector": c["sector"], "category": c["category"],
                 # extra departments this vendor also sells into, so a
@@ -4575,7 +4616,8 @@ def main() -> int:
     # board). Planned here, over the final rows, and written with board.json
     # below - never before it, or a run that stops in between leaves ads on
     # file for a board that was not written.
-    jd_plan = jd_store.plan(DATA / "jd", postings, jd_rows, today)
+    jd_plan = jd_store.plan(DATA / "jd", postings, jd_rows, today,
+                            own_board_addresses(companies, orgs))
 
     # The totals, the logo manifest, the city coordinates and the conference
     # rows are all derived from what is already here: board_payload() and the
