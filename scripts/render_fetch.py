@@ -16,7 +16,11 @@ Two rules that keep this honest rather than merely powerful:
 
 It reads the rendered DOM and nothing else. No authenticated sessions, no
 LinkedIn, no bot-check circumvention. A page that blocks a browser is a
-deliberate refusal and goes to the manual worklist.
+deliberate refusal and goes to the manual worklist. AND A PAGE THAT REFUSED
+THE PLAIN REQUEST IS NEVER HANDED TO A BROWSER (2026-12-25, the owner's
+"comply with cloudflare"): the browser is for a page that answered 200 and
+drew nothing without JavaScript, never a second door to one that said no
+(refusal, below).
 
 It returns nothing rather than something dubious. Under two plausible titles it
 raises, because one match on a careers page is far more often a stray link than
@@ -227,6 +231,175 @@ class RenderUnavailable(RuntimeError):
     """Playwright is not installed. Callers fall back to the requests path."""
 
 
+# A REFUSAL IS AN ANSWER, AND A BROWSER IS NOT ANOTHER DOOR (2026-12-25, the
+# owner's "comply with cloudflare"). Cloudflare's verified-bot review asked
+# that a target that refuses us is left alone: no other machine, network,
+# browser, endpoint or door is tried for it. Until today build_board, refresh
+# and the page reader handed a board whose plain read answered 403 (a bot
+# wall, a Cloudflare challenge) or 429 to headless Chromium, and the browser
+# never looked at the status it was given. Now:
+#   - refusal(exc) says whether what a plain read raised is the site saying
+#     no: robots.txt, HTTP 401, 403 or 429 (the 429 after the read's own one
+#     wait for Retry-After), a challenge. Every caller that may draw a page
+#     asks it first, and draws only a page that is not refused - one that
+#     answered 200 and drew nothing without its scripts;
+#   - the browser's own answer is held to the same rule (refused_answer): a
+#     document answered 401/403/429, or with a cf-mitigated header, or a
+#     known challenge page (CHALLENGE_TITLE) raises Refused and nothing is
+#     read off it, and every later request to that host from the page is
+#     aborted, so a challenge's own scripts do not run on our behalf.
+REFUSING_STATUSES = frozenset({401, 403, 429})
+# The titles bot walls draw, matched whole: Cloudflare's interstitials and
+# DDoS-Guard's. Only the title: a page's markup can carry Cloudflare's
+# /cdn-cgi/challenge-platform/ script without being a challenge at all.
+CHALLENGE_TITLE = re.compile(
+    r"^\s*(?:just a moment\W*|attention required!?\s*\|\s*cloudflare|"
+    r"please wait\W*\|\s*cloudflare|checking your browser\b.*|ddos-guard)\s*$", re.I)
+_REFUSAL_WORDS = re.compile(r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|cf-mitigated", re.I)
+
+
+class Refused(ValueError):
+    """The site said no to this crawler (refused_answer): nothing is read off
+    the page, and it is not asked again by any other door tonight. A
+    ValueError, as fetch_page's "the page answered HTTP 4xx" always was."""
+
+    refusal = True
+
+
+def refused_answer(status, headers=None) -> str:
+    """Why an answer with this status and these headers is a refusal, or "".
+    `headers` is a requests or Playwright header map (either is read with
+    .get, case as each keeps it)."""
+    said = ""
+    try:
+        said = str((headers or {}).get("cf-mitigated") or "").strip()
+    except Exception:                              # noqa: BLE001 - no headers to read
+        said = ""
+    if said:
+        return f"a Cloudflare challenge (cf-mitigated: {said[:40]})"
+    try:
+        code = int(status or 0)
+    except (TypeError, ValueError):
+        code = 0
+    return f"HTTP {code}" if code in REFUSING_STATUSES else ""
+
+
+def refusal(exc) -> str:
+    """Why `exc`, what a plain read of a page raised, is the site refusing
+    this crawler - "" when it is not (a page that drew nothing, a network
+    failure, a 404). A page whose plain read was refused is never drawn."""
+    if exc is None or not isinstance(exc, BaseException):
+        return ""
+    said = " ".join(str(exc).split())[:200]
+    if getattr(exc, "refusal", False):
+        return said or "refused"
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import robots
+    if isinstance(exc, robots.Refused):
+        return said or "robots.txt"
+    try:
+        import ats
+        if isinstance(exc, ats.RateLimited):
+            return said or "HTTP 429"
+    except ImportError:                            # pragma: no cover
+        pass
+    return said if _REFUSAL_WORDS.search(said) else ""
+
+
+def host_of(u: str) -> str:
+    """The host part of `u`, lowercased (with any port), or "" for none."""
+    try:
+        return (urllib.parse.urlsplit(u or "").netloc or "").lower()
+    except ValueError:
+        return ""
+
+
+def route_rule(route, refused=None) -> None:
+    """THE RULE FOR EVERY REQUEST A DRAWN PAGE MAKES (2026-12-25, the owner's
+    "comply with cloudflare"). robots.txt is asked of each one, whatever it
+    is - a page, a frame, a script, an XHR or fetch to an API - and a refused
+    one is aborted: before today only a 'document' was asked, so a page's
+    scripts called JSON endpoints whose robots.txt closes them
+    (api.smartrecruiters.com says Disallow to every crawler). A request to a
+    host that has already answered this page with a refusal (`refused`, by
+    note_refusal) is aborted without asking: that target is left alone.
+    robots.py keeps one robots.txt per host, so this costs about one request
+    per host the page reaches."""
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import robots
+    req = route.request
+    url = getattr(req, "url", "") or ""
+    if (refused and host_of(url) in refused) or not robots.allowed(url):
+        route.abort("blockedbyclient")
+    else:
+        route.continue_()
+
+
+def note_refusal(resp, refused: dict) -> str:
+    """Write down, in `refused` ({host: why}), a host that answered a drawn
+    page with a refusal: a document (the page or a frame) answered 401, 403,
+    429 or with a cf-mitigated header, or any answer with a cf-mitigated
+    header or a 429. (A 401 or 403 on a picture or a script is not the site
+    refusing us; a challenge or "slow down" is, whatever was asked.) Returns
+    the reason, or ""."""
+    try:
+        status = getattr(resp, "status", 0)
+        headers = getattr(resp, "headers", None)
+        kind = getattr(getattr(resp, "request", None), "resource_type", "")
+        no = refused_answer(status, headers)
+        if kind != "document" and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
+            no = ""
+        host = host_of(getattr(resp, "url", "") or "")
+        if no and host:
+            refused.setdefault(host, no)
+        return no
+    except Exception:                              # noqa: BLE001 - an answer with nothing to read
+        return ""
+
+
+def _challenge_why(url: str, title, refused: dict) -> str:
+    """Why the page at `url`, titled `title`, is a refusal, or ""."""
+    host = host_of(url or "")
+    if host and host in (refused or {}):
+        return f"{host} answered the browser with {refused[host]}"
+    if isinstance(title, str) and CHALLENGE_TITLE.match(title):
+        return f"{host or 'the page'} drew a challenge page ({title.strip()[:60]!r})"
+    return ""
+
+
+def challenged(page, refused: dict) -> None:
+    """Raise Refused when the page the browser is on is a refusal: its host
+    answered this page with one (note_refusal), or it is a challenge page by
+    its title (CHALLENGE_TITLE). Nothing is read off it."""
+    said = ""
+    title = getattr(page, "title", None)
+    if callable(title):
+        try:
+            said = title()
+        except Exception:                          # noqa: BLE001 - a page between documents
+            said = ""
+    why = _challenge_why(getattr(page, "url", "") or "", said, refused)
+    if why:
+        raise Refused(f"{why}; nothing is read off it")
+
+
+async def challenge_seen(page, refused: dict) -> str:
+    """challenged() for Playwright's async page (render_floor, discover_js):
+    the reason the page is a refusal, or ""."""
+    said = ""
+    title = getattr(page, "title", None)
+    if callable(title):
+        try:
+            said = await title()
+        except Exception:                          # noqa: BLE001
+            said = ""
+    return _challenge_why(getattr(page, "url", "") or "", said, refused)
+
+
 def available() -> bool:
     try:
         import playwright.sync_api  # noqa: F401
@@ -252,13 +425,20 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     # 2026-10-09; scripts/robots.py). A browser follows redirects and scripts
     # without asking anybody, and Playwright's router sees only the first URL
     # of a server redirect (measured: a 302 to a refused host loaded anyway).
-    # So, three layers:
+    # So, four layers:
     #   1. the address's own redirects are walked first, each hop asked, no
     #      body read, and the browser opens where they end;
-    #   2. any page navigation after that (a script's redirect, a frame) is
-    #      asked before it is made, and refused ones are aborted;
+    #   2. EVERY REQUEST the page makes after that - a navigation, a frame,
+    #      a script, a stylesheet, an XHR or fetch to a JSON endpoint - is
+    #      asked before it is made, and refused ones are aborted (2026-12-25,
+    #      the owner's "comply with cloudflare": Cloudflare asked that robots.txt
+    #      be obeyed for every request, JSON and API endpoints included, and
+    #      this asked only of a 'document'; only_allowed);
     #   3. the page we read from must itself be one we may read, or nothing
-    #      read off it is kept.
+    #      read off it is kept;
+    #   4. a document the site answered with a refusal (refused_answer: 401,
+    #      403, 429, cf-mitigated) or a challenge page raises Refused, and
+    #      every later request to that host is aborted (2026-12-25).
     here = str(__import__("pathlib").Path(__file__).resolve().parent)
     if here not in sys.path:
         sys.path.insert(0, here)
@@ -274,12 +454,15 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     except ImportError as exc:                    # pragma: no cover
         raise RenderUnavailable("playwright is not installed") from exc
 
+    # hosts that answered this page's browser with a refusal (refused_answer):
+    # nothing more is asked of them from this page
+    refused: dict = {}
+
     def only_allowed(route):
-        req = route.request
-        if req.resource_type == "document" and not robots.allowed(req.url):
-            route.abort("blockedbyclient")
-        else:
-            route.continue_()
+        route_rule(route, refused)
+
+    def heard(resp):
+        note_refusal(resp, refused)
 
     text, frames, status, embeds = "", [], 0, {}
     with sync_playwright() as p:
@@ -288,14 +471,22 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
                                   viewport={"width": 1280, "height": 1000})
         page = ctx.new_page()
         page.route("**/*", only_allowed)
+        if callable(getattr(page, "on", None)):
+            page.on("response", heard)
         try:
             reply = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
             status = int(getattr(reply, "status", 0) or 0)
+            # THE BROWSER'S OWN ANSWER, read before anything else is waited
+            # for: a refusal raises here, and the page is not left to run
+            no = refused_answer(status, getattr(reply, "headers", None))
+            if no:
+                raise Refused(f"{url} answered the browser with {no}; nothing is read off it")
             try:
                 page.wait_for_load_state("networkidle", timeout=12000)
             except Exception:
                 pass                              # some boards never go idle
             page.wait_for_timeout(settle_ms)
+            challenged(page, refused)
             robots.check(page.url)
             if may is not None:
                 may(page.url)                     # a script can send a browser on
@@ -337,6 +528,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
                     except Exception:
                         pass
                     page.wait_for_timeout(SCROLL_SETTLE_MS)
+                    challenged(page, refused)
                     robots.check(page.url)
                     if may is not None:
                         may(page.url)
@@ -375,7 +567,9 @@ def fetch_page(url: str, *, timeout_ms: int = 25000,
     A PAGE THAT ANSWERED AN ERROR IS NOT A PAGE (HTTP 400 and up: a bot wall's
     403, a 404, a 503). It raises, so the reader never sends it to a model and
     never records a read off it: what the browser drew there is the error's
-    own text, and "no roles listed" would be a zero made of a refusal.
+    own text, and "no roles listed" would be a zero made of a refusal. A
+    401, 403 or 429, a cf-mitigated header or a challenge page raises
+    Refused (a ValueError) before the page is waited on (_drawn, 2026-12-25).
 
     `may(u)` raises to refuse an address: asked of every redirect hop and of
     the address the drawn page ends on (_drawn). `scroll_when(text)`, when
@@ -400,7 +594,11 @@ def fetch_page(url: str, *, timeout_ms: int = 25000,
 
 def fetch_rendered(url: str, *, timeout_ms: int = 25000,
                    settle_ms: int = 2200) -> list[dict]:
-    """Return [{title, location, url}] from a rendered careers page."""
+    """Return [{title, location, url}] from a rendered careers page.
+
+    Only for a page whose plain read was not refused (refusal); a page that
+    refuses the browser raises Refused and nothing is parsed off it (_drawn,
+    2026-12-25, the owner's "comply with cloudflare")."""
     # relative links are joined to where the redirects ended, as they
     # always were here
     url, _, links, _, _, _, _ = _drawn(url, timeout_ms=timeout_ms, settle_ms=settle_ms)

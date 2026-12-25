@@ -14,9 +14,15 @@ company. A browser draws them.
 WHAT IT KEEPS FROM THE CRAWLER, so a rendered floor is held to the same bar
 as a fetched one:
   - robots.txt is asked at every hop, the way render_fetch and discover_js
-    ask it: the address's redirects are walked first (ats.resolve), any
-    document the router sees a refused url for is aborted, and nothing is
-    kept from a page whose final url is refused. The user agent names us.
+    ask it: the address's redirects are walked first (ats.resolve), EVERY
+    request the router sees a refused url for is aborted - the floor app's
+    JSON and API calls included, not only its documents (2026-12-25, the
+    owner's "comply with cloudflare") - and nothing is kept from a page whose
+    final url is refused. The user agent names us.
+  - a floor that refuses the browser is a refusal: a document answered 401,
+    403 or 429, a cf-mitigated header, or a challenge page by its title
+    (render_fetch.refused_answer, challenge_seen) is not read, and nothing
+    more is asked of that host from the page (2026-12-25).
   - the names go through sweep_exhibitors' own harvest(), suspicious(),
     quality() and merge_into(): the same filters, the same grade, the same
     rule that a refusal never overwrites a find. A floor graded menu or
@@ -212,18 +218,28 @@ async def render(url: str) -> tuple[str, str | None]:
             ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 1000})
             page = await ctx.new_page()
 
+            # hosts that answered this page with a refusal (render_fetch.note_refusal)
+            refused: dict = {}
+
             async def only_allowed(route):
+                # EVERY REQUEST, not only a document (2026-12-25, the owner's
+                # "comply with cloudflare"): a floor app's list arrives from
+                # its JSON API, and that call is a request like any other
                 req = route.request
-                if req.resource_type == "document" and not await asyncio.to_thread(
+                if render_fetch.host_of(req.url) in refused or not await asyncio.to_thread(
                         robots.allowed, req.url):
                     await route.abort("blockedbyclient")
                 else:
                     await route.continue_()
             await page.route("**/*", only_allowed)
+            page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
             try:
-                await page.goto(url, wait_until="domcontentloaded", timeout=40000)
+                reply = await page.goto(url, wait_until="domcontentloaded", timeout=40000)
             except Exception as exc:                           # noqa: BLE001
                 return "", f"the page did not load: {str(exc)[:80]}"
+            no = render_fetch.refused_answer(getattr(reply, "status", 0), getattr(reply, "headers", None))
+            if no:
+                return "", f"the floor answered the browser with {no}; nothing is read off it"
             try:
                 await page.wait_for_load_state("networkidle", timeout=15000)
             except Exception:                                  # noqa: BLE001
@@ -231,11 +247,19 @@ async def render(url: str) -> tuple[str, str | None]:
             await page.wait_for_timeout(2500)
             if not await asyncio.to_thread(robots.allowed, page.url):
                 return "", "robots.txt asks crawlers not to read the page it landed on"
+            no = await render_fetch.challenge_seen(page, refused)
+            if no:
+                return "", f"{no}; nothing is read off it"
             if not await expand(page):
                 return "", "a control on the page left the list, and the browser could not come back to it"
+            no = await render_fetch.challenge_seen(page, refused)
+            if no:
+                return "", f"{no}; nothing is read off it"
             parts = [await page.content()]
             for fr in page.frames[1:]:
                 try:
+                    if render_fetch.host_of(fr.url) in refused:
+                        continue                               # a frame that refused us
                     if await asyncio.to_thread(robots.allowed, fr.url):
                         parts.append(await fr.content())
                 except Exception:                              # noqa: BLE001

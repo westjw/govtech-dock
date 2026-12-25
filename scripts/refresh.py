@@ -175,6 +175,17 @@ def _save_render_attempts() -> None:
     RENDER_ATTEMPTS.write_text(json.dumps(_render_attempts, indent=0, sort_keys=True))
 
 
+def _refused(exc) -> bool:
+    """True when what the plain read raised is the site refusing this crawler
+    (render_fetch.refusal), so the page is never drawn. With no renderer to
+    ask, nothing would be drawn anyway."""
+    try:
+        import render_fetch
+    except ImportError:                            # pragma: no cover
+        return True
+    return bool(render_fetch.refusal(exc))
+
+
 def _try_render(kind: str, ref, cid: str = "") -> dict | None:
     """Read a JS-shelled careers page with a real browser, or return None.
 
@@ -242,6 +253,15 @@ def check_company(comp: dict) -> dict:
         # because this branch returns before the rollup. Caselle said exactly
         # that and stayed Unknown while the board carried an Account Manager
         # for it.
+        #
+        # A REFUSAL IS NOT RENDERED (2026-12-25, the owner's "comply with
+        # cloudflare"). This handed every failed html board to the browser,
+        # a 403 bot wall, a Cloudflare challenge and a lasting 429 among them:
+        # a site that said no to the crawler was asked again by Chromium.
+        # render_fetch.refusal says which errors are the site saying no; such
+        # a board stays Unknown with the refusal in its note.
+        if _refused(exc):
+            return {"status": "Unknown", "note": str(exc)[:40], "roles": []}
         rendered = _try_render(kind, ref, comp["id"])
         if rendered:
             return rendered

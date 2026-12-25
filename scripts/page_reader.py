@@ -543,6 +543,24 @@ def _unfinished(text: str) -> bool:
     return len("\n".join(lines)) < THIN or bool(lines and LISTISH.search(lines[-1]))
 
 
+# A PAGE WHOSE PLAIN READ WAS REFUSED IS NEVER DRAWN (2026-12-25, the owner's
+# "comply with cloudflare"). The reader drew a page that "did not open plain"
+# whatever the reason, a 403 bot wall and a Cloudflare challenge among them:
+# the browser was a second door to a site that had said no. plain_refused() is
+# render_fetch.refusal - robots.txt, HTTP 401/403/429, a challenge - and
+# such a page is counted under REFUSED_NOT_DRAWN and carried, never drawn.
+# A page that answered 200 and is a shell is drawn, as before.
+REFUSED_NOT_DRAWN = "refused the plain request, not drawn"
+
+
+def plain_refused(exc) -> bool:
+    """True when what a plain read raised is the site refusing this crawler.
+    With no renderer there is nothing to draw, so any error counts."""
+    if render_fetch is None:
+        return True
+    return bool(render_fetch.refusal(exc))
+
+
 def drawn_view(url: str, home: str | None = None) -> dict:
     """The page as a browser draws it, through render_fetch (robots.txt at
     every step a browser takes on its own; the crawler's own name). `home`:
@@ -3948,6 +3966,11 @@ class Reader:
         self.index = index or {}
         self.drawing = 0.0
         self.stats: dict = {}
+        # companies whose plain page refused us tonight (refused: robots.txt,
+        # HTTP 401/403/429, a challenge): never drawn, the browser is not
+        # another door to a site that said no (2026-12-25, the owner's
+        # "comply with cloudflare")
+        self.refused: set = set()
         # companies whose list, one link from the careers page, is split over
         # pages (PAGED): held for a person, and named in the run's summary
         self.held: set = set()
@@ -4228,13 +4251,20 @@ class Reader:
             self.cache.pop(cid, None)
             self._count("leads off the company's own site")
         except robots.Refused as exc:
+            self.refused.add(cid)
             if getattr(exc, "kind", "disallowed") == "disallowed":
                 self.cache.pop(cid, None)
                 self._count("kept out by robots.txt")
             else:
                 self._count(failed)
-        except Exception:                          # noqa: BLE001 - a page that failed
-            self._count(failed)
+        except Exception as exc:                   # noqa: BLE001 - a page that failed
+            if plain_refused(exc):
+                # THE SITE SAID NO (HTTP 401/403/429, a challenge): counted as
+                # such, and the page is not drawn tonight (Reader.refused)
+                self.refused.add(cid)
+                self._count("refused the browser" if fn is drawn_view else REFUSED_NOT_DRAWN)
+            else:
+                self._count(failed)
         return None
 
     def read(self, cid: str, url: str, plain=None):
@@ -4306,7 +4336,7 @@ class Reader:
                           failed="did not open plain, drawn as before" if again
                           else "could not be reached", plain_of_drawn=again)
         if page is None:
-            if again and cid in self.cache:
+            if again and cid in self.cache and cid not in self.refused:
                 return self._draw(cid, url, e, None)    # it did not open plain: drawn as before
             return self._carry(cid, url)
         if len(page["text"]) < THIN:
@@ -4373,6 +4403,10 @@ class Reader:
                 return outcome(fallback, True)
             return self._carry(cid, url)
 
+        if cid in self.refused:
+            # ITS PLAIN PAGE REFUSED US TONIGHT: the browser is not another
+            # door (2026-12-25, the owner's "comply with cloudflare")
+            return self._carry(cid, url)
         listed = bool(e) and e.get("kind") == "listings"
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
@@ -4917,7 +4951,10 @@ def _trial_page(url: str, home, budget: Budget, model: str, ground: str, company
     except robots.Refused as exc:
         if getattr(exc, "kind", "disallowed") == "disallowed":
             return None, None, "", "", "kept out by robots.txt"
-    except Exception:                              # noqa: BLE001 - drawn as before
+        return None, None, "", "", "could not be reached"    # not drawn: robots.txt would not say
+    except Exception as exc:                       # noqa: BLE001 - drawn as before
+        if plain_refused(exc):
+            return None, None, "", "", REFUSED_NOT_DRAWN       # the site said no: never drawn
         plain = None
     usd = 0.0
     if plain is not None and len(plain["text"]) >= THIN:
