@@ -41948,7 +41948,7 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
         "Salary for direct hire: 100000-120000", "Direct quota of 1000000 to 1500000", "Reach 1500000 residents",
         "Reach 1534000 more residents", "Smartphone Engineer: 80000 - 100000", "Recruiter: 120 000 - 140 000",
         "Cell phone budget: 15000000", "Contact Center Agent 1234567",
-        "mobile app: 4500000 downloads", "Direct budget responsibility of 15000000", "Phone allowance: 1200000 COP",
+        "mobile app: 4500000 downloads", "Direct budget responsibility of 15000000", "Phone allowance: 1250000 COP",
         "GSM 850/900/1800/1900 MHz", "GSM 850/900/1800/1900", "P25 mobile 136-174/380-470/764-870 MHz",
         "Cisco Unified IP Phone 7940/7960/8841", "Phone systems: Cisco 7940 7960 8841",
         "Cell phone 2025-2026 stipend", "Zoom Phone 2024 2025 2026", "Contact Center (2000-2500 seats)",
