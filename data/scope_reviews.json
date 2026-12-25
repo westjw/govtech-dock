@@ -15268,10 +15268,10 @@
  },
  "amazon-web-services::Senior Account Executive, HealthTech, Healthcare and Life Sciences": {
   "verdict": "UNCLEAR",
-  "why": "B2B not shown by the role's own words, so unclear: The ad explicitly targets enterprise HealthTech companies (telehealth, clinical AI, healthcare data firms) as customers, a commercial vertical with no public-sector buyers named.",
+  "why": "B2B not shown by the role's own words, so unclear: The ad explicitly and repeatedly names enterprise HealthTech companies (telehealth, clinical AI, healthcare data networks) as the customers, a commercial vertical with no public-sector buyers mentioned anywhere.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "aveva-software-llc::Senior Account Manager": {
   "verdict": "UNCLEAR",
@@ -15324,10 +15324,10 @@
  },
  "electrical-grid-monitoring::Technical Sales Director": {
   "verdict": "UNCLEAR",
-  "why": "This company is held until read and sells to a mixed base of public and private utilities; the generic title alone has no quote naming public-sector buyers, so it must wait.",
+  "why": "This company is held until read and sells to a mixed base of public and private utilities; the generic title alone has no quote naming public-sector buyers, so it stays unclear.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "eproval::Account Manager Sales": {
   "verdict": "SLED",
@@ -15352,31 +15352,31 @@
  },
  "fiserv::Outside Sales Representative (Orlando Metro)": {
   "verdict": "UNCLEAR",
-  "why": "This is a Clover merchant sales role targeting restaurant owners and business owners through Restaurant Depot, a private commercial channel with no government buyer mentioned.",
+  "why": "This is a Clover merchant sales role targeting restaurant owners and business owners through Restaurant Depot, a private commercial channel with no government buyer named.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "fiserv::Sales Representative (BC) - Boise, Idaho": {
   "verdict": "UNCLEAR",
-  "why": "This is a Clover Business Consultant role selling point-of-sale to SMB merchants via financial institution partnerships, with no government, education or public agency buyer named.",
+  "why": "This is a Clover Business Consultant role selling point-of-sale to SMB merchants via financial institution partnerships, with no government, education or public agency buyer mentioned.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "fort-orange-press::Senior Sales Executive": {
   "verdict": "UNCLEAR",
-  "why": "Generic sales title with no ad text or posting page content to indicate which vertical (election/government vs. commercial) this role targets; company is held until read and sells to mixed buyers.",
+  "why": "Generic sales title with no ad or posting page content indicating whether this targets election/government buyers or the company's commercial verticals; company is held until read.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "genetec::Partner Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Genetec has no profile here, and this role manages channel partners across the full portfolio without naming end buyers as government or commercial.",
+  "why": "This is a channel/partner-facing role managing partner enablement across Genetec's full portfolio, with no mention of end-buyer verticals like government or commercial.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "gogov::Account Executive": {
   "verdict": "SLED",
@@ -15513,24 +15513,24 @@
  },
  "samsara::Specialist Seller, Enterprise Select (Route Planning)": {
   "verdict": "UNCLEAR",
-  "why": "No Public Sector segment named in the title or ad; it references enterprise fleets and distribution networks generically without specifying public or private buyers, so this role waits per the held-until-read policy.",
+  "why": "No Public Sector segment or government buyer is named in the title or ad; it references fleets and distribution networks generically, so per the held-until-read policy this stays unclear.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "snowflake::Account Executive, Enterprise": {
   "verdict": "UNCLEAR",
-  "why": "Ad explicitly names the Enterprise sales team and 'enterprise market' with no public-sector or SLED wording, which per the profile marks a commercial seat; company is held until read and this ad gives no SLED/MIXED quote.",
+  "why": "Ad explicitly names the Enterprise sales team and selling into the enterprise market, with no Public Sector, SLED, or government wording; per the profile this marks a commercial seat, but company is held until read and this gives no SLED/MIXED quote.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "teamsnap::Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "This is a generic full-cycle AE role selling TeamSnap ONE to youth sports organizations by sport specialty, with no mention of government, parks and rec, or public sector buyers; company is held until read and this does not provide a SLED/MIXED quote.",
+  "why": "This is a generic full-cycle AE role selling TeamSnap ONE to youth sports organizations organized by sport specialty, with no mention of government, parks and rec, or public sector buyers; company is held until read and this does not provide a SLED/MIXED quote.",
   "quote": null,
-  "on": "2026-12-11",
-  "by": "agent:role-review-ci-2026-12-11"
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  },
  "thomson-reuters::Account Executive, Risk/Fraud": {
   "verdict": "UNCLEAR",
@@ -23240,5 +23240,1090 @@
   "on": "2026-12-24",
   "by": "agent:role-review-ci-2026-12-24",
   "ad_sha": "6a703f3b330c5f47"
+ },
+ "genesys::Senior Account Executive - Mid-Market": {
+  "verdict": "UNCLEAR",
+  "why": "Held-until-read company; Mid-Market is listed as a commercial, non-gov marker and no quote establishes public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "genesys::Senior Account Executive \u2013 Enterprise East": {
+  "verdict": "UNCLEAR",
+  "why": "Generic Enterprise title with no territory or team naming state/local government; stays unclear per profile's generic title rule.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "genesys::Senior Account Executive, Financial Services \u2013 Enterprise East": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The title explicitly names Financial Services and Enterprise, both listed as non-government commercial verticals in the company profile, with no public-sector buyers mentioned.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "genesys::Senior Account Executive, Healthcare \u2013 Enterprise East": {
+  "verdict": "UNCLEAR",
+  "why": "Healthcare vertical at Genesys spans private and public health systems with no further detail to place it in SLED.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "genesys::Senior Account Executive, Mid-Market": {
+  "verdict": "UNCLEAR",
+  "why": "Mid-Market is a commercial segment marker at Genesys with no quote naming government buyers.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "genesys::Sr. Account Executive - Healthcare, US EnterpriseEast": {
+  "verdict": "UNCLEAR",
+  "why": "Healthcare vertical title without specification of public vs private health systems stays unclear.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "palo-alto-networks::Regional Sales Manager, Engaged": {
+  "verdict": "UNCLEAR",
+  "why": "Generic title at a company held until read with no segment word like SLED, State & Local or Education, and no ad to clarify; location is Germany, outside scope anyway.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "teledyne-flir::Regional Sales Manager, ITS & Strategic Partnerships (Central USA)": {
+  "verdict": "UNCLEAR",
+  "why": "Title suggests Intelligent Transportation Systems which often sells to transit/traffic agencies, but with no ad text and a held-until-read company, there's no quote confirming public-sector buyers.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "versaterm::Enterprise Account Executive": {
+  "verdict": "SLED",
+  "why": "Explicitly sells public safety software to city and county government entities, confirming the SLED call.",
+  "quote": "work with medium to large-size city and county Public Safety entities to improve their operations and citizen experiences with tailor-made solutions",
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "versaterm::Mid-Market Account Executive": {
+  "verdict": "SLED",
+  "why": "Sells to law enforcement agencies, a core state/local government buyer, with references to government procurement process.",
+  "quote": "responsible for selling Versaterm\u2019s SaaS technology solutions to law enforcement agencies within an assigned territory",
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "versaterm::Strategic Account Executive": {
+  "verdict": "SLED",
+  "why": "Targets law enforcement agencies and explicitly references local government decision-makers and public sector buying processes.",
+  "quote": "hiring a Strategic Account Executive to sell Versaterm\u2019s SaaS technology solutions to law enforcement agencies within an assigned territory",
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "harris::Business development manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Salesforce & CPQ Analyst (Part-Time)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Customer Success Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Directeur des ventes et du marketing": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Infrastructure Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Sr Portfolio Marketing Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Vice President of Research & Development": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Senior Manager - QA": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Tier 1 Technical Support Representative": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Director, Research and Development": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Director, Customer Support": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page text, and title/places name no buyer or business unit.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Vice-pr\u00e9sident(e) ex\u00e9cutif(ve) (VPE)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::(Remote) Project Manager, Professional Services": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::(Remote) Assistant Director, Revenue Cycle Management": {
+  "verdict": "UNCLEAR",
+  "why": "Revenue cycle management suggests healthcare, but no ad text or unit is given to confirm.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Executive Vice President, New World": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text describing buyers is available, despite New World being a known public safety unit name.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Director of Professional Services": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::New Business Development Lead": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::(Remote) Director of Sales, West Region": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Senior Software Engineer, Applied AI": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Associ\u00e9(e) au d\u00e9veloppement corporatif": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Talent Acquisition Advisor": {
+  "verdict": "UNCLEAR",
+  "why": "Internal recruiting role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Product Director": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or business unit named, only a bare title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Senior Marketing Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Internal marketing role with no ad text naming any buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Director of Implementation": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named in title or ad, only a generic title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Director of Product Management, R&D": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named, generic corporate title only.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Business Development Associate (remote)": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named in the title; no ad text to read.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named, only a generic support title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Perinatal Solutions Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "Perinatal solutions ties to healthcare, not a named SLED buyer; no further text to confirm.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::VP, R&D, AI and Product / Vice-pr\u00e9sident(e), R-D, IA et produit": {
+  "verdict": "UNCLEAR",
+  "why": "Generic R&D/product executive title with no business unit or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Partner Operations & Enablement Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named, generic partner enablement title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Sr Project Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named, generic project manager title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Clinical Territory Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Clinical framing suggests healthcare, not a named SLED buyer; no further text to confirm.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "harris::Vice President, Cybersecurity": {
+  "verdict": "UNCLEAR",
+  "why": "No business unit or buyer named, generic cybersecurity executive title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Manufacturing Plannner 2": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer, only a title and location; Ashburn could be either division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Regional Head of Customer Success, NAM": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming the customers this role's success team serves.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Site Engagement Lead": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text available to tell whether this site role serves transit agencies or defense sites.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Systems Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Fort Meade location suggests defense/federal work but no role text confirms buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Business Development Director": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming the customers this BD role targets.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Network Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming any buyer or system context for this engineering role.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Sustaining Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text identifying which product line or customer this sustaining engineer supports.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Product Application Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming the product or customer base for this engineering role.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Manager Subcontracts": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text identifying which contracts or customers this subcontracts manager handles.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming the program's buyer or customer base.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Subcontracts Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text identifying which contracts or customers this subcontracts manager handles.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming the program's buyer or customer base.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Software Engineer III \u2013 Release Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Process Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond the title and location names any buyer or division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Program Administrator Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond the title and location names any buyer or division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Platform & Release Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Principal System Integration & Test Engineer (PE/CAM)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond the title and location names any buyer or division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Manager - Production Planning and Control": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Operations Adminstrator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond the title and location names any buyer or division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Solutions Architecture & Marketing": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Deputy Program Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond the title and location names any buyer or division.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Mechanical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a generic title and location are available, with no text naming the buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Program Director, U.S. and European Business": {
+  "verdict": "UNCLEAR",
+  "why": "Title names a territory, not a buyer type, and no further text is available to settle it.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::RF Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content beyond title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Mechanical Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content beyond title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Site Engagement Lead (SkillBridge Program)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; SkillBridge is a military transition program but names no buyer for this job's work.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Program Manager (SkillBridge Program)": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location, no buyer named for this role's work.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Digital Shadow Technical-Lead": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location; Fort Meade is near federal/defense facilities but no buyer is named in the job's own words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Quality Control Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content beyond title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Senior Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content beyond title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::Chief Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text beyond title and location, no buyer named in the job's own words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "cubic-transportation-systems::New Product Introduction and Marketing Project Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content beyond title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Facilities Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Internal facilities role with no buyer words in the title or places.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Accountant": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate finance role with no buyer words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Senior Engineer- System Integration": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering title alone does not name a buyer or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Project Manager - Turnkey Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Title gives no indication of which buyer or product line this serves.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Manager, Master Data & Governance": {
+  "verdict": "UNCLEAR",
+  "why": "Internal data governance role with no buyer words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Proposal Team Coordinator Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Internal proposal support role with no buyer words named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Sales Enablement Analyst Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Internal sales enablement role with no buyer words named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Associate Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Product management title alone does not name which product line or buyer it serves.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Accounts Payable Coordinator": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate finance role with no buyer words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Supply Chain Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Internal supply chain role with no buyer words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Senior Technical Accountant": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate finance role with no buyer words.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Marketing Content Creation Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Internal marketing role with no buyer words named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Product Management Intern": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Maintenance Tech level III- Shift 1": {
+  "verdict": "UNCLEAR",
+  "why": "Plant maintenance role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Plant Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing plant role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Sr. Software Product Manager (US)": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Engineer I- Hydro Lab": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Engineer II, Mechanical (Plastics Engineering)": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Marketing Campaign Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate marketing role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Director, Accounting": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate finance role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Customer Support Rep- Returns & Warranty": {
+  "verdict": "UNCLEAR",
+  "why": "Support role with no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Pre-construction Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "badger-meter::Technical Sales Engineer I": {
+  "verdict": "UNCLEAR",
+  "why": "Title only, no words naming buyers or product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::FP&A Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no stated buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Material Specialist 2nd shift": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Product Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Water Infrastructure Regional Manager - South Central Region": {
+  "verdict": "UNCLEAR",
+  "why": "Title suggests water infrastructure but no ad text names municipal or utility buyers.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Technical Manager \u2013 Knife Gate Valve Products": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Sr. Financial Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no stated buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Production Superintendent - Foundry": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing operations role with no stated buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Product Engineering Supervisor (Pratt Valves)": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Director, Transformation": {
+  "verdict": "UNCLEAR",
+  "why": "Internal corporate role with no stated buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Operations Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Internal operations role with no stated buyer.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Sr Product Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Material Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Title and place only, no customer or buyer named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Mechanical Engineering - Development Program - June 2027": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or buyer description available beyond the title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Senior Product Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming a product line or buyers beyond the title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Sales Assistant": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers or product line beyond the title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::VP, Investor Relations": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate finance role with no buyer-facing language in the title alone.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Cost Accounting Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no customer-facing words available.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Associate Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming a product line or buyers beyond the title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Material Handler": {
+  "verdict": "UNCLEAR",
+  "why": "Warehouse/operations role with no buyer-facing language available.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "mueller-water-products::Foundry General Foreman": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing role with no buyer-facing language available.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Curam QA Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Curam is Merative's health and human services platform sold specifically to state and local governments, and the title ties this QA role directly to that product line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Curam Technical Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Curam is the government-facing HHS platform; the title names this specific product line, not the company's other commercial products.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Senior Curam Technical Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Curam is the government-facing HHS platform; the title names this specific product line sold to governments.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Curam Business Consultant": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Curam is the government-facing HHS platform; the title names this specific product line sold to governments.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Sr Specialist, Product Safety Risk Management": {
+  "verdict": "UNCLEAR",
+  "why": "No product, team or buyer is named in the title, so it cannot be tied to the Curam/government line or any other.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Sr. Manager Imaging- Service Delivery": {
+  "verdict": "UNCLEAR",
+  "why": "Imaging (Merge) is sold to hospitals and providers, not named as a government line; no buyer words given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Technical Support Engineer I": {
+  "verdict": "UNCLEAR",
+  "why": "No product or buyer named in the title; could be any of Merative's lines.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Enterprise Imaging Partners Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Enterprise Imaging is a provider-facing product line; no government buyer words appear.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Principal Product Manager- Radiology": {
+  "verdict": "UNCLEAR",
+  "why": "Radiology/imaging product role with no named buyer; not tied to the Curam/government line.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Senior OLAP Performance Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "No product or buyer named; generic technical title.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Sr Curam Technical Consultant- Data": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: Curam is the government-facing HHS platform; the title names this specific product line sold to governments.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Professional Services Resource - Workforce Manager(Healthcare)": {
+  "verdict": "UNCLEAR",
+  "why": "Title names Healthcare, not government or Curam, and no buyer words are given.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Analyst, Technical Support Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "No product, team, or buyer named in the title or places; cannot tell which line this role supports.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Sr. Finance Partner": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no buyer or product named.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "merative::Director, Technology Product Management": {
+  "verdict": "UNCLEAR",
+  "why": "No product or buyer named in the title or places to tie this to the government/C\u00faram line versus other products.",
+  "quote": null,
+  "on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
  }
 }

@@ -88402,6 +88402,9 @@
     "on": "2026-12-25"
    },
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -141872,7 +141875,6 @@
     "kind": "listings",
     "on": "2026-12-25"
    },
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -308217,5 +308219,9 @@
   "page read": 210,
   "blocked": 180,
   "unchecked": 122
+ },
+ "redrawn": {
+  "at": "2026-12-25T14:27:24Z",
+  "inputs": "1a2c4ea91633c2326b8631be8afb73b883cb4533903e56a4b8109791ff789296"
  }
 }

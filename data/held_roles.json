@@ -110711,54 +110711,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "professional-computer-solutions-llc::BUSINESS DEVELOPER::f68b22e0",
-   "opening_id": "professional-computer-solutions-llc::BUSINESS DEVELOPER",
-   "company": "Professional Computer Solutions, LLC",
-   "company_id": "professional-computer-solutions-llc",
-   "title": "BUSINESS DEVELOPER",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://pcs-csa.com/business-developer/",
-   "first_seen": "2026-12-24",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "professional-computer-solutions-llc::PROJECT ANALYST::b376b0a3",
-   "opening_id": "professional-computer-solutions-llc::PROJECT ANALYST",
-   "company": "Professional Computer Solutions, LLC",
-   "company_id": "professional-computer-solutions-llc",
-   "title": "PROJECT ANALYST",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://pcs-csa.com/business-services-project-analyst-2/",
-   "first_seen": "2026-12-15",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "professional-computer-solutions-llc::SYSTEM ADMINISTRATOR::26591a36",
-   "opening_id": "professional-computer-solutions-llc::SYSTEM ADMINISTRATOR",
-   "company": "Professional Computer Solutions, LLC",
-   "company_id": "professional-computer-solutions-llc",
-   "title": "SYSTEM ADMINISTRATOR",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://pcs-csa.com/system-administrator/",
-   "first_seen": "2026-12-24",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "proofpoint-inc::AI Integration Intern::9a891760",
    "opening_id": "proofpoint-inc::AI Integration Intern",
    "company": "Proofpoint Inc",
@@ -168406,6 +168358,30 @@
    "title": "Solution Architect 1 - HCM",
    "url": "https://careers.frontlineeducation.com/jobs/18582123-solution-architect-1-hcm",
    "first_seen": "2026-12-17"
+  },
+  {
+   "id": "professional-computer-solutions-llc::BUSINESS DEVELOPER::f68b22e0",
+   "opening_id": "professional-computer-solutions-llc::BUSINESS DEVELOPER",
+   "company_id": "professional-computer-solutions-llc",
+   "title": "BUSINESS DEVELOPER",
+   "url": "https://pcs-csa.com/business-developer/",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "professional-computer-solutions-llc::PROJECT ANALYST::b376b0a3",
+   "opening_id": "professional-computer-solutions-llc::PROJECT ANALYST",
+   "company_id": "professional-computer-solutions-llc",
+   "title": "PROJECT ANALYST",
+   "url": "https://pcs-csa.com/business-services-project-analyst-2/",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "professional-computer-solutions-llc::SYSTEM ADMINISTRATOR::26591a36",
+   "opening_id": "professional-computer-solutions-llc::SYSTEM ADMINISTRATOR",
+   "company_id": "professional-computer-solutions-llc",
+   "title": "SYSTEM ADMINISTRATOR",
+   "url": "https://pcs-csa.com/system-administrator/",
+   "first_seen": "2026-12-24"
   }
  ]
 }
