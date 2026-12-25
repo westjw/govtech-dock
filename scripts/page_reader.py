@@ -561,6 +561,18 @@ def plain_refused(exc) -> bool:
     return bool(render_fetch.refusal(exc))
 
 
+def plain_refused_why(exc) -> str:
+    """The refusal's own words (render_fetch.refusal), or the error's."""
+    said = render_fetch.refusal(exc) if render_fetch is not None else ""
+    return said or " ".join(str(exc).split())[:200] or "refused"
+
+
+# A COMPANY ON A HOST THAT REFUSED US TONIGHT IS NOT ASKED (2026-12-25, the
+# owner's "comply with cloudflare"): another company's page there said no,
+# or a step of the run did (ats.refused_host). Counted under this, carried.
+HOST_REFUSED = "its host refused us tonight, not asked"
+
+
 def drawn_view(url: str, home: str | None = None) -> dict:
     """The page as a browser draws it, through render_fetch (robots.txt at
     every step a browser takes on its own; the crawler's own name). `home`:
@@ -3971,6 +3983,11 @@ class Reader:
         # another door to a site that said no (2026-12-25, the owner's
         # "comply with cloudflare")
         self.refused: set = set()
+        # AND THE HOSTS THAT REFUSED US TONIGHT ({ats.refusal_key: why}), so a
+        # second company on a host that said no is not asked either - not
+        # plain, not drawn (2026-12-25, the same words). ats.refused_host, the
+        # run's own list across steps, is asked beside it (host_refused).
+        self.refused_hosts: dict = {}
         # companies whose list, one link from the careers page, is split over
         # pages (PAGED): held for a person, and named in the run's summary
         self.held: set = set()
@@ -3981,6 +3998,21 @@ class Reader:
         # Boards-we-found door's, under the owner's two checks); the run names
         # them so a person can hand them to find_site_boards.py --only
         self.framed: set = set()
+
+    def host_refused(self, url: str) -> str:
+        """Why the host of `url` is left alone tonight - it refused one of
+        tonight's pages (refused_hosts), or ats holds it refused for the run
+        (ats.refused_host) - or ""."""
+        key = ats.refusal_key(url)
+        return (self.refused_hosts.get(key) if key else "") or str(ats.refused_host(url) or "")
+
+    def _refused_at(self, cid: str, url: str, why) -> None:
+        """Company `cid`'s page at `url` refused us: the company and its host
+        are left alone for the rest of the night."""
+        self.refused.add(cid)
+        key = ats.refusal_key(url)
+        if key:
+            self.refused_hosts.setdefault(key, " ".join(str(why or "refused").split())[:200])
 
     def _count(self, what: str) -> None:
         self.stats[what] = self.stats.get(what, 0) + 1
@@ -4256,12 +4288,17 @@ class Reader:
                 self.cache.pop(cid, None)
                 self._count("kept out by robots.txt")
             else:
+                if getattr(exc, "kind", "") == "refused":
+                    # (robots.txt itself answered 401/403/429 or a challenge:
+                    # the host refused us, not one path)
+                    self._refused_at(cid, url, exc)
                 self._count(failed)
         except Exception as exc:                   # noqa: BLE001 - a page that failed
             if plain_refused(exc):
                 # THE SITE SAID NO (HTTP 401/403/429, a challenge): counted as
-                # such, and the page is not drawn tonight (Reader.refused)
-                self.refused.add(cid)
+                # such, and the page is not drawn tonight (Reader.refused) -
+                # nor is any other page on its host (refused_hosts)
+                self._refused_at(cid, url, plain_refused_why(exc))
                 self._count("refused the browser" if fn is drawn_view else REFUSED_NOT_DRAWN)
             else:
                 self._count(failed)
@@ -4315,6 +4352,14 @@ class Reader:
         from then on and never drawn again."""
         e = self.entry(cid, url)
         again = bool(e) and e.get("via") == "drawn"
+        if self.host_refused(url):
+            # ITS HOST REFUSED US TONIGHT (another company's page on it, or
+            # any step of the run: host_refused): not asked, plain or drawn,
+            # and what is on file is carried (2026-12-25, "comply with
+            # cloudflare")
+            self.refused.add(cid)
+            self._count(HOST_REFUSED)
+            return self._carry(cid, url)
         if again:
             if e.get("kind") not in READ and fresh(e.get("asked"), self.today):
                 # ASKED AND ANSWERED, and the answer was not a read: the page
@@ -4403,9 +4448,9 @@ class Reader:
                 return outcome(fallback, True)
             return self._carry(cid, url)
 
-        if cid in self.refused:
-            # ITS PLAIN PAGE REFUSED US TONIGHT: the browser is not another
-            # door (2026-12-25, the owner's "comply with cloudflare")
+        if cid in self.refused or self.host_refused(url):
+            # ITS PLAIN PAGE, OR ITS HOST, REFUSED US TONIGHT: the browser is
+            # not another door (2026-12-25, the owner's "comply with cloudflare")
             return self._carry(cid, url)
         listed = bool(e) and e.get("kind") == "listings"
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
@@ -4782,6 +4827,8 @@ def read_boards(companies: list, *, today: str | None = None,
             # nothing more will be asked tonight. A page that listed roles is
             # still opened (unchanged, it is confirmed with no call).
             return _NOT_OPENED
+        if rd.host_refused(c["ats"]["ref"]):
+            return None                 # its host refused us tonight: Reader.read carries it
         try:
             return plain_view(c["ats"]["ref"], rd.homes[c["id"]])
         except Exception as exc:                   # noqa: BLE001 - told apart in Reader._view

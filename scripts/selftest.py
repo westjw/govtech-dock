@@ -39211,12 +39211,19 @@ def check_the_crawler_honours_robots_txt() -> int:
         errors += fail("the crawler's user agent does not carry the token robots.txt is read for")
     if f"{robots.TOKEN}/" not in render_fetch.UA:
         errors += fail("the browser renderer passes as plain Chrome")
+    # ONE HONEST IDENTITY (2026-12-25, the owner's "comply with cloudflare"):
+    # the discovery and floor-plan browsers send render_fetch.UA itself, never
+    # a string of their own that could drift from what /crawler shows
     dj = (ROOT / "scripts" / "discover_js.py").read_text()
-    if "user_agent=" not in dj or f"{robots.TOKEN}/" not in dj:
-        errors += fail("the discovery browser passes as plain Chrome")
+    if "user_agent=render_fetch.UA" not in dj or re.search(r"Mozilla/5\.0|\(compatible;", dj):
+        errors += fail("the discovery browser sends a User-Agent of its own, not render_fetch.UA")
     rf = (ROOT / "scripts" / "render_floor.py").read_text()
-    if "user_agent=UA" not in rf or f"{robots.TOKEN}/" not in rf:
-        errors += fail("the floor-plan browser passes as plain Chrome")
+    if "user_agent=UA" not in rf or "UA = render_fetch.UA" not in rf \
+            or re.search(r"Mozilla/5\.0|\(compatible;", rf):
+        errors += fail("the floor-plan browser sends a User-Agent of its own, not render_fetch.UA")
+    import render_floor
+    if render_floor.UA != render_fetch.UA:
+        errors += fail(f"render_floor.UA is {render_floor.UA!r}, not render_fetch.UA")
     return errors
 
 
@@ -76164,7 +76171,10 @@ def check_workday_is_paced_as_one_service_and_a_429_is_asked_again() -> int:
     # (shape: read_board is a closure inside main)
     src = (ROOT / "scripts" / "build_board.py").read_text()
     i = src.find("def read_board(")
-    body = "\n".join(ln.split("#")[0] for ln in src[i:i + 3200].split("\n"))
+    # (read the whole of read_board: it grew past 3,200 characters with the
+    # run's refusals, 2026-12-25 - check_a_lasting_429_is_never_asked_again_by_a_board_reader)
+    j = src.find("\n    # Everything an org record reads", i)
+    body = "\n".join(ln.split("#")[0] for ln in src[i:j if j > i else i + 12000].split("\n"))
     if not re.search(r"transient\s*=[^\n]*(\n[^\n]*){0,3}RateLimited", body):
         errors += fail("build_board's read_board does not count a 429 as transient, so a "
                        "board that said 'not so fast' publishes as a company with no jobs")
@@ -140346,7 +140356,9 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
     # and the browser really is unsigned, with our User-Agent: if that changes, so must the page
     for name in ("render_fetch.py", "render_floor.py", "discover_js.py"):
         src = (ROOT / "scripts" / name).read_text()
-        if "govtech-dock" not in src or "Signature-Input" in src or "bot_auth" in src:
+        # (render_floor and discover_js send render_fetch.UA itself, 2026-12-25)
+        ours = "govtech-dock" in src if name == "render_fetch.py" else "render_fetch.UA" in src
+        if not ours or "Signature-Input" in src or "bot_auth" in src:
             errors += fail(f"scripts/{name} changed how its browser identifies itself: re-word /crawler to match")
     return errors
 
@@ -140416,9 +140428,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     if not render_fetch.UA.endswith(tail) or "${esc(BROWSER_UA)}" not in src:
         errors += fail("/crawler does not show the headless browser's User-Agent, or it lost the govtech-dock token")
     for name in ("render_floor.py", "discover_js.py"):
+        # (one honest identity, 2026-12-25: each sends render_fetch.UA itself)
         text = (ROOT / "scripts" / name).read_text()
-        if "govtech-dock/1.0; +{brand.SITE}/crawler)" not in text:
-            errors += fail(f"scripts/{name}'s browser no longer ends its User-Agent with {tail!r}, as /crawler says")
+        if "render_fetch.UA" not in text or "Mozilla/5.0" in text:
+            errors += fail(f"scripts/{name}'s browser does not send render_fetch.UA, the User-Agent ending "
+                           f"{tail!r} that /crawler shows")
     # the catalogue and the doc written from it
     cat = json.loads((ROOT / "data" / "platforms.json").read_text())["platforms"]
     doc = " ".join((ROOT / "docs" / "PLATFORMS.md").read_text().split())
@@ -141036,6 +141050,545 @@ def check_the_nightlys_crawling_steps_share_one_file_of_refusals() -> int:
         errors += fail("refresh.yml names GOVTECH_DOCK_REFUSED_HOSTS somewhere other than its crawling steps' env")
     if any("GOVTECH_DOCK_REFUSED_HOSTS" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
         errors += fail("refresh.yml names the run's refusals in a job's env, where ${{ runner.temp }} is not given")
+    return errors
+
+
+# ---- THE RUN'S REFUSALS HOLD FOR EVERY READER AND EVERY BROWSER (2026-12-25, "comply with cloudflare") ----
+#
+# The board readers (build_board.read_board, refresh.check_company) never take
+# their one 429 retry when the 429 is a refusal, and never ask a board whose
+# host the run holds refused; the browsers (render_fetch, render_floor,
+# discover_js, find_site_boards, the page reader) open nothing on such a host,
+# count an XHR's 401/403 and SiteGround's 202 as refusals, and leave alone a
+# floor or a company that refused the crawler before. Run on hosts under the
+# unregistered _CFR name, the network answered by _CfrNet.
+
+
+def _cff_read_board():
+    """build_board.read_board, run on its own (as its other checks run it)."""
+    import ast
+    import ats
+    src = (ROOT / "scripts" / "build_board.py").read_text()
+    node = next(n for n in ast.walk(ast.parse(src))
+                if isinstance(n, ast.FunctionDef) and n.name == "read_board")
+    space = {"ats": ats, "time": type("NoWait", (), {"sleep": staticmethod(lambda s: None)})}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), "build_board.py", "exec"), space)
+    return space["read_board"]
+
+
+def check_a_lasting_429_is_never_asked_again_by_a_board_reader() -> int:
+    """A 429 whose Retry-After is past ats.HOLD_MAX (RateLimited.too_long), or
+    one that came again after its hold (.refusal), is the site refusing us:
+    build_board's read_board and refresh's check_company ask the board ONCE,
+    keep it unread (an error, Unknown), never drawn. An ordinary 429 is still
+    asked once more. FAILS if either reader takes its retry on a lasting 429."""
+    import ats
+    import refresh
+    errors = 0
+    read_board = _cff_read_board()
+    url = f"https://api.slow.{_CFR}/v1/jobs"
+    comp = {"id": "selftest-cff-429", "ats": {"type": "greenhouse", "ref": "cffslow"}}
+    keep = ats.fetch
+    try:
+        for exc, asks, why in ((ats.RateLimited(url, 3600), 1, "a Retry-After of an hour, past HOLD_MAX"),
+                               (ats.RateLimited(url, 30, refusal=True), 1, "a 429 that came again after its hold"),
+                               (ats.RateLimited(url, 30), 2, "an ordinary 429")):
+            calls: list = []
+
+            def fetch(entry, exc=exc):
+                calls.append(entry)
+                raise exc
+            ats.fetch = fetch
+            got = read_board(comp)
+            if len(calls) != asks or got[1] or not got[2] or got[4]:
+                errors += fail(f"read_board, {why}: asked {len(calls)} time(s) (want {asks}), kept "
+                               f"{got[1:]!r}: a lasting 429 is never asked again, and is unread")
+            calls.clear()
+            res = refresh.check_company(comp)
+            if len(calls) != asks or res.get("status") != "Unknown" or res.get("roles"):
+                errors += fail(f"refresh.check_company, {why}: asked {len(calls)} time(s) (want {asks}), "
+                               f"{res!r}: a lasting 429 is never asked again, and is Unknown")
+    finally:
+        ats.fetch = keep
+    return errors
+
+
+def check_a_board_on_a_host_refused_this_run_is_unread_never_zero() -> int:
+    """A board whose host the run holds refused (ats.refused_host: any step's
+    401, 403, challenge or lasting 429 tonight) is not asked by read_board or
+    check_company - its html page, its www twin, a host-shaped ref, a Workday
+    tenant - and is kept unread with "refused earlier this run: ..." (never a
+    company with no jobs, never drawn). FAILS on any ask of such a board."""
+    import ats
+    import refresh
+    errors = 0
+    read_board = _cff_read_board()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    keep = (ats.fetch, ats.fetch_html_titles, refresh._try_render)
+    try:
+        with _CfrNet(tmp / "r.json") as net:
+            ats.note_refused(f"careers.walled.{_CFR}", "HTTP 403 for the selftest's board")
+            ats.note_refused(f"cffwalled.wd5.myworkdayjobs.com", "HTTP 403 for the selftest's tenant")
+            ats.note_refused(f"jobs.hosted.{_CFR}", "HTTP 403 for the selftest's hosted board")
+            asked, drew = [], []
+            ats.fetch = lambda entry: asked.append(entry) or []
+            ats.fetch_html_titles = lambda url: asked.append(url) or []
+            refresh._try_render = lambda kind, ref, cid="": drew.append(ref)
+            for kind, ref in (("html", f"https://www.careers.walled.{_CFR}/jobs"),
+                              ("html", f"http://careers.walled.{_CFR}/jobs"),
+                              ("workday", ["cffwalled", "wd5", "Careers"]),
+                              ("jibe", f"jobs.hosted.{_CFR}")):
+                comp = {"id": "selftest-cff-walled", "ats": {"type": kind, "ref": ref}}
+                asked.clear()
+                got = read_board(comp)
+                if asked or got[1] or not str(got[2] or "").startswith("refused earlier this run:") or got[4]:
+                    errors += fail(f"read_board, a {kind} board on a host refused this run ({ref!r}): asked "
+                                   f"{asked}, kept {got[1:]!r} - it is unread, said so, and never drawn")
+                asked.clear()
+                res = refresh.check_company(comp)
+                if asked or drew or res.get("status") != "Unknown" or res.get("roles") \
+                        or not str(res.get("note") or "").startswith("refused earlier this run:"):
+                    errors += fail(f"refresh.check_company, a {kind} board on a host refused this run: asked "
+                                   f"{asked}, drew {drew}, {res!r} - it is Unknown, said so, never asked")
+            comp = {"id": "selftest-cff-open", "ats": {"type": "html", "ref": f"https://open.{_CFR}/jobs"}}
+            asked.clear()
+            read_board(comp)
+            if asked != [f"https://open.{_CFR}/jobs"]:
+                errors += fail(f"read_board did not ask a board whose host was never refused: {asked}")
+            if net.sent:
+                errors += fail(f"a board reader sent {net.sent} while every board here was held or stubbed")
+    finally:
+        ats.fetch, ats.fetch_html_titles, refresh._try_render = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_no_browser_opens_or_asks_a_host_refused_this_run() -> int:
+    """No browser reader opens an address on a host the run holds refused, by
+    any address form (www twin, http), nor lets a page send it a request:
+    render_fetch (fetch_page, fetch_rendered and every request a page makes),
+    render_floor.render, discover_js.load and find_site_boards' one rule.
+    FAILS if any of them goes to, or lets a request through to, such a host."""
+    import asyncio
+    import ats
+    import find_site_boards as fsb
+    import render_fetch
+    import render_floor as rfl
+    errors = 0
+    walled = f"walled.{_CFR}"
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "r.json"):
+            ats.note_refused(walled, "HTTP 403 for the selftest's careers page")
+            for name, read in (("fetch_page", render_fetch.fetch_page),
+                               ("fetch_rendered", render_fetch.fetch_rendered)):
+                for url in (f"https://www.{walled}/careers", f"http://{walled}/careers"):
+                    log: list = []
+                    with _refusal_browser({"landed": url, "status": 200, "text": "Careers"}, log):
+                        _, exc = _cfr_raised(lambda: read(url))
+                    if not isinstance(exc, render_fetch.Refused) or "refused earlier this run" not in str(exc) \
+                            or any(k == "goto" for k, _ in log):
+                        errors += fail(f"render_fetch.{name} of {url}, a host refused this run: {exc!r}, "
+                                       f"browser {log} - it is never opened")
+            page_url = f"https://open.{_CFR}/careers"
+            log = []
+            jobs = [["/jobs/1", "Account Executive"], ["/jobs/2", "Solutions Engineer"]]
+            with _refusal_browser({"landed": page_url, "status": 200, "links": jobs,
+                                   "events": [("ask", f"https://{walled}/api/jobs", "xhr"),
+                                              ("ask", f"https://www.{walled}/app.js", "script"),
+                                              ("ask", f"https://open.{_CFR}/app.js", "script")]}, log):
+                got, exc = _cfr_raised(lambda: render_fetch.fetch_rendered(page_url))
+            went = [u for k, u in log if k == "continue"]
+            if exc is not None or went != [f"https://open.{_CFR}/app.js"]:
+                errors += fail(f"a drawn page sent {went} ({exc!r}): no request goes to a host refused this "
+                               f"run, its www twin included")
+            log = []
+            with _refusal_browser({"landed": f"https://{walled}/floor", "status": 200, "text": "Acme"}, log,
+                                  aio=True):
+                html, why = asyncio.run(rfl.render(f"https://www.{walled}/floor"))
+            if html or "refused earlier this run" not in str(why) or any(k == "goto" for k, _ in log):
+                errors += fail(f"render_floor drew a floor on a host refused this run: {why!r}, {log}")
+            log = []
+            with _refusal_browser({"landed": f"https://{walled}/careers", "status": 200, "text": "C"}, log,
+                                  aio=True):
+                import discover_js as dj
+
+                async def drive():
+                    from playwright.async_api import async_playwright as ap
+                    async with ap() as p:
+                        browser = await p.chromium.launch()
+                        return await dj.load(await browser.new_context(), f"https://{walled}/careers", [])
+                dom, text, links, err = asyncio.run(drive())
+            if dom or text or links or "refused earlier this run" not in str(err) or any(k == "goto" for k, _ in log):
+                errors += fail(f"discover_js opened a page on a host refused this run: {err!r}, {log}")
+            sess = fsb._Session()
+            page = types.SimpleNamespace(main_frame=object(), url=f"https://www.acmegov.{_CFR}/careers")
+            sess.begin(page, f"https://www.acmegov.{_CFR}", None)
+            frame = types.SimpleNamespace(page=page)
+            log = []
+
+            async def walk():
+                for u, kind in ((f"https://{walled}/v1/jobs", "xhr"), (f"https://www.{walled}/w", "document"),
+                                (f"http://{walled}/app.js", "script")):
+                    await sess.rule(_RefusalRoute(u, kind, log, frame=frame))
+            asyncio.run(walk())
+            if [k for k, _ in log] != ["abort", "abort", "abort"]:
+                errors += fail(f"find_site_boards' browser let a request through to a host refused this run: {log}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
+    """What a browser counts as the site saying no: render_fetch.refusal reads
+    ats's own refusal errors by what they are (.refusal, RefusedEarlier,
+    Challenged, a lasting 429), not their words; SiteGround's 202 captcha is
+    a refusal (refused_answer, a drawn page answered with it raises Refused);
+    a 401 or 403 on a page's XHR or fetch refuses that host - for the page,
+    whose later requests there are aborted, and for the run (ats.refused_host)
+    - while a 403 on a picture does neither. FAILS on each if it comes back."""
+    import asyncio
+    import ats
+    import render_fetch
+    errors = 0
+    url = f"https://jobs.{_CFR}/careers"
+    for exc, want in ((ats.AtsError("the board said something odd", refusal=True), True),
+                      (ats.RefusedEarlier(url, f"jobs.{_CFR}", "HTTP 403"), True),
+                      (ats.Challenged(url, 202, "SiteGround's sgcaptcha"), True),
+                      (ats.RateLimited(url, 3600), True),
+                      (ats.AtsError("HTTP 404 for " + url), False),
+                      (ats.AtsError("page too small - likely JS-rendered"), False)):
+        if bool(render_fetch.refusal(exc)) != want:
+            errors += fail(f"render_fetch.refusal reads {exc!r} as {'no ' if want else ''}refusal")
+    for note, want in (("HTTP 403 for https://careers.example/", True), ("refused earlier this run: x (y)", True),
+                       ("HTTP 429 rate limited for https://x/", True), ("page scan found no listings", False),
+                       ("no ATS on file", False)):
+        if bool(render_fetch.refusal_note(note)) != want:
+            errors += fail(f"render_fetch.refusal_note reads {note!r} as {'no ' if want else ''}refusal")
+    sg = {"Location": "https://jobs.example/.well-known/sgcaptcha/?r=%2Fcareers"}
+    for args, want, why in (((202, sg), True, "SiteGround's 202 with its sgcaptcha address"),
+                            ((202, {}, "<html><script src='/.well-known/sgcaptcha/x.js'>"), True,
+                             "SiteGround's 202 with its sgcaptcha script"),
+                            ((202, {}), False, "a plain 202"), ((200, {}), False, "a 200")):
+        if bool(render_fetch.refused_answer(*args)) != want:
+            errors += fail(f"render_fetch.refused_answer reads {why} as {'no ' if want else ''}refusal")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "r.json"):
+            sited = f"https://sg.{_CFR}/careers"
+            for name, read in (("fetch_page", render_fetch.fetch_page),
+                               ("fetch_rendered", render_fetch.fetch_rendered)):
+                log = []
+                with _refusal_browser({"landed": sited, "status": 202, "headers": sg, "text": "Careers"}, log):
+                    _, exc = _cfr_raised(lambda: read(sited))
+                if not isinstance(exc, render_fetch.Refused) or any(k == "read" for k, _ in log):
+                    errors += fail(f"render_fetch.{name}: a page answered with SiteGround's 202 challenge was "
+                                   f"read ({exc!r}, {log})")
+            if not ats.refused_host(sited):
+                errors += fail("a page answered with SiteGround's challenge did not refuse its host for the run")
+            log = []
+            with _refusal_browser({"landed": sited, "status": 202, "headers": sg, "text": "C"}, log, aio=True):
+                import discover_js as dj
+
+                async def drive():
+                    from playwright.async_api import async_playwright as ap
+                    async with ap() as p:
+                        browser = await p.chromium.launch()
+                        return await dj.load(await browser.new_context(), f"https://sg2.{_CFR}/c", [])
+                ats._forget_refusals()
+                dom, text, links, err = asyncio.run(drive())
+            if dom or text or links or not err:
+                errors += fail(f"discover_js read a page answered with SiteGround's 202 challenge: {err!r}")
+            api, img = f"https://api.open2.{_CFR}", f"https://img.open3.{_CFR}"
+            page_url = f"https://open.{_CFR}/careers"
+            jobs = [["/jobs/1", "Account Executive"], ["/jobs/2", "Solutions Engineer"]]
+            for kind in ("xhr", "fetch"):
+                ats._forget_refusals()
+                log = []
+                with _refusal_browser({"landed": page_url, "status": 200, "links": jobs, "events": [
+                        ("answer", f"{api}/v1/jobs", kind, 403, {}), ("ask", f"{api}/v1/more", kind),
+                        ("answer", f"{img}/a.png", "image", 403, {}), ("ask", f"{img}/b.png", "image")]}, log):
+                    got, exc = _cfr_raised(lambda: render_fetch.fetch_rendered(page_url))
+                stopped = [u for k, u in log if k == "abort"]
+                if exc is not None or stopped != [f"{api}/v1/more"]:
+                    errors += fail(f"a page whose {kind} was answered 403 aborted {stopped} ({exc!r}): the API's "
+                                   f"host is asked nothing more from the page, a picture's 403 refuses nothing")
+                if not ats.refused_host(f"{api}/x") or ats.refused_host(f"{img}/x"):
+                    errors += fail(f"a {kind} answered 403 did not refuse its host for the run, or a picture's did")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+class _CffFinderPage:
+    """The least of a Playwright page find_site_boards' read_rendered touches:
+    goto puts the main document through the context's route and tells the
+    response listeners its answer (status, headers), title() says `title`."""
+
+    def __init__(self, ctx, status, headers, title):
+        self.ctx, self.status, self.headers, self.the_title = ctx, status, headers, title
+        self.main_frame = types.SimpleNamespace(page=self, url="", parent_frame=None)
+        self.frames, self.url, self.heard = [self.main_frame], "", collections.defaultdict(list)
+
+    def on(self, event, heard):
+        self.heard[event].append(heard)
+
+    async def goto(self, url, **kw):
+        req = types.SimpleNamespace(url=url, resource_type="document", method="GET", frame=self.main_frame,
+                                    is_navigation_request=lambda: True)
+        route = _RefusalRoute(url, "document", self.ctx.log, frame=self.main_frame)
+        for rule in self.ctx.routes:
+            await rule(route)
+        self.url = self.main_frame.url = url
+        resp = types.SimpleNamespace(url=url, status=self.status, headers=dict(self.headers), request=req)
+        for heard in self.heard["response"]:
+            heard(resp)
+        return resp
+
+    async def title(self):
+        return self.the_title
+
+    async def close(self):
+        pass
+
+
+def check_the_board_finder_stops_at_a_refused_page_before_it_settles() -> int:
+    """find_site_boards' browser read stops on the response event: a main
+    document answered 401, 403 or 429, a cf-mitigated header, or a challenge
+    page by its title, is "blocked" before _settle lets its scripts run, and
+    nothing is read off it; a 401 or 403 refuses the host for the run, a 429
+    does not. FAILS if a refused page is waited on or read."""
+    import asyncio
+    import ats
+    import find_site_boards as fsb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    keep = fsb._settle
+    settled: list = []
+
+    async def settle(page, sess):
+        settled.append(page.url)
+        raise RuntimeError("selftest: the page was waited on")
+    fsb._settle = settle
+    try:
+        with _CfrNet(tmp / "r.json"):
+            for n, (status, headers, title, noted, why) in enumerate((
+                    (403, {}, "Forbidden", True, "a 403"), (401, {}, "Sign in", True, "a 401"),
+                    (429, {}, "Slow down", False, "a 429"),
+                    (200, {"cf-mitigated": "challenge"}, "Careers", True, "a cf-mitigated header"),
+                    (200, {}, "Just a moment...", True, "a challenge page by its title"),
+                    (200, {}, "Careers", False, "a page that answered"))):
+                host = f"site{n}.{_CFR}"
+                url = f"https://{host}/careers"
+                ctx = types.SimpleNamespace(routes=[], log=[])
+
+                async def route(pattern, rule, ctx=ctx):
+                    ctx.routes.append(rule)
+
+                async def new_page(ctx=ctx, status=status, headers=headers, title=title):
+                    return _CffFinderPage(ctx, status, headers, title)
+                ctx.route, ctx.new_page = route, new_page
+                settled.clear()
+                landed = {"asked": url, "final": url, "status": "ok", "note": "", "html": "", "hops": [url],
+                          "pointer": None}
+                got = asyncio.run(fsb.read_rendered(ctx, url, f"https://{host}", None, landed))
+                if why == "a page that answered":
+                    if settled != [url]:
+                        errors += fail(f"the board finder did not let a page that answered 200 draw: {got!r}")
+                    continue
+                if got.get("status") != "blocked" or settled or got.get("html"):
+                    errors += fail(f"the board finder, a page answered with {why}: {got.get('status')!r} "
+                                   f"({got.get('note')!r}), waited on {settled} - it stops at the answer")
+                if bool(ats.refused_host(url)) != noted:
+                    errors += fail(f"the board finder, {why}: refused for the run {bool(ats.refused_host(url))}, "
+                                   f"want {noted}")
+    finally:
+        fsb._settle = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_page_reader_leaves_a_refusing_host_alone_for_the_night() -> int:
+    """The page reader remembers a refusal by HOST as well as by company: one
+    company's careers page that refused us (a 403) leaves every other company
+    on that host unasked tonight, plain and drawn, and a host the run holds
+    refused (ats.refused_host) is not asked either; each is carried. FAILS on
+    any fetch of such a page."""
+    import ats
+    import page_reader as pr
+    errors = 0
+    home = f"https://acmegov.{_CFR}"
+    a_url, b_url, c_url = f"{home}/careers", f"https://www.acmegov.{_CFR}/jobs", f"https://walled.{_CFR}/careers"
+    drawn = _pr_view(_PR_LISTING, _PR_LISTING_LINKS, drawn=True)
+    plain = _pr_view(_PR_LISTING, _PR_LISTING_LINKS)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "r.json"):
+            pages = {a_url: {"plain": pr.ats.AtsError(f"HTTP 403 for {a_url}"), "drawn": drawn},
+                     b_url: {"plain": dict(plain, url=b_url), "drawn": dict(drawn, url=b_url)},
+                     c_url: {"plain": dict(plain, url=c_url), "drawn": dict(drawn, url=c_url)}}
+            with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+                rd = pr.Reader({}, today="2026-12-25", budget=pr.Budget(),
+                               homes={"cff-a": home, "cff-b": home, "cff-c": f"https://walled.{_CFR}"})
+                rd.read("cff-a", a_url)
+                rd.read("cff-b", b_url)
+                ats.note_refused(c_url, "HTTP 403 for the selftest's page, in another step")
+                rd.read("cff-c", c_url)
+            if w.fetched != [("plain", a_url)] or w.asks or pr.HOST_REFUSED not in rd.stats \
+                    or {"cff-a", "cff-b", "cff-c"} - rd.refused:
+                errors += fail(f"the page reader asked {w.fetched} ({len(w.asks)} call(s), {rd.stats}) after "
+                               f"{a_url} refused it: a host that said no, or one the run holds refused, is left "
+                               f"alone for the night")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_discover_js_leaves_refused_companies_alone_and_runs_on_github() -> int:
+    """discover_js draws no company whose hiring note records a refusal (a
+    401, 403, 429, challenge, or "refused earlier this run") or that
+    discovery files as blocked (the desk's Blocked queue), says how many it
+    left alone, and will not run off GitHub Actions without --local-ok,
+    opening no browser. FAILS on a refused company drawn or a run off GitHub."""
+    import asyncio
+    import discover_js as dj
+    errors = 0
+    cos = [{"id": "cff-403", "hiring": {"status": "Unknown", "note": "HTTP 403 for https://a.example/"},
+            "ats": {"type": "html", "ref": "https://a.example/"}},
+           {"id": "cff-429", "hiring": {"status": "Unknown", "note": "HTTP 429 rate limited for https://b/"},
+            "ats": {"type": "html", "ref": "https://b.example/"}},
+           {"id": "cff-earlier", "hiring": {"status": "Unknown", "note": "refused earlier this run: c (d)"},
+            "ats": {"type": "html", "ref": "https://c.example/"}},
+           {"id": "cff-walled", "hiring": {"status": "Unknown", "note": "no ATS on file"},
+            "ats": {"type": "unknown"}, "website": "https://d.example"},
+           {"id": "cff-soon", "hiring": {"status": "Unknown", "note": "no ATS on file"},
+            "ats": {"type": "unknown"}, "website": "https://e.example"},
+           {"id": "cff-open", "hiring": {"status": "Unknown", "note": "page scan found no listings"},
+            "ats": {"type": "html", "ref": "https://f.example/careers"}, "website": "https://f.example"},
+           {"id": "cff-hiring", "hiring": {"status": "Yes", "note": ""}, "ats": {"type": "unknown"}}]
+    log = {"cff-walled": {"on": "2026-12-20", "found": None, "note": "blocked at /careers (HTTP 403)"},
+           "cff-soon": {"on": "2026-12-20", "found": None, "retry_soon": True, "note": "no board found"},
+           "cff-open": {"on": "2026-12-20", "found": True, "note": "careers page, no ATS behind it"}}
+    keep, alone = dj.left_alone(cos[:-1], log)
+    if [c["id"] for c in keep] != ["cff-open"] or len(alone) != 5:
+        errors += fail(f"discover_js would draw {[c['id'] for c in keep]}: a company whose site refused the "
+                       f"crawler, or that discovery files as blocked, is left alone")
+    if not dj.may_run([], {}) or dj.may_run([], {"GITHUB_ACTIONS": "true"}) or dj.may_run(["--local-ok"], {}):
+        errors += fail("discover_js.may_run: it runs on GitHub Actions, or here only with --local-ok")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    (tmp / "data").mkdir()
+    (tmp / "data" / "companies.json").write_text(json.dumps(cos))
+    (tmp / "data" / "discovery_log.json").write_text(json.dumps(log))
+    launched, probed = [], []
+
+    class Browser:
+        async def close(self):
+            pass
+
+    class Playwright:
+        def __init__(self):
+            self.chromium = self
+
+        async def launch(self, **kw):
+            launched.append(kw)
+            return Browser()
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    async def probe(browser, comp, sem):
+        probed.append(comp["id"])
+        return comp["id"], "-", {}, [], None, 0
+    pkg, api = types.ModuleType("playwright"), types.ModuleType("playwright.async_api")
+    api.async_playwright, pkg.async_api = Playwright, api
+    names = ("playwright", "playwright.async_api")
+    kept = ({k: sys.modules.get(k) for k in names}, dj.REPO, dj.probe_one, list(sys.argv),
+            os.environ.get("GITHUB_ACTIONS"))
+    try:
+        sys.modules.update({names[0]: pkg, names[1]: api})
+        dj.REPO, dj.probe_one = str(tmp), probe
+        os.environ.pop("GITHUB_ACTIONS", None)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            sys.argv[:] = ["discover_js.py"]
+            code = asyncio.run(dj.main())
+            if code != 2 or launched or probed:
+                errors += fail(f"discover_js ran off GitHub Actions without --local-ok (exit {code}, "
+                               f"{len(launched)} browser(s), drew {probed})")
+            for argv, env in ((["discover_js.py", "--local-ok"], None), (["discover_js.py"], "true")):
+                launched.clear()
+                probed.clear()
+                sys.argv[:] = argv
+                if env:
+                    os.environ["GITHUB_ACTIONS"] = env
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    code = asyncio.run(dj.main())
+                if code != 0 or probed != ["cff-open"] or "5 company(ies) left alone" not in said.getvalue():
+                    errors += fail(f"discover_js {argv[1:]} (GITHUB_ACTIONS={env}) drew {probed}, said "
+                                   f"{said.getvalue()[:160]!r}: only a company that never refused is drawn, "
+                                   f"and the run says how many it left alone")
+    finally:
+        mods, dj.REPO, dj.probe_one, argv, env = kept
+        sys.argv[:] = argv
+        if env is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = env
+        for name, was in mods.items():
+            if was is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = was
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_render_floor_never_draws_a_floor_held_after_a_refusal() -> int:
+    """render_floor draws no floor whose staged file carries
+    held_after_refusal (conference_trace.HOLD_KEY: its names were read after
+    the site refused the crawler; all its rows or some), nor one on a host
+    the run holds refused; it says so and draws the rest. FAILS on such a
+    floor drawn."""
+    import ats
+    import conference_trace
+    import render_floor as rfl
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cff-", dir=os.environ.get("TMPDIR") or None))
+    rows = [{"event_tag": "Held 2099", "fetchability": "js-walled", "exhibitor_url": f"https://held.{_CFR}/f"},
+            {"event_tag": "Part 2099", "fetchability": "js-walled", "exhibitor_url": f"https://part.{_CFR}/f"},
+            {"event_tag": "Walled 2099", "fetchability": "js-walled", "exhibitor_url": f"https://walled.{_CFR}/f"},
+            {"event_tag": "Open 2099", "fetchability": "js-walled", "exhibitor_url": f"https://open.{_CFR}/f"}]
+    (tmp / "conferences.json").write_text(json.dumps({"conferences": rows}))
+    mark = {"on": "2026-12-25", "refused": "held.example answered HTTP 403", "read": "selftest", "why": "selftest"}
+    (tmp / "exhibitors_Held_2099.json").write_text(json.dumps(
+        {"event_tag": "Held 2099", "found": True, conference_trace.HOLD_KEY: mark,
+         "exhibitors": [{"name": "Heldco", "website": None}]}))
+    (tmp / "exhibitors_Part_2099.json").write_text(json.dumps(
+        {"event_tag": "Part 2099", "found": True, conference_trace.HOLD_KEY: dict(mark, names=["Partco"]),
+         "exhibitors": [{"name": "Partco", "website": None}, {"name": "Honestco", "website": None}]}))
+    drawn: list = []
+
+    async def render(url):
+        drawn.append(url)
+        return "", "selftest: not drawn"
+    kept = (rfl.DATA, rfl.render, list(sys.argv))
+    try:
+        with _CfrNet(tmp / "r.json"):
+            ats.note_refused(f"walled.{_CFR}", "HTTP 403 for the selftest's floor")
+            rfl.DATA, rfl.render = tmp, render
+            sys.argv[:] = ["render_floor.py", "--all"]
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                rfl.main()
+        if drawn != [f"https://open.{_CFR}/f"] or said.getvalue().count("skipped") != 3 \
+                or "held after a refusal" not in said.getvalue():
+            errors += fail(f"render_floor drew {drawn} ({said.getvalue()[:300]!r}): a floor held after a "
+                           f"refusal, or on a host refused this run, is left alone and said to be")
+    finally:
+        rfl.DATA, rfl.render, argv = kept
+        sys.argv[:] = argv
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -142160,6 +142713,14 @@ def main() -> int:
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
     errors += check_the_detail_loop_stops_at_the_first_refusal()
     errors += check_the_nightlys_crawling_steps_share_one_file_of_refusals()
+    errors += check_a_lasting_429_is_never_asked_again_by_a_board_reader()
+    errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
+    errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
+    errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
+    errors += check_the_board_finder_stops_at_a_refused_page_before_it_settles()
+    errors += check_the_page_reader_leaves_a_refusing_host_alone_for_the_night()
+    errors += check_discover_js_leaves_refused_companies_alone_and_runs_on_github()
+    errors += check_render_floor_never_draws_a_floor_held_after_a_refusal()
     errors += check_signing_waits_for_the_owners_cloudflare_switch()
     errors += check_bot_auth_try_sends_one_signed_get_whatever_the_switch()
     errors += check_a_floor_is_read_before_it_is_filed()

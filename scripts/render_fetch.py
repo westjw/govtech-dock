@@ -247,7 +247,18 @@ class RenderUnavailable(RuntimeError):
 #     document answered 401/403/429, or with a cf-mitigated header, or a
 #     known challenge page (CHALLENGE_TITLE) raises Refused and nothing is
 #     read off it, and every later request to that host from the page is
-#     aborted, so a challenge's own scripts do not run on our behalf.
+#     aborted, so a challenge's own scripts do not run on our behalf;
+#   - AND THE RUN'S REFUSALS HOLD FOR THE BROWSER (2026-12-25, the same
+#     words): an address whose host ats holds refused for the run
+#     (refused_earlier, ats.refused_host - any step's 401, 403, challenge or
+#     lasting 429 tonight) is never opened, and no request a page makes is
+#     sent there (may_ask); a 401 or 403 on the page's own XHR or fetch is the
+#     site refusing us as much as one on the document (ASKS_FOR_DATA); a
+#     refusal the browser sees (not a 429, which it cannot wait out) refuses
+#     the host for the run (note_run_refusal); SiteGround's 202 captcha is a
+#     refusal (refused_answer, robots.challenge); and refusal() reads what ats
+#     says of its own errors (.refusal, RefusedEarlier, Challenged) before
+#     their words.
 REFUSING_STATUSES = frozenset({401, 403, 429})
 # The titles bot walls draw, matched whole: Cloudflare's interstitials and
 # DDoS-Guard's. Only the title: a page's markup can carry Cloudflare's
@@ -266,10 +277,14 @@ class Refused(ValueError):
     refusal = True
 
 
-def refused_answer(status, headers=None) -> str:
+def refused_answer(status, headers=None, body: str = "") -> str:
     """Why an answer with this status and these headers is a refusal, or "".
     `headers` is a requests or Playwright header map (either is read with
-    .get, case as each keeps it)."""
+    .get, case as each keeps it). SITEGROUND'S 202 IS A REFUSAL TOO
+    (2026-12-25, the owner's "comply with cloudflare"): its captcha answers
+    202 with sgcaptcha in a header or the body, and robots.challenge - the
+    one rule ats and robots.py read a challenge by - says so; `body`, when
+    the caller has it, is read for that and for a known challenge page."""
     said = ""
     try:
         said = str((headers or {}).get("cf-mitigated") or "").strip()
@@ -281,7 +296,55 @@ def refused_answer(status, headers=None) -> str:
         code = int(status or 0)
     except (TypeError, ValueError):
         code = 0
-    return f"HTTP {code}" if code in REFUSING_STATUSES else ""
+    if code in REFUSING_STATUSES:
+        return f"HTTP {code}"
+    try:
+        hmap = dict(headers or {})
+    except Exception:                              # noqa: BLE001 - no headers to read
+        hmap = {}
+    try:
+        why = _robots().challenge(code, hmap, body or "")
+    except Exception:                              # noqa: BLE001 - nothing to read it by
+        why = None
+    return f"HTTP {code}: a challenge ({why})" if why else ""
+
+
+def _robots():
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import robots
+    return robots
+
+
+def _ats():
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import ats
+    return ats
+
+
+def refused_earlier(url) -> str:
+    """Why ats holds the host of `url` refused for the run (ats.refused_host:
+    a 401, 403, challenge or lasting 429 seen by any step tonight), or "".
+    Every browser reader asks this before it opens an address, and of every
+    request a drawn page makes (2026-12-25, the owner's "comply with
+    cloudflare": a refused target is not asked again by any door)."""
+    try:
+        return str(_ats().refused_host(url) or "") if isinstance(url, str) and url else ""
+    except Exception:                              # noqa: BLE001 - no ats to ask
+        return ""
+
+
+def note_run_refusal(url: str, why: str) -> None:
+    """The host of `url` refused a browser: refused for the run, as ats notes
+    what a plain answer shows (ats._note_seen, so the suite's switch holds),
+    and every step sharing the run's file leaves it alone too."""
+    try:
+        _ats()._note_seen(url, f"a browser was refused ({why})")
+    except Exception:                              # noqa: BLE001 - no ats to tell
+        pass
 
 
 def refusal(exc) -> str:
@@ -291,21 +354,38 @@ def refusal(exc) -> str:
     if exc is None or not isinstance(exc, BaseException):
         return ""
     said = " ".join(str(exc).split())[:200]
+    # WHAT THE ERROR SAYS OF ITSELF FIRST, its words last (2026-12-25, the
+    # owner's "comply with cloudflare"): ats marks every refusal it makes
+    # (.refusal - a 401/403, a challenge, a Retry-After past HOLD_MAX, a
+    # host refused earlier this run) and its own refusal errors are
+    # refusals whatever they say; only an error from elsewhere is read by
+    # its words.
     if getattr(exc, "refusal", False):
         return said or "refused"
-    here = str(pathlib.Path(__file__).resolve().parent)
-    if here not in sys.path:
-        sys.path.insert(0, here)
-    import robots
+    robots = _robots()
     if isinstance(exc, robots.Refused):
         return said or "robots.txt"
     try:
-        import ats
-        if isinstance(exc, ats.RateLimited):
-            return said or "HTTP 429"
+        ats = _ats()
+        if isinstance(exc, (ats.RateLimited, ats.RefusedEarlier, ats.Challenged)):
+            return said or "refused"
+        if isinstance(exc, ats.AtsError) and ats.refused_us(exc):
+            return said or "refused"
     except ImportError:                            # pragma: no cover
         pass
     return said if _REFUSAL_WORDS.search(said) else ""
+
+
+def refusal_note(note) -> str:
+    """refusal() of a note a reader wrote down from an error (a company's
+    hiring note, a discovery log line): "" when it records no refusal."""
+    text = " ".join(str(note or "").split())
+    if not text:
+        return ""
+    try:
+        return refusal(_ats().AtsError(text))
+    except Exception:                              # noqa: BLE001 - no ats to read it by
+        return text if _REFUSAL_WORDS.search(text) else ""
 
 
 def host_of(u: str) -> str:
@@ -327,35 +407,59 @@ def route_rule(route, refused=None) -> None:
     note_refusal) is aborted without asking: that target is left alone.
     robots.py keeps one robots.txt per host, so this costs about one request
     per host the page reaches."""
-    here = str(pathlib.Path(__file__).resolve().parent)
-    if here not in sys.path:
-        sys.path.insert(0, here)
-    import robots
+    robots = _robots()
     req = route.request
     url = getattr(req, "url", "") or ""
-    if (refused and host_of(url) in refused) or not robots.allowed(url):
+    if not may_ask(url, refused) or not robots.allowed(url):
         route.abort("blockedbyclient")
     else:
         route.continue_()
 
 
+def may_ask(url: str, refused=None) -> bool:
+    """May a drawn page send this request at all: not to a host that answered
+    this page with a refusal (`refused`, note_refusal), and not to one ats
+    holds refused for the run (refused_earlier) - by any address form, the
+    www/apex twin and http included (ats.refusal_key). robots.txt is asked
+    after this, by the caller."""
+    if refused:
+        key = _ats().refusal_key(url)
+        if host_of(url) in refused or (key and key in {_ats().refusal_key(h) for h in refused}):
+            return False
+    return not refused_earlier(url)
+
+
+# What a drawn page asks for that is the site's data, not its furniture: a
+# 401 or 403 on one of these is the site refusing the crawler, as it is on
+# the document (2026-12-25, the owner's "comply with cloudflare": a page's
+# script calling a board's JSON API that answers 403 had its next calls sent).
+ASKS_FOR_DATA = frozenset({"document", "xhr", "fetch"})
+
+
 def note_refusal(resp, refused: dict) -> str:
     """Write down, in `refused` ({host: why}), a host that answered a drawn
-    page with a refusal: a document (the page or a frame) answered 401, 403,
-    429 or with a cf-mitigated header, or any answer with a cf-mitigated
-    header or a 429. (A 401 or 403 on a picture or a script is not the site
-    refusing us; a challenge or "slow down" is, whatever was asked.) Returns
-    the reason, or ""."""
+    page with a refusal: a document (the page or a frame), an XHR or a fetch
+    answered 401, 403, 429, a challenge (SiteGround's 202 among them) or a
+    cf-mitigated header, or any answer with a cf-mitigated header or a 429.
+    (A 401 or 403 on a picture or a script is not the site refusing us; a
+    challenge or "slow down" is, whatever was asked.) Every later request to
+    that host from the page is aborted (may_ask). A 401, a 403 or a challenge
+    refuses the host for the run too (note_run_refusal), so no other step or
+    door asks it tonight; a 429 is the page's, since the browser cannot wait
+    out a Retry-After the way ats does. Returns the reason, or ""."""
     try:
         status = getattr(resp, "status", 0)
         headers = getattr(resp, "headers", None)
         kind = getattr(getattr(resp, "request", None), "resource_type", "")
         no = refused_answer(status, headers)
-        if kind != "document" and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
+        if kind not in ASKS_FOR_DATA and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
             no = ""
-        host = host_of(getattr(resp, "url", "") or "")
+        url = getattr(resp, "url", "") or ""
+        host = host_of(url)
         if no and host:
             refused.setdefault(host, no)
+            if no != "HTTP 429":
+                note_run_refusal(url, no)
         return no
     except Exception:                              # noqa: BLE001 - an answer with nothing to read
         return ""
@@ -383,6 +487,8 @@ def challenged(page, refused: dict) -> None:
         except Exception:                          # noqa: BLE001 - a page between documents
             said = ""
     why = _challenge_why(getattr(page, "url", "") or "", said, refused)
+    if why and "HTTP 429" not in why:            # (a 429 is the page's: note_refusal)
+        note_run_refusal(getattr(page, "url", "") or "", why)
     if why:
         raise Refused(f"{why}; nothing is read off it")
 
@@ -397,7 +503,49 @@ async def challenge_seen(page, refused: dict) -> str:
             said = await title()
         except Exception:                          # noqa: BLE001
             said = ""
-    return _challenge_why(getattr(page, "url", "") or "", said, refused)
+    why = _challenge_why(getattr(page, "url", "") or "", said, refused)
+    if why and "HTTP 429" not in why:            # (a 429 is the page's: note_refusal)
+        note_run_refusal(getattr(page, "url", "") or "", why)
+    return why
+
+
+def browser_refused(url: str, reply) -> str:
+    """Why the browser's answer for the document at `url` is a refusal, or
+    "": refused_answer of its status and headers, and of its body when it
+    answered 202 (SiteGround's captcha says so only there). A refusal other
+    than a 429 refuses the host for the run (note_run_refusal)."""
+    status = getattr(reply, "status", 0)
+    headers = getattr(reply, "headers", None)
+    no = refused_answer(status, headers)
+    if not no and status == 202:
+        text = getattr(reply, "text", None)
+        try:
+            body = text() if callable(text) else ""
+        except Exception:                          # noqa: BLE001 - no body to read
+            body = ""
+        if isinstance(body, str):
+            no = refused_answer(status, headers, body)
+    if no and no != "HTTP 429":
+        note_run_refusal(url, no)
+    return no
+
+
+async def browser_refused_async(url: str, reply) -> str:
+    """browser_refused for Playwright's async reply (render_floor, discover_js)."""
+    status = getattr(reply, "status", 0)
+    headers = getattr(reply, "headers", None)
+    no = refused_answer(status, headers)
+    if not no and status == 202:
+        text = getattr(reply, "text", None)
+        try:
+            body = await text() if callable(text) else ""
+        except Exception:                          # noqa: BLE001
+            body = ""
+        if isinstance(body, str):
+            no = refused_answer(status, headers, body)
+    if no and no != "HTTP 429":
+        note_run_refusal(url, no)
+    return no
 
 
 def available() -> bool:
@@ -448,7 +596,17 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     # reader's: still on the company's own site). It is asked of every
     # redirect hop before the browser opens, and of the address the drawn
     # page ends on, before anything is read off it.
+    # A HOST REFUSED THIS RUN IS NOT OPENED (2026-12-25, the owner's "comply
+    # with cloudflare"): not walked, not drawn - asked before anything leaves
+    earlier = refused_earlier(url)
+    if earlier:
+        raise Refused(f"refused earlier this run: {ats.refusal_key(url)} ({earlier}); "
+                      f"{url} is not opened")
     url = ats.resolve(url, may=may)
+    earlier = refused_earlier(url)
+    if earlier:
+        raise Refused(f"refused earlier this run: {ats.refusal_key(url)} ({earlier}); "
+                      f"{url} is not opened")
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:                    # pragma: no cover
@@ -478,7 +636,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
             status = int(getattr(reply, "status", 0) or 0)
             # THE BROWSER'S OWN ANSWER, read before anything else is waited
             # for: a refusal raises here, and the page is not left to run
-            no = refused_answer(status, getattr(reply, "headers", None))
+            no = browser_refused(url, reply)
             if no:
                 raise Refused(f"{url} answered the browser with {no}; nothing is read off it")
             try:

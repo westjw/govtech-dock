@@ -27,6 +27,7 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import time
 
@@ -232,19 +233,59 @@ def _try_render(kind: str, ref, cid: str = "") -> dict | None:
     return {"status": status, "note": (note + " [rendered]")[:60], "roles": roles}
 
 
+def board_hosts(comp: dict) -> list[str]:
+    """The addresses a board's reader asks first, where the ref names one:
+    an html board's page, a host-shaped ref (a Jibe or ApplicantPro host, an
+    Oracle pod before its '|'), a Workday tenant's host. A ref that is only a
+    slug names none: the reader's own host is held by ats itself (ats._asked
+    and the host gate raise RefusedEarlier before anything is sent)."""
+    ref = (comp.get("ats") or {}).get("ref")
+    if isinstance(ref, (list, tuple)) and len(ref) >= 2 and all(isinstance(x, str) for x in ref[:2]):
+        return [f"https://{ref[0]}.{ref[1]}.myworkdayjobs.com/"]
+    if not isinstance(ref, str) or not ref.strip():
+        return []
+    head = ref.strip().split("|")[0]
+    if head.startswith(("http://", "https://")):
+        return [head]
+    return [f"https://{head}/"] if re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", head) else []
+
+
+def refused_board(comp: dict) -> str:
+    """Why this board is unread tonight because its host refused us earlier
+    this run (ats.refused_host), or "": "refused earlier this run: <host>
+    (<why>)", the words ats raises RefusedEarlier in."""
+    for url in board_hosts(comp):
+        why = ats.refused_host(url)
+        if why:
+            return f"refused earlier this run: {ats.refusal_key(url)} ({why})"
+    return ""
+
+
 def check_company(comp: dict) -> dict:
     """Return {"status", "note", "roles"} for one company."""
     kind = comp["ats"]["type"]
     ref = comp["ats"].get("ref")
     if kind == "unknown":
         return {"status": "Unknown", "note": "no ATS on file", "roles": [], "skipped": True}
+    # A BOARD ON A HOST REFUSED THIS RUN IS NOT ASKED (2026-12-25, the
+    # owner's "comply with cloudflare"): any step's 401, 403, challenge or
+    # lasting 429 tonight leaves that host alone, and the board is unread -
+    # Unknown with the refusal in its note, never a company with no jobs.
+    earlier = refused_board(comp)
+    if earlier:
+        return {"status": "Unknown", "note": earlier[:40], "roles": []}
     try:
         try:
             jobs = ats.fetch(comp["ats"])
-        except ats.RateLimited:
+        except ats.RateLimited as exc:
             # "not so fast" is not an answer about the board (2026-11-16:
             # Workday turned 39 boards away in one crawl). Asked once more; the
-            # gate holds this until the server's backoff has passed.
+            # gate holds this until the server's backoff has passed. NOT when
+            # the server asked for longer than the gate holds a host
+            # (exc.too_long) or the 429 is already a refusal (2026-12-25,
+            # "comply with cloudflare"): asked again, it would be asked early.
+            if exc.too_long or exc.refusal or refused_board(comp):
+                raise
             jobs = ats.fetch(comp["ats"])
         status, note, roles = classify.rollup(jobs)
     except ats.AtsError as exc:

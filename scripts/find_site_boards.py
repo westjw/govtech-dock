@@ -2536,11 +2536,35 @@ class _Session:
         self.walking = 0
         self.quiet = asyncio.Event()
         self.quiet.set()
+        # HOSTS THAT ANSWERED THIS PAGE WITH A REFUSAL, and the page's own
+        # refusal (2026-12-25, the owner's "comply with cloudflare"): a
+        # document, XHR or fetch answered 401/403/429 or a challenge
+        # (render_fetch.note_refusal) - nothing more is sent to that host
+        # from the page; the main document answered so - the page is not
+        # waited on (_settle), nothing is read off it
+        self.refused: dict = {}
+        self.refusal: str = ""
 
     def begin(self, page, website: str, deadline: float | None) -> None:
         self.page, self.website, self.deadline = page, website, deadline
         self.opened, self.stopped, self.moved, self.pointed = False, None, False, {}
         self.walks = 0
+        self.refused, self.refusal = {}, ""
+
+    def heard(self, resp) -> None:
+        """An answer the page was given: a refusal is written down for its
+        host (render_fetch.note_refusal: the page asks it nothing more, and a
+        401, 403 or challenge refuses it for the run), and one given to the
+        main document is the page's own refusal (`refusal`), read before the
+        page is waited on."""
+        try:
+            no = render_fetch.note_refusal(resp, self.refused)
+            req = resp.request
+            if no and self.page is not None and req.is_navigation_request() \
+                    and req.frame == self.page.main_frame and not self.refusal:
+                self.refusal = f"{no}, answered to the browser"
+        except Exception:                    # noqa: BLE001 - an answer with nothing to read
+            pass
 
     def end(self) -> None:
         self.page = None
@@ -2587,6 +2611,11 @@ class _Session:
         except Exception:                    # noqa: BLE001 - a new window has no frame yet
             frame, ours = None, False
         if not ours or req.resource_type in _SKIP_RESOURCES:
+            await route.abort("blockedbyclient")
+            return
+        if not render_fetch.may_ask(req.url, self.refused):
+            # A HOST THAT REFUSED THIS PAGE, OR WAS REFUSED THIS RUN, is asked
+            # nothing more (2026-12-25, the owner's "comply with cloudflare")
             await route.abort("blockedbyclient")
             return
         if req.resource_type != "document":
@@ -2844,8 +2873,13 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
     sess.begin(page, website, deadline)
     page.on("request", watch.asked)
     page.on("response", watch.answered)
+    page.on("response", sess.heard)
     page.on("popup", _shut)
     try:
+        if render_fetch.refused_earlier(pr["final"]):
+            # (a host refused this run since the walk asked it: not opened)
+            return {**pr, "status": "blocked", "html": "",
+                    "note": "refused earlier this run: " + render_fetch.refused_earlier(pr["final"])[:80]}
         try:
             await page.goto(pr["final"], wait_until="domcontentloaded", timeout=25000)
         except Exception:                    # noqa: BLE001
@@ -2853,8 +2887,18 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
             # interrupts the load that was asked for. That is not a page
             # failing to open: where it went (or was stopped from going) is
             # still to be read below.
-            if sess.stopped is None and not (sess.moved or sess.walking):
+            if sess.stopped is None and not (sess.moved or sess.walking) and not sess.refusal:
                 raise
+        # A REFUSAL IS READ BEFORE THE PAGE IS WAITED ON (2026-12-25, the
+        # owner's "comply with cloudflare"): a main document answered
+        # 401/403/429, a cf-mitigated header or SiteGround's challenge
+        # (sess.heard), or a challenge page by its title, stops the page here
+        # - its scripts are not left to run for _settle's twelve seconds, and
+        # nothing is read off it
+        early = sess.refusal or await render_fetch.challenge_seen(page, sess.refused)
+        if early:
+            return {**pr, "status": "blocked", "final": page.url or pr["final"], "html": "",
+                    "note": early[:160]}
         await _settle(page, sess)
         if sess.stopped is not None:
             return _stopped(pr, sess.stopped, watch.trail)
