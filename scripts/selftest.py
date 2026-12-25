@@ -119599,6 +119599,13 @@ def _fake_sync_playwright(spec, log):
         def new_page(self):
             return _SyncPage(spec, log)
 
+        # (the context's own routes: render_fetch.only_this_page, no_sockets)
+        def route(self, pattern, handler):
+            log.append(("context route", pattern))
+
+        def route_web_socket(self, pattern, handler):
+            log.append(("context sockets", pattern))
+
     class Browser:
         def new_context(self, **kw):
             return Ctx(**kw)
@@ -119862,6 +119869,15 @@ def _refusal_browser(spec, log, aio=False):
             return page._give(page)
 
         def close(self):
+            return _RefusalDone() if aio else None
+
+        # (the context's own routes: render_fetch.only_this_page, no_sockets)
+        def route(self, pattern, rule):
+            log.append(("context route", pattern))
+            return _RefusalDone() if aio else None
+
+        def route_web_socket(self, pattern, rule):
+            log.append(("context sockets", pattern))
             return _RefusalDone() if aio else None
 
     class Browser:
@@ -142031,6 +142047,361 @@ def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
     return errors
 
 
+# THE BROWSER'S OWN BACK DOORS (2026-12-25, the owner's "comply with cloudflare":
+# robots.txt for every request, and a refused target left alone). The files that
+# draw a third-party page in a browser, and make_og_cards, which draws our own.
+_CRAWLING_BROWSERS = ("render_fetch", "render_floor", "discover_js", "find_site_boards",
+                      "page_reader", "make_og_cards")
+
+
+class _HopRoute:
+    """A Playwright route (sync, or async with `aio`) whose fetch answers from
+    `web` (url -> (status, headers)); every fetch, fulfil, abort and
+    continue_ logged as (what, address, ...)."""
+
+    def __init__(self, url, kind, web, log, aio=False, method="GET", frame=None):
+        self.request = types.SimpleNamespace(url=url, resource_type=kind, method=method, frame=frame)
+        self.web, self.log, self.aio = web, log, aio
+
+    def _give(self, value):
+        if not self.aio:
+            return value
+
+        async def now():
+            return value
+        return now()
+
+    def fetch(self, url=None, max_redirects=None, **kw):
+        u = url or self.request.url
+        self.log.append(("fetch", u, max_redirects))
+        status, headers = self.web.get(u, (200, {}))
+        return self._give(types.SimpleNamespace(url=u, status=status, headers=dict(headers)))
+
+    def fulfill(self, response=None, status=None, body=None, **kw):
+        self.log.append(("fulfill", response.url, response.status) if response is not None
+                        else ("onward", self.request.url, body))
+        return self._give(None)
+
+    def abort(self, why=None):
+        self.log.append(("abort", self.request.url))
+        return self._give(None)
+
+    def continue_(self):
+        self.log.append(("continue", self.request.url))
+        return self._give(None)
+
+
+def check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows() -> int:
+    """NO REQUEST OF A BROWSER OURS GOES ROUND THE ROUTE (2026-12-25, the owner's
+    "comply with cloudflare"). A service worker's fetches and a WebSocket never pass
+    through Playwright's route, so robots.txt never judged them; nor did a window a
+    page opened, which a page's own route never sees. FAILS if any new_context in
+    the crawling files (render_fetch, render_floor, discover_js, find_site_boards,
+    page_reader, make_og_cards) is made without service_workers="block", if a page
+    is opened on a browser's implicit context (browser.new_page: no options), if a
+    file that makes a context does not route its WebSockets away
+    (render_fetch.no_sockets) or a drawing context does not abort other windows'
+    requests (only_this_page), if no_sockets' handler connects a socket to its
+    server, or if the installed Playwright lacks route.fetch or route_web_socket
+    (the two the browser readers stand on)."""
+    import ast
+    import render_fetch
+    errors = 0
+    for name in _CRAWLING_BROWSERS:
+        src = (ROOT / "scripts" / f"{name}.py").read_text()
+        made, calls = 0, set()
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.Call):
+                calls.add(getattr(node.func, "attr", None) or getattr(node.func, "id", None))
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+                continue
+            if node.func.attr == "new_context":
+                made += 1
+                sw = next((k.value for k in node.keywords if k.arg == "service_workers"), None)
+                if not (isinstance(sw, ast.Constant) and sw.value == "block"):
+                    errors += fail(f"scripts/{name}.py line {node.lineno} makes a browser context "
+                                   f"without service_workers=\"block\": a service worker's own "
+                                   f"requests never pass through the route that asks robots.txt")
+            if node.func.attr == "new_page" and isinstance(node.func.value, ast.Name) \
+                    and node.func.value.id in ("browser", "br", "b"):
+                errors += fail(f"scripts/{name}.py line {node.lineno} opens a page on a browser's "
+                               f"implicit context, which runs service workers and has no route")
+        if made and not calls & {"no_sockets", "no_sockets_async"}:
+            errors += fail(f"scripts/{name}.py makes a browser context and leaves its WebSockets "
+                           f"open to the server (render_fetch.no_sockets)")
+        if made and name in ("render_fetch", "render_floor", "discover_js") \
+                and not calls & {"only_this_page", "only_this_page_async"}:
+            errors += fail(f"scripts/{name}.py routes its page but not its context: a window the "
+                           f"page opens sends its requests unasked (render_fetch.only_this_page)")
+    handlers = []
+    render_fetch.no_sockets(types.SimpleNamespace(
+        route_web_socket=lambda pattern, handler: handlers.append((pattern, handler))))
+    connected = []
+    ws = types.SimpleNamespace(url="wss://socket.robots-fixture/live",
+                               connect_to_server=lambda: connected.append(True))
+    for pattern, handler in handlers:
+        handler(ws)
+    if len(handlers) != 1 or connected or not handlers[0][0].match("wss://any.example/x"):
+        errors += fail(f"render_fetch.no_sockets routed {len(handlers)} pattern(s) and its handler "
+                       f"connected {len(connected)} socket(s): every WebSocket is routed, and none "
+                       f"is connected to its server")
+    try:
+        from playwright.sync_api import BrowserContext, Route
+    except ImportError:
+        BrowserContext = Route = None
+    if BrowserContext is not None and not (hasattr(BrowserContext, "route_web_socket")
+                                           and hasattr(Route, "fetch")):
+        errors += fail("the installed Playwright has no route_web_socket or route.fetch: the "
+                       "browser readers' guards would let sockets and redirects through unasked")
+    # the drawing context, as render_fetch makes it
+    spec = {"landed": "https://acmegov.example.invalid/careers/", "status": 200,
+            "text": "Careers\nAnalytics Engineer\n", "text_content": "Careers Analytics Engineer",
+            "links": [["/jobs/1", "Analytics Engineer"]], "frames": []}
+    log: list = []
+    with _fake_sync_playwright(spec, log):
+        try:
+            render_fetch.fetch_page("https://acmegov.example.invalid/open")
+        except Exception as exc:                  # noqa: BLE001
+            errors += fail(f"render_fetch.fetch_page over a plain page raised {exc!r}")
+    ctx = next((v for k, v in log if k == "context"), {})
+    if ctx.get("service_workers") != "block" or ("context route", "**/*") not in log \
+            or not any(k == "context sockets" for k, _ in log):
+        errors += fail(f"render_fetch's context was made with {ctx} and routed "
+                       f"{[e for e in log if str(e[0]).startswith('context ')]}: service workers "
+                       f"blocked, every other window's request aborted, every socket routed")
+    og = (ROOT / "scripts" / "make_og_cards.py").read_text()
+    if re.search(r"https?://", og.split("def card_html", 1)[1].split("def main", 1)[0]) \
+            or "ctx.route(NO_REQUESTS" not in og:
+        errors += fail("make_og_cards draws a card that fetches from another site, or lets its "
+                       "browser ask anybody anything: the cards are our own markup, drawn offline")
+    return errors
+
+
+def check_every_redirect_hop_a_browser_takes_is_asked_first() -> int:
+    """A REDIRECT INSIDE THE BROWSER IS ASKED HOP BY HOP (2026-12-25, the owner's
+    "comply with cloudflare"). Playwright's route sees only a request's first
+    address, and (measured on 1.62) a 302 handed to the browser with route.fulfill
+    is followed unrouted too: a script, a frame or an XHR answering 302 to a host
+    robots.txt closes, or to one that refused us, was fetched anyway.
+
+    The real route rule (render_fetch.route_rule; pass_through_async for the async
+    readers and find_site_boards' rule) over a route whose fetch answers from a
+    table, robots.txt read for real off fixture files. FAILS if a redirect to a
+    host robots.txt closes, or to one refused this run, is fetched; if a hop is
+    fetched with the library following redirects; if a document's redirect is
+    handed on as anything but a navigation of its own (which the route sees); if
+    a refusal on a later hop is charged to the first host, or handed to the
+    browser; if a non-GET is walked through a 302; or if render_floor, discover_js
+    or find_site_boards lets a request through without the walk."""
+    import asyncio
+    import render_fetch
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="selftest-hops-"))
+    op, op2 = f"https://open.{_CFR}", f"https://open2.{_CFR}"
+    shut, gone = f"https://closed.{_CFR}", f"https://refused.{_CFR}"
+    net_routes = {f"{shut}/robots.txt": (200, "User-agent: *\nDisallow: /\n", {}),
+                  f"{op}/robots.txt": (200, "User-agent: *\nAllow: /\n", {}),
+                  f"{op2}/robots.txt": (200, "User-agent: *\nAllow: /\n", {})}
+    web = {f"{op}/a.js": (302, {"Location": f"{shut}/x.js"}),
+           f"{op}/b.js": (302, {"Location": f"{gone}/x.js"}),
+           f"{op}/c.js": (302, {"location": "/d.js"}),
+           f"{op}/d.js": (301, {"Location": f"{op2}/e.js"}),
+           f"{op2}/e.js": (200, {}),
+           f"{op}/page": (302, {"Location": f"{op2}/landed?a=1&b=\"><script>"}),
+           f"{op}/p2": (302, {"Location": f"{shut}/landed"}),
+           f"{op}/api": (302, {"Location": f"{op2}/data"}),
+           f"{op2}/data": (403, {}),
+           f"{op}/js": (302, {"Location": "javascript:alert(1)"}),
+           f"{op}/form": (302, {"Location": f"{op2}/thanks"}),
+           f"{op}/loop": (302, {"Location": f"{op}/loop"}),
+           f"{op}/plain": (200, {})}
+    try:
+        with _CfrNet(tmp / "refused.json", net_routes) as net:
+
+            def drive(url, kind, method="GET", aio=False, refused=None):
+                log: list = []
+                route = _HopRoute(url, kind, web, log, aio=aio, method=method)
+                refused = {} if refused is None else refused
+                if aio:
+                    asyncio.run(render_fetch.pass_through_async(route, refused))
+                else:
+                    render_fetch.route_rule(route, refused)
+                return log, refused
+
+            def fetched(log):
+                return [e[1] for e in log if e[0] == "fetch"]
+
+            for aio in (False, True):
+                how = "pass_through_async" if aio else "route_rule"
+                # (each pass from the same start: the 403 below refuses open2 for the run)
+                (tmp / "refused.json").unlink(missing_ok=True)
+                ats._forget_refusals()
+                ats.note_refused(gone, "selftest: refused earlier this run")
+                log, _ = drive(f"{op}/a.js", "script", aio=aio)
+                if shut + "/x.js" in fetched(log) or log[-1] != ("abort", f"{op}/a.js"):
+                    errors += fail(f"{how}: a script's 302 to a host robots.txt closes: {log}")
+                log, _ = drive(f"{op}/b.js", "script", aio=aio)
+                if any(gone in u for u in fetched(log)) or log[-1][0] != "abort" or net.to(f"refused.{_CFR}"):
+                    errors += fail(f"{how}: a script's 302 to a host refused this run was asked "
+                                   f"({log}, {net.to(f'refused.{_CFR}')})")
+                log, _ = drive(f"{op}/c.js", "script", aio=aio)
+                if fetched(log) != [f"{op}/c.js", f"{op}/d.js", f"{op2}/e.js"] \
+                        or any(e[2] != 0 for e in log if e[0] == "fetch") \
+                        or log[-1] != ("fulfill", f"{op2}/e.js", 200):
+                    errors += fail(f"{how}: a script's two allowed hops were not each fetched with "
+                                   f"redirects off and the last answer handed on: {log}")
+                # a host that answered this page with a refusal (a 429) is not
+                # fetched at a later hop either
+                log, _ = drive(f"{op}/c.js", "script", aio=aio, refused={f"open2.{_CFR}": "HTTP 429"})
+                if f"{op2}/e.js" in fetched(log) or log[-1][0] != "abort":
+                    errors += fail(f"{how}: a hop to a host that answered the page with a 429 was "
+                                   f"fetched: {log}")
+                log, _ = drive(f"{op}/page", "document", aio=aio)
+                body = log[-1][2] if log and log[-1][0] == "onward" else ""
+                if fetched(log) != [f"{op}/page"] or "url=https://open2." not in body \
+                        or '"><script>' in body:
+                    errors += fail(f"{how}: a document's allowed 302 is handed on as a navigation of "
+                                   f"its own (escaped), not fetched past the route: {log}")
+                log, _ = drive(f"{op}/p2", "document", aio=aio)
+                if fetched(log) != [f"{op}/p2"] or log[-1][0] != "abort":
+                    errors += fail(f"{how}: a document's 302 to a host robots.txt closes: {log}")
+                log, refused = drive(f"{op}/api", "xhr", aio=aio)
+                if log[-1][0] != "abort" or f"open2.{_CFR}" not in refused or f"open.{_CFR}" in refused:
+                    errors += fail(f"{how}: an XHR whose second hop answered 403 was {log[-1]}, the "
+                                   f"page's refusals {refused}: the refusal is the hop's host's, and "
+                                   f"it is never handed on under the first address")
+                log, _ = drive(f"{op}/js", "script", aio=aio)
+                if log[-1][0] != "abort" or len(fetched(log)) != 1:
+                    errors += fail(f"{how}: a 302 to a javascript: address was followed: {log}")
+                log, _ = drive(f"{op}/form", "fetch", method="POST", aio=aio)
+                if log[-1][0] != "abort" or len(fetched(log)) != 1:
+                    errors += fail(f"{how}: a POST walked through a 302: {log}")
+                log, _ = drive(f"{op}/loop", "script", aio=aio)
+                if log[-1][0] != "abort" or len(fetched(log)) > ats.MAX_HOPS + 1:
+                    errors += fail(f"{how}: a redirect loop was fetched {len(fetched(log))} times")
+                log, _ = drive(f"{op}/plain", "image", aio=aio)
+                if log != [("fetch", f"{op}/plain", 0), ("fulfill", f"{op}/plain", 200)]:
+                    errors += fail(f"{how}: a plain answer was not handed on as it came: {log}")
+            if net.to(f"closed.{_CFR}") != [f"GET {shut}/robots.txt"]:
+                errors += fail(f"the closed host was sent {net.to(f'closed.{_CFR}')}: its robots.txt "
+                               f"only, once")
+
+            # find_site_boards' one rule walks what it lets through
+            import find_site_boards as fsb
+            sess = fsb._Session()
+            page = types.SimpleNamespace(main_frame=object(), url=f"{op}/careers")
+            sess.begin(page, op, None)
+            log = []
+            asyncio.run(sess.rule(_HopRoute(f"{op}/a.js", "script", web, log, aio=True,
+                                            frame=types.SimpleNamespace(page=page))))
+            if shut + "/x.js" in fetched(log) or not log or log[-1][0] != "abort" \
+                    or any(e[0] == "continue" for e in log):
+                errors += fail(f"find_site_boards' browser followed a script's 302 to a host "
+                               f"robots.txt closes: {log}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    for name in ("render_floor", "discover_js", "find_site_boards"):
+        src = (ROOT / "scripts" / f"{name}.py").read_text()
+        if "route.continue_()" in src or "pass_through_async(route" not in src:
+            errors += fail(f"scripts/{name}.py lets a browser request through with continue_(), "
+                           f"so its redirects are followed unasked (render_fetch.pass_through_async)")
+    return errors
+
+
+def check_a_429_a_browser_hears_holds_the_host_for_every_door() -> int:
+    """A 429 THE BROWSER IS GIVEN HOLDS THE HOST AT ats's GATE (2026-12-25, the
+    owner's "comply with cloudflare"). Before today only the page that heard it held
+    back; the next page drawn of the host and the next plain request went out on
+    their usual pace. FAILS if render_fetch.note_refusal, or a 429 on a redirect hop
+    the route walks, does not hand the 429 to ats.hold_429(url, retry_after_seconds)
+    - or, where this ats has no hold_429, leaves no hold at the gate."""
+    import render_fetch
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="selftest-429-"))
+    url, hop = f"https://slow.{_CFR}/api/jobs", f"https://slow2.{_CFR}/feed"
+    had = getattr(ats, "hold_429", None)
+    try:
+        with _CfrNet(tmp / "refused.json", {f"https://slow.{_CFR}/robots.txt": (404, "", {}),
+                                            f"https://slow2.{_CFR}/robots.txt": (404, "", {})}):
+            held = []
+            ats.hold_429 = lambda u, secs: held.append((u, secs))
+            refused: dict = {}
+            no = render_fetch.note_refusal(types.SimpleNamespace(
+                url=url, status=429, headers={"retry-after": "120"},
+                request=types.SimpleNamespace(resource_type="script")), refused)
+            if no != "HTTP 429" or held != [(url, 120.0)] or f"slow.{_CFR}" not in refused:
+                errors += fail(f"a 429 the browser heard ({no!r}) was handed to ats as {held}: "
+                               f"ats.hold_429(url, 120.0), and the page asks the host nothing more")
+            held.clear()
+            log = []
+            render_fetch.route_rule(_HopRoute(url, "fetch", {url: (302, {"Location": hop}),
+                                                             hop: (429, {"Retry-After": "30"})}, log), {})
+            if held != [(hop, 30.0)] or log[-1][0] != "abort":
+                errors += fail(f"a 429 on a redirect hop the route walked was held as {held} and "
+                               f"the request {log[-1] if log else None}: the hop's host is held, and "
+                               f"its answer is not handed to the browser")
+            del ats.hold_429
+            render_fetch.note_refusal(types.SimpleNamespace(
+                url=url, status=429, headers={"retry-after": "60"},
+                request=types.SimpleNamespace(resource_type="xhr")), {})
+            with ats._HOST_TABLE:
+                until = ats._HOST_NOT_BEFORE.get(ats._gate_key(url), 0.0)
+            if until <= time.monotonic() + 30:
+                errors += fail("with no ats.hold_429, a 429 the browser heard left no hold at ats's "
+                               "gate: the next page and plain request to that host go out at once")
+    finally:
+        if had is not None:
+            ats.hold_429 = had
+        elif hasattr(ats, "hold_429"):
+            del ats.hold_429
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_board_finders_plain_request_notes_what_refuses_it() -> int:
+    """THE BOARD FINDER'S OWN REQUEST NOTES A REFUSAL AS ats's DO (2026-12-25, the
+    owner's "comply with cloudflare"). find_site_boards walks a company's site with
+    a requests.get of its own, and a 401, a 403 or a challenge it met was filed for
+    that company alone: the next company on the same site was asked again the same
+    night. FAILS if a 403 or a cf-mitigated challenge does not refuse the host for
+    the run, if the www twin of a refused host is then sent anything, if a 429
+    asking for longer than ats.HOLD_MAX is not a refusal for the run, if a short
+    429 leaves no hold at the gate, or if any of these is filed as anything but
+    "blocked" (which no browser is sent to)."""
+    import find_site_boards as fsb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="selftest-fsb-plain-"))
+    h = {n: f"fsb{n}.{_CFR}" for n in range(1, 5)}
+    routes = {f"https://{h[1]}/careers": (403, "Forbidden", {}),
+              f"https://{h[2]}/careers": (200, "<html>Careers</html>",
+                                          {"cf-mitigated": "challenge", "content-type": "text/html"}),
+              f"https://{h[3]}/careers": (429, "", {"Retry-After": "600"}),
+              f"https://{h[4]}/careers": (429, "", {"Retry-After": "20"})}
+    try:
+        with _CfrNet(tmp / "refused.json", routes) as net:
+            for n in (1, 2, 3):
+                got = fsb.land(f"https://{h[n]}/careers", f"https://{h[n]}")
+                if got["status"] != "blocked" or not ats.refused_host(f"https://{h[n]}/other"):
+                    errors += fail(f"the board finder's plain request to {h[n]} ({routes[f'https://{h[n]}/careers'][0]}) "
+                                   f"was filed {got['status']!r} ({got['note']!r}), refused for the "
+                                   f"run: {ats.refused_host(f'https://{h[n]}/other')!r}")
+            before = len(net.sent)
+            got = fsb.land(f"https://www.{h[1]}/jobs", f"https://www.{h[1]}")
+            if len(net.sent) != before or got["status"] != "blocked":
+                errors += fail(f"another company on a site that answered 403 was asked again "
+                               f"({net.sent[before:]}), filed {got['status']!r}")
+            got = fsb.land(f"https://{h[4]}/careers", f"https://{h[4]}")
+            with ats._HOST_TABLE:
+                until = ats._HOST_NOT_BEFORE.get(ats._gate_key(f"https://{h[4]}/careers"), 0.0)
+            if got["status"] != "blocked" or until <= time.monotonic() or ats.refused_host(f"https://{h[4]}/"):
+                errors += fail(f"a short 429 to the board finder was filed {got['status']!r} with the "
+                               f"gate held until {until:.0f} (now {time.monotonic():.0f}): held, not "
+                               f"refused for the run")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 class _CffFinderPage:
     """The least of a Playwright page find_site_boards' read_rendered touches:
     goto puts the main document through the context's route and tells the
@@ -143435,6 +143806,10 @@ def main() -> int:
     errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
+    errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
+    errors += check_every_redirect_hop_a_browser_takes_is_asked_first()
+    errors += check_a_429_a_browser_hears_holds_the_host_for_every_door()
+    errors += check_the_board_finders_plain_request_notes_what_refuses_it()
     errors += check_the_board_finder_stops_at_a_refused_page_before_it_settles()
     errors += check_the_page_reader_leaves_a_refusing_host_alone_for_the_night()
     errors += check_discover_js_leaves_refused_companies_alone_and_runs_on_github()
