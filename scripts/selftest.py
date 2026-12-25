@@ -70587,6 +70587,102 @@ def check_a_company_page_gives_only_this_postings_ad() -> int:
         if how != want or text:
             errors += fail(f"a company's own page that is {what}: {how} ({len(text)} characters), not {want}: 'not "
                            f"read' is always better than a wrong ad")
+    # A TEASER'S LINK IS A LINE OF ITS OWN (blind review, 2026-12-24: only words
+    # inside the last paragraph were ever tested, and 538 characters were filed)
+    some = f"<p>{_PAGE_AD_DUTIES * 2}{_PAGE_AD_NEEDS}</p>"
+    full = page_ad.MIN_AD < len(_PAGE_AD_DUTIES * 2 + _PAGE_AD_NEEDS) and ask(page("Account Executive", some))[0] == "read"
+    for what, more in {
+            "a link": '<a class="btn" href="/x">Read more</a>', "a link in a paragraph": '<p><a href="/x">Read more</a></p>',
+            "'Learn more'": '<p><a href="/x">Learn more</a></p>',
+            "'View full job description'": '<p><a href="/x">View full job description</a></p>',
+            "a button in a link": '<a href="/x"><button>Read more</button></a>',
+            "a link with the place under it": '<p><a href="/x">Read more</a></p><p>Boise, Idaho</p>',
+            "words in the paragraph": None}.items():
+        how, text = ask(page("Account Executive", some + more if more else some.replace("</p>", "View full job description</p>")))
+        if how != "NoAd" or not full:
+            errors += fail(f"a company's own page, a teaser that ends in {what}: {how} ({len(text)} characters): the "
+                           f"rest of the ad is a click away, and part of an ad is never filed as the whole")
+    outside = f"<div><h1>Account Executive</h1>{some}</div>"
+    how, _t = ask(f'<html><head><title>Account Executive</title></head><body><main>{outside}<a href="/x">Read more</a>'
+                  f'</main></body></html>')
+    if how != "NoAd":
+        errors += fail(f"a teaser whose 'Read more' stands just outside the box the text is in: {how}")
+    how, text = ask(page("Account Executive", '<p><a href="/x">Learn more</a></p>' + ad))
+    if how != "read" or "Learn more" in text:
+        errors += fail(f"'Learn more' above a whole ad: {how}: it is the page's, and the ad under it is whole")
+    # A CLOSED JOB, in the words sites use, under the title and as a banner above it
+    whole = "".join(_page_ad_body(f"Zephyr {w}") for w in "one two three four five six seven eight nine".split())
+    top = lambda line: page("Account Executive", whole).replace("<main>", f"<main><p>{line}</p>")  # noqa: E731
+    for line in ("This position has now been filled.", "This position has already been filled.",
+                 "This vacancy has now closed.", "This role has closed.", "Applications have now closed.",
+                 "This posting has expired.", "This job is closed.", "This vacancy is closed", "Position filled",
+                 "Applications closed", "This position is currently not open.", "Status: Closed",
+                 "We are no longer accepting applications for this role.", "This job is no longer available."):
+        got = [ask(page("Account Executive", f"<p>{line}</p>{whole}"))[0], ask(top(line))[0],
+               ask(page("Account Executive", f"{whole}<p>{line}</p>"))[0]]
+        if got != ["Closed"] * 3:
+            errors += fail(f"a page that says {line!r} under the title, above it and after the ad: {got}: a closed "
+                           f"job's ad is not filed as an open one's")
+    for line in ("Open until the position is filled.", "Applications close once the role has been filled.",
+                 "This role is not open to applicants outside Idaho.", "This position is not available for relocation."):
+        got = [ask(page("Account Executive", f"<p>{line}</p>{ad}"))[0], ask(top(line))[0]]
+        if got != ["read"] * 2:
+            errors += fail(f"a page that says {line!r}: {got}: that job is open")
+    if ask(page("Account Executive (Filled)", ad))[0] != "Closed":
+        errors += fail("a page headed 'Account Executive (Filled)' was read as an open job's")
+    # ANOTHER OPEN TITLE THAT ONLY ADDS WORDS TO OURS IS ANOTHER JOB
+    longer = ["Payroll Clerk", "Account Executive, Federal"]
+    for what, html_, title, also, want in (
+            ("another open title's page", page("Account Executive, Federal", ad), "Account Executive", longer, "NotThisPosting"),
+            ("the same, with a place after it", page("Account Executive, Federal - Boise", ad), "Account Executive", longer,
+             "NotThisPosting"),
+            ("the shorter title's page", page("Account Executive", ad), "Account Executive, Federal", ["Account Executive"],
+             "NotThisPosting"),
+            ("another title's page that names ours lower down", page("Account Executive, Federal",
+             f"<h3>Account Executive</h3>{ad}"), "Account Executive", longer, "NotThisPosting"),
+            ("our own, with a longer one open", page("Account Executive", ad), "Account Executive", longer, "read"),
+            ("our own with a place no title has", page("Account Executive, Boise", ad), "Account Executive", longer, "read")):
+        how, _t = ask(html_, title, also)
+        if how != want:
+            errors += fail(f"asked for {title!r} with {also} open too, {what}: {how}, not {want}")
+    # WHAT THE PAGE HIDES, ITS FORMS AND ITS FURNITURE, each between the ad and its
+    # last paragraph in words that say nothing else about what they are
+    last = "<p>The last line asks for ability to travel to Boise.</p>"
+    for what, box in {
+            "text hidden by its style": '<div style="display: none">Wombat waffles.</div>',
+            "text hidden by its attribute": "<div hidden>Wombat waffles.</div>",
+            "text hidden from a screen reader": '<div aria-hidden="true">Wombat waffles.</div>',
+            "a form": "<form><p>Wombat waffles.</p></form>",
+            "a newsletter box": '<div class="siteNewsletter">Wombat waffles.</div>',
+            "a consent box": '<div id="cookie-consent">Wombat waffles.</div>',
+            "a header with no heading": "<header><p>Wombat waffles.</p></header>",
+            "a link that says nothing": "<p>Back to all jobs</p><p>Posted 3 days ago</p>",
+            "a banner after the ad": None}.items():
+        how, text = ask(page("Account Executive", ad + box + last if box else
+                             ad + last + "<h3>Testing before the vote</h3><p>Wombat waffles.</p>"))
+        if how != "read" or not text.endswith("travel to Boise.") or re.search("Wombat|Back to|Posted|the vote", text):
+            errors += fail(f"a company's own page with {what}: {how}, ending {text[-90:]!r}: the ad whole and none of it")
+    aspnet = ask(f'<html><head><title>Account Executive</title></head><body><form><h1>Account Executive</h1>{ad}</form></body></html>')
+    inside = ask(page("Account Executive", f"<form>{ad}</form>"))
+    if aspnet[0] != "read" or inside[0] != "read":
+        errors += fail(f"a page wrapped whole in one form (ASP.NET), or all of it but the title: {aspnet[0]}, {inside[0]}")
+    for end in ("<p>Next step</p>", "<p>See it for yourself</p>", "<p>150 +</p><p>Counties</p><p>2x</p><p>Growth a year</p>"):
+        how, text = ask(page("Account Executive", ad + end))
+        if how != "read" or not text.endswith("$90,000."):
+            errors += fail(f"a company's own page, {end} under the ad: ends {text[-60:]!r}")
+    # NO <h1>, NOTHING IN THE <title>: only the page's address can say it is this one
+    bare = page("Account Executive", ad, doc="Zephyr", h="h2")
+    got = [ask(bare, url=u)[0] for u in ("https://zephyr.test/jobs/account-executive", "https://zephyr.test/jobs/17")]
+    if got != ["read", "NotThisPosting"]:
+        errors += fail(f"a page with no <h1>, whose address names the title and then does not: {got}")
+    # A PAGE BUILT TO COST TIME IS REFUSED, not read for the rest of the night
+    began = time.monotonic()
+    deep = ask(page("Account Executive", '<div class="x">' * 20_000 + ad))
+    wide = ask(page("Account Executive", ad + "<i></i>" * page_ad.MAX_NODES))
+    nest = ask(page("Account Executive", ('<div class="nav x">' * 280 + "<p>w</p>" + "</div>" * 280) * 150 + ad))
+    if deep[0] != "NoAd" or wide[0] != "NoAd" or nest[0] != "read" or time.monotonic() - began > 20:
+        errors += fail(f"pages nested 20,000 deep, of 60,000 empty tags, and nested 280 deep 150 times over: {deep[0]}, "
+                       f"{wide[0]}, {nest[0]} in {time.monotonic() - began:.0f} seconds")
     # ---- and through the nightly reader: the block first, then the page, one request
     import read_descriptions as rd
     keep, asked = ats._page, []
@@ -70681,6 +70777,34 @@ def check_a_careers_page_is_cut_where_each_ad_ends() -> int:
                        "filed as the full ads")
     if ask("".join(box(t, brief(words_[t]) + "<p>Learn more</p>") for t in three)):
         errors += fail("a short text with 'Learn more' under it was filed as the full ad")
+    # ...HOWEVER LONG THE TEASER, and whatever box it stands in
+    long_ = lambda w: f"<p>{w}. {_PAGE_AD_DUTIES * 2}{_PAGE_AD_NEEDS}</p>"  # noqa: E731
+    for cls in ("card", "accordion-item"):
+        errors += right(ask("".join(box(t, long_(words_[t]), cls) for t in three)), three, f"long texts in {cls} boxes")
+        for link in ('<a href="/x">Read more</a>', '<p><a href="/x">Learn more</a></p>', "<p>View full job description</p>"):
+            if ask("".join(box(t, long_(words_[t]) + link, cls) for t in three)):
+                errors += fail(f"careers page boxes ({cls}) that each end in {link} were filed as the full ads")
+    # a box that opens on a line and nothing else is a label; a job closed, no ad
+    errors += right(ask("".join(box(t, f"<p>{words_[t]}: you must have experience with the county ledger.</p>" if t == three[0]
+                                    else ads[t]) for t in three)), three[1:], "a box that opens on 60 characters")
+    errors += right(ask("".join(box(t, ("<p>This role has now been filled.</p>" if t == three[0] else "") + ads[t])
+                                for t in three)), three[1:], "one job closed")
+    # ONE TITLE ALONE, IN NO ROW OF OTHERS: nothing says the column is its ad
+    if ask(f'<h3 class="t">Account Executive</h3>{ads["Account Executive"]}<p>Otter runs the payroll desk.</p>',
+           three[:1]):
+        errors += fail("a careers page with one title of ours and nothing drawn like it gave the rest of the page as its ad")
+    # ...and one title heading two parts of one column: where its ad ends is not said
+    if "Account Executive" in ask(f'<h3 class="t">Account Executive</h3>{ads["Account Executive"]}<h3 class="t">Account '
+                                  f'Executive</h3><p>The rest of it, on Quail pay.</p><h3 class="t">Payroll Clerk</h3>'
+                                  f'{ads["Payroll Clerk"]}<h3 class="t">Sales Engineer</h3>'):
+        errors += fail("a careers page that heads two parts of one column with one title gave the first part as the ad")
+    # A HEADING THAT IS ANOTHER OPEN TITLE WITH A PLACE ADDED is not ours with words added
+    pair = ["Account Executive", "Account Executive, Federal"]
+    got = ask("".join(box(t, _page_ad_body(w)) for t, w in (("Account Executive, Federal (Boise)", "Otter"),
+                                                             ("Dog Walker", "Heron"))), pair)
+    if "Account Executive" in got:
+        errors += fail("a careers page's 'Account Executive, Federal (Boise)' was filed as the Account Executive's ad, "
+                       "with 'Account Executive, Federal' open too")
     if ask("".join(box(t, "") for t in three)) or ask(""):
         errors += fail("a careers page that prints no ad gave one")
     return errors

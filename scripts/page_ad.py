@@ -23,13 +23,15 @@ Everything below refuses, by name (NoAd, NotThisPosting, Closed):
   <title> says it too). Same words, whatever the case, dashes and punctuation;
   words may be added or missing at an end (a place, "(m/f/d)", a department
   the list ran into the title) but never one that makes it another job
-  (_LEVEL: "Senior", "Manager", "II"...).
+  (_LEVEL: "Senior", "Manager", "II"...), and never where the heading is
+  another open title of the company's ("Account Executive, Federal"; _is_theirs).
 
   WHAT FOLLOWS THE TITLE MUST READ AS A JOB AD: two or more of the things only
   an ad says (SIGNS: what you will do, what you need, years of experience, what
   is paid, who may apply...) and MIN_AD characters. A teaser that ends in
-  "read more", a posting whose own page says it has closed, an application form
-  with no ad, a not-found page: none of them passes.
+  "read more" (in its text, or as a link under it), a posting whose own page
+  says it has closed (above the title, under it or after the ad), an application
+  form with no ad, a not-found page: none of them passes.
 
   IT MUST NOT BE A LIST. Other openings of the same company standing on a line
   of their own inside the text mean the reader is holding a list.
@@ -81,6 +83,9 @@ MIN_SHORT = 200
 # of it script, which is gone before this is asked).
 MAX_PAGE = 1_500_000
 MAX_NODES = 60_000
+# ...nor one nested deeper than this: 95 real pages went 37 deep at most, and
+# the time this reader takes grows with depth times nodes.
+MAX_DEPTH = 300
 # A page that says the title on more lines than this is no one posting's page
 # (each is tried in turn, so it is also what bounds the work on a hostile one).
 MAX_SAID = 12
@@ -131,14 +136,36 @@ _LEVEL = set("senior sr junior jr lead principal staff chief head director manag
              "vp vice president intern internship trainee associate assistant deputy executive "
              "coordinator specialist analyst engineer developer architect consultant administrator "
              "representative technician officer entry mid i ii iii iv v 1 2 3 4 5".split())
-_CLOSED = re.compile(r"\b(?:(?:position|job|role|vacancy|opening|posting|opportunity) (?:has been|is|was) (?:now )?"
-                     r"(?:filled|closed|no longer (?:available|open|active))|"
-                     r"no longer (?:accepting applications|available|taking applications)|"
-                     r"applications? (?:are|is) (?:now )?closed|(?:this|the) (?:job|position) (?:has )?expired)\b", re.I)
+_NOUN = r"(?:position|job|role|vacancy|opening|posting|opportunity|listing|requisition)"
+_SOON = r"(?:(?:now|already|since|recently|currently|been) ){0,3}"
+_CLOSED = re.compile(rf"\b(?:{_NOUN} (?:has|is|was) {_SOON}(?:filled|closed|expired|no longer (?:available|open|active)|"
+                     # ("this role is not open to applicants outside the state"
+                     # is an open job's own sentence)
+                     r"not (?:currently |now )?(?:open|available|active)(?! (?:to|for|in|as|with|at|on|outside|until)\b))|"
+                     r"no longer (?:accepting (?:applications|applicants)|available|taking applications)|"
+                     r"not (?:currently |now )?(?:accepting|taking) (?:new )?applications|"
+                     rf"applications? (?:for this {_NOUN} )?(?:(?:are|is|have|has) )?{_SOON}closed|"
+                     rf"(?:this|the) {_NOUN} expired)\b", re.I)
+# ...as a line of its own, where the words are only these ("Position filled")
+_CLOSED_LINE = re.compile(rf"^(?:(?:this|the) )?{_NOUN} (?:now |already )?(?:filled|closed|expired)\W*$|"
+                          rf"^(?:{_NOUN} )?status\W{{1,3}}(?:filled|closed|expired|inactive)\W*$", re.I)
+# "open until the position is filled" says the job is open
+_UNTIL = re.compile(r"\b(?:until|till|when|once|if|unless|after|before|as soon as|whether)\s+(?:(?:the|this|a|an|our|all)\s+)?$",
+                    re.I)
+# The longest line that is a notice and not a paragraph about something else.
+NOTICE = 160
 _MISSING = re.compile(r"\b(?:404|page (?:not|cannot be|can['\u2019]t be) found|not found|access denied|"
                       r"just a moment|sign in to|log ?in to (?:view|continue)|are you a robot|"
                       r"enable javascript)\b", re.I)
-_TEASER = re.compile(r"(?:\u2026|\.\.\.|\[\u2026\]|read more|learn more|view (?:job|details|more)|see more)\s*$", re.I)
+_TEASER = re.compile(r"(?:\u2026|\.\.\.|\[\u2026\]|read more|learn more|see more|continue reading|"
+                     r"(?:view|see|read) (?:the )?(?:full )?(?:job|details|more|(?:job |role )?(?:description|posting)))\W*$", re.I)
+# ...and as a line, a link or a button of its own under the text: the rest of
+# the ad is a click away (_judge), or a short box is not the whole of it (sections)
+_MORE = re.compile(r"^(?:(?:click|tap)(?: here)? to )?(?:read|learn|see|view|show|find out)\b.{0,12}\b"
+                   r"(?:more|details|job|role|position|full .{0,30}|(?:job |role |position )?(?:description|posting|listing))\W*$"
+                   r"|^(?:read|learn|see|find out) more (?:about|on) (?:this|the) (?:job|role|position|opportunity|vacancy|opening)\W*$"
+                   r"|^(?:more (?:info|information|details)|(?:job )?details|full (?:job )?(?:description|details)|"
+                   r"continue reading)\W*$", re.I)
 # A line that ends the ad: everything from here on is the page's, not the job's.
 _STOP = re.compile(
     r"^(?:application form|(?:\d+\W{0,4})?job (?:application )?form|job application(?: for.{0,100})?|start your application|"
@@ -172,11 +199,12 @@ _CHAFF = re.compile(
 # --- the page as a tree ------------------------------------------------------
 
 class Node:
-    __slots__ = ("tag", "attrs", "kids", "up", "at", "end")
+    __slots__ = ("tag", "attrs", "kids", "up", "at", "end", "size", "headed")
 
     def __init__(self, tag, attrs, up):
         self.tag, self.attrs, self.kids, self.up = tag, attrs, [], up
-        self.at = self.end = 0
+        self.at = self.end = self.size = 0
+        self.headed = False
 
 
 class _Tree(html.parser.HTMLParser):
@@ -211,6 +239,8 @@ class _Tree(html.parser.HTMLParser):
         self.open[-1].kids.append(node)
         if tag not in _VOID:
             self.open.append(node)
+            if len(self.open) > MAX_DEPTH:
+                raise NoAd("the page is nested deeper than this reader takes")
 
     def handle_startendtag(self, tag, attrs):
         # "<div />" opens a div, as a browser reads it; a void tag is itself
@@ -229,7 +259,10 @@ class _Tree(html.parser.HTMLParser):
 
 def tree(page: str) -> Node:
     """`page`, as a reader sees it (ats._walk: comments, scripts, templates and
-    drawings out), as nodes numbered in page order (`at`..`end`)."""
+    drawings out), as nodes numbered in page order (`at`..`end`), each with how
+    much text it holds (`size`) and whether a heading is in it (`headed`):
+    worked out once here, from the leaves up, because asking words() of every
+    box that names furniture grew with the square of the nesting."""
     vis = ats._walk(page or "")[0]
     if len(vis) > MAX_PAGE:
         raise NoAd("the page is longer than this reader takes")
@@ -241,6 +274,14 @@ def tree(page: str) -> Node:
         node, done = stack.pop()
         if done:
             node.end = n
+            node.headed = node.tag in _HEADS
+            for k in node.kids:
+                if isinstance(k, str):
+                    node.size += len(" ".join(k.split())) + (k[:1].isspace() and bool(k.strip()))
+                else:
+                    node.size += k.size
+                    node.headed = node.headed or k.headed
+            node.size += node.tag in _BLOCKS and bool(node.size)
             continue
         node.at = n
         n += 1
@@ -277,7 +318,7 @@ def words(node: Node) -> str:
 def _prune(root: Node, hidden_too: bool, keep: set) -> None:
     """Take the page's furniture out of the tree (in place). A node on the way
     to the title (`keep`, by id) is never taken out whole."""
-    total = max(1, len(words(root)))
+    total = max(1, root.size)
     stack = [root]
     while stack:
         n = stack.pop()
@@ -293,22 +334,24 @@ def _prune(root: Node, hidden_too: bool, keep: set) -> None:
 
 def _furniture(n: Node, hidden_too: bool, total: int) -> bool:
     if n.tag in _OUT_TAGS:
-        return True
+        # (a "Read more" drawn as a button inside a link leads to the rest of
+        # the ad; one with no link opens what is already on the page)
+        return not (n.tag == "button" and n.up is not None and n.up.tag == "a" and _MORE.match(words(n)))
     a = n.attrs
     if (a.get("role") or "").lower() in _OUT_ROLES:
         return True
     if n.tag == "form":
         # a form is the application, unless it is the whole page (ASP.NET wraps
         # every page in one): then what it holds is judged piece by piece
-        return len(words(n)) < 0.5 * total
-    if n.tag == "header" and not any(k.tag in _HEADS for k in _walk(n)):
+        return n.size < 0.5 * total
+    if n.tag == "header" and not n.headed:
         return True
     if hidden_too and ("hidden" in a or (a.get("aria-hidden") or "").lower() == "true"
                        or _HIDDEN_STYLE.search(a.get("style") or "")):
         return True
     name = re.sub(r"([a-z])([A-Z])", r"\1-\2", f"{a.get('class', '')} {a.get('id', '')}")
     # (a container that names furniture and holds half the page is a layout class)
-    return bool(name.strip() and _OUT_NAME.search(name)) and len(words(n)) < 0.5 * total
+    return bool(name.strip() and _OUT_NAME.search(name)) and n.size < 0.5 * total
 
 
 # --- titles ------------------------------------------------------------------
@@ -350,6 +393,34 @@ def same_title(ours, theirs) -> bool:
     if len(extra) > 6 and long is b:
         return False
     return not set(extra) & _LEVEL
+
+
+def _is_theirs(text, title, others) -> bool:
+    """Is a heading that same_title() takes for `title` ANOTHER open title's?
+    That title word for word, or with a place added at an end, where it is the
+    longer of the two: "Account Executive, Federal" is not "Account Executive"
+    with a word added when the company has both open (blind review,
+    2026-12-24: 'Field Appraiser' and 'Field Appraiser - RI' are two jobs on
+    the board, and a page asked for one title may answer as its sibling's)."""
+    a, b = _tokens(title), _tokens(text)
+    if a == b:
+        return False
+    for o in others or ():
+        t = _tokens(o)
+        if t and t != a and (t == b or (len(t) > len(a) and t in (b[:len(t)], b[-len(t):]))):
+            return True
+    return False
+
+
+def says_closed(text: str) -> bool:
+    """Do these words say the posting has closed? "Open until the position is
+    filled" does not."""
+    return any(not _UNTIL.search(text[max(0, m.start() - 40):m.start()]) for m in _CLOSED.finditer(text))
+
+
+def _notice(lines) -> bool:
+    """Is one of these lines a notice that the posting has closed?"""
+    return any(len(b) <= NOTICE and (_CLOSED_LINE.match(b) or says_closed(b)) for b in lines)
 
 
 def _says(title, text) -> bool:
@@ -443,6 +514,12 @@ _LAST_HEAD = re.compile(r"\b(?:locations?|hours|travel|start|clos\w+|dates?|dead
                         r"|\bapply (?:now|at|by|to)\b", re.I)
 
 
+# a banner's own words, standing last
+_LAST = re.compile(r"^(?:next steps?|see it for yourself)\W*$", re.I)
+# a number on a line of its own, as a page prints a figure it is proud of
+_COUNTER = re.compile(r"^\+?\s?\d[\d.,]*\s?(?:[kmbx%]|bn)?\s?\+?$", re.I)
+
+
 def _tidy(lines: list[str], title: str) -> list[str]:
     """The ad's lines: up to the first line that ends it (_STOP, or a _BUTTON
     nothing of the ad comes after), without the chaff, without the title said
@@ -454,6 +531,9 @@ def _tidy(lines: list[str], title: str) -> list[str]:
         b = _bare(ln)
         if not b:
             out.append("")
+            continue
+        if _MORE.match(b) and not ln.startswith(ats.AD_HEADING):
+            out.append(ln)               # (kept until _judge has asked whether the ad ends at it)
             continue
         if _STOP.match(b) or _BUTTON.match(b):
             if said >= MIN_AD // 2 and (_STOP.match(b) or not _goes_on(lines[i + 1:])):
@@ -471,7 +551,7 @@ def _tidy(lines: list[str], title: str) -> list[str]:
     # short headed box that says nothing an ad says ("Testing before the vote:
     # best practices...")
     while True:
-        while out and (not out[-1].strip() or out[-1].startswith(ats.AD_HEADING)):
+        while out and (not out[-1].strip() or out[-1].startswith(ats.AD_HEADING) or _LAST.match(_bare(out[-1]))):
             out.pop()
         h = next((k for k in range(len(out) - 1, 0, -1) if out[k].startswith(ats.AD_HEADING)), None)
         if h is None:
@@ -480,6 +560,14 @@ def _tidy(lines: list[str], title: str) -> list[str]:
         if len(tail) >= 160 or signs(_bare(out[h]) + " " + tail) or _LAST_HEAD.search(out[h] + " " + tail[:40]):
             break
         del out[h:]
+    k = len(out)                         # ("150 +", "Institutions", "2x", ...: the company's counters)
+    while k and len(_bare(out[k - 1])) <= 40 and not out[k - 1].startswith((ats.AD_BULLET, ats.AD_HEADING)):
+        k -= 1
+    counters = [i for i in range(k, len(out)) if _COUNTER.match(out[i].strip())]
+    if len(counters) >= 2:
+        del out[counters[0]:]
+    while out and not out[-1].strip():
+        out.pop()
     while out and not out[0].strip():
         out.pop(0)
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
@@ -541,11 +629,24 @@ def _judge(lines: list[str], title: str, others, opened: bool = False) -> "ats.A
         if sum(map(len, lines[hit:])) > 0.25 * sum(map(len, lines)):
             raise NotThisPosting("other openings stand inside the text: a list, not a posting")
         lines = lines[:hit]
+    # A TEASER ENDS IN A LINK TO THE REST, and the link is usually a line of its
+    # own (blind review, 2026-12-24: the test saw only words at the end of the
+    # last paragraph, _tidy had already dropped the line, and 538 characters of
+    # a longer ad were filed as the whole). A place or a date may stand under it.
+    more = max((i for i, ln in enumerate(lines) if _MORE.match(_bare(ln)) and not ln.startswith(ats.AD_HEADING)),
+               default=None)
+    if more is not None:
+        rest = " ".join(_bare(x) for x in lines[more + 1:]).strip()
+        if len(rest) < 120 and not signs(rest):
+            raise NoAd("a teaser: the text ends where the rest is a click away")
+        lines = re.sub(r"\n{3,}", "\n\n", "\n".join(
+            x for x in lines if not (_MORE.match(_bare(x)) and _CHAFF.match(_bare(x))))).split("\n")
     shaped = "\n".join(lines).strip()
     flat = "\n".join(b for b in (_bare(ln) for ln in lines) if b)
     if _MISSING.search(flat[:300]) and len(flat) < 1500:
         raise NoAd("an error or a sign-in page")
-    if _CLOSED.search(flat[:600]) and len(flat) < 4000:
+    told = flat.split("\n")
+    if (says_closed(flat[:600]) and len(flat) < 4000) or _notice(told[:8] + told[-3:]):
         raise Closed("the page says the posting has closed")
     if len(flat) < (MIN_SHORT if opened else MIN_AD):
         raise NoAd(f"{len(flat)} characters under the title")
@@ -572,6 +673,7 @@ def posting_ad(page: str, title: str, others=(), url: str = "") -> "ats.Ad":
     found = _title_nodes(root, title)
     if len(found) > MAX_SAID:
         raise NotThisPosting(f"the title stands on {len(found)} lines of the page")
+    found = [n for n in found if not _is_theirs(words(n), title, others)]
     heads = [n for n in found if n.tag == "h1" or any(k.tag == "h1" for k in _up(n))]
     if not heads and (_says(title, said) or same_title(title, said)):
         heads = found
@@ -579,6 +681,9 @@ def posting_ad(page: str, title: str, others=(), url: str = "") -> "ats.Ad":
         slug = urllib.parse.unquote(urllib.parse.urlsplit(url or "").path).rstrip("/").rsplit("/", 1)[-1]
         if _says(words(found[0]), slug):
             heads = found
+    if heads and not any(n.tag == "h1" or any(k.tag == "h1" for k in _up(n)) for n in heads) \
+            and any(n.tag == "h1" and n.size <= 300 and same_title(title, words(n)) for n in _walk(root)):
+        heads = []                       # the page's own <h1> is another of their open titles
     if not heads:
         if _MISSING.search(said):
             raise NoAd("an error or a sign-in page")
@@ -586,6 +691,8 @@ def posting_ad(page: str, title: str, others=(), url: str = "") -> "ats.Ad":
     why: Exception | None = None
     keep = {id(m) for n in heads for m in [n, *_up(n)]}
     _prune(root, True, keep)
+    if any((set(_tokens(words(h))) - set(_tokens(title))) & {"filled", "closed", "expired"} for h in heads):
+        raise Closed("the heading says the posting has closed")
     for h in heads:
         try:
             return _ad_under(root, h, title, others)
@@ -604,7 +711,16 @@ def _up(n: Node) -> list[Node]:
 
 def _ad_under(root: Node, h: Node, title: str, others) -> "ats.Ad":
     """The ad that starts after heading `h`: up to the end of the smallest
-    container that holds both the title and the last block that reads as ad."""
+    container that holds both the title and the last block that reads as ad.
+
+    WHAT STANDS RIGHT BEFORE THE HEADING IS READ TOO, for one thing: a notice
+    that the posting has closed. Many sites print it as a banner above the
+    title, and 13 wordings of 13 tried there were filed as an open job's ad
+    (blind review, 2026-12-24). And what stands right after the container, for
+    the link of a teaser."""
+    above = [b for b in (_bare(x) for x in _lines_of(_markup(root, root.at, h.at))) if b]
+    if _notice(above[-6:]):
+        raise Closed("the page says, above the title, that the posting has closed")
     last = None
     for n in _walk(root):
         if n.at < h.end or n.tag not in _BLOCKS or n.tag in ("br", "hr"):
@@ -619,10 +735,13 @@ def _ad_under(root: Node, h: Node, title: str, others) -> "ats.Ad":
             last = n
     if last is None:
         rest = " ".join(words(n) for n in _walk(root) if n.at >= h.end and n.tag in ("p", "h2", "h3", "h4", "div"))
-        if _CLOSED.search(rest[:600]):
+        if says_closed(rest[:600]):
             raise Closed("the page says the posting has closed")
         raise NoAd("nothing under the title reads as a job ad")
     box = next(u for u in _up(h) if u.at <= last.at and last.end <= u.end)
+    under = next((b for b in (_bare(x) for x in _lines_of(_markup(root, box.end, root.end))) if b), "")
+    if _MORE.match(under):
+        raise NoAd("a teaser: the text ends where the rest is a click away")
     return _judge(_tidy(_lines_of(_markup(box, h.end, box.end)), title), title, others)
 
 
@@ -661,8 +780,7 @@ def sections(page: str, titles) -> dict:
     for t in titles:
         found = _title_nodes(root, t)
         exact = [n for n in found if _tokens(words(n)) == _tokens(t)]
-        theirs = {tuple(_tokens(o)) for o in titles if o != t}
-        near = [n for n in found if tuple(_tokens(words(n))) not in theirs]
+        near = [n for n in found if not _is_theirs(words(n), t, titles)]
         at[t] = exact if 0 < len(exact) <= MAX_SAID else near if not exact and len(near) == 1 else []
     keep = {id(m) for ns in at.values() for n in ns for m in [n, *_up(n)]}
     _prune(root, False, keep)
@@ -714,8 +832,6 @@ def _boxed(root: Node, n: Node, t: str, peers: list, whose: dict):
 # a box that opens: <details>, or a class or id that says so as a whole word
 _OPENS = re.compile(r"(?<![a-z])(?:modal|accordion|collapse|collapsible|pop-?up|dialog|toggle|tab-?(?:pane|panel|content)|"
                     r"drawer|expander?|lightbox)(?![a-z])", re.I)
-_MORE = re.compile(r"^(?:read|learn|see|view|show|find out)\b.{0,12}\b(?:more|details|job|role|position|full .{0,20})\s*\W*$"
-                   r"|^more (?:info|details)\W*$", re.I)
 
 
 def _opens(box: Node, n: Node) -> bool:
