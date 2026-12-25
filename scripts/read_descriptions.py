@@ -47,8 +47,9 @@ of refresh.yml now, before the build, and four things changed with that:
   ONE HOST IS ASKED AT MOST HOST_CAP TIMES A NIGHT. Gainwell has 347 unread
   postings on one host; the pause between requests is not what makes that
   polite. AND A HOST THAT REFUSES IS LEFT ALONE FOR THE NIGHT (REFUSALS_SHUT):
-  a 403 is an answer for the rest of that host's rows, never a reason to try
-  the next one.
+  one 401, 403, 429 or challenge is an answer for the rest of that host's rows,
+  never a reason to try the next one, and it is noted for the run
+  (ats.note_refused) so no later step asks it either.
 
 THREE MORE THINGS IT READS, since the review of 2026-12-24 counted what was
 still unread after a fill and a night's batch (1,390 of 3,092):
@@ -76,8 +77,10 @@ still unread after a fill and a night's batch (1,390 of 3,092):
 NOT READ HERE, and each is said in the run's own output: IBM (its page answers
 our crawler 202 and empty), Paylocity and TriNet Hire (the owner's call, open;
 by address as well as by board type), linkedin.com (never asked), Workday
-whenever GOVTECH_DOCK_WORKDAY_SNAPSHOT is set (only the owner's Mac asks
-Workday), and a posting on any other board type at an address it shares.
+whenever ats.WORKDAY_SNAPSHOT is set (WORKDAY_SKIP: always False since the
+owner's 2026-12-25 "comply with cloudflare", so Workday is asked live here
+like any board, and nothing reads it from his Mac), and a posting on any other
+board type at an address it shares.
 
 WHAT READING ONE BUYS. Three things, and they compound:
 
@@ -190,10 +193,17 @@ def on_workday(url: str) -> bool:
     Workday page is not always a Workday company's: a company whose board is
     its own careers page (type html) links two of its roles on its parent's
     Workday tenant, and both stood at rows 36 and 150 of the first night's
-    300. The rule is about WHO IS ASKED - GitHub's runners draw Workday's 429
-    from the first request, and only the owner's Mac asks Workday - so it is
-    held on the address."""
+    300. The rule is about WHO IS ASKED, so it is held on the address. (Since
+    2026-12-25 nothing reads Workday from the owner's Mac - "comply with
+    cloudflare" - and the switch it serves, ats.WORKDAY_SNAPSHOT, is off.)"""
     return bool(ats._WORKDAY_HOST.search(_host(url)))
+
+
+# THE SKIP'S OWN WORDS, said by every run that skips (and pinned by the
+# suite). Until 2026-12-25 it named the owner's machine as the one that asks Workday;
+# the Mac's Workday read is paused on the owner's word ("comply with
+# cloudflare, pause the mac workday read until we are authorized").
+WORKDAY_SKIP = "workday (not asked while the Workday snapshot switch is on)"
 
 
 OUTCOMES = ("read", "gone", "refused", "robots", "no_ad", "not_this_posting", "not_filed", "error")
@@ -211,11 +221,17 @@ OUTCOME_WORDS = {"read": "read", "gone": "404/410 or closed", "refused": "403/42
 # up to five minutes before each later request to that host, so one
 # rate-limiting host could use up the whole 12-minute budget. A refusal is an
 # answer for the rest (the Rippling rule: 40 boards refused us on 2026-12-18
-# and stopped two nights). One 429, or this many 401/403s in a row, shuts the
-# host for the run; its remaining rows are counted HELD and not stamped, so
-# they are asked another night - and they count against the type's floor,
-# because a board that has started refusing us must still fail the step.
-REFUSALS_SHUT = 2
+# and stopped two nights). ONE refusal - a 401, a 403, a challenge (at once,
+# whatever its status), robots.txt itself refusing, or a 429 - shuts the host
+# for the run (2026-12-25, the owner: "comply with cloudflare"; it took two
+# 401/403s running until then); its remaining rows are counted HELD and not
+# stamped, so they are asked another night - and they count against the
+# type's floor, because a board that has started refusing us must still fail
+# the step. The refusal is noted for the run (ats.note_refused: a 429 only
+# once ats calls it one, after its Retry-After was honoured), so the steps
+# after this one ask that host nothing either; a host the run already holds
+# refused (ats.refused_host) is not asked at all.
+REFUSALS_SHUT = 1
 HELD = "held"
 
 
@@ -493,7 +509,7 @@ READERS = {
 SHARED_TYPES = {"html", "rippling"}
 # Where a type's requests go when it is not the posting's address: what the
 # host cap and the refusal rule count.
-ASKED_HOST = {"rippling": urllib.parse.urlsplit(ats.RIPPLING_API).hostname}
+ASKED_HOST = {"rippling": urllib.parse.urlsplit(ats.RIPPLING_BOARD).hostname}
 # Boards that publish the description only on the posting page, AND give that
 # posting a page of its own. Everything else either hands the description over
 # in the list response we already make - those are free and already read - or
@@ -582,8 +598,9 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     reader cannot tell them apart (SHARED_TYPES), a board type with no reader
     here - which includes every type whose LIST answer carries the ads, where
     the crawl found none for this posting -, linkedin.com, the vendors waiting
-    for the owner (WAITING_HOSTS), Workday under the snapshot
-    switch - the board type AND any address on Workday's hosts (on_workday) -
+    for the owner (WAITING_HOSTS), Workday under the snapshot switch
+    (WORKDAY_SKIP; off since 2026-12-25) - the board type AND any address on
+    Workday's hosts (on_workday) -
     one whose last attempt failed inside RETRY_DAYS (so a killed run picks up
     where it stopped: what it read is on file, what failed waits).
 
@@ -651,7 +668,7 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
         if p.get(jd_store.MARK) and not jd_store.has_text(have):
             continue                      # its ad is on file under another address of the same job
         if ats.WORKDAY_SNAPSHOT and (atype == "workday" or on_workday(url)):
-            skipped["workday (only the owner's machine asks Workday)"] += 1
+            skipped[WORKDAY_SKIP] += 1
             continue
         if _under(url, NEVER_HOSTS):
             skipped["linkedin.com (never asked)"] += 1
@@ -760,6 +777,27 @@ def read_one(row: dict) -> tuple[str, str]:
     return attempt(row)[:2]
 
 
+def refusing(kind: str, exc) -> bool:
+    """Was this read the host refusing us: a 401/403/429 or a challenge
+    (outcome 'refused'), or robots.txt itself answering one (ats.refused_us)?
+    robots.txt asking crawlers not to read a path is not: it is about the
+    path, and the host's other rows are asked."""
+    return kind == "refused" or (exc is not None and ats.refused_us(exc))
+
+
+def note_refusal(host: str, exc) -> None:
+    """Note a refusal for the run (ats.note_refused), so every later step
+    leaves the host alone. A 429 is noted only where ats calls it a refusal
+    (it came again after its hold, or asked for longer than the gate holds
+    a host): a single "slow down" shuts the host for this step alone. Not
+    where ats.NOTE_REFUSALS_SEEN is off (the suite's preamble)."""
+    if not ats.NOTE_REFUSALS_SEEN or not host:
+        return
+    if rate_limited(exc) and not getattr(exc, "refusal", False):
+        return
+    ats.note_refused(host, " ".join(str(exc or "refused").split())[:200])
+
+
 def rate_limited(exc) -> bool:
     """Was this failure the host saying "slow down" (a 429)?"""
     return isinstance(exc, ats.RateLimited) or (
@@ -778,7 +816,7 @@ ELSEWHERE_MAX = 4000
 
 def attempt(row: dict) -> tuple[str, str, BaseException | None]:
     """read_one, with the exception a failed read raised (main() needs to
-    tell a 429 from a 403: REFUSALS_SHUT).
+    tell a 429 from a 403, and to note a refusal for the run: REFUSALS_SHUT).
 
     NOTHING IS SWALLOWED UNNAMED. This runs unattended over thousands of
     third-party pages; one 500 must not end the run, and a page that did not
@@ -1008,6 +1046,13 @@ def main() -> int:
     try:
         for i, r in enumerate(todo):
             host = asked_host(r)
+            if host not in shut:
+                # (a host the run already holds refused - this step or another -
+                # is not asked: ats.refused_host, 2026-12-25)
+                earlier = ats.refused_host(r["url"]) or ats.refused_host(host)
+                if earlier:
+                    shut[host] = f"refused earlier this run: {earlier[:80]}"
+                    print(f"  {host} {shut[host]}: not asked")
             if host in shut:
                 counts[r["ats"]][HELD] += 1                   # not stamped: asked another night
                 continue
@@ -1018,11 +1063,13 @@ def main() -> int:
                 break
             asked += 1
             jd, kind, exc = attempt(r)
-            if kind == "refused":
+            if refusing(kind, exc):
                 in_a_row[host] += 1
                 if rate_limited(exc) or in_a_row[host] >= REFUSALS_SHUT:
-                    shut[host] = "429" if rate_limited(exc) else f"{in_a_row[host]} refusals running"
+                    shut[host] = "429" if rate_limited(exc) else (
+                        "1 refusal" if in_a_row[host] == 1 else f"{in_a_row[host]} refusals running")
                     print(f"  {host} refused ({shut[host]}): not asked again this run")
+                note_refusal(host, exc)
             else:
                 in_a_row[host] = 0
             filed = None

@@ -435,7 +435,27 @@ def looks_blocked(status: int, page: str) -> bool:
     """
     if status in (401, 403, 429):
         return True
+    # (a known challenge page by its title: render_fetch.CHALLENGE_TITLE, the
+    # rule the browser reads by - 2026-12-25, "comply with cloudflare")
+    m = re.search(r"<title[^>]*>(.*?)</title>", (page or "")[:20000], re.I | re.S)
+    if m and _challenge_title(htmllib.unescape(m.group(1))):
+        return True
     return len(page) < 1500 and 'href="data:;"' in page
+
+
+def _challenge_title(title: str) -> bool:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import render_fetch
+    return bool(render_fetch.CHALLENGE_TITLE.match(" ".join(str(title or "").split())))
+
+
+def refused_by(exc) -> str:
+    """Why `exc` is the site refusing this crawler (robots.txt, 401/403/429, a
+    challenge, a host refused earlier this run), or "" for a transport failure
+    or any other error: render_fetch.refusal, the rule every reader keeps."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import render_fetch
+    return render_fetch.refusal(exc)
 
 
 def fetch_one(row: tuple[str, str, str, bool]) -> dict:
@@ -450,11 +470,40 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
     last = "site unreachable"
     sess = requests.Session()
 
+    # A REFUSAL ENDS THE READ OF THAT HOST (2026-12-25, the owner: "comply
+    # with cloudflare"). Cloudflare's verified-bot review asked that a target
+    # that refused us is left alone: no other address form, machine or door.
+    # `walled` holds the hosts that refused this company's read (keyed as the
+    # run keys them, ats.refusal_key: the www/apex twin and http are one host),
+    # and read() sends nothing more to one; the run's own list (ats.refused_host)
+    # is asked by ats.follow before every hop.
+    walled: dict = {}
+
     def read(url: str, timeout: int):
         """One page or file, every redirect hop asking robots.txt first
-        (owner's ruling, 2026-10-09). Raises ats.RobotsRefused when refused."""
-        return ats.follow(url, lambda u: sess.get(u, headers=ats.UA, timeout=timeout,
-                                                  allow_redirects=False))
+        (owner's ruling, 2026-10-09). Raises ats.RobotsRefused when refused,
+        ats.Challenged for a challenge, and an ats.AtsError for a host that
+        refused this read already; a 401 or 403 notes the host for the run."""
+        key = ats.refusal_key(url)
+        if key in walled:
+            raise ats.AtsError(f"refused earlier this run: {key} ({walled[key]}), so nothing more is "
+                               f"sent there", refusal=True)
+
+        def one(u):
+            r = sess.get(u, headers=ats.UA, timeout=timeout, allow_redirects=False)
+            ats._answer_refuses(u, r, read=True)
+            return r
+        try:
+            r = ats.follow(url, one)
+        except ats.AtsError as exc:
+            if refused_by(exc):
+                walled.setdefault(key, refused_by(exc))
+            raise
+        if getattr(r, "status_code", 0) in (401, 403, 429):
+            walled.setdefault(ats.refusal_key(getattr(r, "url", None) or url) or key, f"HTTP {r.status_code}")
+            if r.status_code == 429:
+                ats._note_seen(getattr(r, "url", None) or url, "HTTP 429")
+        return r
 
     def get(url: str, timeout: int = 12) -> bytes | None:
         """One small file. Politeness lives here so every path pays it."""
@@ -467,23 +516,31 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
         except Exception:
             return None
 
-    # A failure on one host form is a fact about that host form. A
-    # certificate that fails on www often passes on the apex and the reverse,
-    # and a 403 on one is frequently a 200 on the other - so an HTTP error
-    # earns the sibling attempt just as an exception does.
+    # ANOTHER ADDRESS FORM ONLY AFTER A TRANSPORT FAILURE (2026-12-25, the
+    # owner: "comply with cloudflare"). A certificate that fails on www often
+    # passes on the apex and the reverse, so a failure to connect at all - a
+    # name that does not resolve, a TLS handshake that fails, a connection
+    # refused or timed out - earns the sibling, and then plain http. A site
+    # that ANSWERED is never asked at another form: a 403 on one used to be
+    # retried on the other as "frequently a 200", and that is the retry
+    # Cloudflare's review asked us not to make. robots.txt refusing, a 401,
+    # 403 or 429, a challenge, a bot wall's page: the read stops there. A 404
+    # or a 5xx is an answer too.
     sibling = (site.replace("://www.", "://") if "://www." in site
                else site.replace("://", "://www."))
-    # Last resort: plain http. A good number of these vendors let a
-    # certificate lapse years ago and still serve the site, and several of
-    # them redirect straight back up to https on the domain they use now. The
-    # trade is an unauthenticated hop for one public image, against leaving a
-    # live company blank - and same_brand() below is what stops that hop from
-    # being followed somewhere it should not go.
+    # Last resort: plain http, after a transport failure only. A good number
+    # of these vendors let a certificate lapse years ago and still serve the
+    # site, and several of them redirect straight back up to https on the
+    # domain they use now. The trade is an unauthenticated hop for one public
+    # image, against leaving a live company blank - and same_brand() below is
+    # what stops that hop from being followed somewhere it should not go.
     plain = "http://" + site.split("://", 1)[-1] if site.startswith("https") else None
-    attempts = [(site, False), (sibling, False)] + ([(plain, True)] if plain else [])
-    for attempt, is_plain in attempts:
-        if is_plain and not last.startswith("site unreachable"):
-            break               # it answered over https; http tells us nothing
+    attempts = [site, sibling] + ([plain] if plain else [])
+    earlier = ats.refused_host(site)
+    if earlier:
+        res["note"] = f"refused earlier this run ({earlier[:80]}): not asked"
+        return res
+    for attempt in attempts:
         try:
             r = read(attempt, 20)
             status, base = r.status_code, (r.url or attempt)
@@ -495,8 +552,12 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
                 page = r.text
                 break
             last = f"site answered {r.status_code}"
-        except ats.RobotsRefused as exc:
-            last = str(exc)
+            break                   # it answered: another form tells us nothing
+        except ats.AtsError as exc:
+            if refused_by(exc):
+                last = f"refused: {' '.join(str(exc).split())[:120]}"
+                break
+            last = f"site unreachable ({type(exc.__cause__ or exc).__name__})"
         except Exception as exc:
             last = f"site unreachable ({type(exc.__cause__ or exc).__name__})"
         time.sleep(0.3)

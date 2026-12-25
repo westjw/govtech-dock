@@ -26608,7 +26608,7 @@ def check_discovery_counts_failures_in_a_row() -> int:
         _admin.add_company.find_ats = lambda url, paths=None: probed.append(url) or answers["find"]
         _admin.add_company.verify = lambda block: (True, "3 posting(s) readable")
         _admin.outward_url = lambda raw: (raw, None)
-        with _sandbox_admin({"companies.json": [co(c) for c in log], "schema.json": schema,
+        with _sandbox_admin({"companies.json": [co(c) for c in log] + [co("zz-fresh")], "schema.json": schema,
                              "manual.json": {"checks": {}, "postings": []},
                              "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}) as tmp:
             def entry(cid):
@@ -26620,23 +26620,195 @@ def check_discovery_counts_failures_in_a_row() -> int:
                 errors += fail(f"the desk's retry of a blocked company probed {probed} or changed its entry "
                                f"to {entry('zz-old-wall')} ({r}): a site that turned the crawler away is "
                                f"left alone, never asked again from the owner's machine")
-            # THE SAVE-WEBSITE PROBE: the streak is the old address's
+            # THE SAVE-WEBSITE PROBE OF A BLOCKED COMPANY IS SKIPPED (owner, 2026-12-25:
+            # "comply with cloudflare"). It re-probed, from the owner's Mac, a site
+            # discovery had been turned away from - the same address, or a new one.
+            # Now the website is saved, nothing is asked, the answer says so, and the
+            # streak stands exactly as discovery wrote it (desk_refusal).
             answers["find"] = (None, None, list(turned_away))
-            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://www.zz-old-wall.example/",
-                                         "by": "owner"})
-            e4 = entry("zz-old-wall")
-            if r.get("error") or (e4.get("failed_runs"), e4.get("failing_since")) != (10, ago(60)):
-                errors += fail(f"re-saving the same website, the probe turned away again, left {e4}: the "
-                               f"streak stands (and the same day is not counted twice) ({r})")
-            r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://zz-new-home.example", "by": "owner"})
-            e5 = entry("zz-old-wall")
-            if r.get("error") or (e5.get("failed_runs"), e5.get("failing_since")) != (1, ago(0)):
-                errors += fail(f"a NEW website whose first probe was turned away reads {e5}: one failure, "
-                               f"today; the nine were the old address's ({r})")
+            for site in ("https://www.zz-old-wall.example/", "https://zz-new-home.example"):
+                r = _admin.act_save_website({"id": "zz-old-wall", "url": site, "by": "owner"})
+                e4 = entry("zz-old-wall")
+                saved = next((x for x in json.loads((tmp / "companies.json").read_text())
+                              if x["id"] == "zz-old-wall"), {}).get("website")
+                if r.get("error") or probed or e4 != log["zz-old-wall"] or saved != site \
+                        or _admin.DESK_SKIPPED not in (r.get("message") or "") or not r.get("probe_skipped"):
+                    errors += fail(f"saving {site} on a company in Blocked boards probed {probed}, saved "
+                                   f"{saved!r} or changed its entry to {e4} ({r}): the website is saved, the "
+                                   f"probe is skipped and said so, and the site that turned the crawler "
+                                   f"away is not asked again from the owner's machine")
+            # a company NOT blocked is probed, by the streak rules: turned away once is one
+            # failure today - and from then on it is blocked, so the next save asks nothing
+            r = _admin.act_save_website({"id": "zz-fresh", "url": "https://zz-fresh.example", "by": "owner"})
+            e5 = entry("zz-fresh")
+            if r.get("error") or probed != ["https://zz-fresh.example"] \
+                    or (e5.get("failed_runs"), e5.get("failing_since")) != (1, ago(0)):
+                errors += fail(f"a company not blocked whose first probe was turned away reads {e5} after "
+                               f"asking {probed}: one ask, one failure, today ({r})")
+            probed.clear()
+            r = _admin.act_save_website({"id": "zz-fresh", "url": "https://zz-fresh.example", "by": "owner"})
+            if probed or entry("zz-fresh") != e5 or not r.get("probe_skipped"):
+                errors += fail(f"a company whose probe was just turned away was asked again from the desk: "
+                               f"{probed} ({r})")
     finally:
         _admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url = keep
     return errors
 
+
+
+def check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler() -> int:
+    """The desk runs on the owner's Mac, and sends no crawler request to a site
+    that refused the crawler (2026-12-25, the owner: "comply with cloudflare").
+
+    Cloudflare's verified-bot review asked that a refused target is never
+    retried from another machine or network. Every desk action that probes -
+    the board probe after a website is saved, Check a board, Check a website,
+    an identity ruling's name read, a submission's inspection, the Ask box's
+    probe, accepting a found board - asks admin.desk_refusal first. Driven on a
+    sandbox with every fetch stubbed (nothing leaves this machine): a company
+    whose board the last GitHub run recorded as refusing (a 403 in its hiring
+    note and board.json's `unreadable`), an address on the host that refused, a
+    Workday, Rippling or Gusto board (Workday while workday_snapshot.PAUSED holds
+    the Mac's read paused), a company in Blocked boards and a host this process
+    holds refused (ats.refused_host) are asked nothing; an edit the person made
+    is still saved and the answer says the probe was skipped; a clean company
+    is probed as before. And every function in admin.py that calls a fetcher
+    asks desk_refusal before it."""
+    import ast as _ast
+    import add_company
+    import admin as _admin
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, **more):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "", "ats": {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}, **more}
+    # (zz-walled's board is on a shared host and refused the last run; zz-html's careers page
+    # on its own host refused too - which also puts zz-html in Blocked boards)
+    walled_board = "https://careers.zz-walled.com/jobs"
+    cos = [co("zz-walled", ats={"type": "lever", "ref": "zzwalled"},
+              hiring={"status": "Unknown", "roles": [], "note": "HTTP 403 for https://jobs.lever.co/zzwal",
+                      "checked": today}),
+           co("zz-html", ats={"type": "html", "ref": walled_board},
+              hiring={"status": "Unknown", "roles": [], "note": f"HTTP 403 for {walled_board}", "checked": today}),
+           co("zz-net", hiring={"status": "Unknown", "roles": [], "checked": today,
+                                "note": "network error: robots.txt on www.zz-net.com did not answer"}),
+           co("zz-ok"), co("zz-blocked")]
+    board = {"organizations": [{"id": "zz-walled", "board_url": "https://jobs.lever.co/zzwalled",
+                                "unreadable": "HTTP 403 for https://jobs.lever.co/zzwalled"},
+                               {"id": "zz-html", "board_url": walled_board,
+                                "unreadable": f"HTTP 403 for {walled_board}"}]}
+    log = {"zz-blocked": {"on": today, "found": False, "retry_soon": True, "failed_runs": 2,
+                          "failing_since": today, "note": "blocked at the door (HTTP 403)"}}
+    asked: list = []
+    found: dict = {"block": None}
+    keep = (add_company.fetch, add_company.find_ats, add_company.verify, ats.fetch_html_titles, ats.fetch,
+            ats.refused_host, _admin.outward_url, _admin._mac_workday_paused)
+    page = "<html><head><title>Zz</title><meta name='description' content='Water software'></head></html>"
+    try:
+        add_company.fetch = lambda url, hops=None: (asked.append(("fetch", url)), (page, ""))[1]
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)),
+                                                        (found["block"], None, ["no careers page or ATS marker found"]))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [])[1]
+        ats.fetch = lambda block: (asked.append(("fetch_board", block.get("type"))), [])[1]
+        _admin.outward_url = lambda raw: (raw, None)
+        with _sandbox_admin({"companies.json": cos, "board.json": board, "discovery_log.json": log,
+                             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text()),
+                             "manual.json": {"checks": {}, "postings": []},
+                             "admin_dismissed.json": {}, "news.json": {}}) as tmp:
+            def saved(cid):
+                return next(x for x in json.loads((tmp / "companies.json").read_text()) if x["id"] == cid)
+
+            def nothing_asked(what, r, want_saved=None):
+                bad = 0
+                if asked or not r.get("refused") and not r.get("probe_skipped"):
+                    bad += fail(f"{what}: the desk asked {asked} ({r}); a site that refused the crawler is "
+                                f"asked nothing from the owner's machine, and the answer says so")
+                said = (r.get("error") or "") + (r.get("message") or "")
+                if _admin.DESK_SKIPPED not in said:
+                    bad += fail(f"{what}: the answer does not say plainly the probe was skipped because the "
+                                f"site refused the crawler: {said!r}")
+                asked.clear()
+                return bad
+            # 1. the last run recorded the company's board as refusing: saved, not probed
+            r = _admin.act_save_website({"id": "zz-walled", "url": "https://zz-walled-new.com", "by": "owner"})
+            errors += nothing_asked("a company whose board refused the last run, on a website saved", r)
+            if saved("zz-walled")["website"] != "https://zz-walled-new.com":
+                errors += fail("the website was not saved when its board probe was skipped")
+            # 2. an address on the host that refused the last run, for another company
+            for act, body in ((_admin.act_save_website, {"id": "zz-ok", "url": "https://careers.zz-walled.com/",
+                                                         "by": "owner"}),
+                              (_admin.act_verify_board, {"id": "zz-ok", "url": "https://careers.zz-walled.com/x"}),
+                              (_admin.act_verify_website, {"id": "zz-ok", "url": "http://careers.zz-walled.com"}),
+                              (_admin.act_inspect_submission, {"url": "https://www.careers.zz-walled.com"})):
+                errors += nothing_asked(f"{act.__name__} of an address on a host that refused the last run",
+                                        act(body))
+            # 3. Workday, Rippling and Gusto boards, by address and as a board a site names
+            for url in ("https://acme.wd5.myworkdayjobs.com/en-US/careers", "https://ats.rippling.com/acme/jobs",
+                        "https://jobs.gusto.com/boards/acme-1234"):
+                errors += nothing_asked(f"act_verify_board of {url}",
+                                        _admin.act_verify_board({"id": "zz-ok", "url": url}))
+            for kind in ("workday", "rippling", "gusto"):
+                found["block"] = {"type": kind, "ref": "acme"}
+                r = _admin.act_save_website({"id": "zz-ok", "url": "https://zz-ok.com", "by": "owner"})
+                if ("verify", kind) in asked or not r.get("probe_skipped") or saved("zz-ok")["ats"]["type"] != "unknown":
+                    errors += fail(f"a {kind} board a site names was read to verify it from the desk ({asked}, {r})")
+                asked.clear()
+                r = _admin.act_verify_board({"id": "zz-ok", "url": "https://zz-ok.com/careers"})
+                if ("verify", kind) in asked or ("fetch_board", kind) in asked or not r.get("refused"):
+                    errors += fail(f"Check a board read a {kind} board the page names ({asked}, {r})")
+                asked.clear()
+                if not _admin.desk_refusal("zz-ok", block={"type": kind, "ref": "acme"}):
+                    errors += fail(f"desk_refusal lets a {kind} board through (accepting a found board would read it)")
+            found["block"] = None
+            _admin._mac_workday_paused = lambda: False
+            if "workday" in _admin.desk_platforms_refused() or "gusto" not in _admin.desk_platforms_refused():
+                errors += fail("the desk's Workday hold is not keyed on workday_snapshot.PAUSED")
+            _admin._mac_workday_paused = keep[7]
+            # 4. a company in Blocked boards, for every probing action
+            for act, body in ((_admin.act_verify_website, {"id": "zz-blocked", "url": "https://zz-blocked.com"}),
+                              (_admin.act_verify_board, {"id": "zz-blocked", "url": "https://zz-blocked.com/jobs"}),
+                              (_admin.act_identity_ruling, {"id": "zz-blocked", "verdict": "same", "by": "owner"})):
+                errors += nothing_asked(f"{act.__name__} of a company in Blocked boards", act(body))
+            # 5. a host this process holds refused
+            ats.refused_host = lambda u: "HTTP 403" if ats.refusal_key(u) == "zz-ok.com" else None
+            errors += nothing_asked("a host the desk's process holds refused",
+                                    _admin.act_verify_website({"id": "zz-ok", "url": "https://www.zz-ok.com"}))
+            got = _admin._ask_probe("https://zz-ok.com/careers")
+            if asked or _admin.DESK_SKIPPED not in (got.get("error") or ""):
+                errors += fail(f"the Ask box's probe asked {asked} of a host held refused: {got}")
+            asked.clear()
+            ats.refused_host = keep[5]
+            # 6. a clean company, and a note that is a network failure, not a refusal: probed as before
+            for cid in ("zz-ok", "zz-net"):
+                r = _admin.act_save_website({"id": cid, "url": f"https://{cid}.com", "by": "owner"})
+                if ("find_ats", f"https://{cid}.com") not in asked or r.get("probe_skipped"):
+                    errors += fail(f"{cid}, which refused nothing, was not probed when its website was saved "
+                                   f"({asked}, {r})")
+                asked.clear()
+    finally:
+        (add_company.fetch, add_company.find_ats, add_company.verify, ats.fetch_html_titles, ats.fetch,
+         ats.refused_host, _admin.outward_url, _admin._mac_workday_paused) = keep
+    # EVERY FUNCTION THAT CALLS A FETCHER ASKS desk_refusal BEFORE IT
+    fetchers = {("add_company", "fetch"), ("add_company", "find_ats"), ("add_company", "verify"),
+                ("add_company", "read_board"), ("ats", "fetch"), ("ats", "fetch_html_titles"),
+                ("ats_mod", "fetch"), ("ats_mod", "fetch_html_titles"), ("verify_boards", "board_says"),
+                ("ats", "follow"), ("ats", "_page"), ("ats", "_get"), ("ats", "probe")}
+    tree = _ast.parse((ROOT / "scripts" / "admin.py").read_text())
+    for fn in (n for n in _ast.walk(tree) if isinstance(n, _ast.FunctionDef)):
+        calls = sorted((c.lineno, c.func.value.id, c.func.attr) for c in _ast.walk(fn)
+                       if isinstance(c, _ast.Call) and isinstance(c.func, _ast.Attribute)
+                       and isinstance(c.func.value, _ast.Name) and (c.func.value.id, c.func.attr) in fetchers)
+        if not calls:
+            continue
+        gate = [c.lineno for c in _ast.walk(fn) if isinstance(c, _ast.Call) and isinstance(c.func, _ast.Name)
+                and c.func.id == "desk_refusal"]
+        if not gate or min(gate) > calls[0][0]:
+            errors += fail(f"admin.{fn.name} calls {calls[0][1]}.{calls[0][2]} (line {calls[0][0]}) without asking "
+                           f"desk_refusal first: the desk would probe a site that refused the crawler")
+    return errors
 
 
 def check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge() -> int:
@@ -38496,6 +38668,63 @@ console.log(JSON.stringify({
     if 'const GONE=r=>r&&(r.error==="unknown_token"||r.error==="bad_token");' not in al \
             or "while(!r.ok&&!GONE(r))" not in al or "Your settings did not load" not in al:
         errors += fail("the alerts page reads our failure as the reader's bad link")
+    return errors
+
+
+def check_a_refusal_is_never_read_as_the_page() -> int:
+    """add_company.fetch never reads a 401, 403 or 429 as the site's page
+    (2026-12-25, the owner: "comply with cloudflare").
+
+    It read a 403 whose body was over 4KB and did not look like a block page
+    as the real page "for identification purposes" (zencity.io answers 403
+    with its 75KB homepage) - content taken off a refusal. Driven with
+    ats.follow stubbed (nothing leaves this machine): a 401, a 403 and a 429
+    with a full company homepage behind them, and a challenge answered 200
+    (cf-mitigated), give no page and say the site refused; find_ats stops at
+    the first refusal and asks no other path of that host; a 503 serving the
+    real page is read as before."""
+    import add_company
+    errors = 0
+    home = ("<html><head><title>Zencity</title><meta name=\"description\" content=\"Community "
+            "engagement for local government\"></head><body>" + "<p>Cities and counties.</p>" * 400
+            + "</body></html>")
+
+    class R:
+        def __init__(self, url, status, headers=None):
+            self.url, self.status_code, self.text = url, status, home
+            self.content = home.encode()
+            self.headers = dict(headers or {"content-type": "text/html"})
+            self.encoding, self.apparent_encoding = "utf-8", "utf-8"
+    answer: dict = {}
+    asked: list = []
+
+    def follow(url, _one, **kw):
+        asked.append(url)
+        return R(url, *answer["now"])
+    keep = (ats.follow, ats._fix_encoding)
+    try:
+        ats.follow = follow
+        ats._fix_encoding = lambda r: None
+        for what, ans in (("a 401", (401,)), ("a 403", (403,)), ("a 429", (429,)),
+                          ("a challenge answered 200", (200, {"cf-mitigated": "challenge"}))):
+            answer["now"] = ans
+            html, note = add_company.fetch("https://zencity-fixture.com/")
+            if html or not add_company.refused_note(note):
+                errors += fail(f"add_company.fetch read {what} with a whole homepage behind it as the page "
+                               f"({len(html)} chars, note {note!r}): a refusal is never content")
+            asked.clear()
+            got, _careers, notes = add_company.find_ats("https://zencity-fixture.com", paths=["/careers", "/jobs"])
+            if got or asked != ["https://zencity-fixture.com"] \
+                    or not any(n.startswith("could not fetch") for n in notes):
+                errors += fail(f"after {what} at the homepage find_ats asked {asked} and noted {notes}: the "
+                               f"first refusal ends the probe of that site, and it is filed as a fetch that "
+                               f"failed, never as no board")
+        answer["now"] = (503,)
+        html, note = add_company.fetch("https://zencity-fixture.com/")
+        if not html or "served anyway" not in note:
+            errors += fail(f"a 503 serving the real page is no longer read ({note!r}): only a refusal is never read")
+    finally:
+        ats.follow, ats._fix_encoding = keep
     return errors
 
 
@@ -71238,7 +71467,7 @@ def check_jd_backfill_targets_real_pages() -> int:
              if re.search(r"(^|\.)myworkday(jobs|site)\.com$", (up.urlsplit(r["url"]).hostname or "").lower())]
     if on_wd:
         bad += fail(f"the nightly's description read would ask Workday for {len(on_wd)} page(s) from GitHub "
-                    f"(first: {on_wd[0][:90]}): only the owner's machine asks Workday, whatever board type "
+                    f"(first: {on_wd[0][:90]}): no Workday address is asked under the switch, whatever board type "
                     f"the posting's company is filed as")
     return bad
 
@@ -72039,8 +72268,11 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         linkedin.com, not a failure inside RETRY_DAYS, an ad read from its own
         page asked again after REREAD_DAYS and one the crawl files never;
       - one host is asked at most HOST_CAP times, and one that refuses is not
-        asked again that night (REFUSALS_SHUT 401/403s running, or one 429),
-        its rows held unstamped and counted against the type's floor;
+        asked again that night (one 401, 403, 429 or challenge since
+        2026-12-25, "comply with cloudflare"), its rows held unstamped and
+        counted against the type's floor, the refusal noted for the run's
+        later steps (ats.note_refused), and a host the run already holds
+        refused (ats.refused_host) is not asked at all;
       - the one-time fill asks nothing dry, files only a row that is the
         posting (address and title), never a teaser, and leaves board.json.
     """
@@ -72206,10 +72438,12 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         got = collections.Counter(r["ats"] for r in work)
         twice = [r for r in work if r["url"] == "https://jazz.applytojob.com/job/0"]
         on_wd = [r["url"] for r in work if re.search(r"(^|\.)myworkday(jobs|site)\.com$", rd._host(r["url"]))]
-        if on_wd or skipped.get("workday (only the owner's machine asks Workday)") != 3:
+        if on_wd or skipped.get(rd.WORKDAY_SKIP) != 3 or "owner's machine" in rd.WORKDAY_SKIP \
+                or "Mac" in rd.WORKDAY_SKIP:
             errors += fail(f"under the snapshot switch the description worklist would ask {on_wd} (skipped: "
-                           f"{dict(skipped)}): no address on Workday's hosts is asked from the nightly, "
-                           f"whatever board type its company is filed as - only the owner's machine asks Workday")
+                           f"{dict(skipped)}): no address on Workday's hosts is asked under the switch, whatever "
+                           f"board type its company is filed as - and the skip's words never say the owner's "
+                           f"machine asks Workday (it does not since 2026-12-25)")
         if got != {"bamboohr": 12, "html": 12, "jazzhr": 3} or len(twice) != 1 or len(twice[0]["ids"]) != 2 \
                 or not any("workday" in k for k in skipped) or not any("linkedin" in k for k in skipped) \
                 or skipped.get("no reader for paylocity") != 1 \
@@ -72374,17 +72608,21 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
 
         def slow_down(_r):
             raise ats.RateLimited("429", 30)
-        # (a refusal, a read, a refusal: never two running, so the host stays open)
-        on_off = lambda r: refuse(r) if int(r["url"].rsplit("/", 1)[-1]) % 2 == 0 else ad  # noqa: E731
+        # (a read, then a challenge: the challenge shuts the host at once, whatever its status -
+        # 2026-12-25, "comply with cloudflare")
+        def read_then_challenge(r):
+            if r["url"].endswith("/0"):
+                return ad
+            raise ats.Challenged(r["url"], 200, "cf-mitigated: challenge")
         code, said = run({"successfactors": counted(refuse), "bamboohr": counted(slow_down),
-                          "breezy": counted(on_off), "jazzhr": counted(lambda r: ad)})
+                          "breezy": counted(read_then_challenge), "jazzhr": counted(lambda r: ad)})
         cache = json.loads((tmp / "jd_cache.json").read_text())
         stamped = collections.Counter(rd._host(u) for u in cache)
-        if dict(hits) != {"ref.example": rd.REFUSALS_SHUT, "lim.bamboohr.com": 1, "mix.breezy.hr": 6,
-                          "fine.applytojob.com": 3} or rd.REFUSALS_SHUT not in (2, 3):
-            errors += fail(f"a host that answers 403 or 429 was asked {dict(hits)} in one run: it is asked "
-                           f"{rd.REFUSALS_SHUT} times at most when it answers 403 every time, once when it "
-                           f"answers 429, and stays open while a read comes between two refusals")
+        if dict(hits) != {"ref.example": 1, "lim.bamboohr.com": 1, "mix.breezy.hr": 2,
+                          "fine.applytojob.com": 3} or rd.REFUSALS_SHUT != 1:
+            errors += fail(f"a host that answers 403, 429 or a challenge was asked {dict(hits)} in one run: one "
+                           f"refusal is an answer for the rest of its rows (REFUSALS_SHUT {rd.REFUSALS_SHUT}); "
+                           f"a target that refused us is left alone")
         if code != 2 or not all(t in said.split("FAILING:")[-1] for t in ("successfactors", "bamboohr")) \
                 or not re.search(rf"successfactors\s+0 of {rd.REFUSALS_SHUT}\s+read\s+\({rd.REFUSALS_SHUT} 403/429\); "
                                  rf"{30 - rd.REFUSALS_SHUT} held: host refused", said) \
@@ -72396,8 +72634,47 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             errors += fail(f"rows held because their host refused were stamped as attempts ({dict(stamped)}): "
                            f"they were not asked, and are asked another night")
         later = collections.Counter(r["company_id"] for r in rd.worklist(rboard, rcos, None, today))
-        if later != {"ref": 30 - rd.REFUSALS_SHUT, "lim": 14}:
+        if later != {"ref": 30 - rd.REFUSALS_SHUT, "lim": 14, "mix": 4}:
             errors += fail(f"the rows a refusing host left are not what the next run asks: {dict(later)}")
+        # A HOST THE RUN ALREADY HOLDS REFUSED is asked nothing (ats.refused_host: another step, or
+        # an earlier read of this one), and a refusal seen here is noted for the steps after it
+        # (ats.note_refused) - a 429 only where ats calls it a refusal
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+        hits.clear()
+        noted: list = []
+        # (and robots.txt itself refusing us - a 403 for robots.txt - is the host refusing: its
+        # other rows are left alone too)
+        (tmp / "board.json").write_text(json.dumps(dict(rboard, postings=rposts + [
+            posting("rob", i, "rob.example") for i in range(3)])))
+        (tmp / "companies.json").write_text(json.dumps(rcos + [{"id": "rob", "ats": {"type": "icims", "ref": "rob"}}]))
+
+        def robots_refused(_r):
+            raise ats.RobotsRefused("robots.txt on rob.example answered HTTP 403: the site refused our crawler",
+                                    "refused")
+        keep_note = (ats.refused_host, ats.note_refused, ats.NOTE_REFUSALS_SEEN)
+        try:
+            ats.refused_host = lambda u: "HTTP 403" if ats.refusal_key(u) == "fine.applytojob.com" else None
+            ats.note_refused = lambda h, why: noted.append((h, why))
+            ats.NOTE_REFUSALS_SEEN = True
+            code, said = run({"successfactors": counted(refuse), "bamboohr": counted(slow_down),
+                              "breezy": counted(read_then_challenge), "jazzhr": counted(lambda r: ad),
+                              "icims": counted(robots_refused)})
+        finally:
+            ats.refused_host, ats.note_refused, ats.NOTE_REFUSALS_SEEN = keep_note
+        if hits.get("fine.applytojob.com") or "fine.applytojob.com refused earlier this run" not in said:
+            errors += fail(f"a host the run already holds refused was asked {hits.get('fine.applytojob.com')} "
+                           f"time(s) by the description read, or not said: {said[-300:]!r}")
+        if hits.get("rob.example") != 1:
+            errors += fail(f"a host whose robots.txt refused us was asked {hits.get('rob.example')} times by the "
+                           f"description read: the first refusal is an answer for its other rows")
+        if sorted(h for h, _w in noted) != ["mix.breezy.hr", "ref.example", "rob.example"]:
+            errors += fail(f"the description read noted {noted} for the run: a 403 and a challenge are noted "
+                           f"(ats.note_refused) so the steps after it leave the host alone, a single 429 is not")
+        src = _code_only(ROOT / "scripts" / "read_descriptions.py")
+        if "RIPPLING_API" in src or "ats.RIPPLING_BOARD" not in src:
+            errors += fail("read_descriptions names Rippling's requests by ats.RIPPLING_API, which is deprecated; "
+                           "ats.RIPPLING_BOARD is the address it asks")
         if rd.report({"x": collections.Counter(refused=2, held=10)})[1] != ["x"] \
                 or rd.report({"x": collections.Counter(read=5, refused=2, held=3)})[1] \
                 or rd.report({"html": collections.Counter(refused=2, held=40)})[1]:
@@ -75865,10 +76142,14 @@ def check_workday_is_read_from_the_owners_mac() -> int:
     if calls.count("fetch") != 3 or calls[-1] != "checkout":
         errors += fail(f"fetch retry made calls {calls}")
 
-    # the watchdog reads every board's own date, before the crawl loses them
+    # the watchdog reads every board's own date, before the crawl loses them - the day
+    # the Mac's read runs again (switched back on here; while it is paused the fault is
+    # quiet: check_the_watchdog_is_quiet_while_the_mac_workday_read_is_paused)
     def snap_at(stamp, gen=None, n=4):
         return {"generated": gen or stamp,
                 "boards": {str(i): {"read_at": stamp, "rows": []} for i in range(n)}}
+    keep_paused = watchdog.mac_workday_read_paused
+    watchdog.mac_workday_read_paused = lambda: False
     if watchdog.workday_snapshot_faults(snap_at(fresh), now=now):
         errors += fail("the watchdog faulted a 7-hour-old snapshot")
     late = watchdog.workday_snapshot_faults(snap_at("2026-11-16T14:00:00+00:00"), now=now)
@@ -75884,6 +76165,7 @@ def check_workday_is_read_from_the_owners_mac() -> int:
         errors += fail(f"one board stuck for days raised {soft}, not a note")
     if not watchdog.workday_snapshot_faults({}, now=now):
         errors += fail("a missing snapshot raised no fault")
+    watchdog.mac_workday_read_paused = keep_paused
     # AND THE CRAWL NO LONGER SWITCHES IT ON (owner, 2026-12-25: "comply with
     # cloudflare, pause the mac workday read until we are authorized"): no
     # step takes Workday from a file the Mac wrote
@@ -75891,6 +76173,27 @@ def check_workday_is_read_from_the_owners_mac() -> int:
     if re.search(r"^\s*GOVTECH_DOCK_WORKDAY_SNAPSHOT\s*:", wf, re.M):
         errors += fail("refresh.yml still sets GOVTECH_DOCK_WORKDAY_SNAPSHOT: the crawl takes Workday "
                        "from the Mac's read, a refused target read from another machine")
+    return errors
+
+
+def check_no_reader_says_workday_is_read_on_the_mac() -> int:
+    """The readers' own words stop saying the owner's Mac reads Workday (2026-12-25,
+    the owner: "comply with cloudflare, pause the mac workday read until we are
+    authorized"). scope_review, review_roles and read_descriptions each said, in a
+    docstring or the words a run prints, that Workday is read on the owner's Mac or
+    that only his machine asks it - which stopped being true that day, and a reader
+    who believes it goes looking for the Mac's read. Scanned whole, comments,
+    docstrings and printed words alike."""
+    errors = 0
+    said = re.compile(r"read on the owner's (?:Mac|machine)|owner's (?:Mac|machine) (?:asks|reads) Workday|"
+                      r"only the owner's (?:Mac|machine)|Workday is read on the", re.I)
+    for f in ("scope_review.py", "review_roles.py", "read_descriptions.py"):
+        text = (ROOT / "scripts" / f).read_text()
+        hit = said.search(text)
+        if hit:
+            line = text[:hit.start()].count("\n") + 1
+            errors += fail(f"scripts/{f}:{line} still says {hit.group(0)!r}: nothing reads Workday from the "
+                           f"owner's Mac since 2026-12-25")
     return errors
 
 
@@ -75978,6 +76281,51 @@ def check_workday_is_asked_live_never_from_a_snapshot() -> int:
     return errors
 
 
+def check_the_watchdog_is_quiet_while_the_mac_workday_read_is_paused() -> int:
+    """The Workday snapshot's age is nobody's fault while the Mac's read is paused
+    (2026-12-25, the owner: "comply with cloudflare, pause the mac workday read
+    until we are authorized").
+
+    The crawl asks Workday live and reads no snapshot, so watchdog's
+    workday_snapshot_faults opened an issue every day saying "Run
+    scripts/workday_snapshot.py --push on the Mac" - the retry from another
+    machine Cloudflare's review asked us never to make. Keyed on the script's
+    own switch (workday_snapshot.PAUSED), read from its source because the
+    watchdog is stdlib only: as committed the switch is on, and a missing or
+    days-old snapshot raises nothing; a copy of the script with PAUSED emptied
+    is read as not paused, and the fault comes back."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    import workday_snapshot as ws
+    errors = 0
+    now = dt.datetime(2026, 12, 25, 14, 0, tzinfo=dt.timezone.utc)
+    stale = {"boards": {str(i): {"read_at": "2026-12-01T07:00:00+00:00", "rows": []} for i in range(4)}}
+    if not ws.PAUSED or not watchdog.mac_workday_read_paused():
+        errors += fail("the watchdog does not read the Mac's Workday read as paused, as workday_snapshot.PAUSED "
+                       "holds it")
+    for snap in ({}, stale):
+        got = watchdog.workday_snapshot_faults(snap, now=now)
+        if got:
+            errors += fail(f"while the Mac's Workday read is paused the watchdog raised {got[:1]}: it would tell "
+                           f"the owner to read Workday from his Mac, the retry Cloudflare asked us not to make")
+    keep_root = watchdog.ROOT
+    with tempfile.TemporaryDirectory() as td:
+        (pathlib.Path(td) / "scripts").mkdir()
+        src = (ROOT / "scripts" / "workday_snapshot.py").read_text()
+        (pathlib.Path(td) / "scripts" / "workday_snapshot.py").write_text(
+            re.sub(r"^PAUSED = \(.*?\)\n", 'PAUSED = ""\n', src, count=1, flags=re.M | re.S))
+        try:
+            watchdog.ROOT = pathlib.Path(td)
+            resumed = watchdog.mac_workday_read_paused()
+            got = watchdog.workday_snapshot_faults(stale, now=now)
+        finally:
+            watchdog.ROOT = keep_root
+    if resumed or not got:
+        errors += fail(f"with workday_snapshot.PAUSED emptied the watchdog still reads the Mac's read as paused "
+                       f"({resumed}) or raises nothing for a days-old snapshot ({got})")
+    return errors
+
+
 def check_the_workday_log_names_what_workday_answered() -> int:
     """When the Mac's Workday read is refused, its log says what each board answered,
     and the watchdog's issue no longer says to wake a Mac that is awake.
@@ -76035,8 +76383,13 @@ def check_the_workday_log_names_what_workday_answered() -> int:
 
     # the watchdog's fault: both causes and the log, never one remedy
     now = dt.datetime(2026, 11, 17, 14, 0, tzinfo=dt.timezone.utc)
-    late = watchdog.workday_snapshot_faults(
-        {"generated": stale, "boards": {str(i): {"read_at": stale, "rows": []} for i in range(4)}}, now=now)
+    keep_paused = watchdog.mac_workday_read_paused
+    watchdog.mac_workday_read_paused = lambda: False          # (the day the Mac's read runs again)
+    try:
+        late = watchdog.workday_snapshot_faults(
+            {"generated": stale, "boards": {str(i): {"read_at": stale, "rows": []} for i in range(4)}}, now=now)
+    finally:
+        watchdog.mac_workday_read_paused = keep_paused
     text = " ".join(late[0][:2]) if late else ""
     if not late or not late[0][2]:
         errors += fail(f"a snapshot two days old raised no hard fault: {late}")
@@ -97895,6 +98248,51 @@ def check_a_throttled_lookup_is_not_a_city_that_does_not_exist() -> int:
     return errors
 
 
+def check_the_redirect_sweep_asks_nothing_unless_told_which_set() -> int:
+    """redirect_sweep.py asks nothing unless --boardless says which set (2026-12-25,
+    "comply with cloudflare").
+
+    With the Blocked queue taken out of it, the hand-run sweep's default became
+    every boardless company that was not blocked - several times the set the same
+    command used to ask, and nothing said so. Driven through redirect_sweep.main
+    on a temp data folder with the homepage read stubbed (nothing leaves this
+    machine): bare, it asks nothing and says what --boardless would ask; with
+    --boardless it asks the boardless companies with a website, never one in the
+    Blocked queue."""
+    import contextlib
+    import io
+    import redirect_sweep as rs
+    errors = 0
+    asked: list = []
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    keep = (rs.DATA, rs.landing, rs.admin.q_boards, rs.admin.q_blocked)
+    try:
+        (tmp / "companies.json").write_text(json.dumps([{"id": "a", "website": "https://a-fixture.com"},
+                                                        {"id": "b", "website": "https://b-fixture.com"}]))
+        (tmp / "board.json").write_text(json.dumps({"organizations": []}))
+        rs.DATA = tmp
+        rs.admin.q_boards = lambda c, b: [{"id": "a", "name": "A", "website": "https://a-fixture.com"},
+                                          {"id": "b", "name": "B", "website": "https://b-fixture.com"},
+                                          {"id": "c", "name": "C", "website": ""}]
+        rs.admin.q_blocked = lambda c, b: [{"id": "b"}]
+        rs.landing = lambda u, one=None: (asked.append(u), (None, None))[1]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = rs.main([])
+        if code != 0 or asked or "asked nothing" not in out.getvalue() or "--boardless" not in out.getvalue():
+            errors += fail(f"redirect_sweep run bare asked {asked} (exit {code}, said {out.getvalue()[-200:]!r}): "
+                           f"it asks nothing until --boardless names the set, and says so")
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = rs.main(["--boardless"])
+        if code != 0 or asked != ["https://a-fixture.com"]:
+            errors += fail(f"redirect_sweep --boardless asked {asked}: every boardless company with a website, "
+                           f"never one in the Blocked queue")
+    finally:
+        rs.DATA, rs.landing, rs.admin.q_boards, rs.admin.q_blocked = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_the_small_readers_ask_robots_first() -> int:
     """redirect_sweep, logos, geocode_cities and link_check ask robots.txt
     before every request, under the crawler's one name, and leave a refusal
@@ -103874,6 +104272,68 @@ def check_every_published_link_is_rechecked() -> int:
     if "links" not in publish.DATA_WORKFLOWS:
         errors += fail("the desk publisher does not pause for the links job")
     return errors
+
+def check_a_refused_link_is_a_refusal_never_no_answer() -> int:
+    """The weekly link check files every refusal as one (2026-12-25, the owner:
+    "comply with cloudflare").
+
+    link_check.fetch knew one refusal by name - robots.txt asking us not to -
+    and read the rest by their words: robots.txt ITSELF answering 403 was
+    filed as robots.txt asking, a challenge answered 200 as a 200 with no page,
+    a host the run already held refused as "network error", which is "no
+    answer" and the pile of dead sites. Each now says what it is: robots.txt
+    asks us not to (ROBOTS_REFUSED), refused (REFUSED), or the refusing status
+    itself; each is `refused` in state(), never `gone`; none is asked again
+    over plain http or at its other spelling; and the refused pile's register
+    row never proposes running the check from another network."""
+    import link_check as L
+    errors = 0
+    refused = getattr(L, "REFUSED", None)
+    if refused is None or refused not in L.REFUSALS:
+        errors += fail("link_check has no word for a refusal with no status (REFUSED), or does not count it one")
+    url = "https://refusing-fixture.com/"
+    cases = (
+        ("robots.txt asks us not to", ats.RobotsRefused("robots.txt asks crawlers not to read refusing-fixture.com"),
+         (None, L.ROBOTS_REFUSED)),
+        ("robots.txt itself answered 403",
+         ats.RobotsRefused("robots.txt on refusing-fixture.com answered HTTP 403: the site refused our crawler",
+                           "refused"), (None, refused)),
+        ("a challenge answered 200", ats.Challenged(url, 200, "cf-mitigated: challenge"), (None, refused)),
+        ("a host refused earlier this run", ats.RefusedEarlier(url, "refusing-fixture.com", "HTTP 403"),
+         (None, refused)),
+        ("a 403", ats.AtsError(f"HTTP 403 for {url}"), (403, "")),
+        ("a 429", ats.RateLimited(url, 30), (429, "")),
+    )
+    keep = ats._page
+    try:
+        for what, exc, (status, why) in cases:
+            def page(u, _exc=exc, **_kw):
+                raise _exc
+            ats._page = page
+            got = L.fetch(url)
+            if (got[0], got[3]) != (status, why):
+                errors += fail(f"link_check.fetch filed {what} as {got}: it is ({status}, {why!r})")
+            asked: list = []
+
+            def get(u, _got=got):
+                asked.append(u)
+                return _got
+            res = L.check([{"id": "zz-refusing", "website": url}], get=get, workers=1)
+            row = (res.get("zz-refusing") or [{}])[0]
+            if L.state(row) != "refused" or asked != [url]:
+                errors += fail(f"a link that answered {what} files as {L.state(row)!r} after asking {asked}: a "
+                               f"refusal is never a dead site, and no other door is tried for it")
+        if L.state({"kind": "unread", "status": None, "why": L.why_unanswered("ConnectionRefusedError")}) != "gone":
+            errors += fail("a connection that was never opened is filed as the site refusing the check")
+    finally:
+        ats._page = keep
+    row = L._register_row("refused", [{"id": "zz-refusing", "why": "HTTP 403", "since": "2026-12-01",
+                                       "url": url, "checks": 3}], "2026-12-25")
+    text = " ".join(str(v) for v in row.values())
+    if re.search(r"another network|other network|another machine|from the Mac", text, re.I):
+        errors += fail(f"the refused pile's register row proposes asking a refusing site another way: {text!r}")
+    return errors
+
 
 def check_the_link_check_remembers_and_files_its_piles() -> int:
     """A website that stops answering is counted week over week and reaches a person.
@@ -114703,6 +115163,119 @@ def check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one() -> int:
           or not re.search(r"^\s*continue-on-error:\s*true", body, re.M)):
         errors += fail("the nightly's logo step must run fetch_logos.py without --retry "
                        "and must never fail the run")
+    return errors
+
+
+def check_a_logo_read_stops_at_the_first_refusal() -> int:
+    """A site that refused the logo read is left alone (2026-12-25, the owner:
+    "comply with cloudflare").
+
+    fetch_logos tried the www/apex sibling after ANY failure, a 403 included
+    ("frequently a 200 on the other"), and then plain http - another address
+    form of a target that had refused us. Driven through fetch_logos.fetch_one
+    with ats.follow stubbed (nothing leaves this machine): robots.txt refusing,
+    a 403, a 429, a challenge, a bot wall's page by its title, a 404 and a host
+    the run already holds refused (ats.refused_host) are each asked once, at the
+    address on file, and never at the sibling or over http; a transport failure
+    (a connection that never opened) earns the sibling; and an icon that answers
+    403 leaves every later icon on that host unasked."""
+    import requests
+    import ats
+    import fetch_logos as fl
+    errors = 0
+    png = b"\x89PNG\r\n\x1a\n" + b"logo" * 60
+    filler = "<p>" + "They sell to cities and counties. " * 60 + "</p>"
+    # (the apple-touch icon is asked first: it is the 403 below, and the declared icon after it
+    # is the one that must then go unasked)
+    page = ('<html><head><title>Acme</title><link rel="icon" href="/b.png">'
+            '<link rel="apple-touch-icon" href="/a.png"></head><body>' + filler + "</body></html>")
+    asked: list = []
+
+    class R:
+        def __init__(self, url, status, body, headers=None):
+            self.url, self.status_code, self.ok = url, status, status == 200
+            self.content = body if isinstance(body, bytes) else body.encode()
+            self.text = body if isinstance(body, str) else ""
+            self.headers = dict(headers or {"content-type": "text/html" if isinstance(body, str) else "image/png"})
+
+    answers: dict = {}
+
+    def follow(url, _one, **kw):
+        asked.append(url)
+        got = answers.get(url.rstrip("/"))
+        if isinstance(got, BaseException):
+            raise got
+        if got is None:
+            return R(url, 404, "")
+        return R(url, *got) if isinstance(got, tuple) else R(url, 200, got)
+
+    site = "https://www.acme-logo.com"
+    sibling, plain = "https://acme-logo.com", "http://www.acme-logo.com"
+    cases = (
+        ("robots.txt refuses", ats.RobotsRefused("robots.txt asks crawlers not to read www.acme-logo.com")),
+        ("a 403", (403, "<html><title>403</title>" + filler + "</html>")),
+        ("a 429", (429, "slow down")),
+        ("a challenge", ats.Challenged(site + "/", 403, "cf-mitigated: challenge")),
+        ("a bot wall's page", (200, "<html><head><title>Just a moment...</title></head><body>" + filler + "</body></html>")),
+        ("a 404", (404, "gone")),
+    )
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    real = (ats.follow, ats.refused_host, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.time.sleep)
+    try:
+        ats.follow = follow
+        fl.time.sleep = lambda s: None
+        fl.OUT = tmp / "logos"
+        fl.REVIEW, fl.PENDING = fl.OUT / "review", fl.OUT / "pending"
+        fl.RULINGS = tmp / "logo_rulings.json"
+        for what, answer in cases:
+            answers.clear()
+            asked.clear()
+            answers[site] = answer
+            answers[sibling] = page                     # the twin would answer: it must not be asked
+            answers[plain] = page
+            got = fl.fetch_one(("acme", site, "Acme", False))
+            if got.get("ok") or asked != [site + "/"] and asked != [site]:
+                errors += fail(f"after {what} the logo read asked {asked} and got {got.get('note')!r}: a site "
+                               f"that answered, or refused, is asked once at the address on file and never "
+                               f"at its other spelling or over plain http")
+        # a host the run already holds refused is asked nothing at all
+        answers.clear()
+        asked.clear()
+        answers[site], answers[sibling] = page, page
+        ats.refused_host = lambda u: "HTTP 403" if ats.refusal_key(u) == "acme-logo.com" else None
+        got = fl.fetch_one(("acme", site, "Acme", False))
+        if asked or got.get("ok") or "refused earlier" not in (got.get("note") or ""):
+            errors += fail(f"a host the run holds refused was asked {asked} by the logo read ({got.get('note')!r})")
+        ats.refused_host = real[1]
+        # a connection that never opened earns the sibling, and the logo comes from there
+        answers.clear()
+        asked.clear()
+        answers[site] = requests.ConnectionError("no route to host")
+        answers[sibling] = page
+        answers[sibling + "/a.png"] = png
+        got = fl.fetch_one(("acme", site, "Acme", False))
+        if not got.get("ok") or asked[:2] != [site, sibling]:
+            errors += fail(f"a site that never answered (a transport failure) was not asked at its other "
+                           f"spelling: asked {asked}, got {got.get('note')!r}")
+        # an icon that answers 403 leaves the host alone: the next icon on it is not asked
+        answers.clear()
+        asked.clear()
+        answers[site] = page
+        answers[site + "/a.png"] = (403, "no")
+        answers[site + "/b.png"] = png
+        got = fl.fetch_one(("acme", site, "Acme", False))
+        if not any(u.endswith("/a.png") for u in asked) or any(u.endswith("/b.png") for u in asked) \
+                or got.get("ok"):
+            errors += fail(f"after an icon answered 403 the logo read asked the next icon on the same host: "
+                           f"{asked}")
+        # and the source keeps the rule where it lives
+        src = _code_only(ROOT / "scripts" / "fetch_logos.py")
+        if "ats._answer_refuses(" not in src or "refused_host(" not in src:
+            errors += fail("fetch_logos no longer holds each answer to the refusal rule (ats._answer_refuses) "
+                           "or no longer asks the run's refused hosts (ats.refused_host)")
+    finally:
+        (ats.follow, ats.refused_host, fl.OUT, fl.REVIEW, fl.PENDING, fl.RULINGS, fl.time.sleep) = real
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -129246,18 +129819,45 @@ def _refused_floor_problems(tmp: pathlib.Path) -> list:
     rep = ct.report(companies, cat, floors)
     if rep["held_by_why"].get("refused_floor") != 4:
         out.append(f"the report counts {rep['held_by_why']} held after a refusal, not 4")
-    # AN HONEST RE-READ RELEASES WHAT IT FINDS, and only that; the row is never added twice
+    # A READ NOBODY SAID IS THE CRAWLER'S OWN RELEASES NOTHING (2026-12-25, "comply with
+    # cloudflare"): add_new's default, merge_into's and stage_write's, and the browser's
+    # read (render_floor.add_to) - a browser is not another door to a list whose site
+    # refused the crawler, and what it finds proves nothing for the hold
     half = tmp / "exhibitors_Half_2099.json"
-    got = sw.add_new(json.loads(half.read_text()), {"exhibitors": [{"name": "Hallco Systems"}]}, half, "re-read")
+    import render_floor
+    keep_sw = sw.DATA
+    try:
+        sw.DATA = tmp
+        for how, call in (
+                ("add_new's default", lambda: sw.add_new(json.loads(half.read_text()),
+                                                         {"exhibitors": [{"name": "Hallco Systems"}]}, half, "re-read")),
+                ("merge_into's default", lambda: sw.merge_into({"found": True, "exhibitors": [{"name": "Hallco Systems"}]},
+                                                               half, "re-read")),
+                ("a browser read", lambda: render_floor.add_to({"found": True, "source_url": "https://half.example/f",
+                                                                "exhibitors": [{"name": "Hallco Systems"}]}, half))):
+            got = call()
+            if got is not None and ct.held_names(got) != {"Hallco Systems"}:
+                out.append(f"{how} released a name held after a refusal: {got and got.get(ct.HOLD_KEY)}")
+    finally:
+        sw.DATA = keep_sw
+    src = _code_only(ROOT / "scripts" / "sweep_exhibitors.py")
+    if src.count("honest=True") != 1 or "stage_write(st, tag, honest=True)" not in src:
+        out.append("sweep_exhibitors says a read is the crawler's own (honest=True) somewhere other than its own "
+                   "sweep's staging, or not there")
+    # AN HONEST RE-READ RELEASES WHAT IT FINDS, and only that; the row is never added twice
+    got = sw.add_new(json.loads(half.read_text()), {"exhibitors": [{"name": "Hallco Systems"}]}, half, "re-read",
+                     honest=True)
     if not got or ct.HOLD_KEY in got or len(got.get("exhibitors") or []) != 2:
         out.append(f"an honest re-read of the hall did not release it once: {got and got.get(ct.HOLD_KEY)}")
     shut = tmp / "exhibitors_Shut_2099.json"
     # a name an honest read adds to a list held whole is not held with it
-    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Newco Platform"}]}, shut, "re-read")
+    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Newco Platform"}]}, shut, "re-read",
+                     honest=True)
     if not got or (got.get(ct.HOLD_KEY) or {}).get("names") != ["Shutco Analytics", "Traced Co"] \
             or "Newco Platform" in ct.held_names(got):
         out.append(f"a name an honest read added to a list held whole is held: {got and got.get(ct.HOLD_KEY)}")
-    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Shutco Analytics"}]}, shut, "re-read")
+    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Shutco Analytics"}]}, shut, "re-read",
+                     honest=True)
     if not got or (got.get(ct.HOLD_KEY) or {}).get("names") != ["Traced Co"]:
         out.append(f"an honest re-read of one name on a whole held list released {got and got.get(ct.HOLD_KEY)}")
     else:
@@ -140148,7 +140748,13 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
     set - never a signature header's value - and exits 0 only for a 2xx with
     no cf-mitigated. A Cloudflare challenge (429, cf-mitigated: challenge) is
     1, sent once. A path robots.txt refuses is not sent at all. Afterwards
-    a crawler request is unsigned again: --try never turns the switch on."""
+    a crawler request is unsigned again: --try never turns the switch on.
+
+    And only on GitHub Actions (2026-12-25, the owner: "comply with
+    cloudflare"): with GITHUB_ACTIONS anything but 'true' - the owner's Mac,
+    any other machine - it asks nothing at all, robots.txt included, and exits
+    2; so it does for a host the run holds refused (ats.refused_host). The
+    rest of this check runs with GITHUB_ACTIONS 'true', as Actions sets it."""
     import contextlib
     import http.server
     import io
@@ -140195,7 +140801,30 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             code = bot_auth.main(["--try", base + path])
         return code, out.getvalue()
+    keep_gha = os.environ.get("GITHUB_ACTIONS")
     try:
+        # NOT FROM ANOTHER MACHINE: off GitHub Actions nothing is asked, robots.txt included
+        os.environ.pop("GITHUB_ACTIONS", None)
+        for gha in (None, "false", "1"):
+            if gha is not None:
+                os.environ["GITHUB_ACTIONS"] = gha
+            before = len(seen)
+            code, said = run("/jobs")
+            if code != 2 or seen[before:] or "GitHub Actions" not in said:
+                errors += fail(f"--try with GITHUB_ACTIONS {gha!r} exited {code} and sent "
+                               f"{[p for p, _ in seen[before:]]}: off GitHub Actions it asks nothing, and says so")
+        os.environ["GITHUB_ACTIONS"] = "true"
+        # NOR A HOST THE RUN HOLDS REFUSED
+        keep_refused = ats.refused_host
+        ats.refused_host = lambda u: "HTTP 403" if "127.0.0.1" in str(u) else None
+        try:
+            before = len(seen)
+            code, said = run("/jobs")
+        finally:
+            ats.refused_host = keep_refused
+        if code != 2 or seen[before:] or "refused" not in said:
+            errors += fail(f"--try of a host the run holds refused exited {code} and sent "
+                           f"{[p for p, _ in seen[before:]]}: it is asked nothing")
         with _wba_switch(""):
             for path, want_code, want_said in (("/jobs", 0, "HTTP 200; cf-mitigated: not set; sent signed: yes"),
                                                ("/challenge", 1, "HTTP 429; cf-mitigated: challenge; sent signed: yes"),
@@ -140286,7 +140915,7 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
         with tempfile.TemporaryDirectory() as home:
             env = {n: v for n, v in os.environ.items()
                    if n not in ("ANTHROPIC_API_KEY", "WEB_BOT_AUTH_KEY", "PYTHONPATH")}
-            env.update(HOME=home, WEB_BOT_AUTH_KEY=_wba_pem(k), PYTHONDONTWRITEBYTECODE="1")
+            env.update(HOME=home, WEB_BOT_AUTH_KEY=_wba_pem(k), PYTHONDONTWRITEBYTECODE="1", GITHUB_ACTIONS="true")
             before = len(seen)
             r = subprocess.run([sys.executable, str(ROOT / "scripts" / "bot_auth.py"), "--try", base + "/jobs"],
                                capture_output=True, text=True, timeout=120, env=env, cwd=str(ROOT))
@@ -140303,6 +140932,10 @@ def check_bot_auth_try_sends_one_signed_get_whatever_the_switch() -> int:
             if r.stdout.count("sig1=") or "PRIVATE" in r.stdout + r.stderr:
                 errors += fail("`bot_auth.py --try` printed a signature or the key")
     finally:
+        if keep_gha is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = keep_gha
         bot_auth.use_key(keep)
         robots._rules = keep_rules
         robots._CACHE.pop(base, None)
@@ -141637,6 +142270,7 @@ def main() -> int:
     errors += check_the_conference_page_is_the_conference_panel()
     errors += check_a_throttled_lookup_is_not_a_city_that_does_not_exist()
     errors += check_the_small_readers_ask_robots_first()
+    errors += check_the_redirect_sweep_asks_nothing_unless_told_which_set()
     errors += check_a_refused_target_is_not_asked_from_the_mac()
     errors += check_a_title_is_not_a_city()
     errors += check_two_rows_cannot_promote_the_same_exhibitor_url()
@@ -141701,7 +142335,9 @@ def main() -> int:
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()
     errors += check_workday_is_asked_live_never_from_a_snapshot()
+    errors += check_no_reader_says_workday_is_read_on_the_mac()
     errors += check_the_workday_log_names_what_workday_answered()
+    errors += check_the_watchdog_is_quiet_while_the_mac_workday_read_is_paused()
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
     errors += check_rating_scale()
@@ -141713,6 +142349,7 @@ def main() -> int:
     errors += check_a_shift_deals_rules_and_undoes_what_it_says()
     errors += check_a_gate_stamp_belongs_to_one_checkout()
     errors += check_the_nightly_parks_a_guessed_logo_and_lands_a_declared_one()
+    errors += check_a_logo_read_stops_at_the_first_refusal()
     errors += check_the_desk_rules_on_a_parked_logo()
     errors += check_the_shift_screen_keeps_the_belts_rules()
     errors += check_a_shift_counts_each_ruling_once()
@@ -142063,6 +142700,7 @@ def main() -> int:
     errors += check_the_claim_moves_to_hq_on_one_switch()
     errors += check_every_published_link_is_rechecked()
     errors += check_the_link_check_remembers_and_files_its_piles()
+    errors += check_a_refused_link_is_a_refusal_never_no_answer()
     errors += check_an_owner_cleared_spam_flag_holds_only_for_the_page_he_saw()
     errors += check_a_pruned_row_cannot_leak_into_the_archive()
     errors += check_a_pruned_row_lands_in_its_months_file()
@@ -142136,6 +142774,7 @@ def main() -> int:
     errors += check_every_link_on_a_page_leads_where_it_says()
     errors += check_every_css_variable_is_defined()
     errors += check_the_crawler_honours_robots_txt()
+    errors += check_a_refusal_is_never_read_as_the_page()
     errors += check_every_request_asks_robots_txt_first()
     errors += check_web_bot_auth_keyid_is_the_jwk_thumbprint()
     errors += check_web_bot_auth_signs_a_request_as_cloudflare_reads_it()
@@ -142362,6 +143001,7 @@ def main() -> int:
     errors += check_a_shortlist_is_reachable_by_the_company_it_is_about()
     errors += check_discovery_probes_the_oldest_first()
     errors += check_discovery_counts_failures_in_a_row()
+    errors += check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
     errors += check_the_gate_shows_the_exceptions_and_rules_on_nothing()

@@ -1030,9 +1030,9 @@ def call(budget: Budget, system: str, user: str, kind: str, max_tokens: int):
 # ------------------------------------------------------------------ the network
 
 def _workday(url: str) -> bool:
-    """A Workday address: never asked here. Workday refuses GitHub's runners, and its
-    read from the owner's Mac (owner, 2026-11-17) is paused since 2026-12-25 until
-    Cloudflare authorizes the crawler (owner: "comply with cloudflare")."""
+    """A Workday address: never asked here. Workday refuses GitHub's runners, and nothing
+    reads it from any other machine or network (the owner, 2026-12-25: "comply with
+    cloudflare, pause the mac workday read until we are authorized")."""
     return sr.workday_url(url)
 
 
