@@ -286,7 +286,15 @@ def key_of(row: dict, url: str) -> str:
     return k if isinstance(k, str) and k else (url or "")
 
 
-def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
+def at(url) -> str:
+    """An address as two addresses are compared: no scheme, no "www.", no
+    slash at the end. A company's careers page is www.x.test/careers on file
+    and x.test/careers/ on its postings (3 companies on 2026-12-24). A query
+    or a fragment stays: it may be what makes the address one posting's own."""
+    return re.sub(r"\A(?:https?://)?(?:www\.)?", "", str(url or "").strip(), flags=re.I).rstrip("/")
+
+
+def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str, boards: dict | None = None) -> dict:
     """What tonight's crawl leaves in the store. Writes nothing; marks `postings`.
 
     `fresh` is one row per posting the crawl drew from a board tonight:
@@ -300,6 +308,10 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
         carries its address or one of its ids (a board that did not answer
         tonight, whose rows were carried);
       - everything else is dropped: the job is off the board (rule 4).
+
+    `boards` is {company_id: the addresses that are its BOARD or its careers
+    page, as at() writes them} (build_board.own_board_addresses). What stands there
+    is whatever is open tonight, so an ad filed there is one posting's for good.
 
     Returns {"bodies": {company_id: file text}, "docs", "counts"}.
     """
@@ -336,11 +348,19 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
     # the ids whose OWN row carried it and no other; and an entry already on
     # file reaches a posting it was not read for only where the address
     # carries one title (the same job re-keyed by an edit, or in another place).
+    #
+    # AND ONE TITLE ON A BOARD'S OWN ADDRESS IS NOT "THE SAME JOB RE-KEYED"
+    # (blind review, 2026-12-24). A Rippling board or a careers page that lists
+    # one job today lists another next week at the same address: the Chief of
+    # Staff's ad and pay stood under the Payroll Clerk, and the reader, seeing
+    # an ad on file, asked nothing for 30 days. Such an address is always
+    # keyed per posting (`boards`), however many titles it carries tonight.
     ids_at: dict[tuple, set] = collections.defaultdict(set)
     for r in live:
         ids_at[(r["company_id"], r["key"])].add(r["id"])
     many = {ck for ck in set(ids_at) | set(by_url)
-            if len({title.get((ck[0], i)) for i in ids_at.get(ck, set()) | by_url.get(ck, set())}) > 1}
+            if len({title.get((ck[0], i)) for i in ids_at.get(ck, set()) | by_url.get(ck, set())}) > 1
+            or at(ck[1]) in (boards or {}).get(ck[0], ())}
     texts: dict[tuple, set] = collections.defaultdict(set)
     said: dict[int, str] = {}                                 # row -> its text, where it is one
     for n, r in enumerate(live):
@@ -391,8 +411,8 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             elif has_text(was):
                 # no text tonight (a board whose ad is on the posting's own
                 # page): the reading on file stands, for tonight's postings at
-                # this key (at an address of several titles the key is one
-                # posting's, so it reaches no other)
+                # this key (at an address of several titles, or the board's
+                # own, the key is one posting's, so it reaches no other)
                 ids = sorted((slot["ids"] | slot["bare"]) - claimed)
                 if ids:
                     e = dict(was, ids=ids)

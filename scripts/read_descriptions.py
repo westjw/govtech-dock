@@ -67,9 +67,11 @@ still unread after a fill and a night's batch (1,390 of 3,092):
 
   A CAREERS PAGE THAT PRINTS EVERY AD ON ITSELF (page_ad.sections): asked once
   a night, each title's ad cut at the page's own boundary. A posting at an
-  address it shares with another title is filed and stamped under that address
-  and its own id (`key`, exactly jd_store.plan's), never the address alone.
-  No id and no link on the board changes for any of this.
+  address it shares with another title, or that is the board or the careers page
+  itself, is filed and stamped under that address and its own id (`key`, exactly
+  jd_store.plan's), never the address alone: the one job on a board today is
+  another next week, and it was shown the first one's ad and pay (blind review,
+  2026-12-24). No id and no link on the board changes for any of this.
 
 NOT READ HERE, and each is said in the run's own output: IBM (its page answers
 our crawler 202 and empty), Paylocity and TriNet Hire (the owner's call, open;
@@ -500,8 +502,11 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     per posting, where an address carries more than one title.
 
     `key` is what a row is filed and stamped under: its address, or
-    `address#posting id` where two titles share it (jd_store.plan's own rule,
-    so the build finds the ad where it looks).
+    `address#posting id` where the address is no one posting's (`shares`): two
+    titles carry it, or it is the company's board or careers page - THAT ONE
+    EVEN WITH ONE JOB ON IT, because next week's one job stands at the same
+    address (jd_store.plan's own rule, so the build finds the ad where it
+    looks and never under the job that came after).
 
     WHAT IS ASKED: a posting on a board type with a reader here, at an address
     of its own, whose ad is not on file (data/jd/) - or is on file from the
@@ -528,7 +533,8 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
     skipped = skipped if skipped is not None else collections.Counter()
     cache = load(CACHE, {})
     by_id = {c.get("id"): c for c in companies}
-    boards = {o.get("id"): o.get("board_url") for o in board.get("organizations") or [] if isinstance(o, dict)}
+    import build_board                                      # noqa: E402 - half a second, once a run
+    boards = build_board.own_board_addresses(companies, board.get("organizations"))
     titles: dict[tuple, set] = collections.defaultdict(set)
     open_at: dict[str, set] = collections.defaultdict(set)    # company -> every title it has open
     for p in board.get("postings", []):
@@ -557,11 +563,13 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             continue
         if cid not in docs:
             docs[cid] = jd_store.load(JD, cid)
-        many = len(titles[(cid, url)]) > 1
-        if many and not p.get("id"):
+        shares = len(titles[(cid, url)]) > 1 or jd_store.at(url) in boards.get(cid, ())
+        if shares and not p.get("id"):
             continue                      # (nothing to file it under)
-        key = f"{url}#{p['id']}" if many else url
+        key = f"{url}#{p['id']}" if shares else url
         have = docs[cid].get(key)
+        if shares and not jd_store.has_text(have) and p["id"] in ((docs[cid].get(url) or {}).get("ids") or ()):
+            have = docs[cid][url]         # read while it stood there alone: its own, and re-read when old
         if jd_store.has_text(have) and (have.get("source") != "detail"
                                         or _days_since(have.get("read_on"), today) < jd_store.REREAD_DAYS):
             continue
@@ -577,8 +585,6 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             skipped["waiting for the owner (Paylocity, TriNet Hire)"] += 1
             continue
         ref = a.get("ref")
-        shares = many or url.rstrip("/") in {str(boards.get(cid) or "").rstrip("/"),
-                                             str(ref if isinstance(ref, str) else "").rstrip("/")}
         if shares and atype not in SHARED_TYPES:
             skipped["no page of its own (shares its address)"] += 1
             continue
@@ -772,6 +778,8 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
         print("(dry run: nothing asked, nothing written; --write asks one request a company)")
         return 0
     today = dt.date.today().isoformat()
+    import build_board                                      # noqa: E402 - heavy; the fill only
+    boards = build_board.own_board_addresses(companies, board.get("organizations"))
     filed: collections.Counter = collections.Counter()
     asked: collections.Counter = collections.Counter()
     failed: collections.Counter = collections.Counter()
@@ -798,6 +806,7 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
             for p in board.get("postings", []):
                 if p.get("company_id") == cid:
                     titles_at[p.get("url")].add(p.get("title"))
+            own_boards = boards.get(cid, set())
             texts_at: dict[str, set] = collections.defaultdict(set)
             found = {}
             for r in rows:
@@ -811,8 +820,9 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
                 if not text:
                     continue
                 # (two ads at one address are never one entry, and one ad is
-                # never two titles': jd_store.plan's rules)
-                if len(texts_at[url]) < 2 and len(titles_at[url]) < 2:
+                # never two titles', and an ad at the board's own address is
+                # one posting's: jd_store.plan's rules)
+                if len(texts_at[url]) < 2 and len(titles_at[url]) < 2 and jd_store.at(url) not in own_boards:
                     lots = [(url, ids)]
                 else:
                     lots = [(f"{url}#{i}", [i]) for i in sorted(ids)]
@@ -946,7 +956,9 @@ def main() -> int:
             # was read, which is what makes "no salary stated" true for an empty
             # excerpt. THE AD ITSELF goes to data/jd/ through the one writer
             # (jd_store.put: addresses and numbers out, shape kept).
-            entry = {"tried": today}
+            # (`ids`: whose reading it is, for the night another job stands at
+            # the same address: build_board.jd_backfilled)
+            entry = {"tried": today, "ids": sorted(r.get("ids") or [])}
             if jd:
                 entry["pay_text"] = salary.faithful_excerpt(jd)
                 entry["read_on"] = today

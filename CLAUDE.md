@@ -9926,8 +9926,11 @@ fires.
   error, a closed job): `check_a_company_page_gives_only_this_postings_ad`.
   A careers page that prints every ad is asked once and cut at the page's own
   boundary (`check_a_careers_page_is_cut_where_each_ad_ends`); an address two
-  titles share is asked only by those two readers (`SHARED_TYPES`), and its
-  ads, stamps and pay are all keyed `address#posting id`
+  titles share, and the board's or careers page's own address EVEN WITH ONE
+  JOB ON IT (the next job there would be shown the first one's ad and pay), is
+  asked only by those two readers (`SHARED_TYPES`), and its ads, stamps and pay
+  are all keyed `address#posting id`; `build_board.own_board_addresses` is the
+  one answer to "is this the company's board"
   (`check_a_shared_address_is_read_posting_by_posting`). After changing
   page_ad, READ its output on real pages: 109 ads were checked by eye before
   it shipped (79 own pages, 30 on careers pages; opening, headings, end),

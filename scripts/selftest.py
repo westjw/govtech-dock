@@ -70423,33 +70423,38 @@ def check_jd_backfill_targets_real_pages() -> int:
     titles: dict[tuple, set] = {}
     for p in board.get("postings", []):
         titles.setdefault((p.get("company_id"), p.get("url")), set()).add(p.get("title"))
+    # (www.x.test/careers on file and x.test/careers/ on the posting are one page)
+    bare = lambda u: re.sub(r"^(https?://)?(www\.)?", "", str(u or "")).rstrip("/")  # noqa: E731
     boards = {}
     for o in board.get("organizations", []):
-        boards.setdefault(o.get("id"), set()).add(str(o.get("board_url") or "").rstrip("/"))
+        boards.setdefault(o.get("id"), set()).add(bare(o.get("board_url")))
     for c in companies:
         ref = (c.get("ats") or {}).get("ref")
         if isinstance(ref, str):
-            boards.setdefault(c.get("id"), set()).add(ref.rstrip("/"))
+            boards.setdefault(c.get("id"), set()).add(bare(ref))
+        if (c.get("ats") or {}).get("type") == "rippling":
+            boards.setdefault(c.get("id"), set()).add(f"ats.rippling.com/{ref}/jobs")
     rows = rd.worklist(board, companies, None)
     shared = [r for r in rows if len(titles.get((r["company_id"], r["url"]), ())) > 1]
-    is_board = [r for r in rows if r["url"].rstrip("/") in boards.get(r["company_id"], ())]
+    is_board = [r for r in rows if bare(r["url"]) in boards.get(r["company_id"], ())]
     blind = [r for r in shared + is_board if r["ats"] not in ("html", "rippling")]
     if blind:
         bad += fail(f"read_descriptions would ask {len(blind)} row(s) at an address two titles carry, or the "
                     f"company's board itself (first: {blind[0]['url'][:90]}), with a reader that cannot tell the "
                     f"postings there apart: that stamps every posting on it read-and-empty, a pay silence nobody "
                     f"checked")
-    loose = [r for r in shared if len(r["ids"]) != 1 or r["key"] != f"{r['url']}#{r['ids'][0]}"]
+    # (a job ALONE at its board's address included: the next job there is another)
+    loose = [r for r in shared + is_board if len(r["ids"]) != 1 or r["key"] != f"{r['url']}#{r['ids'][0]}"]
     if loose:
-        bad += fail(f"read_descriptions would file {len(loose)} posting(s) at a shared address under "
-                    f"{loose[0].get('key')!r} for {loose[0]['ids'][:3]}: one job's ad would stand under "
+        bad += fail(f"read_descriptions would file {len(loose)} posting(s) at a shared address or the company's "
+                    f"board under {loose[0].get('key')!r} for {loose[0]['ids'][:3]}: one job's ad would stand under "
                     f"another's title. The key is the address and the posting's own id")
     unsaid = [r for r in rows if bool(r.get("shares")) != (r in shared or r in is_board)]
     if unsaid:
         bad += fail(f"{len(unsaid)} row(s) of the description worklist do not say whether their address is the "
                     f"posting's own (first: {unsaid[0]['url'][:90]}): the reader would take a careers page for "
                     f"one posting's page")
-    plain = [r for r in rows if r not in shared and r["key"] != r["url"]]
+    plain = [r for r in rows if r not in shared and r not in is_board and r["key"] != r["url"]]
     if plain or len({(r["company_id"], r["key"]) for r in rows}) != len(rows):
         bad += fail("read_descriptions' worklist asks one posting twice in a run, or files one at an address of "
                     "its own under another key")
@@ -70814,6 +70819,156 @@ def check_each_vendor_ad_is_held_to_its_posting() -> int:
     return errors
 
 
+def _the_next_job_at_an_address(tmp: pathlib.Path) -> int:
+    """One job alone on a board, then another alone, then both: night after
+    night through the reader, the store and the pay lookup, as the nightly runs
+    them (ats._page, rd's paths and bb._JD_CACHE are the caller's to put back).
+
+    Blind review, 2026-12-24: a job alone at its board's address was filed and
+    stamped under the bare address. The Chief of Staff's ad and pay stood under
+    the Payroll Clerk who came after, for up to 30 days, because the reader saw
+    an ad on file; and a second job beside the first was published with the
+    first one's pay. 19 rows of that day's board stood ready for it.
+    """
+    import build_board as bb
+    import read_descriptions as rd
+    import jd_store
+    errors = 0
+    today = dt.date.today().isoformat()
+    one, two = "Chief of Staff", "Payroll Clerk"
+    said = {one: "Quail", two: "Otter"}
+    pay = {one: "$90,000", two: "$41,000"}
+    ad = lambda t: _page_ad_body(said[t]).replace("$90,000", pay[t])  # noqa: E731
+    rip, api = "https://ats.rippling.com/holly/jobs", ats.RIPPLING_API.format(slug="holly")
+    uid = {one: "00000001-1111-4222-8333-444455556666", two: "00000002-1111-4222-8333-444455556666"}
+    # (the careers page is on file with www. and without the slash its postings carry)
+    kinds = {"a Rippling board": (rip, {"type": "rippling", "ref": "holly"}),
+             "a careers page": ("https://holly.test/careers/", {"type": "html", "ref": "https://www.holly.test/careers"})}
+    for what, (url, board_ref) in kinds.items():
+        co = {"id": "holly", "ats": board_ref}
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+
+        def night(open_, read=True):
+            """What each open posting shows after one night: (ad, pay text)."""
+            rows = [{"id": f"holly::{t}", "title": t, "company": "holly", "company_id": "holly", "url": url,
+                     "source": "ats", "jd_seen": False} for t in open_]
+            orgs = [{"id": "holly", "board_url": bb.board_url(co)}]
+            (tmp / "board.json").write_text(json.dumps({"postings": rows, "organizations": orgs}))
+            (tmp / "companies.json").write_text(json.dumps([co]))
+            web = {api: [{"uuid": uid[t], "name": t} for t in open_],
+                   **{f"{api}/{uid[t]}": {"uuid": uid[t], "name": t, "description": {"role": ad(t)}} for t in open_}}
+            page = "<html><head><title>Careers</title></head><body><h1>Careers</h1>" + "".join(
+                f'<div class="accordion-item"><h3>{t}</h3><div>{ad(t)}</div></div>' for t in open_) \
+                + '<div class="accordion-item"><h3>Come and see us</h3><div>Any day.</div></div></body></html>'
+            ats._page = lambda u, **_k: types.SimpleNamespace(
+                text=page, json=lambda: web[u], headers={}) if u in (url, *web) else refuse(u)
+            if read:
+                sys.argv = ["read_descriptions.py", "--limit", "50"]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    rd.main()
+            fresh = [{"company_id": "holly", "key": url, "id": q["id"], "text": "", "source": "list"} for q in rows]
+            plan = jd_store.plan(tmp / "jd", rows, fresh, today, bb.own_board_addresses([co], orgs))
+            jd_store.write(plan["bodies"], tmp / "jd")
+            bb._JD_CACHE = load_json(tmp / "jd_cache.json")
+            none = bb.shared_addresses(co, rows)
+            got = {}
+            for q in rows:
+                texts = [e["text"] for e in (plan["docs"].get("holly") or {}).values() if q["id"] in e["ids"]]
+                got[q["title"]] = (" ".join(texts), bb.jd_backfilled({"title": q["title"]}, url, q["id"], url in none)
+                                   .get("jd") or "")
+            return got
+
+        def refuse(u):
+            raise ats.AtsError(f"HTTP 404 for {u}")
+
+        def holds(when, got, want):
+            n = 0
+            for t, (text, paid) in got.items():
+                other = two if t == one else one
+                if said[other] in text or pay[other] in paid:
+                    n += fail(f"{what}, {when}: {t!r} is shown {other!r}'s "
+                              f"{'ad' if said[other] in text else 'pay'}")
+                if (said[t] in text, pay[t] in paid) != (t in want,) * 2:
+                    n += fail(f"{what}, {when}: {t!r} has {'its' if said[t] in text else 'no'} ad and "
+                              f"{'its' if pay[t] in paid else 'no'} pay, where {sorted(want)} have been read")
+            return n
+        errors += holds("one job alone", night([one]), {one})
+        errors += holds("the next job alone, before it is read", night([two], read=False), set())
+        errors += holds("the next job, once it is read", night([two]), {two})
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        (tmp / "jd_cache.json").unlink(missing_ok=True)
+        night([one])
+        errors += holds("a second job beside the first, before it is read", night([one, two], read=False), {one})
+        errors += holds("both, once read", night([one, two]), {one, two})
+    # AN ADDRESS THAT WAS ONE POSTING'S until a second title came to it: the ad and
+    # the pay read there stay with the first, and reach no other
+    url = "https://holly.test/jobs/17"
+    co = {"id": "holly", "ats": {"type": "html", "ref": "https://holly.test/careers"}}
+    rows = [{"id": f"holly::{t}", "title": t, "company": "holly", "company_id": "holly", "url": url, "source": "ats"}
+            for t in (one, two)]
+    shutil.rmtree(tmp / "jd", ignore_errors=True)
+    (tmp / "jd_cache.json").unlink(missing_ok=True)
+    (tmp / "board.json").write_text(json.dumps({"postings": rows[:1], "organizations": []}))
+    (tmp / "companies.json").write_text(json.dumps([co]))
+    ats._page = lambda u, **_k: types.SimpleNamespace(text=(
+        f"<html><head><title>{one}</title></head><body><h1>{one}</h1>{ad(one)}</body></html>"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        rd.main()
+    bb._JD_CACHE = load_json(tmp / "jd_cache.json")
+    none = bb.shared_addresses(co, rows)
+    paid = [bb.jd_backfilled({"title": q["title"]}, url, q["id"], url in none).get("jd") for q in rows]
+    paid = [next((k for k, v in pay.items() if v in (t or "")), t) for t in paid]
+    if paid != [one, None] or list(bb._JD_CACHE) != [url] or bb.shared_addresses(co, rows[:1]):
+        errors += fail(f"a reading made while one job stood alone at an address gives {paid} once a second is there: "
+                       f"the first job's own, and nothing for the second")
+    # ...an edited title at an address of its own is the same job, and keeps its reading
+    if bb.jd_backfilled({"title": "Chief of Staff II"}, url, "holly::edited").get("jd") != bb._JD_CACHE[url]["pay_text"]:
+        errors += fail("a posting whose title was edited lost the reading of its own page")
+    # A READING OR AN AD LEFT UNDER A BOARD'S BARE ADDRESS (the careers page itself
+    # handed the ad over while one job stood there; a reading made before the
+    # address was the company's board) goes to nobody it was not read for
+    site = "https://holly.test/careers"
+    at_site = [dict(r, url=site) for r in rows]
+    bb._JD_CACHE = {site: {"tried": today, "read_on": today, "pay_text": pay[one]}}
+    if bb.jd_backfilled({"title": two}, site, "holly::" + two, site in bb.shared_addresses(co, at_site[1:])).get("jd"):
+        errors += fail(f"a reading stamped under a careers page's own address priced the job that stands there now")
+    own = bb.own_board_addresses([co])
+    for how in ("filed by the crawl", "left from before"):
+        store = tmp / "jd"
+        shutil.rmtree(store, ignore_errors=True)
+        if how == "left from before":
+            jd_store.put(store, "holly", site, ats.ad_shape(ats.plain_html(ad(one))), "detail", today, ["holly::" + one])
+        for text, row in ((ats.ad_shape(ats.plain_html(ad(one))) if how == "filed by the crawl" else "", at_site[0]),
+                          ("", at_site[1])):
+            for asked in (True, False):                       # (a board that did not answer sends no row)
+                plan = jd_store.plan(store, [dict(row)], [{"company_id": "holly", "key": site, "id": row["id"],
+                                                           "text": text, "source": "list"}] if asked else [], today, own)
+                ads = list((plan["docs"].get("holly") or {}).values())
+                if [e["ids"] for e in ads] != ([[row["id"]]] if row is at_site[0] else []):
+                    errors += fail(f"an ad at a careers page's own address, {how}: with {row['title']!r} alone there "
+                                   f"tonight the store lists it for {[e['ids'] for e in ads]}")
+                if row is at_site[0]:
+                    jd_store.write(plan["bodies"], store)
+    shutil.rmtree(tmp / "jd", ignore_errors=True)
+    long_ = ats.ad_shape(ats.plain_html(ad(one)))
+    jd_store.put(tmp / "jd", "holly", url, long_, "detail", today, ["holly::" + one])
+    b = {"postings": rows, "organizations": []}
+    rd.CACHE.unlink(missing_ok=True)
+    now = [r["title"] for r in rd.worklist(b, [co], None)]
+    later = sorted(r["title"] for r in rd.worklist(
+        b, [co], None, dt.date.today() + dt.timedelta(days=jd_store.REREAD_DAYS)))
+    if now != [two] or later != sorted((one, two)):
+        errors += fail(f"an ad read before a second title came to its address: the reader asks {now} tonight and "
+                       f"{later} in {jd_store.REREAD_DAYS} days, not the second title now and both then")
+    return errors
+
+
+def load_json(p: pathlib.Path) -> dict:
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def check_a_shared_address_is_read_posting_by_posting() -> int:
     """Two titles at one address: asked once, each filed, stamped and priced
     under the address and its own id, exactly where the build looks for it.
@@ -70864,7 +71019,7 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
         (tmp / "companies.json").write_text(json.dumps(cos))
         skipped: collections.Counter = collections.Counter()
         rows = {r["key"]: r for r in rd.worklist(board, cos, None, today, skipped)}
-        want = {f"{q['url']}#{q['id']}" for q in posts[:5]} | {"https://ats.rippling.com/lone/jobs"}
+        want = {f"{q['url']}#{q['id']}" for q in posts[:6]}
         if set(rows) != want or any(r["ids"] != [r["key"].split("#")[1]] for k, r in rows.items() if "#" in k) \
                 or not all(r["shares"] for r in rows.values()) \
                 or skipped.get("no page of its own (shares its address)") != 2 \
@@ -70896,19 +71051,24 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
                            f"one with no ad as not read, and never the bare address")
         # ...where the build looks for each: the ad kept at its key, the pay its own
         fresh = [{"company_id": q["company_id"], "key": q["url"], "id": q["id"], "text": "", "source": "list"} for q in posts]
-        plan = jd_store.plan(tmp / "jd", [dict(q) for q in posts], fresh, today.isoformat())
+        own = bb.own_board_addresses(cos, board["organizations"])
+        plan = jd_store.plan(tmp / "jd", [dict(q) for q in posts], fresh, today.isoformat(), own)
         if sorted(plan["docs"].get("zeph") or {}) != sorted((k0, k1)) or plan["counts"].get("dropped"):
             errors += fail(f"the build does not find the ads read at a shared address where they were filed "
                            f"({plan['counts']}): it would drop or re-file them the same night")
         bb._JD_CACHE = cache
-        paid = [bb.jd_backfilled({"title": q["title"]}, site, q["id"]).get("jd") or "" for q in posts[:3]]
+        paid = [bb.jd_backfilled({"title": q["title"]}, site, q["id"], True).get("jd") or "" for q in posts[:3]]
         if "90,000" not in paid[0] or "41,000" not in paid[1] or paid[2]:
             errors += fail(f"the pay read at a shared address reached the postings as {[t[-40:] for t in paid]}: each "
                            f"one's own, and nothing for the one not read")
         code = pathlib.Path(bb.__file__).read_text()
-        if "jd_backfilled(j, url, rid)" not in code:
-            errors += fail("build_board folds a cached reading in without the posting's id, so none read at a shared "
-                           "address ever reaches the board")
+        if "jd_backfilled(j, url, rid, url in no_ones)" not in code or "no_ones = shared_addresses(c, jobs)" not in code \
+                or not re.search(r"jd_store\.plan\(DATA / \"jd\", postings, jd_rows, today,\s+"
+                                 r"own_board_addresses\(companies, orgs\)\)", code):
+            errors += fail("build_board folds a cached reading in, or files the ads, without the posting's id or "
+                           "without saying which addresses are a company's own board: what is read there would "
+                           "never reach the board, or reach the next job that stands there")
+        errors += _the_next_job_at_an_address(tmp)
         # the cap counts what a Rippling board costs: its list, then a record a row
         rrows = [{"ats": "rippling", "ref": f"b{i % 40}", "url": f"https://ats.rippling.com/b{i % 40}/jobs"} for i in range(200)]
         took, held = rd.capped(rrows, 10_000)
@@ -71316,8 +71476,10 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
         # one ad is never two titles', so each is filed under its own posting
         fposts += [dict(posting("gh", i, "gh.example"), jd_seen=True, url="https://gh.example/job/pair")
                    for i in (7, 8)]
+        # ...and one ALONE at the company's board: the next job there is another
+        fposts += [dict(posting("gh", 9, "gh.example"), jd_seen=True, url="https://gh.example/job/board")]
         fposts += [dict(posting("own", 1, "own.example"), jd_seen=True), dict(posting("bam", 1, "b.example"), jd_seen=True)]
-        fboard = {"postings": fposts, "organizations": []}
+        fboard = {"postings": fposts, "organizations": [{"id": "gh", "board_url": "https://www.gh.example/job/board/"}]}
         fcos = cos + [{"id": "gh", "ats": {"type": "greenhouse", "ref": "gh"}}]
         (tmp / "board.json").write_text(json.dumps(fboard))
         (tmp / "companies.json").write_text(json.dumps(fcos))
@@ -71331,17 +71493,20 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                     {"title": "Role 2", "url": "https://gh.example/job/2", "jd": ats.plain_html(long_ad),
                      "_jd_is_teaser": True},
                     {"title": "Role 7", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)},
-                    {"title": "Role 8", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)}]
+                    {"title": "Role 8", "url": "https://gh.example/job/pair", "jd": ats.plain_html(long_ad)},
+                    {"title": "Role 9", "url": "https://gh.example/job/board", "jd": ats.plain_html(long_ad)}]
         ats.fetch = fetch
         code, said = run({}, ("--fill",))
         if fetched or (tmp / "jd").exists() or "dry run" not in said:
             errors += fail("the one-time fill asked a board or wrote a file without --write")
         code, said = run({}, ("--fill", "--write"))
         ads = jd_store.load(tmp / "jd", "gh")
-        pair = {k: e.get("ids") for k, e in ads.items() if k.startswith("https://gh.example/job/pair")}
+        pair = {k: e.get("ids") for k, e in ads.items() if k.startswith(("https://gh.example/job/pair",
+                                                                                   "https://gh.example/job/board"))}
         if pair != {"https://gh.example/job/pair#gh::Role 7::7": ["gh::Role 7::7"],
-                    "https://gh.example/job/pair#gh::Role 8::8": ["gh::Role 8::8"]}:
-            errors += fail(f"the one-time fill filed two titles at one address as {pair}: one entry a posting, "
+                    "https://gh.example/job/pair#gh::Role 8::8": ["gh::Role 8::8"],
+                    "https://gh.example/job/board#gh::Role 9::9": ["gh::Role 9::9"]}:
+            errors += fail(f"the one-time fill filed two titles at one address, and one at the board's own, as {pair}: one entry a posting, "
                            f"keyed as the nightly build keys them (or the build re-files both the next night)")
         ads = {k: e for k, e in ads.items() if k not in pair}
         if fetched != ["greenhouse"] or sorted(ads) != ["https://gh.example/job/0"] \
