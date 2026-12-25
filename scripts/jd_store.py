@@ -181,7 +181,7 @@ def _scrub(t: str) -> str:
     t = "\n".join(_SPACES.sub(" ", line).strip() for line in t.split("\n"))
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
     # a company's domain on a line of its own joins the line before it: JSON writes
-    # the line's end as a backslash and an n, and "n@company.com" is an address there
+    # the line's end as a backslash and an n, and that n before the @ reads as an address
     t = re.sub(r"\n+(?=@)", " ", t)
     return ad_contacts.scrub_numbers(ad_contacts.scrub_addresses(t))
 
