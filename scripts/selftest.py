@@ -38517,8 +38517,9 @@ def check_the_crawler_honours_robots_txt() -> int:
     means no rules (a 429 too, on every host but Workday's: there it is slow
     down, kept out like a 5xx and held at the Workday gate; repair R1,
     2026-11-28), a 5xx keeps out, and no answer is a network error, not a
-    refusal. The boards' documented JSON feeds are interfaces for programs and
-    are not asked; every PAGE reader is, at every redirect hop.
+    refusal. Every PAGE reader is asked at every redirect hop - and since
+    2026-12-25 ("comply with cloudflare") so is every JSON feed and POST, which
+    check_every_request_asks_robots_txt_first holds.
     """
     import inspect
     import threading
@@ -39066,8 +39067,8 @@ def check_the_crawler_honours_robots_txt() -> int:
         robots._CACHE.update(saved)
 
     # the page readers go through _page; a raw _get in one reads past robots.txt
-    for name in ("_schema_posting", "fetch_paylocity", "_page_text", "fetch_rippling",
-                 "_rippling_page", "_rippling_detail", "fetch_jazzhr", "fetch_icims", "fetch_html_titles",
+    for name in ("_schema_posting", "fetch_paylocity", "_page_text", "_rippling_read",
+                 "fetch_jazzhr", "fetch_icims", "fetch_html_titles",
                  "fetch_gusto", "_trinet_read", "_cc_hosted", "_cc_api",
                  "eightfold_careers", "eightfold_page_of", "_ef_ad"):
         src = inspect.getsource(getattr(ats, name))
@@ -39222,6 +39223,157 @@ def check_the_crawler_honours_robots_txt() -> int:
     rf = (ROOT / "scripts" / "render_floor.py").read_text()
     if "user_agent=UA" not in rf or f"{robots.TOKEN}/" not in rf:
         errors += fail("the floor-plan browser passes as plain Chrome")
+    return errors
+
+
+def check_every_request_asks_robots_txt_first() -> int:
+    """No request leaves ats.py without robots.txt asked for that exact address and
+    allowing it: a JSON feed's GET, a POST, a single hop, every redirect hop, the 304
+    re-ask (owner, 2026-12-25: "comply with cloudflare"). Cloudflare's verified-bot review
+    found the SmartRecruiters list and records sent every night under a robots.txt that
+    disallows every crawler, because _get and _post_json trusted their callers to ask.
+
+    The real ats.ask_robots and robots.verdict, over fixture robots.txt files; a stand-in
+    requests.get/post that records every send. FAILS if one address a robots.txt closes is
+    sent, if a redirect is followed by the library unasked, or if a refusal is filed as a
+    network error rather than robots.txt's."""
+    import robots
+    errors = 0
+    files = {
+        "api.smartrecruiters.com": (200, "User-agent: *\nDisallow: /\n"),
+        "jobs.gem.com": (200, "User-agent: *\nDisallow: /api/\n"),
+        "acmegov.wd5.myworkdayjobs.com": (200, "User-agent: *\nDisallow: /wday/\n"),
+        "open.robots-fixture": (200, "User-agent: *\nDisallow: /private\n"),
+        "closed.robots-fixture": (200, "User-agent: *\nDisallow: /\n"),
+    }
+    OPEN, CLOSED = "https://open.robots-fixture", "https://closed.robots-fixture"
+    routes: dict = {}
+    sent: list = []
+    every: list = []                    # (never cleared: all that was sent)
+
+    def send(method):
+        def one(url, **kw):
+            sent.append((method, url, kw.get("allow_redirects")))
+            every.append(url)
+            got = routes.get((method, url))
+            if callable(got):
+                got = got()
+            status, body, headers = got or (404, "no", {})
+            return _rip_answer(url, status, body, headers)
+        return one
+
+    def closed_sent():
+        return [u for u in every
+                if robots.decide(robots.rules_for(robots.parse(files.get(u.split("/")[2], (404, ""))[1])), u)
+                is False]
+
+    keep = (ats.requests.get, ats.requests.post, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS,
+            ats._cache_read, ats._cache_body, ats._cache_write, robots._rules)
+    saved = dict(robots._CACHE)
+    try:
+        robots._CACHE.clear()
+        robots._rules = lambda base, fetch=None: _ROBOTS_RULES(
+            base, lambda url: files.get(url.split("/")[2], (404, "")))
+        ats.requests.get, ats.requests.post = send("GET"), send("POST")
+        ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS = (lambda u: None), None, False
+
+        def refused(what, call, host, sends=()):
+            sent.clear()
+            try:
+                call()
+                return fail(f"{what}: read under a robots.txt that closes it")
+            except ats.RobotsRefused as exc:
+                if f"robots.txt asks crawlers not to read {host}" not in str(exc) or sent != list(sends):
+                    return fail(f"{what}: refused as {exc!s:.100}, having sent {sent}")
+            except ats.AtsError as exc:
+                return fail(f"{what}: filed as {type(exc).__name__} {exc!s:.100}, not robots.txt's refusal")
+            return 0
+        # THE CASE CLOUDFLARE NAMED: SmartRecruiters' API, its list and a record
+        sr = "https://api.smartrecruiters.com/v1/companies/Acme/postings"
+        routes[("GET", f"{sr}?limit=100&offset=0")] = (200, {"content": [{"id": "1", "name": "AE"}]}, {})
+        errors += refused("smartrecruiters' list", lambda: ats.fetch_smartrecruiters("Acme"),
+                          "api.smartrecruiters.com")
+        errors += refused("smartrecruiters' board", lambda: ats.fetch({"type": "smartrecruiters", "ref": "Acme"}),
+                          "api.smartrecruiters.com")
+        errors += refused("a smartrecruiters record", lambda: ats._smartrecruiters_jd(f"{sr}/1"),
+                          "api.smartrecruiters.com")
+        # a POST: Gem's board, a Workday search and its count
+        errors += refused("gem's board", lambda: ats.fetch_gem("acme"), "jobs.gem.com")
+        errors += refused("a workday search", lambda: ats.fetch_workday(["acmegov", "wd5", "Careers"]),
+                          "acmegov.wd5.myworkdayjobs.com")
+        errors += refused("a workday count", lambda: ats.workday_total(["acmegov", "wd5", "Careers"]),
+                          "acmegov.wd5.myworkdayjobs.com")
+        # every helper, sent alone
+        for what, call, host in (
+                ("_get", lambda: ats._get(CLOSED + "/feed.json"), "closed.robots-fixture"),
+                ("_get, one hop", lambda: ats._get(CLOSED + "/feed.json", allow_redirects=False),
+                 "closed.robots-fixture"),
+                ("_post_json", lambda: ats._post_json(CLOSED + "/api", {}), "closed.robots-fixture"),
+                ("_one", lambda: ats._one(CLOSED + "/feed.json"), "closed.robots-fixture"),
+                ("_page", lambda: ats._page(CLOSED + "/careers"), "closed.robots-fixture"),
+                ("_get, a closed path", lambda: ats._get(OPEN + "/private/feed.json"), "open.robots-fixture")):
+            errors += refused(what, call, host)
+        # A REDIRECT IS FOLLOWED HERE, EVERY HOP ASKED: an open feed that 302s to a closed
+        # host is refused before that host is sent anything, and the library never follows
+        routes[("GET", OPEN + "/feed.json")] = (302, "", {"Location": CLOSED + "/feed.json"})
+        errors += refused("an open feed's redirect to a closed host (the library following none)",
+                          lambda: ats._get(OPEN + "/feed.json"), "closed.robots-fixture",
+                          [("GET", OPEN + "/feed.json", False)])
+        routes[("GET", OPEN + "/feed.json")] = (302, "", {"Location": OPEN + "/v2/feed.json"})
+        routes[("GET", OPEN + "/v2/feed.json")] = (200, {"jobs": []}, {})
+        sent.clear()
+        try:
+            walked = ats._json(ats._get(OPEN + "/feed.json"))
+        except ats.AtsError as exc:
+            walked = f"failed: {exc}"
+        if walked != {"jobs": []} \
+                or sent != [("GET", OPEN + "/feed.json", False), ("GET", OPEN + "/v2/feed.json", False)]:
+            errors += fail(f"_get did not walk an open redirect hop by hop ({walked}): {sent}")
+        # a POST's redirect is an answer, never followed
+        routes[("POST", OPEN + "/api")] = (301, "", {"Location": CLOSED + "/api"})
+        sent.clear()
+        try:
+            ats._post_json(OPEN + "/api", {})
+            errors += fail("_post_json read a redirect as an answer")
+        except ats.AtsError as exc:
+            if "not followed" not in str(exc) or sent != [("POST", OPEN + "/api", False)]:
+                errors += fail(f"_post_json followed a redirect, or said it otherwise: {exc} {sent}")
+        # THE 304 RE-ASK: the same address, robots.txt already asked of it, no redirect followed
+        ats.HTTP_CACHE = True
+        ats._cache_read, ats._cache_body = (lambda u: {"etag": '"e1"'}), (lambda u: None)
+        ats._cache_write = lambda u, r: None
+        answers = iter([(304, "", {}), (200, {"ok": 1}, {})])
+        routes[("GET", OPEN + "/cached.json")] = lambda: next(answers)
+        sent.clear()
+        try:
+            walked = ats._json(ats._get(OPEN + "/cached.json"))
+        except ats.AtsError as exc:
+            walked = f"failed: {exc}"
+        if walked != {"ok": 1} or sent != [("GET", OPEN + "/cached.json", False)] * 2:
+            errors += fail(f"the 304 re-ask was not the same address, no redirect followed ({walked}): {sent}")
+        errors += refused("a cached feed robots.txt now closes", lambda: ats._get(CLOSED + "/cached.json"),
+                          "closed.robots-fixture")
+        ats.HTTP_CACHE = None
+        # asked once a hop, never twice: follow() asks, and the helper it calls does not again
+        asked: list = []
+        real_ask = ats.ask_robots
+        ats.ask_robots = lambda u: (asked.append(u), real_ask(u))[1]
+        try:
+            ats._get(OPEN + "/feed.json")
+            ats._page(OPEN + "/v2/feed.json")
+        except ats.AtsError as exc:
+            errors += fail(f"an open feed and its open redirect did not read: {exc}")
+        finally:
+            ats.ask_robots = real_ask
+        if asked != [OPEN + "/feed.json", OPEN + "/v2/feed.json", OPEN + "/v2/feed.json"]:
+            errors += fail(f"robots.txt was not asked once a hop: {asked}")
+        if closed_sent():
+            errors += fail(f"addresses a robots.txt closes were sent: {closed_sent()}")
+    finally:
+        (ats.requests.get, ats.requests.post, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS,
+         ats._cache_read, ats._cache_body, ats._cache_write, robots._rules) = keep
+        robots._CACHE.clear()
+        robots._CACHE.update(saved)
     return errors
 
 
@@ -65896,11 +66048,11 @@ SITE_BOARD_FORMS = [
      "https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/Careers/jobs"),
     # JustFOIA's iframe: seen 2026-11-18. "embed" is not the board
     ('<iframe src="https://ats.rippling.com/embed/justfoia/jobs?s=https%3A%2F%2Fwww.justfoia.com%2Fcareers%2F">',
-     "rippling", "justfoia", "https://api.rippling.com/platform/api/ats/v1/board/justfoia/jobs"),
+     "rippling", "justfoia", "https://ats.rippling.com/justfoia/jobs"),
     ('<a href="https://ats.rippling.com/en-GB/routeware-careers/jobs">Jobs</a>',
-     "rippling", "routeware-careers", "https://api.rippling.com/platform/api/ats/v1/board/routeware-careers/jobs"),
+     "rippling", "routeware-careers", "https://ats.rippling.com/routeware-careers/jobs"),
     ("https://api.rippling.com/platform/api/ats/v1/board/urban-sdk/jobs",
-     "rippling", "urban-sdk", "https://api.rippling.com/platform/api/ats/v1/board/urban-sdk/jobs"),
+     "rippling", "urban-sdk", "https://ats.rippling.com/urban-sdk/jobs"),
     ('<a href="https://cleargov.applytojob.com/apply/">Join us</a>',
      "jazzhr", "cleargov", "https://cleargov.applytojob.com/apply/"),
     ("<script src='https://app.jazz.co/widgets/basic/create/cleargov' charset='utf-8'></script>",
@@ -71532,17 +71684,25 @@ def check_each_vendor_ad_is_held_to_its_posting() -> int:
             if jd or asked:
                 errors += fail(f"a {kind} row whose address is not this board's was asked about at {asked}")
         # ---- rippling: the list once, the record by title -----------------------
-        lst = ats.RIPPLING_API.format(slug="zephyr")
+        # (both from the board's own pages on ats.rippling.com, never the board API:
+        # 2026-12-25, "comply with cloudflare")
+        lst = ats.RIPPLING_BOARD.format(slug="zephyr")
         rec = lambda u, t=title, b=body: {"uuid": u, "name": t, "description": {"company": "<p>Zephyr.</p>", "role": b}}  # noqa: E731
         row = {"ats": "rippling", "url": ats.RIPPLING_BOARD.format(slug="zephyr"), "ref": "zephyr", "title": title,
                "shares": True}
+
+        def next_data(props):
+            return ('<script id="__NEXT_DATA__" type="application/json">'
+                    + json.dumps({"props": {"pageProps": props}}) + "</script>")
 
         def rip(names, records, r=row, fresh=True):
             if fresh:
                 rd._ONCE.clear(), asked.clear()
             answers.clear()
-            answers[lst] = names if isinstance(names, (BaseException, Resp)) else [{"uuid": u, "name": t} for u, t in names]
-            answers.update({f"{lst}/{u}": a for u, a in records.items()})
+            answers[lst] = names if isinstance(names, (BaseException, Resp)) else next_data(
+                {"dehydratedState": {"queries": [{"state": {"data": {"items": [
+                    {"id": u, "name": t, "url": f"{lst}/{u}"} for u, t in names]}}}]}})
+            answers.update({f"{lst}/{u}": next_data({"apiData": {"jobPost": a}}) for u, a in records.items()})
             return rd.read_one(r)
         jd, how = rip([(u1, title + " "), (u1, title), (u2, "Payroll Clerk")], {u1: rec(u1), u2: rec(u2, "Payroll Clerk")})
         if how != "read" or asked != [lst, f"{lst}/{u1}"] or "Own a territory" not in jd or "Zephyr." not in jd:
@@ -71610,7 +71770,7 @@ def _the_next_job_at_an_address(tmp: pathlib.Path) -> int:
     said = {one: "Quail", two: "Otter"}
     pay = {one: "$90,000", two: "$41,000"}
     ad = lambda t: _page_ad_body(said[t]).replace("$90,000", pay[t])  # noqa: E731
-    rip, api = "https://ats.rippling.com/holly/jobs", ats.RIPPLING_API.format(slug="holly")
+    rip = api = ats.RIPPLING_BOARD.format(slug="holly")
     uid = {one: "00000001-1111-4222-8333-444455556666", two: "00000002-1111-4222-8333-444455556666"}
     # (the careers page is on file with www. and without the slash its postings carry)
     kinds = {"a Rippling board": (rip, {"type": "rippling", "ref": "holly"}),
@@ -71627,13 +71787,19 @@ def _the_next_job_at_an_address(tmp: pathlib.Path) -> int:
             orgs = [{"id": "holly", "board_url": bb.board_url(co)}]
             (tmp / "board.json").write_text(json.dumps({"postings": rows, "organizations": orgs}))
             (tmp / "companies.json").write_text(json.dumps([co]))
-            web = {api: [{"uuid": uid[t], "name": t} for t in open_],
-                   **{f"{api}/{uid[t]}": {"uuid": uid[t], "name": t, "description": {"role": ad(t)}} for t in open_}}
+            # (a Rippling board's list and records are its own pages' embedded payloads,
+            # never the board API: 2026-12-25, "comply with cloudflare")
+            next_data = lambda props: ('<script id="__NEXT_DATA__" type="application/json">'  # noqa: E731
+                                       + json.dumps({"props": {"pageProps": props}}) + "</script>")
+            web = {api: next_data({"dehydratedState": {"queries": [{"state": {"data": {"items": [
+                       {"id": uid[t], "name": t, "url": f"{api}/{uid[t]}"} for t in open_]}}}]}}),
+                   **{f"{api}/{uid[t]}": next_data({"apiData": {"jobPost": {
+                       "uuid": uid[t], "name": t, "description": {"role": ad(t)}}}}) for t in open_}}
             page = "<html><head><title>Careers</title></head><body><h1>Careers</h1>" + "".join(
                 f'<div class="accordion-item"><h3>{t}</h3><div>{ad(t)}</div></div>' for t in open_) \
                 + '<div class="accordion-item"><h3>Come and see us</h3><div>Any day.</div></div></body></html>'
             ats._page = lambda u, **_k: types.SimpleNamespace(
-                text=page, json=lambda: web[u], headers={}) if u in (url, *web) else refuse(u)
+                text=web.get(u, page), headers={}) if u in (url, *web) else refuse(u)
             if read:
                 sys.argv = ["read_descriptions.py", "--limit", "50"]
                 out = io.StringIO()
@@ -71845,7 +72011,7 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
         took, held = rd.capped(rrows, 10_000)
         cost = len(took) + len({r["ref"] for r in took})
         if cost > rd.HOST_CAP or cost < rd.HOST_CAP - 1 or held != 200 - len(took) \
-                or rd.asked_host(rrows[0]) != "api.rippling.com":
+                or rd.asked_host(rrows[0]) != "ats.rippling.com":     # (its own pages, never the API: 2026-12-25)
             errors += fail(f"200 Rippling postings on 40 boards: {len(took)} taken, {cost} requests to one host (the "
                            f"cap is {rd.HOST_CAP})")
     finally:
@@ -75598,7 +75764,9 @@ def check_an_empty_answer_is_asked_again_before_it_is_a_zero() -> int:
         robots._CACHE.update(keep)
     return errors
 def check_workday_is_read_from_the_owners_mac() -> int:
-    """The crawl takes Workday from the Mac's snapshot, and the snapshot hides nothing.
+    """The Mac's snapshot writer and its watchdog hide nothing. (Since 2026-12-25 the
+    crawl no longer reads the file - "comply with cloudflare" - which
+    check_workday_is_asked_live_never_from_a_snapshot holds.)
 
     From 2026-11-16 Workday answered 429 to GitHub's runners from the first
     request of a run (39 of 42 tenants, Motorola first) while the same code
@@ -75620,53 +75788,10 @@ def check_workday_is_read_from_the_owners_mac() -> int:
     import datetime as _dt
     now = _dt.datetime(2026, 11, 17, 12, 0, tzinfo=_dt.timezone.utc)
     fresh, stale = "2026-11-17T04:40:00+00:00", "2026-11-14T04:40:00+00:00"
-    good, broken, old, gone = (["acme", "wd5", "Careers"], ["bust", "wd1", "X"],
-                               ["olde", "wd3", "Y"], ["none", "wd1", "Z"])
+    good, broken, old = (["acme", "wd5", "Careers"], ["bust", "wd1", "X"], ["olde", "wd3", "Y"])
     row = {"title": "Account Executive", "location": "Remote", "url": "u", "jd": "", "comp": None}
-    snap = {"generated": fresh, "boards": {
-        ats.workday_key(good): {"read_at": fresh, "rows": [row]},
-        ats.workday_key(broken): {"read_at": fresh, "error": "HTTP 404 for https://bust"},
-        ats.workday_key(old): {"read_at": stale, "rows": [row]}}}
-    live_calls = []
-
-    def live(ref):
-        live_calls.append(ref[0])
-        raise ats.RateLimited(f"https://{ref[0]}.wd5.myworkdayjobs.com/x", None)
-
-    real = (ats.WORKDAY_SNAPSHOT, ats._WD_SNAP, ats.FETCHERS["workday"], ats._utcnow)
-    try:
-        ats.WORKDAY_SNAPSHOT, ats._WD_SNAP, ats.FETCHERS["workday"] = True, snap, live
-        ats._utcnow = lambda: now
-
-        got = ats.fetch({"type": "workday", "ref": good})
-        if got != [row] or live_calls:
-            errors += fail(f"a fresh snapshot board read {got!r} and asked Workday {live_calls}")
-        got[0]["title"] = "edited"
-        if snap["boards"][ats.workday_key(good)]["rows"][0]["title"] != "Account Executive":
-            errors += fail("a caller's edit reached the snapshot's own row")
-        try:
-            ats.fetch({"type": "workday", "ref": broken})
-            errors += fail("a board the Mac could not read came back as rows")
-        except ats.AtsError as exc:
-            if "404" not in str(exc) or "owner's machine" not in str(exc) or live_calls:
-                errors += fail(f"the Mac's failure was not said as the Mac's: {exc} (live {live_calls})")
-        for ref, why in ((old, "h ago"), (gone, "no entry")):
-            live_calls.clear()
-            try:
-                ats.fetch({"type": "workday", "ref": ref})
-                errors += fail(f"{ref[0]}: a live 429 came back as rows")
-            except ats.RateLimited as exc:
-                if live_calls != [ref[0]] or why not in str(exc):
-                    errors += fail(f"{ref[0]}: asked live {live_calls}, said {exc!s:.120}")
-        ats.WORKDAY_SNAPSHOT, live_calls[:] = False, []
-        try:
-            ats.fetch({"type": "workday", "ref": good})
-        except ats.RateLimited:
-            pass
-        if live_calls != ["acme"]:
-            errors += fail("with the switch off the snapshot was still read (the Mac's own read would read itself)")
-    finally:
-        ats.WORKDAY_SNAPSHOT, ats._WD_SNAP, ats.FETCHERS["workday"], ats._utcnow = real
+    # (the crawl's side - ats.fetch taking a board from the file - is gone since
+    # 2026-12-25, "comply with cloudflare": check_workday_is_asked_live_never_from_a_snapshot)
 
     # the writer: a refusal for now keeps the last good rows at THEIR date; a
     # real error is recorded; a read replaces; most boards failing writes nothing
@@ -75767,12 +75892,90 @@ def check_workday_is_read_from_the_owners_mac() -> int:
         errors += fail(f"one board stuck for days raised {soft}, not a note")
     if not watchdog.workday_snapshot_faults({}, now=now):
         errors += fail("a missing snapshot raised no fault")
+    return errors
 
-    # and the crawl actually switches it on, for every step that reads a board
-    wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
-    m = re.search(r"\n    env:\n((?:      .*\n)+)    steps:", wf)
-    if not m or not re.search(r'GOVTECH_DOCK_WORKDAY_SNAPSHOT:\s*"1"', m.group(1)):
-        errors += fail("refresh.yml does not set GOVTECH_DOCK_WORKDAY_SNAPSHOT for the whole job")
+
+def check_workday_is_asked_live_never_from_a_snapshot() -> int:
+    """The crawl asks Workday itself and never takes a board from the Mac's
+    data/workday_snapshot.json (owner, 2026-12-25: "comply with cloudflare, pause the mac
+    workday read until we are authorized"). Reading a target that refused GitHub from
+    another machine is what Cloudflare's verified-bot review asks us never to do. FAILS
+    if ats.fetch reads the file or takes rows anywhere but the live reader - with
+    GOVTECH_DOCK_WORKDAY_SNAPSHOT set, or ats.WORKDAY_SNAPSHOT switched on by a caller -
+    or if a Workday 429 that persists comes back as rows (zero or otherwise) instead of
+    the board unread."""
+    import builtins
+    import inspect
+    errors = 0
+    ref = ["acmegov", "wd5", "Careers"]
+    if ats.WORKDAY_SNAPSHOT is not False:
+        errors += fail(f"ats.WORKDAY_SNAPSHOT is {ats.WORKDAY_SNAPSHOT!r}: the env switch is read again")
+    for gone in ("_workday_from_snapshot", "_workday_snapshot", "WORKDAY_SNAPSHOT_PATH"):
+        if hasattr(ats, gone):
+            errors += fail(f"ats.{gone} is back: the crawl can read the Mac's Workday snapshot")
+    if re.search(r"snapshot", inspect.getsource(ats.fetch), re.I):
+        errors += fail("ats.fetch names a snapshot again")
+    opened: list = []
+    real_open, real_read = builtins.open, pathlib.Path.read_text
+
+    def watch_open(file, *a, **k):
+        if "workday_snapshot" in str(file):
+            opened.append(str(file))
+        return real_open(file, *a, **k)
+
+    def watch_read(self, *a, **k):
+        if "workday_snapshot" in str(self):
+            opened.append(str(self))
+        return real_read(self, *a, **k)
+    live_calls: list = []
+
+    def live(r):
+        live_calls.append(list(r))
+        return [{"title": "Account Executive", "location": "Remote", "url": "u"}]
+    keep = (ats.WORKDAY_SNAPSHOT, ats.FETCHERS["workday"], os.environ.get("GOVTECH_DOCK_WORKDAY_SNAPSHOT"))
+    try:
+        builtins.open, pathlib.Path.read_text = watch_open, watch_read
+        os.environ["GOVTECH_DOCK_WORKDAY_SNAPSHOT"] = "1"
+        ats.WORKDAY_SNAPSHOT, ats.FETCHERS["workday"] = True, live
+        rows = ats.fetch({"type": "workday", "ref": ref})
+        if live_calls != [ref] or [r["title"] for r in rows] != ["Account Executive"]:
+            errors += fail(f"a Workday board was not asked live ({live_calls}): {rows}")
+    finally:
+        builtins.open, pathlib.Path.read_text = real_open, real_read
+        ats.WORKDAY_SNAPSHOT, ats.FETCHERS["workday"] = keep[0], keep[1]
+        if keep[2] is None:
+            os.environ.pop("GOVTECH_DOCK_WORKDAY_SNAPSHOT", None)
+        else:
+            os.environ["GOVTECH_DOCK_WORKDAY_SNAPSHOT"] = keep[2]
+    if opened:
+        errors += fail(f"the crawl opened the Mac's Workday snapshot: {opened}")
+    # A 429 THAT PERSISTS IS THE BOARD UNREAD, never rows: the real reader, a stand-in
+    # Workday answering 429 to every search, robots.txt asked of the search first
+    sent, asked = [], []
+
+    def post(url, **kw):
+        sent.append((url, kw.get("allow_redirects")))
+        return _rip_answer(url, 429, "slow down", {"Retry-After": "1"})
+    keep = (ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE)
+    held, last_429 = dict(ats._HOST_NOT_BEFORE), dict(ats._LAST_429)
+    try:
+        ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = \
+            post, asked.append, (lambda u: None), None
+        try:
+            got = ats.fetch({"type": "workday", "ref": ref})
+            errors += fail(f"a Workday board that answers 429 came back as rows: {got}")
+        except ats.RateLimited:
+            pass
+        except ats.AtsError as exc:
+            errors += fail(f"a Workday 429 was not a RateLimited (retried once at the gate): {exc}")
+    finally:
+        ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = keep
+        ats._HOST_NOT_BEFORE.clear(), ats._HOST_NOT_BEFORE.update(held)
+        ats._LAST_429.clear(), ats._LAST_429.update(last_429)
+    api = ats.workday_board(ref)[1]
+    if sent != [(api, False)] or asked != [api]:
+        errors += fail(f"the Workday search was not one request, robots.txt asked first, no redirect "
+                       f"followed: sent {sent}, robots asked {asked}")
     return errors
 
 
@@ -92540,10 +92743,11 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                            f"failed={got['failed']!r} {got.get('how')!r}, details asked "
                            f"{len(gets())}")
 
-        # ...AND THE KEPT REPLY IS STILL ASKED OF robots.txt (finding 2). The reader's
-        # own search is a JSON POST that asks none, and the probe reads no search
-        # robots.txt closes: a board whose robots.txt closes the search's address and
-        # leaves its postings' open is refused there, and no detail is asked.
+        # ...AND THE KEPT REPLY IS STILL ASKED OF robots.txt (finding 2), AND SO IS
+        # THE READER'S OWN SEARCH (2026-12-25, "comply with cloudflare": until then
+        # the reader's JSON POST asked none). A board whose robots.txt closes the
+        # search's address and leaves its postings' open is refused there by the
+        # reader - no POST sent - and by the probe, and no detail is asked.
         ats.ask_robots, robots._rules = keep[2], _ROBOTS_RULES
         try:
             robots._CACHE.clear()
@@ -92554,11 +92758,14 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 200, "User-agent: *\nDisallow: /wday/cxs/acmegov/Careers/jobs\n", None)
             del sent[:]
             with vb.workday_sampled():
-                read = ats.fetch_workday(REF)
+                try:
+                    read = ats.fetch_workday(REF)
+                except ats.RobotsRefused:
+                    read = None
                 got = vb.board_says("workday", REF)
-            if len(read) != 3:
-                errors += fail(f"the reader did not read the board of this pin ({len(read)} of 3): "
-                               f"the pin proves nothing about the kept reply")
+            if read is not None or [s for s in sent if s["method"] == "POST"]:
+                errors += fail(f"the reader read a search robots.txt closes ({read!r}), sending "
+                               f"{[s['url'] for s in sent if s['method'] == 'POST']}")
             elif got["failed"] != "refused" or got["names"] or "sample" in got \
                     or [u for u in gets() if "/job/" in u]:
                 errors += fail(f"the probe took the reader's kept 'sales' reply past a robots.txt "
@@ -137861,11 +138068,10 @@ def check_the_wider_probe_holds_its_request_cap() -> int:
     return errors
 
 
-# ------------------------------------------------- Rippling: the board API
+# ------------------------------------------------- Rippling: the board's own page
 
 _RIP_SLUG = "codehs"
 _RIP_BOARD = "https://ats.rippling.com/codehs/jobs"
-_RIP_API = "https://api.rippling.com/platform/api/ats/v1/board/codehs/jobs"
 _RIP_U1 = "bee50ed9-6c7d-40f3-9875-2ffbad17b502"
 _RIP_U2 = "f4fa9cca-19c5-4ae6-8a69-b7f477e8c5d4"
 _RIP_U3 = "d31c9be6-f5c5-4133-9b05-0154d16ce47e"
@@ -137945,98 +138151,129 @@ def _rip_run(routes, *, details=False):
          ats.FETCH_DETAILS, ats.DETAIL_PAUSE) = held
 
 
-def check_rippling_reads_the_board_api_one_row_a_posting() -> int:
-    """fetch_rippling reads api.rippling.com's board list (2026-12-19: the hosted page
-    answers our crawler with a Cloudflare challenge), one row a uuid, not one a place."""
+def _rip_post_page(record):
+    """A posting's own page on ats.rippling.com, its record in the embedded Next.js payload
+    (props.pageProps.apiData.jobPost), as fetch_rippling read it before 2026-12-19."""
+    return ('<script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({"props": {"pageProps": {"apiData": {"jobPost": record}}}}) + '</script>')
+
+
+def check_rippling_reads_the_board_page_never_the_api() -> int:
+    """fetch_rippling reads the board's own public page on ats.rippling.com and nothing else
+    (owner, 2026-12-25: "comply with cloudflare"). From 2026-12-19 it read api.rippling.com
+    because the page answered a Cloudflare challenge: a refused target read by another door.
+    FAILS if any request reaches the board API - the list, a record, a fallback - whatever
+    the page answers, or if the page's own rows stop reading."""
     errors = 0
-    rows, exc, asked = _rip_run({_RIP_API: (200, _RIP_LIST, {})})
+    api = "https://api.rippling.com/platform/api/ats/v1/board/codehs/jobs"
+    every_api = {api: (200, _RIP_LIST, {})}
+    every_api.update({f"{api}/{u}": (200, _rip_detail(u, []), {})
+                      for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)})
+    rows, exc, asked = _rip_run({**every_api, _RIP_BOARD: (200, _RIP_PAGE, {})})
     if exc or rows is None:
-        return fail(f"rippling: the board API's list did not read: {exc}")
-    if asked != [_RIP_API]:
-        errors += fail(f"rippling: the list was not one request to the board API: {asked}")
-    titles = [r["title"] for r in rows]
+        return fail(f"rippling: the board's page did not read: {exc}")
+    if asked != [_RIP_BOARD]:
+        errors += fail(f"rippling: the list was not one request to the board's page: {asked}")
+    titles = [r["title"] for r in rows if "logo" not in r["title"]]
     if titles != ["Account Executive", "Curriculum Developer, High School",
                   "Product Manager & Education", "Product Manager & Education"]:
-        errors += fail(f"rippling: the API's list did not read as one row a posting (uuid), "
-                       f"the two requisitions under one title kept: {titles}")
+        errors += fail(f"rippling: the page's rows did not read: {titles}")
     if any(r["url"] != _RIP_BOARD or r["location"] != "" for r in rows):
         errors += fail(f"rippling: a row carries another url or a place: "
                        f"{[(r['url'], r['location']) for r in rows]}")
-    # an answer that is not the list (a paged shape, say) is unreadable, never zero
-    # openings (blind review, 2026-12-19)
-    for shape in ({"items": [], "page": 0}, {"items": _RIP_LIST}, "null"):
-        rows, exc, _ = _rip_run({_RIP_API: (200, shape, {})})
-        if rows is not None or "not the board's list" not in str(exc):
-            errors += fail(f"rippling: the API answering {str(shape)[:40]} read as a board "
-                           f"({rows}), not unreadable: {exc}")
-    # an id that is not a uuid builds no record address: the row stays, nothing is asked
-    bad = [dict(_rip_item(_RIP_U1, "Account Executive", "Chicago, IL"), uuid="abc?x=1"),
-           dict(_rip_item(_RIP_U2, "Sales Engineer", "Chicago, IL"), uuid=f"../{_RIP_U2}")]
-    rows, exc, asked = _rip_run({_RIP_API: (200, bad, {})}, details=True)
-    if exc or [r["title"] for r in rows or []] != ["Account Executive", "Sales Engineer"] \
-            or asked != [_RIP_API]:
-        errors += fail(f"rippling: an id that is not a uuid was asked for as a record, or its "
-                       f"row lost: {exc} {rows} {asked}")
+    # with details: each posting's own page, on the board's own host, never the API
+    routes = {**every_api, _RIP_BOARD: (200, _RIP_PAGE, {})}
+    routes.update({f"{_RIP_BOARD}/{u}": (200, _rip_post_page(_rip_detail(u, [])), {})
+                   for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)})
+    rows, exc, asked = _rip_run(routes, details=True)
+    if exc or not rows or any(not u.startswith(_RIP_BOARD) for u in asked) or len(asked) < 2:
+        errors += fail(f"rippling: the details were not the postings' own pages: {exc} {asked}")
+    # the page refused, every way it does: unread, and the API never asked
+    for status, headers in ((403, {"cf-mitigated": "challenge"}), (200, {"cf-mitigated": "challenge"}),
+                            (403, {}), (401, {}), (404, {}), (500, {})):
+        rows, exc, asked = _rip_run({**every_api, _RIP_BOARD: (status, "<title>Just a moment...</title>",
+                                                               headers)})
+        if rows is not None or exc is None or asked != [_RIP_BOARD]:
+            errors += fail(f"rippling: the page's {status} {headers} read as a board ({rows}) or was "
+                           f"gone around (asked {asked}): {exc}")
+    # the readers of ads (read_descriptions) ask the page too: the list, and a posting's page
+    held = ats.requests.get
+    asked = []
+    pages = {_RIP_BOARD: _RIP_PAGE, f"{_RIP_BOARD}/{_RIP_U1}": _rip_post_page(_rip_detail(_RIP_U1, []))}
+
+    def get(url, **kw):
+        asked.append(url)
+        return _rip_answer(url, 200 if url in pages else 404, pages.get(url, "no"))
+    keep = (ats.ask_robots, ats._host_gate, ats.HTTP_CACHE)
+    try:
+        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = \
+            get, (lambda u: None), (lambda u: None), None
+        got = ats.rippling_records(_RIP_SLUG)
+        ad = ats.rippling_ad(_RIP_SLUG, _RIP_U1, "Account Executive")
+    except ats.AtsError as exc:
+        got, ad = None, f"failed: {exc}"
+    finally:
+        ats.requests.get = held
+        ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = keep
+    if not got or (ats.plain("Account Executive"), _RIP_U1) not in got \
+            or [u for t, u in got if t == "Product Manager & Education"] != [_RIP_U3, _RIP_U4]:
+        errors += fail(f"rippling: the board's own list for the ad reader did not read from its "
+                       f"page, two postings under one title kept: {got}")
+    if "We teach code." not in str(ad):
+        errors += fail(f"rippling: a posting's ad was not read from its own page: {ad!r}")
+    if any("api.rippling.com" in u for u in asked) or asked != [_RIP_BOARD, f"{_RIP_BOARD}/{_RIP_U1}"]:
+        errors += fail(f"rippling: the ad reader asked {asked}, not the board's page and the posting's")
+    if "api.rippling.com" in ats.RIPPLING_API:
+        errors += fail("rippling: ats.RIPPLING_API still names the board API")
     return errors
 
 
-def check_rippling_api_rows_keep_the_old_pages_ids() -> int:
+def check_rippling_page_rows_keep_their_ids() -> int:
     """The same posting keeps the same id (build_board.posting_id: company::title, then
-    url + location hashed) read from the API as it had read from the hosted page, so no
+    url + location hashed) read from the board's page as it was published under, so no
     saved role or shared link moves. Pinned to ids the board published on 2026-12-17."""
     import build_board as bb
     import roles
     errors = 0
-
-    def ids(rows):
-        return sorted(bb.posting_id("codehs", r["title"].strip(), r["url"], r["location"])
-                      for r in rows if not roles.not_a_listing(r["title"].strip(), "CodeHS"))
-    api, exc_a, _ = _rip_run({_RIP_API: (200, _RIP_LIST, {})})
-    page, exc_p, asked = _rip_run({_RIP_API: (404, "Not Found", {}), _RIP_BOARD: (200, _RIP_PAGE, {})})
-    if exc_a or exc_p or api is None or page is None:
-        return fail(f"rippling: a read failed: api {exc_a}, page {exc_p}")
-    if asked != [_RIP_API, _RIP_BOARD]:
-        errors += fail(f"rippling: the page path was not the API's 404 and then the page: {asked}")
-    if sorted(set(ids(api))) != sorted(set(ids(page))) or not ids(api):
-        errors += fail(f"rippling: the API's rows do not carry the hosted page's ids: "
-                       f"{sorted(set(ids(api)) ^ set(ids(page)))}")
+    page, exc, asked = _rip_run({_RIP_BOARD: (200, _RIP_PAGE, {})})
+    if exc or page is None:
+        return fail(f"rippling: the page read failed: {exc}")
+    ids = sorted(bb.posting_id("codehs", r["title"].strip(), r["url"], r["location"])
+                 for r in page if not roles.not_a_listing(r["title"].strip(), "CodeHS"))
     # the ids on the public board on 2026-12-17 (data/history/2026-12-17.json)
     for title, want in (("Account Executive", "codehs::Account Executive::39d83ddc"),
                         ("Curriculum Developer, High School",
                          "codehs::Curriculum Developer, High School::39d83ddc")):
-        if want not in ids(api):
-            errors += fail(f"rippling: {title!r} read from the API is not the id it was "
-                           f"published under, {want}: {ids(api)}")
+        if want not in ids:
+            errors += fail(f"rippling: {title!r} read from the page is not the id it was "
+                           f"published under, {want}: {ids}")
     return errors
 
 
-def check_rippling_detail_is_the_api_record() -> int:
-    """With FETCH_DETAILS a posting's ad and pay come from the API's record of it,
-    .../jobs/<uuid>: the description's named parts, payRangeDetails as seen 2026-12-19
-    (rangeStart, rangeEnd, currency, frequency), several places' ranges spanned where
-    they agree and left to the text parser where they do not."""
+def check_rippling_detail_is_the_posting_page() -> int:
+    """With FETCH_DETAILS a posting's ad and pay come from its own page's record
+    (apiData.jobPost): the description's named parts, payRangeDetails (rangeStart,
+    rangeEnd, currency, frequency), several places' ranges spanned where they agree and
+    left to the text parser where they do not; another posting's record reads as nothing."""
     errors = 0
     one = [{"location": "California Office", "currency": "USD", "frequency": "YEAR",
             "rangeStart": 90000.0, "rangeEnd": 100000.0, "isRemote": False}]
     two = one + [{"location": "New York", "currency": "USD", "frequency": "YEAR",
                   "rangeStart": 105000.0, "rangeEnd": 125000.0, "isRemote": False}]
-    odd = one + [{"location": "Toronto", "currency": "CAD", "frequency": "YEAR",
-                  "rangeStart": 110000.0, "rangeEnd": 130000.0, "isRemote": False}]
-    routes = {_RIP_API: (200, _RIP_LIST, {}),
-              f"{_RIP_API}/{_RIP_U1}": (200, _rip_detail(_RIP_U1, one), {}),
-              f"{_RIP_API}/{_RIP_U2}": (200, _rip_detail(_RIP_U2, two), {}),
-              f"{_RIP_API}/{_RIP_U3}": (200, _rip_detail(_RIP_U3, odd), {}),
+    routes = {_RIP_BOARD: (200, _RIP_PAGE, {}),
+              f"{_RIP_BOARD}/{_RIP_U1}": (200, _rip_post_page(_rip_detail(_RIP_U1, one)), {}),
+              f"{_RIP_BOARD}/{_RIP_U2}": (200, _rip_post_page(_rip_detail(_RIP_U2, two)), {}),
               # another posting's record answered for this one: read as nothing
-              f"{_RIP_API}/{_RIP_U4}": (200, _rip_detail(_RIP_U1, one), {})}
+              f"{_RIP_BOARD}/{_RIP_U4}": (200, _rip_post_page(_rip_detail(_RIP_U1, one)), {})}
     rows, exc, asked = _rip_run(routes, details=True)
-    if exc or not rows or len(rows) != 4:
+    by = {r["title"]: r for r in rows or []}
+    if exc or "Account Executive" not in by:
         return fail(f"rippling: the read with details failed: {exc} {rows}")
-    if asked != [_RIP_API] + [f"{_RIP_API}/{u}" for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)]:
-        errors += fail(f"rippling: the details were not one API record a posting: {asked}")
-    ae, cur, pm, pm2 = rows
-    if "We teach code." not in ae["jd"] or "You will sell to districts and states." not in ae["jd"] \
-            or "<" in ae["jd"]:
-        errors += fail(f"rippling: the record's description parts did not become the ad: {ae['jd']!r}")
+    ae, cur, pm = (by.get(t) or {} for t in ("Account Executive", "Curriculum Developer, High School",
+                                             "Product Manager & Education"))
+    if "We teach code." not in ae.get("jd", "") or "You will sell to districts and states." \
+            not in ae.get("jd", "") or "<" in ae.get("jd", ""):
+        errors += fail(f"rippling: the record's description parts did not become the ad: {ae.get('jd')!r}")
     c = ae.get("comp") or {}
     if (c.get("min"), c.get("max"), c.get("currency"), c.get("period"), c.get("source")) != \
             (90000, 100000, "USD", "year", "ats"):
@@ -138044,12 +138281,8 @@ def check_rippling_detail_is_the_api_record() -> int:
     c = cur.get("comp") or {}
     if (c.get("min"), c.get("max"), c.get("currency"), c.get("period")) != (90000, 125000, "USD", "year"):
         errors += fail(f"rippling: two places' ranges in one currency were not spanned: {c}")
-    if pm.get("comp") is not None:
-        errors += fail(f"rippling: ranges in two currencies were read as one: {pm.get('comp')}")
-    if pm2.get("jd") or pm2.get("comp") is not None:
-        errors += fail(f"rippling: another posting's record was read as this one's: {pm2.get('comp')}")
-    # one currency, two periods: a year's range and an hour's are not one span
-    # (blind review, 2026-12-19: '$40 - $100,000 a year' was one key away)
+    if pm.get("jd") or pm.get("comp") is not None:
+        errors += fail(f"rippling: another posting's record was read as this one's: {pm.get('comp')}")
     hourly = one + [{"location": "New York", "currency": "USD", "frequency": "HOUR",
                      "rangeStart": 40.0, "rangeEnd": 55.0, "isRemote": False}]
     if ats._rippling_comp(hourly) is not None:
@@ -138059,104 +138292,75 @@ def check_rippling_detail_is_the_api_record() -> int:
 
 
 def check_rippling_a_refused_record_stops_the_rest() -> int:
-    """A challenge, a 403 or a 429 on one posting's record ends the asking: nothing
-    more is sent to the host that refused (blind review, 2026-12-19: every remaining
-    posting was asked anyway). A record that is merely missing (404) does not."""
+    """A challenge, a 403 or a 429 on one posting's page ends the asking: nothing more is
+    sent to the host that refused (blind review, 2026-12-19). A posting that is merely
+    missing (404) does not."""
     errors = 0
-    rec = {u: f"{_RIP_API}/{u}" for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)}
+    rec = {u: f"{_RIP_BOARD}/{u}" for u in (_RIP_U1, _RIP_U2, _RIP_U4)}
     for status, headers in ((403, {"cf-mitigated": "challenge"}), (200, {"cf-mitigated": "challenge"}),
                             (403, {}), (429, {})):
-        routes = {_RIP_API: (200, _RIP_LIST, {}),
+        routes = {_RIP_BOARD: (200, _RIP_PAGE, {}),
                   rec[_RIP_U1]: (status, "<title>Just a moment...</title>", headers)}
-        routes.update({rec[u]: (200, _rip_detail(u, []), {}) for u in (_RIP_U2, _RIP_U3, _RIP_U4)})
+        routes.update({rec[u]: (200, _rip_post_page(_rip_detail(u, [])), {}) for u in (_RIP_U2, _RIP_U4)})
         rows, exc, asked = _rip_run(routes, details=True)
-        if exc or not rows or len(rows) != 4:
-            errors += fail(f"rippling: a refused record took the list down: {exc} {rows}")
-        if asked != [_RIP_API, rec[_RIP_U1]]:
-            errors += fail(f"rippling: a {status} {headers} on one record did not stop the rest: {asked}")
+        if exc or not rows:
+            errors += fail(f"rippling: a refused posting took the list down: {exc} {rows}")
+        if asked != [_RIP_BOARD, rec[_RIP_U1]]:
+            errors += fail(f"rippling: a {status} {headers} on one posting did not stop the rest: {asked}")
         if any(r.get("jd") for r in rows or []):
             errors += fail("rippling: a row after the refusal carries an ad")
-    # a record that is not there is no refusal: the rest are still read
-    routes = {_RIP_API: (200, _RIP_LIST, {}), rec[_RIP_U1]: (404, "no", {})}
-    routes.update({rec[u]: (200, _rip_detail(u, []), {}) for u in (_RIP_U2, _RIP_U3, _RIP_U4)})
+    routes = {_RIP_BOARD: (200, _RIP_PAGE, {}), rec[_RIP_U1]: (404, "no", {})}
+    routes.update({rec[u]: (200, _rip_post_page(_rip_detail(u, [])), {}) for u in (_RIP_U2, _RIP_U4)})
     rows, exc, asked = _rip_run(routes, details=True)
-    if asked != [_RIP_API] + list(rec.values()) or not (rows and rows[1].get("jd")):
-        errors += fail(f"rippling: one missing record stopped the others: {asked}")
+    if rec[_RIP_U2] not in asked or not any(r.get("jd") for r in rows or []):
+        errors += fail(f"rippling: one missing posting stopped the others: {asked}")
     return errors
 
 
-def check_rippling_api_404_falls_back_and_a_challenge_is_unreadable() -> int:
-    """A board the API does not expose (404) is read from its hosted page, as before; a
-    challenge or a 403 from either is a refusal: the board is unreadable, and nothing is
-    asked again to get around it."""
+def check_rippling_a_refusal_leaves_the_board_unread() -> int:
+    """The board's page refusing us - a Cloudflare challenge at any status, a 401 or a 403 -
+    leaves the board UNREAD for the night, with a reason that says the site refused us and
+    keeps the status in front (build_site, read_descriptions and verify_boards file it by
+    status), and nothing else is tried (owner, 2026-12-25: "comply with cloudflare"). A
+    robots.txt refusal stays a RobotsRefused, a 429 a RateLimited, and a redirect off the
+    board's host is refused before that host is asked."""
     errors = 0
     challenge = ("<title>Just a moment...</title>", {"cf-mitigated": "challenge"})
-    # the API's 404, and the page's challenge (as it answers since 2026-12-18)
-    rows, exc, asked = _rip_run({_RIP_API: (404, "Not Found", {}),
-                                 _RIP_BOARD: (403, challenge[0], challenge[1])})
-    if rows is not None or "HTTP 403" not in str(exc) or asked != [_RIP_API, _RIP_BOARD]:
-        errors += fail(f"rippling: the API's 404 did not fall back to the page, once, read "
-                       f"unreadable at its challenge: {rows} {exc} {asked}")
-    # ...and the night's record is the API's 404 (a dead slug reads as gone, not as one more
-    # refused board: blind review, 2026-12-19), the page's answer after it
-    import verify_boards
-    if not str(exc).startswith(f"HTTP 404 for {_RIP_API}") \
-            or verify_boards._failure(exc)[0] != "gone":
-        errors += fail(f"rippling: a board the API does not know and the page refuses is not "
-                       f"recorded as the API's 404: {exc}")
-    # the fallback's records are the API's, never the hosted page's posting urls
-    routes = {_RIP_API: (404, "Not Found", {}), _RIP_BOARD: (200, _RIP_PAGE, {})}
-    routes.update({f"{_RIP_API}/{u}": (200, _rip_detail(u, []), {})
-                   for u in (_RIP_U1, _RIP_U2, _RIP_U3, _RIP_U4)})
-    rows, exc, asked = _rip_run(routes, details=True)
-    if exc or not rows or asked[:2] != [_RIP_API, _RIP_BOARD] or len(asked) < 3 \
-            or any(not u.startswith(_RIP_API + "/") for u in asked[2:]):
-        errors += fail(f"rippling: the page fallback's records were not asked of the board API: "
-                       f"{exc} {asked}")
-    # THE API'S READS NEVER LEAVE api.rippling.com: a redirect to the challenged page, or
-    # anywhere else, is refused before that host is asked (same_host)
-    rows, exc, asked = _rip_run({_RIP_API: (302, "", {"Location": _RIP_BOARD}),
-                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
-    if rows is not None or "leads off to" not in str(exc) or asked != [_RIP_API]:
-        errors += fail(f"rippling: the API's list followed a redirect off its host: {rows} {exc} {asked}")
-    away = "https://elsewhere.example/codehs/jobs"
-    rows, exc, asked = _rip_run({
-        _RIP_API: (200, _RIP_LIST, {}),
-        f"{_RIP_API}/{_RIP_U1}": (302, "", {"Location": away}),
-        away: (200, _rip_detail(_RIP_U1, []), {})}, details=True)
-    if exc or away in asked or (rows and rows[0].get("jd")):
-        errors += fail(f"rippling: a record's redirect off api.rippling.com was followed: {exc} {asked}")
-    # only the list's OWN 404 falls back: a redirect on the API to a 404 elsewhere on it does not
-    other = "https://api.rippling.com/platform/api/ats/v1/board/codehs-old/jobs"
-    rows, exc, asked = _rip_run({_RIP_API: (302, "", {"Location": other}), other: (404, "no", {}),
-                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
-    if rows is not None or _RIP_BOARD in asked or f"HTTP 404 for {other}" not in str(exc):
-        errors += fail(f"rippling: a 404 at a redirect's end fell back to the page: {rows} {exc} {asked}")
-    # any cf-mitigated value is a refusal, not only 'challenge'
-    rows, exc, asked = _rip_run({_RIP_API: (200, _RIP_LIST, {"cf-mitigated": "block"})})
-    if rows is not None or "cf-mitigated: block" not in str(exc):
-        errors += fail(f"rippling: a 200 with cf-mitigated: block was read: {rows} {exc}")
-    # the API's own challenge: unreadable, the page never asked
-    rows, exc, asked = _rip_run({_RIP_API: (403, challenge[0], challenge[1]),
-                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
-    if rows is not None or exc is None or asked != [_RIP_API]:
-        errors += fail(f"rippling: the API's 403 challenge was gone around (asked {asked}) "
-                       f"or not read as unreadable: {rows} {exc}")
-    # a challenge served with a 200 is a challenge too
-    rows, exc, asked = _rip_run({_RIP_API: (200, challenge[0], challenge[1]),
-                                 _RIP_BOARD: (200, _RIP_PAGE, {})})
-    if rows is not None or "challenge" not in str(exc) or asked != [_RIP_API]:
-        errors += fail(f"rippling: a 200 carrying cf-mitigated was not a refusal: {rows} {exc} {asked}")
-    # a page's 200 challenge on the fallback path
-    rows, exc, asked = _rip_run({_RIP_API: (404, "Not Found", {}),
-                                 _RIP_BOARD: (200, _RIP_PAGE, challenge[1])})
-    if rows is not None or "challenge" not in str(exc):
-        errors += fail(f"rippling: the page's 200 challenge was read as a board: {rows} {exc}")
-    # a 403 with no challenge header, and a 500: unreadable, no fallback
-    for status in (403, 500):
-        rows, exc, asked = _rip_run({_RIP_API: (status, "no", {}), _RIP_BOARD: (200, _RIP_PAGE, {})})
-        if rows is not None or f"HTTP {status}" not in str(exc) or asked != [_RIP_API]:
-            errors += fail(f"rippling: the API's {status} fell back or read: {rows} {exc} {asked}")
+    for status, headers in ((403, challenge[1]), (200, challenge[1]), (403, {}), (401, {}),
+                            (200, {"cf-mitigated": "block"})):
+        rows, exc, asked = _rip_run({_RIP_BOARD: (status, challenge[0], headers)})
+        said = str(exc)
+        if rows is not None or not said.startswith(f"HTTP {status}") \
+                or "refused our crawler" not in said or "unread" not in said:
+            errors += fail(f"rippling: the page's {status} {headers} read {rows}, or not as the site "
+                           f"refusing us with its status first: {said[:160]}")
+        if not ats._rippling_refused(exc) or isinstance(exc, ats.RobotsRefused):
+            errors += fail(f"rippling: the page's {status} {headers} is not filed as a refusal: {said[:120]}")
+    rows, exc, _ = _rip_run({_RIP_BOARD: (429, "slow", {"Retry-After": "1"})})
+    if rows is not None or not isinstance(exc, ats.RateLimited):
+        errors += fail(f"rippling: a 429 is not a RateLimited (retried once, at the gate): {exc!r}")
+    rows, exc, asked = _rip_run({_RIP_BOARD: (302, "", {"Location": "https://elsewhere.example/x"})})
+    if rows is not None or "leads off to" not in str(exc) or asked != [_RIP_BOARD]:
+        errors += fail(f"rippling: the page followed a redirect off its host: {rows} {exc} {asked}")
+    # robots.txt saying no: a RobotsRefused, and nothing sent
+    asked = []
+    keep = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE)
+    try:
+        ats.requests.get = lambda u, **kw: asked.append(u)
+        ats._host_gate, ats.HTTP_CACHE = (lambda u: None), None
+
+        def no(u):
+            raise ats.RobotsRefused("robots.txt asks crawlers not to read ats.rippling.com", "disallowed")
+        ats.ask_robots = no
+        try:
+            ats.fetch({"type": "rippling", "ref": _RIP_SLUG})
+            errors += fail("rippling: a board robots.txt refuses was read")
+        except ats.RobotsRefused:
+            pass
+    finally:
+        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = keep
+    if asked:
+        errors += fail(f"rippling: a board robots.txt refuses was asked for: {asked}")
     return errors
 
 
@@ -139905,6 +140109,7 @@ def main() -> int:
     errors += check_an_empty_answer_is_asked_again_before_it_is_a_zero()
     errors += check_workday_is_paced_as_one_service_and_a_429_is_asked_again()
     errors += check_workday_is_read_from_the_owners_mac()
+    errors += check_workday_is_asked_live_never_from_a_snapshot()
     errors += check_the_workday_log_names_what_workday_answered()
     errors += check_a_refusal_is_not_a_search()
     errors += check_beak_is_never_text()
@@ -140010,11 +140215,11 @@ def main() -> int:
     errors += check_workday_pages_to_the_end()
     errors += check_mail_shell()
     errors += check_fetchers_page_and_do_not_fake_zeros()
-    errors += check_rippling_reads_the_board_api_one_row_a_posting()
-    errors += check_rippling_api_rows_keep_the_old_pages_ids()
-    errors += check_rippling_detail_is_the_api_record()
+    errors += check_rippling_reads_the_board_page_never_the_api()
+    errors += check_rippling_page_rows_keep_their_ids()
+    errors += check_rippling_detail_is_the_posting_page()
     errors += check_rippling_a_refused_record_stops_the_rest()
-    errors += check_rippling_api_404_falls_back_and_a_challenge_is_unreadable()
+    errors += check_rippling_a_refusal_leaves_the_board_unread()
     errors += check_the_crawler_paces_itself()
     errors += check_embedded_wiring()
     errors += check_no_door_wires_a_company_the_owner_holds()
@@ -140339,6 +140544,7 @@ def main() -> int:
     errors += check_every_link_on_a_page_leads_where_it_says()
     errors += check_every_css_variable_is_defined()
     errors += check_the_crawler_honours_robots_txt()
+    errors += check_every_request_asks_robots_txt_first()
     errors += check_web_bot_auth_keyid_is_the_jwk_thumbprint()
     errors += check_web_bot_auth_signs_a_request_as_cloudflare_reads_it()
     errors += check_web_bot_auth_signs_every_crawler_request_and_nothing_else()

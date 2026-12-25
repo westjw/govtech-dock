@@ -50,8 +50,8 @@ Where the description lives, per board (measured, 2026-08-23):
     breezy       the posting page      -> schema.org JobPosting
     jazzhr       the posting page      -> schema.org JobPosting
     icims        the posting page      -> schema.org JobPosting
-    rippling     the board API's record, .../board/<slug>/jobs/<uuid> -> description
-                 parts + payRangeDetails (the hosted page challenges us since 2026-12-18)
+    rippling     the posting page      -> __NEXT_DATA__ apiData.jobPost (the board page
+                 challenges us since 2026-12-18: the board is unread, no other door)
     successfactors  the posting page   -> its itemprop="description" element
                     (a Unify site's costs nothing more: its row is read from that page)
     phenom       the posting page      -> ddo.jobDetail.data.job.description, where the
@@ -80,6 +80,7 @@ Where the description lives, per board (measured, 2026-08-23):
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import html as html_lib
 import json
 import gzip
@@ -187,26 +188,20 @@ def _answer_chunks(resp, size: int = 16384):
 FETCH_DETAILS = os.environ.get("GOVTECH_DOCK_JD_DETAILS", "") not in ("", "0")
 DETAIL_PAUSE = 0.2                        # seconds between per-posting requests
 
-# WORKDAY IS READ FROM THE OWNER'S MAC, AND THE CRAWL READS WHAT IT READ
-# (owner, 2026-11-17: "Read Workday from my Mac"). From 2026-11-16 Workday
-# answered 429 to GitHub's runners from the FIRST request of a run - 39 of 42
-# tenants, Motorola at index 11 included - while the same code read all 42 from
-# the owner's machine the same hour. GitHub's addresses are shared with every
-# scraper on Azure; ours are not. So scripts/workday_snapshot.py runs on the
-# Mac (launchd, deploy/launchd/) and commits data/workday_snapshot.json, and a
-# run with GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml sets it) takes a
-# Workday board from that file instead of asking Workday.
-#
-# The file never hides a failure. A board the Mac could not read is an error
-# here too, said as the Mac's error. A board it has not read in
-# WORKDAY_SNAPSHOT_MAX_AGE, or never read, is asked live - and when that live
-# read fails, the failure names the snapshot's age, because the fix is then
-# the Mac's job, not the board.
-WORKDAY_SNAPSHOT = os.environ.get("GOVTECH_DOCK_WORKDAY_SNAPSHOT", "") not in ("", "0")
-WORKDAY_SNAPSHOT_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "workday_snapshot.json"
-WORKDAY_SNAPSHOT_MAX_AGE = dt.timedelta(hours=48)
-_WD_SNAP: dict | None = None
-_WD_SNAP_LOCK = threading.Lock()
+# WORKDAY IS ASKED LIVE, FROM WHERE THE CRAWL RUNS, AND NOWHERE ELSE (owner,
+# 2026-12-25: "comply with cloudflare, pause the mac workday read until we are
+# authorized"). From 2026-11-17 a run with GOVTECH_DOCK_WORKDAY_SNAPSHOT=1
+# (refresh.yml) took each Workday board from data/workday_snapshot.json, which
+# scripts/workday_snapshot.py wrote on the owner's Mac, because Workday
+# answered 429 to GitHub's runners. That is reading a refused target from
+# another machine and network, which Cloudflare's verified-bot review asks us
+# never to do. So the crawl no longer reads that file, whatever the variable
+# says: a Workday board is asked live like any other - robots.txt first, the
+# Workday gate's pacing, a Retry-After honoured - and a 429 that persists
+# leaves the board unread for the night (Unknown), never zero.
+# WORKDAY_SNAPSHOT stays, always False here, only because other scripts still
+# read the name; nothing in this file asks it.
+WORKDAY_SNAPSHOT = False
 
 # THE MAC'S OWN WORKDAY READ HOLDS A LOCK FOR AS LONG AS IT RUNS (review of
 # 2026-11-28). Workday's limit is on the caller, and the Mac is one caller,
@@ -290,40 +285,6 @@ def _utcnow() -> dt.datetime:
 def workday_key(ref) -> str:
     """The snapshot's key for one Workday ref: the ref itself, as JSON."""
     return json.dumps([str(x) for x in ref])
-
-
-def _workday_snapshot() -> dict:
-    global _WD_SNAP
-    with _WD_SNAP_LOCK:
-        if _WD_SNAP is None:
-            try:
-                _WD_SNAP = json.loads(WORKDAY_SNAPSHOT_PATH.read_text())
-            except (OSError, ValueError):
-                _WD_SNAP = {}
-        return _WD_SNAP
-
-
-def _workday_from_snapshot(ref, now: dt.datetime | None = None) -> tuple[list[dict] | None, str]:
-    """(rows, "") when the Mac read this board recently; (None, why not) otherwise.
-
-    Raises AtsError for a board the Mac read recently and could not read."""
-    entry = (_workday_snapshot().get("boards") or {}).get(workday_key(ref))
-    if not entry:
-        return None, "the Mac's Workday snapshot has no entry for this board"
-    try:
-        at = dt.datetime.fromisoformat(entry["read_at"])
-    except (KeyError, TypeError, ValueError):
-        return None, "the Mac's Workday snapshot entry has no readable date"
-    if at.tzinfo is None:
-        at = at.replace(tzinfo=dt.timezone.utc)
-    age = (now or _utcnow()) - at
-    if age > WORKDAY_SNAPSHOT_MAX_AGE:
-        return None, (f"the Mac last read this board {age.total_seconds() / 3600:.0f}h ago "
-                      f"(~/Library/Logs/sledjobs-workday.log says why)")
-    if entry.get("error"):
-        raise AtsError(f"{entry['error']} (read on the owner's machine, {entry['read_at'][:16]})")
-    # Copies: a caller that edits a row must not edit the next caller's row.
-    return [dict(r) for r in entry.get("rows") or []], ""
 
 
 class AtsError(Exception):
@@ -1000,6 +961,36 @@ def ask_robots(url: str) -> None:
     raise RobotsRefused(v.why, v.kind, v.error)
 
 
+# EVERY REQUEST ASKS robots.txt, A JSON FEED'S AND A POST'S INCLUDED (owner,
+# 2026-12-25: "comply with cloudflare"). Cloudflare's verified-bot review
+# found the boards' JSON feeds sent with no robots.txt asked -
+# api.smartrecruiters.com says "Disallow: /" to every crawler, and its list
+# and records went out every night - because _get, _post_json and the
+# single-hop helpers trusted their callers to have asked. Now each asks
+# itself (_asked) unless follow() asked that very address the moment
+# before it called it, so a hop is asked once, never twice and never not
+# at all; and _get follows a redirect only through follow(), every hop
+# asked, where it used to let the library follow one to any host unasked.
+_ASKED_HOP: contextvars.ContextVar = contextvars.ContextVar("ats_asked_hop", default=None)
+
+
+def _asked(url: str) -> str:
+    """`url` as it will be sent, once robots.txt has let this crawler read
+    it: the rules follow() asks of every hop (the path a browser reads,
+    a plain address, never TriNet's career page, robots.txt), asked here
+    for a request sent alone. Raises as follow() does - RobotsRefused for
+    a robots.txt that says no, an AtsError "network error" for one that did
+    not answer - so a board files the refusal as robots.txt's, not as the
+    network's. Asks nothing again of the address follow() is sending."""
+    if isinstance(url, str) and _ASKED_HOP.get() == url:
+        return url
+    url = _browser_path(url)
+    plain_address(url)
+    trinethire_not_career(url)
+    ask_robots(url)
+    return url
+
+
 def follow(url: str, one, *, hops: int = MAX_HOPS, may=None):
     """Fetch `url`, following redirects HERE so every hop asks robots.txt.
 
@@ -1025,7 +1016,13 @@ def follow(url: str, one, *, hops: int = MAX_HOPS, may=None):
         if may is not None:
             may(url)
         ask_robots(url)
-        resp = one(url)
+        # (the hop is asked: a request helper sent for exactly this address
+        # does not ask again - _asked)
+        token = _ASKED_HOP.set(url)
+        try:
+            resp = one(url)
+        finally:
+            _ASKED_HOP.reset(token)
         # (a stand-in response with no status is not a redirect either)
         loc = (getattr(resp, "headers", None) or {}).get("Location") \
             if getattr(resp, "status_code", 200) in REDIRECTS else None
@@ -1147,7 +1144,9 @@ def plain_address(u: str) -> None:
 
 
 def _one(url: str, **kw):
-    """One request, no redirects followed, paced and named like _get."""
+    """One request, no redirects followed, paced and named like _get, and
+    asked of robots.txt (_asked: by follow, or here)."""
+    url = _asked(url)
     _host_gate(url)
     try:
         return requests.get(url, headers=UA, timeout=TIMEOUT,
@@ -1171,8 +1170,8 @@ def resolve(url: str, *, may=None) -> str:
 def _page(url: str, *, same_host: bool = False, may=None, **kw):
     """_get for a PAGE, which asks the site's robots.txt first, at every
     redirect hop (owner's ruling, 2026-10-09; scripts/robots.py). The boards'
-    JSON feeds go through _get directly: they are interfaces published for
-    programs.
+    JSON feeds are asked the same way since 2026-12-25 ("comply with
+    cloudflare"): _get itself asks robots.txt of every request and every hop.
 
     `same_host`: and never leave the host that was asked. A board's own
     address that redirects somewhere else is not the board - a dead Jobvite
@@ -1193,8 +1192,15 @@ def _page(url: str, *, same_host: bool = False, may=None, **kw):
 
 
 def _get(url: str, *, fresh: bool = False, **kw):
-    """`fresh`: ask without the cache's validators, for an answer whose headers
+    """One GET, robots.txt asked first (_asked), and its redirects followed
+    only through follow(), which asks robots.txt at every hop; with
+    allow_redirects=False the one request alone, a redirect handed back.
+
+    `fresh`: ask without the cache's validators, for an answer whose headers
     are wanted and which the cache replayed without them."""
+    if kw.pop("allow_redirects", True) is not False:
+        return follow(url, lambda u: _get(u, fresh=fresh, allow_redirects=False, **kw))
+    url = _asked(url)
     _host_gate(url)
     headers = dict(UA)
     meta = _cache_read(url) if HTTP_CACHE and not fresh else None
@@ -1204,7 +1210,7 @@ def _get(url: str, *, fresh: bool = False, **kw):
         if meta.get("last_modified"):
             headers["If-Modified-Since"] = meta["last_modified"]
     try:
-        resp = requests.get(url, headers=headers, timeout=TIMEOUT, **kw)
+        resp = requests.get(url, headers=headers, timeout=TIMEOUT, allow_redirects=False, **kw)
     except requests.RequestException as exc:
         raise AtsError(f"network error: {exc}") from exc
     if resp.status_code == 304:
@@ -1217,15 +1223,20 @@ def _get(url: str, *, fresh: bool = False, **kw):
         # is our bookkeeping failing, not the site refusing, so ask again
         # plainly rather than reporting a board we cannot read - and ask
         # through the gate, because it is a second request at the same host.
+        # (The same address, robots.txt already asked of it; no redirect
+        # followed.)
         _host_gate(url)
-        resp = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+        try:
+            resp = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, **kw)
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
     if resp.status_code == 429:
         # HONOUR IT, not just report it. Per host, so one rude server does
         # not slow down 1,139 innocent ones.
         _back_off(url, resp)
-    # a redirect, handed back to follow() when the caller asked to see them
-    if (kw.get("allow_redirects") is False and resp.status_code in REDIRECTS
-            and resp.headers.get("Location")):
+    # a redirect, handed back: to follow(), which asks the next hop, or to a
+    # caller that asked to see it
+    if resp.status_code in REDIRECTS and (getattr(resp, "headers", None) or {}).get("Location"):
         return resp
     if resp.status_code != 200:
         raise AtsError(f"HTTP {resp.status_code} for {url}")
@@ -1271,14 +1282,21 @@ def _fix_encoding(resp) -> None:
 
 
 def _post_json(url: str, body: dict | list) -> dict | list:
+    """One POST of `body` as JSON, robots.txt asked first (_asked; owner,
+    2026-12-25: "comply with cloudflare"), and NO REDIRECT FOLLOWED: the
+    library would follow a 3xx to wherever it pointed, unasked, so a
+    redirect is the answer, and an error (Workday's list and count, Gem's)."""
+    url = _asked(url)
     _host_gate(url)
     try:
         resp = requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
-                             timeout=TIMEOUT)
+                             timeout=TIMEOUT, allow_redirects=False)
     except requests.RequestException as exc:
         raise AtsError(f"network error: {exc}") from exc
     if resp.status_code == 429:
         _back_off(url, resp)             # Workday pages ten deep; it will say so
+    if resp.status_code in REDIRECTS:
+        raise AtsError(f"HTTP {resp.status_code} for {url} (a redirect, not followed)")
     if resp.status_code != 200:
         raise AtsError(f"HTTP {resp.status_code} for {url}")
     try:
@@ -1442,6 +1460,19 @@ def _schema_posting(url: str) -> tuple[str, dict | None]:
                 continue
             return plain_html(node.get("description") or ""), _schema_comp(node)
     return "", None
+
+
+def refused_us(exc: BaseException) -> bool:
+    """Did a site turn this crawler away: a 401, a 403, a 429 (asked to slow
+    down, and its Retry-After honoured at the gate), or a Cloudflare
+    challenge? A target that did is left alone for the run - no other door,
+    machine or network is tried for it (owner, 2026-12-25: "comply with
+    cloudflare"; the Rippling reader stops at one). A robots.txt refusal is
+    its own kind (RobotsRefused): nothing was sent."""
+    return isinstance(exc, RateLimited) or (
+        isinstance(exc, AtsError) and not isinstance(exc, RobotsRefused) and (
+            bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
+            or "Cloudflare challenge" in str(exc)))
 
 
 def _details(rows: list[dict], read) -> list[dict]:
@@ -2301,6 +2332,7 @@ def _wd_send(url: str, body: dict):
     """One POST of `body`, as JSON, to a Workday host: paced at the host gate
     and named as _one names a request, no redirect followed, the answer left
     to be read as a stream (_wd_take)."""
+    url = _asked(url)                     # (follow asked it: asked once)
     _host_gate(url)
     try:
         return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
@@ -2946,72 +2978,53 @@ def _page_text(url: str) -> str:
 _NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
 
 
-RIPPLING_API = "https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs"
+RIPPLING_HOST = "ats.rippling.com"
 RIPPLING_BOARD = "https://ats.rippling.com/{slug}/jobs"
+# THE BOARD API IS NOT ASKED (owner, 2026-12-25: "comply with cloudflare").
+# From 2026-12-19 to 12-25 the list and each ad were read from
+# api.rippling.com/platform/api/ats/v1/board/<slug>/jobs because the board page
+# answered a Cloudflare challenge: a refused target read by another door,
+# which Cloudflare's verified-bot review asks us never to do. The name stays,
+# naming the board page, for scripts that count the host Rippling requests go
+# to (read_descriptions.ASKED_HOST); nothing is sent to the API.
+RIPPLING_API = RIPPLING_BOARD
 
 
 def fetch_rippling(slug: str) -> list[dict]:
-    """A Rippling board, read from the JSON its own board page reads.
+    """A Rippling board, read from its own public page on ats.rippling.com.
 
-    THE PAGE REFUSES US, THE API DOES NOT (2026-12-19). From the 2026-12-18
-    refresh on, ats.rippling.com/<slug>/jobs answers this crawler - named
-    honestly, robots.txt asked - with a Cloudflare challenge (HTTP 403,
-    cf-mitigated: challenge) on 40 of 42 boards, from GitHub and from a Mac
-    alike: a bot check, not a rate limit. The list that page renders is
-    api.rippling.com/platform/api/ats/v1/board/<slug>/jobs, which answers the
-    same crawler with its JSON (and has no robots.txt: no rules). So the list
-    is read there. A challenge or a 403 from the API is a refusal like the
-    page's: the board is unreadable tonight, and nothing here tries around it.
-    A 404 from the API (a board it does not expose) falls back to the page,
-    once. If the page does not serve the board either - since 2026-12-18 it
-    meets the challenge - the night's record is the API's 404, the page's
-    answer after it: an unknown slug answers that 404 (measured 2026-12-19),
-    so a dead or renamed board reads as gone, not hidden among the refused
-    (blind review, 2026-12-19).
+    THE PAGE, AND ONLY THE PAGE (owner, 2026-12-25: "comply with
+    cloudflare"). Rippling boards are server-rendered; job titles appear in
+    the page's embedded JSON, and are cut out of it, with the page text kept
+    where none is found. The page is asked as every page is: robots.txt at
+    every hop, the host gate's pacing, never off ats.rippling.com. Since the
+    2026-12-18 refresh it has answered this crawler with a Cloudflare
+    challenge (HTTP 403, cf-mitigated: challenge) on 40 of 42 boards. That is
+    the site refusing us, and the board is left UNREAD for the night - its
+    reason says so (_rippling_read) - never zero roles, and no other door
+    (the board API, a browser, another machine) is tried for it. The API
+    read of 2026-12-19 is undone.
 
-    THE ROW'S IDENTITY IS THE OLD PATH'S, ON PURPOSE. Posting ids are hashed
+    THE ROW'S IDENTITY IS THE BOARD'S, ON PURPOSE. Posting ids are hashed
     from url + location (build_board.posting_id), and every Rippling row has
     always carried the BOARD's url with no location. Promoting the posting's
-    own url, or the place the API now states, would re-key every Rippling role
-    and break every saved role and shared link pointing at one. Changing that
-    is the owner's call, not a side effect of changing where the list is read.
-    So the row is {title, "", board url}; the posting's own record rides as a
-    private key, for the description (FETCH_DETAILS).
-
-    ONE ROW A POSTING. The API lists a posting once per place it is offered
-    in, under one uuid; those are one requisition, kept once (its rows would
-    have shared an id anyway, url and location being the board's).
+    own url would re-key every Rippling role and break every saved role and
+    shared link pointing at one. Changing that is the owner's call. So the
+    row is {title, "", board url}; the posting's own page rides as a private
+    key, for the description (FETCH_DETAILS).
     """
-    board = RIPPLING_BOARD.format(slug=slug)
-    api = RIPPLING_API.format(slug=slug)
-    try:
-        resp = _page(api, same_host=True)
-    except AtsError as exc:
-        if str(exc) != f"HTTP 404 for {api}":
-            raise                    # a refusal, a 429, a network error: as it is
-        try:
-            return _rippling_page(slug)
-        except AtsError as page:
-            raise AtsError(f"HTTP 404 for {api} (the board API does not know the board; "
-                           f"its hosted page then answered: {str(page)[:160]})") from page
-    _rippling_not_challenged(resp, api)
-    items = _json(resp)
-    if not isinstance(items, list):
-        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
-    out: list[dict] = []
-    seen: set = set()
-    for item in items:
-        if not isinstance(item, dict):
-            continue
-        name, uuid = item.get("name"), item.get("uuid")
-        if not isinstance(name, str) or not name.strip():
-            continue
-        if isinstance(uuid, str) and uuid:
-            if uuid in seen:
-                continue             # the same posting in another place
-            seen.add(uuid)
-        out.append({"title": name, "location": "", "url": board,
-                    "_detail_url": _rippling_detail_api(slug, uuid)})
+    url = RIPPLING_BOARD.format(slug=slug)
+    resp = _rippling_read(url)
+    titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
+    if not titles:
+        return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
+    # The same __NEXT_DATA__ block those titles were cut out of also holds each
+    # posting's own url, which is where a Rippling description lives (the
+    # row's url stays the board's, see above).
+    detail = _rippling_urls(resp.text)
+    out = [{"title": t, "location": "", "url": url,
+            "_detail_url": _rippling_posting(slug, detail.get(plain(t), ""))}
+           for t in titles]
     if FETCH_DETAILS:
         _rippling_details(out)
     return out
@@ -3020,19 +3033,15 @@ def fetch_rippling(slug: str) -> list[dict]:
 def _rippling_refused(exc: BaseException) -> bool:
     """Did a request to Rippling answer a refusal: a challenge, robots.txt,
     a 401/403, or a 429 (slow down)? Any of those ends the night's asking."""
-    return isinstance(exc, RobotsRefused) or (
-        isinstance(exc, AtsError) and (
-            bool(re.match(r"HTTP (?:401|403|429)\b", str(exc)))
-            or "Cloudflare challenge" in str(exc)))
+    return isinstance(exc, RobotsRefused) or refused_us(exc)
 
 
 def _rippling_details(rows: list[dict]) -> None:
-    """Each posting's record, through _details, ONE AT A TIME so a refusal
-    stops the rest: after a challenge, a 403 or a 429 on one record nothing
-    more is sent to the host that refused (blind review, 2026-12-19: every
-    remaining posting was asked anyway). The rows already read keep what
-    they got; the rest keep their title and no ad, as any detail that would
-    not load."""
+    """Each posting's page, through _details, ONE AT A TIME so a refusal
+    stops the rest: after a challenge, robots.txt, a 403 or a 429 on one
+    posting nothing more is sent to the host that refused (blind review,
+    2026-12-19). The rows already read keep what they got; the rest keep
+    their title and no ad, as any detail that would not load."""
     refused: list = []
 
     def read(r):
@@ -3053,76 +3062,110 @@ def _rippling_details(rows: list[dict]) -> None:
 _RIPPLING_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 
 
-def _rippling_detail_api(slug: str, uuid) -> str:
-    """The API's record of one posting, or "" for an id that is not one."""
+def _rippling_posting(slug: str, url) -> str:
+    """A posting's own page as the board's payload names it, or "" for an
+    address that is not one of this board's postings on ats.rippling.com
+    (its last part a posting's uuid): nothing else is ever asked for it."""
+    if not isinstance(url, str):
+        return ""
+    uuid = url.rstrip("/").rsplit("/", 1)[-1]
+    return _rippling_page_of(slug, uuid)
+
+
+def _rippling_page_of(slug: str, uuid) -> str:
+    """The board's own page of one posting, or "" for an id that is not one."""
     if not isinstance(uuid, str) or not _RIPPLING_UUID.fullmatch(uuid):
         return ""
-    return f"{RIPPLING_API.format(slug=slug)}/{uuid}"
+    return f"{RIPPLING_BOARD.format(slug=slug)}/{uuid}"
 
 
 def _rippling_not_challenged(resp, url: str) -> None:
     """A Cloudflare challenge is a refusal, whatever status it came with
     (any cf-mitigated value, not only 'challenge'): the board is unreadable,
     and nothing is asked again to get past it (_rippling_details stops at
-    the first refused record)."""
+    the first refused posting)."""
     said = ((getattr(resp, "headers", None) or {}).get("cf-mitigated") or "").strip()
     if said:
-        raise AtsError(f"{url} answered with a Cloudflare challenge (cf-mitigated: {said[:40]}): "
-                       f"refused, read as unreadable")
+        raise AtsError(f"HTTP {getattr(resp, 'status_code', '?')}: {RIPPLING_HOST} refused our "
+                       f"crawler (a Cloudflare challenge, cf-mitigated: {said[:40]}), so the board "
+                       f"is left unread tonight and no other door is tried ({url})")
 
 
-def _rippling_page(slug: str) -> list[dict]:
-    """The board's hosted page, read as it was before the API: only where the
-    API does not expose the board (a 404). The page has answered a challenge
-    since 2026-12-18, which _get raises as the HTTP 403 it is."""
-    url = RIPPLING_BOARD.format(slug=slug)
-    resp = _page(url)
+def _rippling_read(url: str):
+    """One page on ats.rippling.com through _page (robots.txt at every hop,
+    the host gate, never off the host), or AtsError. A refusal is said as
+    the site refusing us - "HTTP 403: ats.rippling.com refused our
+    crawler ..." - so the board reads as unread, with the reason, and the
+    status still leads for whatever files it by status. robots.txt's own
+    refusal (RobotsRefused), a 429 (RateLimited, retried once at the gate
+    by the crawl) and a network error keep their own kinds."""
+    try:
+        resp = _page(url, same_host=True)
+    except (RobotsRefused, RateLimited):
+        raise
+    except AtsError as exc:
+        m = re.match(r"HTTP (401|403)\b", str(exc))
+        if m:
+            raise AtsError(f"HTTP {m.group(1)}: {RIPPLING_HOST} refused our crawler, so the board "
+                           f"is left unread tonight and no other door is tried ({url})") from exc
+        raise
     _rippling_not_challenged(resp, url)
-    titles = re.findall(r'"name"\s*:\s*"([^"]{4,90})"\s*,\s*"[^"]*url', resp.text)
-    if not titles:
-        return [{"title": "", "location": "", "url": url, "_pagetext": _strip(resp.text)}]
-    # The same __NEXT_DATA__ block those titles were cut out of also holds each
-    # posting's own url, whose last part is the posting's uuid: its record in
-    # the API is where a description is read (the row's url stays the board's,
-    # see fetch_rippling).
-    detail = _rippling_urls(resp.text)
-    out = [{"title": t, "location": "", "url": url,
-            "_detail_url": _rippling_detail_api(
-                slug, detail.get(plain(t), "").rstrip("/").rsplit("/", 1)[-1])}
-           for t in titles]
-    if FETCH_DETAILS:
-        _rippling_details(out)
-    return out
+    return resp
+
+
+def _rippling_items(raw: str) -> list[tuple[str, str]]:
+    """[(title, posting url)] in the board's embedded Next.js payload, in its
+    order, two postings under one title both kept."""
+    m = _NEXT_DATA.search(raw)
+    if not m:
+        return []
+    try:
+        data = json.loads(m.group(1))
+    except ValueError:
+        return []
+    props = ((data.get("props") or {}).get("pageProps") or {}) if isinstance(data, dict) else {}
+    found: list[tuple[str, str]] = []
+    for query in ((props.get("dehydratedState") or {}).get("queries") or []):
+        body = (query.get("state") or {}).get("data") if isinstance(query, dict) else None
+        for item in (body or {}).get("items", []) if isinstance(body, dict) else []:
+            if isinstance(item, dict) and isinstance(item.get("name"), str) \
+                    and isinstance(item.get("url"), str) and item["name"] and item["url"]:
+                found.append((plain(item["name"]), item["url"]))
+    return found
 
 
 def _rippling_urls(raw: str) -> dict[str, str]:
     """title -> posting url, from the board's embedded Next.js payload."""
-    m = _NEXT_DATA.search(raw)
+    return dict(_rippling_items(raw))
+
+
+def _rippling_post(url: str) -> dict:
+    """The posting record a posting's own page carries in its embedded
+    Next.js payload (props.pageProps.apiData.jobPost, as this reader read it
+    before 2026-12-19), or {} where the page carries none."""
+    m = _NEXT_DATA.search(_rippling_read(url).text)
     if not m:
         return {}
     try:
         data = json.loads(m.group(1))
     except ValueError:
         return {}
-    props = ((data.get("props") or {}).get("pageProps") or {})
-    found: dict[str, str] = {}
-    for query in ((props.get("dehydratedState") or {}).get("queries") or []):
-        body = (query.get("state") or {}).get("data")
-        for item in (body or {}).get("items", []) if isinstance(body, dict) else []:
-            if item.get("name") and item.get("url"):
-                found[plain(item["name"])] = item["url"]
-    return found
+    api = (((data.get("props") or {}).get("pageProps") or {}).get("apiData") or {}) \
+        if isinstance(data, dict) else {}
+    post = api.get("jobPost") if isinstance(api, dict) else None
+    if not isinstance(post, dict):
+        return {}
+    if not post.get("payRangeDetails") and api.get("payRangeDetails"):
+        post = dict(post, payRangeDetails=api.get("payRangeDetails"))
+    return post
 
 
 def _rippling_detail(url: str) -> tuple[str, dict | None]:
-    """One posting's record in the board API (.../jobs/<uuid>): the ad, in
-    named HTML parts ({"company": ..., "role": ...}, seen 2026-12-19), and
-    payRangeDetails. A record that is not the posting asked for reads as
-    nothing."""
-    resp = _page(url, same_host=True)
-    _rippling_not_challenged(resp, url)
-    post = _json(resp)
-    if not isinstance(post, dict) or post.get("uuid") != url.rsplit("/", 1)[-1]:
+    """One posting's page: the ad, in named HTML parts ({"company": ...,
+    "role": ...}) or one text, and payRangeDetails. A record naming another
+    posting's uuid reads as nothing."""
+    post = _rippling_post(url)
+    if not post or (post.get("uuid") and post.get("uuid") != url.rsplit("/", 1)[-1]):
         return "", None
     return _rippling_text(post), _rippling_comp(post.get("payRangeDetails"))
 
@@ -3141,35 +3184,29 @@ def _rippling_text(post: dict) -> str:
 
 def rippling_records(slug: str) -> list[tuple[str, str]]:
     """[(title, uuid)] of a board's own list, each posting once, in its order -
-    one request - or AtsError. FOR THE NIGHTLY READER of ads
+    one request, the board's page - or AtsError. FOR THE NIGHTLY READER of ads
     (read_descriptions): a Rippling row carries the BOARD's address on purpose
     (fetch_rippling: promoting the posting's own would move every id), so the
-    posting's record id is looked up here, the night it is wanted, and never
-    kept on the board. A board only its hosted page knows is not read."""
-    api = RIPPLING_API.format(slug=slug)
-    resp = _page(api, same_host=True)
-    _rippling_not_challenged(resp, api)
-    items = _json(resp)
-    if not isinstance(items, list):
-        raise AtsError(f"{api} answered {type(items).__name__}, not the board's list")
+    posting's id is looked up here, the night it is wanted, and never kept on
+    the board. Read from the page, never the board API (2026-12-25)."""
+    resp = _rippling_read(RIPPLING_BOARD.format(slug=slug))
     out: dict[str, str] = {}
-    for item in items:
-        if isinstance(item, dict) and isinstance(item.get("name"), str) \
-                and _rippling_detail_api(slug, item.get("uuid")):
-            out.setdefault(item["uuid"], plain(item["name"]))
-    return [(title, uuid) for uuid, title in out.items() if title]
+    for title, url in _rippling_items(resp.text):
+        page = _rippling_posting(slug, url)
+        if page and title:
+            out.setdefault(page.rsplit("/", 1)[-1], title)
+    return [(title, uuid) for uuid, title in out.items()]
 
 
 def rippling_ad(slug: str, uuid: str, title: str) -> str:
-    """One posting's ad from its record (one request), or AtsError for a record
-    that is not that posting under that title."""
-    url = _rippling_detail_api(slug, uuid)
+    """One posting's ad from its own page (one request), or AtsError for a
+    page that is not that posting under that title."""
+    url = _rippling_page_of(slug, uuid)
     if not url:
         raise AtsError(f"{str(uuid)[:60]!r} is not a Rippling posting's id")
-    resp = _page(url, same_host=True)
-    _rippling_not_challenged(resp, url)
-    post = _json(resp)
-    if not isinstance(post, dict) or post.get("uuid") != uuid or plain(str(post.get("name") or "")) != plain(title):
+    post = _rippling_post(url)
+    if not post or (post.get("uuid") and post.get("uuid") != uuid) \
+            or plain(str(post.get("name") or "")) != plain(title):
         raise OtherPosting(f"{url} does not answer as that posting")
     return _rippling_text(post)
 
@@ -8013,8 +8050,9 @@ def fetch_clearcompany(ref) -> list[dict]:
 # the crawler's own name at the host gate (_ph_send), any redirect refused
 # before anything is asked of where it points, the answer read as a stream
 # and refused past PHENOM_PAGE_MAX bytes as it arrives (the largest measured,
-# 435 rows, was 1.36 MB) - never ats._post_json, which asks robots.txt
-# nothing, lets the library follow redirects and takes a body whole. AN ANSWER
+# 435 rows, was 1.36 MB) - never ats._post_json, which takes a body whole
+# (and, until 2026-12-25, asked robots.txt nothing and let the library follow
+# redirects). AN ANSWER
 # IS READ ONLY WHOLE (phenom_answer): status 200, its hits its rows, its
 # totalHits its distinct postings by jobSeqNo, its eid.query the term sent
 # (the API echoes no data.keywords; eid.query stated the term on all nine
@@ -8331,6 +8369,7 @@ def _ph_send(url: str, body: dict):
     """One POST of `body`, as JSON, to the site's own API: paced at the host
     gate and named as _one names a request, no redirect followed, the answer
     left to be read as a stream (_ph_take)."""
+    url = _asked(url)                     # (follow asked it: asked once)
     _host_gate(url)
     try:
         return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
@@ -8343,8 +8382,8 @@ def _ph_post(url: str, body: dict) -> dict:
     """The site's API's answer to one POST, a JSON object, or AtsError: asked
     as a page is (_ph_take, one request a hop by _ph_send: robots.txt first,
     the crawler's own name, the host gate, no redirect, the stream cap) -
-    never by ats._post_json, which asks robots.txt nothing, lets the library
-    follow redirects and takes a body whole (2026-11-28)."""
+    never by ats._post_json, which takes a body whole (2026-11-28; until
+    2026-12-25 it also asked robots.txt nothing and followed redirects)."""
     raw, _ctype, _declared = _ph_take(url, lambda u: _ph_send(u, body))
     try:
         got = json.loads(raw.decode("utf-8"))
@@ -9291,7 +9330,7 @@ def amazonjobs_identity(ref) -> dict:
 # (www-api.ibm.com serves its home page at /robots.txt: no rules, allowed),
 # the crawler's own name at the host gate, no redirect followed, the answer
 # read as a stream refused past IBMC_PAGE_MAX bytes as it arrives. Never
-# ats._post_json, which asks robots.txt nothing.
+# ats._post_json, which takes a body whole.
 IBMC_PAGE = "https://www.ibm.com/careers/search"
 IBMC_HOSTS = ("ibm.com", "www.ibm.com")     # the whole network location a website on file may have (ibmcareers_off_site)
 IBMC_API = "https://www-api.ibm.com/search/api/v2"
@@ -11540,19 +11579,6 @@ def fetch(ats: dict) -> list[dict]:
     fn = FETCHERS.get(kind)
     if fn is None:
         raise AtsError(f"unsupported ats type: {kind}")
-    if kind == "workday" and WORKDAY_SNAPSHOT:
-        # Rows the Mac stored came out of plain_rows already; they go back as
-        # they were stored rather than through it twice.
-        rows, why_not = _workday_from_snapshot(ref)
-        if rows is not None:
-            return rows
-        try:
-            return plain_rows(fn(ref))
-        except RateLimited as exc:
-            exc.args = (f"{exc.args[0] if exc.args else exc}; {why_not}",)
-            raise
-        except AtsError as exc:
-            raise AtsError(f"{exc}; {why_not}") from exc
     # One normalisation point for sixteen fetchers. Doing it per fetcher means
     # the next one added quietly skips it, and the escape reaches the id - or,
     # now, the row comes back with no jd/comp keys at all and a consumer that

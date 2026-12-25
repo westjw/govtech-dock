@@ -8,11 +8,15 @@ BigBear.ai's iCIMS portals among them, the second one marked internal: 303
 postings in all. A person may still capture a role by hand; that is a reader,
 not a crawler.
 
-WHAT IT COVERS. Pages: careers pages, job-board pages, rendered pages,
-newsrooms, company sites read for a write-up or a submission, and every hop of
-a redirect on the way to one (ats.follow). NOT the job boards' documented JSON
-feeds (Greenhouse, Lever, Ashby and the rest), which are interfaces published
-for programs to call, and not a liveness check that reads no content.
+WHAT IT COVERS. Every request the crawler sends to somebody else's site
+(owner, 2026-12-25: "comply with cloudflare"): careers pages, job-board pages,
+rendered pages, newsrooms, company sites read for a write-up or a submission,
+the job boards' JSON feeds and POSTs (Greenhouse, Lever, SmartRecruiters,
+Workday and the rest), and every hop of a redirect on the way to any of them
+(ats.follow; ats._get and ats._post_json ask it themselves). Until 2026-12-25
+the JSON feeds were not asked, as interfaces published for programs, and
+Cloudflare's verified-bot review found api.smartrecruiters.com read that way
+under a robots.txt that disallows every crawler.
 
 THE RULES ARE RFC 9309's, and this module reads them itself. The standard
 library's urllib.robotparser predates the RFC and gets it wrong in ways that
