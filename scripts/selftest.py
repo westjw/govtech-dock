@@ -100815,7 +100815,7 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
     idx = {c["id"]: {"news": [{"url": f"https://{c['id']}.test/news"}], "fetched_on": "2026-12-01"} for c in cos}
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-cache-"))
     keep = (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
-            fp.ats.HTTP_CACHE, fp.dt, sys.argv)
+            fp.ats.HTTP_CACHE, fp.dt, sys.argv, fp.time)
     clock = [dt.datetime(2026, 12, 2, 0, 4, tzinfo=dt.timezone.utc)]           # 19:04 in New York the day before
     read: list = []
 
@@ -100830,12 +100830,18 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
             return clock[0]
     import types
 
+    ticks, short, stamps = [0.0], [()], []          # each visit takes 100s of the sweep's own clock
+
     def revisit(c, prior, listed=None):
-        read.append(c["id"])
+        ticks[0] += 100
+        cut = len(saved) == 0 and c["id"] == "c01"           # the deadline fell inside this one's visit
+        if not cut:
+            read.append(c["id"])
         return {"id": c["id"], "website": c["website"], "about": [], "fetched_on": Day.today().isoformat(),
-                "news": [{"url": f"{c['website']}/news", "text": "t"}]}
+                "news": [{"url": f"{c['website']}/news", **({"unread": fp.BUDGET_SPENT} if cut else {"text": "t"})}]}
     fp.revisit_news, fp.save, fp.save_index = revisit, (lambda r: None), (lambda i: None)
     fp.index, fp.load, fp.admin.read_companies = (lambda: idx), (lambda cid: {}), (lambda: cos)
+    fp.time = types.SimpleNamespace(monotonic=lambda: ticks[0], sleep=time.sleep, time=time.time)
     fp.dt = types.SimpleNamespace(date=Day, datetime=Now, timezone=dt.timezone, timedelta=dt.timedelta)
     saved, stored, per_day = {}, None, collections.defaultdict(set)
     try:
@@ -100848,12 +100854,17 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
                 shutil.copytree(stored, fp.ats.HTTP_CACHE)
             hit = "true" if stored and stored.name.startswith(utc) else "false" if stored else ""
             sys.argv = ["fetch_profiles.py", "--news", "--refetch", "--write", "--workers", "1", "--limit", "6",
-                        "--cache-hit", hit]
+                        "--cache-hit", hit, "--budget-seconds", "250" if n == 0 else "3600"]
             read.clear()
             with contextlib.redirect_stdout(io.StringIO()):
                 fp.main()
             per_day[utc].update(read)
             if hit != "true":
+                now = clock[0].strftime("%Y-%m-%dT%H:%MZ")
+                if n == 0:
+                    short[0] = tuple(read)
+                if fp.validators_file().exists():
+                    stamps.append((utc, {k for k, v in fp.validators_seen().items() if v == now}, set(read)))
                 stored = tmp / f"{utc}-saved"
                 fp.ats.HTTP_CACHE.mkdir(exist_ok=True)
                 shutil.copytree(fp.ats.HTTP_CACHE, stored)
@@ -100861,8 +100872,18 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
             clock[0] += dt.timedelta(hours=(7, 8, 4.6, 4.4)[n % 4])
     finally:
         (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
-         fp.ats.HTTP_CACHE, fp.dt, sys.argv) = keep
+         fp.ats.HTTP_CACHE, fp.dt, sys.argv, fp.time) = keep
         shutil.rmtree(tmp, ignore_errors=True)
+    # ONLY A NEWSROOM THAT WAS READ IS STAMPED (blind review, 2026-12-24). The sweep stops at
+    # its budget; a company it never reached, stamped with the rest, goes to the back of the
+    # queue with an old validator, which is the fault this order was written to end.
+    if not 0 < len(short[0]) < 6 or not stamps or len(stamps) != 4:
+        errors += fail(f"the saving run the budget cuts short read {len(short[0])} of 6, and {len(stamps)} of the "
+                       f"4 runs that save the cache wrote which newsrooms it holds")
+    for day, got, want in stamps:
+        if got != want:
+            errors += fail(f"the run that saved {day}'s cache stamped newsrooms it did not read "
+                           f"({sorted(got - want)}), or left out ones it did ({sorted(want - got)})")
     if len(saved) != 18 or min(saved.values()) < "2026-12-03":
         errors += fail(f"over four days of four runs, 6 of 18 newsrooms a run, the runs that save the cache read "
                        f"{len(saved)} of them (the oldest on {min(saved.values(), default=None)}): the others keep a "
