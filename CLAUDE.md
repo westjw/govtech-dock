@@ -9921,12 +9921,18 @@ fires.
   in the files about to be committed). A number is judged by the words beside it,
   in thirteen languages, and money, dates, requisition, RFP and standard numbers
   are left; an address counts however it is spelled ("name (at) host dot com").
+  WHAT SPARES A NUMBER IS NARROW: a number shaped as a telephone's (3-3-4, "+"
+  and a country code) is kept only after an id's own form ("Req ID", "Position
+  number", "RFP"), never after a loose "job", "page" or a host's ".org" - the
+  first version published "Contact us about this job: 602-555-0187" that way.
+  A number taken out is the word for a telephone for the next one on its line.
   `privacy.PHONE` is unchanged: it screens names, where there are no words to
   read. `suspects()` is a second, wider look, and an ad it still names is refused.
   A rule that gets stricter reaches the ads on file at the next crawl, or at once
-  with `jd_store.py --reclean --write` and a redraw. Not found: eight or nine
-  undivided digits with no word for a telephone, a contact or an address beside
-  them, and a number in words. `check_a_job_ad_carries_no_contact_detail` reads
+  with `jd_store.py --reclean --write` and a redraw. Not found: seven to nine
+  digits written as a count or an id is, with no word for a telephone or a
+  contact, no address and no other number beside them ("Ola Nordmann
+  (91234567)"), and a number in words. `check_a_job_ad_carries_no_contact_detail` reads
   every file in `data/jd/`.
   THE SHAPE OF AN AD is `ats._ad_shape_of`: a tag inside a sentence closes up, a
   source line end inside a paragraph is a space. The FLAT text (`plain_html`) is
@@ -9934,7 +9940,8 @@ fires.
   it. Lever sends every field twice and the plain copy can be short (one ad: 739
   of 5,873 characters), so `_lever_field` reads both. Zoho's list flattens the
   ad: the reader asks the posting's own page (`FLAT_IN_THE_LIST`), and a list
-  copy with no line break never replaces that reading.
+  copy with no line break never replaces that reading (a page flat itself waits
+  `REREAD_DAYS` like any other).
   `check_an_ad_keeps_its_words_and_its_shape`.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled

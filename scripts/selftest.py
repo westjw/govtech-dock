@@ -41849,6 +41849,12 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
     built from the first; and this check reads every file in data/jd/ with both,
     after proving on planted files that the reading sees what it is for.
 
+    AND WHAT SPARES A NUMBER IS NARROW (second review, the same day). The first
+    version let one loose word before a number call it an id - "org", "en",
+    "job", "page" - so "Contact us about this job: 602-555-0187" and
+    "www.<host>.org +1 602 ..." were published where the older, simpler rule had
+    masked them, and suspects() borrowed the same words and was blind to it.
+
     Every number below is invented; hosts are written .test and given a real
     ending at run time (privacy.is_address calls a .test address nobody's).
     """
@@ -41863,26 +41869,54 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
                "(555) - 123 - 4567", "555\u2013123\u20134567", "020 7946 0958", "01632 960 123", "0491 570 156",
                "Phone number is 12345678", "Phone:\n912 34 567", "Mobile 07700900123", "1-800-555-HELP",
                "(602) 555-HELP", "+44 (0)20 7946 0958", "\u260e 1234 5678", "M: 912 34 567", "555 0187 (cell)",
-               "https://wa.me/4512345678", "tel:+4512345678", "You may reach Jane at 5550187"],
+               "https://wa.me/4512345678", "tel:+4512345678", "You may reach Jane at 5550187",
+               # a loose word before it is no id
+               "www.acmegov.test +1 602 555 0187", "www.acmegov.test - 602-555-0187", "www.acmegov.test\n602-555-0187",
+               "Contact for this position: 602-555-0187", "Contact us about this job: 602-555-0187",
+               "Contact us about this job: 5550187", "To request help with a job posting: (602) 555-0187",
+               "For help with your account: 602-555-0187", "Phone # 602-555-0187", "Tel # 5550187", "Call #5550187",
+               "Contact Bob Page: 602-555-0187", "#602-555-0187", "Fax your contract: 602-555-0187",
+               "Call our org 602-555-0187", "Req. tel 5550187",
+               "Questions about case work? 602-555-0187", "Contact the job line 555-0187",
+               # in brackets, after a name, after a name and a title, with no colon
+               "Call Jane (555-0187)", "please call the HR line (555-0187)", "Call Jane Doe (Recruiter) 5550187",
+               "Contact Jane Doe 5550187", "please contact Human Resources Department 555-0187", "Ph 12345678",
+               "Ph: 9123 4567", "Questions? 555-0187", "800-GOV-JOBS",
+               # the second, and the seventh
+               "Call Jane at 555-0187 or John at 555-0188", "Phone: 555-0187 (Jane) / 5550188 (John)",
+               "Jane 602-555-0187, Ann 5550181, Bob 5550182, Cy 5550183, Di 5550184, Ed 5550185, Flo 5550186"],
         "da": ["tlf.: 12345678", "Tlf. 12 34 56 78 / 87 65 43 21", "Ring til Per Hansen p\u00e5 91234567.",
-               "0045 12 34 56 78", "+45 12 34 56 78", "22 34 56 78"],
+               "0045 12 34 56 78", "+45 12 34 56 78", "22 34 56 78", "Tlf. 70 10 20 30", "Telefon 2014 2034",
+               "Phone: 2014-2034", "\nT 12 34 56 78"],
         "nb": ["Telefon: 912 34 567", "912 34 567", "Ta kontakt med Kari Nordmann, 912 34 567.", "+4791234567",
-               "(+47) 912 34 567", "E-post: [address removed]\n91234567"],
+               "(+47) 912 34 567", "E-post: [address removed]\n91234567", "\n91234567\n[address removed]",
+               "Sp\u00f8rsm\u00e5l om stillingen rettes til HR-sjef Ola Nordmann (91234567).",
+               "ring gjerne Kari Nordmann (HR) 91234567", "Telefon 815 00 000",
+               "Kontakt Kari Nordmann p\u00e5 91234567 eller avdelingsleder Ola Nordmann p\u00e5 98765432.",
+               "Kontakt Ola Nordmann, 912 34 567, eller Kari Nordmann, 91234567",
+               "Kontaktpersoner:\nKari Nordmann\nSalgsdirekt\u00f8r\n91234567",
+               "Kari Nordmann, leder, 912 34 567\nOla Nordmann, 98765432"],
         "sv": ["Ring Anna p\u00e5 070-123 45 67", "Telefon 08-123 456 78", "v\u00e4xel 08-12 34 56"],
         "fi": ["Soita numeroon 040 123 4567", "puh. 0401234567", "puh. 09 123 4567", "+358 40 123 4567"],
         "de": ["Rufen Sie uns an unter 0511/1234567-12", "Tel. (0511) 12 34 - 567", "Tel.: 030 123456",
                "Handy: 0151 23456789"],
-        "fr": ["T\u00e9l. : 01 23 45 67 89", "01 23 45 67 89", "appelez le 0612345678", "+33 1 23 45 67 89"],
+        "fr": ["T\u00e9l. : 01 23 45 67 89", "01 23 45 67 89", "appelez le 0612345678", "+33 1 23 45 67 89",
+               "Appelez-nous en 01 23 45 67 89", "Contacter le recruteur 0612345678"],
         "nl": ["Bel 06-12345678", "Bel ons op 06 1234 5678", "Telefoonnummer 0201234567"],
         "es": ["Tel\u00e9fono: 612 345 678", "Llama al 612 345 678.", "m\u00f3vil 612345678",
-               "Tel\u00e9fono (55) 1234 5678"],
-        "pt": ["Telem\u00f3vel: 912 345 678", "Ligue para +351 912 345 678", "Celular 11 91234-5678"],
+               "Tel\u00e9fono (55) 1234 5678", "Ll\u00e1manos en +34 612 345 678", "Contacta en 612 345 678",
+               "Contacta con Mar\u00eda Garc\u00eda (612 345 678)", "Contacta con Mar\u00eda Garc\u00eda en el 612 345 678",
+               "Contacta con Mar\u00eda Garc\u00eda en el 612 34 56 78", "Preguntas: Mar\u00eda Garc\u00eda 612345678"],
+        "pt": ["Telem\u00f3vel: 912 345 678", "Ligue para +351 912 345 678", "Celular 11 91234-5678",
+               "Entre em contato: (11) 91234-5678"],
         "ro": ["Telefon: 0722 123 456", "suna\u021bi la 0722.123.456"],
         "it": ["Cellulare 333 1234567", "chiamare lo 02 1234567"],
-        "pl": ["tel. kom. 601 234 567", "tel. 22 123 45 67", "Zadzwo\u0144: 601-234-567"]}
+        "pl": ["tel. kom. 601 234 567", "tel. 22 123 45 67", "Zadzwo\u0144: 601-234-567",
+               "Osoba do kontaktu: Jan Kowalski 601 234 567"]}
+    real = lambda s: re.sub(r"(?<![a-z])test(?![a-z])", "org", s)   # noqa: E731 - assembled here, written nowhere
     for lang, lines in gone.items():
         for line in lines:
-            text = pad + line + "\n\nWe value grit."
+            text = pad + real(line) + "\n\nWe value grit."
             kept = jd_store.clean(text)[0]
             left = re.sub(r"\D", "", kept)
             if left or ac.NUMBER_REMOVED not in kept or not kept.endswith("We value grit.") \
@@ -41905,7 +41939,21 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
         "phone support, 24/7 365 days", "Phone interview 01/15/2027", "Contact center, 10 2024 to 12 2025",
         "10 20 30 40 50", "25 50 75 90", "01 02 03 04 05", "Ring us 08.00 - 17.00", "10/100/1000 Ethernet",
         "250/500/1000 users", "IP 192.168.100.200", "Call 911", "Text 12345", "EIN 12-3456789",
-        "Mobile: 60 000 000 downloads", "Employee telephone stipend 1200 2026", "Kontakt senest 30.11.2025"]
+        "Mobile: 60 000 000 downloads", "Employee telephone stipend 1200 2026", "Kontakt senest 30.11.2025",
+        # an id in its own form, whatever its shape
+        "Requisition number: 602-555-0187", "Position Number: 602 555 0187", "Job ID 6025550187",
+        "Phone interview. Job number 12345678", "Org.nr. 912 345 678", "Phone: [number removed] | Job ID: 12345678",
+        # salaries, bands, models and counts beside a word for a telephone
+        "Recruiter: 80000 - 100000", "Recruiter: 85000 to 105000", "Call Center Agent: 35000 - 45000",
+        "Salary for direct hire: 100000-120000", "Direct quota of 1000000 to 1500000", "Reach 1500000 residents",
+        "Reach 1534000 more residents", "Smartphone Engineer: 80000 - 100000", "Recruiter: 120 000 - 140 000",
+        "Cell phone budget: 15000000", "Contact Center Agent 1234567",
+        "mobile app: 4500000 downloads", "Direct budget responsibility of 15000000", "Phone allowance: 1200000 COP",
+        "GSM 850/900/1800/1900 MHz", "GSM 850/900/1800/1900", "P25 mobile 136-174/380-470/764-870 MHz",
+        "Cisco Unified IP Phone 7940/7960/8841", "Phone systems: Cisco 7940 7960 8841",
+        "Cell phone 2025-2026 stipend", "Zoom Phone 2024 2025 2026", "Contact Center (2000-2500 seats)",
+        "contact volumes (1200-1500)", "Contact Center 1234567", "NIST SP 800-53 800-171 800-172 2020",
+        "Shifts 0700-1530 0800-1630", "https://acme.test/a/02123456-1234-5678-9012-123456789012"]
     for line in stays:
         text = pad + line + ", and more."
         kept = jd_store.clean(text)[0]
@@ -41913,23 +41961,28 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
             errors += fail(f"an ad's own figures are taken out as a telephone number (or the ad refused): "
                            f"{line!r} became {kept[len(pad):]!r}")
     # ADDRESSES HOWEVER TYPED, and however our own tag stripping left them
-    real = lambda s: re.sub(r"(?<![a-z])test(?![a-z])", "org", s)   # noqa: E731 - assembled here, written nowhere
     for line in ("jane (at) acmegov.test", "jane [at] acmegov [dot] test", "jane @ acmegov.test",
                  "jane@ acmegov.test", "jane@acmegov .test", "jane@acmegov. test", "jane at acmegov dot test",
                  "jane.doe AT acmegov DOT test", "jane@acmegov[.]test", "jane(at)acmegov(dot)test",
                  "jane_at_acmegov_dot_test", "jane%40acmegov.test", "jane&#64;acmegov.test",
                  "jane at hr dot acmegov dot test", "E-mail: jane at acmegov.test", "jane (at) acmegov punkt test",
-                 "jos\u00e9 (at) acmegov.test", "jane@\nacmegov.test"):
+                 "jos\u00e9 (at) acmegov.test", "jane@\nacmegov.test",
+                 "jane.doe at acmegov.test", "jane.doe -at- acmegov -dot- test", "jane -at- acmegov.test",
+                 "jane-at-acmegov-dot-test", "jane.doe(a)acmegov.test", "jane\uff20acmegov.test",
+                 "jane \ufe6b acmegov.test", "jane arroba acmegov punto test", "jane snabel-a acmegov.test",
+                 "jane@m\u00fcnchen-acmegov.test", "mail @ acmegov.test", "email @ acmegov.test"):
         text = pad + "Write to " + real(line) + " today."
         kept = jd_store.clean(text)[0]
-        if "acmegov" in kept or "jane" in kept or "[address removed]" not in kept or not kept.endswith(" today.") \
+        if re.search("acmegov|jane|doe|mail @", kept) or "[address removed]" not in kept or not kept.endswith(" today.") \
                 or not jd_store.leaks(text) or jd_store.leaks(kept):
             errors += fail(f"an address written {line!r} is kept in an ad, or not seen as a leak: "
                            f"{kept[len(pad):].replace('org', 'test')!r}")
     for line in ("from an @acme.test address", "only from @acme.test and @acme-gov.test addresses",
                  "apply at acmegov.test", "Email us at acmegov.test", "follow us @AcmeGov on Instagram",
                  "find us @ Acme. In 2025", "Innovation@Scale", "the DOT at Ohio dot the i", "5 @ 10.00",
-                 "experience (at least 5 years)"):
+                 "experience (at least 5 years)", "an email @acmegov.test address", "Node.js at acmegov.test",
+                 "Join the team.Apply at acmegov.test", "U.S. at acmegov.test", "one-at-a-time.test",
+                 "the 401(a) plan at acmegov.test"):
         text = pad + real(line) + "."
         if jd_store.clean(text)[0] != text or jd_store.refusal(text):
             errors += fail(f"words that name no mailbox are taken out as an address: {line!r}")
@@ -41944,19 +41997,47 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
                 or jd_store.refusal(leaky) != "leak" or ac.suspects(pad + "Phone support since 2019 2020, 24/7."):
             errors += fail("the second look (ad_contacts.suspects) does not see a number the scrub has no rule "
                            "for, or sees one in a pair of years: a hole in the scrub is a hole in both")
+        # (nor by a loose word, which is what let the scrub's own hole through)
+        for line in ("Contact us by phone about this job: 602-555-0187", "Phone # 602-555-0187",
+                     "Contact by phone in this case: 5550187", "Call [number removed] or Ola 98765432"):
+            if jd_store.refusal(pad + line) != "leak":
+                errors += fail(f"the second look is blind to {line!r}: it spares a number by the scrub's own words")
+        # AN AD ON FILE THAT CANNOT BE CLEANED leaves the file
+        if jd_store.recleaned({"text": leaky, "chars": len(leaky), "ids": ["a"]}) is not None:
+            errors += fail("jd_store.recleaned hands back an ad on file that still carries a number")
     finally:
         ac.numbers = keep
+    # ... and so for an address, with the scrub's rules for one gone; and as the
+    # file's own ASCII spells it, with everything else gone
+    keep_all = ac.scrub_addresses, ac.carries
+    try:
+        ac.scrub_addresses = lambda t: t
+        leaky = pad + real("Write to jane @ acmegov.test today")
+        if not ac.suspects(leaky) or jd_store.refusal(leaky) != "leak":
+            errors += fail("the second look does not see an address the scrub has no rule for")
+        ac.carries = lambda t: False
+        if not jd_store.leaks(pad + real("\u00e9@acmegov.test")) or jd_store.leaks(pad):
+            errors += fail("jd_store.leaks does not read an ad as its file spells it: the repository's own check "
+                           "reads the escaped letters as an address and stops the next night")
+    finally:
+        ac.scrub_addresses, ac.carries = keep_all
+    # a bracket goes with its pair, never half of it
+    for line in ("Ask Jane (602 555 0187) first", "Call Jane (555-0187) first", "Call Jane (1 602) 555-0187 first"):
+        if not ac.scrub_numbers(line).endswith(" Jane [number removed] first"):
+            errors += fail(f"a number in brackets leaves half a pair: {ac.scrub_numbers(line)!r}")
     # ONE MALFORMED FIELD COSTS SECONDS, not the night: every pattern is linear
     import time as _time
     t0 = _time.process_time()
-    for unit in ("1 ", "1.", "(1", "a@", "a.", "a-", "x at y ", "[at] ", "+1 ", "12 34 ", "tel ", "a@a-", "0"):
+    for unit in ("1 ", "1.", "(1", "a@", "a.", "a-", "x at y ", "[at] ", "+1 ", "12 34 ", "tel ", "a@a-", "0",
+                 "a.bc", "a.bc at ", "-at-", "-dot-", "Ab ", "[number removed] or Ab Cd ", "call A ", "/800", "job id ",
+                 "9" * 5000 + " " + "8" * 5000 + " "):
         dense = unit * (30_000 // len(unit))
         ac.suspects(dense)
         ac.scrub_numbers(ac.scrub_addresses(dense))
     spent = _time.process_time() - t0
     if spent > 4:
-        errors += fail(f"the look for contact details took {spent:.0f}s of CPU on thirteen malformed texts of "
-                       f"30,000 characters (about 0.8s when every pattern is linear)")
+        errors += fail(f"the look for contact details took {spent:.0f}s of CPU on malformed texts of "
+                       f"30,000 characters each (about 2s when every pattern is linear)")
 
     # EVERY FILE IN data/jd/, by both looks - and the reading proved on planted
     # files first, or a clean answer means nothing
