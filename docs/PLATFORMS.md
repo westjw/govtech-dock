@@ -81,39 +81,39 @@ measured_on lists the days the code or the research records a live measurement; 
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-12-21. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-12-25. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
-| `unknown` (no board on file) | 924 | 0 |
-| [`html`](#a-careers-page-html) | 881 | 113 |
-| [`greenhouse`](#greenhouse) | 127 | 78 |
-| [`ashby`](#ashby) | 98 | 52 |
-| [`workday`](#workday) | 61 | 49 |
-| [`bamboohr`](#bamboohr) | 56 | 20 |
-| [`paylocity`](#paylocity) | 51 | 14 |
+| `unknown` (no board on file) | 915 | 0 |
+| [`html`](#a-careers-page-html) | 867 | 109 |
+| [`greenhouse`](#greenhouse) | 127 | 77 |
+| [`ashby`](#ashby) | 98 | 51 |
+| [`workday`](#workday) | 61 | 47 |
+| [`bamboohr`](#bamboohr) | 56 | 21 |
+| [`paylocity`](#paylocity) | 49 | 13 |
 | [`lever`](#lever) | 46 | 20 |
-| [`rippling`](#rippling) | 42 | 18 |
+| [`rippling`](#rippling) | 42 | 19 |
 | [`workable`](#workable) | 36 | 15 |
 | [`jazzhr`](#jazzhr) | 27 | 5 |
 | [`adp`](#adp-workforce-now) | 18 | 5 |
 | [`breezy`](#breezy-hr) | 14 | 3 |
 | [`comeet`](#comeet-spark-hire-recruit) | 12 | 6 |
 | [`icims`](#icims) | 12 | 0 |
-| [`teamtailor`](#teamtailor) | 12 | 4 |
+| [`teamtailor`](#teamtailor) | 12 | 3 |
 | [`gusto`](#gusto) | 7 | 0 |
 | [`jibe`](#jibe-icims-talent-cloud) | 7 | 0 |
 | [`smartrecruiters`](#smartrecruiters) | 6 | 3 |
 | [`successfactors`](#sap-successfactors-career-site-builder) | 6 | 5 |
 | [`jobvite`](#jobvite) | 5 | 4 |
-| [`phenom`](#phenom) | 5 | 5 |
+| [`phenom`](#phenom) | 5 | 4 |
 | [`pinpoint`](#pinpoint) | 5 | 3 |
 | [`recruitee`](#recruitee) | 5 | 4 |
 | [`zohorecruit`](#zoho-recruit) | 5 | 0 |
 | [`applicantpro`](#applicantpro-isolved) | 4 | 2 |
 | [`eightfold`](#eightfold) | 4 | 4 |
 | [`trinethire`](#trinet-hire) | 4 | 2 |
-| [`gem`](#gem) | 3 | 1 |
+| [`gem`](#gem) | 3 | 0 |
 | [`hirebridge`](#hirebridge) | 3 | 2 |
 | [`clearcompany`](#clearcompany) | 2 | 1 |
 | [`jobscore`](#jobscore) | 2 | 1 |
@@ -141,11 +141,11 @@ From data/companies.json as last refreshed 2026-12-21. **On file** is how many c
 
 **How to spot it.** Any careers page with no board behind it that another reader takes. Discovery also files several vendors' addresses as html (discover_ats.MARKERS): paycomonline.net's jobs?clientkey= list, clearcompany.com, dayforcehcm.com, recruiting.ultipro.com/\<TENANT>, taleo.net, avature.net, csod.com and careers.hibob.com.
 
-**How it publishes.** The page itself. refresh.py's reader, fetch_html, returns one pseudo-row carrying the page's visible text for the classifier (a page under 400 characters raises: likely JavaScript-rendered). build_board reads the same page with fetch_html_titles, which counts a link only when its address looks like a job's and its text like a title, needs two, deduplicates on the link, and takes schema.org JobPosting blocks already in the page; a shell falls back to a headless browser (render_fetch.fetch_rendered) within the nightly render budget.
+**How it publishes.** The page itself. refresh.py's reader, fetch_html, returns one pseudo-row carrying the page's visible text for the classifier (a page under 400 characters raises: likely JavaScript-rendered). build_board reads the same page with fetch_html_titles, which counts a link only when its address looks like a job's and its text like a title, needs two, deduplicates on the link, and takes schema.org JobPosting blocks already in the page; a shell falls back to a headless browser (render_fetch.fetch_rendered) within the nightly render budget, and only when the plain read answered normally: a page that refused the crawler (robots.txt, HTTP 401, 403 or 429, a challenge) is never rendered since 2026-12-25 (the owner: "comply with cloudflare").
 
 **Public link** (`build_board.board_url`). The ref (the page's address).
 
-**robots.txt.** Asked at every hop (ats.\_page). A rendered read walks the address's redirects with ats.resolve first and keeps nothing from a page whose final address is refused.
+**robots.txt.** Asked at every hop (ats.\_page). In a rendered read the browser asks robots.txt for every request it makes, the page's scripts, data requests and frames included, and aborts each one robots.txt closes since 2026-12-25 (the owner: "comply with cloudflare"). A rendered read walks the address's redirects with ats.resolve first and keeps nothing from a page whose final address is refused.
 
 **Where it names its employer.** Names nobody: board_says' html branch records the page's own host and counts its titles ('html board: the page's own host'), and html is not in NAMES_ITS_EMPLOYER, so an html board can never pass proven().
 
@@ -158,7 +158,7 @@ From data/companies.json as last refreshed 2026-12-21. **On file** is how many c
 
 <!-- live -->
 
-On file today: 881 companies, 113 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 867 companies, 109 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -271,7 +271,7 @@ On file today: 4 companies (Caselle, GPS Insight, LYT, Springbrook Software), 2 
 
 **Public link** (`build_board.board_url`). https://jobs.ashbyhq.com/\<slug>
 
-**robots.txt.** Not asked by the reader: it reads Ashby's documented feed through ats.\_get (exempt under the owner's ruling of 2026-10-09). The identity probe reads the board's own page, jobs.ashbyhq.com/\<slug>, through verify_boards.\_board_page, robots.txt asked at every hop. What either host's robots.txt says is not recorded.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the reader reads Ashby's documented feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. The identity probe reads the board's own page, jobs.ashbyhq.com/\<slug>, through verify_boards.\_board_page, robots.txt asked at every hop. api.ashbyhq.com/robots.txt answered 401 when measured on 2026-12-25: no rules, so the feed is allowed.
 
 **Where it names its employer.** The feed names nobody ({jobs, apiVersion}). The board's own page assigns window.\_\_appData, whose organization block carries the display name and the website the employer gave Ashby: verify_boards.board_says reads the feed, then \_ashby_page states organization.name and gives publicWebsite as the site proven() holds to the one on file. A board marked isDemoOrg names nobody. The slug (hostedJobsPageSlug) is never a name: 'snd' is Social News Desk.
 
@@ -281,7 +281,7 @@ On file today: 4 companies (Caselle, GPS Insight, LYT, Springbrook Software), 2 
 
 <!-- live -->
 
-On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 98 companies, 51 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -295,7 +295,7 @@ On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). https://\<slug>.bamboohr.com/careers
 
-**robots.txt.** Not asked by the reader (ats.\_get, exempt under the owner's ruling of 2026-10-09). The identity probe reads the careers page through verify_boards.\_board_page, robots.txt at every hop. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the list and each posting's detail through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. The identity probe reads the careers page through verify_boards.\_board_page, robots.txt at every hop. Measured 2026-12-25 on three tenants (bibliu, euna and yuja.bamboohr.com): the \* group disallows nothing, so the list and the detail are allowed.
 
 **Where it names its employer.** The list names nobody. The careers page states the name in og:site_name, and NOT in its \<title>, which is the bare word 'BambooHR' on every board: verify_boards.\_bamboohr reads the list for the count, then \_bamboohr_page.
 
@@ -307,7 +307,7 @@ On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 56 companies, 20 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 56 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -321,7 +321,7 @@ On file today: 56 companies, 20 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). https://\<slug>.breezy.hr
 
-**robots.txt.** Not asked for the feed (ats.\_get, exempt under the owner's ruling of 2026-10-09). The posting pages behind FETCH_DETAILS and the probe's fallback page are read as pages, robots.txt at every hop. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each; the posting pages behind FETCH_DETAILS and the probe's fallback page are read as pages, robots.txt at every hop. Measured 2026-12-25 on three tenants (wavetronix, truleo and votingworks.breezy.hr): the \* group disallows nothing (only AhrefsBot is closed), so /json is allowed.
 
 **Where it names its employer.** Stated in the feed: company.name on every position, never company.friendly_id, which repeats the slug ('vetro-fibermap-inc' where the name is 'VETRO, Inc'). An empty feed ('[]', Polco's) names nobody, so verify_boards.\_breezy falls back to the hosted page's breezy-doc-title meta (\_breezy_page); not its og:title, which is a slogan the employer types ('Join Our Team').
 
@@ -460,7 +460,7 @@ On file today: 4 companies (Aventiv Technologies, Eightfold AI, Qlik, UKG), 4 of
 
 **Public link** (`build_board.board_url`). https://jobs.gem.com/\<slug>
 
-**robots.txt.** Not asked: a POST (ats.\_post_json). Not measured.
+**robots.txt.** Asked before the POST since 2026-12-25 (the owner: "comply with cloudflare"): ats.\_post_json asks robots.txt for the endpoint itself and follows no redirect. jobs.gem.com/robots.txt answered 503 when measured on 2026-12-25, and a robots.txt answering 5xx keeps its host out until it answers (robots.py, an hour at a time), so a Gem board reads Unknown while it does.
 
 **Where it names its employer.** Stated by the board's own API, in the one call the reader makes: jobBoardExternal.teamDisplayName (verify_boards.\_gem). A slug that does not exist answers jobBoardExternal null and names nobody.
 
@@ -471,7 +471,7 @@ On file today: 4 companies (Aventiv Technologies, Eightfold AI, Qlik, UKG), 4 of
 
 <!-- live -->
 
-On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 3 companies (City Detect, Nutrislice, Token Transit), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -490,7 +490,7 @@ On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them w
 
 **Public link** (`build_board.board_url`). https://job-boards.greenhouse.io/\<slug>
 
-**robots.txt.** Not asked: a documented feed read through ats.\_get (exempt under the owner's ruling of 2026-10-09); the probe reads the same feed. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the documented feed is read through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each; the probe reads the same feed. boards-api.greenhouse.io/robots.txt closes only /embed/ (measured 2026-12-25), so /v1/boards/\<slug>/jobs is allowed.
 
 **Where it names its employer.** Stated in the feed: company_name on every job. verify_boards.board_says keeps every distinct name (a parent's hub stamps different names on different jobs) and the apply hosts of the first eight. judge() still reads it with the older substring test, under which a parent passes ('Jacobs' for 'StreetLight Data (Jacobs)'); proven() requires every name to equal the record's.
 
@@ -502,7 +502,7 @@ On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them w
 
 <!-- live -->
 
-On file today: 127 companies, 78 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+On file today: 127 companies, 77 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
 
 <!-- /live -->
 
@@ -665,7 +665,7 @@ On file today: 27 companies, 5 of them with roles. The last sweep (2026-11-22): 
 
 **Public link** (`build_board.board_url`). board_url links the ref when it is a full address, else the company's website.
 
-**robots.txt.** Not asked: read through ats.\_get as a feed. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. Not measured: on 2026-12-25 no Jibe careers host's robots.txt answered with a file (five timed out or did not resolve, two answered with a redirect, which keeps the host out), in the iCIMS outage that began on 2026-12-18.
 
 **Where it names its employer.** Stated on every posting: hiring_organization. verify_boards.board_says asks the first 50 postings and marks the names stated only when that page covers the count the site gives (or came back short of a full page); a longer site keeps its names unstated, for the owner's queue.
 
@@ -808,7 +808,7 @@ On file today: 1 company (Tyler Technologies), 1 with roles. The last sweep (202
 
 **Public link** (`build_board.board_url`). https://jobs.lever.co/\<slug>
 
-**robots.txt.** Not asked for the feed (ats.\_get, exempt under the owner's ruling of 2026-10-09). The identity probe reads the board's page, jobs.lever.co/\<slug>, through verify_boards.\_board_page, robots.txt at every hop, as a stream cut after 64 KB. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. The identity probe reads the board's page, jobs.lever.co/\<slug>, through verify_boards.\_board_page, robots.txt at every hop, as a stream cut after 64 KB. api.lever.co/robots.txt allows / to every crawler (measured 2026-12-25).
 
 **Where it names its employer.** The feed names nobody. The board's own page states the display name the employer set in Lever, in its twitter:title meta (not \<title>, which carries whatever trailing space the employer typed, nor og:title, which adds 'jobs'): verify_boards.board_says reads the feed, then \_lever_page. 'Swiftly, Inc.' where the slug is goswift.
 
@@ -881,7 +881,7 @@ On file today: 1 company (Oracle), 1 with roles. The last sweep (2026-11-22): di
 
 <!-- live -->
 
-On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 49 companies, 13 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -901,7 +901,7 @@ On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). The site's own search page, \<baseUrl>search-results (build_board.board_url; the desk's card opens the same).
 
-**robots.txt.** Asked at every hop through ats.follow, for a page (ats.\_ph_read) and for a POST to the API alike (ats.\_ph_post: both through ats.\_ph_take, never ats.\_post_json, which asks none); the stock Phenom file (User-agent \* only) closes \*/apply, \*/jobcart, \*/px-widgets, \*/chatbot and the like, and allows search-results, keyword search, paging, postings, the locale sitemap and the API at /widgets on every host measured. careers.fiserv.com gives Disallow: / to 22 named aggregator and scraper agents and leaves the \* group, which this crawler falls under, Phenom's stock rules. www.qualtrics.com's own 30 KB file closes /phenom/ (its staging site) and /search/, and nothing under /careers/, where its API is (/careers/widgets). Measured 2026-11-23; re-read 2026-11-27 on careers.wexinc.com, careers.conduent.com and www.qualtrics.com, and 2026-11-28 on careers.snowflake.com, www.qualtrics.com, careers.fiserv.com and careers.conduent.com.
+**robots.txt.** Asked at every hop through ats.follow, for a page (ats.\_ph_read) and for a POST to the API alike (ats.\_ph_post: both through ats.\_ph_take, never ats.\_post_json, which asked none before 2026-12-25); the stock Phenom file (User-agent \* only) closes \*/apply, \*/jobcart, \*/px-widgets, \*/chatbot and the like, and allows search-results, keyword search, paging, postings, the locale sitemap and the API at /widgets on every host measured. careers.fiserv.com gives Disallow: / to 22 named aggregator and scraper agents and leaves the \* group, which this crawler falls under, Phenom's stock rules. www.qualtrics.com's own 30 KB file closes /phenom/ (its staging site) and /search/, and nothing under /careers/, where its API is (/careers/widgets). Measured 2026-11-23; re-read 2026-11-27 on careers.wexinc.com, careers.conduent.com and www.qualtrics.com, and 2026-11-28 on careers.snowflake.com, www.qualtrics.com, careers.fiserv.com and careers.conduent.com.
 
 **Where it names its employer.** verify_boards.\_phenom reads the unfiltered search page once: its og:site_name ('Conduent', 'Qualtrics', 'WEX', 'Fiserv', 'Adobe'), agreeing with its \<title> where that is in a shape measured ('Search results | Find available job openings at X', 'Jobs at X', 'Job Openings at X', 'X Job Openings: Search Results', 'Job Search | Explore Careers at X'); with no og:site_name (Snowflake's search page) the title alone, and with neither, nothing. Never a row's or a posting's client (Conduent's rows name the end clients it serves), never a posting's companyName (a subsidiary's legal name, 'Conduent Commercial Solutions, LLC'), refNum, the host or twitter:site (WEX's reads '@Lychee shadow'). n is the page's totalHits, the whole locale board's postings - the size gate's number too, from the same one read - and it must hold what the reader reads of the board: postings read past it (a page in the zero shape, or counting fewer) say it is not the board's size, the read raises, and the door skips the board unreadable rather than wire it on that count (blind review of 2026-11-28).
 
@@ -929,7 +929,7 @@ On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 5 companies (Adobe, Conduent, Fiserv, Qualtrics, Snowflake), 5 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 5 companies (Adobe, Conduent, Fiserv, Qualtrics, Snowflake), 4 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -980,7 +980,7 @@ On file today: 5 companies (CARTO, Clearview AI, Democracy Works, Eptura, Pathif
 
 **Public link** (`build_board.board_url`). https://\<slug>.recruitee.com
 
-**robots.txt.** Not asked (ats.\_get, exempt under the owner's ruling of 2026-10-09). Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. Measured 2026-12-25 on three tenants (amilia, sensysgatsogroup and vertigis.recruitee.com): each closes only /v/, so /api/offers/ is allowed.
 
 **Where it names its employer.** Stated in the feed: company_name on every offer (verify_boards.\_recruitee). An empty board states nothing and gets no fallback: the hosted page's og:site_name was seen on two boards only, and two is not a pattern to wire companies on, so it goes to the owner's queue.
 
@@ -1015,10 +1015,11 @@ On file today: 5 companies (Amilia, Cyclomedia, Greyparrot, Sensys Gatso Group, 
 - A posting's own address is kept as a private \_detail_url, not as the row's address: posting ids hash url + location, and promoting it would re-key every Rippling row (the owner's call).
 - The reader returns the logo's file name as a row on every board, so the wiring door sizes a board by roles.not_a_listing.
 - payRangeDetails was [] on every posting probed; its filled-in shape is unverified.
+- Read only through the board's own page on ats.rippling.com, robots.txt at every hop, since 2026-12-25 (the owner: "comply with cloudflare"). From 2026-12-19 the reader read the board through api.rippling.com instead, because ats.rippling.com answered the crawler with a Cloudflare challenge; reading a board that refused us through another of its addresses is what Cloudflare's verified-bot review rules out, so a challenged board reads Unknown until Cloudflare verifies the crawler.
 
 <!-- live -->
 
-On file today: 42 companies, 18 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 42 companies, 19 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1072,7 +1073,7 @@ On file today: 6 companies (Aurigo Software, Esri Canada, Gainwell Technologies,
 
 **Public link** (`build_board.board_url`). https://careers.smartrecruiters.com/\<id>
 
-**robots.txt.** Not asked for the feed (ats.\_get, exempt under the owner's ruling of 2026-10-09); the probe's fallback, the hosted careers page, is read through verify_boards.\_board_page. Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the list and each posting's detail through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. api.smartrecruiters.com/robots.txt gives Disallow: / to every crawler and allows /v1/companies/ to LinkedInBot alone (measured 2026-12-25), so the feed is closed to this crawler and a SmartRecruiters board reads Unknown; no other address of SmartRecruiters' is read in its place. The probe's fallback, the hosted careers page, is read through verify_boards.\_board_page, robots.txt at every hop.
 
 **Where it names its employer.** Stated in the feed: company.name on every posting read, never company.identifier ('Skyward1', 'IFS1'). It is the ACCOUNT's name, so a product line on its parent's account reads as the parent ('Xplor' for Xplor Recreation), which proven() refuses. An empty feed cannot tell a live empty board from an id that never existed, so verify_boards.\_smartrecruiters falls back to the hosted careers page's og:site_name.
 
@@ -1120,7 +1121,7 @@ On file today: 6 companies (Dimonoff, IFS (Ultimo), Nearmap, Skyward, Turnitin, 
 
 <!-- live -->
 
-On file today: 12 companies (AM, Copenhagen Optimization, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, NIRA Dynamics, Powerfleet, Transit, VODA.ai), 4 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
+On file today: 12 companies (AM, Copenhagen Optimization, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, NIRA Dynamics, Powerfleet, Transit, VODA.ai), 3 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
 
 <!-- /live -->
 
@@ -1217,7 +1218,7 @@ On file today: 4 companies (Codoxo, Green River, Measures for Justice, SoundThin
 
 **Public link** (`build_board.board_url`). https://apply.workable.com/\<slug>; a numbered account links the company's website instead, because apply.workable.com/\<number> is Workable's error page.
 
-**robots.txt.** Not asked (ats.\_get, exempt under the owner's ruling of 2026-10-09). Not measured.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the feed through ats.\_get, which walks every redirect hop by hop through ats.follow, robots.txt asked at each. apply.workable.com/robots.txt disallows nothing to \* and carries a content signal of search=yes, ai-input=yes, ai-train=no (measured 2026-12-25).
 
 **Where it names its employer.** Stated in the feed: the account's name (name, or account.name), read by verify_boards.board_says from the same widget request; judge() reads it with the older substring test.
 
@@ -1248,16 +1249,16 @@ On file today: 36 companies, 15 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). None of its own: the ref is a list, so board_url links the company's website.
 
-**robots.txt.** The reader does not ask: its searches are JSON requests by POST (ats.\_post_json). The identity probe asks robots.txt at every hop, its one search POST included (ats.\_wd_take); a robots.txt answering 429 keeps a WORKDAY host out, as a 5xx does, and is held at the Workday gate (review of 2026-11-28); a Workday matter only, for on every other host a robots.txt answering 429 is no rules, as any 4xx (repair R1, 2026-11-28). Measured 2026-11-27 on three tenants' hosts (blackbaud.wd1, harriscomputer.wd3 and terex.wd1.myworkdayjobs.com): each file allows its sites' own paths and closes /refreshFacet/, and no rule names /wday/, so the search and every posting's detail are allowed. A site path a file closes (one tenant's lists /gtechna/) does not close that site's /wday/cxs/ address: robots.txt is read as written, never mapped from one address to another.
+**robots.txt.** Asked before every request since 2026-12-25 (the owner: "comply with cloudflare"): the reader's searches are JSON requests by POST through ats.\_post_json, which asks robots.txt for the address itself and follows no redirect, and the detail and the total go through ats.\_get, robots.txt at every hop. Measured again 2026-12-25 on thales.wd3, motorolasolutions.wd5 and sailpoint.wd1.myworkdayjobs.com: the search and the detail were allowed on each. The identity probe asks robots.txt at every hop, its one search POST included (ats.\_wd_take); a robots.txt answering 429 keeps a WORKDAY host out, as a 5xx does, and is held at the Workday gate (review of 2026-11-28); a Workday matter only, for on every other host a robots.txt answering 429 is no rules, as any 4xx (repair R1, 2026-11-28). Measured 2026-11-27 on three tenants' hosts (blackbaud.wd1, harriscomputer.wd3 and terex.wd1.myworkdayjobs.com): each file allows its sites' own paths and closes /refreshFacet/, and no rule names /wday/, so the search and every posting's detail are allowed. A site path a file closes (one tenant's lists /gtechna/) does not close that site's /wday/cxs/ address: robots.txt is read as written, never mapped from one address to another.
 
-**Where it names its employer.** Per POSTING, never per board: each posting's CXS job detail states hiringOrganization {name, url: ''}, the tenant's own company label, and the search names nobody and has no brand facet (measured 2026-11-27 on three tenants: 'LE-1000 Blackbaud, Inc.' and 'LE-6065 Blackbaud Pacific Pty Ltd' on Blackbaud's own site, the parent's 'N. Harris Computer Corporation - USA' on Cayenta's site inside Harris's tenant, 'ES Heil' and 'AEV' on Terex's general site). verify_boards.\_workday reads a SAMPLE, by the owner's ruling of 2026-11-27, inside the wiring door's plan only: one search for 'sales' with a limit of five, then each of at most five listed postings' detail, hiringOrganization.name alone, a leading internal code in the one shape measured ('LE-1000 ') set aside; n is the search's total. Never stated: proven() passes a sample only by the Workday rule - every sampled posting names the company (legal forms allowed), all of them one Workday company, at least two, none unread - so a brand's site naming its parent, a group's site of brand codes and a site naming several entities are held for the owner with every label quoted (filed MISMATCH where not one name read is the company's or even holds the company's name as whole words, unknown where one is or does, a country's arm of it alone included: repair R4, 2026-11-28). No Workday host is asked while the Mac's own Workday job (scripts/workday_snapshot.py) holds its lock, from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's local clock, or again in a plan after a 429; each request is asked so at the Workday gate, right before it is sent (review of 2026-11-28), and a row the gate stops after the door asked says 'no Workday host is asked now' with the reason whole (repair R3, 2026-11-28).
+**Where it names its employer.** Per POSTING, never per board: each posting's CXS job detail states hiringOrganization {name, url: ''}, the tenant's own company label, and the search names nobody and has no brand facet (measured 2026-11-27 on three tenants: 'LE-1000 Blackbaud, Inc.' and 'LE-6065 Blackbaud Pacific Pty Ltd' on Blackbaud's own site, the parent's 'N. Harris Computer Corporation - USA' on Cayenta's site inside Harris's tenant, 'ES Heil' and 'AEV' on Terex's general site). verify_boards.\_workday reads a SAMPLE, by the owner's ruling of 2026-11-27, inside the wiring door's plan only: one search for 'sales' with a limit of five, then each of at most five listed postings' detail, hiringOrganization.name alone, a leading internal code in the one shape measured ('LE-1000 ') set aside; n is the search's total. Never stated: proven() passes a sample only by the Workday rule - every sampled posting names the company (legal forms allowed), all of them one Workday company, at least two, none unread - so a brand's site naming its parent, a group's site of brand codes and a site naming several entities are held for the owner with every label quoted (filed MISMATCH where not one name read is the company's or even holds the company's name as whole words, unknown where one is or does, a country's arm of it alone included: repair R4, 2026-11-28). No Workday host is asked while the Mac's own Workday job (scripts/workday_snapshot.py) holds its lock, from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's local clock (that job is paused since 2026-12-25, so it holds none), or again in a plan after a 429; each request is asked so at the Workday gate, right before it is sent (review of 2026-11-28), and a row the gate stops after the door asked says 'no Workday host is asked now' with the reason whole (repair R3, 2026-11-28).
 
 **Quirks.**
 
 - Past the end of a search Workday WRAPS to page one (verified 2026-09-01 on motorolasolutions: offsets 180, 200 and 300 each returned offset 0's rows), so ats.\_paged stops on a page that adds nothing new; total is true only on the first reply of a walk (161 at offset 0, 0 at offsets 20 to 160).
 - The reader filters, so its rows say nothing about a board's size: Motorola Solutions' board held 868 postings by its own count on a day the reader returned 385 rows (2026-11-18). The wiring door asks workday_total first and skips a giant unread (wire_found.PARTIAL).
 - One gate for every tenant: Workday's limit is on the caller, not the tenant, so all its hosts share one host gate and one backoff (2026-11-16: 39 of 42 tenants answered 429 to GitHub's runners in both crawls of the day).
-- Read from the owner's Mac (his ruling of 2026-11-17): scripts/workday_snapshot.py runs there and commits data/workday_snapshot.json, and the nightly crawl (GOVTECH_DOCK_WORKDAY_SNAPSHOT=1) takes a board from it; a board the Mac has not read in 48 hours is asked live, and a failure names the snapshot's age.
+- Not read from the owner's Mac since 2026-12-25 (the owner: "comply with cloudflare, pause the mac workday read until we are authorized"). From 2026-11-17 (his ruling) scripts/workday_snapshot.py ran there and committed data/workday_snapshot.json, and the nightly crawl took Workday from it because Workday refuses GitHub's runners. Cloudflare's verified-bot review asks that a target that refuses the crawler is never read again from another machine or network, so the Mac's job is paused and Workday boards read Unknown from GitHub until Cloudflare authorizes the crawler or Workday lets it in.
 - One site, several labels: Blackbaud's states a legal entity per country, Terex's a brand code per plant, and a brand's own site inside its parent's tenant states the parent (Cayenta's, 2026-11-27). So no sample is the whole board's statement, and the Workday rule holds a sample naming two entities, even under one name.
 
 **Notes.**
@@ -1266,7 +1267,7 @@ On file today: 36 companies, 15 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 61 companies, 49 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 61 companies, 47 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1352,7 +1353,7 @@ On file today: no company. The last sweep (2026-11-22): did not meet it.
 **Quirks.**
 
 - Do not route around it: not through Paycor's pre-rebrand Newton host, not by guessing a feed path on the closed host, not by letting a browser run the gnewton script.
-- render_fetch.only_allowed asks robots.txt for documents only, so a headless render of such a careers page aborts the Paycor frame and still downloads the gnewton script from the closed host (the research found it in passing; whether a subresource must ask is the owner's call).
+- Until 2026-12-25 render_fetch.only_allowed asked robots.txt for documents only, so a headless render of such a careers page aborted the Paycor frame and still downloaded the gnewton script from the closed host (the research found it in passing). Since then (the owner: "comply with cloudflare") the browser asks robots.txt for every request it makes and aborts each one robots.txt closes, that script included.
 - What can be done instead: hand capture, and a posts_at ruling where a company points elsewhere.
 
 <!-- live -->

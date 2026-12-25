@@ -28,14 +28,17 @@
     "next": "OWNER: eight flagship organisers (NASCIO, NASPO, EDUCAUSE and five more) block GitHub's servers. Should their exhibitor facts be read from your Mac instead, or left until the verified-bot application is approved? The other 100-odd waiting conferences are read 20 a week by the scrub either way.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 142,
     "evidence": [
       "data/conference_facts.json",
       "data/conference_scrub_tries.json",
       "scripts/scrub_facts.py"
-    ]
+    ],
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated, not fixed: it asked whether to read the refusing organisers from the Mac, which the owner's ruling of 2026-12-25 (\"comply with cloudflare\") rules out. The current state is in conf-facts-coverage-flagships-refuse-us."
   },
   {
     "id": "conf-facts-no-prices",
@@ -122,13 +125,16 @@
     "next": "Read the 195 unreadable sites in a browser and give their text to the writer (a crawler limit, not a fact about the company); rewrite or reject the waiting drafts in Write-ups to check. API spend was authorised up to $100 on 2026-12-03; about $7 of it is used.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 406,
     "evidence": [
       "scripts/write_profiles.py"
     ],
-    "work_in": "profiles"
+    "work_in": "profiles",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated, not fixed: its next step read the unreadable sites in a browser, bot walls included, which the owner's ruling of 2026-12-25 (\"comply with cloudflare\") rules out for a site that refused. The pile is in co-no-writeup-refused-sites-left-alone."
   },
   {
     "id": "co-new-cards-unfinished",
@@ -1093,7 +1099,10 @@
     ],
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated, not fixed: the cause is known now (a system-wide iCIMS outage) and five companies have notes of their own. The current state is in co-icims-outage-icims-jibe-boards-unread."
   },
   {
     "id": "co-publish-without-boards-that-refuse-us",
@@ -1128,7 +1137,10 @@
     ],
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Overtaken: the Mac's Workday read is paused since 2026-12-25 (the owner: \"comply with cloudflare\"), so there is no fresh Mac file to trust for 48 hours or longer, and Workday boards read Unknown. The state is in co-workday-boards-unread-mac-read-paused."
   },
   {
     "id": "co-workday-held-sales-roles-unread",
@@ -1146,7 +1158,10 @@
     ],
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Answered by the owner's ruling of 2026-12-25 (\"comply with cloudflare, pause the mac workday read until we are authorized\"): the Mac does not read Workday ads or lists while Cloudflare has not authorized the crawler. The 103 held US roles wait in co-workday-boards-unread-mac-read-paused."
   },
   {
     "id": "co-gusto-boards-refuse-us-signing-paused",
@@ -1173,7 +1188,10 @@
     ],
     "filed_by": "agent:engines-audit-2026-12-24",
     "filed_on": "2026-12-24",
-    "status": "open"
+    "status": "resolved",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated, not fixed: its next step had the session check the Mac's Workday read signed, and that read is paused since 2026-12-25. The current state is in co-gusto-boards-refuse-us-await-cloudflare."
   },
   {
     "id": "co-highland-electric-fleets-board-went-to-zero",
@@ -1693,7 +1711,7 @@
     "topic": "descriptions",
     "kind": "pile",
     "count": 278,
-    "status": "open",
+    "status": "resolved",
     "subject": "Owner question: read Workday ads from your Mac (about 175 shown roles plus about 100 held)",
     "says": "No Workday role has its ad read. GitHub's runners are refused by Workday, so the nightly takes Workday from the snapshot your Mac commits (data/workday_snapshot.json: 61 boards, 4,763 rows on 2026-12-24, every row without a description), and the Mac job reads lists only. The nightly ad read skips Workday for that reason. The board of 2026-12-24 shows 176 Workday roles, 175 of them unread (174 to 241 on the nights Workday was read from 12-16 to 12-22), so the ask is about 175 posting pages once, plus the 103 held US seller roles the role review judges on title alone, then only new postings nightly; not 4,763.",
     "next": "Owner: yes or no to the Mac job reading one page per shown Workday role, slowly. The risk is that Workday starts refusing the Mac's address for lists too. On yes, an agent extends scripts/workday_snapshot.py to file those ads through jd_store, capped per board and per night, stopping at the first 429.",
@@ -1703,7 +1721,10 @@
       "scripts/workday_snapshot.py",
       "data/workday_snapshot.json",
       "scripts/read_descriptions.py"
-    ]
+    ],
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Answered by the owner's ruling of 2026-12-25 (\"comply with cloudflare, pause the mac workday read until we are authorized\"): no Workday ad is read from the Mac. The unread Workday ads wait in co-workday-boards-unread-mac-read-paused."
   },
   {
     "id": "co-jd-trinet-hire-content-signal",
@@ -1810,5 +1831,295 @@
       "data/jd/",
       "scripts/page_ad.py"
     ]
+  },
+  {
+    "id": "co-workday-boards-unread-mac-read-paused",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 61,
+    "subject": "Workday boards are not read: the Mac's Workday read is paused until Cloudflare authorizes the crawler",
+    "says": "Workday refuses GitHub's runners, so since 2026-11-17 the board took Workday from a file the owner's Mac wrote (scripts/workday_snapshot.py). On 2026-12-25 the owner ruled \"comply with cloudflare, pause the mac workday read until we are authorized\": Cloudflare's verified-bot review asks that a target that refuses the crawler is never read again from another machine or network. The Mac job is stopped, so the 61 Workday companies read Unknown. The board of 2026-12-25 showed 175 Workday postings from 25 companies (144 quota-carrying). The held Workday sales roles and the unread Workday ads wait on the same thing; their rows are folded in here.",
+    "next": "Wait for Cloudflare to verify the crawler, or for Workday to let it in from GitHub. Then the owner says, in his own dated words, whether the Mac read may resume. Until then nothing reads Workday from the Mac, another network or a browser, and no session proposes it. data/workday_snapshot.json is the last file the Mac wrote.",
+    "subject_ids": [
+      "motorola-solutions",
+      "zoll-medical",
+      "xylem",
+      "badger-meter",
+      "mueller-water-products",
+      "cubic-transportation-systems",
+      "itron",
+      "veritone",
+      "dataminr",
+      "boston-dynamics",
+      "giro",
+      "modaxo",
+      "transtrack-solutions-group",
+      "bentley-systems",
+      "intellicene",
+      "mitel",
+      "palo-alto-networks",
+      "proofpoint-inc",
+      "systems-methods-inc",
+      "thomson-reuters",
+      "trimble",
+      "workday",
+      "lytx",
+      "valmont-industries",
+      "american-fidelity",
+      "dtn",
+      "merative",
+      "wellsky",
+      "bonterra",
+      "qualifacts",
+      "streamline-healthcare-solutions",
+      "modivcare",
+      "teledyne-flir",
+      "thales",
+      "vanderlande",
+      "wastequip",
+      "adtran",
+      "boldyn-networks",
+      "oclc",
+      "smartworks",
+      "nelnet-campus-commerce",
+      "harris",
+      "alteryx-inc",
+      "blackbaud",
+      "cloudera",
+      "crowdstrike",
+      "eset-llc",
+      "kyriba",
+      "pluralsight",
+      "repay",
+      "sailpoint",
+      "tricentis",
+      "workiva",
+      "diligent",
+      "genesys",
+      "sharecare",
+      "syniverse",
+      "blackberry",
+      "mri-software",
+      "aveva-software-llc",
+      "etap-operation-technology"
+    ],
+    "evidence": [
+      "scripts/workday_snapshot.py",
+      "data/workday_snapshot.json",
+      "scripts/bot_auth.py",
+      "https://sledjobs.com/crawler"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "work_in": "boards"
+  },
+  {
+    "id": "co-rippling-boards-unread-cloudflare-challenge",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 42,
+    "subject": "Rippling boards are not read while ats.rippling.com answers the crawler with a Cloudflare challenge",
+    "says": "ats.rippling.com answered the crawler with Cloudflare's challenge on 2026-12-19, and from then the reader read those boards through Rippling's API host, api.rippling.com, instead. On 2026-12-25 (the owner: \"comply with cloudflare\") that stopped: reading a board that refused us through another of its doors is what Cloudflare's review rules out. The 42 Rippling companies read Unknown while the challenge stands; the board of 2026-12-25 showed 91 Rippling postings from 21 companies (24 quota-carrying).",
+    "next": "Wait for Cloudflare to verify the crawler. When BotBase approves and the owner turns signing on (bot_auth.CLOUDFLARE_VERIFIED), the nightly asks ats.rippling.com at its normal pace. If it still challenges, the boards stay off: api.rippling.com, a browser or another network is never read in its place.",
+    "subject_ids": [
+      "routeware",
+      "recycle-track-systems",
+      "urban-sdk",
+      "klir",
+      "govinvest",
+      "holly",
+      "recdesk",
+      "vermont-systems",
+      "teamsideline",
+      "edulog",
+      "parentsquare",
+      "eventeny",
+      "just-appraised",
+      "gravity",
+      "sdl",
+      "rollkall",
+      "three-one",
+      "govpilot",
+      "bamboo-health",
+      "citylogix",
+      "epic-io",
+      "homewav",
+      "invita-healthcare-technologies",
+      "longeye",
+      "mcm-technology-llc",
+      "justfoia",
+      "journal-technologies",
+      "campspot",
+      "energycap",
+      "open-point",
+      "swiftcomply",
+      "modern-campus",
+      "onflo",
+      "schoolai",
+      "argyle",
+      "smarty",
+      "orchestry",
+      "lawvu",
+      "pear-suite",
+      "givebacks",
+      "noteworthy-ai",
+      "codehs"
+    ],
+    "evidence": [
+      "scripts/ats.py",
+      "scripts/bot_auth.py",
+      "https://sledjobs.com/crawler"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "work_in": "boards"
+  },
+  {
+    "id": "co-smartrecruiters-api-closed-by-robots",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 6,
+    "subject": "SmartRecruiters' API closes itself to crawlers in robots.txt, so 6 companies' boards are not read",
+    "says": "api.smartrecruiters.com/robots.txt gives 'Disallow: /' to every crawler and lets only LinkedInBot read /v1/companies/ (measured 2026-12-25). The reader read that API without asking robots.txt until 2026-12-25; now every request asks, so Dimonoff, Xplor Recreation, Skyward, IFS, Nearmap and Turnitin read Unknown. The board of 2026-12-25 showed 2 of their postings (IFS).",
+    "next": "A person checks whether each of the six lists its jobs on its own careers site, not a SmartRecruiters address. Where it does and robots.txt allows it, re-wire the board through the found-boards door; otherwise it stays off. No other SmartRecruiters address is read in the API's place.",
+    "subject_ids": [
+      "dimonoff",
+      "xplor-recreation",
+      "skyward",
+      "ifs",
+      "nearmap",
+      "turnitin"
+    ],
+    "evidence": [
+      "data/platforms.json",
+      "scripts/ats.py"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "work_in": "boards"
+  },
+  {
+    "id": "co-icims-outage-icims-jibe-boards-unread",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 19,
+    "subject": "iCIMS has been down system-wide since 2026-12-18: 12 iCIMS and 7 Jibe boards are not read",
+    "says": "All 12 iCIMS boards and all 7 Jibe (iCIMS Talent Cloud) boards have failed every nightly since 2026-12-18 in a system-wide iCIMS outage: career hosts stopped resolving or timed out from GitHub and the owner's machine alike. It is expected back. The 2026-12-17 board showed 186 postings from them. Per company: IDEMIA also has an ADP Workforce Now board (cid a8c4af12-914e-487b-8d85-a3a3601484f0, ccId 9201140891441_2) and a SuccessFactors site, careers.idemia.com; BigBear.ai is filed against its employee login portal (internal-bigbearai), robots-refused since 2026-10-10; Bruker's portal has been robots-refused since 2026-10-10; Intrado moved to intrado.jobs.net; Quarterhill's careers page lists no jobs.",
+    "next": "Wait for iCIMS to come back (the watchdog raises a vendor dark two nights running). Meanwhile a person re-wires through the found-boards door, robots.txt allowing: IDEMIA to its ADP or SuccessFactors board, Intrado to intrado.jobs.net, BigBear.ai to a public board if it has one (never the employee login). Bruker stays off while robots.txt refuses it; Quarterhill until it lists jobs. Nothing is read around a refusal.",
+    "subject_ids": [
+      "granicus",
+      "viapath-technologies",
+      "jaggaer",
+      "selux",
+      "fast-enterprises",
+      "bruker-detection",
+      "idemia",
+      "bigbear-ai",
+      "ebsco-information-services",
+      "hyland",
+      "cotiviti",
+      "here-technologies",
+      "quarterhill",
+      "eagleview",
+      "sita-information-networking-computing-usa-inc",
+      "intrado-life-safety",
+      "msa-safety",
+      "ellucian",
+      "docusign-inc"
+    ],
+    "evidence": [
+      "scripts/watchdog.py",
+      "scripts/build_board.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "work_in": "boards"
+  },
+  {
+    "id": "co-crawler-page-names-no-operator",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Cloudflare's BotBase review asks the crawler's page to name who operates it; it names nobody",
+    "says": "Cloudflare asked for changes to the verified-bot application on 2026-12-25. Point 1: the crawler's page must name its operator. /crawler says what SLED JOBS is and that questions go to the public repository's issues, but names no person or business. Points 2 and 3 (robots.txt for every request, JSON and API ones included; no retry of a refused target from another machine or network) were answered in the code and on the page on 2026-12-25.",
+    "next": "Owner: say, in your own words, the operator's name as it should appear in public (a person or a business) and any contact route you are content to publish. A session adds exactly that to the page's 'Who runs it' paragraph, nothing invented, and you resubmit the BotBase form.",
+    "evidence": [
+      "https://sledjobs.com/crawler",
+      "scripts/bot_auth.py"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open"
+  },
+  {
+    "id": "co-gusto-boards-refuse-us-await-cloudflare",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 7,
+    "subject": "Gusto job boards refuse our crawler (403); request signing is paused until Cloudflare verifies the bot",
+    "says": "Seven companies whose careers page is a Gusto board answer our crawler with Cloudflare's challenge (403), so their roles are off the board (the owner chose publish-without-them on 2026-12-19). Request signing (Web Bot Auth) went live on 2026-12-20 and was paused on 2026-12-23 on the owner's word, until Cloudflare verifies the key; nothing is signed today. The key directory stays live. BotBase asked for changes again on 2026-12-25 (name the operator, robots.txt for every request, no retry of refused targets from another machine); the code and /crawler answer the last two, and the operator waits on co-crawler-page-names-no-operator. This row replaces the one filed 2026-12-24.",
+    "next": "Owner: resubmit BotBase once the operator is named, then check it about once a day. When it says Approved, tell the session in your own dated words. The session then sets the switch (bot_auth.CLOUDFLARE_VERIFIED), sends one signed test read (bot_auth.py --try) and tries the seven Gusto boards at the normal pace. If Gusto still refuses, the boards stay off; nothing gets around the block: no other machine, network or browser. If Changes requested, answer what Cloudflare asks without rewriting the /crawler page to win a category.",
+    "subject_ids": [
+      "kaiden-ai",
+      "md-ally",
+      "guardian-rfid",
+      "tranquility-ai",
+      "upper-hand",
+      "regrid",
+      "tcare-inc"
+    ],
+    "evidence": [
+      "scripts/bot_auth.py",
+      "https://sledjobs.com/crawler",
+      "https://sledjobs.com/.well-known/http-message-signatures-directory"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open"
+  },
+  {
+    "id": "conf-facts-coverage-flagships-refuse-us",
+    "area": "conferences",
+    "topic": "facts",
+    "subject": "Exhibitor facts exist for 37 of 179 conferences; the weekly reader is refused by the flagships",
+    "says": "Booth costs, deadlines, audience and the exhibit-contact links are on file for 37 of the 179 conferences (30 of the 59 flagships). All 37 were read by sessions on the owner's Mac. The weekly scrub's facts stage on GitHub Actions tried 20 conferences on 2026-12-22 and landed none: 7 were held, 5 had nothing to read, and 8 flagships were refused outright (APHSA, CoSN, EDUCAUSE, GMIS, IAEM, NASCIO, NASPO and APWA's PWX: each organiser answers GitHub's servers with a 403). Each rests 28 days and is then refused again.",
+    "next": "The eight flagship organisers that answer GitHub's servers with a 403 (NASCIO, NASPO, EDUCAUSE and five more) are left alone (the owner, 2026-12-25: \"comply with cloudflare\"): they are not read from the owner's Mac, a browser or another network. They wait for the verified-bot application; once Cloudflare approves and signing is on, the weekly scrub asks them again at its normal pace. The other 100-odd waiting conferences are read 20 a week by the scrub. This row replaces conf-facts-coverage, which asked whether to read them from the Mac.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "kind": "pile",
+    "count": 142,
+    "evidence": [
+      "data/conference_facts.json",
+      "data/conference_scrub_tries.json",
+      "scripts/scrub_facts.py"
+    ]
+  },
+  {
+    "id": "co-no-writeup-refused-sites-left-alone",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "406 companies have no write-up",
+    "says": "406 of the 2482 companies on file have no write-up (what the company does and who buys it). 195 have never had one because their site could not be read (a failed crawl, a bot wall, a page of script, or no website on file); 109 have a draft the page-text reader did not pass (under the door's 80-word floor once its flagged sentences are cut, too many cuts, an identity doubt, or held by the record-vs-write-up scan); 74 the writer answered unsure because the pages say nothing; 28 were refused by the door. The 2026-12-03 run landed 104 more (100 in commit 53c5e798, 4 in the push that followed). (Counts as of 2026-12-03.)",
+    "next": "A site that refused the crawler (a bot wall, HTTP 401, 403 or 429, a challenge, robots.txt) is left alone (the owner, 2026-12-25: \"comply with cloudflare\"): it is not read in a browser, from the owner's Mac or another network. A site that answered but draws its text with script may be read in the headless browser, robots.txt asked for every request. Rewrite or reject the waiting drafts in Write-ups to check. API spend was authorised up to $100 on 2026-12-03.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "kind": "pile",
+    "count": 406,
+    "evidence": [
+      "scripts/write_profiles.py"
+    ],
+    "work_in": "profiles"
   }
 ]

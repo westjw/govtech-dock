@@ -7,7 +7,23 @@
  * (scripts/csp.py). It names no person and no mail address: questions go to
  * the public repository's issues.
  *
- * UA below must be scripts/ats.py's UA exactly (selftest checks).
+ * UA below must be scripts/ats.py's UA exactly, and BROWSER_UA
+ * scripts/render_fetch.py's (selftest checks both).
+ *
+ * EVERY CLAIM HERE IS ONE THE CODE KEEPS (owner, 2026-12-25: "comply with
+ * cloudflare", answering Cloudflare's BotBase review, which found the page
+ * said more than the crawler did: the JSON feeds and POST searches never
+ * asked robots.txt, and Workday boards GitHub was refused were read again
+ * from the owner's Mac). Since then robots.txt is asked before every request
+ * and at every redirect hop, feeds and APIs included; a refusal (robots, an
+ * HTTP 401/403/429 after one wait, a challenge) leaves the site alone for the
+ * run, with no other machine, network, browser or address tried; and the
+ * headless browser renders only a page that answered normally, asking
+ * robots.txt for each request it makes. Change the code and this page
+ * together (check_the_crawler_page_says_what_the_crawler_does pins the words,
+ * check_the_crawler_asks_robots_before_every_request the behaviour). The
+ * "Who runs it" paragraph waits on the owner's own facts: add nothing to it
+ * that he has not given.
  *
  * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
  * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
@@ -20,6 +36,8 @@ import { NAME, SITE, DOMAIN } from "./_brand.js";
 import { THEME_CSS, esc, themeOf } from "./_card.js";
 
 export const UA = `Mozilla/5.0 (compatible; govtech-dock/1.0; +${SITE}/crawler)`;
+export const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
+  `(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 (compatible; govtech-dock/1.0; +${SITE}/crawler)`;
 export const TOKEN = "govtech-dock";
 export const DIRECTORY = "/.well-known/http-message-signatures-directory";
 export const ISSUES = "https://github.com/westjw/govtech-dock/issues";
@@ -71,33 +89,46 @@ so people can find them in one place.</p>
 
 <h2>What it reads</h2>
 <ul>
-<li>Public job boards and careers pages</li>
+<li>Public job boards and careers pages, and the public JSON feeds and APIs that job-board
+platforms publish for them</li>
 <li>Company newsrooms and press pages</li>
 <li>Conference and trade-show sites</li>
 <li>Company websites, to learn what a company does</li>
 </ul>
-<p>Only public pages. It never signs in, never fills in forms and never reads anything behind a login.</p>
+<p>Only what is public. It never signs in, never fills in forms and never reads anything behind a login.</p>
 
 <h2>How it behaves</h2>
 <ul>
-<li>It reads each site's <code>robots.txt</code> first, at every redirect, and obeys it.</li>
-<li>It paces its requests to each host and backs off when a site asks it to (HTTP 429).</li>
-<li>It never solves a challenge or CAPTCHA and never tries to get around a refusal. A site that
-says no is left alone.</li>
+<li>Before every request it asks the site's <code>robots.txt</code> whether that address may be read,
+and obeys the answer. That holds for job-board APIs and JSON feeds as much as for pages, for a
+search sent by POST, and at every redirect: each new address is asked before it is requested.</li>
+<li>It paces its requests to each host. When a site answers HTTP 429 it waits as long as the
+site's <code>Retry-After</code> asks before asking once more, from the same machine.</li>
+<li>When a site refuses it (<code>robots.txt</code> says no, it answers 401 or 403, it still answers
+429 after that wait, or it shows a challenge or CAPTCHA) the crawler leaves that site alone for the
+rest of the run. It never solves a challenge and never tries another way in: not from another
+machine or network, not in a browser, not through another address or API of the same site. Jobs
+from a site that refused show on the board as not read, never as no jobs.</li>
+<li>Some pages answer normally but only show their jobs once their JavaScript runs. Only such a
+page is opened in a headless browser, never one that refused. The browser asks
+<code>robots.txt</code> for every request it makes, the page's scripts, data requests and frames
+included, and drops each one <code>robots.txt</code> closes.</li>
 </ul>
 
 <h2>How to recognise it</h2>
 <p>Its User-Agent is exactly:</p>
 <pre>${esc(UA)}</pre>
+<p>In the headless browser it identifies as Chrome with the same name and link added (the Chrome
+version can differ between its readers):</p>
+<pre>${esc(BROWSER_UA)}</pre>
 <p>Signing with <a href="https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/">Web Bot Auth</a>
 (HTTP Message Signatures, RFC 9421) is set up: the Ed25519 key's public half is published in our
 <a href="${DIRECTORY}">key directory</a>, and a signed request carries <code>Signature-Agent: "${esc(SITE)}"</code>,
 <code>Signature-Input</code> and <code>Signature</code> headers. But requests are not signed until
 Cloudflare has verified the key, apart from an occasional single test request we send on purpose to
 check it. Until then an unsigned request with this User-Agent is ours.</p>
-<p>Some pages only show their jobs once their JavaScript runs, and the crawler reads those in a
-headless browser. Those browser requests carry the same <code>${TOKEN}</code> User-Agent and
-are not signed yet either, so an unsigned request with this User-Agent can still be ours.</p>
+<p>The headless browser's requests carry the <code>${TOKEN}</code> name too and are not signed yet
+either, so an unsigned request with that User-Agent can still be ours.</p>
 
 <h2>How to opt out</h2>
 <p>Add this to your site's <code>robots.txt</code> and the crawler will stop reading it:</p>
