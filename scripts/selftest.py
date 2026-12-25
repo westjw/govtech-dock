@@ -41837,6 +41837,402 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
     return errors
 
 
+def check_a_job_ad_carries_no_contact_detail() -> int:
+    """The role page says "with any contact address or phone number taken out".
+    That is true of an ad in any language the board carries, and it is not
+    bought by taking out salaries, dates and requisition numbers.
+
+    WHY (review, 2026-12-24). A named recruiter's eight-digit number stood after
+    "Telefon:" in the files about to be committed to a public repository,
+    because the store knew one shape, ten digits 3-3-4, and a leading "+"; and
+    "name (at) host (dot) com" passed too. No check objected, since each of them
+    used the same patterns as the scrub. So: ad_contacts judges a number by the
+    words beside it, in thirteen languages; its suspects() is a second look not
+    built from the first; and this check reads every file in data/jd/ with both,
+    after proving on planted files that the reading sees what it is for.
+
+    AND WHAT SPARES A NUMBER IS NARROW (second review, the same day). The first
+    version let one loose word before a number call it an id - "org", "en",
+    "job", "page" - so "Contact us about this job: 602-555-0187" and
+    "www.<host>.org +1 602 ..." were published where the older, simpler rule had
+    masked them, and suspects() borrowed the same words and was blind to it.
+
+    Every number below is invented; hosts are written .test and given a real
+    ending at run time (privacy.is_address calls a .test address nobody's).
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ad_contacts as ac
+    import jd_store
+    errors = 0
+    today = dt.date.today().isoformat()
+    pad = "We sell records software to counties and cities across the region. " * 5
+    gone = {
+        "en": ["Call 555-0187", "Phone: 555-0187 ext. 12", "(602) 555-0187 x123", "555/123/4567",
+               "(555) - 123 - 4567", "555\u2013123\u20134567", "020 7946 0958", "01632 960 123", "0491 570 156",
+               "Phone number is 12345678", "Phone:\n912 34 567", "Mobile 07700900123", "1-800-555-HELP",
+               "(602) 555-HELP", "+44 (0)20 7946 0958", "\u260e 1234 5678", "M: 912 34 567", "555 0187 (cell)",
+               "https://wa.me/4512345678", "tel:+4512345678", "You may reach Jane at 5550187",
+               # a loose word before it is no id
+               "www.acmegov.test +1 602 555 0187", "www.acmegov.test - 602-555-0187", "www.acmegov.test\n602-555-0187",
+               "Contact for this position: 602-555-0187", "Contact us about this job: 602-555-0187",
+               "Contact us about this job: 5550187", "To request help with a job posting: (602) 555-0187",
+               "For help with your account: 602-555-0187", "Phone # 602-555-0187", "Tel # 5550187", "Call #5550187",
+               "Contact Bob Page: 602-555-0187", "#602-555-0187", "Fax your contract: 602-555-0187",
+               "Call our org 602-555-0187", "Req. tel 5550187",
+               "Questions about case work? 602-555-0187", "Contact the job line 555-0187",
+               # in brackets, after a name, after a name and a title, with no colon
+               "Call Jane (555-0187)", "please call the HR line (555-0187)", "Call Jane Doe (Recruiter) 5550187",
+               "Contact Jane Doe 5550187", "please contact Human Resources Department 555-0187", "Ph 12345678",
+               "Ph: 9123 4567", "Questions? 555-0187", "800-GOV-JOBS",
+               # the second, and the seventh
+               "Call Jane at 555-0187 or John at 555-0188", "Phone: 555-0187 (Jane) / 5550188 (John)",
+               "Jane 602-555-0187, Ann 5550181, Bob 5550182, Cy 5550183, Di 5550184, Ed 5550185, Flo 5550186"],
+        "da": ["tlf.: 12345678", "Tlf. 12 34 56 78 / 87 65 43 21", "Ring til Per Hansen p\u00e5 91234567.",
+               "0045 12 34 56 78", "+45 12 34 56 78", "22 34 56 78", "Tlf. 70 10 20 30", "Telefon 2014 2034",
+               "Phone: 2014-2034", "\nT 12 34 56 78"],
+        "nb": ["Telefon: 912 34 567", "912 34 567", "Ta kontakt med Kari Nordmann, 912 34 567.", "+4791234567",
+               "(+47) 912 34 567", "E-post: [address removed]\n91234567", "\n91234567\n[address removed]",
+               "Sp\u00f8rsm\u00e5l om stillingen rettes til HR-sjef Ola Nordmann (91234567).",
+               "ring gjerne Kari Nordmann (HR) 91234567", "Telefon 815 00 000",
+               "Kontakt Kari Nordmann p\u00e5 91234567 eller avdelingsleder Ola Nordmann p\u00e5 98765432.",
+               "Kontakt Ola Nordmann, 912 34 567, eller Kari Nordmann, 91234567",
+               "Kontaktpersoner:\nKari Nordmann\nSalgsdirekt\u00f8r\n91234567",
+               "Kari Nordmann, leder, 912 34 567\nOla Nordmann, 98765432"],
+        "sv": ["Ring Anna p\u00e5 070-123 45 67", "Telefon 08-123 456 78", "v\u00e4xel 08-12 34 56"],
+        "fi": ["Soita numeroon 040 123 4567", "puh. 0401234567", "puh. 09 123 4567", "+358 40 123 4567"],
+        "de": ["Rufen Sie uns an unter 0511/1234567-12", "Tel. (0511) 12 34 - 567", "Tel.: 030 123456",
+               "Handy: 0151 23456789"],
+        "fr": ["T\u00e9l. : 01 23 45 67 89", "01 23 45 67 89", "appelez le 0612345678", "+33 1 23 45 67 89",
+               "Appelez-nous en 01 23 45 67 89", "Contacter le recruteur 0612345678"],
+        "nl": ["Bel 06-12345678", "Bel ons op 06 1234 5678", "Telefoonnummer 0201234567"],
+        "es": ["Tel\u00e9fono: 612 345 678", "Llama al 612 345 678.", "m\u00f3vil 612345678",
+               "Tel\u00e9fono (55) 1234 5678", "Ll\u00e1manos en +34 612 345 678", "Contacta en 612 345 678",
+               "Contacta con Mar\u00eda Garc\u00eda (612 345 678)", "Contacta con Mar\u00eda Garc\u00eda en el 612 345 678",
+               "Contacta con Mar\u00eda Garc\u00eda en el 612 34 56 78", "Preguntas: Mar\u00eda Garc\u00eda 612345678"],
+        "pt": ["Telem\u00f3vel: 912 345 678", "Ligue para +351 912 345 678", "Celular 11 91234-5678",
+               "Entre em contato: (11) 91234-5678"],
+        "ro": ["Telefon: 0722 123 456", "suna\u021bi la 0722.123.456"],
+        "it": ["Cellulare 333 1234567", "chiamare lo 02 1234567"],
+        "pl": ["tel. kom. 601 234 567", "tel. 22 123 45 67", "Zadzwo\u0144: 601-234-567",
+               "Osoba do kontaktu: Jan Kowalski 601 234 567"]}
+    real = lambda s: re.sub(r"(?<![a-z])test(?![a-z])", "org", s)   # noqa: E731 - assembled here, written nowhere
+    for lang, lines in gone.items():
+        for line in lines:
+            text = pad + real(line) + "\n\nWe value grit."
+            kept = jd_store.clean(text)[0]
+            left = re.sub(r"\D", "", kept)
+            if left or ac.NUMBER_REMOVED not in kept or not kept.endswith("We value grit.") \
+                    or jd_store.clean(kept) != (kept, 0) or not jd_store.leaks(text) or jd_store.leaks(kept):
+                errors += fail(f"a telephone number written as in {lang} ({line!r}) is not taken out whole, once "
+                               f"and for all: {kept[len(pad):]!r}; it would be committed to a public repository")
+    # THE OTHER SIDE, as hard: what an ad says in figures is still said
+    stays = [
+        "$120,000 - $140,000", "$140000/year to $200000/year", "\u20ac110.00-125.000", "$180,000.00 - $205.000.00",
+        "142,800.00 - 193,200.00 USD", "500 000 - 600 000 SEK", "kr 500 000 til 650 000 kr",
+        "L\u00f8n 45.000 - 55.000 DKK", "9 000 - 12 000 PLN", "1 500 000 residents", "over 1.500.000 citizens",
+        "+10 000 000 records", "2026-2027 school year", "Windows Server 2008/2012/2016/2019", "12/31/2026",
+        "Revised 10.19.2026", "01.02.2025 - 03.04.2026", "01/2025 - 12/2026", "1/20/2027 11:59 PM",
+        "2026-01-15", "Req ID: 1234567890", "Requisition ID 20261234", "JR-1234567", "Job ID #1234567",
+        "https://acme.test/careers/job/4512892009/?gh_jid=4512892009", "RFP 2025-014-0003", "RFP No. 012-2025-0045",
+        "Bid 2025-01-0033", "ZIP 85004-1234", "Boston, MA 02139-4307", "02139 02140 02141",
+        "NIST SP 800-53/800-171", "NIST 800-171 2020", "ISO 42001/27001", "C++11/14/17", "Article 12345678",
+        "Ref. 12345678", "Kennziffer 2025-123456", "call center of 1 500 000 calls",
+        "Call centers answered 12 345 678 calls in 2025", "Phone support for 1 200 000 residents",
+        "phone support, 24/7 365 days", "Phone interview 01/15/2027", "Contact center, 10 2024 to 12 2025",
+        "10 20 30 40 50", "25 50 75 90", "01 02 03 04 05", "Ring us 08.00 - 17.00", "10/100/1000 Ethernet",
+        "250/500/1000 users", "IP 192.168.100.200", "Call 911", "Text 12345", "EIN 12-3456789",
+        "Mobile: 60 000 000 downloads", "Employee telephone stipend 1200 2026", "Kontakt senest 30.11.2025",
+        # an id in its own form, whatever its shape
+        "Requisition number: 602-555-0187", "Position Number: 602 555 0187", "Job ID 6025550187",
+        "Phone interview. Job number 12345678", "Org.nr. 912 345 678", "Phone: [number removed] | Job ID: 12345678",
+        # salaries, bands, models and counts beside a word for a telephone
+        "Recruiter: 80000 - 100000", "Recruiter: 85000 to 105000", "Call Center Agent: 35000 - 45000",
+        "Salary for direct hire: 100000-120000", "Direct quota of 1000000 to 1500000", "Reach 1500000 residents",
+        "Reach 1534000 more residents", "Smartphone Engineer: 80000 - 100000", "Recruiter: 120 000 - 140 000",
+        "Cell phone budget: 15000000", "Contact Center Agent 1234567",
+        "mobile app: 4500000 downloads", "Direct budget responsibility of 15000000", "Phone allowance: 1250000 COP",
+        "GSM 850/900/1800/1900 MHz", "GSM 850/900/1800/1900", "P25 mobile 136-174/380-470/764-870 MHz",
+        "Cisco Unified IP Phone 7940/7960/8841", "Phone systems: Cisco 7940 7960 8841",
+        "Cell phone 2025-2026 stipend", "Zoom Phone 2024 2025 2026", "Contact Center (2000-2500 seats)",
+        "contact volumes (1200-1500)", "Contact Center 1234567", "NIST SP 800-53 800-171 800-172 2020",
+        "Shifts 0700-1530 0800-1630", "https://acme.test/a/02123456-1234-5678-9012-123456789012"]
+    for line in stays:
+        text = pad + line + ", and more."
+        kept = jd_store.clean(text)[0]
+        if kept != text or jd_store.refusal(text):
+            errors += fail(f"an ad's own figures are taken out as a telephone number (or the ad refused): "
+                           f"{line!r} became {kept[len(pad):]!r}")
+    # ADDRESSES HOWEVER TYPED, and however our own tag stripping left them
+    for line in ("jane (at) acmegov.test", "jane [at] acmegov [dot] test", "jane @ acmegov.test",
+                 "jane@ acmegov.test", "jane@acmegov .test", "jane@acmegov. test", "jane at acmegov dot test",
+                 "jane.doe AT acmegov DOT test", "jane@acmegov[.]test", "jane(at)acmegov(dot)test",
+                 "jane_at_acmegov_dot_test", "jane%40acmegov.test", "jane&#64;acmegov.test",
+                 "jane at hr dot acmegov dot test", "E-mail: jane at acmegov.test", "jane (at) acmegov punkt test",
+                 "jos\u00e9 (at) acmegov.test", "jane@\nacmegov.test",
+                 "jane.doe at acmegov.test", "jane.doe -at- acmegov -dot- test", "jane -at- acmegov.test",
+                 "jane-at-acmegov-dot-test", "jane.doe(a)acmegov.test", "jane\uff20acmegov.test",
+                 "jane \ufe6b acmegov.test", "jane arroba acmegov punto test", "jane snabel-a acmegov.test",
+                 "jane@m\u00fcnchen-acmegov.test", "mail @ acmegov.test", "email @ acmegov.test"):
+        text = pad + "Write to " + real(line) + " today."
+        kept = jd_store.clean(text)[0]
+        if re.search("acmegov|jane|doe|mail @", kept) or "[address removed]" not in kept or not kept.endswith(" today.") \
+                or not jd_store.leaks(text) or jd_store.leaks(kept):
+            errors += fail(f"an address written {line!r} is kept in an ad, or not seen as a leak: "
+                           f"{kept[len(pad):].replace('org', 'test')!r}")
+    for line in ("from an @acme.test address", "only from @acme.test and @acme-gov.test addresses",
+                 "apply at acmegov.test", "Email us at acmegov.test", "follow us @AcmeGov on Instagram",
+                 "find us @ Acme. In 2025", "Innovation@Scale", "the DOT at Ohio dot the i", "5 @ 10.00",
+                 "experience (at least 5 years)", "an email @acmegov.test address", "Node.js at acmegov.test",
+                 "Join the team.Apply at acmegov.test", "U.S. at acmegov.test", "one-at-a-time.test",
+                 "the 401(a) plan at acmegov.test"):
+        text = pad + real(line) + "."
+        if jd_store.clean(text)[0] != text or jd_store.refusal(text):
+            errors += fail(f"words that name no mailbox are taken out as an address: {line!r}")
+    # THE SECOND LOOK is not the first one again: with the scrub's rules for a
+    # number gone, it still names one beside a word for a telephone, and the ad
+    # is refused rather than filed
+    leaky = pad + "Telefon: 912 34 567."
+    keep = ac.numbers
+    try:
+        ac.numbers = lambda t: []
+        if not ac.suspects(leaky) or jd_store.entry(leaky, "list", today, ["a"]) is not None \
+                or jd_store.refusal(leaky) != "leak" or ac.suspects(pad + "Phone support since 2019 2020, 24/7."):
+            errors += fail("the second look (ad_contacts.suspects) does not see a number the scrub has no rule "
+                           "for, or sees one in a pair of years: a hole in the scrub is a hole in both")
+        # (nor by a loose word, which is what let the scrub's own hole through)
+        for line in ("Contact us by phone about this job: 602-555-0187", "Phone # 602-555-0187",
+                     "Contact by phone in this case: 5550187", "Call [number removed] or Ola 98765432"):
+            if jd_store.refusal(pad + line) != "leak":
+                errors += fail(f"the second look is blind to {line!r}: it spares a number by the scrub's own words")
+        # AN AD ON FILE THAT CANNOT BE CLEANED leaves the file
+        if jd_store.recleaned({"text": leaky, "chars": len(leaky), "ids": ["a"]}) is not None:
+            errors += fail("jd_store.recleaned hands back an ad on file that still carries a number")
+    finally:
+        ac.numbers = keep
+    # ... and so for an address, with the scrub's rules for one gone; and as the
+    # file's own ASCII spells it, with everything else gone
+    keep_all = ac.scrub_addresses, ac.carries
+    try:
+        ac.scrub_addresses = lambda t: t
+        leaky = pad + real("Write to jane @ acmegov.test today")
+        if not ac.suspects(leaky) or jd_store.refusal(leaky) != "leak":
+            errors += fail("the second look does not see an address the scrub has no rule for")
+        ac.carries = lambda t: False
+        if not jd_store.leaks(pad + real("\u00e9@acmegov.test")) or jd_store.leaks(pad):
+            errors += fail("jd_store.leaks does not read an ad as its file spells it: the repository's own check "
+                           "reads the escaped letters as an address and stops the next night")
+    finally:
+        ac.scrub_addresses, ac.carries = keep_all
+    # a bracket goes with its pair, never half of it
+    for line in ("Ask Jane (602 555 0187) first", "Call Jane (555-0187) first", "Call Jane (1 602) 555-0187 first"):
+        if not ac.scrub_numbers(line).endswith(" Jane [number removed] first"):
+            errors += fail(f"a number in brackets leaves half a pair: {ac.scrub_numbers(line)!r}")
+    # ONE MALFORMED FIELD COSTS SECONDS, not the night: every pattern is linear
+    import time as _time
+    t0 = _time.process_time()
+    for unit in ("1 ", "1.", "(1", "a@", "a.", "a-", "x at y ", "[at] ", "+1 ", "12 34 ", "tel ", "a@a-", "0",
+                 "a.bc", "a.bc at ", "-at-", "-dot-", "Ab ", "[number removed] or Ab Cd ", "call A ", "/800", "job id ",
+                 "9" * 5000 + " " + "8" * 5000 + " "):
+        dense = unit * (30_000 // len(unit))
+        ac.suspects(dense)
+        ac.scrub_numbers(ac.scrub_addresses(dense))
+    spent = _time.process_time() - t0
+    if spent > 4:
+        errors += fail(f"the look for contact details took {spent:.0f}s of CPU on malformed texts of "
+                       f"30,000 characters each (about 2s when every pattern is linear)")
+
+    # EVERY FILE IN data/jd/, by both looks - and the reading proved on planted
+    # files first, or a clean answer means nothing
+    def scan(folder) -> list[str]:
+        out = []
+        for f in sorted(pathlib.Path(folder).glob("*.json")):
+            for n, (_key, e) in enumerate(sorted((json.loads(f.read_text()).get("ads") or {}).items()), 1):
+                text = str(e.get("text") or "")
+                kinds = [k for *_, k in ac.numbers(text)] + ac.suspects(text) \
+                    + (["an address"] if ac.scrub_addresses(text) != text else [])
+                # (never quoted: this line goes to a public log)
+                out += [f"data/jd/{f.name} entry {n}: {k}" for k in kinds]
+        return out
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        for cid, line in (("num", "Telefon: 912 34 567"), ("addr", real("jane (at) acmegov.test")), ("ok", "$120,000")):
+            text = pad + line
+            e = {"text": text, "chars": len(text), "sha": jd_store.digest(text), "read_on": today,
+                 "source": "list", "ids": [cid]}
+            (tmp / f"{cid}.json").write_text(jd_store.body({"u": e}))
+        planted = scan(tmp)
+        if not any("num.json" in x for x in planted) or not any("addr.json" in x for x in planted) \
+                or any("ok.json" in x or "912" in x or "jane" in x for x in planted):
+            errors += fail(f"the reading of data/jd/ misses a planted number or address, or quotes one: {planted}")
+        # A RULE THAT GOT STRICTER REACHES THE ADS ALREADY FILED: the next crawl
+        # rewrites them, and --reclean does it without one
+        P = [{"company_id": c, "id": c, "url": "u", "title": "AE"} for c in ("num", "addr", "ok")]
+        planned = jd_store.plan(tmp, P, [], today)
+        bodies, changed, refused = jd_store.reclean(tmp)
+        for how, files in (("plan", planned["bodies"]), ("reclean", bodies)):
+            if set(files) != {"num", "addr", "ok"} or "912" in files["num"] or "acmegov" in files["addr"] \
+                    or "$120,000" not in files["ok"]:
+                errors += fail(f"jd_store.{how} leaves an ad filed under an older rule as it is, so the store "
+                               f"fails its own check until the ad is read again")
+        if (changed, refused) != (2, 0):
+            errors += fail(f"jd_store.reclean counts {changed} changed and {refused} refused of 2 and 0")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    found = scan(DATA / "jd")
+    for line in found[:12]:
+        errors += fail(f"{line} is in an ad on file, and the role page says none is "
+                       f"(python3 scripts/jd_store.py --reclean --write)")
+    if len(found) > 12:
+        errors += fail(f"... and {len(found) - 12} more in data/jd/")
+    return errors
+
+
+def check_an_ad_keeps_its_words_and_its_shape() -> int:
+    """An ad reads on the role page as it does on the employer's (review,
+    2026-12-24): no word cut in two by a <span>, no space before its full stop,
+    its paragraphs and lists kept where a board flattened them on the way, and
+    the whole of it where a board's plain copy holds only part.
+
+      inline   all 15 Versaterm ads read "T his position requires": any tag but
+               b, strong, em, i and u became a space.
+      wrapped  a line end inside a marked paragraph is the source's wrapping.
+      Lever    "AI Architect" had 739 characters of company boilerplate in
+               descriptionPlain and the 5,873-character ad only in description.
+      Zoho     the list's text has no line break in 11,788 characters; the
+               posting's own page has the markup. Its reading is not replaced
+               by the next night's flat list copy.
+      a page   a site whose JobPosting text is one flat run (First Arriving) is
+               given the shape its own page draws the same words in.
+
+    The FLAT text, which pay and the role review's digests are read from, stays
+    what it was except where Lever's plain copy was short.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import jd_store
+    import read_descriptions as rd
+    errors = 0
+    shape = lambda m: ats.ad_shape(ats.plain_html(m))           # noqa: E731
+    for tag in ("span", "a", "font", "sup", "sub", "small", "mark", "code", "s", "del", "ins", "label", "o:p"):
+        got = shape(f"<p>T<{tag} class='x'>his</{tag}> role sells to <{tag}>counties</{tag}>.</p>")
+        if got != "This role sells to counties.":
+            errors += fail(f"<{tag}> inside a sentence leaves a cut word or a stray space: {got!r}")
+    for markup, want in (
+            ("<p><span>Remote</span><span>Full time</span></p>", "Remote Full time"),
+            ("<p>One<img src='x'>two</p>", "One two"),
+            ("<p>We sell to counties\n   and cities.</p>\n<p>Apply.</p>", "We sell to counties and cities.\n\nApply."),
+            ("<pre>line one\nline two</pre><p>Apply.</p>", "line one\nline two\n\nApply."),
+            ("line one\nline two", "line one\nline two"), ("<b>line one</b>\nline two", "line one\nline two")):
+        if shape(markup) != want:
+            errors += fail(f"an ad's words run together, or its lines are lost: {markup!r} is drawn {shape(markup)!r}")
+    if str(ats.plain_html("<p>T<span>his</span> role.</p>")) != "T his role.":
+        errors += fail("the flat text pay is parsed from changed with the ad's shape: it is what every digest on "
+                       "file was made from")
+    # LEVER, its fields twice
+    long = "Lead the design of our geographic platform. "
+    whole = "<div><b>About us</b></div><p>We map counties.</p><p><strong>The role</strong></p><ul><li>" \
+            + long * 12 + "</li><li>Mentor</li></ul>"
+    short = ats._lever_jd({"descriptionPlain": "About us\nWe map counties.\n", "description": whole,
+                           "openingPlain": "About us\nWe map counties.\n",
+                           "opening": "<div><b>About us</b></div><p>We map counties.</p>",
+                           "additionalPlain": "Equal opportunity."})
+    if str(short).count("Lead the design") != 12 or str(short).count("We map counties") != 1 \
+            or "\n- Mentor" not in ats.ad_shape(short) or not str(short).endswith("Equal opportunity."):
+        errors += fail(f"a Lever ad whose plain copy holds only the company's introduction is filed without the "
+                       f"job (or says it twice): {ats.ad_shape(short)[:160]!r}")
+    same = ats._lever_jd({"descriptionPlain": "Sell to T cities\nTravel\nWrite", "lists": [
+        {"text": "You bring", "content": "<li>Grit</li><li>Tact</li>"}],
+        "description": "<p>Sell to <span>cities</span></p><ul><li>Travel</li><li>Write</li></ul>"})
+    if str(same) != "Sell to T cities\nTravel\nWrite\n\nYou bring\n\nGrit\nTact" \
+            or ats.ad_shape(same) != "Sell to cities\n\n- Travel\n- Write\n\n## You bring\n\n- Grit\n- Tact":
+        errors += fail(f"a Lever ad's flat words changed, or its lists and headings are not drawn: {str(same)!r} / "
+                       f"{ats.ad_shape(same)!r}")
+    # ZOHO, the posting's own page
+    base, jid = "https://acmegov.zohorecruit.com/jobs/Careers", "565243000026177001"
+    markup = "<span id=\"spandesc\"><p>About the role\u2019s work</p><ul>" + "".join(
+        f"<li>Duty number {w} for the state's agencies and the counties beside them</li>"
+        for w in ("one", "two", "three", "four") * 8) + "</ul></span>"
+    said = json.dumps([{"id": jid, "Posting_Title": "Analyst", "Publish": True, "Job_Description": markup}])
+    said = said.replace("\\", "\\\\").replace('"', "\\x22").replace("'", "\\'").replace("/", "\\/").replace("-", "\\-")
+    page = f"<html><script>var x = {{}};\nvar jobs = JSON.parse('{said}');\nvar meta = 1;</script></html>"
+
+    class R:
+        def __init__(self, text):
+            self.text, self.status_code, self.headers = text, 200, {}
+    keep, keep_jd = ats._page, rd.JD
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    tried: list = []
+    unseal = _sealed(ats, tried)
+    try:
+        ats._page = lambda u, **kw: R(page)
+        row = {"url": f"{base}/{jid}", "title": "Analyst", "ats": "zohorecruit"}
+        ad, kind = rd.read_one(row)
+        shaped = ats.ad_shape(ad)
+        if kind != "read" or shaped.count("\n- Duty number") != 32 or "\u2019s work" not in shaped or "\\" in shaped:
+            errors += fail(f"zohorecruit: the ad on a posting's own page is not read with its list ({kind}): "
+                           f"{shaped[:120]!r}")
+        if ats.zoho_ad(f"{base}/565243000026177009") != "" or rd.read_one(dict(row, url=f"{base}/9"))[1] != "no_ad":
+            errors += fail("zohorecruit: another job's ad was read as this posting's")
+        # what is asked: the flat copy on file, never one with its shape; and the
+        # shaped reading outlives the next night's flat list copy
+        flat = " ".join(str(ad).split())
+        rd.JD = tmp
+        board = {"postings": [{"company_id": "co", "company": "Co", "id": "a", "url": row["url"], "title": "Analyst",
+                               "source": "ats", "jd_chars": 1}]}
+        cos = [{"id": "co", "ats": {"type": "zohorecruit", "ref": base}}]
+        day = dt.date.today().isoformat()
+        jd_store.put(tmp, "co", row["url"], flat, "list", day, ["a"])
+        first = [r["url"] for r in rd.worklist(board, cos, None)]
+        jd_store.put(tmp, "co", row["url"], shaped, "detail", day, ["a"])
+        second = [r["url"] for r in rd.worklist(board, cos, None)]
+        if first != [row["url"]] or second:
+            errors += fail(f"zohorecruit: asked {first} with the flat copy on file and {second} with the shaped "
+                           f"one: the first is the reason to ask, the second has nothing left to ask for")
+        # a page read and ITSELF one block is not asked for again every night
+        keep_cache, rd.CACHE = rd.CACHE, tmp / "cache.json"
+        try:
+            rd.CACHE.write_text(json.dumps({row["url"]: {"tried": day, "read_on": day}}))
+            jd_store.put(tmp, "co", row["url"], flat, "detail", day, ["a"])
+            if not jd_store.one_block(jd_store.load(tmp, "co")[row["url"]]["text"]) or rd.worklist(board, cos, None):
+                errors += fail("zohorecruit: a posting whose own page has no line break is asked for every night, "
+                               "not after jd_store.REREAD_DAYS")
+        finally:
+            rd.CACHE = keep_cache
+            (tmp / "cache.json").unlink()
+        # and --fill asks a Zoho board for its list copy, flat as it is, before a page is read
+        (tmp / "co.json").unlink()
+        said_ = io.StringIO()
+        with contextlib.redirect_stdout(said_):
+            rd.fill({"postings": [dict(board["postings"][0], jd_seen=True)]}, cos, None, 0, False)
+        if "1 zohorecruit" not in said_.getvalue():
+            errors += fail("read_descriptions --fill no longer asks a Zoho board for the copy its list carries")
+        jd_store.put(tmp, "co", row["url"], shaped, "detail", day, ["a"])
+        night = [{"company_id": "co", "key": row["url"], "id": "a", "text": flat, "source": "list"}]
+        kept = jd_store.plan(tmp, [dict(board["postings"][0])], night, day)["docs"]["co"][row["url"]]
+        if "\n- Duty number" not in kept["text"] or kept["ids"] != ["a"] or kept["source"] != "detail":
+            errors += fail("the night after a posting's page was read, the list's copy with no line break in it "
+                           "replaces the ad: one block again, and the page asked for again every night")
+        edited = [dict(night[0], text="A new ad.\n\n" + "It says other things. " * 20)]
+        if "A new ad." not in jd_store.plan(tmp, [dict(board["postings"][0])], edited, day)["docs"]["co"][
+                row["url"]]["text"]:
+            errors += fail("a list copy that has its line breaks no longer replaces an older reading")
+        # A SITE'S OWN BLOCK, FLAT UNDER A SHAPED PAGE
+        node = json.dumps({"@type": "JobPosting", "title": "Analyst", "description": flat})
+        around = f'<html><script type="application/ld+json">{node}</script><nav>Jobs</nav>{{}}<p>Apply now</p></html>'
+        ats._page = lambda u, **kw: R(around.replace("{}", markup))
+        got = ats.ad_shape(rd._schema_ad(row, alone_is_mine=False))
+        ats._page = lambda u, **kw: R(around.replace("{}", markup.replace("three", "3")))
+        other = ats.ad_shape(rd._schema_ad(row, alone_is_mine=False))
+        if got != shaped or other != flat:
+            errors += fail(f"a flat JobPosting text is not given the shape its page draws it in, or is given the "
+                           f"shape (and words) of a page that says something else: {got[:80]!r} / {other[:80]!r}")
+    finally:
+        ats._page, rd.JD = keep, keep_jd
+        unseal()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_no_listing_is_a_non_job() -> int:
     """Nothing on the board is a talent pool, an internal req or a heading.
 
@@ -138969,6 +139365,8 @@ def main() -> int:
     errors += check_the_buyer_door_holds()
     errors += check_nothing_derives_sled_only()
     errors += check_job_ad_text_lives_in_data_jd_only()
+    errors += check_a_job_ad_carries_no_contact_detail()
+    errors += check_an_ad_keeps_its_words_and_its_shape()
     errors += check_no_listing_is_a_non_job()
     errors += check_white_logos_stay_visible()
     errors += check_no_markup_carries_code()
