@@ -33622,12 +33622,13 @@ def check_the_ci_role_review_never_reads_a_page_read_roles_careers_page() -> int
 def check_the_ci_role_review_does_not_buy_a_workday_second_look() -> int:
     """A waiting role on a Workday board, read once, is not read again in CI.
 
-    The job never reads Workday (GitHub's runners are refused there; the owner's Mac
-    reads it), so nothing new can have reached such a role since its first read, and a
-    fortnight's second look would buy the same title-only UNCLEAR again and again: 13
-    of the 28 second looks due on 2026-12-08 were on Workday boards. Its first read
-    still happens (a title can settle it), a second look elsewhere still happens, and
-    the run's summary says how many it left for the owner's machine."""
+    The job never reads Workday (GitHub's runners are refused there, and since
+    2026-12-25 no other machine reads it: the owner, "comply with cloudflare"), so
+    nothing new can have reached such a role since its first read, and a fortnight's
+    second look would buy the same title-only UNCLEAR again and again: 13 of the 28
+    second looks due on 2026-12-08 were on Workday boards. Its first read still
+    happens (a title can settle it), a second look elsewhere still happens, and the
+    run's summary says how many it left, never that another machine can read them."""
     import review_roles as rr
     errors = 0
     files = _rr_files()
@@ -33654,6 +33655,11 @@ def check_the_ci_role_review_does_not_buy_a_workday_second_look() -> int:
     if not {_RR_PUBLIC, _RR_CCO_SE, _RR_BCO_AE} <= asked or "Workday" not in text:
         errors += fail(f"the CI reviewer read {sorted(asked)}: a Workday role's first read, a second look "
                        f"elsewhere and a new role are still read, and the summary names what was left")
+    # (2026-12-25, "comply with cloudflare": a site that refuses the crawler is never read
+    # from another machine, so the summary may not send the owner to one)
+    if re.search(r"owner's (machine|mac)|from (the|your) mac|can read them", text, re.I):
+        errors += fail("the CI reviewer's summary says another machine can read the Workday roles it left; "
+                       "Workday is not read from anywhere else until Cloudflare authorizes the crawler")
     return errors
 
 
@@ -140168,6 +140174,174 @@ def check_the_crawler_page_says_which_requests_are_signed() -> int:
     return errors
 
 
+def check_the_crawler_page_says_what_the_crawler_does() -> int:
+    """/crawler, the README and the platform catalogue say what the crawler does
+    (owner, 2026-12-25: "comply with cloudflare", answering Cloudflare's BotBase
+    review, which found /crawler promising robots.txt "first, at every redirect"
+    while the JSON feeds and POST searches asked none, and promising that a site
+    which says no is left alone while Workday boards GitHub was refused were read
+    again from the owner's Mac). The page must say robots.txt is asked before
+    every request, job-board APIs, feeds and POST searches included, and at
+    every redirect; that a 429's Retry-After is honoured from the same machine;
+    that a refusal (robots, 401/403, 429 again, a challenge) leaves the site
+    alone for the run with no other machine, network, browser or address tried,
+    and shows as not read, never as no jobs; that only a page which answered
+    normally is rendered, and the browser asks robots.txt for every request; and
+    both User-Agents exactly as the code sends them. It may not promise anything
+    the code stopped doing, nor name the Mac as a way in. The catalogue (and so
+    docs/PLATFORMS.md) may not call a feed exempt from robots.txt or say the Mac
+    reads Workday, and the role review's summary may not send the owner to
+    another machine. What the code does is pinned beside this, in
+    check_the_crawler_asks_robots_before_every_request."""
+    import brand
+    import render_fetch
+    errors = 0
+    src = (ROOT / "functions" / "crawler.js").read_text()
+    if not shutil.which("node"):
+        note("node is not installed: /crawler was not drawn, only its source read")
+        drawn = src
+    else:
+        r = subprocess.run(["node", "--input-type=module", "-e",
+                            "const m = await import(process.argv[1]); process.stdout.write(m.page());",
+                            (ROOT / "functions" / "crawler.js").as_uri()],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            return fail(f"functions/crawler.js did not draw its page: {r.stderr[-400:]}")
+        drawn = r.stdout
+    flat = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", drawn)))
+    prose = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<pre>.*?</pre>", " ", drawn,
+                                                                            flags=re.S))))
+    for need, why in (
+            ("Before every request it asks the site's robots.txt", "robots.txt is asked before every request"),
+            ("job-board APIs and JSON feeds as much as for pages", "the job-board APIs and feeds ask too"),
+            ("for a search sent by POST", "a POST search asks too"),
+            ("at every redirect: each new address is asked before it is requested", "every redirect hop asks"),
+            ("Retry-After", "a 429's Retry-After is honoured"),
+            ("from the same machine", "the one wait is from the same machine"),
+            ("leaves that site alone for the rest of the run", "a refusal leaves the site alone for the run"),
+            ("not from another machine or network, not in a browser, not through another address or API of "
+             "the same site", "no other machine, network, browser or address is tried"),
+            ("never as no jobs", "a refused site reads as not read, never as no jobs"),
+            ("Only such a page is opened in a headless browser, never one that refused",
+             "only a page that answered normally is rendered"),
+            ("The browser asks robots.txt for every request it makes", "the browser asks for every request"),
+            ("public JSON feeds and APIs", "it reads the platforms' public feeds and APIs")):
+        if need not in flat:
+            errors += fail(f"/crawler does not say {why} ({need!r})")
+    for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges"):
+        if re.search(bad, prose):
+            errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
+    m = re.search(r'export const BROWSER_UA = "([^"]*)" \+\s*`([^`]*)`;', src)
+    browser = (m.group(1) + m.group(2)).replace("${SITE}", brand.SITE) if m else ""
+    tail = f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)"
+    if browser != render_fetch.UA:
+        errors += fail(f"/crawler's BROWSER_UA is {browser!r}, not render_fetch.UA {render_fetch.UA!r}")
+    if not render_fetch.UA.endswith(tail) or "${esc(BROWSER_UA)}" not in src:
+        errors += fail("/crawler does not show the headless browser's User-Agent, or it lost the govtech-dock token")
+    for name in ("render_floor.py", "discover_js.py"):
+        text = (ROOT / "scripts" / name).read_text()
+        if "govtech-dock/1.0; +{brand.SITE}/crawler)" not in text:
+            errors += fail(f"scripts/{name}'s browser no longer ends its User-Agent with {tail!r}, as /crawler says")
+    # the catalogue and the doc written from it
+    cat = json.loads((ROOT / "data" / "platforms.json").read_text())["platforms"]
+    doc = " ".join((ROOT / "docs" / "PLATFORMS.md").read_text().split())
+    for kind, e in cat.items():
+        said = str(e.get("robots") or "")
+        if e.get("status") == "read" and re.search(r"\bexempt\b|^Not asked|reader does not ask", said):
+            errors += fail(f"data/platforms.json: {kind}'s robots.txt line says the reader does not ask")
+    blob = json.dumps(cat)
+    for bad in ("Read from the owner's Mac (his ruling", "exempt under the owner's ruling of 2026-10-09",
+                "which asks none)"):
+        if bad in blob or bad.replace("_", "\\_") in doc or bad in doc:
+            errors += fail(f"data/platforms.json or docs/PLATFORMS.md still says {bad!r}")
+    if "pause the mac workday read until we are authorized" not in doc:
+        errors += fail("docs/PLATFORMS.md does not say the Mac's Workday read is paused until we are authorized")
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    if "asks `robots.txt` before **every** request" not in readme or "**paused**" not in readme:
+        errors += fail("README.md does not say robots.txt is asked before every request and the Mac's Workday "
+                       "read is paused")
+    rr = (ROOT / "scripts" / "review_roles.py").read_text()
+    if "owner's machine can read" in rr or "Workday is read on the owner's machine" in rr:
+        errors += fail("scripts/review_roles.py still tells the owner his machine can read Workday")
+    return errors
+
+
+def check_the_crawler_asks_robots_before_every_request() -> int:
+    """What /crawler says, done (2026-12-25, the owner: "comply with cloudflare"):
+    no request leaves before robots.txt has been asked for that very address and
+    allowed it - a JSON feed through ats._get, a POST search through
+    ats._post_json, and every redirect hop of either. Driven at the lowest layer
+    every requests call passes through (HTTPAdapter.send, recorded and answered
+    here) with robots.txt answered by a stand-in fetcher (robots.py's own rules
+    read it, as the suite's _ROBOTS_RULES does), on hosts under
+    an unregistered top-level name, so nothing reaches a network. A request to
+    an address robots.txt closes, sent at all, fails the check; an allowed feed
+    must still be read, or the stand-ins were not in the way."""
+    import requests
+    import ats
+    import robots
+    errors = 0
+    closed, opened = "https://closed.cf-robots-fixture", "https://open.cf-robots-fixture"
+    files = {"closed.cf-robots-fixture": (200, "User-agent: *\nDisallow: /\n"),
+             "open.cf-robots-fixture": (200, "User-agent: *\nDisallow: /private/\n")}
+    sent: list = []
+
+    def ask(url):
+        return files.get(url.split("/")[2], (404, ""))
+
+    def send(self, request, **kw):
+        sent.append((request.method, request.url))
+        r = requests.Response()
+        r.request, r.url = request, request.url
+        if "/hop" in request.url:
+            r.status_code = 302
+            r.headers["Location"] = closed + "/feed.json"
+        else:
+            r.status_code = 200
+            r.headers["Content-Type"] = "application/json"
+            r._content = b'{"jobs": []}'
+        return r
+    keep = (robots._rules, requests.adapters.HTTPAdapter.send, ats.HTTP_CACHE)
+    keep_cache = {b: robots._CACHE.get(b) for b in (closed, opened)}
+    try:
+        robots._rules = lambda base, fetch=None: _ROBOTS_RULES(base, ask)
+        requests.adapters.HTTPAdapter.send = send
+        ats.HTTP_CACHE = None
+        for b in (closed, opened):
+            robots._CACHE.pop(b, None)
+        for why, call in (
+                ("a JSON feed robots.txt closes, by GET", lambda: ats._get(closed + "/api/jobs.json")),
+                ("a search robots.txt closes, by POST",
+                 lambda: ats._post_json(closed + "/wday/cxs/t/s/jobs", {"limit": 20, "offset": 0})),
+                ("a path an open host's robots.txt closes", lambda: ats._get(opened + "/private/feed.json")),
+                ("a closed host an allowed feed redirects to, by GET", lambda: ats._get(opened + "/hop.json")),
+                ("a closed host an allowed search redirects to, by POST",
+                 lambda: ats._post_json(opened + "/hop/jobs", {"limit": 20}))):
+            try:
+                call()
+            except Exception:                            # noqa: BLE001 - refused is the point
+                pass
+            bad = [f"{m} {u}" for m, u in sent if u.startswith(closed) or "/private/" in u]
+            if bad:
+                errors += fail(f"{why}: the crawler sent {bad} without robots.txt allowing it - /crawler says "
+                               f"robots.txt is asked before every request, feeds, APIs and redirects included")
+            sent.clear()
+        try:
+            ats._get(opened + "/feed.json")
+        except Exception as exc:                         # noqa: BLE001
+            errors += fail(f"an allowed feed did not read through the stand-ins ({exc}): the check proves nothing")
+        if ("GET", opened + "/feed.json") not in sent:
+            errors += fail("an allowed feed was not sent through HTTPAdapter.send: the check proves nothing")
+    finally:
+        robots._rules, requests.adapters.HTTPAdapter.send, ats.HTTP_CACHE = keep
+        for b, v in keep_cache.items():
+            if v is None:
+                robots._CACHE.pop(b, None)
+            else:
+                robots._CACHE[b] = v
+    return errors
+
+
 # Every step that crawls, by workflow, and the workflows that never do.
 _WBA_CRAWLING_STEPS = {
     "add-company.yml": ("Review the company, then propose the entry", "Write it in, if nothing is blocking"),
@@ -141279,6 +141453,8 @@ def main() -> int:
     errors += check_a_signing_failure_costs_no_request_and_leaks_nothing()
     errors += check_the_self_test_never_signs_with_a_key_on_disk()
     errors += check_the_crawler_page_says_which_requests_are_signed()
+    errors += check_the_crawler_page_says_what_the_crawler_does()
+    errors += check_the_crawler_asks_robots_before_every_request()
     errors += check_signing_waits_for_the_owners_cloudflare_switch()
     errors += check_bot_auth_try_sends_one_signed_get_whatever_the_switch()
     errors += check_a_floor_is_read_before_it_is_filed()

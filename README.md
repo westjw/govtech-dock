@@ -43,6 +43,22 @@ data because of browser fetch rules.
 | `html` | careers page fetched and text-scanned (weakest signal — a `Yes` gets a `[page scan - verify]` note) |
 | `unknown` | skipped; listed at the end of each run as "needs ATS discovery" |
 
+How the crawler behaves (2026-12-25, the owner: "comply with cloudflare"; the
+public page is `functions/crawler.js`, served at `/crawler`):
+
+- It asks `robots.txt` before **every** request, the JSON APIs and feeds above
+  included, a POST search included, and at every redirect hop.
+- It paces each host and honours a 429's `Retry-After` once, from the same
+  machine. A refusal (robots.txt, 401/403, a second 429, a bot challenge)
+  leaves that site alone for the run: no other machine, network, browser or
+  address is tried, and the company reads **Unknown**, never "None found".
+- A page is rendered in a headless browser only when it answered normally but
+  draws its jobs with JavaScript; the browser asks `robots.txt` for every
+  request it makes.
+- Workday refuses GitHub's runners. Its read from the owner's Mac is **paused**
+  (since 2026-12-25) until Cloudflare authorizes the crawler, so Workday boards
+  read Unknown until then.
+
 Titles are classified by `scripts/classify.py` into **Yes** (quota-carrying
 field sales: AE, Sales Executive, Territory Manager, Regional Sales Manager…),
 **Sales (non-AE)** (SDR/BDR/CS/leadership only), **None found**, or **Unknown**
