@@ -141004,13 +141004,22 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     which says no is left alone while Workday boards GitHub was refused were read
     again from the owner's Mac). The page must say robots.txt is asked before
     every request, job-board APIs, feeds and POST searches included, and at
-    every redirect; that a 429's Retry-After is honoured from the same machine;
-    that a refusal (robots, 401/403, 429 again, a challenge) leaves the site
-    alone for the run with no other machine, network, browser or address tried,
-    and shows as not read, never as no jobs; that only a page which answered
-    normally is rendered, and the browser asks robots.txt for every request; and
-    both User-Agents exactly as the code sends them. It may not promise anything
-    the code stopped doing, nor name the Mac as a way in. The catalogue (and so
+    every redirect; that a 429's Retry-After is honoured from the same machine,
+    and one longer than ats.HOLD_MAX ("five minutes", pinned to the number) is
+    not waited out but leaves the site for the run; that a refusal (401/403, 429
+    again, robots.txt itself answering 401/403/429, a challenge - never a
+    robots.txt Disallow, which closes an address, not the site) leaves the site
+    alone for the run, on a list the steps of one night's run share, held for
+    ats.REFUSED_FOR ("20 hours", pinned), with no other machine, network,
+    browser or address form tried, and shows as not read, never as no jobs;
+    that only a page which answered normally is rendered, the browser asks
+    robots.txt for every request and drops those to a refused site; and both
+    User-Agents exactly as the code sends them, every browser reader the same
+    one. It may not promise anything the code stopped doing, nor name the Mac
+    as a way in (2026-12-25, the owner: "comply with cloudflare": the second
+    review of the page found "(robots.txt says no ...) leaves that site
+    alone", "waits as long as Retry-After asks" and "the Chrome version can
+    differ between its readers" untrue of the code). The catalogue (and so
     docs/PLATFORMS.md) may not call a feed exempt from robots.txt or say the Mac
     reads Workday, and the role review's summary may not send the owner to
     another machine. What the code does is pinned beside this, in
@@ -141038,21 +141047,52 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("job-board APIs and JSON feeds as much as for pages", "the job-board APIs and feeds ask too"),
             ("for a search sent by POST", "a POST search asks too"),
             ("at every redirect: each new address is asked before it is requested", "every redirect hop asks"),
-            ("Retry-After", "a 429's Retry-After is honoured"),
-            ("from the same machine", "the one wait is from the same machine"),
+            ("An address robots.txt closes is never requested", "a robots.txt Disallow closes that address"),
+            ("until the wait the site's Retry-After asks has passed", "a 429's Retry-After is honoured"),
+            ("may ask once more, from the same machine", "the one wait is from the same machine"),
+            ("A Retry-After longer than five minutes is not waited out: the crawler leaves that site alone for "
+             "the rest of the run instead", "a Retry-After past the cap leaves the site for the run"),
+            ("it answers 401 or 403, it still answers 429 after that wait, its robots.txt itself answers 401, "
+             "403 or 429, or it shows a challenge or CAPTCHA", "what a refusal is, as ats and robots.py read it"),
             ("leaves that site alone for the rest of the run", "a refusal leaves the site alone for the run"),
-            ("not from another machine or network, not in a browser, not through another address or API of "
-             "the same site", "no other machine, network, browser or address is tried"),
+            ("The refusal goes on a list shared by every step of that night's run",
+             "the run's steps share the refusals (GOVTECH_DOCK_REFUSED_HOSTS)"),
+            ("at any form of its address (with or without www, by http or https)",
+             "the www/apex twin and http are the same refused site (ats.refusal_key)"),
+            ("A refusal is held for 20 hours", "a refusal is held for ats.REFUSED_FOR"),
+            ("not from another machine or network, not in a browser, not at another form of the site's address",
+             "no other machine, network, browser or address form is tried"),
             ("never as no jobs", "a refused site reads as not read, never as no jobs"),
             ("Only such a page is opened in a headless browser, never one that refused",
              "only a page that answered normally is rendered"),
             ("The browser asks robots.txt for every request it makes", "the browser asks for every request"),
+            ("each one to a site that has refused the crawler", "the browser drops requests to a refused site"),
+            ("a 429 stops that page's requests to that site", "a browser's 429 is the page's (render_fetch)"),
+            ("every one of its readers identifies as Chrome with the same name and link added, exactly",
+             "every browser reader sends render_fetch.UA"),
             ("public JSON feeds and APIs", "it reads the platforms' public feeds and APIs")):
         if need not in flat:
             errors += fail(f"/crawler does not say {why} ({need!r})")
-    for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges"):
+    for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
+                # (2026-12-25, the page's second review: none of these is what the code does - a robots.txt
+                # Disallow refuses an address, never the site; a Retry-After is waited out only to HOLD_MAX;
+                # every browser reader sends render_fetch.UA; a refusal is keyed by host, so another API on
+                # another host of the same company is not covered by it)
+                r"robots\.txt says no, it answers", r"waits as long as the site's Retry-After asks before",
+                r"can differ between its readers", r"another address or API of the same site"):
         if re.search(bad, prose):
             errors += fail(f"/crawler says {bad!r}: the crawler asks before every request and tries no other door")
+    # the numbers the page states are the code's
+    import ats
+    if ats.HOLD_MAX != 300.0:
+        errors += fail(f"ats.HOLD_MAX is {ats.HOLD_MAX:g} s, but /crawler says a Retry-After longer than five "
+                       f"minutes is not waited out: re-word the page with the code")
+    if ats.REFUSED_FOR != dt.timedelta(hours=20):
+        errors += fail(f"ats.REFUSED_FOR is {ats.REFUSED_FOR}, but /crawler says a refusal is held for 20 hours")
+    # (the suite turns NOTE_REFUSALS_SEEN off in its preamble: what a run uses is what ats.py says)
+    if not re.search(r"^NOTE_REFUSALS_SEEN = True$", (ROOT / "scripts" / "ats.py").read_text(), re.M):
+        errors += fail("ats.NOTE_REFUSALS_SEEN is not on by default: a refusal would not be noted for the run, "
+                       "and /crawler says it leaves the site alone")
     m = re.search(r'export const BROWSER_UA = "([^"]*)" \+\s*`([^`]*)`;', src)
     browser = (m.group(1) + m.group(2)).replace("${SITE}", brand.SITE) if m else ""
     tail = f"(compatible; govtech-dock/1.0; +{brand.SITE}/crawler)"
@@ -141683,6 +141723,44 @@ def check_the_nightlys_crawling_steps_share_one_file_of_refusals() -> int:
         errors += fail("refresh.yml names GOVTECH_DOCK_REFUSED_HOSTS somewhere other than its crawling steps' env")
     if any("GOVTECH_DOCK_REFUSED_HOSTS" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
         errors += fail("refresh.yml names the run's refusals in a job's env, where ${{ runner.temp }} is not given")
+    return errors
+
+
+def check_a_refusal_is_held_for_the_hours_the_crawler_page_says() -> int:
+    """/crawler says a refusal is held for 20 hours and the next night's run
+    asks once more (2026-12-25, the owner: "comply with cloudflare"): a host
+    noted refused 19 hours ago is still refused (ats.refused_host, and
+    ats._get raises "refused earlier this run" with nothing sent), one noted
+    21 hours ago is not, and a refusal with no time on it is held. The file
+    of refusals is written by hand here, as an earlier step of the run leaves
+    it. FAILS if a refusal younger than ats.REFUSED_FOR lets a request out, or
+    an older one keeps a site shut for good."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    run = tmp / "refused_hosts.json"
+    now = dt.datetime.now(dt.timezone.utc)
+    young, old, timeless = f"young.{_CFR}", f"old.{_CFR}", f"timeless.{_CFR}"
+    try:
+        with _CfrNet(run, {f"https://{h}/jobs": (200, "{}", {}) for h in (young, old, timeless)}) as net:
+            run.write_text(json.dumps({"hosts": {
+                young: {"why": "HTTP 403", "at": (now - ats.REFUSED_FOR + dt.timedelta(hours=1)).isoformat()},
+                old: {"why": "HTTP 403", "at": (now - ats.REFUSED_FOR - dt.timedelta(hours=1)).isoformat()},
+                timeless: {"why": "HTTP 403", "at": ""}}}))
+            for host, held in ((young, True), (old, False), (timeless, True)):
+                if bool(ats.refused_host(f"https://{host}/jobs")) != held:
+                    errors += fail(f"a refusal of {host} is {'not ' if held else ''}held: /crawler says a refusal "
+                                   f"is held for {ats.REFUSED_FOR}, and then the next run may ask once more")
+                n_sent = len(net.sent)
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{host}/jobs"))
+                went = [f"{m} {u}" for m, u in net.sent[n_sent:] if up.urlsplit(u).hostname == host]
+                if held and (went or not (isinstance(exc, ats.AtsError)
+                                          and str(exc).startswith("refused earlier this run:"))):
+                    errors += fail(f"{host}, refused within {ats.REFUSED_FOR}, was sent {went} ({exc!r})")
+                if not held and exc is not None:
+                    errors += fail(f"{host}, refused more than {ats.REFUSED_FOR} ago, was not asked again: {exc!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -143352,6 +143430,7 @@ def main() -> int:
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
     errors += check_the_detail_loop_stops_at_the_first_refusal()
     errors += check_the_nightlys_crawling_steps_share_one_file_of_refusals()
+    errors += check_a_refusal_is_held_for_the_hours_the_crawler_page_says()
     errors += check_a_lasting_429_is_never_asked_again_by_a_board_reader()
     errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()

@@ -904,7 +904,7 @@
     "next": "Trace each held tag to an exhibitor list: stage the floor of the tagged edition itself (floor_recheck, a browser read, a reader) and the tag shows on the next redraw with no other step. The list must be that edition's own: a row like IACP 2026 now carries October 2027 dates under the tag IACP 2026, so a 2027 floor staged against it would trace 2026 tags it never listed. IACP 2026, NSA 2026 and Broadband Nation 2026 have no list yet; ICMA 2025 and AAAE 2026 are past editions. python3 scripts/conference_trace.py gives the live counts, --list TAG the companies.",
     "filed_by": "agent:data-fix-2026-12-23",
     "filed_on": "2026-12-23",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 618,
     "evidence": [
@@ -946,7 +946,10 @@
       "NSGIC 2026",
       "NatCon 2026",
       "Smart Cities Connect 2026"
-    ]
+    ],
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated with the 2026-12-25 counts (722 held, 104 of them named only by a list read after a refusal, under the owner's 'comply with cloudflare'): successor conf-tags-held-untraced-2026-12-25."
   },
   {
     "id": "conf-tags-near-match-hand-check",
@@ -2041,8 +2044,11 @@
     ],
     "filed_by": "agent:cloudflare-compliance-2026-12-25",
     "filed_on": "2026-12-25",
-    "status": "open",
-    "work_in": "boards"
+    "status": "resolved",
+    "work_in": "boards",
+    "resolved_on": "2026-12-25",
+    "resolved_by": "agent:cloudflare-compliance-2026-12-25",
+    "resolved_why": "Restated without 'It is expected back', which no source on file supports: successor co-icims-jibe-boards-unread-since-2026-12-18."
   },
   {
     "id": "co-crawler-page-names-no-operator",
@@ -2121,5 +2127,190 @@
       "scripts/write_profiles.py"
     ],
     "work_in": "profiles"
+  },
+  {
+    "id": "conf-tags-held-untraced-2026-12-25",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "pile",
+    "count": 722,
+    "subject": "722 conference tags held until a floor on file lists the company (104 named only by a list read after a refusal)",
+    "says": "722 of the 2,981 conference tags on companies trace to no floor that counts, on 572 companies (267 whose Conferences box empties), by scripts/conference_trace.py on 2026-12-25. They are held: off the box, the card count, the story, the tab and the workbook, still in companies.json. 418 have no floor on file, 175 sit on a floor that does not list the company, 25 are TechConnect 2026 (out of scope) and 104 are named only by a list read after the site refused the crawler (refused_floor: PWX 2026 89, NAGC 2026 9, ULI Fall Meeting 2026 3, ALGA 2026 2, NAYS 2026 1). Largest: IACP 2026 161, ICMA 2025 100, NSA 2026 89, NACo 2026 69, AAAE 2026 65, NIGP 2026 38, ICMA 2026 37.",
+    "next": "Trace each held tag to an exhibitor list of the tagged edition itself, read by the honest crawler (floor_recheck or a reader, robots.txt asked, nothing read after a refusal) or sent by the organisers; the tag shows on the next redraw. A refused_floor tag comes back only that way (conf-nine-lists-read-after-a-refusal). IACP 2026, NSA 2026 and Broadband Nation 2026 have no list yet; ICMA 2025 and AAAE 2026 are past editions. python3 scripts/conference_trace.py gives the live counts, --list TAG the companies.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "scripts/conference_trace.py",
+      "data/conferences.json"
+    ],
+    "subject_ids": [
+      "IACP 2026",
+      "ICMA 2025",
+      "NSA 2026",
+      "PWX 2026",
+      "NACo 2026",
+      "AAAE 2026",
+      "NIGP 2026",
+      "ICMA 2026",
+      "TechConnect 2026",
+      "APTA 2026",
+      "NAGC 2026",
+      "AB Show 2026",
+      "Broadband Nation 2026",
+      "Illinois Chapter of APCO 2026",
+      "ULI Fall Meeting 2026",
+      "ALGA 2026",
+      "ASBO School Business 2026",
+      "APCO 2026",
+      "CoSN 2026",
+      "DISTRIBUTECH 2026",
+      "DISTRIBUTECH 2027",
+      "FDIC International 2026",
+      "ICC 2026",
+      "ITS America 2026",
+      "Michigan Sheriffs Association 2026",
+      "NASWA 2025",
+      "NAYS 2026",
+      "NLC City Summit 2026",
+      "NRPA 2026",
+      "NSGIC 2026",
+      "NatCon 2026"
+    ]
+  },
+  {
+    "id": "conf-nine-lists-read-after-a-refusal",
+    "area": "conferences",
+    "topic": "floors",
+    "kind": "pile",
+    "count": 9,
+    "subject": "Nine exhibitor lists were read after the event's site refused the crawler, and are no source",
+    "says": "Nine staged floors were read after the event's site refused the identified crawler (HTTP 403, a robots.txt that answered 202 or 403, a refused hall directory) and carry held_after_refusal (2026-12-25, the owner: \"comply with cloudflare\"): APHSA, ALGA, GMIS International, NAGC, NAYS, PWX and ULI Fall Meeting 2026, read on 2026-12-16 in a browser on the owner's Mac; StormCon 2026, 6 names render_floor's headless browser drew on 2026-10-15 from a host that refuses the crawler; and CoSN 2026's hall directory (its 25 sponsors, read from its sponsors page, stay). conference_trace counts no tag on them: 104 tags held as refused_floor.",
+    "next": "Read each list again only by the honest crawler where the site lets it (robots.txt asked, no refusal), or ask the organisers for the exhibitor list. Never a browser, another machine or another network around the refusal. Each file's held_after_refusal says what refused and when.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "scripts/conference_trace.py",
+      "data/exhibitors_APHSA_2026.json",
+      "data/exhibitors_ALGA_2026.json",
+      "data/exhibitors_CoSN_2026.json",
+      "data/exhibitors_GMIS_International_2026.json",
+      "data/exhibitors_NAGC_2026.json",
+      "data/exhibitors_NAYS_2026.json",
+      "data/exhibitors_PWX_2026.json",
+      "data/exhibitors_StormCon_2026.json",
+      "data/exhibitors_ULI_Fall_Meeting_2026.json"
+    ],
+    "subject_ids": [
+      "APHSA 2026",
+      "ALGA 2026",
+      "CoSN 2026",
+      "GMIS International 2026",
+      "NAGC 2026",
+      "NAYS 2026",
+      "PWX 2026",
+      "StormCon 2026",
+      "ULI Fall Meeting 2026"
+    ]
+  },
+  {
+    "id": "co-data-obtained-around-a-refusal-on-the-site",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "Owner question: data obtained around a refusal is still on the site and in the repo",
+    "says": "Since \"comply with cloudflare\" (2026-12-25) nothing is read around a refusal, but what was is still filed: 58 suppliers filed off the nine held lists (data/suppliers.json, the HQ export); 413 suppliers that name PWX 2026 (291 with it as their only source); 10 research-queue candidates off those lists; conference facts read by sessions on the owner's Mac; the 2026-09-10 'real browser' floors of APCO, CTAA, IAFC, NACCHO, NAPT and WEFTEC; the staged floors of APHSA, GMIS and CoSN; StormCon's list as the owner pasted it; research write-ups saying a blocked page was 'loaded in a real browser' (copstrainingportal among them); and data/workday_snapshot.json, the Mac's Workday read.",
+    "next": "The owner rules on each: keep it, hold it off the site until the honest crawler or the organiser confirms it, or remove it (a removal from this public repo leaves git history; rewriting that is his call). Nothing is removed or re-read until he says, and a re-read is only by the honest crawler with robots.txt asked, or by asking the source.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "data/suppliers.json",
+      "data/workday_snapshot.json",
+      "data/exhibitors_PWX_2026.json",
+      "data/exhibitors_APCO_2026.json",
+      "data/detail/cops-training-portal.json"
+    ],
+    "subject_ids": []
+  },
+  {
+    "id": "co-eightfold-reader-another-api-after-a-403",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "one",
+    "subject": "Owner question: the Eightfold reader uses /api/pcsx/search, chosen after /api/apply/v2/jobs answered 403",
+    "says": "The Eightfold reader (scripts/ats.py, fetch_eightfold; 4 boards: UKG, Aventiv, Qlik and Eightfold's own) reads /api/pcsx/search and /api/pcsx/position_details, the feed the careers page's own script asks for, robots.txt asked before each request. Its comment says it never uses /api/apply/v2/jobs because that endpoint answered 403 on two tenants. Within a run a 403 now refuses the whole host, so it cannot switch endpoints after one; but the reader was built by taking another API on the same host after a 403, which is what Cloudflare's review asks us not to do.",
+    "next": "The owner rules: keep the PCSX reader (the page's own feed, robots.txt allowing it), or stop reading Eightfold boards (kept Unknown, never zero) until the tenants or Eightfold say the feed may be read. No change until he says.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "scripts/ats.py"
+    ],
+    "subject_ids": [
+      "ukg",
+      "aventiv-technologies",
+      "qlik",
+      "eightfold-ai"
+    ],
+    "work_in": "boards"
+  },
+  {
+    "id": "co-geocoding-nominatim-disallows-search",
+    "area": "companies",
+    "topic": "process",
+    "kind": "one",
+    "subject": "No new city is geocoded: Nominatim's robots.txt disallows /search for crawlers",
+    "says": "scripts/geocode_cities.py asks nominatim.openstreetmap.org's robots.txt before every lookup since 2026-12-25 (\"comply with cloudflare\"), and that file disallows /search for every crawler, so the script asks about no city and exits non-zero. The 471 cities in data/cities.json stay; a city not yet on file gets no coordinates (the board emits only resolved cities), so its jobs have no distance.",
+    "next": "The owner chooses a gazetteer whose robots.txt and terms let a crawler ask (or a dataset downloaded where its licence allows and read locally), and the script moves to it. Until then no new city is looked up, and never Nominatim around its robots.txt.",
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "evidence": [
+      "scripts/geocode_cities.py",
+      "data/cities.json"
+    ],
+    "subject_ids": []
+  },
+  {
+    "id": "co-icims-jibe-boards-unread-since-2026-12-18",
+    "area": "companies",
+    "topic": "boards",
+    "kind": "pile",
+    "count": 19,
+    "subject": "iCIMS has been down system-wide since 2026-12-18: 12 iCIMS and 7 Jibe boards are not read",
+    "says": "All 12 iCIMS boards and all 7 Jibe (iCIMS Talent Cloud) boards have failed every nightly since 2026-12-18 in a system-wide iCIMS outage: career hosts stopped resolving or timed out from GitHub and the owner's machine alike. No source on file says when it returns. The 2026-12-17 board showed 186 postings from them. Per company: IDEMIA also has an ADP Workforce Now board (cid a8c4af12-914e-487b-8d85-a3a3601484f0, ccId 9201140891441_2) and a SuccessFactors site, careers.idemia.com; BigBear.ai is filed against its employee login portal (internal-bigbearai), robots-refused since 2026-10-10; Bruker's portal has been robots-refused since 2026-10-10; Intrado moved to intrado.jobs.net; Quarterhill's careers page lists no jobs.",
+    "next": "Watch for the iCIMS hosts to answer again (the watchdog raises a vendor dark two nights running). Meanwhile a person re-wires through the found-boards door, robots.txt allowing: IDEMIA to its ADP or SuccessFactors board, Intrado to intrado.jobs.net, BigBear.ai to a public board if it has one (never the employee login). Bruker stays off while robots.txt refuses it; Quarterhill until it lists jobs. Nothing is read around a refusal.",
+    "subject_ids": [
+      "granicus",
+      "viapath-technologies",
+      "jaggaer",
+      "selux",
+      "fast-enterprises",
+      "bruker-detection",
+      "idemia",
+      "bigbear-ai",
+      "ebsco-information-services",
+      "hyland",
+      "cotiviti",
+      "here-technologies",
+      "quarterhill",
+      "eagleview",
+      "sita-information-networking-computing-usa-inc",
+      "intrado-life-safety",
+      "msa-safety",
+      "ellucian",
+      "docusign-inc"
+    ],
+    "evidence": [
+      "scripts/watchdog.py",
+      "scripts/build_board.py",
+      "data/board.json"
+    ],
+    "filed_by": "agent:cloudflare-compliance-2026-12-25",
+    "filed_on": "2026-12-25",
+    "status": "open",
+    "work_in": "boards"
   }
 ]
