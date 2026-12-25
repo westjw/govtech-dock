@@ -56,10 +56,14 @@ ROBOTS.TXT AT EVERY HOP, AND A REFUSAL IS LEFT ALONE (owner, 2026-12-25:
 crawler obey robots.txt for every request and never try a refused target by
 another door. A liveness check was exempt from robots.txt; it is not any
 more: each link is walked through ats._page, robots.txt asked before every
-hop is sent. A link robots.txt refuses is `unread` with why "refused by
-robots.txt" and is a refusal in its pile, never a dead site - and a refused
-link (robots.txt, or a connection the site hung up) is never asked again over
-plain http or at its other spelling: those are other doors to the same site.
+hop is sent. A link robots.txt refuses is `unread` with why "robots.txt asks
+us not to" (ROBOTS_REFUSED), and one the site refused in any other way with no
+status to show for it - robots.txt itself answering 401/403/429 or a challenge,
+a challenge at any status, a host the run already holds refused - with why
+"refused" (REFUSED): both are refusals in their pile, never "no answer" and
+never a dead site. A refused link (those, a 401/403/429, or a connection the
+site hung up) is never asked again over plain http or at its other spelling:
+those are other doors to the same site.
 """
 from __future__ import annotations
 
@@ -195,8 +199,12 @@ SILENCES = (
 # The answers that are a site turning this check away rather than a site
 # being gone (2026-12-25, "comply with cloudflare"): counted as refusals, and
 # never asked again by another door (plain http, the other spelling).
-ROBOTS_REFUSED = "refused by robots.txt"
-REFUSALS = ("connection dropped", ROBOTS_REFUSED)
+ROBOTS_REFUSED = "robots.txt asks us not to"
+REFUSED = "refused"
+# (the words a robots.txt refusal was filed under until 2026-12-25, which the
+# history still holds: still a refusal)
+_ROBOTS_REFUSED_BEFORE = "refused by robots.txt"
+REFUSALS = ("connection dropped", ROBOTS_REFUSED, REFUSED, _ROBOTS_REFUSED_BEFORE)
 
 
 def why_unanswered(err: str) -> str:
@@ -216,12 +224,24 @@ def fetch(url: str) -> tuple[int | None, str, str, str]:
         # the redirects itself - 2026-12-25, "comply with cloudflare")
         r = ats._page(url)
         return 200, getattr(r, "url", url) or url, getattr(r, "text", "") or "", ""
-    except ats.RobotsRefused:
-        return None, url, "", ROBOTS_REFUSED
+    except ats.RobotsRefused as exc:
+        # (robots.txt asking us not to read the page; robots.txt ITSELF
+        # refusing us - a 401/403/429 or a challenge - is the site refusing)
+        return None, url, "", REFUSED if ats.refused_us(exc) else ROBOTS_REFUSED
     except ats.AtsError as exc:
-        m = re.search(r"HTTP (\d{3})", str(exc))
-        if m:
-            return int(m.group(1)), url, "", ""
+        # (the status this answer began with: "refused earlier this run: ...
+        # (HTTP 403)" names an earlier answer, not this one)
+        m = re.match(r"HTTP (\d{3})", str(exc)) or (None if ats.refused_us(exc) else
+                                                      re.search(r"HTTP (\d{3})", str(exc)))
+        code = int(m.group(1)) if m else None
+        if code in (401, 403, 429):
+            return code, url, "", ""             # a refusal with its status (state(): refused)
+        if ats.refused_us(exc):
+            # a challenge answered 200 or 202 (no answer to read), a host the
+            # run already holds refused: a refusal, never "no answer"
+            return None, url, "", REFUSED
+        if code:
+            return code, url, "", ""
         return None, url, "", why_unanswered(str(exc))
     except Exception as exc:                                # noqa: BLE001
         return None, url, "", why_unanswered(repr(exc))
@@ -596,9 +616,13 @@ def _register_row(kind: str, rows: list, day: str) -> dict:
                 f"running; the longest since {oldest}. By answer: {reasons}. This is the site turning the "
                 f"check's network or its user agent away, not a dead site, and a browser may open every "
                 f"one: these are kept apart from the websites that do not answer at all. {listing}")
-        nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. If the "
-               "count keeps growing the cure is on the crawler's side (signed requests, or running the "
-               "check from another network), never one record at a time.")
+        # (it proposed "running the check from another network" until 2026-12-25:
+        # a site that refused the crawler is left alone - the owner, "comply
+        # with cloudflare" - and the only cure is the crawler being let in)
+        nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. A site "
+               "that turns the check away is left alone: it is not asked again by any other door. If "
+               "the count keeps growing the cure is on the crawler's side - Cloudflare verifying the "
+               "crawler (Web Bot Auth), or the site letting it in - never one record at a time.")
     elif kind == "hidden":
         subject = f"{n} published companies show no website: the link check hides it (spam or for sale)"
         says = (f"At the weekly link check of {day} the website on file for {n} published companies read as "
@@ -872,8 +896,13 @@ def main(argv: list | None = None) -> int:
         for r in rows:
             if r.get("why"):
                 whys[r["why"]] = whys.get(r["why"], 0) + 1
-    if whys:
-        print("  no answer: " + ", ".join(f"{n} {w}" for w, n in sorted(whys.items(), key=lambda x: -x[1])))
+    # (a refusal is not silence: said apart from the links that gave no answer)
+    said_no = {w: n for w, n in whys.items() if w in REFUSALS and w != "connection dropped"}
+    quiet = {w: n for w, n in whys.items() if w not in said_no}
+    if said_no:
+        print("  refused: " + ", ".join(f"{n} {w}" for w, n in sorted(said_no.items(), key=lambda x: -x[1])))
+    if quiet:
+        print("  no answer: " + ", ".join(f"{n} {w}" for w, n in sorted(quiet.items(), key=lambda x: -x[1])))
     rul = rulings()
     for kind in ("spam", "for_sale"):
         for cid, rows in sorted(flagged.items()):

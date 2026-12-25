@@ -309,8 +309,10 @@ def staff_second_look(review: dict, today: str) -> bool:
 
 
 def workday_url(url) -> bool:
-    """Is this a Workday address? Workday is read on the owner's Mac only
-    (ats.WORKDAY_SNAPSHOT; owner, 2026-11-17): the nightly review's runners are refused there."""
+    """Is this a Workday address? The nightly review never asks one: Workday refuses
+    GitHub's runners, and since 2026-12-25 nothing reads it from anywhere else either
+    (the owner: "comply with cloudflare, pause the mac workday read until we are
+    authorized"). The crawl asks Workday live; a board it refuses is unread."""
     import urllib.parse
     try:
         host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
@@ -329,7 +331,7 @@ def no_new_words(review, rs: list, co) -> bool:
     buy again (review, 2026-12-14)? Then it is no second look and nothing waits for it:
       - a role on a WORKDAY board, whatever the read (a one more try too): the review never
         reads Workday, so no new words can reach the role (review_roles.staff_phase skips
-        every earlier read there; the owner's machine reads Workday);
+        every earlier read there; nothing reads Workday from the owner's machine either);
       - a role the PAGE READER read off a careers page, for a second look: no feed gives it
         an ad, so its ad can never change (review_roles.ad_changed), and only a changed ad
         buys a second look. Its one more try (retry_due) is still bought.

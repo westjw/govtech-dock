@@ -960,9 +960,42 @@ def _hours(stamp, now: dt.datetime) -> float | None:
     return (now - at).total_seconds() / 3600
 
 
+def mac_workday_read_paused() -> bool:
+    """Does scripts/workday_snapshot.py hold the Mac's Workday read paused (its
+    PAUSED says anything)? Read from the file's source, as a literal: this
+    watchdog is stdlib only, and importing that script imports the crawler.
+    A file missing, or a PAUSED that is not a plain string, is not a pause:
+    the fault then says what it always said."""
+    import ast
+    try:
+        tree = ast.parse((ROOT / "scripts" / "workday_snapshot.py").read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return False
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "PAUSED"
+                                                for t in node.targets):
+            try:
+                said = ast.literal_eval(node.value)
+            except ValueError:
+                return False
+            return isinstance(said, str) and bool(said.strip())
+    return False
+
+
 def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = None
                             ) -> list[tuple[str, str, bool]]:
     """The Mac's Workday read has stopped (owner, 2026-11-17).
+
+    NOTHING WHILE THE MAC'S READ IS PAUSED (2026-12-25, the owner: "comply
+    with cloudflare, pause the mac workday read until we are authorized").
+    The crawl no longer reads data/workday_snapshot.json at all - it asks
+    Workday live, and a board Workday refuses is unread, never zero - so the
+    snapshot's age is nobody's fault, and every remedy this used to name
+    (wake the Mac, run workday_snapshot.py --push) is the retry from another
+    machine Cloudflare's review asked us never to make. While
+    workday_snapshot.PAUSED holds it (mac_workday_read_paused), this raises
+    nothing; the day the owner adds his switch to read again, it watches the
+    snapshot as below.
 
     The crawl reads Workday from data/workday_snapshot.json because Workday
     refuses GitHub's runners. Nothing on GitHub can run that job, so the only
@@ -989,6 +1022,8 @@ def workday_snapshot_faults(snap: dict | None = None, now: dt.datetime | None = 
     here an asleep Mac and a refused one look the same; the Mac's log tells
     them apart (workday_snapshot.kept_lines), and the fault says so.
     """
+    if mac_workday_read_paused():
+        return []
     now = now or dt.datetime.now(dt.timezone.utc)
     snap = load(DATA / "workday_snapshot.json") if snap is None else snap
     boards = (snap or {}).get("boards") or {}

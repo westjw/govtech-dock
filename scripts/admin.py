@@ -1594,6 +1594,11 @@ def act_identity_ruling(body: dict) -> dict:
         # work out what it calls itself; only ask when it genuinely does not
         # say, and then offer what was found rather than an empty box.
         if not said:
+            # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
+            refused = desk_refusal(cid, [body.get("url") or c.get("website") or ""], companies=companies)
+            if refused:
+                return {"error": f"The page was not read, {DESK_SKIPPED}: {refused}. Type the name "
+                                 f"it uses.", "refused": True}
             try:
                 r = add_company.fetch(body.get("url") or c.get("website") or "")
                 html = r[0] if isinstance(r, tuple) else r
@@ -2133,6 +2138,12 @@ def act_board_proposal(body: dict) -> dict:
     # (read, then asked whose it is: one request for the readers that keep
     # what they read whole - a Jobvite feed, a TriNet Hire list, a JobScore
     # feed - ats.one_ask_a_board; blind review of 2026-11-24)
+    # (never a board on a site that refused the crawler: desk_refusal, 2026-12-25)
+    held = desk_refusal(cid, block=block, companies=companies)
+    if held:
+        return dict(desk_refused_answer(held), error=f"Not accepted: the board was not checked, "
+                    f"{DESK_SKIPPED}. {held[:1].upper()}{held[1:]}. Nothing was asked and nothing was "
+                    f"written (owner, 2026-12-25: \"comply with cloudflare\").")
     with ats.one_ask_a_board():
         ok, detail = add_company.verify(block)
         said = verify_boards.board_says(block["type"], block["ref"]) if ok else None
@@ -4025,11 +4036,30 @@ def act_save_website(body: dict) -> dict:
     got_logo = None
     steps.append("logo: tonight's run looks for it")
 
-    # 3. the board, verified before it is written
+    # 3. the board, verified before it is written - never of a site that
+    # refused the crawler (desk_refusal; owner, 2026-12-25: "comply with
+    # cloudflare"). The website stays saved; the probe is skipped, said
+    # plainly, and the discovery log is left exactly as the run wrote it:
+    # nothing was asked, so there is no attempt to record.
     got_board = None
     crashed = ""
+    refused = desk_refusal(cid, [url], companies=read("companies.json", []))
+    if refused:
+        steps.append(f"board probe {DESK_SKIPPED}: {refused}")
+        return {"ok": True, "message": " \u00b7 ".join(steps), "logo": got_logo, "board": None,
+                "probe_skipped": refused}
     try:
         ats_block, careers, notes = add_company.find_ats(url, paths=["/careers"])
+        # (a board the site names on a platform that refuses the crawler, or
+        # on a host that refused the last run, is not read to verify it)
+        held = desk_refusal(None, block=ats_block) if ats_block else ""
+        if held:
+            # (and no discovery entry: "no board found" would be false, and the
+            # board was not checked, so there is nothing else to record)
+            steps.append(f"board found ({ats_block.get('type')}) and not checked, {DESK_SKIPPED}: "
+                         f"{held}; left unknown")
+            return {"ok": True, "message": " \u00b7 ".join(steps), "logo": got_logo, "board": None,
+                    "probe_skipped": held}
         if ats_block:
             okay, why = add_company.verify(ats_block)
             if okay:
@@ -4115,6 +4145,176 @@ RETRY_BOARD_REFUSED = ("A blocked site is left alone: the crawler was turned awa
 def act_retry_board(body: dict) -> dict:
     """Refused, asking nothing and writing nothing: see RETRY_BOARD_REFUSED."""
     return {"error": RETRY_BOARD_REFUSED}
+
+
+# THE DESK SENDS NOTHING TO A SITE THAT REFUSED THE CRAWLER (owner, 2026-12-25:
+# "comply with cloudflare"). The desk runs on the owner's Mac, and every action
+# here that probes a site - the board probe after a website is saved, Check a
+# board, Check a website, the name read of an identity ruling, a submission's
+# inspection, the Ask box's probe, accepting a found board - is a request from
+# another machine and network than the GitHub run's. Cloudflare's verified-bot
+# review asked that a refused target is never retried from one. So each asks
+# desk_refusal() first, and sends nothing where it names a reason:
+#   - a company in the Blocked boards queue (q_blocked): discovery was turned
+#     away from its site, and it is asked again only on discovery's schedule;
+#   - a company, or any address on a host, that the LAST GITHUB RUN recorded as
+#     refusing (board.json organizations[].unreadable, companies.json's hiring
+#     note): a 401, 403 or 429, a challenge, robots.txt itself refusing,
+#     "refused earlier this run" - read with render_fetch.refusal, the rule the
+#     browser reads by;
+#   - any Workday, Rippling or Gusto board, while those refuse (DESK_PLATFORMS_REFUSED;
+#     Workday for as long as workday_snapshot.PAUSED holds the Mac's read paused);
+#   - a host this process has seen refuse (ats.refused_host).
+# An edit the person made is still saved; the answer says plainly that the probe
+# was skipped and why. A reason is a sentence the desk shows as it stands.
+DESK_PLATFORMS_REFUSED = {
+    "rippling": ("Rippling (ats.rippling.com) answers the crawler a Cloudflare challenge, and is "
+                 "asked again only once Cloudflare verifies the crawler"),
+    "gusto": ("Gusto (jobs.gusto.com) answers the crawler HTTP 403, and is asked again only once "
+              "Cloudflare verifies the crawler"),
+}
+DESK_WORKDAY_PAUSED = ("Workday is not read from this machine: the owner paused the Mac's Workday "
+                       "read until Cloudflare authorizes the crawler (2026-12-25: \"comply with "
+                       "cloudflare, pause the mac workday read until we are authorized\")")
+_PLATFORM_HOST = (("workday", re.compile(r"(^|\.)(myworkdayjobs|myworkdaysite)\.com$")),
+                  ("rippling", re.compile(r"(^|\.)rippling\.com$")),
+                  ("gusto", re.compile(r"(^|\.)gusto\.com$")))
+_REFUSED_SAID = re.compile(r"refused earlier this run|refused our crawler|the site refused", re.I)
+DESK_SKIPPED = "skipped, because the site refused the crawler"
+
+
+def _mac_workday_paused() -> bool:
+    """Is the Mac's Workday read paused (workday_snapshot.PAUSED says anything)?
+    A switch that cannot be read is taken as paused: it is the owner's word."""
+    try:
+        import workday_snapshot
+    except Exception:                              # noqa: BLE001 - unreadable switch: paused
+        return True
+    return bool(getattr(workday_snapshot, "PAUSED", True))
+
+
+def desk_platforms_refused() -> dict:
+    """{board type: why} for the platforms the desk asks nothing of today."""
+    out = dict(DESK_PLATFORMS_REFUSED)
+    if _mac_workday_paused():
+        out["workday"] = DESK_WORKDAY_PAUSED
+    return out
+
+
+def says_refused(said) -> bool:
+    """Is a note the last run left (an `unreadable` reason, a hiring note) the site
+    refusing the crawler? render_fetch.refusal's rule, read off its words."""
+    s = " ".join(str(said or "").split())
+    if not s:
+        return False
+    import render_fetch
+    return bool(render_fetch.refusal(ats.AtsError(s)) or _REFUSED_SAID.search(s))
+
+
+def last_run_refusals(companies: list, board: dict) -> tuple[dict, dict]:
+    """({company id: why}, {host key: why}) as the last GitHub run left them: a
+    company whose board's read was refused, and the host it was refused at (its
+    board's address, and the address its note names). Hosts are keyed as the run
+    keys them (ats.refusal_key: the www/apex twin and http are one host)."""
+    orgs = {o.get("id"): o for o in (board or {}).get("organizations") or [] if isinstance(o, dict)}
+    by_co: dict = {}
+    by_host: dict = {}
+    for c in companies or []:
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        o = orgs.get(c["id"]) or {}
+        h = c.get("hiring") if isinstance(c.get("hiring"), dict) else {}
+        notes = [o.get("unreadable")]
+        if (h.get("status") or "Unknown") == "Unknown":
+            notes.append(h.get("note"))
+        said = next((str(n) for n in notes if n and says_refused(n)), "")
+        if not said:
+            continue
+        by_co[c["id"]] = said
+        named = re.search(r"https?://[^\s'\"()<>]+", said)
+        for u in (o.get("board_url"), named.group(0) if named else None):
+            k = ats.refusal_key(u) if u else ""
+            if k:
+                by_host.setdefault(k, said)
+    return by_co, by_host
+
+
+def _platform_of(url) -> str:
+    try:
+        host = (urllib.parse.urlsplit(str(url or "")).hostname or "").lower()
+    except ValueError:
+        return ""
+    return next((kind for kind, pat in _PLATFORM_HOST if pat.search(host)), "")
+
+
+def _block_address(block: dict) -> str | None:
+    """Where a board block is read, for its host (build_board.board_url's rule)."""
+    try:
+        import build_board
+        return build_board.board_url({"ats": block, "website": None})
+    except Exception:                              # noqa: BLE001 - no address: no host to hold
+        return None
+
+
+def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
+                 companies: list | None = None, board: dict | None = None) -> str:
+    """Why the desk must send no crawler request for this company, these
+    addresses or this board block - a sentence - or "" when it may. See the
+    comment above DESK_PLATFORMS_REFUSED. Reads companies.json and board.json
+    itself unless handed them (never through read_companies: that is the
+    journal's before-image)."""
+    companies = read("companies.json", []) if companies is None else companies
+    board = read("board.json", {}) if board is None else board
+    c = next((x for x in companies if isinstance(x, dict) and x.get("id") == cid), None) if cid else None
+    name = (c or {}).get("name") or cid or "this company"
+    if c is not None:
+        pr = _probe(cid)
+        row = pr if pr["state"] == "blocked" else next(
+            ({"note": r.get("probe_note")} for r in q_blocked(companies, board) if r["id"] == cid), None)
+        if row is not None:
+            return (f"discovery was turned away from {name}'s site"
+                    + (f" ({str(row['note'])[:120]})" if row.get("note") else "")
+                    + ": a site in Blocked boards is not asked again from this machine, only on "
+                      "discovery's own schedule")
+    by_co, by_host = last_run_refusals(companies, board)
+    if cid and cid in by_co:
+        return (f"{name}'s board refused the last GitHub run ({by_co[cid][:120]}): a refused site is "
+                f"not asked again from this machine")
+    platforms = desk_platforms_refused()
+    kind = ((block or {}).get("type") or "").lower()
+    if kind in platforms:
+        return platforms[kind]
+    if block:
+        ref = str(block.get("ref") or "").strip().lower()
+        for other in companies:
+            a = (other.get("ats") or {}) if isinstance(other, dict) else {}
+            if other.get("id") in by_co and (a.get("type") or "").lower() == kind \
+                    and str(a.get("ref") or "").strip().lower() == ref and ref:
+                return (f"that board refused the last GitHub run ({by_co[other['id']][:120]}): a refused "
+                        f"site is not asked again from this machine")
+        address = _block_address(block)
+        urls = list(urls) + ([address] if address else [])
+    for u in urls:
+        if not u:
+            continue
+        plat = _platform_of(u)
+        if plat in platforms:
+            return platforms[plat]
+        k = ats.refusal_key(u)
+        if k and k in by_host:
+            return (f"{k} refused the last GitHub run ({by_host[k][:120]}): a refused site is not asked "
+                    f"again from this machine")
+        why = ats.refused_host(u)
+        if why:
+            return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
+    return ""
+
+
+def desk_refused_answer(why: str) -> dict:
+    """The error a probing desk action gives when desk_refusal names a reason."""
+    return {"error": f"Not checked: {DESK_SKIPPED}. {why[:1].upper()}{why[1:]}. Nothing was asked "
+                     f"(owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
 
 
 def act_vendor_scope(body: dict) -> dict:
@@ -5556,6 +5756,10 @@ def act_verify_website(body: dict) -> dict:
     name = body.get("name") or ""
     if not url:
         return {"error": why if body.get("url") else "enter a URL first"}
+    # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
+    refused = desk_refusal(body.get("id"), [url])
+    if refused:
+        return desk_refused_answer(refused)
     try:
         r = add_company.fetch(url)
         html = r[0] if isinstance(r, tuple) else r
@@ -5603,6 +5807,11 @@ def act_verify_board(body: dict) -> dict:
         return {"error": why if body.get("url") else "enter a careers URL first"}
     companies = read_companies()
     c = next((x for x in companies if x["id"] == body.get("id")), None)
+    # (never of a site that refused the crawler, nor a board on a platform that
+    # refuses it: desk_refusal, 2026-12-25)
+    refused = desk_refusal(body.get("id"), [url], companies=companies)
+    if refused:
+        return desk_refused_answer(refused)
     try:
         block, note, _ = add_company.find_ats(url)
     except Exception as exc:
@@ -5621,6 +5830,9 @@ def act_verify_board(body: dict) -> dict:
                 # has proved we cannot read it. Storing that as a board makes an
                 # unreadable page look like a monitored one.
                 "empty_scan": not titles}
+    held = desk_refusal(None, block=block, companies=companies)
+    if held:
+        return dict(desk_refused_answer(held), ats=block)
     try:
         ok, msg = add_company.verify(block)
     except Exception as exc:
@@ -6023,6 +6235,10 @@ def act_inspect_submission(body: dict) -> dict:
     url, why = outward_url(body.get("url"))
     if not url:
         return {"error": why if body.get("url") else "no URL on that submission"}
+    # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
+    refused = desk_refusal(None, [url])
+    if refused:
+        return desk_refused_answer(refused)
     try:
         r = add_company.fetch(url)
         html = r[0] if isinstance(r, tuple) else r
@@ -6420,6 +6636,10 @@ def _ask_probe(url: str) -> dict:
         m = re.search(pat, clean, re.I)
         if m:
             return dict(out, kind=kindname, ref=m.group(1))
+    # (never of a site that refused the crawler: desk_refusal, 2026-12-25)
+    refused = desk_refusal(None, [clean])
+    if refused:
+        return dict(out, error=f"the page was not read, {DESK_SKIPPED}: {refused}")
     try:
         html, _note = add_company.fetch(clean)
     except Exception as exc:

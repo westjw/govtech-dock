@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Follow each unread company's HOMEPAGE and record where it actually lands.
 
-    python3 scripts/redirect_sweep.py            # look
-    python3 scripts/redirect_sweep.py --write    # record into board_audit.json
+    python3 scripts/redirect_sweep.py                        # asks nothing: says what --boardless would ask
+    python3 scripts/redirect_sweep.py --boardless            # look: every boardless company not blocked
+    python3 scripts/redirect_sweep.py --boardless --write    # and record into board_audit.json
 
 WHY. acquisitions.py already treats "a page that redirects" as its second
 strongest evidence - but it only ever saw redirects from a CAREERS page, read
@@ -39,6 +40,14 @@ ats.follow (robots.txt asked first, the crawler's own name, no library
 following redirects for us). A hop robots.txt refuses is never sent; where the
 hop before it pointed is still the finding, because that answer came from a
 host that let us ask.
+
+AND IT ASKS NOTHING UNLESS TOLD WHICH SET (2026-12-25, "comply with
+cloudflare"). With the Blocked queue taken out, the default quietly became
+every boardless company that was not blocked - about five times the set the
+command used to ask, from the same hand-run line. A run may not widen what it
+asks without saying so: the wider set is swept only with --boardless, and
+without it the script asks nothing and says how many --boardless would ask.
+The Blocked queue is left out either way.
 """
 from __future__ import annotations
 
@@ -94,15 +103,22 @@ def sweep_rows(boardless: list, blocked: list) -> list:
     return [r for r in boardless if r["id"] not in walled]
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--boardless", action="store_true",
+                    help="sweep every company with no board on file that is NOT in the Blocked queue "
+                         "(the only set this sweep asks; without it nothing is asked)")
     ap.add_argument("--write", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     companies = json.loads((DATA / "companies.json").read_text())
     board = json.loads((DATA / "board.json").read_text())
     rows = sweep_rows(admin.q_boards(companies, board), admin.q_blocked(companies, board))
     rows = [r for r in rows if r.get("website")]
+    if not a.boardless:
+        print(f"asked nothing: --boardless sweeps the {len(rows)} homepage(s) of companies with no board "
+              f"that are not in the Blocked queue (the Blocked queue is never asked from here)")
+        return 0
 
     by_domain = {}
     for c in companies:
