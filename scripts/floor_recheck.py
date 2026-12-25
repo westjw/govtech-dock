@@ -45,15 +45,19 @@ WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
     quality. Only a page graded `good` is taken, and only when the year its link
     shows is the edition's. A `mixed` one is not taken: it is named in the note
     for a person. A list for another year is not taken either.
-  - A ROLLED row (its tag names a year behind its dates: `ICMA 2026` with 2027's
-    dates) stages nothing unless the address on file, or the found link, names
-    the TAG's year: a floor is filed under the tag, and no script rolls a tag,
-    so anything else would file next year's exhibitors under last year's show.
-    It reads `needs_person`, and an address that names no year is not fetched.
-  - An edition that has BEGUN is held to the same proof by both paths: a found
-    link, or the address on file, that names no year of the edition is not
-    read (`needs_person`), since a sponsors page rolls over in place to the
-    next edition after the show (3CMA, 2026-12-15).
+  - A ROLLED row's floor (its tag names a year behind its dates: `ICMA 2026`
+    with 2027's dates) is the TAG's edition's: a floor is filed under the tag,
+    and no script rolls a tag, so next year's exhibitors would be filed under
+    last year's show. A sponsors page rolls over in place after the show (3CMA,
+    2026-12-15). So on a rolled row, and on one whose edition has begun, each
+    path asks for proof of the edition:
+      the ADDRESS ON FILE is re-read when it names the edition's year, or when
+      the page it answers with does (the rule above: else `skipped`). When that
+      page cannot be read there is no proof either way, and the row is
+      `unreadable`: the sweep's own fetch, seconds later, is not a second try;
+      a LINK FOUND on the event's page must show the edition's year in its own
+      words or address. One that shows none, or another year's, is a person's
+      (`needs_person`).
   - What a check records on the row is `floor_checked_on`, `floor_check` and
     `floor_check_note` - and `floor_check` is one of:
         floor_read       the address on file answered with names (staged)
@@ -218,11 +222,16 @@ def plan(conferences: list, today: dt.date) -> dict:
 
 # ------------------------------------------------------------------ a check
 
-def _text(url: str) -> str | None:
+def _read(url: str) -> tuple[str | None, str]:
+    """(the page's text, "") or (None, why it could not be read)."""
     try:
-        return ats._page(url).text
-    except Exception:                                   # noqa: BLE001
-        return None
+        return ats._page(url).text, ""
+    except Exception as exc:                            # noqa: BLE001
+        return None, type(exc).__name__
+
+
+def _text(url: str) -> str | None:
+    return _read(url)[0]
 
 
 def _years(c: dict, start: dt.date) -> set:
@@ -322,7 +331,8 @@ def rolled_over(c: dict, start: dt.date, today: dt.date, page: str | None) -> st
     specific (a sponsors page, imla.org/annual-conference/) rolls over to the next
     edition after the event: on 2026-12-15 3cma.org/401/Conference-Sponsors showed
     the 2027 sponsors and 5 of them were merged into the 3CMA 2026 floor. `page` is
-    the page's text, or None when it could not be read (then the sweep says why)."""
+    the page's text, or None when it could not be read: that is no proof, and it is
+    refused like a page that names no year (check() says it as `unreadable`)."""
     ed = ended_edition(c, start, today)
     if ed is None:
         return None
@@ -331,7 +341,8 @@ def rolled_over(c: dict, start: dt.date, today: dt.date, page: str | None) -> st
     if _address_years(url) & years:
         return None
     if page is None:
-        return None
+        return (f"{why}, the address on file names no {'/'.join(sorted(years))}, and the page could "
+                f"not be read to see which edition it shows")
     on_page = _page_years(page)
     later = sorted(y for y in on_page if int(y) > max(int(y) for y in years))
     if on_page & years and not later:
@@ -393,8 +404,10 @@ def check(c: dict, today: dt.date) -> dict:
     ended = start < today
     held = c.get("exhibitor_url")
     # A ROLLED ROW (rolled_from): the tag's edition is over and the dates are the
-    # next one's. Nothing is staged on it unless the address, or the link's words,
-    # name the TAG's year; anything else is a person's, and is not fetched.
+    # next one's. Its address on file is judged by ended_edition and rolled_over
+    # just below (the page is read, and must name the TAG's year if the address does
+    # not); `old` is for a link FOUND on the event page, which must show that year
+    # itself or it is a person's.
     old = rolled_from(c, start)
 
     if held:
@@ -403,7 +416,14 @@ def check(c: dict, today: dt.date) -> dict:
             # THE EDITION HAS ENDED AND THE ADDRESS NAMES NONE OF ITS YEARS: read the
             # page first, and re-read it into this floor only if its own words name
             # that edition (rolled_over says why not, as a skip)
-            skip = rolled_over(c, start, today, _text(str(held)))
+            page, failed = _read(str(held))
+            skip = rolled_over(c, start, today, page)
+            if page is None:
+                # AND A READ THAT FAILED ENDS HERE (merged review, 2026-12-24). It fell
+                # through to the sweep, which fetches the address again with no edition
+                # test: a first GET that timed out and a second that answered staged
+                # the 2027 sponsors as 3CMA 2026's. 28 rows stood on this test that day
+                return {"kind": "unreadable", "staged": None, "note": f"{failed}: {skip}"[:190]}
             if skip:
                 return {"kind": "skipped", "staged": None, "note": skip[:190]}
         st = sweep.sweep(c)

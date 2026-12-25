@@ -1547,6 +1547,22 @@ wholesale over a ruling committed while it ran. `scripts/merge_decisions.py
 `applied` flags overlaid — and anything else that conflicts stops for a
 person.
 
+**And the job ads leave with the board they belong to (2026-12-24).** The
+nightly writes `data/jd/`, and ads pushed to main while it crawled did one of
+two things: the same company's file on both sides stopped the push (2.5 hours
+of crawl lost), or the crawl's board went out with no `jd_chars` for them, and
+every later job stopped at its opening self-test. `merge_data.merge_ads` joins
+two sides' ads entry by entry (the later `read_on` stands, both sides' posting
+ids less any one a side took off), never a conflict. And every push step whose
+commit may carry the board or the ads (refresh twice, role review, conference
+scrub) runs `merge_decisions.py --after-rebase` between the rebase and the
+push, whether or not anything conflicted: `jd_store.settle` puts the marks and
+the files in step and folds the mend into that commit; what it cannot put right
+is not pushed. (An ad a UTC machine dated tomorrow is kept, dated today; one
+with no day or an unknown source is dropped and asked for again.) A new job
+that stages either says the same line, however it spells its `git add`.
+`check_the_nightly_carries_the_job_ads_over_a_moved_main`.
+
 ## Every admin write is reversible
 
 `scripts/journal.py` (the before-images) and `scripts/admin_undo.py` (the tool).
@@ -3531,15 +3547,15 @@ same test the sweep and the intake use.
   companies. Only `good` is taken, only when the year in its link is the
   edition's (the year its dates describe or its tag carries); `mixed` is named
   for a person and a list for another year is never taken.
-- **A rolled row stages nothing unless the link or address names the TAG's
-  year** (`rolled_from`, 2026-12-24). A floor is filed under the tag and no
-  script rolls a tag, so on a row tagged 2026 whose dates are 2027's (115 of
-  179 rows) a "2027 Exhibitors" link, or an address on file that names no year
-  (31 rows), was staged under the 2026 tag by both paths. It now reads
-  `needs_person`, and a year-less address is not fetched. Rolling the tag (a
-  new tag for the new edition) is the owner's call: `conf-recheck-next-edition-page`.
-  The address on file of an edition that has BEGUN is held to the same proof as a
-  found link (the 3CMA case, 12-15): naming no year of the edition, it is not read.
+- **A rolled row's floor is the TAG's edition's** (`rolled_from`, 2026-12-24). A
+  floor is filed under the tag and no script rolls a tag, so on a row tagged 2026
+  whose dates are 2027's (115 of 179 rows) next year's exhibitors would be filed
+  as last year's. A LINK FOUND on such a row's event page must show the tag's year
+  in its words or address: a "2027 Exhibitors" link, or one that shows no year,
+  reads `needs_person`. The ADDRESS ON FILE follows the ended-floor rule below:
+  its page is read, and the row is `skipped` unless the address or the page names
+  the edition. Rolling the tag (a new tag for the new edition) is the owner's
+  call: `conf-rolled-rows-need-a-new-tag`.
 - **What it records on the row:** `floor_checked_on`, `floor_check` and
   `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
   address is filed with its source), `not_found_yet` (the pages we could read
@@ -3556,8 +3572,12 @@ same test the sweep and the intake use.
   only when the address names the edition's year (in full, or short beside three
   letters: weftec26, ncsl26) or the page's own words name it and no later year (a
   copyright line is not counted); otherwise the row is stamped `skipped` with the
-  reason and nothing is staged. A row without an address is unchanged (its found
-  links already need their year).
+  reason and nothing is staged. WHEN THAT PAGE CANNOT BE READ the row is
+  `unreadable` and the sweep is not asked: it fetches the address again with no
+  edition test, so a first GET that timed out and a second that answered staged
+  the 2027 sponsors after all (28 rows stood on this test on 2026-12-24, 19 of
+  them in the re-check's rotation). A row without an address is unchanged (its
+  found links already need their year).
 - **What it will not do:** write to the board's companies, name a company
   govtech, or fetch a floor drawn by a script, an image or a PDF (rows with
   `fetchability` js-walled / image / picture / pdf and an address are listed
@@ -9915,7 +9935,13 @@ fires.
   exit 2 is said by the step "Say if the job-ad read failed" (a warning and
   one assigned issue, never a failed run); and `build_site.ship_ads` is the
   copy to the site and the refusal of a marked board without its files
-  (`check_the_job_ads_ship_with_the_board`).
+  (`check_the_job_ads_ship_with_the_board`). When a company takes over
+  another's board, the ad on file, its mark and `waited_since` go with the
+  posting (`jd_store.hand_over` in the crawl, `pass_on` before the nightly's
+  reader): the employer is not asked twice. A redraw alone writes no store, so
+  until the next nightly the page has no ad for it. Every posting with no ad
+  on file is either asked or counted under "not asked", whatever its board
+  type.
 - **Nothing listed is a non-job (2026-10-08).** `roles.not_a_listing` -
   junk, talent pools, expressions of interest, internal-only reqs, unfilled
   placeholders, the employer's own name - is asked at capture, at crawl, in
@@ -11135,7 +11161,12 @@ not re-read (`failed`, with the sha it had) and the run prints the failures by k
 `watchdog.news_faults` opens the issue when the newest `checked_on` is over 2 days old
 or no "news: <stamp> sweep" commit reached main in 36 hours. The cache key is the UTC
 day, not the run id: every run was saving a new 1.6 GB copy (10.1 GB against the 10 GB
-limit). Checks: `check_one_bad_news_page_does_not_stop_the_sweep`,
+limit). The one run a day that saves is told so (`--cache-hit`) and reads the newsrooms
+whose saved validators are oldest (`fetch_profiles.watch_order`, the stamps in the cache
+itself, `news_validators.json`): by `fetched_on` alone it was the same 600 companies every
+night, and over the 43 sweeps of 12-11 to 12-24 778 of 1,796 newsrooms never had a fresh
+validator saved. Replayed with it: all 1,796, none older than 3.5 days, still one copy a
+day (1.6 GB, against 6.3). Checks: `check_one_bad_news_page_does_not_stop_the_sweep`,
 `check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered`,
 `check_the_watch_sweep_keeps_why_a_newsroom_did_not_read`,
 `check_watchdog_sees_a_news_sweep_that_stopped`, `check_the_news_sweep_saves_one_cache_a_day`.

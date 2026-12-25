@@ -594,8 +594,8 @@ def redraw() -> dict:
     # already has its date, and a capture this redraw draws first is dated again by the
     # next crawl (no snapshot holds it yet), so the digest after it mails it once. The night
     # a role first waited rides as `waited_since`, as the crawl carries it.
-    bb.carry_first_seen(postings, prev.get("postings", []), nights)
-    bb.carry_waited_since(postings, prev.get("postings", []), prev_held + prev_let)
+    linked = bb.carry_first_seen(postings, prev.get("postings", []), nights)
+    bb.carry_waited_since(postings, prev.get("postings", []), prev_held + prev_let, linked)
     bb.fill_geography(postings)
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)

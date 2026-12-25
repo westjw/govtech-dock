@@ -3282,10 +3282,15 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
     (board_addresses; the crawl gives it, a redraw has no new ids to match):
     a posting no id, job id or posting key matched takes the dates of last
     night's posting at the same company with the same link (same_link, which
-    says when a link names one job). Returns {tonight's id: last night's
-    row} for those, so carry_waited_since can carry `waited_since` the same
-    way; {} when `boards` is None."""
+    says when a link names one job).
+
+    Returns {tonight's id: last night's row} for those AND FOR THE POSTINGS OF
+    A BOARD THAT CHANGED HANDS (merged review, 2026-12-24: the day followed them
+    to the company that took the board over and `waited_since` did not, so a role
+    let in from waiting counted as one its new holder had just opened), so
+    carry_waited_since carries `waited_since` the same way."""
     prev, legacy, jobs, named, passed = {}, {}, {}, {}, {}
+    handed: dict = {}                          # the rest of the id -> the holder's row
     linked = same_link(postings, prev_postings, boards) if boards is not None else {}
     for p in prev_postings:
         seen = p.get("first_seen")
@@ -3306,6 +3311,7 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
             rest = p["id"][len(cid) + 2:]
             if rest not in passed or seen < passed[rest]:
                 passed[rest] = seen
+                handed[rest] = p
         job = ats.jobscore_posting(p.get("url"))
         if job:
             key = (p.get("company_id"), job[1])
@@ -3348,7 +3354,10 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
             key = posting_key(p.get("url"))
             was = named.get((p["company_id"], key)) if key else None
         if not was and p.get("company_id") and str(p.get("id", "")).startswith(p["company_id"] + "::"):
-            was = passed.get(p["id"][len(p["company_id"]) + 2:])
+            rest = p["id"][len(p["company_id"]) + 2:]
+            was = passed.get(rest)
+            if was:
+                linked[p["id"]] = handed[rest]
         # the same job link under a new id (same_link): a title edited, a
         # place list reordered. Last, so every narrower match above wins.
         if not was and p.get("id") in linked:
@@ -3455,7 +3464,8 @@ def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: l
     `waited_since` for its opening. build_site strips it from the public copy.
 
     `linked` is carry_first_seen's {tonight's id: last night's row} for a posting
-    that is last night's under a new id (same_link): it is held as that row was,
+    that is last night's under a new id (same_link, or a board that changed hands):
+    it is held as that row was,
     or a role let in from waiting whose title is then edited would lose the night
     it first waited with its old id and count as one its company just opened."""
     held = {p.get("id"): p.get("waited_since") for p in prev_postings if p.get("id")}

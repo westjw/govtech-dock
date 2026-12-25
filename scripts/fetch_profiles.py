@@ -188,6 +188,44 @@ PROBE_FIELDS = ("news_probed_on", "news_probe_method", "news_probe_note", "homep
 def save_index(idx: dict) -> None:
     INDEX.write_text(json.dumps(idx, indent=1, sort_keys=True))
 
+# WHICH NEWSROOMS THE SAVED CACHE LAST LEARNED, AND WHEN: {company id: the run's
+# UTC time}. It lives INSIDE the cache it describes, so it is saved, restored
+# and thrown away with the validators it speaks for, and no commit carries it.
+def validators_file() -> pathlib.Path | None:
+    return ats.HTTP_CACHE / "news_validators.json" if ats.HTTP_CACHE else None
+
+
+def validators_seen() -> dict:
+    try:
+        d = json.loads(validators_file().read_text())
+    except (AttributeError, OSError, json.JSONDecodeError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def watch_order(rows: list, idx: dict, seen: dict | None = None) -> list:
+    """The sweep's companies, first to be read first.
+
+    By `fetched_on`, oldest first - and, where `seen` is given (validators_seen;
+    this run's cache is the one that will be SAVED), by when the saved cache last
+    learned the company.
+
+    WHY THE SAVING RUN HAS AN ORDER OF ITS OWN (merged review, 2026-12-24).
+    news.yml saves one copy of the conditional-request cache a UTC day, because a
+    copy a run was 6.3 GB a day against a 10 GB limit. The first run of the UTC
+    day saves it, and that is the fourth sweep of the New York day: by then every
+    `fetched_on` is today's, the tie falls back to file order, and it read the
+    same 600 companies every night. Replayed over the 43 sweeps of 12-11 to 12-24
+    in the history of data/news.json: 778 of 1,796 newsrooms never had a fresh
+    validator saved, so every one whose page moves is a full download on every
+    sweep after. With this order, the same runs and the same one copy a day save
+    a fresh validator for all 1,796, none older than 3.5 days."""
+    by_day = lambda c: (idx.get(c["id"]) or {}).get("fetched_on") or ""                 # noqa: E731
+    if seen is None:
+        return sorted(rows, key=by_day)
+    return sorted(rows, key=lambda c: (str(seen.get(c["id"]) or ""), by_day(c)))
+
+
 # WHAT WE ARE LOOKING FOR, and the two buckets are kept apart because the
 # engines that read them ask different questions. `about` answers "what is
 # this company"; `news` answers "what happened, and when".
@@ -1639,6 +1677,11 @@ def main() -> int:
                          "sorts first next run, because the worklist rotates on "
                          "fetched_on. A job times out on the clock, not on a "
                          "row count, and this is the bound in the same unit")
+    ap.add_argument("--cache-hit", default=None, metavar="HIT",
+                    help="news.yml: whether today's conditional-request cache was already saved "
+                         "when this run restored it (actions/cache's own cache-hit: 'true', or "
+                         "anything else). A run that is NOT a hit saves the cache at its end, so it "
+                         "reads the newsrooms whose saved validators are oldest (watch_order)")
     a = ap.parse_args()
 
     companies = admin.read_companies()
@@ -1686,7 +1729,9 @@ def main() -> int:
     # never the outcome, because the whole point is to rotate turns. Sorting
     # by when we last fetched gives the same property with no new file, and a
     # company never fetched sorts first.
-    rows.sort(key=lambda c: ((idx.get(c["id"]) or {}).get("fetched_on") or ""))
+    saves = a.news and a.cache_hit is not None and a.cache_hit != "true"
+    seen = validators_seen() if saves else None
+    rows = watch_order(rows, idx, seen)
     if a.limit:
         rows = rows[:a.limit]
 
@@ -1702,6 +1747,7 @@ def main() -> int:
 
     import concurrent.futures as cf
     got = {"about": 0, "news": 0, "unread": 0}
+    learned: list[str] = []              # read this run, so their validators are in the cache
     failed: dict[str, int] = {}          # news fetches that did not read, by kind
     failed_cos: dict[str, int] = {}      # ... and how many companies had one
     done = 0
@@ -1815,6 +1861,7 @@ def main() -> int:
                 failed_cos[kind] = failed_cos.get(kind, 0) + 1
             save(rec)
             idx[rec["id"]] = index_entry(rec, idx.get(rec["id"]))
+            learned.append(rec["id"])
             done += 1
             if done % 25 == 0:
                 print(f"  ... {done}/{len(rows)}")
@@ -1822,6 +1869,14 @@ def main() -> int:
 
     _RUN_DEADLINE[0] = None
     save_index(idx)
+    if saves and validators_file() is not None:
+        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        on_file = {c.get("id") for c in companies}
+        kept = {k: v for k, v in {**seen, **dict.fromkeys(learned, now)}.items() if k in on_file}
+        validators_file().parent.mkdir(parents=True, exist_ok=True)
+        validators_file().write_text(json.dumps(kept, indent=1, sort_keys=True))
+        print(f"\n  this run saves the day's cache: fresh validators for {len(learned)} companies; "
+              f"the oldest it holds is from {min(kept.values(), default='never')}")
     if left:
         print(f"\n  budget of {a.budget_seconds:.0f}s spent with {left} of "
               f"{len(rows)} not read. They are not skipped: fetched_on rotates, "

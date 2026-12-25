@@ -36083,6 +36083,7 @@ def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_noth
                                                                     sort_keys=True) + "\n")
             (seed / "data" / "scope_reviews.json").write_text("{}\n")
             shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+            shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
             git("init", "-q", "--bare", str(origin))
             git("init", "-q", str(seed))
             git("checkout", "-q", "-b", "main", cwd=seed)
@@ -36161,6 +36162,7 @@ def _rr_commit_step_try(step: dict, new: list, outputs: dict, writes: dict, dry:
         (seed / "data" / "scope_reviews.json").write_text("{}\n")
         (seed / "data" / "buyer_reads.json").write_text("{}\n")
         shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
         git("init", "-q", "--bare", str(origin))
         git("init", "-q", str(seed))
         git("checkout", "-q", "-b", "main", cwd=seed)
@@ -57785,7 +57787,24 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
     """
     import build_board as bb
     import digest as dg
+    import jd_store
+    import read_descriptions as rd
     errors = 0
+    # hand_over() guesses nothing: a company still on the board keeps its ads, an address
+    # two companies carry is nobody's, and an heir's own ad is never written over
+    say = lambda t: {"text": t * 60, "chars": len(t) * 60, "ids": ["old::ae::1"]}            # noqa: E731
+    at = lambda *who: [{"company_id": c, "id": f"{c}::ae::1", "url": "u", "title": "AE"} for c in who]  # noqa: E731
+    for what, old, rows, want in (
+            ("one heir", {"old": {"u": say("a")}}, at("new"), {"new": ["u"]}),
+            ("a posting's own entry", {"old": {"u#old::ae::1": say("a")}}, at("new"), {"new": ["u#new::ae::1"]}),
+            ("the holder still listed", {"old": {"u": say("a")}}, [dict(at("old")[0], url="v")] + at("new"), {"old": ["u"]}),
+            ("two companies at the address", {"old": {"u": say("a")}}, at("new", "two"), {"old": ["u"]}),
+            ("the heir's own ad", {"old": {"u": say("a")}, "new": {"u": say("b")}}, at("new"), {"old": ["u"], "new": ["u"]})):
+        got = {c: sorted(ads) for c, ads in jd_store.hand_over(old, rows)[0].items() if ads}
+        if got != want:
+            errors += fail(f"ads of a company that left the board ({what}) go to {got}, not {want}")
+    if jd_store.hand_over({"old": {"u": say("a")}, "new": {"u": say("b")}}, at("new"))[0]["new"]["u"]["text"][0] != "b":
+        errors += fail("an ad of the company that left was written over the heir's own")
     real_cos = json.loads((DATA / "companies.json").read_text())
     tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
     base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
@@ -57802,6 +57821,11 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
                 "url": url, "first_seen": first, "source": "ats", "is_us": True,
                 "quota_carrying": bb.roles.is_quota_carrying(title)}
     ae, eng = row(holder, "Account Executive", 1, "2026-11-01"), row(holder, "Software Engineer", 2, "2026-11-20")
+    # THE NIGHT IT WAITED AND ITS AD GO WITH IT (merged review, 2026-12-24: the day
+    # alone did, so the seller counted as one the heir had just opened, and its ad was
+    # dropped as a closed job's and asked for again)
+    ae["waited_since"] = "2026-10-20"
+    words = "You will sell software to counties and to the clerks who run them. " * 5
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": [holder, heir], "board.json": {"organizations": [], "postings": [ae]},
                   "manual.json": {"postings": [], "checks": {}}, "scope_profiles.json": {},
@@ -57814,6 +57838,8 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
         with _board_sandbox(files) as tmp:
             (tmp / "history").mkdir()
             (tmp / "history" / "2026-11-01.json").write_text(json.dumps({"date": "2026-11-01", "ids": [ae["id"]]}))
+            # (read off the posting's own page: the board's list gives none)
+            jd_store.put(tmp / "jd", holder["id"], ae["url"], words, "detail", "2026-12-08", [ae["id"]])
             with _crawl_day("2026-12-09"):
                 _offline_crawl({"organizations": [{"id": holder["id"]}], "postings": [ae, eng]})
             board1 = json.loads((tmp / "board.json").read_text())
@@ -57823,12 +57849,40 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
             if redrawn:
                 rc, text = _redraw_quietly(["--write"])
                 board2 = json.loads((tmp / "board.json").read_text())
+                # (the reader runs before the crawl, on the redrawn board: it passes the ad on
+                # rather than ask the employer for it again)
+                asked = []
+                keep_rd = (rd.JD, rd.DATA, rd.CACHE, rd.attempt, sys.argv)
+                rd.JD, rd.DATA, rd.CACHE = tmp / "jd", tmp, tmp / "jd_cache.json"
+                rd.attempt = lambda r: asked.append(r["url"]) or (None, "no_ad", None)
+                sys.argv = ["read_descriptions.py"]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rd.main()
+                finally:
+                    rd.JD, rd.DATA, rd.CACHE, rd.attempt, sys.argv = keep_rd
+                if asked or ae["url"] not in jd_store.load(tmp / "jd", heir["id"]):
+                    errors += fail(f"after a takeover's redraw the reader asks {len(asked)} page(s) for ads the "
+                                   f"store already holds under the company that left")
+                if [p.get("waited_since") for p in board2["postings"]] != ["2026-10-20"]:
+                    errors += fail("a takeover's redraw loses the night a handed-over role first waited")
             with _crawl_day("2026-12-10"):
                 # the board answers the same rows to whoever points at it now
                 _offline_crawl({"organizations": [{"id": heir["id"]}],
                                 "postings": [row(heir, "Account Executive", 1, "x"),
                                              row(heir, "Software Engineer", 2, "x")]})
             board3 = json.loads((tmp / "board.json").read_text())
+            ads, unsound = jd_store.load_all(tmp / "jd"), jd_store.problems(tmp / "jd", board3, "2026-12-10")
+        carried = {p["title"]: p for p in board3["postings"]}.get("Account Executive") or {}
+        if carried.get("waited_since") != "2026-10-20":
+            errors += fail(f"{how}, the handed-over seller's waited_since is {carried.get('waited_since')!r}, not the "
+                           f"holder's 2026-10-20: it counts for momentum as a role the heir has just opened")
+        if [p.get(jd_store.MARK) for p in board1["postings"]] != [len(words.strip())]:
+            errors += fail("the fixture's ad is not marked on the holder's own posting")
+        if not carried.get(jd_store.MARK) or list(ads) != [heir["id"]] or unsound \
+                or ads[heir["id"]].get(ae["url"], {}).get("read_on") != "2026-12-08":
+            errors += fail(f"{how}, the ad on file did not follow its posting to the company that took the board "
+                           f"over: ads of {sorted(ads)}, marked {carried.get(jd_store.MARK)}, {unsound[:2]}")
         if follows.get(heir["id"]) != holder["id"] or shown(board1) != [(holder["id"], "Account Executive", "2026-11-01")]:
             errors += fail(f"crawl 12-09 shows {shown(board1)} with the heir following {follows.get(heir['id'])}; the "
                            f"fixture needs the holder to hold the board, its seller shown and its engineer waiting")
@@ -70633,6 +70687,11 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                   dict(posting("jazz", 98, "wd5.myworkdaysite.com"), source="manual"),
                   dict(posting("own", 99, "www.linkedin.com"), source="manual"),
                   dict(posting("rip", 1, "ats.rippling.com"), url="https://ats.rippling.com/rip/jobs"),
+                  # a type whose list answer carries the ads, and gave none for one of
+                  # these two: neither asked nor, until 2026-12-24, listed as not asked
+                  posting("com", 1, "www.comeet.com"),
+                  dict(posting("com", 2, "www.comeet.com"), jd_chars=900),
+                  posting("off", 1, "off.example"),
                   dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
                   dict(posting("jazz", 51, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared")]
         board = {"postings": posts, "organizations": []}
@@ -70640,7 +70699,8 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                {"id": "own", "ats": {"type": "html", "ref": "https://own.example/careers"}},
                {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}},
                {"id": "wd", "ats": {"type": "workday", "ref": "wd"}},
-               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}}]
+               {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}},
+               {"id": "com", "ats": {"type": "comeet", "ref": "com"}}, {"id": "off"}]
         (tmp / "board.json").write_text(json.dumps(board))
         (tmp / "companies.json").write_text(json.dumps(cos))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
@@ -70665,6 +70725,14 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             errors += fail(f"the description worklist asks {dict(got)} and skips {dict(skipped)}: it must ask each "
                            f"address once (listing every posting on it), and never Workday under the snapshot "
                            f"switch, linkedin.com, a board type with no reader or an address two titles share")
+        if skipped.get("no ad in the list answer: comeet") != 1 \
+                or skipped.get("no board type on file for its company") != 1 \
+                or sum(skipped.values()) + sum(len(r["ids"]) for r in work) \
+                != sum(1 for p in posts if not p.get("jd_chars")):
+            errors += fail(f"the description worklist asks {sum(len(r['ids']) for r in work)} postings and lists "
+                           f"{dict(skipped)} as not asked, of {sum(1 for p in posts if not p.get('jd_chars'))} with "
+                           f"no ad on file: a posting nobody asks for must be counted under its reason, whatever "
+                           f"its board type")
         ats.WORKDAY_SNAPSHOT = False
         free = rd.worklist(board, cos, None, today)
         if "workday" not in {r["ats"] for r in free} \
@@ -100726,6 +100794,103 @@ def check_the_news_sweep_saves_one_cache_a_day() -> int:
                        f"the newest news-http-cache-, then the nightly's http-cache-")
     if code.index("uses: actions/cache@") > code.index("scripts/fetch_profiles.py --news"):
         errors += fail("news.yml restores the cache after the sweep has fetched")
+
+    # AND THE ONE RUN A DAY THAT SAVES GIVES EVERY NEWSROOM ITS TURN (merged review,
+    # 2026-12-24). That run is the fourth of the New York day, when every fetched_on is
+    # today's: the tie fell to file order and it was the same 600 companies every night,
+    # so 778 of 1,796 newsrooms never had a fresh validator saved in 43 sweeps. The
+    # workflow tells the sweep whether it saves, and a sweep that does reads the
+    # newsrooms the saved cache has gone longest without.
+    steps = [st for j in (_mini_yaml(yml).get("jobs") or {}).values() for st in j.get("steps") or []]
+    cache = next((st for st in steps if str(st.get("uses") or "").startswith("actions/cache@")), {})
+    sweep = next((st for st in steps if "fetch_profiles.py --news" in str(st.get("run") or "")), {})
+    var = next((k for k, v in (sweep.get("env") or {}).items()
+                if cache.get("id") and v == "${{ steps.%s.outputs.cache-hit }}" % cache["id"]), None)
+    if not var or f'--cache-hit "${var}"' not in re.sub(r"\\\n\s*", " ", str(sweep.get("run") or "")):
+        errors += fail("news.yml does not tell the sweep whether today's cache was already saved "
+                       "(--cache-hit, from the cache step's own cache-hit): the run that saves cannot know it "
+                       "is the one, and reads the same companies every day")
+    import fetch_profiles as fp
+    cos = [{"id": f"c{i:02d}", "name": f"C{i}", "website": f"https://c{i}.test"} for i in range(18)]
+    idx = {c["id"]: {"news": [{"url": f"https://{c['id']}.test/news"}], "fetched_on": "2026-12-01"} for c in cos}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-news-cache-"))
+    keep = (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
+            fp.ats.HTTP_CACHE, fp.dt, sys.argv, fp.time)
+    clock = [dt.datetime(2026, 12, 2, 0, 4, tzinfo=dt.timezone.utc)]           # 19:04 in New York the day before
+    read: list = []
+
+    class Day(dt.date):
+        @classmethod
+        def today(cls):
+            return (clock[0] - dt.timedelta(hours=5)).date()
+
+    class Now(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock[0]
+    import types
+
+    ticks, short, stamps = [0.0], [()], []          # each visit takes 100s of the sweep's own clock
+
+    def revisit(c, prior, listed=None):
+        ticks[0] += 100
+        cut = len(saved) == 0 and c["id"] == "c01"           # the deadline fell inside this one's visit
+        if not cut:
+            read.append(c["id"])
+        return {"id": c["id"], "website": c["website"], "about": [], "fetched_on": Day.today().isoformat(),
+                "news": [{"url": f"{c['website']}/news", **({"unread": fp.BUDGET_SPENT} if cut else {"text": "t"})}]}
+    fp.revisit_news, fp.save, fp.save_index = revisit, (lambda r: None), (lambda i: None)
+    fp.index, fp.load, fp.admin.read_companies = (lambda: idx), (lambda cid: {}), (lambda: cos)
+    fp.time = types.SimpleNamespace(monotonic=lambda: ticks[0], sleep=time.sleep, time=time.time)
+    fp.dt = types.SimpleNamespace(date=Day, datetime=Now, timezone=dt.timezone, timedelta=dt.timedelta)
+    saved, stored, per_day = {}, None, collections.defaultdict(set)
+    try:
+        for n in range(4 * 4):                              # four UTC days, runs at 00:04, 07, 15 and 19:39
+            utc = clock[0].date().isoformat()
+            # a fresh runner: what it holds is the newest saved copy, and it saves one
+            # only where today's key is not there yet (actions/cache's rule)
+            fp.ats.HTTP_CACHE = tmp / f"run{n}"
+            if stored:
+                shutil.copytree(stored, fp.ats.HTTP_CACHE)
+            hit = "true" if stored and stored.name.startswith(utc) else "false" if stored else ""
+            sys.argv = ["fetch_profiles.py", "--news", "--refetch", "--write", "--workers", "1", "--limit", "6",
+                        "--cache-hit", hit, "--budget-seconds", "250" if n == 0 else "3600"]
+            read.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                fp.main()
+            per_day[utc].update(read)
+            if hit != "true":
+                now = clock[0].strftime("%Y-%m-%dT%H:%MZ")
+                if n == 0:
+                    short[0] = tuple(read)
+                if fp.validators_file().exists():
+                    stamps.append((utc, {k for k, v in fp.validators_seen().items() if v == now}, set(read)))
+                stored = tmp / f"{utc}-saved"
+                fp.ats.HTTP_CACHE.mkdir(exist_ok=True)
+                shutil.copytree(fp.ats.HTTP_CACHE, stored)
+                saved.update(dict.fromkeys(read, utc))
+            clock[0] += dt.timedelta(hours=(7, 8, 4.6, 4.4)[n % 4])
+    finally:
+        (fp.revisit_news, fp.save, fp.save_index, fp.index, fp.load, fp.admin.read_companies,
+         fp.ats.HTTP_CACHE, fp.dt, sys.argv, fp.time) = keep
+        shutil.rmtree(tmp, ignore_errors=True)
+    # ONLY A NEWSROOM THAT WAS READ IS STAMPED (blind review, 2026-12-24). The sweep stops at
+    # its budget; a company it never reached, stamped with the rest, goes to the back of the
+    # queue with an old validator, which is the fault this order was written to end.
+    if not 0 < len(short[0]) < 6 or not stamps or len(stamps) != 4:
+        errors += fail(f"the saving run the budget cuts short read {len(short[0])} of 6, and {len(stamps)} of the "
+                       f"4 runs that save the cache wrote which newsrooms it holds")
+    for day, got, want in stamps:
+        if got != want:
+            errors += fail(f"the run that saved {day}'s cache stamped newsrooms it did not read "
+                           f"({sorted(got - want)}), or left out ones it did ({sorted(want - got)})")
+    if len(saved) != 18 or min(saved.values()) < "2026-12-03":
+        errors += fail(f"over four days of four runs, 6 of 18 newsrooms a run, the runs that save the cache read "
+                       f"{len(saved)} of them (the oldest on {min(saved.values(), default=None)}): the others keep a "
+                       f"validator nothing refreshes, and each page that moves is a full download for good")
+    if any(len(s) != 18 for s in per_day.values()):
+        errors += fail(f"giving the saving run its own order left newsrooms unread that day: "
+                       f"{ {d: len(s) for d, s in per_day.items()} } of 18")
     return errors
 
 
@@ -110229,6 +110394,316 @@ def check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish() -> int:
         if pulls and guarded != pulls:
             errors += fail(f"{wf}: {pulls - guarded} push step(s) rebase without the "
                            f"record-by-record resolver")
+    return errors
+
+
+def _stages_the_board(run: str) -> bool:
+    """Can this workflow script stage data/board.json or a file under data/jd/?
+
+    Asked of every `git add` (and `git commit -a`, or one given paths) in it,
+    continued lines joined. An add with no path takes everything; a path counts
+    where it is one of those files, a directory above them, or a pattern that
+    takes them in (from the root or from inside data/). What cannot be read
+    here - a variable, a line the shell's rules do not parse - counts too: the
+    cost is one more line in a workflow, and the other way round it is a board
+    on main without its marks."""
+    import fnmatch
+    import posixpath
+    known = ("data", "data/board.json", "data/jd", "data/jd/acme.json", "board.json", "jd", "jd/acme.json")
+
+    def takes(path):
+        p = posixpath.normpath(path)
+        return p.startswith((".", "/", "~", "data/jd/", "jd/")) or any(fnmatch.fnmatch(k, p) for k in known)
+
+    for line in re.sub(r"\\\n[ \t]*", " ", run).splitlines():
+        if not re.search(r"\bgit\b.*\b(add|stage|commit)\b", line):
+            continue
+        lex = shlex.shlex(line, posix=True, punctuation_chars=";&|()")
+        lex.whitespace_split = True
+        try:
+            words = list(lex)
+        except ValueError:
+            if re.search(r"\bgit\b.*\b(add|stage)\b", line):
+                return True
+            continue
+        commands: list = [[]]
+        for w in words:
+            if w and not w.strip(";&|()"):
+                commands.append([])
+            else:
+                commands[-1].append(w)
+        for cmd in commands:
+            if "git" not in cmd:
+                continue
+            cmd = cmd[cmd.index("git") + 1:]
+            while cmd and cmd[0].startswith("-"):                  # git -C dir, git -c key=value
+                cmd = cmd[2 if cmd[0] in ("-C", "-c") else 1:]
+            verb, args = (cmd[0], cmd[1:]) if cmd else ("", [])
+            if verb in ("add", "stage"):
+                paths = [w for i, w in enumerate(args) if not w.startswith("-") or "--" in args[:i]]
+                paths = [w for w in paths if not w.startswith((":!", ":^", ":(exclude"))]
+                if not paths or any(w.startswith("--pathspec") for w in args) \
+                        or any(re.search(r"^:|[$`{]", w) or takes(w) for w in paths):
+                    return True
+            elif verb == "commit":
+                if any(re.match(r"--all$|-[^-mFCctSu]*a", w) or (not re.search(r"^-|[\s$]", w) and takes(w))
+                       for w in args):
+                    return True
+    return False
+
+
+def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
+    """Ads pushed to main while a crawl runs neither stop its push nor leave a board out of step.
+
+    Merged review, 2026-12-24, reproduced with the real resolver. The nightly
+    writes data/jd/<company>.json and rebases onto main. (1) The same company's
+    ads filed on both sides read as "added differently on both sides": the push
+    step exited 1 and a crawl of 2.5 hours was lost. (2) Main gained an ad file
+    and a redrawn board, only board.json conflicted, and the crawl's own board
+    was pushed with no `jd_chars` for those ads: the self-test holds that rule,
+    and the refresh, the news, discovery, links and role review all OPEN with the
+    self-test, so everything stopped until a person redrew the board. The first
+    fill of data/jd/ is exactly such a push.
+
+    Driven through refresh.yml's OWN commit step, run under bash in a clone of a
+    throwaway origin whose main moved: the real merge_decisions.py --resolve on a
+    stopped rebase, then --after-rebase. What is read is what reached origin."""
+    import jd_store
+    import merge_data
+    errors = 0
+    today = dt.date.today()
+    day = lambda n: (today - dt.timedelta(days=n)).isoformat()                      # noqa: E731
+
+    def words(tag):
+        return f"{tag}. " + "You will sell software to counties and to the clerks who run them. " * 5
+
+    def ad(tag, on, *ids):
+        return jd_store.entry(words(tag), "detail", on, ids)
+
+    # --- the reading of a workflow's `git add` lines, in every spelling (blind review,
+    # 2026-12-24: only two spellings of "all of it" were known, one line at a time)
+    for line, want in (("git add -A", True), ("git add --all data/", True), ("git add .", True), ("git add data", True),
+                       ("git add ./data/", True), ("git add -A -- data", True), ("git add -u", True),
+                       ("git add data/news.json \\\n    data/llm_log.jsonl \\\n    data/board.json", True),
+                       ("git add 'data/*.json'", True), ("git add data/jd/acme.json", True),
+                       ("git add -- data/jd", True), ("git add \"$F\"", True), ("git add :/", True),
+                       ("git add ':!data/news.json'", True), ("git commit -qam x", True), ("git commit --all -m x", True),
+                       ("if [ -f x ]; then git add -A; fi", True), ("cd data && git add .", True),
+                       ("git add -A -- data/llm_log.jsonl", False), ("git add data/news.json data/site_pages_index.json", False),
+                       ("git add data/admin_journal.jsonl \\\n    data/journal_archive", False),
+                       ("git commit -q -m 'git add -A'", False), ("git commit -m \"not all data/board.json\"", False),
+                       ("git add data/news.json  # not data/board.json", False), ("python scripts/links.py --all data", False)):
+        if _stages_the_board(line) is not want:
+            errors += fail(f"{line!r} is read as {'not ' if want else ''}able to stage the board or data/jd")
+
+    # --- every step that may push the board or the ads puts them in step first
+    for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        for name, job in ((_mini_yaml(f.read_text()).get("jobs") or {}).items()):
+            steps = job.get("steps") or []
+            carries = False
+            for st in steps:
+                run = "\n".join(x for x in str(st.get("run") or "").splitlines() if not x.lstrip().startswith("#"))
+                adds = _stages_the_board(run)
+                carries = carries or adds
+                # (the keep-the-bill step puts main back whole and adds the spend log alone)
+                if not carries or "git push" not in run \
+                        or ("git reset -q --hard origin/main" in run and not adds):
+                    continue
+                if not re.search(r"git pull --rebase.*?python scripts/merge_decisions\.py --after-rebase\s*\n\s*git push",
+                                 run, re.S) or run.count("git push") != run.count("--after-rebase"):
+                    errors += fail(f"{f.name}, {st.get('name')!r}: pushes a commit that may carry the board or "
+                                   f"data/jd without merge_decisions.py --after-rebase between the rebase and the push")
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    step = next((st for j in (wf.get("jobs") or {}).values() for st in j.get("steps") or []
+                 if st.get("id") == "data"), None)
+    bash = shutil.which("bash")
+    if not step or not bash or not shutil.which("git"):
+        return errors + fail("refresh.yml has no data commit step (id data), or bash or git is missing here")
+
+    # --- the merge of one file, by entry
+    one = merge_data.merge_ads
+    b, o, t = ({"u": ad("base", day(9), "1", "2")}, {"u": ad("ours", day(1), "1", "3")},
+               {"u": ad("theirs", day(3), "1", "2", "4")})
+    got = one(b, o, t)["u"]
+    if not got["text"].startswith("ours") or got["ids"] != ["1", "3", "4"]:
+        errors += fail(f"one ad read on both sides: kept {got['text'][:6]!r} for {got['ids']}. The later reading "
+                       f"stands, for both sides' postings (1, 3, 4) less the one a side took off (2)")
+    if not one(b, t, o)["u"]["text"].startswith("ours"):
+        errors += fail("the later reading of an ad stands only when the bot made it")
+    if one({}, {"u": ad("tonight", day(0), "1")}, {"u": ad("main", day(0), "1")})["u"]["text"][:7] != "tonight":
+        errors += fail("two readings of one day: the carried commit's, which was read last, does not stand")
+    if one(b, {}, b) or one(b, b, {}) or set(one(b, {}, t)) != {"u"}:
+        errors += fail("an ad one side dropped and the other left alone comes back, or one read again is lost")
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-ads-rebase-"))
+    shim = tmp / "bin"
+    shim.mkdir()
+    (shim / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    (shim / "python").chmod(0o755)
+
+    def row(cid, pid, title="Account Executive"):
+        return {"id": pid, "company_id": cid, "title": title, "url": f"https://jobs.example.test/{cid}/{pid}"}
+    url = lambda cid, pid: row(cid, pid)["url"]                                      # noqa: E731
+
+    def put(repo, generated, rows, ads, **more):
+        """The board and the ad files of one side, the marks as jd_store draws them."""
+        jd = repo / "data" / "jd"
+        shutil.rmtree(jd, ignore_errors=True)
+        jd_store.write({c: jd_store.body(a) for c, a in ads.items() if a}, jd)
+        rows = json.loads(json.dumps(rows))
+        jd_store.mark(rows, jd_store.load_all(jd))
+        (repo / "data" / "board.json").write_text(json.dumps(
+            {"generated": generated, "postings": rows, **more}, indent=1) + "\n")
+
+    def night(name, base, tonight, main):
+        """refresh.yml's data commit step over a main that moved. (rc, its log, the
+        board on origin, the ads on origin, what problems() says of the two)"""
+        origin = tmp / f"{name}.git"
+        _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+        seed = _git_repo(tmp / f"{name}-seed")
+        (seed / "data").mkdir()
+        (seed / "scripts").mkdir()
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py", "jd_store.py", "privacy.py", "brand.py"):
+            shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
+        shutil.copy2(ROOT / "data" / "brand.json", seed / "data" / "brand.json")   # (brand.py reads it)
+        (seed / ".gitignore").write_text("__pycache__/\n")
+        put(seed, *base[:3], **base[3])
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "yesterday")
+        _git(seed, "push", "-q", str(origin), "main")
+        runner = tmp / f"{name}-runner"
+        _git(tmp, "clone", "-q", str(origin), str(runner))
+        put(runner, *tonight[:3], **tonight[3])
+        main(seed) if callable(main) else put(seed, *main[:3], **main[3])
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "ads filed by hand")
+        _git(seed, "push", "-q", str(origin), "main")
+        moved = _git(origin, "rev-parse", "main").strip()
+        env = dict(os.environ, PATH=str(shim) + os.pathsep + os.environ.get("PATH", ""))
+        r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", step["run"]],
+                           cwd=runner, env=env, capture_output=True, text=True, timeout=120)
+        out = tmp / f"{name}-out"
+        _git(tmp, "clone", "-q", str(origin), str(out))
+        board = json.loads((out / "data" / "board.json").read_text())
+        pushed = _git(origin, "rev-parse", "main").strip() != moved
+        if pushed and _git(origin, "rev-parse", "main^").strip() != moved:
+            r.returncode = r.returncode or 99                  # main's own commit rewritten
+        return (r.returncode, r.stdout + r.stderr, pushed, board, jd_store.load_all(out / "data" / "jd"),
+                jd_store.problems(out / "data" / "jd", board, day(0)))
+    try:
+        A, B, C, D = row("a", "a1"), row("b", "b1"), row("c", "c1"), row("d", "d1")
+        old = {"d": {url("d", "d1"): ad("d as it was", day(20), "d1")}}
+        base = (day(1), [A, B, C, D], old, {})
+        # 1. both sides filed company a tonight; main read c later than the crawl's
+        # copy did; and the crawl dropped d's only ad while main read it again
+        A2 = row("a", "a2", "Account Executive")               # the crawl's row for the same address's job
+        tonight = (day(0), [A, dict(A2, url=A["url"]), B, C],
+                   {"a": {A["url"]: ad("a tonight", day(0), "a1", "a2")},
+                    "c": {C["url"]: ad("c the older reading", day(4), "c1")}}, {})
+        main = (day(1), [A, B, C, D],
+                {"a": {A["url"]: ad("a by hand", day(1), "a1")}, "c": {C["url"]: ad("c the later reading", day(1), "c1")},
+                 "d": {D["url"]: ad("d read again", day(1), "d1")}}, {"redrawn": {"at": "x", "inputs": "y"}})
+        rc, log, pushed, board, ads, bad = night("both", base, tonight, main)
+        if rc or not pushed or board.get("generated") != day(0):
+            errors += fail(f"ads filed for one company by the crawl and by hand stop the night's push (rc {rc}): "
+                           f"2.5 hours of crawl lost over a job description. {log[-400:]}")
+        elif bad or not ads.get("a", {}).get(A["url"], {}).get("text", "").startswith("a tonight") \
+                or not ads.get("c", {}).get(C["url"], {}).get("text", "").startswith("c the later"):
+            errors += fail(f"after both sides filed the same ads, the later reading of each is not what is on main, "
+                           f"or the board and the ads are out of step: {bad[:3]}")
+        elif "d" in ads:
+            errors += fail("an ad whose job the crawl found gone came back with the reading main gave it")
+        # 2. main gained b's ad and a redrawn board; only board.json conflicts
+        gained = {**old, "b": {B["url"]: ad("b by hand", day(1), "b1")}}
+        tonight = (day(0), [dict(A, title="Senior Account Executive"), B, C, D], old, {})
+        rc, log, pushed, board, ads, bad = night("marks", base, tonight,
+                                                 (day(1), [A, B, C, D], gained, {"redrawn": {"at": "x", "inputs": "y"}}))
+        marks = {p["id"]: p.get(jd_store.MARK) for p in board["postings"]}
+        if rc or not pushed or board.get("generated") != day(0) or bad or not marks.get("b1") or not marks.get("d1"):
+            errors += fail(f"ads and a redrawn board pushed while the crawl ran leave main's board without their "
+                           f"marks (rc {rc}, marks {marks}): every later job stops at its self-test on "
+                           f"{bad[:2]} {log[-300:]}")
+        # 3. the ads alone reached main (a fill pushed before its redraw): git joins the
+        # two with no conflict and the resolver is never asked. One of them is for a
+        # job tonight's crawl no longer lists
+        def fill(seed):
+            jd_store.write({**{c: jd_store.body(x) for c, x in gained.items()},
+                            "c": jd_store.body({C["url"]: ad("c by hand", day(1), "c1")})}, seed / "data" / "jd")
+        rc, log, pushed, board, ads, bad = night("clean", base, (day(0), [A, B, D], old, {}), fill)
+        if rc or not pushed or bad or "b" not in ads or "c" in ads:
+            errors += fail(f"ads that reached main with no conflict at all are not marked, or one for a job off "
+                           f"tonight's board stays (rc {rc}, ads of {sorted(ads)}): {bad[:2]} {log[-300:]}")
+        # 4. what cannot be put right is not pushed (and main's own commit is not touched)
+        def stray(seed):
+            fill(seed)
+            (seed / "data" / "jd" / "notes.txt").write_text("not an ad file\n")
+        rc, log, pushed, *_ = night("stray", base, (day(0), [A, B, C, D], old, {}), stray)
+        if rc != 1 or pushed:
+            errors += fail(f"a store that cannot be put right was pushed anyway, or its failure is not said (rc {rc})")
+
+        # 5. the night's commit was on main already, so the rebase leaves none of its own
+        # on top: the marks are a commit of their own, never an amend of main's
+        def same(seed):
+            put(seed, day(0), [A, B, C, D], old)
+            jd_store.write({c: jd_store.body(x) for c, x in gained.items()}, seed / "data" / "jd")
+        rc, log, pushed, board, ads, bad = night("same", base, (day(0), [A, B, C, D], old, {}), same)
+        if rc or not pushed or bad:
+            errors += fail(f"with nothing of its own left to push, the marks were not a new commit on main's "
+                           f"(rc {rc}): {bad[:2]} {log[-300:]}")
+
+        # --- settle() itself, on the states a merge can leave
+        def settled(rows, ads, **more):
+            d = tmp / f"s{len(list(tmp.iterdir()))}"
+            jd_store.write({c: jd_store.body(x) for c, x in ads.items()}, d)
+            board = {"postings": json.loads(json.dumps(rows)), **more}
+            return jd_store.settle(d, board, day(0)), jd_store.load_all(d), board
+        did, got, _ = settled([A], {"a": {A["url"]: ad("now", day(1), "a1"), "https://old.example.test/": ad("was", day(0), "a1")}})
+        if did["left"] or set(got.get("a", {})) != {A["url"]}:
+            errors += fail(f"one posting listed under two ads: kept {sorted(got.get('a', {}))}, and {did['left'][:1]}. "
+                           f"The entry at the posting's own address is its ad")
+        two = [A, dict(row("a", "a9", "Payroll Clerk"), url=A["url"])]
+        did, got, _ = settled(two, {"a": {A["url"]: ad("whose?", day(0), "a1", "a9")}})
+        if did["left"] or got:
+            errors += fail("one ad under two titles after a merge is kept: one job's description under another's title")
+        redrawn = {"redrawn": {"at": "x", "inputs": "y"}}
+        did, got, _ = settled([A], {"a": {A["url"]: ad("on", day(0), "a1"), "https://old.example.test/": ad("was", day(0), "a1")},
+                                    "c": {C["url"]: ad("off", day(0), "c1")}}, **redrawn)
+        if did["left"] or "c" not in got or did["dropped"] != 1:
+            errors += fail("settling a REDRAWN board drops the ads of postings off it: only a crawl may (rule 4)")
+        dirty = ad("x", day(2), "a1")
+        dirty["text"] = dirty["text"] + "  Write to " + "jo.lee" + "@" + "acme-corp.com"
+        did, got, _ = settled([A], {"a": {A["url"]: dirty}})
+        e = got.get("a", {}).get(A["url"], {})
+        if did["left"] or jd_store.leaks(e.get("text", "@")) or e.get("read_on") != day(2):
+            errors += fail("an ad written under older cleaning rules is not cleaned again when a rebase brings the "
+                           "new ones: the whole night would stop on it")
+        # a machine on UTC files an ad dated tomorrow from 19:00 in New York (blind review,
+        # 2026-12-24): the reading stays, dated today, and the entry beside it is untouched
+        ahead = {A["url"]: ad("ahead", day(-1), "a1"), f"{A['url']}/2": ad("older", day(5), "a2")}
+        did, got, board = settled([A, dict(row("a", "a2"), url=f"{A['url']}/2")], {"a": ahead})
+        got = {k[len(A["url"]):]: (e["text"][:5], e["read_on"]) for k, e in got.get("a", {}).items()}
+        if did["left"] or did["dropped"] or got != {"": ("ahead", day(0)), "/2": ("older", day(5))} \
+                or not all(p.get(jd_store.MARK) for p in board["postings"]):
+            errors += fail(f"an ad dated a day ahead of the runner's stops the night's push, or is not kept as "
+                           f"today's reading: {got}, {did['left'][:1]}")
+        # and one entry nothing can say the source or the day of costs itself, not the night
+        for what, wrong in (("source", "hand"), ("read_on", "soon"), ("read_on", None)):
+            did, got, _ = settled([A, B], {"a": {A["url"]: dict(ad("odd", day(1), "a1"), **{what: wrong})},
+                                           "b": {B["url"]: ad("sound", day(1), "b1")}})
+            if did["left"] or set(got) != {"b"} or did["dropped"] != 1:
+                errors += fail(f"one ad with {what} {wrong!r} stops the push, or takes a sound ad with it: "
+                               f"{sorted(got)}, {did['left'][:1]}")
+        board = {"postings": [dict(A)]}
+        d = tmp / "quiet"
+        jd_store.write({"a": jd_store.body({A["url"]: ad("on", day(0), "a1")})}, d)
+        jd_store.mark(board["postings"], jd_store.load_all(d))
+        did = jd_store.settle(d, board, day(0))
+        if did["marks"] or did["wrote"] or did["removed"] or did["left"]:
+            errors += fail(f"a board already in step with its ads is rewritten: {did}")
+    except RuntimeError as exc:
+        errors += fail(f"the moved-main fixture could not be built: {exc}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -124976,6 +125451,26 @@ def check_floor_recheck_never_rereads_an_ended_floor_from_a_rolled_over_page() -
                 errors += fail(f"a skip does not say why (the edition, and the year the page shows): {o['note']}")
             if fetched.count(sponsors) > 1:
                 errors += fail(f"a skipped floor was fetched {fetched.count(sponsors)} times")
+        # THE FIRST READ FAILS AND THE NEXT WOULD ANSWER (merged review, 2026-12-24):
+        # a failed look at the page is no proof of its edition, and the sweep behind it
+        # fetched the address again with no test at all and staged 2027's names
+        for what, c in (("its dates rolled on to 2027", rolled), ("its dates past", past)):
+            fetched.clear()
+
+            def flaky(url, **k):
+                if not fetched:
+                    fetched.append(url)
+                    raise TimeoutError("timed out")
+                return fake_page(url, **k)
+            fr.ats._page = flaky
+            o = fr.check(c, today)
+            fr.ats._page = fake_page
+            if o["kind"] != "unreadable" or o["staged"] is not None or len(fetched) != 1:
+                errors += fail(f"3CMA 2026 ({what}): the first read of {sponsors} timed out and the sweep's own "
+                               f"fetch, {len(fetched) - 1} more, was used with no edition test: {o['kind']}, "
+                               f"{len((o['staged'] or {}).get('exhibitors') or [])} name(s) of 2027 staged")
+            elif "TimeoutError" not in o["note"] or "2026" not in o["note"]:
+                errors += fail(f"an unreadable ended floor does not say what failed and which edition: {o['note']}")
         o = fr.check({**past, "exhibitor_url": "https://bare.test/sponsors"}, today)
         if o["kind"] != "skipped":
             errors += fail(f"an ended floor was re-read from a page that names no year: {o['kind']}")
@@ -125749,6 +126244,7 @@ def _cs_commit_try(steps: list, *, new: list, writes: dict, dry: bool, run_stage
                            ("suppliers.json", "[]\n"), ("conference_intake/govtech_candidates.json", "[]\n")):
             (seed / "data" / name).write_text(text)
         shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+        shutil.copy(ROOT / "scripts" / "merge_decisions.py", seed / "scripts" / "merge_decisions.py")
         git("init", "-q", "--bare", str(origin))
         git("init", "-q", str(seed))
         git("checkout", "-q", "-b", "main", cwd=seed)
@@ -138363,6 +138859,7 @@ def main() -> int:
     errors += check_the_company_page_keeps_itself()
     errors += check_the_merge_keeps_both_sides_record_by_record()
     errors += check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish()
+    errors += check_the_nightly_carries_the_job_ads_over_a_moved_main()
     errors += check_a_logo_both_sides_wrote_resolves_to_upstream()
     errors += check_a_sample_proves_what_it_says()
     errors += check_every_queue_is_a_pile_or_says_why()

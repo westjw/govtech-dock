@@ -286,6 +286,72 @@ def key_of(row: dict, url: str) -> str:
     return k if isinstance(k, str) and k else (url or "")
 
 
+def hand_over(old: dict[str, dict], postings: list, keys=()) -> tuple[dict[str, dict], int]:
+    """`old` with the ads of a company that LEFT THE BOARD under the company its
+    postings are now under, and how many moved. `old` itself is not changed.
+
+    A board that changes hands (its holder merged away; the company that followed
+    it reads the same board) brings every posting back under the heir's id at the
+    same address. The store is one file a company, so those ads were dropped as
+    jobs gone and each page asked for again (merged review, 2026-12-24).
+
+    Only where nothing is guessed: the old company has no posting on the board
+    at all, exactly ONE company carries the ad's address now, and that company
+    has no ad of its own there. An id moves by its rest (the title, address and
+    place after the company); an ad filed for one posting of a shared address
+    (`address#id`) moves only with that posting. `keys` are (company, address)
+    pairs beyond the postings' own (a fetcher's `_jd_key`)."""
+    on: dict[str, set] = collections.defaultdict(set)
+    at: dict[str, set] = collections.defaultdict(set)         # address -> companies carrying it
+    for p in postings:
+        if isinstance(p, dict) and p.get("company_id") and p.get("id"):
+            on[p["company_id"]].add(p["id"])
+            at[p.get("url") or ""].add(p["company_id"])
+    for cid, addr in keys:
+        at[addr].add(cid)
+    out, n = {cid: dict(ads) for cid, ads in old.items()}, 0
+    for cid in sorted(set(old) - set(on)):
+        for key in sorted(old[cid]):
+            e = old[cid][key]
+            if not has_text(e):
+                continue
+            ids = [i for i in e.get("ids") or () if isinstance(i, str)]
+            own = next((i for i in ids if key.endswith("#" + i)), None)
+            addr = key[:-len(own) - 1] if own else key
+            heirs = at.get(addr) if addr else None
+            if not heirs or len(heirs) != 1:
+                continue
+            heir = next(iter(heirs))
+            moved = [heir + i[len(cid):] for i in ids if i.startswith(cid + "::")]
+            here = sorted(set(moved) & on[heir])
+            to = f"{addr}#{here[0]}" if own and here else addr
+            if (own and not here) or has_text(out.get(heir, {}).get(to)):
+                continue
+            out.setdefault(heir, {})[to] = dict(e, ids=here or sorted(moved))
+            del out[cid][key]
+            n += 1
+    return out, n
+
+
+def pass_on(jd_dir: pathlib.Path, postings: list) -> int:
+    """hand_over() on the files themselves; how many ads moved. Read_descriptions
+    asks this before it decides what to read: when a redraw has already put a
+    board's rows under the company that took it over, the crawl that would move
+    the ads runs after the reader, which would have asked for each one again."""
+    old = load_all(jd_dir)
+    new, n = hand_over(old, postings)
+    for cid in new if n else ():
+        if new[cid] != old.get(cid):
+            f = jd_dir / f"{cid}.json"
+            if not new[cid]:
+                f.unlink(missing_ok=True)
+            elif _ID.match(cid):
+                tmp = f.with_suffix(".json.tmp")
+                tmp.write_text(body(new[cid]))
+                tmp.replace(f)
+    return n
+
+
 def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
     """What tonight's crawl leaves in the store. Writes nothing; marks `postings`.
 
@@ -299,6 +365,8 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
       - an entry no row named is kept only while a posting on the board still
         carries its address or one of its ids (a board that did not answer
         tonight, whose rows were carried);
+      - an entry of a company that left the board goes to the one that took its
+        postings over (hand_over);
       - everything else is dropped: the job is off the board (rule 4).
 
     Returns {"bodies": {company_id: file text}, "docs", "counts"}.
@@ -363,7 +431,7 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str) -> dict:
             slot["text"] = said[n]
         else:
             slot["bare"].add(pid)                             # on the board at this address, with no text tonight
-    old = load_all(jd_dir)
+    old, counts["handed_over"] = hand_over(load_all(jd_dir), postings, {(r["company_id"], r["key"]) for r in live})
     docs: dict[str, dict] = {}
     for cid in sorted(set(old) | set(rows)):
         if not _ID.match(cid or ""):
@@ -555,6 +623,106 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     if unmarked:
         out.append(f"data/board.json: {unmarked} posting(s) have an ad on file and no {MARK} (or another length); "
                    f"run a redraw (quick_rebuild.py --write) after anything but the crawl fills the store")
+    return out
+
+
+def _sound_entry(e: dict, today: str) -> dict | None:
+    """`e` as today's rules keep it: itself where it already is, cleaned again
+    where clean() has learned something since it was written (a rebase can put
+    ads a run wrote with this morning's code beside this evening's rules), None
+    where nothing may be kept of it: no text, a source nothing here writes, a
+    reading with no day (the reader asks for that ad again).
+
+    A DAY AHEAD OF OURS IS TODAY (blind review, 2026-12-24). A machine on UTC
+    dates an ad tomorrow from 19:00 in New York; pushed while a crawl ran, that
+    one entry stopped the night's push. The reading is real and only its clock
+    is ahead, so the ad stays, dated today."""
+    if not has_text(e) or e.get("source") not in SOURCES:
+        return None
+    try:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", e.get("read_on") or ""):
+            return None
+        if e["read_on"] > today:
+            e = dict(e, read_on=today)
+        text = e["text"]
+        if clean(text) == (text, 0) and not leaks(text) and len(text) >= MIN_CHARS and not set(e) - ENTRY_KEYS \
+                and e.get("chars") == len(text) and e.get("sha") == digest(text):
+            return e
+        again = entry(text, e["source"], e["read_on"], e.get("ids") or ())
+        if again is not None and isinstance(e.get("cut_from"), int):
+            again.setdefault("cut_from", e["cut_from"])
+        return again
+    except Exception:                                         # noqa: BLE001 - one bad entry costs only itself
+        return None
+
+
+def settle(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> dict:
+    """Put the store and the board beside it back in step AFTER A REBASE (or a
+    merge) joined one side's board to both sides' ads. `board` is changed in
+    place (the marks alone); the caller writes it.
+
+    WHY (merged review, 2026-12-24, driven through a real stopped rebase). A
+    crawl takes about 2.5 hours. If ads are pushed to main meanwhile, the
+    crawl's commit is replayed onto them: board.json is the crawl's own copy,
+    with no `jd_chars` for the ads main gained. problems() then fails, the
+    self-test holds it, and every later job opens with that self-test - the
+    refresh too, before it crawls, so nothing repaired it until a person did.
+    git can also join two edits of one ad file with no conflict at all, so this
+    is asked after EVERY rebase, not only after one the resolver settled.
+
+    What it does, in the order of what is least: nothing where problems() is
+    already empty; else the marks alone; else the files too, by plan()'s own
+    rules with no fresh rows - an entry stays while a posting on the board has
+    its address or one of its ids, a posting is in one entry (the one at its
+    own address, else the later reading), an entry two titles share is dropped
+    (whose words they were is no longer known, and the reader asks again), and
+    an ad whose job is off a crawl's board leaves (rule 4). On a board redrawn
+    since its crawl those last stay, as they do for a redraw.
+
+    Returns {"marks": the board changed, "wrote", "removed": files,
+    "dropped": ads, "left": what problems() still says}.
+    """
+    today = today or dt.date.today().isoformat()
+    out = {"marks": False, "wrote": 0, "removed": 0, "dropped": 0, "left": problems(jd_dir, board, today)}
+    if not out["left"]:
+        return out
+    postings = [p for p in (board.get("postings") or []) if isinstance(p, dict)]
+    before = [p.get(MARK) for p in postings]
+    mark(postings, load_all(jd_dir))
+    out["left"] = problems(jd_dir, board, today)
+    if out["left"]:
+        was = load_all(jd_dir)
+        url = {(p.get("company_id"), p.get("id")): p.get("url") or "" for p in postings}
+        title = {(p.get("company_id"), p.get("id")): p.get("title") for p in postings}
+        one: dict[str, dict] = {}
+        for cid, ads in was.items():
+            good = {k: g for k, g in ((k, _sound_entry(e, today)) for k, e in ads.items()) if g is not None}
+            owner: dict[str, tuple] = {}
+            for k, e in good.items():
+                for i in e.get("ids") or ():
+                    u = url.get((cid, i))
+                    rank = (u is not None and k in (u, f"{u}#{i}"), str(e.get("read_on") or ""), k)
+                    owner[i] = max(owner.get(i, rank), rank)
+            kept = {k: dict(e, ids=sorted(i for i in set(e.get("ids") or ()) if owner[i][2] == k))
+                    for k, e in good.items()}
+            one[cid] = {k: e for k, e in kept.items() if e["ids"]}
+        first = write({cid: body(ads) for cid, ads in one.items() if ads}, jd_dir)
+        docs = plan(jd_dir, postings, (), today)["docs"]
+        for cid, ads in docs.items():
+            for k in [k for k, e in ads.items() if len({title.get((cid, i)) for i in e["ids"]}) > 1]:
+                del ads[k]
+        if isinstance(board.get("redrawn"), dict):
+            for cid, ads in one.items():
+                for k, e in ads.items():
+                    if k not in docs.get(cid, {}) and not any((cid, i) in url for i in e["ids"]):
+                        docs.setdefault(cid, {})[k] = e
+        docs = {cid: ads for cid, ads in docs.items() if ads}
+        then = write({cid: body(ads) for cid, ads in docs.items()}, jd_dir)
+        mark(postings, docs)
+        out["wrote"], out["removed"] = first[0] + then[0], first[1] + then[1]
+        out["dropped"] = sum(len(a) for a in was.values()) - sum(len(a) for a in docs.values())
+        out["left"] = problems(jd_dir, board, today)
+    out["marks"] = before != [p.get(MARK) for p in postings]
     return out
 
 

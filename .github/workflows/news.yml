@@ -75,8 +75,14 @@ jobs:
         # 10.1 GB against GitHub's 10 GB, and GitHub was deleting the oldest as
         # fast as the sweep made them. Keyed by the UTC day, the day's first
         # run that finishes saves and the later ones hit that key exactly,
-        # which actions/cache does not save again. A validator a day or two old
-        # is still a validator: the site answers 304 or sends the page.
+        # which actions/cache does not save again. A validator a few days old
+        # is still a validator: the site answers 304 or sends the page - while
+        # the page has not moved. So the ONE run that saves must not be the same
+        # 600 companies every day, which it was: it is told below that it saves
+        # (cache-hit is not 'true') and reads those whose saved validators are
+        # oldest (fetch_profiles.watch_order; about 1,800 newsrooms, so each is
+        # saved afresh every three to four days, at one 1.6 GB copy a day).
+        id: http-cache
         uses: actions/cache@v4
         continue-on-error: true
         with:
@@ -92,6 +98,7 @@ jobs:
       - name: Re-read the newsrooms and the feeds
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          CACHE_HIT: ${{ steps.http-cache.outputs.cache-hit }}
         run: |
           # BOUNDED BY THE CLOCK, because that is what the job is bounded by.
           # --limit 600 alone bounded the wrong unit: 600 newsrooms took 76,
@@ -104,7 +111,7 @@ jobs:
           # commit and the cache save their time; rows not reached sort
           # first next run. selftest holds this number under the timeout.
           python scripts/fetch_profiles.py --news --refetch --workers 4 \
-            --limit 600 --budget-seconds 3600 --write
+            --limit 600 --budget-seconds 3600 --write --cache-hit "$CACHE_HIT"
 
       - name: Extract, behind the door
         run: |
