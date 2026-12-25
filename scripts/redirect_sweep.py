@@ -25,7 +25,20 @@ so this needs no change to the queue, it just feeds it. A row is written only
 for a redirect that leaves the company's own registrable domain; a www-to-apex
 hop or a .net-to-.com move is the same company and is not an acquisition.
 
-It probes the HOMEPAGE, paced by ats.HOST_PAUSE, one request per company.
+It probes the HOMEPAGE, paced by ats.HOST_PAUSE, one request per hop.
+
+THE BLOCKED QUEUE IS LEFT ALONE, AND EVERY HOP ASKS robots.txt (owner,
+2026-12-25: "comply with cloudflare"). Cloudflare's verified-bot review asked
+that the crawler obey robots.txt on every request and never retry a refused
+target from another machine or network. This sweep was started by hand on the
+owner's Mac and read the Blocked queue by default - companies GitHub's
+discovery had been turned away from - which is that retry exactly. So it now
+reads only companies with no board that were NOT refused, the blocked ones are
+counted and left to discovery's own schedule, and each hop goes through
+ats.follow (robots.txt asked first, the crawler's own name, no library
+following redirects for us). A hop robots.txt refuses is never sent; where the
+hop before it pointed is still the finding, because that answer came from a
+host that let us ask.
 """
 from __future__ import annotations
 
@@ -34,8 +47,6 @@ import json
 import pathlib
 import sys
 import urllib.parse as up
-
-import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -46,31 +57,51 @@ import ats                                              # noqa: E402
 from acquisitions import _registrable                   # noqa: E402
 
 
-def landing(url: str) -> tuple[str | None, int | None]:
-    """(final host, status). The host is the fact; the status rides along."""
-    ats._host_gate(url)
+def landing(url: str, one=None) -> tuple[str | None, int | None]:
+    """(final host, status). The host is the fact; the status rides along.
+
+    Walked by ats.follow, so robots.txt is asked before every hop is sent
+    (2026-12-25, "comply with cloudflare"). `one(u)` is one request with
+    redirects off (ats._one: the host gate and ats.UA), injectable so a
+    guard can drive this without a network. Where the walk stops early - a
+    hop robots.txt refuses, or one that gives no answer - the last address a
+    redirect named is still where the homepage went, and its status is None:
+    it was not asked, or did not answer. A refusal at the homepage itself is
+    nothing learned, and nothing else is tried for it."""
+    hops: list[str] = []
     try:
-        r = requests.get(url, headers=ats.UA, timeout=(5, 12),
-                         allow_redirects=True, stream=True)
-        r.close()
-    except requests.RequestException:
+        r = ats.follow(url, one or (lambda u: ats._one(u, stream=True)), may=hops.append)
+    except ats.AtsError:
+        if len(hops) > 1:
+            return up.urlsplit(hops[-1]).netloc.lower(), None
         return None, None
-    return up.urlsplit(r.url).netloc.lower(), r.status_code
+    try:
+        r.close()
+    except Exception:                                   # noqa: BLE001
+        pass
+    return up.urlsplit(str(r.url or hops[-1])).netloc.lower(), r.status_code
+
+
+def sweep_rows(boardless: list, blocked: list) -> list:
+    """The companies with no board this sweep may ask: never one in the Blocked
+    queue. A company GitHub's discovery was turned away from is left alone
+    here (2026-12-25, "comply with cloudflare": a refused target is not asked
+    again from another machine); discovery asks it again on its own schedule."""
+    walled = {r["id"] for r in blocked}
+    if walled:
+        print(f"  {len(walled)} blocked company(ies) left alone: a site that turned "
+              f"the crawler away is not asked again from here")
+    return [r for r in boardless if r["id"] not in walled]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--all", action="store_true",
-                    help="every company with no board, not only the blocked queue")
     a = ap.parse_args()
 
     companies = json.loads((DATA / "companies.json").read_text())
     board = json.loads((DATA / "board.json").read_text())
-    rows = admin.q_blocked(companies, board)
-    if a.all:
-        rows = rows + [r for r in admin.q_boards(companies, board)
-                       if r["id"] not in {x["id"] for x in rows}]
+    rows = sweep_rows(admin.q_boards(companies, board), admin.q_blocked(companies, board))
     rows = [r for r in rows if r.get("website")]
 
     by_domain = {}

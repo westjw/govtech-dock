@@ -5487,7 +5487,8 @@ def check_admin_writes_are_journalled() -> int:
     ALLOWED = {
         ("founded_provenance", "founded_provenance.json"),
         ("act_save_website", "discovery_log.json"),
-        ("act_retry_board", "discovery_log.json"),
+        # (act_retry_board writes nothing since 2026-12-25: it refuses -
+        # "comply with cloudflare")
     }
     errors = 0
     seen = set()
@@ -26582,17 +26583,19 @@ def check_discovery_counts_failures_in_a_row() -> int:
     if "in a row" in ((by.get("zz-bad-day") or {}).get("probe_note") or ""):
         errors += fail("a company blocked once is described as a standing wall")
 
-    # THE TAB'S OWN "RETRY NOW" MUST NOT WIPE THE STREAK IT SORTS BY (blind
-    # review, 2026-12-24). The desk wrote {on, found, note} with no retry_soon
-    # and no failed_runs: a company blocked nine Sundays that the owner retried
-    # once read streak 0, fell to the bottom of the tab, and its next failed
-    # sweep counted as the first. Driven through the two desk actions.
+    # THE TAB'S "RETRY NOW" IS GONE (owner, 2026-12-25: "comply with
+    # cloudflare"). It re-probed from the owner's Mac a company GitHub's
+    # discovery had been turned away from - a refused target retried from
+    # another machine. The action refuses: no probe, and the streak the tab
+    # sorts by is left exactly as discovery wrote it. The save-website probe
+    # below keeps its own streak rules.
     answers: dict = {}
     schema = json.loads((ROOT / "data" / "schema.json").read_text())
     keep = (_admin.add_company.find_ats, _admin.add_company.verify, _admin.outward_url)
     turned_away = ["could not fetch https://zz.example/careers: HTTP 403"]
+    probed: list = []
     try:
-        _admin.add_company.find_ats = lambda url, paths=None: answers["find"]
+        _admin.add_company.find_ats = lambda url, paths=None: probed.append(url) or answers["find"]
         _admin.add_company.verify = lambda block: (True, "3 posting(s) readable")
         _admin.outward_url = lambda raw: (raw, None)
         with _sandbox_admin({"companies.json": [co(c) for c in log], "schema.json": schema,
@@ -26600,37 +26603,13 @@ def check_discovery_counts_failures_in_a_row() -> int:
                              "admin_dismissed.json": {}, "discovery_log.json": log, "news.json": {}}) as tmp:
             def entry(cid):
                 return json.loads((tmp / "discovery_log.json").read_text()).get(cid) or {}
-            answers["find"] = (None, None, list(turned_away))
+            answers["find"] = ({"type": "greenhouse", "ref": "zzoldwall"}, None, ["found on /careers"])
             r = _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
-            e1 = entry("zz-old-wall")
-            if r.get("error") or (e1.get("failed_runs"), e1.get("failing_since"), e1.get("retry_soon")) \
-                    != (10, ago(60), True) or not da.failed(e1):
-                errors += fail(f"a desk retry that was turned away left {e1}: nine failures in a row and "
-                               f"one more is ten, since the same day ({r})")
-            _admin.act_retry_board({"id": "zz-old-wall", "by": "owner"})
-            if entry("zz-old-wall").get("failed_runs") != 10:
-                errors += fail("a second desk retry on the same day counted the failure twice")
-            rows = _admin.q_blocked(_admin.read_companies(), {"organizations": []})
-            if not rows or rows[0]["id"] != "zz-old-wall" or "failed 10 weekly probes" not in rows[0]["probe_note"]:
-                errors += fail(f"after a failed desk retry the longest wall is no longer first on the tab: "
-                               f"{[(x['id'], x['streak']) for x in rows]}")
-            # the failure's words lead the note, however much else the probe said
-            answers["find"] = (None, None, ["x" * 150] + turned_away)
-            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
-            if entry("zz-new-wall").get("failed_runs") != 5:
-                errors += fail(f"a failure said after a long first note was cut out of the log's note and "
-                               f"not counted: {entry('zz-new-wall')}")
-            # a retry that READ the site ends the streak, board or no board
-            answers["find"] = (None, None, ["no ATS marker on the site or its careers page"])
-            _admin.act_retry_board({"id": "zz-new-wall", "by": "owner"})
-            if "failed_runs" in entry("zz-new-wall") or entry("zz-new-wall").get("retry_soon"):
-                errors += fail(f"a desk retry that read the site kept the failure streak: {entry('zz-new-wall')}")
-            answers["find"] = ({"type": "greenhouse", "ref": "zzbadday"}, None, ["found on /careers"])
-            r = _admin.act_retry_board({"id": "zz-bad-day", "by": "owner"})
-            e3 = entry("zz-bad-day")
-            if r.get("error") or e3.get("found") is not True or "failed_runs" in e3 or e3.get("retry_soon"):
-                errors += fail(f"a desk retry that found the board left {e3} ({r}): found, and no failure "
-                               f"left on the entry")
+            if not r.get("error") or "left alone" not in r["error"] or probed \
+                    or entry("zz-old-wall") != log["zz-old-wall"]:
+                errors += fail(f"the desk's retry of a blocked company probed {probed} or changed its entry "
+                               f"to {entry('zz-old-wall')} ({r}): a site that turned the crawler away is "
+                               f"left alone, never asked again from the owner's machine")
             # THE SAVE-WEBSITE PROBE: the streak is the old address's
             answers["find"] = (None, None, list(turned_away))
             r = _admin.act_save_website({"id": "zz-old-wall", "url": "https://www.zz-old-wall.example/",
@@ -61957,8 +61936,10 @@ def check_a_logo_is_what_its_bytes_say() -> int:
     if not res.get("error") or "redirect" not in res["error"].lower():
         errors += fail(f"a redirecting logo URL was not refused: {res}")
     src = (ROOT / "scripts" / "logos.py").read_text()
-    if "allow_redirects=False" not in src:
-        errors += fail("logos._fetch follows redirects, so the https and "
+    # (one hop through ats._one - redirects off, ats.UA, the host gate - after
+    # robots.txt: 2026-12-25, "comply with cloudflare")
+    if "ats._one(" not in src or "ats.ask_robots(" not in src or "requests.get(" in src:
+        errors += fail("logos._fetch follows redirects or asks without robots.txt, so the https and "
                        "same-domain rules bind only the first hop")
 
     # A URL WITH USERINFO IS NOT A URL WHOSE HOST IS WHAT IT LOOKS LIKE.
@@ -62141,19 +62122,13 @@ def check_the_logo_fetch_never_raises() -> int:
     sync_claims - holding up every other claimant's edits that night. The
     guards that drive install() all inject `fetch`, so none of them ever
     reached this function: it is driven here directly, against a stubbed
-    requests.
+    ats._one (its one request since 2026-12-25, robots.txt asked first; the
+    robots.txt answer is stubbed too, so nothing leaves this machine).
     """
-    import types
-
     import logos
 
     errors = 0
-    saved = sys.modules.get("requests")
-
-    def fake(get):
-        m = types.ModuleType("requests")
-        m.get = get
-        return m
+    saved = (ats._one, ats.ask_robots)
 
     class Body:
         status_code = 200
@@ -62167,8 +62142,9 @@ def check_the_logo_fetch_never_raises() -> int:
         ("the body dies mid-stream", lambda *a, **k: Body()),
     )
     try:
+        ats.ask_robots = lambda url: None
         for label, get in cases:
-            sys.modules["requests"] = fake(get)
+            ats._one = get
             try:
                 blob, err = logos._fetch("https://acme.com/l.png")
             except Exception as e:                          # noqa: BLE001
@@ -62179,10 +62155,7 @@ def check_the_logo_fetch_never_raises() -> int:
             if not err or blob:
                 errors += fail(f"_fetch reported success when {label}")
     finally:
-        if saved is not None:
-            sys.modules["requests"] = saved
-        else:
-            sys.modules.pop("requests", None)
+        ats._one, ats.ask_robots = saved
     return errors
 
 
@@ -75892,6 +75865,13 @@ def check_workday_is_read_from_the_owners_mac() -> int:
         errors += fail(f"one board stuck for days raised {soft}, not a note")
     if not watchdog.workday_snapshot_faults({}, now=now):
         errors += fail("a missing snapshot raised no fault")
+    # AND THE CRAWL NO LONGER SWITCHES IT ON (owner, 2026-12-25: "comply with
+    # cloudflare, pause the mac workday read until we are authorized"): no
+    # step takes Workday from a file the Mac wrote
+    wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    if re.search(r"^\s*GOVTECH_DOCK_WORKDAY_SNAPSHOT\s*:", wf, re.M):
+        errors += fail("refresh.yml still sets GOVTECH_DOCK_WORKDAY_SNAPSHOT: the crawl takes Workday "
+                       "from the Mac's read, a refused target read from another machine")
     return errors
 
 
@@ -97823,33 +97803,38 @@ def check_a_throttled_lookup_is_not_a_city_that_does_not_exist() -> int:
             return self._p
 
     keep_get, keep_sleep = gc.requests.get, gc.time.sleep
+    keep_pause, keep_robots = ats.HOST_PAUSE, dict(robots._CACHE)
     calls = {"n": 0}
     try:
         gc.time.sleep = lambda *_a, **_k: None
+        ats.HOST_PAUSE = 0.0
+        # robots.txt answered here, never asked over the network: allow-all
+        # for these cases (the refusal is check_the_small_readers_ask_robots_first's)
+        robots._CACHE["https://nominatim.openstreetmap.org"] = (
+            time.monotonic() + 3600, robots._Answer([]))
 
-        # 1. THROTTLED THROUGHOUT. Never an answer about the place, so None -
-        #    and the caller must write nothing at all.
-        gc.requests.get = lambda *a, **k: (calls.__setitem__("n", calls["n"] + 1)
-                                           or Resp(429))
-        got = gc.ask("Spokane", "WA")
-        if got is not None:
-            errors += fail(
-                f"a lookup that was rate-limited every time returned {got!r}. "
-                f"Only None may mean 'we could not ask' - anything else is "
-                f"written down as a fact about the city")
-        if calls["n"] < 2:
-            errors += fail(f"a 429 was accepted on the first try ({calls['n']} "
-                           f"request). Being asked to slow down is not an "
-                           f"answer; it has to be retried")
+        # 1. THROTTLED. Being turned away is not an answer about the place and
+        #    it is NOT asked again (2026-12-25, "comply with cloudflare"): the
+        #    run stops at it (Refused), and nothing is written for the city.
+        for code in (429, 503):
+            calls["n"] = 0
+            gc.requests.get = lambda *a, **k: (calls.__setitem__("n", calls["n"] + 1)
+                                               or Resp(code))
+            try:
+                got = gc.ask("Spokane", "WA")
+                errors += fail(f"a lookup answered {code} returned {got!r}: a refusal ends the "
+                               f"run, it is never an answer about the city")
+            except gc.Refused:
+                pass
+            if calls["n"] != 1:
+                errors += fail(f"a {code} was asked {calls['n']} times: a refusal is not retried")
 
-        # 2. THROTTLED, THEN ANSWERED. The retry is the point.
-        seq = [Resp(429), Resp(200, [{"lat": "47.6588", "lon": "-117.4260",
-                                      "display_name": "Spokane, Washington"}])]
-        gc.requests.get = lambda *a, **k: seq.pop(0)
+        # 2. ANSWERED ON THE ONE TRY.
+        gc.requests.get = lambda *a, **k: Resp(200, [{"lat": "47.6588", "lon": "-117.4260",
+                                                     "display_name": "Spokane, Washington"}])
         got = gc.ask("Spokane", "WA")
         if not isinstance(got, dict) or got.get("lat") is None:
-            errors += fail(f"a lookup that answered on the second try came "
-                           f"back as {got!r} instead of a coordinate")
+            errors += fail(f"a lookup that answered came back as {got!r} instead of a coordinate")
 
         # 3. ASKED, AND THERE IS GENUINELY NO SUCH PLACE. A real answer, and
         #    the only one that may be recorded as a failure.
@@ -97859,14 +97844,20 @@ def check_a_throttled_lookup_is_not_a_city_that_does_not_exist() -> int:
                            "so a real 'no such city' cannot be told apart from "
                            "a connection that failed")
 
-        # 4. A DEAD SOCKET IS NOT AN ANSWER EITHER.
+        # 4. A DEAD SOCKET IS NOT AN ANSWER EITHER, and it is not asked again.
+        calls["n"] = 0
+
         def boom(*a, **k):
+            calls["n"] += 1
             raise OSError("connection reset")
         gc.requests.get = boom
-        if gc.ask("Bozeman", "MT") is not None:
+        if gc.ask("Bozeman", "MT") is not None or calls["n"] != 1:
             errors += fail("a dead socket was reported as something other than "
-                           "'we could not ask'")
+                           "'we could not ask', or asked again")
     finally:
+        ats.HOST_PAUSE = keep_pause
+        robots._CACHE.clear()
+        robots._CACHE.update(keep_robots)
         gc.requests.get, gc.time.sleep = keep_get, keep_sleep
 
     # AND THE LIVE FILE CARRIES NO PHANTOM FAILURES. Every city recorded as a
@@ -97880,6 +97871,267 @@ def check_a_throttled_lookup_is_not_a_city_that_does_not_exist() -> int:
             f"{len(dead)} cities are on file with no coordinate. After the "
             f"retry fix a full run left 2. A pile of them means throttling is "
             f"being recorded as geography again: {sorted(dead)[:5]}")
+    return errors
+
+
+def check_the_small_readers_ask_robots_first() -> int:
+    """redirect_sweep, logos, geocode_cities and link_check ask robots.txt
+    before every request, under the crawler's one name, and leave a refusal
+    alone (owner, 2026-12-25: "comply with cloudflare").
+
+    Cloudflare's verified-bot review asked that the crawler obey robots.txt
+    for every request, JSON and API ones included, and never try a refused
+    target by another door. Before this: the redirect sweep let the library
+    follow redirects to hosts nobody asked; the logo door asked nobody, under
+    "sledjobs-logo/1.0"; the geocoder asked nobody, under its own name, and
+    retried a 429 or 503 three times while nominatim's robots.txt disallows
+    /search; the link check was exempt as a liveness check, and asked a
+    refused link again over plain http and at its other spelling. Driven
+    against a requests that records every call and robots.txt answers held in
+    robots' own cache, so nothing leaves this machine: a disallowed address is
+    never sent, and what was sent carried ats.UA with redirects off.
+    """
+    import collections
+    import requests as _rq
+
+    import geocode_cities as gc
+    import link_check as L
+    import logos
+    import redirect_sweep as rs
+
+    errors = 0
+
+    def fail(msg: str) -> int:
+        print(f"  FAIL: {msg}")
+        return 1
+
+    sent: list = []
+    asked_net: list = []
+
+    class R:
+        def __init__(self, url, code=200, loc=None, body=b""):
+            self.url, self.status_code, self._body = url, code, body
+            self.headers = {"Location": loc} if loc else {}
+            self.ok = 200 <= code < 300
+
+        def iter_content(self, n=8192):
+            if self._body:
+                yield self._body
+
+        def json(self):
+            return []
+
+        def close(self):
+            pass
+
+    routes: dict = {}
+
+    def fake_get(url, *a, **k):
+        sent.append((url, dict(k.get("headers") or {}), k.get("allow_redirects", True)))
+        return routes.get(url) or R(url, 404)
+
+    def no_send(*a, **k):
+        sent.append((str(a[:2]), {}, None))
+        raise AssertionError("a request other than requests.get was sent")
+
+    def no_robots_over_the_network(url):
+        asked_net.append(url)
+        raise OSError("selftest: robots.txt is never asked over the network here")
+
+    def rules(text):
+        return (time.monotonic() + 3600, robots._Answer(robots.rules_for(robots.parse(text))))
+
+    keep = (_rq.get, _rq.post, _rq.request, _rq.Session.request, robots._ask, dict(robots._CACHE),
+            ats.HOST_PAUSE, gc.time.sleep, gc.cities_on_board, gc.OUT, sys.argv)
+    try:
+        _rq.get = fake_get
+        _rq.post = _rq.request = no_send
+        _rq.Session.request = lambda self, *a, **k: no_send(*a, **k)
+        robots._ask = no_robots_over_the_network
+        ats.HOST_PAUSE = 0.0
+        gc.time.sleep = lambda *_a, **_k: None
+        robots._CACHE.clear()
+        robots._CACHE.update({
+            "https://acme-fixture.com": rules("User-agent: *\nDisallow: /logo.png\n"),
+            "https://buyer-fixture.com": rules("User-agent: *\nDisallow: /\n"),
+            "https://walled-fixture.com": rules("User-agent: *\nDisallow: /\n"),
+            "https://nominatim.openstreetmap.org": rules("User-agent: *\nDisallow: /search\n"),
+        })
+
+        # 1. THE REDIRECT SWEEP: the homepage asked, the hop robots.txt refuses
+        # never sent - and where it pointed is still the finding
+        routes["https://acme-fixture.com/"] = R("https://acme-fixture.com/", 301,
+                                                 loc="https://buyer-fixture.com/")
+        got = rs.landing("https://acme-fixture.com/")
+        if got != ("buyer-fixture.com", None) or [u for u, _h, _r in sent] != ["https://acme-fixture.com/"]:
+            errors += fail(f"redirect_sweep.landing gave {got} and sent {[u for u, _h, _r in sent]}: the "
+                           f"homepage is asked, the hop robots.txt refuses is never sent, and the "
+                           f"redirect is still the finding")
+        if sent and (sent[0][1] != ats.UA or sent[0][2] is not False):
+            errors += fail(f"redirect_sweep asked under {sent[0][1]} with redirects "
+                           f"{'off' if sent[0][2] is False else 'followed by the library'}")
+        sent.clear()
+        if rs.landing("https://walled-fixture.com/") != (None, None) or sent:
+            errors += fail(f"redirect_sweep asked a homepage robots.txt refuses: {sent}")
+        sent.clear()
+        with contextlib.redirect_stdout(io.StringIO()):
+            left = rs.sweep_rows([{"id": "a"}, {"id": "b"}], [{"id": "b"}])
+        if [r["id"] for r in left] != ["a"]:
+            errors += fail("redirect_sweep asks a company in the Blocked queue again from this machine")
+
+        # 2. THE LOGO DOOR: robots.txt first, then one hop as the crawler
+        blob, err = logos._fetch("https://acme-fixture.com/logo.png")
+        if blob or "robots.txt" not in err or sent:
+            errors += fail(f"logos._fetch fetched a logo robots.txt refuses ({err!r}, sent {sent})")
+        sent.clear()
+        png = b"\x89PNG\r\n\x1a\n" + b"0" * 400
+        routes["https://acme-fixture.com/ok.png"] = R("https://acme-fixture.com/ok.png", 200, body=png)
+        blob, err = logos._fetch("https://acme-fixture.com/ok.png")
+        if blob != png or err or len(sent) != 1 or sent[0][1] != ats.UA or sent[0][2] is not False:
+            errors += fail(f"logos._fetch on an allowed logo gave {err!r} and sent {sent}: one request, "
+                           f"ats.UA, redirects off")
+        sent.clear()
+
+        # 3. THE GEOCODER: nominatim's robots.txt disallows /search, so it asks
+        # no city, writes nothing, and exits non-zero saying so
+        if gc.UA != ats.UA["User-Agent"]:
+            errors += fail(f"geocode_cities names itself {gc.UA!r}, not the crawler's one name")
+        with tempfile.TemporaryDirectory() as tmpd:
+            out = pathlib.Path(tmpd) / "cities.json"
+            out.write_text('{"Denver|CO": {"lat": 39.7, "lon": -104.9}}\n')
+            before = out.read_text()
+            gc.cities_on_board = lambda: collections.Counter({("Dallas", "TX"): 2, ("Austin", "TX"): 1})
+            gc.OUT = out
+            sys.argv = ["geocode_cities.py"]
+            said = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(said):
+                code = gc.main()
+            if code == 0 or sent or out.read_text() != before or "REFUSED" not in said.getvalue() \
+                    or "robots.txt" not in said.getvalue():
+                errors += fail(f"geocode_cities under a robots.txt that disallows /search exited {code}, "
+                               f"sent {sent}, said {said.getvalue()[:160]!r}: it must ask nothing, "
+                               f"write nothing, say so and exit non-zero")
+        sent.clear()
+
+        # 4. THE LINK CHECK: a link robots.txt refuses is never sent, reads as a
+        # refusal, and is not asked again by another door
+        got = L.fetch("https://walled-fixture.com/")
+        if got != (None, "https://walled-fixture.com/", "", L.ROBOTS_REFUSED) or sent:
+            errors += fail(f"link_check.fetch on a link robots.txt refuses gave {got} and sent {sent}")
+        sent.clear()
+        tried: list = []
+
+        def refused_get(url):
+            tried.append(url)
+            return (None, url, "", L.ROBOTS_REFUSED)
+        res = L.check([{"id": "zz-walled", "website": "https://walled-fixture.com"}], get=refused_get, workers=1)
+        row = (res.get("zz-walled") or [{}])[0]
+        if tried != ["https://walled-fixture.com"] or "plain_http" in row or "sibling" in row:
+            errors += fail(f"a link robots.txt refused was asked again by another door: {tried}")
+        if L.state(row) != "refused":
+            errors += fail(f"a link robots.txt refused files as {L.state(row)!r}, not a refusal: a site "
+                           f"that said no is not a dead site")
+        if robots._CACHE.get("https://acme-fixture.com") is None:
+            errors += fail("the robots.txt answers this check holds were dropped mid-check")
+        if asked_net:
+            errors += fail(f"robots.txt was asked over the network for {asked_net}")
+    finally:
+        (_rq.get, _rq.post, _rq.request, _rq.Session.request, robots._ask, cache,
+         ats.HOST_PAUSE, gc.time.sleep, gc.cities_on_board, gc.OUT, sys.argv) = keep
+        robots._CACHE.clear()
+        robots._CACHE.update(cache)
+    return errors
+
+
+def check_a_refused_target_is_not_asked_from_the_mac() -> int:
+    """The desk's blocked retry and the Mac's Workday read ask nothing (owner,
+    2026-12-25: "comply with cloudflare, pause the mac workday read until we
+    are authorized").
+
+    Cloudflare's verified-bot review: "Do not retry refused targets from
+    another machine or network." Two doors did: the desk's "Retry now"
+    re-probed from the owner's Mac a company GitHub's discovery had been
+    turned away from, and scripts/workday_snapshot.py read Workday from the
+    Mac because Workday refused GitHub. The retry refuses and its button is
+    gone (the Blocked queue is a read-only list); the Workday read refuses
+    before any git fetch, robots.txt or Workday request, and exits non-zero;
+    the crawl no longer takes Workday from the Mac's file, and the launchd
+    template says it is paused.
+    """
+    import argparse
+    import requests as _rq
+
+    import admin as _admin
+    import workday_snapshot as ws
+
+    errors = 0
+
+    def fail(msg: str) -> int:
+        print(f"  FAIL: {msg}")
+        return 1
+
+    # 1. THE DESK'S RETRY
+    probed: list = []
+    keep_find = _admin.add_company.find_ats
+    try:
+        _admin.add_company.find_ats = lambda *a, **k: probed.append(a) or (None, None, [])
+        r = _admin.act_retry_board({"id": "zz-any", "by": "owner"})
+    finally:
+        _admin.add_company.find_ats = keep_find
+    if not r.get("error") or "left alone" not in r["error"] or probed:
+        errors += fail(f"the desk's retry of a blocked company answered {r} and probed {probed}")
+    if _admin.ACTIONS.get("retry-board") is not _admin.act_retry_board:
+        errors += fail("retry-board is not registered to the refusing action: a desk page loaded before "
+                       "2026-12-25 would get an unknown action instead of the reason")
+    html = (ROOT / "admin.html").read_text()
+    if "/api/retry-board" in html or "'Retry now'" in html:
+        errors += fail("admin.html still offers 'Retry now' on the Blocked queue")
+
+    # 2. THE MAC'S WORKDAY READ: refused before anything is asked or written
+    did: list = []
+
+    def note(what):
+        def f(*a, **k):
+            did.append(what)
+            raise AssertionError(f"selftest: {what} was reached")
+        return f
+    keep = (ws.prepare_checkout, ws.git, ws.build, ws.write, ws.push, ats.fetch, _rq.get, _rq.post,
+            ws.os.execv, ats.WORKDAY_JOB_LOCK, sys.argv)
+    said = io.StringIO()
+    codes = []
+    try:
+        ws.prepare_checkout, ws.git, ws.build = note("git checkout"), note("git"), note("the Workday read")
+        ws.write, ws.push, ats.fetch = note("the snapshot write"), note("the push"), note("ats.fetch")
+        _rq.get, _rq.post, ws.os.execv = note("requests.get"), note("requests.post"), note("re-exec")
+        with tempfile.TemporaryDirectory() as tmpd:
+            ats.WORKDAY_JOB_LOCK = pathlib.Path(tmpd) / "com.sledjobs.workday.lock"
+            with contextlib.redirect_stderr(said), contextlib.redirect_stdout(io.StringIO()):
+                for argv in (["workday_snapshot.py", "--push"], ["workday_snapshot.py"]):
+                    sys.argv = argv
+                    try:
+                        codes.append(ws.main())
+                    except Exception as exc:                # noqa: BLE001
+                        codes.append(f"{type(exc).__name__}: {exc}")
+                codes.append(ws.run(argparse.Namespace(push=True, updated=True)))
+    finally:
+        (ws.prepare_checkout, ws.git, ws.build, ws.write, ws.push, ats.fetch, _rq.get, _rq.post,
+         ws.os.execv, ats.WORKDAY_JOB_LOCK, sys.argv) = keep
+    words = "comply with cloudflare, pause the mac workday read until we are authorized"
+    if did or any(c in (0, None) or not isinstance(c, int) for c in codes):
+        errors += fail(f"workday_snapshot ran past its pause: exits {codes}, reached {did}")
+    if said.getvalue().count(words) != 3:
+        errors += fail(f"workday_snapshot's refusal does not quote the owner's words each time it is "
+                       f"run: {said.getvalue()[:200]!r}")
+
+    # 3. THE CRAWL AND THE MAC'S TEMPLATE
+    wf = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    if re.search(r"^\s*GOVTECH_DOCK_WORKDAY_SNAPSHOT\s*:", wf, re.M):
+        errors += fail("refresh.yml still takes Workday from the Mac's snapshot")
+    readme = ROOT / "deploy" / "launchd" / "README.md"
+    plist = (ROOT / "deploy" / "launchd" / "com.sledjobs.workday.plist").read_text()
+    if not readme.exists() or "PAUSED" not in readme.read_text() \
+            or words not in " ".join(readme.read_text().split()) or "PAUSED" not in plist[:600]:
+        errors += fail("deploy/launchd does not say the Mac's Workday job is paused, and why")
     return errors
 
 
@@ -103531,10 +103783,10 @@ def check_every_published_link_is_rechecked() -> int:
             errors += fail(f"why_unanswered({err[:60]!r}...) is {L.why_unanswered(err)!r}, not {w!r}")
     keep_get, keep_cache = L.ats._get, L.ats.HTTP_CACHE
     try:
-        def gone(u):
+        def gone(u, **_k):
             raise L.ats.AtsError("network error: (Caused by NameResolutionError(\"Failed to resolve\"))")
 
-        def refused(u):
+        def refused(u, **_k):
             raise L.ats.AtsError(f"HTTP 403 for {u}")
         L.ats._get = gone
         if L.fetch("https://x.example.com")[::3] != (None, "no such domain"):
@@ -140513,6 +140765,8 @@ def main() -> int:
     errors += check_an_association_menu_never_grades_as_a_floor()
     errors += check_the_conference_page_is_the_conference_panel()
     errors += check_a_throttled_lookup_is_not_a_city_that_does_not_exist()
+    errors += check_the_small_readers_ask_robots_first()
+    errors += check_a_refused_target_is_not_asked_from_the_mac()
     errors += check_a_title_is_not_a_city()
     errors += check_two_rows_cannot_promote_the_same_exhibitor_url()
     errors += check_a_chapter_listed_without_a_floor_is_held_to_the_page()

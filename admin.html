@@ -760,8 +760,8 @@ const INTRO = {
     + 'company that can start showing real postings.',
   blocked: 'Probed and turned away: a 403, a timeout, an SSL failure. Not evidence of '
     + 'anything except that the fetcher was refused - these re-probe themselves after '
-    + 'seven days. Retry now is for when the block looked transient or you just fixed '
-    + 'the website field.',
+    + 'seven days. A read-only list: a site that turned the crawler away is left alone, '
+    + 'never retried from this machine.',
   sources: 'Websites we would like to cite that turn our readers away: the review and '
     + 'comparison sites a buyer actually uses. This is not the Blocked boards pile, which '
     + 'is companies; nothing here is retried for you. Each row says what the site answered, '
@@ -4177,19 +4177,11 @@ RENDER.blocked = c => {
     a.href = c.website; a.target = '_blank'; a.rel = 'noopener';
     w.appendChild(a); n.appendChild(w);
   }
-  const row = el('div', 'row');
-  const retry = el('button', 'act good', 'Retry now');
-  retry.onclick = async () => {
-    retry.disabled = true; retry.textContent = 'Probing… (can take ~30s)';
-    const r = await api('/api/retry-board', {id: c.id});
-    retry.disabled = false; retry.textContent = 'Retry now';
-    if (r.error) return toast(r.error, true);
-    toast(r.message);
-    sayUnlocked(r, (typeof c !== 'undefined' && c && c.name) || (typeof p !== 'undefined' && p && p.name) || (typeof item !== 'undefined' && item && item.name) || '');
-    if (/found and verified/.test(r.message)) { n.remove(); refreshCounts(); }
-  };
-  row.appendChild(retry);
-  n.appendChild(row);
+  // READ-ONLY (owner, 2026-12-25: "comply with cloudflare"). The "Retry now"
+  // button re-probed from this machine a site that had turned the crawler
+  // away; a refused site is left alone and discovery asks it again on its own
+  // schedule, so this row has nothing to press.
+  n.appendChild(el('div', 'kv', 'Left alone: discovery asks it again on its own schedule.'));
   return n;
 };
 
