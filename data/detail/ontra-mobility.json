@@ -70,15 +70,6 @@
    "headline": "Why transit planning needs a connected system",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ontramobility.com/blog/planning-platform-optimization"
-  },
-  {
-   "date": "2026-05-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why transit planning needs a connected system",
-   "kind": "press",
-   "kind_rule": null,
    "url": "https://www.ontramobility.com/blog/planning-platform-analysis"
   },
   {
@@ -107,6 +98,15 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.ontramobility.com/blog/ridership-predictions"
+  },
+  {
+   "date": "2025-11-05",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Launching Longwood Commutes With the Longwood Collective, Ontra Mobility launched a trip planning app for Longwood Medical Area employees and students, with real-time arrivals for the LMA Shuttle, MBT",
+   "kind": "product",
+   "kind_rule": "launched",
+   "url": "https://www.ontramobility.com/press/longwood-commutes"
   }
  ],
  "profile": {

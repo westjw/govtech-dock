@@ -1,0 +1,44 @@
+{
+ "ads": {
+  "https://www.ering-cad.com/jobs.html#e-ring-software-solutions-inc::Sales Executive::9006cb13": {
+   "chars": 329,
+   "ids": [
+    "e-ring-software-solutions-inc::Sales Executive::9006cb13"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "6a113ec7d2dcef5b",
+   "source": "detail",
+   "text": "We are seeking dynamic, results-oriented Software Sales Executives to join our team. You will identify, qualify and close sales opportunities with county offices and city departments, bringing them AI for every office in local government and the Capture platform for property tax offices. This position requires extensive travel."
+  },
+  "https://www.ering-cad.com/jobs.html#e-ring-software-solutions-inc::Senior Software Analyst II::9006cb13": {
+   "chars": 571,
+   "ids": [
+    "e-ring-software-solutions-inc::Senior Software Analyst II::9006cb13"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "0203f8866d34f3fa",
+   "source": "detail",
+   "text": "Senior Software Analyst II (multiple) – Alpharetta, GA – Requires Master's Degree/equivalent in Computer Science or related field with 3 years of experience in developing and implementing business applications using ASP.NET, C#.NET, VB.NET, and Microsoft SQL Server. Requires 1 year of experience with Oracle and Visual Studio, Objective C on iOS platform, CAD Sketch control using VC++, and GIS integration with .NET applications. Requires 1 year of experience with synchronizing databases using SQL Compare and Data Compare tools. Experience may be gained concurrently."
+  },
+  "https://www.ering-cad.com/jobs.html#e-ring-software-solutions-inc::Software Engineers::9006cb13": {
+   "chars": 263,
+   "ids": [
+    "e-ring-software-solutions-inc::Software Engineers::9006cb13"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "f4423e4386ad99c4",
+   "source": "detail",
+   "text": "We are looking for candidates with an MS in Computer Science, a strong programming background and interest in new technology. Candidates should have programming experience with C#, the .NET environment and Microsoft SQL. Experience with iOS development is a plus."
+  },
+  "https://www.ering-cad.com/jobs.html#e-ring-software-solutions-inc::Technical Support Analyst::9006cb13": {
+   "chars": 294,
+   "ids": [
+    "e-ring-software-solutions-inc::Technical Support Analyst::9006cb13"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "915600902c1dacb7",
+   "source": "detail",
+   "text": "We are looking for candidates who have completed a four-year degree, have good people skills and are great communicators. Candidates must be willing to learn new concepts and able to solve problems both independently and in a team environment. Basic computer and networking knowledge is a plus."
+  }
+ }
+}

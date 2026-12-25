@@ -2,30 +2,12 @@
  "news": [
   {
    "date": "2026-12-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Piloting a speed limit on AI self-improvement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/policy"
-  },
-  {
-   "date": "2026-12-21",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Piloting a speed limit on AI self-improvement",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
-  },
-  {
-   "date": "2026-12-18",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Expanding our safeguards on AI research",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/safeguards"
   },
   {
    "date": "2026-12-18",
@@ -44,15 +26,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Disrupting the use of Claude in a deceptive recruitment operation for Russia\u2019s war in Ukraine",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/security"
   },
   {
    "date": "2026-12-15",
@@ -83,15 +56,6 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/announcements"
-  },
-  {
-   "date": "2026-12-05",
    "date_source": "json-ld",
    "first_seen": "2026-12-06",
    "headline": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -107,6 +71,42 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-11-21",
+   "headline": "Anthropic announces closing of initial public offering, including full exercise of underwriters\u2019 option to purchase additional shares, and closing of concurrent private placement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/ipo-close"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-11-19",
+   "headline": "Anthropic prices initial public offering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "index-text",
+   "first_seen": "2026-11-10",
+   "headline": "Anthropic launches roadshow for proposed initial public offering",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.anthropic.com/news/roadshow-launch"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "index-text",
+   "first_seen": "2026-10-29",
+   "headline": "AI for Science expands to foundations and research institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions"
   }
  ],
  "profile": {

@@ -12,15 +12,6 @@
   {
    "date": "2026-04-20",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "2026 Public Records: Five Trends Every Government Agency Needs to Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.justfoia.com/news/2026-top-foia-trends/"
-  },
-  {
-   "date": "2026-04-20",
-   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "2026 Public Records: Five Trends Every Government Agency Needs to Know",
    "kind": "press",
@@ -48,29 +39,11 @@
   {
    "date": "2025-02-13",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Florida Public Records Exemptions: Staying in Compliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.justfoia.com/news/florida-public-records-exemptions/"
-  },
-  {
-   "date": "2025-02-13",
-   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Florida Public Records Exemptions: Staying in Compliance",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.justfoia.com/blog/florida-public-records-exemptions/"
-  },
-  {
-   "date": "2025-01-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "5 Ways Law Enforcement Can Prevent Records Requests Lawsuits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.justfoia.com/news/agencies-prevent-lawsuits/"
   },
   {
    "date": "2025-01-29",
@@ -84,15 +57,6 @@
   {
    "date": "2024-10-02",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Managing Change in the Public Sector: 4 Clerks Share Their Stories",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.justfoia.com/news/change-management-in-public-sector/"
-  },
-  {
-   "date": "2024-10-02",
-   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Managing Change in the Public Sector: 4 Clerks Share Their Stories",
    "kind": "press",
@@ -102,11 +66,47 @@
   {
    "date": "2024-10-01",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
+   "first_seen": "2026-11-21",
    "headline": "The Value of Custom Information Request Forms",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.justfoia.com/news/custom-information-request-forms/"
+   "url": "https://www.justfoia.com/blog/custom-information-request-forms/"
+  },
+  {
+   "date": "2024-09-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "What the NJ OPRA Changes Mean for Your Government Agency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.justfoia.com/blog/new-jersey-s2930s-opra/"
+  },
+  {
+   "date": "2024-04-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "How to Craft a Convincing Business Case for Records Request Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.justfoia.com/blog/how-to-craft-a-business-case-for-records-request-software/"
+  },
+  {
+   "date": "2024-03-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "The Hidden Costs of Public Records Requests",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.justfoia.com/blog/hidden-costs-of-public-records-requests/"
+  },
+  {
+   "date": "2024-02-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "6 Reasons for the Increased Complexity of Public Records Requests",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.justfoia.com/blog/reasons-for-complexity-of-public-records-requests/"
   }
  ],
  "profile": {

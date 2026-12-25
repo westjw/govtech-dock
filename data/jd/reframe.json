@@ -1,0 +1,34 @@
+{
+ "ads": {
+  "https://reframesolutions.com/careers-culture/#reframe::Developer (Hartford, CT Area, On-Site)::13c064b9": {
+   "chars": 2407,
+   "ids": [
+    "reframe::Developer (Hartford, CT Area, On-Site)::13c064b9"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "817a3fe77fbc5312",
+   "source": "detail",
+   "text": "## Position Overview\n\nWe are looking for a skilled Software Developer with 3–5+ years of experience to contribute to the full software development lifecycle. You will play a key role in designing, building, and optimizing applications while collaborating with cross-functional teams and occasionally interacting with clients.\n\n## Key Responsibilities\n\n- Design, develop, test, and deploy scalable software applications\n- Contribute to technical design, architecture discussions, and code reviews\n- Analyze business requirements and translate them into technical solutions\n- Maintain and enhance existing systems, including performance optimization\n- Troubleshoot application issues and implement effective fixes\n- Create and maintain technical documentation\n- Participate in integration testing and system validation\n- Collaborate with team members to improve development processes\n- Work with modern AI development tools to enhance coding efficiency, testing, and documentation\n- Support CI/CD pipelines and DevOps practices\n\n## Qualifications\n\n## Required Experience\n\n- 3–5+ years of professional software development experience\n- Experience with full software development lifecycle (Agile preferred)\n- Hands-on full-stack development experience, particularly in Microsoft technologies\n\n## Technical Skills\n\n- Experience with C#, ASP.NET Core, .NET Framework, MVC, Web API\n- Front-end experience with HTML, CSS3, JavaScript, Bootstrap, Angular\n- Knowledge of RESTful API development\n- Experience with SQL Server and relational database design\n- Familiarity with unit testing frameworks and debugging practices\n- Understanding of design patterns and scalable architecture\n\n## DevOps & Tools\n\n- Experience with Git, CI/CD pipelines, Jenkins or similar tools\n- Exposure to build and deployment processes\n\n## AI & Modern Development\n\n- Experience using AI-assisted coding tools (e.g., GitHub Copilot, ChatGPT)\n- Ability to incorporate AI into development workflows\n\n## Professional Skills\n\n- Strong analytical and problem-solving skills\n- Excellent communication and collaboration abilities\n- Ability to work independently and as part of a team\n\n## Why Join ReFrame Solutions?\n\n- Work on meaningful, high-impact public sector technology\n- Career advancement opportunities in a growing organization\n- Exposure to modern tools, including AI-driven development\n- Collaborative, innovative, and supportive culture"
+  },
+  "https://reframesolutions.com/careers-culture/#reframe::I.T. Project Management Specialist::13c064b9": {
+   "chars": 1480,
+   "ids": [
+    "reframe::I.T. Project Management Specialist::13c064b9"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "fc337f7f072ab31a",
+   "source": "detail",
+   "text": "## The Duties Include:\n\nResponsible for planning, coordinating, and supporting information technology projects from initiation through completion. Develop project plans, schedules, milestones, budgets, and deliverables; gather and document business and technical requirements; coordinate with developers, engineers, analysts, vendors, and business stakeholders; monitors project progress, risks, issues, and change requests; prepare status reports and project documentation; support testing, deployment, and user acceptance activities; and ensures that IT project deliverables are completed on time, within scope, and in accordance with technical, security, and quality standards.\n\n## Applicant Must Have:\n\n- Degree in computer-related field. MS (4yrs) or BS (6yrs) in project management. Position requires knowledge of SDLC; ability to execute & timely delivery of project within scope & budget; ability to collaborate with stakeholders and technical teams to provide suitable infrastructure & guide team members to resolve technical issues. Technical skills in Agile, Scrum & Waterfall methodologies; Prog. Languages (C#, .NET Core, ASP.NET, MVC, JAVA Script); Azure Cloud & DevOps tools; SOA Design Patterns; Reporting tools.\n- No Remote Work allowed. Travel to client locations within the United States for client meetings on product implementation. Travel will be once or twice a month.\n- Hours: M-F 40 s/wk 9.00 a.m. to 6.00 p.m.\n\nWages: $134,000/year plus standard benefits"
+  },
+  "https://reframesolutions.com/careers-culture/#reframe::Quality Assurance Analyst::13c064b9": {
+   "chars": 1573,
+   "ids": [
+    "reframe::Quality Assurance Analyst::13c064b9"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "aa2d2e92b55e5fd7",
+   "source": "detail",
+   "text": "## The Duties Include:\n\nValidating requirements, reviewing test scenarios, and ensuring traceability between business requirements and testing activities. Participate in complete software testing life cycles (STLC) including test strategy, test plan, test scenarios, test cases and review them with business users. Develop and execute automated test scripts using Java, Selenium WebDriver, and TestNG. Perform API and web services testing using Postman, REST Assured, JSON, and REST APIs. Support production deployments, troubleshoot production issues, facilitate UAT activities, demonstrate new functionality to business users, mentor junior team members, and ensure timely delivery of software releases using Agile/Scrum methodologies.\n\n## Applicant Must Have:\n\n- Degree in computer/engineering related. MS (3YRS) or BS (5YRS) of work experience in Software Testing and QA. Position requires experience in STLC; complete QA process; Functional, Automation, User Acceptance, Performance & API Testing; Agile & Waterfall methodologies; ability to provide troubleshooting & resolve production issues. Technical skills in Automation tools (QTP, HP UFT, Selenium Web Driver, TestNG); Defect management tools (HP ALM, Jira); API Testing (Postman, Apache JMeter, Rest-Assured); Languages (JAVA, JavaScript, VB Script, Python).\n- No Remote Work allowed. Travel to client locations within the United States for client meetings on product implementation. Travel will be once or twice a month.\n- Hours: M-F 40 s/wk 9.00 a.m. to 6.00 p.m.\n\nWages: $118,600/year plus standard benefits"
+  }
+ }
+}

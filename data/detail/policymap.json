@@ -73,15 +73,6 @@
    "url": "http://www.policymap.com/blog/policymap-office-hours-population-health-data-built-for-ai"
   },
   {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Academic Newsletter: October 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/newsletter-october-2026"
-  },
-  {
    "date": "2026-10-26",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/where-is-it-happening-here"
+  },
+  {
+   "date": "2026-10-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-21",
+   "headline": "California State Libraries PolicyMap Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/california-state-libraries-policymap-webinar"
   }
  ],
  "profile": {

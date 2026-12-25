@@ -4,24 +4,6 @@
    "date": "2026-11-15",
    "date_source": "near-h1",
    "first_seen": "2026-11-05",
-   "headline": "Franklin County, Illinois Wins 2026 PulsePoint AED Contest",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pulsepoint.org/news/event"
-  },
-  {
-   "date": "2026-11-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-05",
-   "headline": "Franklin County, Illinois Wins 2026 PulsePoint AED Contest",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pulsepoint.org/news/highlights"
-  },
-  {
-   "date": "2026-11-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-05",
    "headline": "advisory or news release",
    "kind": "press",
    "kind_rule": null,
@@ -91,15 +73,6 @@
    "url": "https://www.pulsepoint.org/news/alachua-countys-bystander-cpr-rates-save-lives-study-finds"
   },
   {
-   "date": "2026-01-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-05",
-   "headline": "Alachua County\u2019s bystander CPR rates save lives, study finds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pulsepoint.org/news/case-study"
-  },
-  {
    "date": "2025-12-04",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
@@ -107,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/pulsepoint-and-zoll-accelerate-growth-of-national-emergency-aed-registry-helping-more-communities-locate-and-use-devices-when-seconds-count"
+  },
+  {
+   "date": "2025-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Data-Driven AED Optimization Pilot Through CARES + NEAR Collaboration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsepoint.org/news/data-driven-aed-optimization-pilot-through-cares-near-collaboration"
+  },
+  {
+   "date": "2025-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Anchorage, Alaska Wins 2025 PulsePoint AED Contest",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsepoint.org/news/anchorage-alaska-wins-2025-pulsepoint-aed-contest"
+  },
+  {
+   "date": "2025-10-30",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Coro Medical and PulsePoint Partner to Donate 10 Lifesaving AED Packages During Sudden Cardiac Arrest Awareness Month",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pulsepoint.org/news/coro-medical-and-pulsepoint-partner-to-donate-10-lifesaving-aed-packages-during-sudden-cardiac-arrest-awareness-month"
   }
  ],
  "profile": {

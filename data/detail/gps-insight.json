@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Seven Hidden Fleet Expenses That Could Be Hurting Your Bottom Line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gpsinsight.com/blog/seven-hidden-fleet-expenses-that-could-be-hurting-your-bottom-line/"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Future-proofing Your Fleet Investment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gpsinsight.com/blog/future-proofing-your-fleet-investment/"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.gpsinsight.com/blog/driveri-200-hour-video-recording-fleet-dash-cameras/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The Difference Between Smart Fleet Alerts and Alert Fatigue",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gpsinsight.com/blog/the-difference-between-smart-fleet-alerts-and-alert-fatigue/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "The Future of Fleet Safety, Compliance, and Insurance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gpsinsight.com/blog/the-future-of-fleet-safety-compliance-and-insurance/"
   }
  ],
  "profile": {

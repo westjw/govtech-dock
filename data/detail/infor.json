@@ -91,15 +91,6 @@
    "url": "https://www.infor.com/blog/moving-healthcare-interoperability-connection-to-action"
   },
   {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Plastics industry ERP buyer\u2019s guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/plastics-industry-erp-buyers-guide"
-  },
-  {
    "date": "2026-12-08",
    "date_source": "og:published",
    "first_seen": "2026-12-10",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/infor-hospitality-management-solution-hms-brochure"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Your most experienced employees are your AI advantage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/your-most-experienced-employees-are-your-ai-advantage"
   }
  ],
  "profile": {

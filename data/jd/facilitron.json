@@ -1,0 +1,24 @@
+{
+ "ads": {
+  "https://www.facilitron.com/resources/careers#facilitron::Back End Software Engineer::f88082bb": {
+   "chars": 507,
+   "ids": [
+    "facilitron::Back End Software Engineer::f88082bb"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "926f3c71036ad02e",
+   "source": "detail",
+   "text": "Job Type: Full Time\n\nLocation: Los Gatos, CA\nReports To: CTO\nDescription: As a Quality Assurance Engineer, you will be tasked with testing and validating, as well as ensuring proper integration of other key products and components. Your key responsibilities will be to coordinate QA tasks, test the applications and ensure the proper implementation of new features as per specifications, and perform all stages of testing. You will work closely with members of the engineering, product, and executive teams."
+  },
+  "https://www.facilitron.com/resources/careers#facilitron::Front End / Mobile Software Engineer::f88082bb": {
+   "chars": 462,
+   "ids": [
+    "facilitron::Front End / Mobile Software Engineer::f88082bb"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "383d361e95a40246",
+   "source": "detail",
+   "text": "Job Type: Full Time\n\nLocation: Los Gatos, CA\nReports To: CTO\nDescription: As Front End/Mobile Software Engineer, you will work on the flagship SaaS product, built on cutting edge technologies and utilized by thousands of customers daily. Your key responsibilities will include working on new UI/UX features, as well as supporting the existing product. In addition, you will be responsible for taking the lead on new and existing React Native mobile applications."
+  }
+ }
+}

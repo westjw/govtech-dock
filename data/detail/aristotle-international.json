@@ -28,15 +28,6 @@
    "url": "https://www.aristotle.com/fundraising/2024/11/campaign-financing-hard-money-vs-soft-money/"
   },
   {
-   "date": "2024-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Is a Hybrid PAC?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aristotle.com/pac/2024/11/pac-fundraising-basics/"
-  },
-  {
    "date": "2024-10-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aristotle.com/blog/2024/09/pac-vs-super-pac-understanding-the-difference/"
+  },
+  {
+   "date": "2024-06-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-17",
+   "headline": "Starting Your Own PAC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aristotle.com/blog/2024/06/starting-your-own-pac-a-beginners-guide/"
   }
  ],
  "profile": {

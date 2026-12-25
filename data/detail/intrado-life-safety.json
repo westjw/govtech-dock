@@ -66,15 +66,6 @@
   {
    "date": "2026-10-07",
    "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Improving Emergency Response Outcomes at Hotels and Resorts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.intrado.com/resources/video-improving-emergency-outcomes-at-hotels-and-resorts"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Improving Emergency Response Outcomes at Hotels and Resorts",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.intrado.com/blog/national-preparedness-month-how-intrado-helps-organizations-stay-ready"
+  },
+  {
+   "date": "2026-09-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-09",
+   "headline": "You Are Not Alone: Recognizing 988 Day of Awareness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.intrado.com/blog/you-are-not-alone-recognizing-988-day-of-awareness"
   }
  ],
  "profile": {

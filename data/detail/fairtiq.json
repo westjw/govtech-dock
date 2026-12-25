@@ -28,15 +28,6 @@
    "url": "https://fairtiq.com/en/press-releases/beware-investing-in-wrong-technology-when-pursuing-benefits-of-london-style-ticketing-new-report-warns"
   },
   {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Beware investing in wrong technology when pursuing benefits of London-style ticketing, new rep...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fairtiq.com/en/knowledge-hub/press-releases/beware-investing-in-wrong-technology-when-pursuing-benefits-of-london-style-ticketing-new-report-warns"
-  },
-  {
    "date": "2026-09-01",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -64,15 +55,6 @@
    "url": "https://fairtiq.com/en/press-releases/travel-more-pay-less-public-transport-operators-launch-the-fairtiq-bonus"
   },
   {
-   "date": "2026-05-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Travel more, pay less: public transport operators launch the FAIRTIQ Bonus",
-   "kind": "product",
-   "kind_rule": "launch",
-   "url": "https://fairtiq.com/en/knowledge-hub/press-releases/travel-more-pay-less-public-transport-operators-launch-the-fairtiq-bonus"
-  },
-  {
    "date": "2026-04-14",
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
@@ -91,15 +73,6 @@
    "url": "https://fairtiq.com/en/press-releases/10-years-of-fairtiq-the-timetable-now-comes-to-the-app"
   },
   {
-   "date": "2026-04-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "10 years of FAIRTIQ: the timetable now comes to the app",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fairtiq.com/en/knowledge-hub/press-releases/10-years-of-fairtiq-the-timetable-now-comes-to-the-app"
-  },
-  {
    "date": "2026-03-20",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
@@ -107,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://fairtiq.com/en/press-releases/fairtiq-and-partners-gain-major-recognition-at-transport-ticketing-global-2026-for-mobile-pay-as-you-go-excellence"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Crossing borders with one swipe: mobile pay-as-you-go solution wins \u2018Cross-Border Ticketing\u2019 award at Transport Ticketing Global 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fairtiq.com/en/press-releases/crossing-borders-with-one-swipe-mobile-pay-as-you-go-solution-wins-cross-border-ticketing-award-at-transport-ticketing-global-2026"
+  },
+  {
+   "date": "2026-03-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-07",
+   "headline": "FAIRTIQ and Partners gain major recognition at Transport Ticketing Global 2026 for mobile pay-...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fairtiq.com/en/knowledge-hub/press-releases/fairtiq-and-partners-gain-major-recognition-at-transport-ticketing-global-2026-for-mobile-pay-as-you-go-excellence"
+  },
+  {
+   "date": "2026-03-10",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "FAIRTIQ launches BIBO market test: season ticket level comfort without the subscription",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://fairtiq.com/en/press-releases/fairtiq-launches-bibo-market-test-season-ticket-level-comfort-without-the-subscription"
   }
  ],
  "profile": {

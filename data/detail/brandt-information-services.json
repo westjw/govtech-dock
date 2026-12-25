@@ -1,15 +1,6 @@
 {
  "news": [
   {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brandtinfo.com/news/brandt-sponsors-learning-and-connection-through-naspd-webinars/"
-  },
-  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -107,6 +98,15 @@
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://www.brandtinfo.com/news/brandt-welcomes-customers-to-the-2026-brandt-summit-in-oklahoma-city/"
+  },
+  {
+   "date": "2026-07-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-24",
+   "headline": "Idaho State Parks Expands Opportunities for Group Gatherings with Innovative Reservation Model",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/news/idaho-state-parks-expands-opportunities-for-group-gatherings-with-innovative-reservation-model/"
   }
  ],
  "profile": {

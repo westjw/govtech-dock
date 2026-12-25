@@ -21,15 +21,6 @@
   {
    "date": "2026-11-11",
    "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "VerityPay Makes Consumer Disbursements Free for Businesses and Puts the Choice in Consumers' Hands",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.veritypay.com/post/veritypay-makes-consumer-disbursements-free-for-businesses-and-puts-the-choice-in-consumers-hands"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "VerityPay Makes Consumer Disbursements Free for Businesses and Puts the Choice in Consumers' Hands",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/veritypay-escalates-fight-against-check-fraud-at-texpo-24"
+  },
+  {
+   "date": "2024-12-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "How to Improve Customer Satisfaction with Instant, App-Free SMS Payments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.veritypay.com/post/how-to-improve-customer-satisfaction-with-instant-app-free-sms-payments"
   }
  ],
  "profile": {

@@ -21,15 +21,6 @@
   {
    "date": "2026-12-11",
    "date_source": "time",
-   "first_seen": "2026-10-13",
-   "headline": "Proving the ROI of human services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/resources/on-demand-webinars/"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "time",
    "first_seen": "2026-12-12",
    "headline": "Proving the ROI of human services",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/blog/medicaid-community-engagement-requirements-protecting-continuity-of-care-in-behavioral-health/"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "time",
+   "first_seen": "2026-10-13",
+   "headline": "Time back for clinicians. Room to grow for agencies.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/tip-sheets/"
   }
  ],
  "profile": {

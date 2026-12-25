@@ -48,15 +48,6 @@
   {
    "date": "2026-12-01",
    "date_source": "time",
-   "first_seen": "2026-12-01",
-   "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae?hsLang=en"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-13",
+   "headline": "Unlock the next level of planning: Additional Remix features you need to know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/remix-additional-features"
   }
  ],
  "profile": {

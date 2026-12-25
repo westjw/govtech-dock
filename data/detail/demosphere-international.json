@@ -10,15 +10,6 @@
    "url": "https://www.demosphere.com/press/sportwrench-becomes-otto-event"
   },
   {
-   "date": "2026-08-20",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Evergreen Region Selects SportWrench as Event Management Partner",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.demosphere.com/press/excelsior-empire-sportwrench-event-management-partner"
-  },
-  {
    "date": "2026-08-18",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -53,15 +44,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.demosphere.com/press/ceva-sportwrench-event-management-partner"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "OTTO SPORT AI Expands University Athlete Platform With New Camps & Clinics Experience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.demosphere.com/press/jva-sportwrench-event-management-partner"
   },
   {
    "date": "2026-06-11",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.demosphere.com/blog/direct-links-and-qr-codes-for-seasonal-registration"
+  },
+  {
+   "date": "2026-03-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Keep Everyone in on the Action with Unofficial Score Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.demosphere.com/blog/keep-everyone-in-on-the-action-with-unofficial-score-reporting"
+  },
+  {
+   "date": "2026-03-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Track Player Development with Player Evaluations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.demosphere.com/blog/track-player-development-with-player-evaluations"
   }
  ],
  "profile": {

@@ -1,0 +1,14 @@
+{
+ "ads": {
+  "https://springbrooksoftware.isolvedhire.com/jobs/1901391": {
+   "chars": 2078,
+   "ids": [
+    "springbrook-software::Head of Information Security::25a195a0"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "7d9ed3decaf73aec",
+   "source": "detail",
+   "text": "THE OPPORTUNITY\n\nReporting to the SVP of IT & Operations, the SVP of Information Security (SVP) owns the security posture of Springbrook's products, cloud platforms, and corporate environment. As a hands-on, individual contributor, you will set the security strategy and personally drive it to completion, working across engineering, IT, operations, product, and customer-facing teams. Springbrook's customers entrust us with financial transactions, payments, payroll, and citizen data, and they operate in the United States, Australia, and New Zealand. The SVP will make sure that trust is earned everyday across 10+ technology stacks of varied age and architecture. This significant role will architect a layered, defense-in-depth security model across network, endpoint, identity, application, data, and cloud layers, and you will stand up new security capabilities quickly. Springbrook needs someone who can brief a board on cyber risk in the morning and work through a cloud IAM policy or a PCI scoping question with an engineer in the afternoon.\n\nTHE COMPANY\n\nSpringbrook Software is the premier provider of cloud-based ERP and payments solutions tailored for local government entities and special districts. For over three decades, we have been pioneers in setting operational standards for small to medium-sized municipalities and utility districts, focusing on efficiency, economy, and security. Our solutions are trusted by over 3,000 cities, towns, and districts across the nation, enhancing financial management, payroll, and utility billing processes.\n\nWith its cutting-edge, cloud-native Cirrus ERP platform and integrated advanced tools like AI-powered automation and robust reporting, Springbrook is transforming how governments manage their operations.\n\nHeadquartered in American Fork, UT with a remote-first culture, Springbrook is committed to driving efficiency, transparency, and innovation in public sector finance. With backing from top-tier PE firms including Five Arrows and Accel KKR, the business is well positioned for continued innovation and scale."
+  }
+ }
+}

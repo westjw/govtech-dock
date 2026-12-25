@@ -1,70 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "date_source": "time",
    "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/content-optimization/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/content-plans/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/content-quality/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/content-strategy/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/linking-strategies/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/marketing-analytics/"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
+   "headline": "Shift left for success: How to embed accessibility into your workflow",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.siteimprove.com/blog/product/"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Search Engine Marketing 7",
@@ -73,7 +19,7 @@
    "url": "https://www.siteimprove.com/blog/search-engine-marketing/"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Search Engine Optimization 99",
@@ -84,29 +30,83 @@
   {
    "date": "2026-12-22",
    "date_source": "time",
-   "first_seen": "2026-10-21",
+   "first_seen": "2026-12-22",
    "headline": "How to build an SEO dashboard: What to include, with examples",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/technical-seo/"
+   "url": "https://www.siteimprove.com/blog/seo-performance-dashboard/"
   },
   {
    "date": "2026-12-22",
    "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
+   "first_seen": "2026-12-24",
+   "headline": "The European Accessibility Act for e-commerce: Scope, requirements and how to build for them",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/web-accessibility/"
+   "url": "https://www.siteimprove.com/blog/european-accessibility-act-e-commerce/"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "date_source": "time",
-   "first_seen": "2026-11-13",
-   "headline": "How to build an SEO dashboard: What to include, with examples",
+   "first_seen": "2026-12-22",
+   "headline": "SEO and CRM integration: How to connect organic search to pipeline",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.siteimprove.com/blog/keyword-research/"
+   "url": "https://www.siteimprove.com/blog/integrating-seo-dashboards-with-crm/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI SEO tools: What they do well, where they fail, and what to check",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/ai-powered-seo-tool/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Government website ADA compliance: What Title II requires and how to meet it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/government-website-compliance/"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-21",
+   "headline": "SEO competitor analysis reports: What to include and how to present them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/competitor-analysis-seo-reports/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Mobile app accessibility: How to find and fix issues early",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/accessible-mobile-apps/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "Agentic SEO: What AI agents should run, and what stays human",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/blog/agentic-seo/"
+  },
+  {
+   "date": "2026-12-16",
+   "date_source": "index-text",
+   "first_seen": "2026-12-19",
+   "headline": "Siteimprove Named a Leader in IDC MarketScape for AI Discoverability Applications for Midsize Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.siteimprove.com/press/siteimprove-idc-marketscape-ai-discoverability-leader/"
   }
  ],
  "profile": {

@@ -76,15 +76,6 @@
    "date": "2026-09-21",
    "date_source": "og:published",
    "first_seen": "2026-09-28",
-   "headline": "Proofpoint Breaks Down the Divide Between Data Security and AI Security with the Industry\u2019s First Unified Agentic System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-breaks-down-divide-between-data-security-and-ai-security"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "og:published",
-   "first_seen": "2026-09-28",
    "headline": "Proofpoint Stops the Attacks Traditional Defenses Miss in the AI Era",
    "kind": "press",
    "kind_rule": null,
@@ -94,10 +85,19 @@
    "date": "2026-09-21",
    "date_source": "og:published",
    "first_seen": "2026-09-28",
+   "headline": "Proofpoint Recognises 2026 Global Partner Award Winners at Flagship Event",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.proofpoint.com/au/newsroom/press-releases/proofpoint-recognises-2026-global-partner-award-winners-flagship-event"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "og:published",
+   "first_seen": "2026-09-28",
    "headline": "Proofpoint Breaks Down the Divide Between Data Security and AI Security with the Industry\u2019s First Unified Agentic System",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.proofpoint.com/uk/newsroom/press-releases/proofpoint-breaks-down-divide-between-data-security-and-ai-security"
+   "url": "https://www.proofpoint.com/au/newsroom/press-releases/proofpoint-breaks-down-divide-between-data-security-and-ai-security"
   },
   {
    "date": "2026-09-21",
@@ -106,7 +106,7 @@
    "headline": "Proofpoint Stops the Attacks Traditional Defences Miss in the AI Era",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.proofpoint.com/uk/newsroom/press-releases/proofpoint-stops-attacks-traditional-defences-miss-ai-era"
+   "url": "https://www.proofpoint.com/au/newsroom/press-releases/proofpoint-stops-attacks-traditional-defences-miss-ai-era"
   }
  ],
  "profile": {

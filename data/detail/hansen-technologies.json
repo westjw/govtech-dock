@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "The Future of Water: Moving from Reactive Operations to Predictive, AI-Powered Utilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hansencx.com/insights/ai-powered-water-utilities/"
+  },
+  {
    "date": "2026-09-03",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -89,15 +98,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hansencx.com/insights/utility-disaster-recovery-cloud-cis-resilience/"
-  },
-  {
-   "date": "2021-02-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "SUBSCRIBE TO HANSEN NEWS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hansencx.com/news/subscribe-to-news/"
   }
  ],
  "profile": {

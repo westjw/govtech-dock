@@ -37,15 +37,6 @@
    "url": "https://www.handtevy.com/news/handtevy-completes-soc-2-type-2-examination-reinforcing-its-commitment-to-security-and-trust-in-emergency-care/"
   },
   {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Handtevy Completes SOC 2 Type 2 Examination, Reinforcing Its Commitment to Security and Trust in Emergency Care",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.handtevy.com/news/handtevy-soc-2-compliant/"
-  },
-  {
    "date": "2026-10-14",
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/spokane-fire-department-adds-ems-pediatric-tools-for-baby-and-child-emergency-care/"
+  },
+  {
+   "date": "2022-01-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Virginia to Outfit all EMS Agencies in the Commonwealth with Nationally Renowned Handtevy System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.handtevy.com/news/virginia-state-outfit-ems-agengies-with-handtev/"
   }
  ],
  "profile": {

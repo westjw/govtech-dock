@@ -93,20 +93,20 @@
   {
    "date": "2026-10-02",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "We\u2019re exhibiting: EAASI Summit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vexcel-imaging.com/news/were-exhibiting-eaasi-summit-2/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "We\u2019re exhibiting: EAASI Summit",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vexcel-imaging.com/news/were-exhibiting-eaasi-summit/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "We\u2019re exhibiting: Locate26 / 10th Digital Earth Summit",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vexcel-imaging.com/news/were-exhibiting-locate26-digital-earth-summit/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "IDEMIA Secure Transactions wins Best eSIM Solution at MVNO Nation Global Awards 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.idemia.com/news/idemia-secure-transactions-wins-best-esim-solution-mvno-nation-global-awards-2026-2026-12-23"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.idemia.com/insights/facial-recognition-accuracy-trust-and-responsible-deployment"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Futurism isn\u2019t about predicting the future\u2014and never was",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.idemia.com/insights/futurism-isnt-about-predicting-futureand-never-was"
   }
  ],
  "profile": {

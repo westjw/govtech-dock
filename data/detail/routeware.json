@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-24",
    "headline": "Hauling Software and the Money That Slips Between the Curb and the Bank",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Our Approach to AI in 2027: Practical Tools Built With Our Customers",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Routeware 2026 in Review, How 100 Customer Visits Shaped Our Year",
    "kind": "press",

@@ -1,0 +1,124 @@
+{
+ "ads": {
+  "https://cardyai.com/careers#cardinality-ai::Associate Project Manager::32c87c06": {
+   "chars": 364,
+   "ids": [
+    "cardinality-ai::Associate Project Manager::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "b169a7a0f3dd6b71",
+   "source": "detail",
+   "text": "- Looking for a Candidate with hands-on experience in Project Management, includes Plan, Develop and Execute activities related for end-to-end project management, including project plans and estimates, scoping and requirements through implementation and deployment. Experience in Salesforce will be an added advantage.\n\nLocation : Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Business Analyst::32c87c06": {
+   "chars": 264,
+   "ids": [
+    "cardinality-ai::Business Analyst::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "84b082d96b07c92c",
+   "source": "detail",
+   "text": "- Become the SME (Subject matter Expert) in the platform domain\n- Analyze business process and data, and suggest improvements\n- Support Architect team in designing and developing solution that meet customer requirement\n\nLocation : Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Director - Implementation::32c87c06": {
+   "chars": 1804,
+   "ids": [
+    "cardinality-ai::Director - Implementation::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "33df9ae0a67e8089",
+   "source": "detail",
+   "text": "Job Overview\n\nWe are seeking a highly skilled and experienced Implementation Director to lead the deployment and integration of the Cardinality.ai suite of products within the US Health and Human Services (HHS) sector. The ideal candidate will have a strong background in technology implementation, particularly in cloud-based solutions and open-source technologies, with a deep understanding of the HHS functional domain.\n\n- Oversee the end-to-end implementation of Cardinality products in client environments, ensuring timely and successful delivery.\n- Lead a team of project managers, engineers, and analysts in adopting Agile methodologies to optimize project execution and delivery.\n- Collaborate with stakeholders to define project scope, objectives, and timelines, aligning with the strategic goals of HHS organizations.\n- Manage the use of project management tools such as Jira, Confluence to ensure transparent, effective communication and collaboration among team members.\n- Direct the technical team in the utilization of the tech stack including Angular, Node.js, and cloud technologies (AWS, Azure) to build scalable, secure, and efficient solutions.\n- Drive the adoption of best practices in software development and deployment, fostering a culture of continuous improvement and innovation.\n- Serve as a key liaison between the technical team, clients, and internal management, ensuring that project goals are met and that the Cardinality.ai products are effectively integrated into client systems.\n- Monitor project progress, manage risks, and make adjustments as necessary to ensure successful project completion.\n- Facilitate training and support for clients and internal teams to maximize the value and utility of the cardinality products.\n\nLocation : Chennai, India. No of openings : 1"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Director - Platform::32c87c06": {
+   "chars": 1768,
+   "ids": [
+    "cardinality-ai::Director - Platform::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "3af6776f17a73f70",
+   "source": "detail",
+   "text": "Job Overview\n\nWe are seeking a visionary Platform Director to lead the development and execution of the roadmap for our EMPOWER platform, the Cardinality low-code platform leveraged for purpose-built Health and Human Services (HHS) products and solutions. The ideal candidate will have extensive experience in engineering and platform building, with a strong emphasis on security, cloud technologies, AI/ML integration, and Agile methodology.\n\n- Define and execute the strategic roadmap for the EMPOWER platform, aligning with the company’s vision and the specific needs of the HHS sector.\n- Lead a team of platform engineers in building, scaling, and maintaining the EMPOWER infrastructure using a tech stack that includes Angular, Node.js, PL/SQL, Python, and WSO2, ensuring robustness, security, and scalability.\n- Drive the integration of advanced technologies like AI/ML to enhance the platforms capabilities and user experience.\n- Oversee the adoption and optimization of cloud technologies, including AWS and Azure, to ensure high availability and performance of the platform.\n- Implement best practices in security, prioritizing compliance with standards such as FedRAMP, SOC2, and ISO 27001, to protect sensitive data and maintain industry compliance.\n- Employ Agile methodology to manage platform development, facilitating rapid iteration and continuous improvement.\n- Collaborate with cross-functional teams to gather requirements, define specifications, and prioritize features and enhancements.\n- Foster innovation and stay ahead of industry trends to ensure the platform remains competitive and relevant.\n- Manage the platform budget, resources, and timelines to deliver on strategic objectives efficiently.\n\nLocation : Chennai, India. No of openings : 1"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Functional Lead – Vocational Rehabilitation::3a64a83a": {
+   "chars": 8059,
+   "ids": [
+    "cardinality-ai::Functional Lead – Vocational Rehabilitation::3a64a83a"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "4b8f00a8a4172c2e",
+   "source": "detail",
+   "text": "Senior Individual Contributor | Functional Consulting | Business Analysis | SaaS Implementation\n\nJob Title: Functional Lead\n\nLocation: Remote (USA)\n\nEmployment Type: Full-time\n\n## Position Overview\n\nCardinality.ai is seeking an experienced Functional Lead to support the implementation and modernization of a state vocational rehabilitation case management solution. The ideal candidate combines vocational rehabilitation domain expertise, strong business analysis capabilities, and hands-on experience implementing configurable SaaS products. This individual will work closely with agency business stakeholders and Cardinality delivery, product, and engineering teams to translate business needs into functional requirements, workflows, configurations, and practical solution designs.\n\nThe role requires someone who can understand complex business processes, facilitate stakeholder discussions, recommend practical solutions, and guide requirements through configuration, testing, and implementation. The successful candidate will serve as a functional subject matter expert and trusted advisor throughout the project lifecycle.\n\n## Key Responsibilities\n\n## 1. Vocational Rehabilitation Domain Expertise\n\n- Apply working knowledge of vocational rehabilitation programs, processes, and service delivery models.\n- Understand the participant lifecycle, including referral, application and intake; eligibility; Individualized Plan for Employment (IPE); assessment, counseling and guidance; service planning and delivery; provider coordination; authorizations and payments; case closure; and post-employment follow-up.\n- Support functional requirements for General VR, Pre-Employment Transition Services (Pre-ETS), Supported Employment, and other relevant program areas.\n- Understand applicable federal and state program requirements, including WIOA and Rehabilitation Services Administration (RSA) reporting considerations.\n- Translate program policies and operational practices into clear functional requirements and system behavior.\n\n## 2. Functional Consulting & Business Analysis\n\n- Lead discovery sessions, stakeholder interviews, workshops, and business process discussions.\n- Assess current-state processes, identify gaps, and recommend future-state workflows.\n- Document business requirements, functional specifications, user stories, acceptance criteria, and process flows.\n- Conduct fit-gap analysis between agency requirements and existing SaaS product capabilities.\n- Distinguish standard product functionality from configuration and potential enhancement requirements.\n- Facilitate requirement prioritization and support backlog refinement.\n- Maintain requirements traceability across design, configuration, testing, and implementation.\n- Identify process dependencies, business risks, and opportunities for operational improvement.\n\n## 3. SaaS Product Functional Implementation\n\n- Work hands-on with configurable SaaS applications to translate business requirements into functional solution designs.\n- Support configuration of forms and data capture; business workflows; rules and validations; roles and access; notifications and task assignments; dashboards and reports; and integration/data exchange requirements.\n- Participate in solution demonstrations, prototypes, and configuration reviews.\n- Recommend configuration-first approaches wherever feasible, minimizing unnecessary customization.\n- Collaborate with technical teams to evaluate functional gaps and define appropriate solution approaches.\n- Ensure solution designs are practical, maintainable, and aligned with agency operations.\n\n## 4. Testing & Quality Assurance\n\n- Develop functional test scenarios and support test case preparation.\n- Participate in System Integration Testing (SIT), User Acceptance Testing (UAT), and regression testing.\n- Validate end-to-end business processes across the participant lifecycle.\n- Support defect triage, root-cause discussions, and functional clarification.\n- Work with development and QA teams to ensure requirements are correctly implemented.\n- Coordinate with agency stakeholders to validate business outcomes and obtain functional acceptance.\n\n## 5. Customer & Cross-Functional Collaboration\n\n- Serve as a functional liaison between agency stakeholders and Cardinality delivery, product, engineering, and QA teams.\n- Communicate complex business and system concepts in clear, understandable language.\n- Facilitate working sessions and solution walkthroughs with agency users and leadership.\n- Support change management, user documentation, training materials, and implementation readiness.\n- Proactively identify and communicate functional risks, dependencies, and decisions requiring stakeholder input.\n- Contribute to Agile ceremonies, sprint planning, demonstrations, and delivery reviews.\n\n## Required Qualifications\n\n- 5+ years of experience in functional consulting, business analysis, or enterprise software implementation.\n- Direct experience in vocational rehabilitation, disability services, workforce development, or human services programs.\n- Familiarity with RSA reporting, WIOA, Pre-ETS, Supported Employment, and related program requirements.\n- Experience in government technology modernization on public-sector SaaS platforms or enterprise case management implementations.\n- Strong business process analysis, requirements elicitation, and functional documentation skills.\n- Ability to translate business requirements into workflows, functional designs, and system configurations.\n- Experience conducting stakeholder workshops, fit-gap assessments, and solution demonstrations.\n- Experience supporting SIT, UAT, defect management, and implementation activities.\n- Strong communication, facilitation, analytical, and problem-solving skills.\n- Ability to work independently in a customer-facing consulting role while collaborating across distributed teams.\n- Bachelor’s degree in Business, Information Systems, Public Administration, or a related field, or equivalent professional experience.\n\n## Preferred Qualifications\n\n- Experience with state vocational rehabilitation agencies or VR case management systems such as AWARE or comparable solutions.\n- Experience with low-code/no-code platforms, workflow automation, and configurable enterprise applications.\n- Familiarity with Agile delivery tools such as Jira and Confluence.\n- Experience supporting data migration, integrations, and legacy system modernization.\n- CBAP, PMI-PBA, or equivalent business analysis certification.\n\n## AI Proficiency\n\nCandidates are expected to effectively use AI tools to improve productivity, decision-making, communication, and quality of work while applying appropriate judgment and validation.\n\n- Use AI tools such as ChatGPT, Claude, Gemini, etc for research, analysis, documentation, summarization, planning, and preparing presentations or reports.\n- Critically review and validate AI-generated outputs rather than relying on them without verification.\n- Identify opportunities to automate repetitive tasks and improve day-to-day workflows using AI.\n- Follow organizational policies for data privacy, confidentiality, security, and responsible AI usage.\n- Remain accountable for the accuracy, relevance, and quality of all AI-assisted deliverables.\n- Bonus points for familiarity and proficiency with skills, hooks, MCP, etc and other context engineering concepts.\n\n## Key Competencies\n\n- Domain understanding: Understands vocational rehabilitation business processes and terminology.\n- Functional consulting: Facilitates discovery and recommends practical business solutions.\n- SaaS product knowledge: Understands configuration-driven product implementation.\n- Business analysis: Converts business needs into actionable requirements and acceptance criteria.\n- Customer engagement: Confidently works with agency stakeholders and facilitates decisions.\n- Delivery orientation: Supports requirements through configuration, testing, and implementation.\n- Problem solving: Identifies gaps and dependencies without defaulting to customization."
+  },
+  "https://cardyai.com/careers#cardinality-ai::Node Developer::32c87c06": {
+   "chars": 214,
+   "ids": [
+    "cardinality-ai::Node Developer::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "1133801d645da266",
+   "source": "detail",
+   "text": "- Must have hands on experience in Node JS, Express / Nest / Loopback, ORM tools, PL/SQL, Postgres / SQL Server / Oracle / MySQL, GIT, AWS / Azure is preferable, Docker\n\nLocation : Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Senior Engineers - Dot Net::32c87c06": {
+   "chars": 802,
+   "ids": [
+    "cardinality-ai::Senior Engineers - Dot Net::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "eb260122ca1cd266",
+   "source": "detail",
+   "text": "- Utilizing Microsofts .NET infrastructure to create software solutions that meet clients requirements.\n- Collaborating with coworkers to facilitate the creation of large, complex developments, as required.\n- Reformulating existing code to ensure adherence to stipulated guidelines.\n- Checking your code to detect and remedy errors and omissions.\n- Testing your outputs to ensure that they are in excellent working order.\n- Ensuring that outputs are visually appealing, user-friendly, and engaging.\n- Deploying developments and monitoring uptake by the target audience.\n- Using clients feedback to inform the creation of subsequent versions of each development.\n- Remaining abreast of coding and technological changes that will impact your work.\n\nLocation : Dindugal & Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Senior Engineers - Java/SpringBoot::32c87c06": {
+   "chars": 619,
+   "ids": [
+    "cardinality-ai::Senior Engineers - Java/SpringBoot::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "fd6caa05768818d7",
+   "source": "detail",
+   "text": "- Able to handle multiple tasks in a fast paced environment\n- Excellent verbal, written, and interpersonal communication skills\n- Translate application storyboards and use cases into functional applications\n- Design, build, and maintain efficient, reusable, and reliable Java code and use of Springboot Technology\n- Ensure the best possible performance, quality, and responsiveness of the applications\n- Identify bottlenecks and bugs, and devise solutions to these problems\n- Help maintain code quality, organization, and automatization\n- Good Exposure to Agile Methodology\n\nLocation : Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Sr. iOS Developer::32c87c06": {
+   "chars": 437,
+   "ids": [
+    "cardinality-ai::Sr. iOS Developer::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "5e8c33404067058a",
+   "source": "detail",
+   "text": "- Design and build applications for the iOS platform\n- Optimize existing code and implement new functionalities for the iOS application\n- Comfortable in all stages of software development, from problem exploration and design, all the way to execution and delivery\n- Write maintainable high-performance code in Objective C or Swift\n- Need to train and mentor junior ios developers.\n\nLocation : Dindugal & Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Tech Architect::32c87c06": {
+   "chars": 747,
+   "ids": [
+    "cardinality-ai::Tech Architect::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "728f58d9f185d199",
+   "source": "detail",
+   "text": "- Responsible for Architecting and Designing a secure cloud platform based on industry standards, best practices, and guidelines.\n- Provide High-level architecture, Design, and oversee Implementation of the cloud products based on best Practices\n- Researches new technologies and products for their applicability to business needs.\n- Coming up with technical standards for code and specifications for the design.\n- Analyzing integration aspects of various 3rd party products and coming up with integration design and strategy.\n- Review the current architectural landscape and make appropriate recommendations.\n- Must be able to compare various solutions and determine the one which best fits the need.\n\nLocation : Chennai, India No of openings : 2"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Technical Product Head::32c87c06": {
+   "chars": 461,
+   "ids": [
+    "cardinality-ai::Technical Product Head::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "8c57e6d0ae65e6ad",
+   "source": "detail",
+   "text": "- Devise and manage product roadmap and customer implementations by coordinating between the platform teams, the implementations and support teams.\n- Platform & Release Management - Health & Human Services platform development and the respective roadmap and releases.\n- Conduct thorough initial tech evaluations and manage vendor partnerships.\n- Analyze, evaluate and respond to Technical Proposals (Pre-Sales).\n\nLocation : Potomac, Maryland. No of openings : 1"
+  },
+  "https://cardyai.com/careers#cardinality-ai::Technical Writer::32c87c06": {
+   "chars": 611,
+   "ids": [
+    "cardinality-ai::Technical Writer::32c87c06"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "b1bec8ac8b1d0689",
+   "source": "detail",
+   "text": "- Develop comprehensive documentation that meets organizational standards\n- Obtain a deep understanding of products and services to translate complex product information into simple, polished, and engaging content\n- Write user-friendly content that meets the needs of the target audience, turning insights language that sets our users up for success\n- Develop and maintain detailed databases of appropriate reference materials, including research, usability tests, and design specifications Evaluate current content and develop innovative approaches for improvement\n\nLocation : Chennai, India No of openings : 2"
+  }
+ }
+}

@@ -85,15 +85,6 @@
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
-   "headline": "Own it \u2013 Amilia Award Winner: Danielle June, Rancho Simi",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/amilia-awards-2026-own-it-winner-danielle-june-2"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
    "headline": "Level Up \u2013 Amilia Award Winner: Leo Creighton from Groundworks Art Lab",
    "kind": "press",
    "kind_rule": null,
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.amilia.com/blog/amilia-awards-2026-care-sephardic-center"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "index-text",
+   "first_seen": "2026-11-16",
+   "headline": "Employee spotlight: Diana\u2019s path from Digital Marketing Specialist to Senior Growth Marketing Manager",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/employee-spotlight-diana-lucia-viola-marketing"
   }
  ],
  "profile": {

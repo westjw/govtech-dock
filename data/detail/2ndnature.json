@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Illicit Discharge Incident Response Tracking Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/illicit-discharge-incident-response-tracking-checklist/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/ms4-meaning-and-the-role-of-stormwater-systems-in-water-quality/"
-  },
-  {
-   "date": "2026-12-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "MS4 Reporting Requirements for Annual Reports and Compliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-reporting-requirements-for-annual-reports-and-compliance/"
   }
  ],
  "profile": {

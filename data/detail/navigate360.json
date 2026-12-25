@@ -66,15 +66,6 @@
   {
    "date": "2026-10-05",
    "date_source": "og:published",
-   "first_seen": "2026-10-05",
-   "headline": "Spotting At-Risk Students Before a Crisis: Connecting the Signals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://navigate360.com/blog/how-to-prevent-school-violence-with-technology/"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "og:published",
    "first_seen": "2026-10-09",
    "headline": "Spotting At-Risk Students Before a Crisis: Connecting the Signals",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://navigate360.com/blog/blog-signs-of-self-harm-in-teenagers/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "og:published",
+   "first_seen": "2026-09-05",
+   "headline": "Hallway Bullying Prevention: What the Data Shows & What You Can Do",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://navigate360.com/blog/blog-hallway-bullying-prevention/"
   }
  ],
  "profile": {

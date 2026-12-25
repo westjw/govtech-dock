@@ -1215,6 +1215,38 @@ def jd_backfilled(row: dict, url: str, rid: str | None = None, shared: bool = Fa
     return {**row, "jd": text, "_from_cache": True, "_jd_read": True}
 
 
+def read_off_the_ads(postings: list, docs: dict) -> int:
+    """A posting whose ad is on file HAS been read: mark it, take the pay its ad
+    states, and say how many rows that changed.
+
+    `docs` is data/jd as it stands (jd_store.load_all, or plan's own). The page
+    prints an ad under the job by `jd_chars` and "we could not read this
+    posting" by `jd_seen`, and the two were set at different times: an ad read
+    after the crawl (read_descriptions, --fill) was marked by the redraw while
+    its reading waited for the next crawl. On 2026-12-24 that was 820 jobs
+    showing the whole ad under a line saying it never reached us, 325 of them
+    with their stated pay missing. The crawl and a redraw both end here.
+
+    A row already read is left alone (the crawl's own reading of tonight's text
+    wins), and a board's published pay is never overwritten.
+    """
+    text = {(cid, pid): e["text"] for cid, ads in docs.items() for e in ads.values()
+            if jd_store.has_text(e) for pid in e.get("ids") or ()}
+    n = 0
+    for p in postings:
+        if not isinstance(p, dict) or p.get("jd_seen") or not p.get(jd_store.MARK):
+            continue
+        ad = text.get((p.get("company_id"), p.get("id")))
+        if not ad:
+            continue
+        # (one line, as every other reader hands it to parse; derived() is what
+        # turns a reading into the board's fields)
+        p.update(derived({"comp": p.get("comp"), "jd": " ".join(ad.split()), "_from_cache": True,
+                          "_jd_read": True, "is_us": p.get("is_us")}))
+        n += 1
+    return n
+
+
 def phase(families: dict) -> str:
     """What the family mix says about where a company is."""
     total = sum(families.values())
@@ -4618,6 +4650,7 @@ def main() -> int:
     # file for a board that was not written.
     jd_plan = jd_store.plan(DATA / "jd", postings, jd_rows, today,
                             own_board_addresses(companies, orgs))
+    read_off_the_ads(postings, jd_plan["docs"])
 
     # The totals, the logo manifest, the city coordinates and the conference
     # rows are all derived from what is already here: board_payload() and the

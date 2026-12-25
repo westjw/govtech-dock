@@ -41778,6 +41778,18 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
         if "jd" in entry or "modernise government" in json.dumps(entry):
             errors += fail("read_descriptions stored the job ad itself in data/jd_cache.json; "
                            "an ad lives under data/jd/ only")
+        # ...nor may the lines round the pay carry somebody's address into this public file
+        rd.CACHE.unlink()
+        shutil.rmtree(tmp / "jd", ignore_errors=True)
+        near = "jane.doe" + "@" + "agency-hr.org"
+        rd.READERS["bamboohr"] = lambda r: ad.replace("$120,000 - $140,000", f"$120,000 - $140,000, ask {near}")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rd.main()
+        beside = json.loads((tmp / "jd_cache.json").read_text()).get(url) or {}
+        if near in json.dumps(beside) or "$120,000 - $140,000" not in (beside.get("pay_text") or "") \
+                or not salary.stored_excerpt_ok(beside["pay_text"]):
+            errors += fail(f"the pay passage kept in data/jd_cache.json carries an address, or lost the pay: "
+                           f"{str(beside.get('pay_text')).replace(near, '<the address>')!r}")
         if "$120,000 - $140,000" not in (entry.get("pay_text") or "") or not entry.get("read_on"):
             errors += fail(f"read_descriptions lost the pay figure or the fact it "
                            f"read the posting: {entry}")
@@ -41905,6 +41917,33 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
             left = {"jd", "jd_text", "pay_text", "jd_read"} & set(row)
             if left:
                 errors += fail(f"manual_row published {sorted(left)} on a board row")
+    # 5b. AN AD ON FILE HAS BEEN READ (2026-12-24): 820 jobs showed the whole ad under "we
+    # could not read this posting", 325 of them with their stated pay missing
+    import build_board as bb_
+    ad_text = "About us.\nCompensation: the base salary range is $120,000 - $140,000 per year.\nApply."
+    on_file = {"acme": {"u1": {"text": ad_text, "chars": len(ad_text), "ids": ["a", "b", "d"]},
+                        "u2": {"text": "No figure is given.", "chars": 19, "ids": ["c"]}}}
+    kept_pay = {"min": 90000, "max": 95000, "currency": "USD", "period": "year", "source": "ats"}
+    rows = [{"id": "a", "company_id": "acme", "jd_chars": 9, "jd_seen": False, "comp": None, "posted": "2026-12-01"},
+            {"id": "b", "company_id": "acme", "jd_chars": 9, "jd_seen": False, "comp": dict(kept_pay)},
+            {"id": "c", "company_id": "acme", "jd_chars": 9, "jd_seen": False, "comp": None},
+            {"id": "d", "company_id": "acme", "jd_chars": 9, "jd_seen": True, "comp": None},
+            {"id": "a", "company_id": "other", "jd_seen": False, "comp": None}]
+    changed = bb_.read_off_the_ads(rows, on_file)
+    got = [(r["jd_seen"], (r["comp"] or {}).get("min"), r.get("comp_floor")) for r in rows]
+    if changed != 3 or got != [(True, 120000, 120000), (True, 90000, 90000), (True, None, None),
+                               (True, None, None), (False, None, None)] \
+            or rows[0].get("posted") != "2026-12-01" or "jd" in rows[0] or bb_.read_off_the_ads(rows, on_file):
+        errors += fail(f"read_off_the_ads: {changed} row(s) changed, now {got}")
+    for src, before, after in ((inspect.getsource(bb_.main), "jd_store.plan(", "board_payload("),
+                               ((ROOT / "scripts" / "quick_rebuild.py").read_text(), "jd_store.mark(", "bb.board_payload(")):
+        at_ = src.find("read_off_the_ads(")
+        if not 0 <= src.find(before) < at_ < src.find(after, at_):
+            errors += fail(f"read_off_the_ads does not run between {before} and {after}: a shown ad says it was never read")
+    shown = [p["id"] for p in json.loads((DATA / "board.json").read_text()).get("postings") or []
+             if p.get("jd_chars") and not p.get("jd_seen")]
+    if shown:
+        errors += fail(f"{len(shown)} job(s) show their ad and say it was never read: {shown[:3]}")
     # 6. THE COMMITTED FILES THEMSELVES: the store beside the board, then the
     # three files that must still hold no ad
     board = json.loads((DATA / "board.json").read_text())

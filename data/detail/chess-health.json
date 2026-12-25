@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Digital Tools Help Put Rural Health Transformation Funding to Work",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "CHESS Health\u2019s Rewards Engine Named a Winner in Inaugural Behavioral Health Business Product of the Year Awards",
    "kind": "press",

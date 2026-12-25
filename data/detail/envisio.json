@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "What the Strategy Squad Quiz Revealed About City Leadership at ICMA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://envisio.com/blog/strategy-squad-quiz-results-icma-2026/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-06-22",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The 5 Best Strategic Planning Software Solutions in 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/clearpoint-strategy-vs-envisio-comparing-strategy-and-performance-management-software-for-the-public-sector/"
-  },
-  {
-   "date": "2026-06-04",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "5 Ways to Get Multiple Local Government Plans Under Control",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://envisio.com/blog/5-ways-to-get-multiple-local-government-plans-under-control/"
   }
  ],
  "profile": {

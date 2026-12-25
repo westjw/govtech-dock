@@ -73,15 +73,6 @@
    "url": "https://www.airgarage.com/blog/abm-parking-alternatives-2026"
   },
   {
-   "date": "2026-05-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Primary vs. secondary drivers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airgarage.com/blog/weather-affect-parking-demand"
-  },
-  {
    "date": "2026-04-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airgarage.com/blog/how-rto-trends-affect-parking"
+  },
+  {
+   "date": "2026-02-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-17",
+   "headline": "The key culprits are a lack of data and no usage visibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airgarage.com/blog/5-levels-of-parking-management"
   }
  ],
  "profile": {

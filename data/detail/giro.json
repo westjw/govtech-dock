@@ -19,15 +19,6 @@
    "url": "https://www.giro.ca/en-ca/news-insights/articles/financial-resilience-is-everyones-job/"
   },
   {
-   "date": "2026-09-28",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "FINANCIAL RESILIENCE IS EVERYONE'S JOB",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.giro.ca/en-us/news-insights/articles/financial-resilience-is-everyones-job/"
-  },
-  {
    "date": "2026-08-11",
    "date_source": "card-date",
    "first_seen": "2026-09-09",
@@ -35,15 +26,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-us/news-insights/articles/psta-workforce-management/"
-  },
-  {
-   "date": "2026-08-10",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Award-winning PSTA\u2019s workforce modernization project",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.giro.ca/en-ca/news-insights/articles/psta-workforce-management/"
   },
   {
    "date": "2026-05-17",
@@ -73,15 +55,6 @@
    "url": "https://www.giro.ca/en-ca/news-insights/news/partnering-with-an-post-to-lead-transformation/"
   },
   {
-   "date": "2025-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Partnering with An Post to Lead Transformation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.giro.ca/en-us/news-insights/news/partnering-with-an-post-to-lead-transformation/"
-  },
-  {
    "date": "2025-09-19",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -91,15 +64,6 @@
    "url": "https://www.giro.ca/en-ca/news-insights/news/mastering-fleet-electrification/"
   },
   {
-   "date": "2025-09-19",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "Mastering Fleet Electrification with Smarter Scheduling and Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.giro.ca/en-us/news-insights/news/mastering-fleet-electrification/"
-  },
-  {
    "date": "2025-08-29",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
@@ -107,6 +71,42 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.giro.ca/en-ca/news-insights/news/metro-magazine-honors-my-work/"
+  },
+  {
+   "date": "2025-08-26",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "GIRO and vhh.mobility: Driving Forward the Energy Transition in Germany with HASTUS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.giro.ca/en-ca/news-insights/news/giro-and-vhhmobility-driving-forward-the-energy-transition-in-germany-with-hastus/"
+  },
+  {
+   "date": "2025-05-26",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Our partnership with Keolis is expanding!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.giro.ca/en-ca/news-insights/news/our-partnership-with-keolis-is-expanding/"
+  },
+  {
+   "date": "2025-05-01",
+   "date_source": "card-date",
+   "first_seen": "2026-09-09",
+   "headline": "Anne Mercier contributes to UITP\u2019s AI report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.giro.ca/en-us/news-insights/news/anne-mercier-contributes-to-uitp-s-ai-report/"
+  },
+  {
+   "date": "2024-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Human expertise transcends technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.giro.ca/en-ca/news-insights/news/human-expertise-transcends-technology/"
   }
  ],
  "profile": {

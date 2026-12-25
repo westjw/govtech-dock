@@ -46,15 +46,6 @@
    "url": "https://www.brightlysoftware.com/blog/when-should-you-replace-an-asset-look-beyond-asset-age"
   },
   {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "When should you replace an asset? Look beyond asset age",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/when-should-you-replace-an-asset-look-beyond-asset-age"
-  },
-  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -62,15 +53,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brightlysoftware.com/blog/why-connected-operations-are-essential-in-senior-living-communities"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Why connected operations are essential in senior living communities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/why-connected-operations-are-essential-in-senior-living-communities"
   },
   {
    "date": "2026-10-22",
@@ -82,15 +64,6 @@
    "url": "https://www.brightlysoftware.com/blog/5-signs-its-time-to-ditch-the-spreadsheets-in-food-beverage-manufacturing"
   },
   {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "5 signs it\u2019s time to ditch the spreadsheets in food & beverage manufacturing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/5-signs-its-time-to-ditch-the-spreadsheets-in-food-beverage-manufacturing"
-  },
-  {
    "date": "2026-10-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
@@ -100,13 +73,40 @@
    "url": "https://www.brightlysoftware.com/blog/three-key-considerations-for-choosing-an-asset-management-software-partner"
   },
   {
-   "date": "2026-10-15",
+   "date": "2026-10-01",
    "date_source": "json-ld",
-   "first_seen": "2026-12-15",
-   "headline": "Three key considerations for choosing an asset management software partner",
+   "first_seen": "2026-10-05",
+   "headline": "Launching a CMMS in two weeks: A practical guide for manufacturers",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/index%2Ephp/blog/three-key-considerations-for-choosing-an-asset-management-software-partner"
+   "url": "https://www.brightlysoftware.com/blog/launching-a-cmms-in-two-weeks-a-practical-guide-for-manufacturers"
+  },
+  {
+   "date": "2026-09-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "AI aspirations vs. operational reality: Overcoming implementation anxieties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/ai-aspirations-vs-operational-reality-overcoming-implementation-anxieties"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "Rethinking healthcare\u2019s approach to infrastructure investment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/rethinking-healthcares-approach-to-infrastructure-investment"
+  },
+  {
+   "date": "2026-09-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "Operational intelligence: Connecting data to better asset decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/operational-intelligence-connecting-data-to-better-asset-decisions"
   }
  ],
  "profile": {

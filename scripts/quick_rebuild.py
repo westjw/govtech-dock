@@ -606,7 +606,11 @@ def redraw() -> dict:
     # is what turns those ads on. READ ONLY: a redraw never writes or prunes
     # data/jd/ - its commits are held to a list of paths (role-review.yml,
     # conference-scrub.yml, publish.py) and the next crawl drops what closed.
-    bb.jd_store.mark(postings, bb.jd_store.load_all(bb.DATA / "jd"))
+    # (and what an ad on file states is read off it here too: a job must not
+    # show its whole ad under "we could not read this posting")
+    ads = bb.jd_store.load_all(bb.DATA / "jd")
+    bb.jd_store.mark(postings, ads)
+    bb.read_off_the_ads(postings, ads)
     bb.mark_read_since(orgs, postings, read_from)
     bb.mark_seller_debut(orgs, postings, prev["generated"],
                          bb.sellers_before(prev["generated"]))

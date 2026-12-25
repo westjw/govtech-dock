@@ -38,30 +38,12 @@
   },
   {
    "date": "2026-12-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-23",
-   "headline": "Cybersecurity news Attackers reply to bug reports in GitHub to trick users into running malware Learn how fake GitHub fixes delivered malware through PowerShell, the two controls that can break the at",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/attackers-reply-to-bug-reports-in-github-to-trick-users-into-running-malware.html"
-  },
-  {
-   "date": "2026-12-23",
    "date_source": "time",
-   "first_seen": "2026-12-23",
-   "headline": "Cybersecurity news Global advisories sound the AI alarm: Five Zero Trust steps to start now See what recent AI warnings from the UK, Canada, Australia, mean for your organization, and how enforced Zer",
+   "first_seen": "2026-12-24",
+   "headline": "Cybersecurity news n0n ransomware: Stop stolen credentials from breaching your organization n0n ransomware: see what's confirmed about its Amazon claim, and how healthcare, finance, and retail teams c",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/global-advisories-sound-the-ai-alarm-five-zero-trust-steps-to-start-now.html"
-  },
-  {
-   "date": "2026-12-23",
-   "date_source": "time",
-   "first_seen": "2026-12-23",
-   "headline": "from the front line of Zero Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog.html"
+   "url": "https://www.threatlocker.com/blog/non-ransomware-stop-stolen-credentials-from-breaching-your-organization.html"
   },
   {
    "date": "2026-12-22",
@@ -71,15 +53,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/cisco-rce-flaw-actively-exploited-by-attackers.html"
-  },
-  {
-   "date": "2026-12-22",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "Cybersecurity news Cisco RCE flaw actively exploited by attackers Cisco disclosed a remote code execution flaw being actively exploited and targeting its VPN web server on Dec. 16. Learn about the fla",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/cisco-rce-flaw-actively-exploited-by-attackers.html"
   },
   {
    "date": "2026-12-22",
@@ -100,13 +73,40 @@
    "url": "https://www.threatlocker.com/blog/inside-the-threatlocker-nemesiis-response-lessons-from-the-first-hours.html"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "date_source": "time",
-   "first_seen": "2026-12-22",
-   "headline": "Research NemesIIS attack chain ends with delivery of newest Millenium RAT ThreatLocker Threat Intelligence analyzed a NemesIIS exploit that results in the delivery of a remote access trojan. William P",
+   "first_seen": "2026-12-19",
+   "headline": "Cybersecurity news Woolworths cyberattack: Why cyber hygiene still matters Learn what Woolworths disclosed about its cyberattack, why grocery deliveries were disrupted, and how basic cyber hygiene and",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.threatlocker.com/resources/blog/nemesiis-attack-chain-ends-with-delivery-of-newest-millenium-rat.html"
+   "url": "https://www.threatlocker.com/blog/woolworths-cyberattack-why-cyber-hygiene-still-matters.html"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "time",
+   "first_seen": "2026-12-21",
+   "headline": "Informative Ransomware-as-a-service: Why criminal groups depend on trust Learn how ransomware-as-a-service groups split payments with affiliates, why reputation matters, and what a ransomware negotiat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/ransomware-as-a-service-why-criminal-groups-depend-on-trust.html"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Incident response in the face of AI-powered attacks Incident response practices have to change in the face of AI. Prevention is key to containing threats and avoiding alert fatigue. ThreatLocker te",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/incident-response-in-the-face-of-ai-powered-attacks.html"
+  },
+  {
+   "date": "2026-12-18",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI Cyber insurance and AI: Why cybersecurity is no longer just an IT concern Cyber insurance requirements are changing because of AI. Learn why proactive security, Zero Trust, and due diligence matter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/cyber-insurance-and-ai-why-cybersecurity-is-no-longer-just-an-it-concern.html"
   }
  ],
  "profile": {

@@ -1,15 +1,6 @@
 {
  "news": [
   {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "How Independent and Private Schools Can Raise Funds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://sparkrock.com/knowledge-base/blog/independent-school-fundraising/"
-  },
-  {
    "date": "2026-08-31",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -55,15 +46,6 @@
    "url": "https://sparkrock.com/knowledge-base/blog/the-hidden-cost-of-paper-based-purchase-requests-and-what-an-audit-trail-actually-buys-you/"
   },
   {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Independent and Private Schools Can Raise Funds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://sparkrock.com/knowledge-base/blog/what-schools-should-look-for-in-permission-slip-and-forms-software/"
-  },
-  {
    "date": "2026-08-05",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://sparkrock.com/knowledge-base/blog/common-activity-fund-management-mistakes-in-k-12-schools-and-how-to-fix-them/"
+  },
+  {
+   "date": "2026-07-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-11",
+   "headline": "A $30,000 Roof and the Case for Real-Time Financial Visibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sparkrock.com/knowledge-base/blog/a-30000-roof-and-the-case-for-real-time-financial-visibility/"
+  },
+  {
+   "date": "2026-07-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-11",
+   "headline": "Build, Buy, or Bolt-On? What to Look for When Evaluating a Nonprofit-Specific ERP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sparkrock.com/knowledge-base/blog/build-buy-or-bolt-on-what-to-look-for-when-evaluating-a-nonprofit-specific-erp/"
   }
  ],
  "profile": {

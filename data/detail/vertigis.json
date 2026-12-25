@@ -55,24 +55,6 @@
    "url": "https://www.vertigis.com/news/enterprise-gis-modernization-houston/"
   },
   {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-25",
-   "headline": "VertiGIS Accelerates Enterprise GIS Modernization for the City of Houston",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/news/vertigis-networks"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-25",
-   "headline": "VertiGIS Accelerates Enterprise GIS Modernization for the City of Houston",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/news/vertigis-studio"
-  },
-  {
    "date": "2026-09-07",
    "date_source": "index-text",
    "first_seen": "2026-09-09",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vertigis.com/news/stadtwerke-baden-baden-future-proof-connectivity-with-vertigis-networks/"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Stadtwerke Baden-Baden \u2013 zukunftssicher vernetzt mit VertiGIS Networks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/de/news/stadtwerke-baden-baden-zukunftssicher-vernetzt-mit-vertigis-networks/"
+  },
+  {
+   "date": "2026-06-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "VertiGIS Neo Enters Its Next Phase, Powering Real-Time, AI-Driven Geospatial Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/news/vertigis-neo-enters-its-next-phase-powering-real-time-ai-driven-geospatial-workflows/"
   }
  ],
  "profile": {

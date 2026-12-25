@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Best AI Fluency Assessment Tools for Employees (2026)",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI Maturity Assessment: 5 Levels and How to Score Your Organization",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "Skill Proficiency Levels: 5-Level Scale, Examples and Template",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI Assessment Tools: 6 Types for Hiring and Workforce (2026)",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "How to Measure AI Training Effectiveness: 5-Step Test Plan",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI Skills Gap Analysis Tools: 5 Platforms Compared for L&D",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "AI Fluency Assessment vs Prompt Engineering Test: Which to Use",
    "kind": "press",

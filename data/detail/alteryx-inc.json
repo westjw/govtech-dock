@@ -28,15 +28,6 @@
    "url": "https://www.alteryx.com/blog/escape-the-rebuild-tax-by-automating-your-multi-step-data-pipeline"
   },
   {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Build analytics your business can act on",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.alteryx.com/blog/data-pipeline-monitoring-how-to-catch-data-quality-issues-before-they-reach-the-business"
-  },
-  {
    "date": "2026-10-14",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
@@ -53,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.alteryx.com/blog/the-best-excel-alternative-for-data-analysis-depends-on-one-thing"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Build analytics your business can act on",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.alteryx.com/blog/capacity-not-consumption-a-different-way-to-price-ai"
   },
   {
    "date": "2026-07-07",

@@ -64,15 +64,6 @@
    "url": "https://www.anaplan.com/news/anaplan-introduces-the-agentic-enterprise/"
   },
   {
-   "date": "2026-06-30",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "Anaplan Introduces the Agentic Enterprise, a Trusted AI-Driven Decision Infrastructure That Drives Efficient Resource Allocation and Increased Decision Quality and Velocity at Scale",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.anaplan.com/news/anaplan-introduces-the-agentic-enterprise.html"
-  },
-  {
    "date": "2026-06-23",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anaplan.com/news/anaplan-announces-latest-ai-driven-innovations-applications-to-advance-enterprise-decision-making/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-28",
+   "headline": "Anaplan Named a Leader in the IDC MarketScape for Worldwide Enterprise Planning, Budgeting, and Forecasting Applications for the Third Time",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anaplan.com/news/anaplan-named-leader-idc-marketscape-worldwide-enterprise-planning-budgeting-forecasting-apps/"
   }
  ],
  "profile": {

@@ -7,25 +7,7 @@
    "headline": "Addressing AI-Enabled Cybersecurity Threats",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/news/preparing-for-the-post-quantum-era/"
-  },
-  {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-12-15",
-   "headline": "Addressing AI-Enabled Cybersecurity Threats",
-   "kind": "press",
-   "kind_rule": null,
    "url": "https://www.portagecybertech.com/en/news/addressing-ai-enabled-cybersecurity-threats/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "If You\u2019re Not Ahead, You\u2019re Behind: 5 Signs Your Government Website Identity Model Is Already Outdated",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.portagecybertech.com/en/blog/building-canadas-skilled-trades-workforce-starts-with-strong-digital-foundations/"
   },
   {
    "date": "2026-10-23",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.portagecybertech.com/en/blog/100-critical-questions-for-choosing-the-right-public-sector-ciam/"
+  },
+  {
+   "date": "2025-01-27",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "The Importance of Meeting WCAG Guidelines When Delivering Services Online in the Public Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/blog/importance-of-meeting-wcag-guidelines/"
+  },
+  {
+   "date": "2024-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "Verifiable Credentials: A Look into the Future",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.portagecybertech.com/en/blog/verifiable-credentials-a-look-into-the-future/"
   }
  ],
  "profile": {

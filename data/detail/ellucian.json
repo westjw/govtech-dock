@@ -10,15 +10,6 @@
    "url": "https://www.ellucian.com/blog/what-student-information-system-higher-ed"
   },
   {
-   "date": "2026-12-15",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Heroes of Higher Ed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/heroes-higher-ed-tom-kruse-loras-college"
-  },
-  {
    "date": "2026-12-14",
    "date_source": "index-text",
    "first_seen": "2026-12-15",
@@ -100,13 +91,22 @@
    "url": "https://www.ellucian.com/blog/how-digital-portfolio-helped-me-see-my-growth"
   },
   {
-   "date": "2026-10-16",
+   "date": "2026-10-05",
    "date_source": "index-text",
-   "first_seen": "2026-10-17",
-   "headline": "Heroes of Higher Ed",
+   "first_seen": "2026-10-26",
+   "headline": "Artificial Intelligence, Data Security and Privacy",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/fighting-every-student-dr-darla-keel"
+   "url": "https://www.ellucian.com/blog/cybersecurity-awareness-month-key-insights-universities"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "index-text",
+   "first_seen": "2026-10-05",
+   "headline": "Shifting Mindsets: Turning Internal Roadblocks Into Academic Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/overcoming-barriers-academic-success"
   }
  ],
  "profile": {

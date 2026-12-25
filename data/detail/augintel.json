@@ -21,15 +21,6 @@
   {
    "date": "2026-10-28",
    "date_source": "near-h1",
-   "first_seen": "2026-10-29",
-   "headline": "What Child Welfare IT Leaders Should Ask When Evaluating AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/what-child-welfare-agencies-should-ask-when-evaluating-ai"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "What Child Welfare IT Leaders Should Ask When Evaluating AI",
    "kind": "press",
@@ -57,15 +48,6 @@
   {
    "date": "2026-09-24",
    "date_source": "near-h1",
-   "first_seen": "2026-10-05",
-   "headline": "What Child Welfare Case Notes Can Show Us at Scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/what-child-welfare-case-notes-can-show-us-at-scale"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "near-h1",
    "first_seen": "2026-11-17",
    "headline": "What Child Welfare Case Notes Can Show Us at Scale",
    "kind": "press",
@@ -84,15 +66,6 @@
   {
    "date": "2026-08-19",
    "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "How Illinois DCFS Uses AI to Uncover Bias in Child Welfare Case Notes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/how-illinois-dcfs-used-ai-to-uncover-bias-in-child-welfare-case-notes"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "near-h1",
    "first_seen": "2026-11-16",
    "headline": "How Illinois DCFS Uses AI to Uncover Bias in Child Welfare Case Notes",
    "kind": "press",
@@ -107,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/blog/flipping-the-script-on-ccwis-a-different-approach-to-ccwis-and-tech-modernization"
+  },
+  {
+   "date": "2024-08-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "Risk Stratification and Rate Negotiation Augmented by Clinical NLP by Dr. Kristine McCoy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/posts/risk-stratification-and-rate-negotiation-augmented-by-clinical-nlp-by-dr-kristine-mccoy"
+  },
+  {
+   "date": "2024-08-20",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "Rising social risk in patients with serious mental illness (and other complex conditions) by Dr. Kristine McCoy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/posts/rising-social-risk-in-patients-with-serious-mental-illness-and-other-complex-conditions-dr-kristine-mccoy"
+  },
+  {
+   "date": "2024-07-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "Recognizing SDOH through Natural Language Processing by Dr. Kristine McCoy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/posts/recognizing-sdoh-hrsn-through-natural-language-processing-by-dr-kristine-mccoy"
   }
  ],
  "profile": {

@@ -37,15 +37,6 @@
    "url": "https://www.readerzone.com/blog/how-to-track-independent-reading"
   },
   {
-   "date": "2026-07-14",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "How to Track Independent Reading Without Paper Reading Logs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.readerzone.com/blog/its-time"
-  },
-  {
    "date": "2026-07-06",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.readerzone.com/blog/reader-zone-clinics-2022"
+  },
+  {
+   "date": "2022-03-11",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "4 Reasons why public libraries thrived through the pandemic",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.readerzone.com/blog/4-reasons-why-public-libraries-thrived-through-the-pandemic"
   }
  ],
  "profile": {

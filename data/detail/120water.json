@@ -55,15 +55,6 @@
    "url": "https://www.120water.com/blog/lcrr-annual-notification-requirements-who-gets-a-letter-what-it-must-say-and-when-its-due"
   },
   {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-15",
-   "headline": "LCRR Annual Notification Requirements: Who Gets a Letter, What It Must Say, and When It's Due",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.120water.com/blog/lcri-annual-notification-requirements-who-gets-a-letter-what-it-must-say-and-when-its-due"
-  },
-  {
    "date": "2026-09-29",
    "date_source": "index-text",
    "first_seen": "2026-10-05",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.120water.com/blog/starting-your-lcri-journey"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Life After Inventory, When LCRR Compliance Really Starts.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.120water.com/blog/life-after-inventory"
   }
  ],
  "profile": {

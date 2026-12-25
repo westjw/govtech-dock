@@ -1794,5 +1794,21 @@
       "scripts/page_ad.py",
       "scripts/read_descriptions.py"
     ]
+  },
+  {
+    "id": "co-jd-roles-whose-own-ad-says-not-open",
+    "area": "companies",
+    "topic": "descriptions",
+    "kind": "one",
+    "status": "open",
+    "subject": "7 roles on the board whose own ad says they are not hiring now or names a closing date that has passed, and 1 on another company's behalf",
+    "says": "Found by reading 474 job descriptions by eye on 2026-12-24. First Arriving's Sales Account Executive and Sales Development Representative say the company is not actively hiring and is collecting names. Ridango's two Head of IT & Infrastructure postings took applications until 27 November, Exygy's Design Engineer until 20 November, Gainwell's Expert System Operations Manager until 29 November, and three+one's Midwest BDO names 1 February 2026. All seven are still on the companies' own boards, so the crawl is right to list them. RecDesk's Account Executive (New Business) - Fixed Term Contract comes off its parent's shared board and is a childcare software job in Melbourne, not RecDesk's.",
+    "next": "The owner says whether a role whose own ad says it is not open leaves the board, keeps its place with a line saying so, or stays as it is. An agent then writes that rule (the ad's own plain sentence or date only) and takes RecDesk's one role off its shared board.",
+    "filed_by": "agent:engines-review-2026-12-24",
+    "filed_on": "2026-12-24",
+    "evidence": [
+      "data/jd/",
+      "scripts/page_ad.py"
+    ]
   }
 ]

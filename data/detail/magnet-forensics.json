@@ -91,15 +91,6 @@
    "url": "https://www.magnetforensics.com/resources/s3e1-are-you-df-ir-or-both-navigating-the-overlap-between-forensics-and-incident-response/"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "S4:E1 // Breaking down the browsers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.magnetforensics.com/resources/s4e1-breaking-down-the-browsers-2/"
-  },
-  {
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.magnetforensics.com/resources/public-sector-digital-investigations-2027-report/"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-05",
+   "headline": "Clearing the path to justice: Overcoming bar\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.magnetforensics.com/resources/clearing-the-path-to-justice-overcoming-barriers-to-digital-evidence/"
   }
  ],
  "profile": {

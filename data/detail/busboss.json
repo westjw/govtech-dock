@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "How to Choose School Bus Software for District and Contractor Fleets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/how-to-choose-school-bus-software-for-district-and-contractor-fleets"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-school-transportation-software-for-special-needs"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Best School Routing Platforms for IT-Led Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-routing-platforms-for-it-led-districts"
   }
  ],
  "profile": {

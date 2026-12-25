@@ -73,40 +73,31 @@
    "url": "https://www.corti.ai/newsroom/dcai-and-corti-launch-sovereign-ai-control-layer-for-european-enterprises---trifork-first-to-adopt-as-implementation-partner"
   },
   {
-   "date": "2026-08-20",
+   "date": "2026-05-20",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "DCAI and Corti Launch Sovereign AI Control Layer for European Enterprises - Trifork First to Adopt as Implementation Partner",
+   "first_seen": "2026-09-05",
+   "headline": "Corti Launches Symphony for Speech-to-Text",
    "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://www.corti.ai/da/newsroom/dcai-and-corti-launch-sovereign-ai-control-layer-for-european-enterprises---trifork-first-to-adopt-as-implementation-partner"
+   "kind_rule": "Launches",
+   "url": "https://www.corti.ai/newsroom/corti-launches-symphony-for-speech-to-text"
   },
   {
-   "date": "2026-08-20",
+   "date": "2026-05-18",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "DCAI and Corti Launch Sovereign AI Control Layer for European Enterprises - Trifork First to Adopt as Implementation Partner",
-   "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://www.corti.ai/de/newsroom/dcai-and-corti-launch-sovereign-ai-control-layer-for-european-enterprises---trifork-first-to-adopt-as-implementation-partner"
+   "first_seen": "2026-09-05",
+   "headline": "Posos Joins Corti\u2019s Agentic Framework to Bring Certified Medication Intelligence to Clinical AI Agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.corti.ai/newsroom/posos-corti-ai-assisted-prescribing-clinical-grade-ai-healthcare"
   },
   {
-   "date": "2026-08-20",
+   "date": "2026-05-12",
    "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "DCAI and Corti Launch Sovereign AI Control Layer for European Enterprises - Trifork First to Adopt as Implementation Partner",
-   "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://www.corti.ai/fr/newsroom/dcai-and-corti-launch-sovereign-ai-control-layer-for-european-enterprises---trifork-first-to-adopt-as-implementation-partner"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "DCAI and Corti Launch Sovereign AI Control Layer for European Enterprises - Trifork First to Adopt as Implementation Partner",
-   "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://www.corti.ai/it/newsroom/dcai-and-corti-launch-sovereign-ai-control-layer-for-european-enterprises---trifork-first-to-adopt-as-implementation-partner"
+   "first_seen": "2026-09-05",
+   "headline": "Corti Steps Up Its Support for the Next Wave of Healthcare and Life Sciences Startups as OpenAI Pushes Into the Space and Others Retreat From Europe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.corti.ai/newsroom/corti-launches-healthcare-ai-startup-acceleration-program"
   }
  ],
  "profile": {

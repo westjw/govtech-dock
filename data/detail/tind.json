@@ -28,15 +28,6 @@
    "url": "https://blog.tind.io/press/utah-state-university-selects-tind-ir-and-tind-da"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-16",
-   "headline": "Utah State University selects TIND Institutional Repository and TIND Research Data Management",
-   "kind": "contract",
-   "kind_rule": "selects",
-   "url": "https://blog.tind.io/press/utah-state-university-selects-tind-ir-and-tind-rdm"
-  },
-  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -107,6 +98,15 @@
    "kind": "contract",
    "kind_rule": "goes live on",
    "url": "https://blog.tind.io/press/duke-university-goes-live-on-tind-rdm"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "index-text",
+   "first_seen": "2026-10-05",
+   "headline": "Elon University implements TIND Digital Archive, TIND Institutional Repository, and TIND Research Data Management",
+   "kind": "contract",
+   "kind_rule": "University implements",
+   "url": "https://blog.tind.io/press/elon-implements-da-ir-rdm"
   }
  ],
  "profile": {

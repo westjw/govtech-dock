@@ -64,24 +64,6 @@
    "url": "https://spare.com/press-releases/bc-transit-launches-spare-technology-in-chilliwack-and-central-fraser-valley"
   },
   {
-   "date": "2026-06-22",
-   "date_source": "dateline",
-   "first_seen": "2026-09-05",
-   "headline": "Want to learn more?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://spare.com/press-releases/spare-selected-under-canadas-ai-compute-access-fund-program-to-advance-ai-innovation-in-public-transit"
-  },
-  {
-   "date": "2026-05-18",
-   "date_source": "dateline",
-   "first_seen": "2026-09-05",
-   "headline": "Want to learn more?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://spare.com/press-releases/spare-expands-unified-ai-native-operations-platform-with-new-fixed-route-operations-capabilities"
-  },
-  {
    "date": "2026-05-13",
    "date_source": "index-text",
    "first_seen": "2026-09-09",
@@ -100,13 +82,31 @@
    "url": "https://spare.com/press-releases/spare-sassocie-au-groupe-citemobil-pour-moderniser-le-transport-de-personnes-a-mobilite-reduite-dans-louest-de-lile-de-france"
   },
   {
-   "date": "2026-03-26",
-   "date_source": "dateline",
+   "date": "2026-01-07",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
-   "headline": "Want to learn more?",
+   "headline": "BC Transit Partners with Vancouver-Based Spare to Modernize handyDART Transportation Across 29 B.C. Communities",
+   "kind": "contract",
+   "kind_rule": "Transit Partners with",
+   "url": "https://spare.com/press-releases/bc-transit-partners-with-vancouver-based-spare-to-modernize-handydart-transportation-across-29-b-c-communities"
+  },
+  {
+   "date": "2026-01-02",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "TransLink Selects Vancouver-Based Spare to Modernize HandyDART Across Metro Vancouver",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://spare.com/press-releases/translink-selects-vancouver-based-spare-to-modernize-handydart-across-metro-vancouver"
+  },
+  {
+   "date": "2025-12-16",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Spare and VoTran Modernize Paratransit Across Volusia County to Give Riders Reliable Transportation and Independence",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://spare.com/press-releases/spare-partners-with-citemobil-to-modernize-paratransit-operations-in-western-ile-de-france"
+   "url": "https://spare.com/press-releases/spare-and-votran-modernize-paratransit-across-volusia-county-to-give-riders-reliable-transportation-and-independence"
   }
  ],
  "profile": {

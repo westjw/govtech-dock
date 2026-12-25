@@ -1,51 +1,6 @@
 {
  "news": [
   {
-   "date": "2026-12-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-24",
-   "headline": "Requirements December 2026 \u00b7 7 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/sow-vs-pws-vs-soo"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Year in Review December 2026 \u00b7 6 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/federal-acquisition-2026-year-in-review"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Source Selection November 2026 \u00b7 6 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/source-selection-protest-lessons-2026"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Product November 2026 \u00b7 7 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/contract-writing-system"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Product November 2026 \u00b7 5 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/grants-management-software"
-  },
-  {
    "date": "2026-11-15",
    "date_source": "card-date",
    "first_seen": "2026-11-15",
@@ -53,24 +8,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aframesolutions.com/news/a-frame-one"
-  },
-  {
-   "date": "2026-11-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-15",
-   "headline": "Federal Procurement November 2026 \u00b7 6 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/palt-procurement-administrative-lead-time"
-  },
-  {
-   "date": "2026-10-31",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "Product October 2026 \u00b7 6 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/foia-case-management-software"
   },
   {
    "date": "2026-09-30",
@@ -91,22 +28,31 @@
    "url": "https://www.aframesolutions.com/news/arcsuite-item-relationships"
   },
   {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date": "2026-09-28",
+   "date_source": "card-date",
    "first_seen": "2026-10-06",
-   "headline": "Contract Management September 2026 \u00b7 7 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/pentagon-audit-contract-file"
+   "headline": "A-Frame Solutions Awarded State of Montana Contract to Provide A-Frame One to State Agencies",
+   "kind": "contract",
+   "kind_rule": "Awarded State of Montana Contract",
+   "url": "https://www.aframesolutions.com/news/montana-ai-contract"
   },
   {
-   "date": "2026-09-29",
+   "date": "2026-08-18",
    "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Policy Update September 2026 \u00b7 7 min read",
+   "first_seen": "2026-09-05",
+   "headline": "A-Frame Solutions Releases A-Frame One Build, a Free Builder for the PWS, PRS and QASP",
    "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.aframesolutions.com/blog/america-gov-executive-order-agencies"
+   "kind_rule": "Releases",
+   "url": "https://www.aframesolutions.com/news/arcperform-free-pws-qasp-builder"
+  },
+  {
+   "date": "2026-08-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "A-Frame One Compose Turns a Document Into a Record That Tracks Itself",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/news/arccompose-controlled-records"
   }
  ],
  "profile": {

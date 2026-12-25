@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Largest Solar Farms in the U.S.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/largest-solar-farms-in-the-us"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/largest-landowners-in-the-united-states-2026"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Best Apps for Landowners in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/best-apps-for-landowners-in-2026"
   }
  ],
  "profile": {

@@ -37,15 +37,6 @@
    "url": "https://guides.turnitin.com/hc/en-us/articles/27377195682317"
   },
   {
-   "date": "2026-03-17",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "AI designed for learning with Turnitin Clarity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.turnitin.com/blog/how-the-show-your-work-approach-is-redefining-student-writing"
-  },
-  {
    "date": "2025-09-30",
    "date_source": "time",
    "first_seen": "2026-12-19",
@@ -53,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.turnitin.com/blog/whats-new-in-gradescope-making-grading-easier-accessible-and-more-secure"
-  },
-  {
-   "date": "2025-07-15",
-   "date_source": "time",
-   "first_seen": "2026-12-19",
-   "headline": "AI designed for learning with Turnitin Clarity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.turnitin.com/blog/rethinking-writing-support-with-turnitin-ai-assistant"
   },
   {
    "date": "2024-11-20",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.turnitin.com/blog/the-implications-of-using-ai-to-generate-exam-answers"
+  },
+  {
+   "date": "2023-12-14",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "AI writing in academic journals: Mitigating its impact on research integrity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/ai-writing-in-academic-journals-mitigating-its-impact-on-research-integrity"
+  },
+  {
+   "date": "2023-11-27",
+   "date_source": "time",
+   "first_seen": "2026-12-19",
+   "headline": "What are rubrics and how do they affect student learning?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.turnitin.com/blog/what-are-rubrics-and-how-do-they-affect-student-learning"
   }
  ],
  "profile": {

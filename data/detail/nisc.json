@@ -37,33 +37,6 @@
    "url": "https://www.nisc.coop/blog/streamline-your-processes-with-automated-data-entry/"
   },
   {
-   "date": "2026-06-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "National Information Solutions Cooperative (NISC)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nisc.coop/blog/back-to-the-basics-simple-cybersecurity-practices-that-still-very-much-matter/"
-  },
-  {
-   "date": "2026-06-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "National Information Solutions Cooperative (NISC)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nisc.coop/blog/multi-channel-messenger-conversations-brings-piedmonts-support-to-its-members/"
-  },
-  {
-   "date": "2026-05-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "National Information Solutions Cooperative (NISC)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nisc.coop/blog/keep-your-customers-in-the-loop-with-niscs-multi-channel-messenger-ticket-events/"
-  },
-  {
    "date": "2026-04-13",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -107,6 +80,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nisc.coop/blog/wake-emc-reduces-truck-rolls-by-nearly-50-percent-for-disconnects-with-niscs-multi-channel-messenger/"
+  },
+  {
+   "date": "2025-08-20",
+   "date_source": "time",
+   "first_seen": "2026-09-05",
+   "headline": "Enhanced Customer Engagement with Enhanced Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nisc.coop/blog/enhanced-customer-engagement-with-enhanced-data/"
+  },
+  {
+   "date": "2025-07-10",
+   "date_source": "time",
+   "first_seen": "2026-09-05",
+   "headline": "Desperate Times; Disparate Measures :: Embracing Zero Trust to Protect Critical Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nisc.coop/blog/desperate-times-disparate-measures-embracing-zero-trust-to-protect-critical-infrastructure/"
+  },
+  {
+   "date": "2025-02-13",
+   "date_source": "time",
+   "first_seen": "2026-09-05",
+   "headline": "Making Employees Part of Change is Key to Project Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nisc.coop/blog/making-employees-part-of-change-is-key-to-projec-t-success/"
   }
  ]
 }

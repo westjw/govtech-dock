@@ -55,15 +55,6 @@
    "url": "https://support.monday.com/hc/en-us/articles/360000358700-Get-started-with-WorkForms"
   },
   {
-   "date": "2018-07-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "Is the monday.com mobile app HIPAA compliant?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://support.monday.com/hc/en-us/articles/360001292545-Notifications-explained-"
-  },
-  {
    "date": "2018-04-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
@@ -71,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://support.monday.com/hc/en-us/articles/360000810329--Google-Apps-Authentication?abcb=87224"
-  },
-  {
-   "date": "2017-12-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "Is the monday.com mobile app HIPAA compliant?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://support.monday.com/hc/en-us/articles/115005900249-The-Updates-Section"
   }
  ],
  "profile": {

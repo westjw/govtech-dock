@@ -2,30 +2,12 @@
  "news": [
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "GripID releases the V10 Mannix, a portable full-palm enrollment station with dual-iris and facial capture",
-   "kind": "product",
-   "kind_rule": "releases",
-   "url": "https://integratedbiometrics.com/press-releases/gripid-releases-the-v10-mannix-a-portable-full-palm-enrollment-station-with-dual-iris-and-facial-capture"
-  },
-  {
-   "date": "2026-11-24",
    "date_source": "card-date",
    "first_seen": "2026-12-15",
    "headline": "GripID releases the V10 Mannix, a portable full-palm enrollment station with dual-iris and facial capture",
    "kind": "product",
    "kind_rule": "releases",
    "url": "https://integratedbiometrics.com/news/gripid-releases-the-v10-mannix-a-portable-full-palm-enrollment-station-with-dual-iris-and-facial-capture/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Strengthening Banking Fraud Prevention",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://integratedbiometrics.com/articles/strengthening-banking-fraud-prevention"
   },
   {
    "date": "2026-11-13",
@@ -44,15 +26,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://integratedbiometrics.com/news/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "BioRidge-60 from SIC Biometrics, Palm, finger, iris and face field multimodal",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://integratedbiometrics.com/press-releases/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal"
   },
   {
    "date": "2026-10-27",
@@ -83,15 +56,6 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "SIC Biometrics unveils BIO-NOMAD, field-ready multimodal enrollment station",
-   "kind": "product",
-   "kind_rule": "unveils",
-   "url": "https://integratedbiometrics.com/press-releases/sic-biometrics-unveils-bio-nomad-field-ready-multimodal-enrollment-station"
-  },
-  {
-   "date": "2026-09-28",
    "date_source": "card-date",
    "first_seen": "2026-12-15",
    "headline": "SIC Biometrics unveils BIO-NOMAD, field-ready multimodal enrollment station",
@@ -101,12 +65,48 @@
   },
   {
    "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
    "headline": "Pioneering Touchless Biometrics: How Placer County Sheriff\u2019s Office and CDI are Revolutionizing Field Identification",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://integratedbiometrics.com/articles/pioneering-touchless-biometrics-how-placer-county-sheriffs-office-and-cdi-are-revolutionizing-field-identification"
+   "url": "https://integratedbiometrics.com/news/pioneering-touchless-biometrics-how-placer-county-sheriffs-office-and-cdi-are-revolutionizing-field-identification/"
+  },
+  {
+   "date": "2026-09-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "IB Advantages \u2013 AES 256-bit Encryption and RSA Algorithm",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://integratedbiometrics.com/news/ib-advantages-aes-256-bit-encryption-and-rsa-algorithm/"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-15",
+   "headline": "IB Advantages \u2013 LES Active Optical Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://integratedbiometrics.com/news/ib-advantages-les-active-optical-technology/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Dominican Republic Launches New National Driver\u2019s License System with Support from Mobility ID Consortium and Integrated Biometrics",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://integratedbiometrics.com/news/dominican-republic-launches-new-national-drivers-license-system-with-support-from-mobility-id-consortium-and-integrated-biometrics/"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-15",
+   "headline": "Integrated Biometrics Technology Supporting Moldova\u2019s Biometric Identification Initiative",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://integratedbiometrics.com/news/integrated-biometrics-technology-supporting-moldovas-biometric-identification-initiative/"
   }
  ],
  "profile": {

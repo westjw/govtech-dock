@@ -1,0 +1,14 @@
+{
+ "ads": {
+  "https://www.corveris.com/careers#corveris::Founding Engineer::d7bc9df7": {
+   "chars": 979,
+   "ids": [
+    "corveris::Founding Engineer::d7bc9df7"
+   ],
+   "read_on": "2026-12-24",
+   "sha": "51f2e50b9c8f2960",
+   "source": "detail",
+   "text": "Location San Francisco\n\nSchedule Full-time · Hybrid\n\nCompensation $180K–220K + equity\n\n## What you’ll build\n\n- Core reporting, case, and intelligence product features.\n- Systems for narratives, structured data, multimedia, and the edge cases that come with them.\n- Workflows shaped with detectives, officers, and agency staff.\n- New tools for case triage, investigative search, and automated workflows.\n\nYou will help set engineering practices and make technical decisions across the product, backend, and infrastructure.\n\n## What you’ll bring\n\n- Experience with React, Next.js, Node.js, and Python.\n- Production experience with LLMs, voice and chat, embeddings, vector databases, or applied machine learning.\n- Ability to work across the stack and take a feature through to production.\n- A product mindset grounded in clear interfaces and user needs.\n\n## Benefits\n\n- Salary and equity.\n- Hybrid-flexible work environment.\n- Health, dental, and vision insurance.\n- Unlimited PTO."
+  }
+ }
+}

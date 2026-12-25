@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "What Happens if Your Flight is Overbooked?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/what-happens-if-your-flight-is-overbooked"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -76,10 +85,10 @@
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "How to Get Through Airport Security Faster",
+   "headline": "Storing Your Wedding Dress on the Plane",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/how-to-get-through-airport-security-faster"
+   "url": "https://www.clearme.com/blog/how-to-get-through-airport-security-faster"
   },
   {
    "date": "2026-12-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/is-clear-international"
-  },
-  {
-   "date": "2026-12-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Avoid PDX Security Wait Times with CLEAR+",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/pdx-security-wait-times"
   }
  ],
  "profile": {

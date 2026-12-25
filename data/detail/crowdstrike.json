@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-24",
+   "headline": "ARTEX Has Called In Your Access Debt",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "CrowdStrike Integrates SGNL into Falcon to Advance Continuous Identity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/"
   }
  ],
  "profile": {

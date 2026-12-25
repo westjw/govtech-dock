@@ -10,24 +10,6 @@
    "url": "https://www.datadoghq.com/resources/gartner-magic-quadrant-observability-platforms-2026/?utm_source=inbound&utm_medium=corpsite-display&utm_campaign=dg-apm-ww-report-product-banner-gartnermq2026-obsplat"
   },
   {
-   "date": "2026-07-15",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "2026 Gartner\u00ae Magic Quadrant\u2122 for Observability Platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ja/resources/gartner-magic-quadrant-observability-platforms-2026/?lang_pref=ja"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "2026 Gartner\u00ae Magic Quadrant\u2122 for Observability Platforms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ko/resources/gartner-magic-quadrant-observability-platforms-2026/?lang_pref=ko"
-  },
-  {
    "date": "2025-10-24",
    "date_source": "og:published",
    "first_seen": "2026-10-21",
@@ -35,24 +17,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.datadoghq.com/resources/gartner-magic-quadrant-digital-experience-monitoring-2025/?utm_source=inbound&utm_medium=corpsite-display&utm_campaign=int-rum-ww-homepage-rotating-report-gartnermq2025-dem"
-  },
-  {
-   "date": "2025-10-24",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "2025 Gartner\u00ae Magic Quadrant\u2122 for Digital Experience Monitoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ja/resources/gartner-magic-quadrant-digital-experience-monitoring-2025/?lang_pref=ja"
-  },
-  {
-   "date": "2025-10-24",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "2025 Gartner\u00ae Magic Quadrant\u2122 for Digital Experience Monitoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ko/resources/gartner-magic-quadrant-digital-experience-monitoring-2025/?lang_pref=ko"
   },
   {
    "date": "2024-11-14",
@@ -73,40 +37,13 @@
    "url": "https://www.datadoghq.com/resources/cloud-excellence-azure-migration-ebook/?utm_source=inbound&utm_medium=corpsite-display&utm_campaign=dg-coreplatform-ww-homepage-rotating-ebook-azuremigration2024"
   },
   {
-   "date": "2024-11-14",
+   "date": "2024-09-18",
    "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "Migrate to the AWS cloud without disruption",
+   "first_seen": "2026-10-21",
+   "headline": "Migrate to Google Cloud without disruption",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.datadoghq.com/ja/resources/cloud-excellence-aws-migration-ebook/?lang_pref=ja"
-  },
-  {
-   "date": "2024-11-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "Migrate to the AWS cloud without disruption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ko/resources/cloud-excellence-aws-migration-ebook/?lang_pref=ko"
-  },
-  {
-   "date": "2024-11-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "Migrate to Azure without disruption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ja/resources/cloud-excellence-azure-migration-ebook/?lang_pref=ja"
-  },
-  {
-   "date": "2024-11-14",
-   "date_source": "og:published",
-   "first_seen": "2026-12-19",
-   "headline": "Migrate to Azure without disruption",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.datadoghq.com/ko/resources/cloud-excellence-azure-migration-ebook/?lang_pref=ko"
+   "url": "https://www.datadoghq.com/resources/cloud-excellence-gcp-migration-ebook/?utm_source=inbound&utm_medium=corpsite-display&utm_campaign=dg--ww-homepage-rotating-ebook-gcpmigration2024"
   }
  ],
  "profile": {

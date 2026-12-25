@@ -91,22 +91,22 @@
    "url": "https://www.veoci.com/blog/nims-government-practical-guide-incident-coordination"
   },
   {
-   "date": "2026-09-28",
-   "date_source": "near-h1",
+   "date": "2026-09-16",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
-   "headline": "Read the release \u2192",
+   "headline": "Practitioner's Profile: Chuck Chapman's Journey from Service to Emergency Management Technology",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.veoci.com/press/vantage-operational-resilience-platform"
+   "url": "https://www.veoci.com/blog/practitioners-profile-chuck-chapman-emergency-management"
   },
   {
-   "date": "2026-09-24",
-   "date_source": "near-h1",
+   "date": "2026-09-15",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
-   "headline": "Read the release \u2192",
+   "headline": "Security Is the Part of Veoci You Shouldn't Have to Think About",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.veoci.com/press/capstone-itdr-disaster-recovery-higher-education"
+   "url": "https://www.veoci.com/blog/veoci-security"
   }
  ],
  "profile": {

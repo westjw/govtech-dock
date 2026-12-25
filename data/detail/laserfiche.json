@@ -21,15 +21,6 @@
   {
    "date": "2026-07-23",
    "date_source": "json-ld",
-   "first_seen": "2026-09-12",
-   "headline": "Smarter Content Management \u200bBuilt for Smarter Business",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://info.laserfiche.com/resources/ebooks-guides-more"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Smarter Content Management \u200bBuilt for Smarter Business",
    "kind": "press",
@@ -73,15 +64,6 @@
    "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-big-data-lab-hofstra/"
   },
   {
-   "date": "2026-05-05",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Laserfiche Introduces AI Agents: The Future of Intelligent Content Management",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-named-leader-2026-gartner-magic-quadrant-ai-document-management/"
-  },
-  {
    "date": "2026-04-28",
    "date_source": "time",
    "first_seen": "2026-09-05",
@@ -107,6 +89,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.laserfiche.com/resources/champion/"
+  },
+  {
+   "date": "2023-01-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "eBooks, Guides & More",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.laserfiche.com/resources/ebooks-guides-more/"
   }
  ],
  "profile": {

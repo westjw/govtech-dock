@@ -19,15 +19,6 @@
    "url": "https://www.acapela-group.com/fr/news/voicerecovery-optimiser-la-prise-en-soin-orthophonique-de-la-voix/"
   },
   {
-   "date": "2026-11-25",
-   "date_source": "card-date",
-   "first_seen": "2026-11-25",
-   "headline": "VoiceRecovery: A Digital Solution to Optimize Speech Therapy Care for Voice Disorders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.acapela-group.com/de/news/voicerecovery-optimize-speech-therapy-care-for-voice-disorders/"
-  },
-  {
    "date": "2026-10-21",
    "date_source": "card-date",
    "first_seen": "2026-10-21",
@@ -44,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.acapela-group.com/fr/news/industry-first-to-rail-passenger-information-with-embedded-voices-teleste-acapela/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Teleste Introduces an Industry-First in Rail Passenger Information with Embedded Acapela AI Voices",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.acapela-group.com/de/news/industry-first-to-rail-passenger-information-with-embedded-voices-teleste-acapela/"
   },
   {
    "date": "2026-09-23",
@@ -73,15 +55,6 @@
    "url": "https://www.acapela-group.com/fr/news/une-voix-personnalisee-pour-chacun-acapela-my-own-voice-disponible-sans-cout-supplementaire-pour-les-utilisateurs-de-tobii-dynavox/"
   },
   {
-   "date": "2026-09-23",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "A Personalized Voice for Everyone: Acapela My-Own-Voice Now Available to Tobii Dynavox Users at No Additional Cost",
-   "kind": "product",
-   "kind_rule": "Now Available",
-   "url": "https://www.acapela-group.com/de/news/my-own-voice-available-to-tobii-dynavox-users-at-no-cost/"
-  },
-  {
    "date": "2026-09-14",
    "date_source": "card-date",
    "first_seen": "2026-09-28",
@@ -100,13 +73,40 @@
    "url": "https://www.acapela-group.com/fr/news/et-si-une-voix-pouvait-grandir/"
   },
   {
-   "date": "2026-09-14",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "What If a Voice Could Grow Up?",
+   "date": "2026-07-21",
+   "date_source": "time",
+   "first_seen": "2026-09-09",
+   "headline": "Retrouver sa voix qu\u2019il pensait perdue: le parcours de Pierre Lemaire",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.acapela-group.com/de/news/what-if-a-voice-could-grow-up/"
+   "url": "https://www.acapela-group.com/fr/news/preservation-de-la-voix-my-own-voice-pierre-lemaire/"
+  },
+  {
+   "date": "2026-07-21",
+   "date_source": "time",
+   "first_seen": "2026-09-05",
+   "headline": "Voice Preservation: How AI gave Pierre Lemaire his voice back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.acapela-group.com/news/voice-preservation-my-own-voice-pierre-lemaire/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "time",
+   "first_seen": "2026-09-09",
+   "headline": "Voix IA en Arabe : red\u00e9couvrez Leila, optimis\u00e9e par l\u2019IA",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.acapela-group.com/fr/news/voix-ia-en-arabe-redecouvrez-leila-optimisee-par-lia/"
+  },
+  {
+   "date": "2026-06-29",
+   "date_source": "time",
+   "first_seen": "2026-09-05",
+   "headline": "Arabic AI : Rediscover Leila, Acapela\u2019s AI-enhanced Arabic voice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.acapela-group.com/news/arabic-acapelas-ai-voice-leila/"
   }
  ],
  "profile": {

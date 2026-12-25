@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Good People, Great Partnerships, and a Few Software Updates Along the Way: 2026",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.goeis.net/post/executive-information-services-2026"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",

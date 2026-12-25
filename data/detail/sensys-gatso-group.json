@@ -82,24 +82,6 @@
    "url": "https://www.sensysgatso.com/news/pareto-securities-nordic-corporate-bond-conference"
   },
   {
-   "date": "2026-03-23",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Pareto Securities Nordic Corporate Bond Conference",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sensysgatso.com/se/news/pareto-securities-nordic-corporate-bond-conference"
-  },
-  {
-   "date": "2026-03-23",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Pareto Securities Nordic Corporate Bond Conference",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sensysgatso.com/de/news/pareto-securities-nordic-corporate-bond-conference"
-  },
-  {
    "date": "2026-03-19",
    "date_source": "time",
    "first_seen": "2026-11-10",
@@ -107,6 +89,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sensysgatso.com/news/sensys-gatso-group-celebrates-successful-week-at-intertraffic-amsterdam"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "time",
+   "first_seen": "2026-11-10",
+   "headline": "Sensys Gatso Group firar en framg\u00e5ngsrik vecka p\u00e5 Intertraffic i Amsterdam",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sensysgatso.com/se/news/sensys-gatso-group-celebrates-successful-week-at-intertraffic-amsterdam"
+  },
+  {
+   "date": "2026-03-19",
+   "date_source": "time",
+   "first_seen": "2026-11-10",
+   "headline": "Sensys Gatso Group blickt auf eine erfolgreiche Woche auf der Intertraffic Amsterdam zur\u00fcck",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sensysgatso.com/de/news/sensys-gatso-group-blickt-auf-eine-erfolgreiche-woche-auf-der-intertraffic-amsterdam-zurueck"
   }
  ],
  "profile": {

@@ -37,15 +37,6 @@
    "url": "https://www.ekin.com/press/a-day-in-the-life-officers-using-ekin-patrol-g2-in-the-field"
   },
   {
-   "date": "2025-12-08",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "A Day in The Life: Officers Using Ekin Patrol G2 in the Field",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ekin.com/press/a-day-in-the-life-ekin-patrol-g2.html"
-  },
-  {
    "date": "2025-10-23",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
@@ -55,58 +46,40 @@
    "url": "https://www.ekin.com/press/5-ways-ekin-maestro-simplifies-real-time-policing"
   },
   {
-   "date": "2025-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
+   "date": "2025-09-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-09-05",
+   "headline": "Coral Gables Elevates Public Safety with Ekin Spotter Smart Poles",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ekin.com/press/bike-patrol.html"
+   "url": "https://www.ekin.com/press/coral-gables-elevates-public-safety-with-ekin-spotter-smart-poles"
   },
   {
-   "date": "2025-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
+   "date": "2025-09-10",
+   "date_source": "card-date",
+   "first_seen": "2026-09-05",
+   "headline": "Smart Policing European Conference in Zurich, Switzerland",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ekin.com/press/mission.html"
+   "url": "https://www.ekin.com/press/smart-policing-conference-switzerland"
   },
   {
-   "date": "2025-10-23",
+   "date": "2025-09-10",
    "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
+   "first_seen": "2026-11-05",
+   "headline": "Ekin at AACOP 2026: Supporting the Leaders of Modern Policing",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ekin.com/press/leadership.html"
+   "url": "https://www.ekin.com/press/ekin-at-aacop-2026.html"
   },
   {
-   "date": "2025-10-23",
+   "date": "2025-09-10",
    "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
+   "first_seen": "2026-11-05",
+   "headline": "Ekin at ITS World Congress 2025, Driving Innovation in Smart Mobility",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.ekin.com/press/jobs.html"
-  },
-  {
-   "date": "2025-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ekin.com/press/ekin-ventures.html"
-  },
-  {
-   "date": "2025-10-23",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ekin.com/press/press.html"
+   "url": "https://www.ekin.com/press/ekin-at-its-world-congress-2025.html"
   }
  ],
  "profile": {

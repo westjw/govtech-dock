@@ -64,15 +64,6 @@
    "url": "http://doxy.me/media/telehealth-software-cost-2026"
   },
   {
-   "date": "2026-12-01",
-   "date_source": "card-date",
-   "first_seen": "2026-12-08",
-   "headline": "How much does telehealth software cost in 2027?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/telehealth-software-cost-2027"
-  },
-  {
    "date": "2026-11-24",
    "date_source": "card-date",
    "first_seen": "2026-11-24",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://doxy.me/media/reduce-telehealth-no-shows"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "card-date",
+   "first_seen": "2026-11-10",
+   "headline": "Best telehealth platforms for therapists in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/best-telehealth-platforms-for-therapists"
   }
  ],
  "profile": {

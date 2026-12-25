@@ -84,15 +84,6 @@
   {
    "date": "2026-09-29",
    "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Starry Nights and Reading Lights: Beanstack\u2019s 2027 Winter Reading Challenge",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.beanstack.com/blog/beanstack-2027-winter-reading-challenge"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Starry Nights and Reading Lights: Beanstack\u2019s 2027 Winter Reading Challenge",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beanstack.com/blog/build-year-round-community-engagement-with-reading-challenges"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "card-date",
+   "first_seen": "2026-10-05",
+   "headline": "Beyond Internet Access: How Public Libraries Strengthen Communities in a Digital World",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.beanstack.com/blog/how-public-libraries-strengthen-communities-in-a-digital-world"
   }
  ],
  "profile": {

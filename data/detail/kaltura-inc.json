@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "AI changed the conversation. Now it\u2019s changing the interface",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/ai-changed-the-conversation-now-its-changing-the-interface/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-14",
-   "headline": "Great chat. What\u2019s next?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/great-chat-whats-next/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Scaling expertise, one avatar at a time",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/scaling-expertise-one-avatar-at-a-time/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "\u201cI see what you mean\u201d: how screen-aware avatars transform digital journeys",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/how-screen-aware-avatars-transform-digital-journeys/"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "card-date",
-   "first_seen": "2026-11-14",
-   "headline": "Top 8 AI in retail examples you should know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/top-8-ai-in-retail-examples-you-should-know/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Digital Human: What It Is and How It Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/digital-human/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Best AI Tools for Video Engagement Insights: Top 8 in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/ai-tools-for-video-engagement-insights/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Top 8 Agentic AI Companies for Enterprise Knowledge Delivery",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/agentic-ai-companies-for-enterprise-knowledge-delivery/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Agentic AI for Customer Onboarding Videos: Process & Top 8 Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/agentic-ai-for-customer-onboarding-videos/"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Prompt injection is inevitable. Enterprise AI security is about what happens next.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/enterprise-ai-security-prompt-injection/"
-  },
-  {
-   "date": "2026-08-21",
+   "date": "2026-12-22",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "AI Marketing: How It Works, Benefits & 6-Step Strategy",
+   "first_seen": "2026-11-04",
+   "headline": "Best Webinar Tools for Online Teaching: Top 8 Solutions in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/ai-marketing/"
+   "url": "https://corp.kaltura.com/blog/webinar-tools-for-online-teaching/"
   },
   {
-   "date": "2026-08-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "What is an agentic experience? A 2026 definition and guide",
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "IPTV vs. OTT \u2013 Internet TV explained",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://corp.kaltura.com/blog/agentic-experience/"
+   "url": "https://corp.kaltura.com/blog/iptv-ott/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "How does AI affect education? Benefits and challenges.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/how-does-ai-affect-education-benefits-and-challenges/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "The growing Influence of social studies AI in modern education",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/the-growing-influence-of-social-studies-ai-in-modern-education/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Generative art vs. AI art: A comprehensive guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/generative-art-vs-ai-art-a-comprehensive-guide/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "Customer Engagement in 2026: Trends, Metrics & Technologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/customer-engagement/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "Digital Asset Management (DAM) in 2026: Use Cases & Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/digital-asset-management-2026/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "All-Hands Meetings: 4 Enabling Technologies & 13 Tips for Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/all-hands-meetings/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "The definitive guide to event sponsorship",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/event-sponsorship-2/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "Encoding: All You Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/video-encoding/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "11 Types of Employee Training Programs and Pro Tips for Success",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/employee-training-program/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-24",
+   "headline": "Agentic AI vs Generative AI: Capabilities & 5 Key Differences",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://corp.kaltura.com/blog/agentic-ai-vs-generative-ai/"
   }
  ],
  "profile": {

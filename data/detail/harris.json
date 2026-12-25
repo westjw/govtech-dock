@@ -10,15 +10,6 @@
    "url": "https://www.harriscomputer.com/news/harris-acquires-touchbistro"
   },
   {
-   "date": "2026-07-07",
-   "date_source": "dateline",
-   "first_seen": "2026-11-04",
-   "headline": "Harris Acquires TouchBistro Inc.",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://www.harriscomputer.com/de/news/harris-acquires-touchbistro"
-  },
-  {
    "date": "2026-05-02",
    "date_source": "near-h1",
    "first_seen": "2026-11-04",
@@ -107,6 +98,15 @@
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.harriscomputer.com/news/harris-acquires-coats-staffing-software"
+  },
+  {
+   "date": "2024-09-17",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "Harris Acquires Alice POS",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.harriscomputer.com/news/harris-acquires-alice-pos"
   }
  ],
  "profile": {

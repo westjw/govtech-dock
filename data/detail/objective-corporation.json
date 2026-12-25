@@ -46,15 +46,6 @@
    "url": "https://www.objective.com/resources/blog-australia-cyber-crisis"
   },
   {
-   "date": "2026-11-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-20",
-   "headline": "At ASIC\u2019s 2026 Annual Forum, Chair Sarah Court announced nine enforcement priorities for 2027.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/blog-nine-enforcement-priorities-for-2027-2"
-  },
-  {
    "date": "2026-10-31",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.objective.com/resources/european-regulator-modernises-gambling-regulation-with-objective-regworks"
+  },
+  {
+   "date": "2026-09-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-11",
+   "headline": "Objective Isoplan Solution Overview",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/objective-isoplan-solution-overview"
   }
  ],
  "profile": {

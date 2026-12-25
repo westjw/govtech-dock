@@ -48,29 +48,11 @@
   {
    "date": "2026-09-10",
    "date_source": "json-ld",
-   "first_seen": "2026-09-12",
-   "headline": "The ASTERRA US Channel Program Launches With Dynamic Water Concepts and Yentes Associates",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://asterra.io/resources/asterra-us-channel-program-launched/"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "The ASTERRA US Channel Program Launches With Dynamic Water Concepts and Yentes Associates",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://asterra.io/blog/asterra-us-channel-program-launched/"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Where Should We Look First? The Question Every Wastewater Collections Manager Asks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://asterra.io/resources/where-should-we-look-first-the-question-every-wastewater-collections-manager-asks/"
   },
   {
    "date": "2026-09-04",
@@ -93,20 +75,38 @@
   {
    "date": "2026-06-09",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
+   "first_seen": "2026-09-28",
    "headline": "Your Network Is Losing Water. EO Discover 3.0 Helps Utilities Find Where to Look First",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://asterra.io/resources/your-network-is-losing-water-eo-discover-3-0-helps-utilities-find-where-to-look-first/"
+   "url": "https://asterra.io/blog/your-network-is-losing-water-eo-discover-3-0-helps-utilities-find-where-to-look-first/"
   },
   {
    "date": "2026-06-09",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
+   "first_seen": "2026-09-28",
    "headline": "Introducing EO Discover 3.0",
    "kind": "product",
    "kind_rule": "Introducing",
-   "url": "https://asterra.io/resources/eo-discover-3-0-is-here/"
+   "url": "https://asterra.io/blog/eo-discover-3-0-is-here/"
+  },
+  {
+   "date": "2026-02-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "Global Problems, Local Impact: How Utilities Worldwide Used AI to Find, Fix, and Future-Proof Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://asterra.io/blog/global-problems-local-impact-how-utilities-worldwide-used-ai-to-find-fix-and-future-proof-infrastructure/"
+  },
+  {
+   "date": "2026-01-28",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "New Mexico expands state-funded satellite leak detection program following breakthrough success in Truth or Consequences",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://asterra.io/resources/new-mexico-expands-state-funded-satellite-leak-detection-program-following-breakthrough-success-in-truth-or-consequences/"
   }
  ],
  "profile": {

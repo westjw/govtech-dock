@@ -46,15 +46,6 @@
    "url": "https://intertalksystems.com/blog/dispatch-consoles-security-communications/"
   },
   {
-   "date": "2026-05-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Command and Control: How Radio Dispatch Consoles Elevate Your Security Communications",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intertalksystems.com/blog/category/news/industry-writings/"
-  },
-  {
    "date": "2026-04-07",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
@@ -107,6 +98,15 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q3-2025/"
+  },
+  {
+   "date": "2025-09-17",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "InterTalk & Logic Wireless Partner for ANZ Dispatch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intertalksystems.com/blog/intertalk-logic-wireless-partner-for-anz-dispatch/"
   }
  ],
  "profile": {

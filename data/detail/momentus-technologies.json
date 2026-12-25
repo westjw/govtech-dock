@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "Core Features of an Effective Safety Event Reporting System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/what-is-event-risk-management"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "Enhancing Safety Protocols with Arena and Sporting Event Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/enhancing-safety-protocols-with-arena-and-sporting-event-software"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-19",
+   "headline": "Event Invoicing Needs by Business Type",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/more-with-less-managing-the-modern-event-budget"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "Online Payments and Client Portals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/event-automation-revolutionizing-venue-management-with-technology"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "4. Centralize the Data Every Trigger Depends On",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/event-data-analytics"
+  },
+  {
+   "date": "2026-12-21",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "biggest event risks venues face",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/the-8-biggest-event-risks-venues-face-in-2023"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -37,6 +91,15 @@
    "url": "https://gomomentus.com/blog/ai-lead-scoring-for-venues"
   },
   {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "Where Event Workflows Break Down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomomentus.com/blog/venue-and-event-technology-innovation"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "near-h1",
    "first_seen": "2026-09-10",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomomentus.com/blog/10-features-to-look-for-in-event-management-software"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "Essential Features of Event Invoicing Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/comprehensive-guide-venue-and-event-payment-solutions"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-19",
-   "headline": "How Event Invoicing Software Works From Booking to Final Payment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/what-is-venue-and-event-management-software"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-19",
-   "headline": "Event Invoicing Needs by Business Type",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/more-with-less-managing-the-modern-event-budget"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Best AI Sales Assistant for Venue Sales Teams: How to Choose in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/best-ai-sales-assistant-for-venues"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Venue Management Software Reviews: Comparing Security and Compliance for Public-Sector Convention Centers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/venue-management-software-reviews"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-10",
-   "headline": "3: Consider Payment and Automation Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/everything-you-need-to-know-about-event-crm"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-05",
-   "headline": "4. Live Day-of Execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomomentus.com/blog/everything-you-need-to-know-about-event-risk-management"
   }
  ],
  "profile": {

@@ -82,31 +82,31 @@
    "url": "https://www.locustec.com/blog/agentic-ai-environmental-software/"
   },
   {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Insights , updates and expert guidance",
-   "kind": "product",
-   "kind_rule": "updates",
-   "url": "https://www.locustec.com/resources/videos/"
+   "date": "2026-09-10",
+   "date_source": "index-text",
+   "first_seen": "2026-11-10",
+   "headline": "Blog // September 10, 2026 What Does Scalability Mean for Complex Environmental Data?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/scalability-for-complex-environmental-data/"
   },
   {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
+   "date": "2026-09-08",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
-   "headline": "Insights , updates and expert guidance",
-   "kind": "product",
-   "kind_rule": "updates",
-   "url": "https://www.locustec.com/resources/press-releases/"
+   "headline": "Blog // September 8, 2026 How Global Companies Can Manage EU and US Refrigerant Compliance on One Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/eu-us-refrigerant-compliance-software/"
   },
   {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
+   "date": "2026-09-03",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
-   "headline": "Insights , updates and expert guidance",
-   "kind": "product",
-   "kind_rule": "updates",
-   "url": "https://www.locustec.com/resources/webinars/"
+   "headline": "Blog // September 3, 2026 Sustainability Talk Is Cheap. Where Is the Data?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/sustainability-talk-verified-environmental-data/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-24",
+   "headline": "How Just In Time Training Emergency Management Prepares Teams for Real Disasters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/jit-training-emergency-management"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "index-text",
    "first_seen": "2026-12-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/real-time-data-sharing-emergency-response-faster-decisions"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "From Chaos to Alignment: Driving Interagency Coordination During a Crisis",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/driving-interagency-coordination-crisis"
   }
  ],
  "profile": {

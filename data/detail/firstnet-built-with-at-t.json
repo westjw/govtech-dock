@@ -39,15 +39,6 @@
   {
    "date": "2025-09-26",
    "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "New sites in Luzerne County enhance emergency response communications",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.firstnet.com/community/news/firstnet-expanded-band-14-coverage-in-pennsylvania.html"
-  },
-  {
-   "date": "2025-09-26",
-   "date_source": "near-h1",
    "first_seen": "2026-11-18",
    "headline": "New sites in Luzerne County enhance emergency response communications",
    "kind": "press",
@@ -93,20 +84,20 @@
   {
    "date": "2021-09-01",
    "date_source": "near-h1",
-   "first_seen": "2026-09-05",
+   "first_seen": "2026-11-18",
    "headline": "Recalling the 9/11 response at the Pentagon",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.firstnet.com/community/news/recalling-the-9-11-response-at-the-pentagon.html"
+   "url": "https://www.firstnet.com/community/news/recalling-the-9-11-response-at-the-pentagon"
   },
   {
    "date": "2021-09-01",
    "date_source": "near-h1",
-   "first_seen": "2026-09-05",
+   "first_seen": "2026-11-18",
    "headline": "FirstNet helps save lives: How the nation\u2019s most important wireless network was born",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.firstnet.com/community/news/firstnet-helps-save-lives.html"
+   "url": "https://www.firstnet.com/community/news/firstnet-helps-save-lives"
   }
  ],
  "profile": {

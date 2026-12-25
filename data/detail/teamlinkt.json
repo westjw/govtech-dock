@@ -10,33 +10,6 @@
    "url": "https://teamlinkt.com/blog/sports-league-management-software-reviews-g2"
   },
   {
-   "date": "2026-11-25",
-   "date_source": "time",
-   "first_seen": "2026-11-25",
-   "headline": "League & Community Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/average-youth-sports-roster-size-by-sport"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "time",
-   "first_seen": "2026-11-16",
-   "headline": "League & Community Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/digital-game-sheets-why-your-hockey-league-should-switch"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-11-04",
-   "headline": "League & Community Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/how-to-organize-roles-in-a-youth-sports-league"
-  },
-  {
    "date": "2026-10-15",
    "date_source": "time",
    "first_seen": "2026-10-15",
@@ -53,15 +26,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/west-ottawa-basketball-cut-admin-time-with-teamlinkt"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "time",
-   "first_seen": "2026-10-06",
-   "headline": "New Features & Technology Trends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/youth-sports-website-builder-connected-data"
   },
   {
    "date": "2026-10-01",
@@ -82,24 +46,6 @@
    "url": "https://teamlinkt.com/blog/signs-its-time-to-switch-your-sports-management-platform"
   },
   {
-   "date": "2026-09-24",
-   "date_source": "time",
-   "first_seen": "2026-09-28",
-   "headline": "New Features & Technology Trends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/what-actually-happens-to-your-website-when-you-switch-sports-platforms"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "time",
-   "first_seen": "2026-09-28",
-   "headline": "New Features & Technology Trends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/blog/what-actually-happens-to-your-website-when-you-switch-sports-platforms"
-  },
-  {
    "date": "2026-09-15",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
@@ -107,6 +53,60 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/humboldt-minor-hockey-easy-to-use-software"
+  },
+  {
+   "date": "2026-09-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Switching from Crossbar to TeamLinkt: What the Migration Actually Looks Like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-crossbar"
+  },
+  {
+   "date": "2026-08-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "How Fort Saskatchewan Soccer Cut Registration Costs by 50% with TeamLinkt",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/fort-saskatchewan-soccer-registration-software"
+  },
+  {
+   "date": "2026-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Switching from LeagueLineup to TeamLinkt: What the Migration Actually Looks Like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-leaguelineup"
+  },
+  {
+   "date": "2026-08-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "How the Second-Largest Little League in the World Runs Its Programs on TeamLinkt",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/lower-merion-little-league-teamlinkt"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Switching from SportsEngine to TeamLinkt: What the Migration Actually Looks Like",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-sportsengine"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "The Real Gap in Parks and Recreation Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/the-real-gap-in-parks-and-recreation-software"
   }
  ],
  "profile": {

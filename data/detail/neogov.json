@@ -65,15 +65,6 @@
   },
   {
    "date": "2026-10-06",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-06",
-   "headline": "NEOGOV partners with HireRight to streamline background screening in public sector hiring workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blog.neogov.com/press/neogov-partners-with-hireright-to-streamline-background-screening-in-public-sector-hiring-workflows"
-  },
-  {
-   "date": "2026-10-06",
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "NEOGOV partners with HireRight to streamline background screening in public sector hiring workflows",
@@ -93,20 +84,29 @@
   {
    "date": "2026-07-23",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Serving Those Who Serve: NEOGOV Earns Capterra's Best for Public Sector Distinction in Top HR Software for 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blog.neogov.com/press/neogov-capterra-best-for-public-sector-distinction"
-  },
-  {
-   "date": "2026-07-23",
-   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Serving Those Who Serve: NEOGOV Earns Capterra's Best for Public Sector Distinction in Top HR Software for 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.neogov.com/newsroom/neogov-capterra-best-for-public-sector-distinction"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
+   "headline": "Public Sector Digital Transformation: Replacing Legacy Systems in Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/blog/public-sector-digital-transformation"
+  },
+  {
+   "date": "2026-04-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
+   "headline": "Tackling Government Workforce Challenges: Introducing Public Voices by NEOGOV",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.neogov.com/newsroom/public-voices-podcast-neogov"
   }
  ],
  "profile": {

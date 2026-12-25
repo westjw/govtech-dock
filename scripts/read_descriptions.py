@@ -137,6 +137,7 @@ import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import ad_contacts                                          # noqa: E402
 import ats                                                  # noqa: E402
 import jd_store                                             # noqa: E402
 import page_ad                                              # noqa: E402
@@ -1052,7 +1053,11 @@ def main() -> int:
             # the same address: build_board.jd_backfilled)
             entry = {"tried": today, "ids": sorted(r.get("ids") or [])}
             if jd:
-                entry["pay_text"] = salary.faithful_excerpt(jd)
+                # (and masked like the ad: the lines round a figure may say where to
+                # write, "send your salary needs to ...", and this file is public
+                # too - two careers mailboxes stood in it on 2026-12-24)
+                entry["pay_text"] = salary.faithful_excerpt(
+                    ad_contacts.scrub_numbers(ad_contacts.scrub_addresses(jd)))
                 entry["read_on"] = today
                 if filed is None:
                     # read (the pay and the read mark are true) and no ad on

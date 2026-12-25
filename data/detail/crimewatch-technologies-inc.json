@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Daily Blotter. 12.22.26 -12.23.26",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/allegheny/brentwood-boro-pd/17167/post/daily-blotter-122226-122326"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Flooding and Road Closure Information",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/ny/ulster/saugerties-pd/161206/post/flooding-and-road-closure-information"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Theft from Motor Vehicles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/franklin/chambersburg-pd/21193/post/theft-motor-vehicles-0"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Theft from Motor Vehicles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://crimewatch.net/us/pa/york/carroll-twp-pd/8720/post/theft-motor-vehicles"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://crimewatch.net/us/pa/montgomery/hatboro-pd/260650/post/important-parking-notification-residents-north-penn-street-lancaster-avenue-and-0"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Route 3 Santa Eun",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/delaware/upper-chichester-twp-pd/216829/post/route-3-santa-eun"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Congratulations to our new Officers!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/franklin/waynesboro-pd/60062/post/congratulations-our-new-officers"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-21",
-   "headline": "Geisinger Delivers Joy (and cookies)!",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lycoming/lycoming-regional-pd/217993/post/geisinger-delivers-joy-and-cookies"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "PUBLIC SERVICE ANNOUNCEMENT: SCAM & FRAUD AWARENESS",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://crimewatch.net/us/pa/lancaster/lancaster-twp-pd/299349/post/public-service-announcement-scam-fraud-awareness"
   }
  ],
  "profile": {

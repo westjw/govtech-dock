@@ -57,15 +57,6 @@
   {
    "date": "2026-11-02",
    "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Fight Tonight Needs Public-Data I&W Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.dataminr.com/resources/blog/flight-tonight-needs-public-data-i-and-w-now/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Fight Tonight Needs Public-Data I&W Now",
    "kind": "press",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dataminr.com/resources/blog/the-threat-that-gets-you-is-in-the-source-youre-not-watching/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "AI Risk Detection: The Attacks on Your AI Stack Are Ordinary \u2013 And Addressable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/blog/ai-risk-detection/"
   }
  ],
  "profile": {
