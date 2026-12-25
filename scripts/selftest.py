@@ -110583,6 +110583,22 @@ def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
         if did["left"] or jd_store.leaks(e.get("text", "@")) or e.get("read_on") != day(2):
             errors += fail("an ad written under older cleaning rules is not cleaned again when a rebase brings the "
                            "new ones: the whole night would stop on it")
+        # a machine on UTC files an ad dated tomorrow from 19:00 in New York (blind review,
+        # 2026-12-24): the reading stays, dated today, and the entry beside it is untouched
+        ahead = {A["url"]: ad("ahead", day(-1), "a1"), f"{A['url']}/2": ad("older", day(5), "a2")}
+        did, got, board = settled([A, dict(row("a", "a2"), url=f"{A['url']}/2")], {"a": ahead})
+        got = {k[len(A["url"]):]: (e["text"][:5], e["read_on"]) for k, e in got.get("a", {}).items()}
+        if did["left"] or did["dropped"] or got != {"": ("ahead", day(0)), "/2": ("older", day(5))} \
+                or not all(p.get(jd_store.MARK) for p in board["postings"]):
+            errors += fail(f"an ad dated a day ahead of the runner's stops the night's push, or is not kept as "
+                           f"today's reading: {got}, {did['left'][:1]}")
+        # and one entry nothing can say the source or the day of costs itself, not the night
+        for what, wrong in (("source", "hand"), ("read_on", "soon"), ("read_on", None)):
+            did, got, _ = settled([A, B], {"a": {A["url"]: dict(ad("odd", day(1), "a1"), **{what: wrong})},
+                                           "b": {B["url"]: ad("sound", day(1), "b1")}})
+            if did["left"] or set(got) != {"b"} or did["dropped"] != 1:
+                errors += fail(f"one ad with {what} {wrong!r} stops the push, or takes a sound ad with it: "
+                               f"{sorted(got)}, {did['left'][:1]}")
         board = {"postings": [dict(A)]}
         d = tmp / "quiet"
         jd_store.write({"a": jd_store.body({A["url"]: ad("on", day(0), "a1")})}, d)

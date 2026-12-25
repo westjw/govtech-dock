@@ -1558,7 +1558,9 @@ commit may carry the board or the ads (refresh twice, role review, conference
 scrub) runs `merge_decisions.py --after-rebase` between the rebase and the
 push, whether or not anything conflicted: `jd_store.settle` puts the marks and
 the files in step and folds the mend into that commit; what it cannot put right
-is not pushed. A new job that stages either says the same line.
+is not pushed. (An ad a UTC machine dated tomorrow is kept, dated today; one
+with no day or an unknown source is dropped and asked for again.) A new job
+that stages either says the same line, however it spells its `git add`.
 `check_the_nightly_carries_the_job_ads_over_a_moved_main`.
 
 ## Every admin write is reversible

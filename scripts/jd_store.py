@@ -626,19 +626,29 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     return out
 
 
-def _sound_entry(e: dict) -> dict | None:
+def _sound_entry(e: dict, today: str) -> dict | None:
     """`e` as today's rules keep it: itself where it already is, cleaned again
     where clean() has learned something since it was written (a rebase can put
     ads a run wrote with this morning's code beside this evening's rules), None
-    where nothing may be kept of it."""
-    if not has_text(e):
+    where nothing may be kept of it: no text, a source nothing here writes, a
+    reading with no day (the reader asks for that ad again).
+
+    A DAY AHEAD OF OURS IS TODAY (blind review, 2026-12-24). A machine on UTC
+    dates an ad tomorrow from 19:00 in New York; pushed while a crawl ran, that
+    one entry stopped the night's push. The reading is real and only its clock
+    is ahead, so the ad stays, dated today."""
+    if not has_text(e) or e.get("source") not in SOURCES:
         return None
     try:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", e.get("read_on") or ""):
+            return None
+        if e["read_on"] > today:
+            e = dict(e, read_on=today)
         text = e["text"]
         if clean(text) == (text, 0) and not leaks(text) and len(text) >= MIN_CHARS and not set(e) - ENTRY_KEYS \
                 and e.get("chars") == len(text) and e.get("sha") == digest(text):
             return e
-        again = entry(text, e.get("source"), str(e.get("read_on") or ""), e.get("ids") or ())
+        again = entry(text, e["source"], e["read_on"], e.get("ids") or ())
         if again is not None and isinstance(e.get("cut_from"), int):
             again.setdefault("cut_from", e["cut_from"])
         return again
@@ -686,7 +696,7 @@ def settle(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> dict:
         title = {(p.get("company_id"), p.get("id")): p.get("title") for p in postings}
         one: dict[str, dict] = {}
         for cid, ads in was.items():
-            good = {k: g for k, g in ((k, _sound_entry(e)) for k, e in ads.items()) if g is not None}
+            good = {k: g for k, g in ((k, _sound_entry(e, today)) for k, e in ads.items()) if g is not None}
             owner: dict[str, tuple] = {}
             for k, e in good.items():
                 for i in e.get("ids") or ():
