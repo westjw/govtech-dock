@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Accelerating SecOps with Lumu and CrowdStrike Next-Gen SIEM Integration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lumu.io/resources/lumu-crowdstrike-next-gen-siem-integration/"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Automate Threat Intelligence Triage in Claude with the Lumu Maltiverse MCP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://lumu.io/resources/maltiverse-mcp-claude-threat-intel/"
+  },
+  {
    "date": "2026-10-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://lumu.io/resources/meta-solutions-lumu-itc-case-study/"
-  },
-  {
-   "date": "2026-04-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How Beavercreek Schools Gain Full Visibility into Cyber Threats",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lumu.io/resources/beavercreek-schools-cyber-threat-visibility-lumu/"
-  },
-  {
-   "date": "2026-04-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "The Hidden Gap in K-12 Security: 5,700 Chromebooks Protected",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://lumu.io/resources/marysville-schools-lumu-ndr-case-study/"
   }
  ],
  "profile": {

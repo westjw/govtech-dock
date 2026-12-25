@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "Two days to domain admin: An ARTEX experiment",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "An Inkling that looped transformers change the game for Mini Thinking Machines",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
    "kind": "press",

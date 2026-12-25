@@ -10,6 +10,24 @@
    "url": "https://www.casebook.net/blog/nonprofit-case-management-software-buyers-guide/"
   },
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Case Management App Guide: How Human Services Teams Choose the Right One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/case-management-app/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Nonprofit Software Support and Reliability: What Human Services Teams Should Expect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/nonprofit-software-support-and-reliability/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/easiest-nonprofit-software/"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "Best Nonprofit Software: How to Choose the Right Tools for Your Mission",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/best-nonprofit-software/"
-  },
-  {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-22",
-   "headline": "Referral Tracking for Human Services: How to Close the Loop on Every Client Referral",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/referral-tracking-for-human-services-a-step-by-step-guide/"
   }
  ],
  "profile": {

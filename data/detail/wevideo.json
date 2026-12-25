@@ -92,11 +92,11 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "feed",
+   "date_source": "near-h1",
    "first_seen": "2026-12-19",
-   "headline": "Instructure x WeVideo Press Release Announcement",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "WeVideo Interactive Video Now Available to Canvas Customers, Bringing Interactive Video Assessment to K-12 and Higher Education",
+   "kind": "product",
+   "kind_rule": "Now Available",
    "url": "https://www.wevideo.com/news/wevideo-instructure"
   },
   {

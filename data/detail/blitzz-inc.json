@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Other Apps Like TeamViewer: A Better Fit Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/other-apps-like-teamviewer-better-fit-guide"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/holiday-truck-roll-freeze-resolving-router-and-modem-issues-without-a-technician-visit"
-  },
-  {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "AI-Guided AR Annotation: How AI Marks Up the Live Camera For Faster Issue Resolution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/ai-guided-ar-annotation-how-ai-marks-up-the-live-camera-for-faster-issue-resolution"
   }
  ],
  "profile": {

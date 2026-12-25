@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "D2L earns five 2026 Brandon Hall Group\u2122 Excellence in EdTech Awards",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "D2L named a Leader in 40 G2 Winter 2027 Reports",
    "kind": "press",

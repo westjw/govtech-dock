@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "5 Questions to Ask Before Choosing a Microsoft 365 Backup Solution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crashplan.com/blog/5-microsoft-365-backup-questions-to-ask-vendors/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/google-workspace-backup-small-business/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Microsoft Entra ID has native recovery. Is it enough?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crashplan.com/blog/microsoft-entra-id-backup-recovery/"
   }
  ],
  "profile": {

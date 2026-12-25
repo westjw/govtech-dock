@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "index-text",
+   "first_seen": "2026-12-24",
+   "headline": "Seven Themes That Will Shape Cybersecurity in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/seven-themes-that-will-shape-cybersecurity-in-2027/"
+  },
+  {
    "date": "2026-12-16",
    "date_source": "index-text",
    "first_seen": "2026-12-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/11/palo-alto-networks-firewalls-integrate-with-aws-transit-gateway-context-sharing/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Secure SI by Design Consortium Officially Approved by U.S. Government",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/secure-si-by-design-consortium-officially-approved-by-u-s-government/"
   }
  ],
  "profile": {

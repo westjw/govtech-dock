@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "PLC common assessment data: what happens when teachers learn from each other",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/plc-common-assessment-data"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "Instructional technology rollout: start with the unit that went badly",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wayground.com/blog/instructional-technology-rollout"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wayground.com/blog/how-wayground-met-altoonas-needs-for-a-districtwide-rollout?cta_id=valueprops-case_study_altoona"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-19",
-   "headline": "Signs of excellent teaching in Alabama's classrooms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wayground.com/blog/signs-of-excellent-teaching-in-alabamas-classrooms"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "near-h1",
-   "first_seen": "2026-12-19",
-   "headline": "Signs of excellent teaching in Arizona's classrooms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wayground.com/blog/signs-of-excellent-teaching-in-arizonas-classrooms"
   }
  ],
  "profile": {

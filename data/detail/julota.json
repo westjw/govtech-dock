@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "MIH-CP Case Management: Do You Need a Nurse or a Care Navigator?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/mih-cp-case-management-do-you-need-a-nurse-or-a-care-navigator/"
+  },
+  {
    "date": "2026-12-22",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/blood-transfusions-at-home-how-mih-cp-brings-hospital-level-care-to-the-living-room/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "How AI Is Changing Youth Suicide Crisis Response",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/how-ai-is-changing-youth-suicide-crisis-response/"
   }
  ],
  "profile": {

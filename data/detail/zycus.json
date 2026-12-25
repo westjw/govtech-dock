@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Bright Horizons Selects Agentic AI Procurement Leader Zycus to Begin Procurement Transformation Across Its UK Nurseries",
    "kind": "contract",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "dateline",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "A Leader and Customer Favorite in Forrester Wave\u2122: Supplier Value Management Platforms, Q4 2026",
    "kind": "press",
@@ -35,6 +35,15 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://zycus.com/press-releases/nordea-zycus-agentic-procurement-transformation"
+  },
+  {
+   "date": "2026-08-11",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-24",
+   "headline": "AMSOL Selects Zycus for Agentic Marine Procurement",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://zycus.com/press-releases/amsol-zycus-marine-procurement-transformation"
   },
   {
    "date": "2026-03-31",
@@ -73,8 +82,8 @@
    "url": "https://zycus.com/press-releases/seqwater-selects-zycus-source-to-pay-suite"
   },
   {
-   "date": "2025-09-08",
-   "date_source": "json-ld",
+   "date": "2025-09-09",
+   "date_source": "near-h1",
    "first_seen": "2026-12-07",
    "headline": "Zycus Recognized as A Customers\u2019 Choice in 2025 Gartner\u00ae Peer Insights\u2122 \u201cVoice of the Customer\u201d for Source-to-Pay Suites",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zycus.com/press-releases/aamc-selects-zycus-merlin-suite-for-ai-powered-procurement-transformation"
-  },
-  {
-   "date": "2024-04-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Zycus develops Generative AI powered source to pay platform in collaboration with Microsoft",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zycus.com/press-releases/zycus-develops-generative-ai-powered-source-to-pay-platform-in-collaboration-with-microsoft"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-21",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Protect Your Privacy with Proton and deleteme.com",
    "kind": "press",

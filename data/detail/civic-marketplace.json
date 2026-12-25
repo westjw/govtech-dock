@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-24",
+   "headline": "Buying IT hardware on Civic Marketplace with an audit-ready file",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/buying-it-hardware-on-civic-marketplace-with-an-audit-ready-file"
+  },
+  {
    "date": "2026-12-17",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-a-k-12-school-turned-its-existing-microsoft-365-licenses-into-an-ai-powered-security-operation-in-10-weeks"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "New for Agencies: 7 updates to help you find and buy what you need, faster",
-   "kind": "product",
-   "kind_rule": "updates",
-   "url": "https://civicmarketplace.com/news/new-for-agencies-7-updates-to-help-you-find-and-buy-what-you-need-faster"
   }
  ],
  "profile": {

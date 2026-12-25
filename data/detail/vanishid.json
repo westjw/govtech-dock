@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "Cybersecurity And Online Brand Protection: What You Should Know In 2027",
    "kind": "press",
@@ -10,8 +10,8 @@
    "url": "https://vanishid.com/resources/blog/cybersecurity-and-online-brand-protection/"
   },
   {
-   "date": "2026-12-17",
-   "date_source": "json-ld",
+   "date": "2026-12-22",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "AI Data Security Concerns: The Hidden Risks Organizations Can No Longer Ignore",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://vanishid.com/resources/blog/ai-data-security-concerns-the-hidden-risks-organizations-can-no-longer-ignore/"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
+   "date": "2026-12-17",
+   "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "Cybersecurity For Manufacturing: Why Human Exposure Is A Growing Operational Risk",
    "kind": "press",
