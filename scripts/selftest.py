@@ -110397,6 +110397,61 @@ def check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish() -> int:
     return errors
 
 
+def _stages_the_board(run: str) -> bool:
+    """Can this workflow script stage data/board.json or a file under data/jd/?
+
+    Asked of every `git add` (and `git commit -a`, or one given paths) in it,
+    continued lines joined. An add with no path takes everything; a path counts
+    where it is one of those files, a directory above them, or a pattern that
+    takes them in (from the root or from inside data/). What cannot be read
+    here - a variable, a line the shell's rules do not parse - counts too: the
+    cost is one more line in a workflow, and the other way round it is a board
+    on main without its marks."""
+    import fnmatch
+    import posixpath
+    known = ("data", "data/board.json", "data/jd", "data/jd/acme.json", "board.json", "jd", "jd/acme.json")
+
+    def takes(path):
+        p = posixpath.normpath(path)
+        return p.startswith((".", "/", "~", "data/jd/", "jd/")) or any(fnmatch.fnmatch(k, p) for k in known)
+
+    for line in re.sub(r"\\\n[ \t]*", " ", run).splitlines():
+        if not re.search(r"\bgit\b.*\b(add|stage|commit)\b", line):
+            continue
+        lex = shlex.shlex(line, posix=True, punctuation_chars=";&|()")
+        lex.whitespace_split = True
+        try:
+            words = list(lex)
+        except ValueError:
+            if re.search(r"\bgit\b.*\b(add|stage)\b", line):
+                return True
+            continue
+        commands: list = [[]]
+        for w in words:
+            if w and not w.strip(";&|()"):
+                commands.append([])
+            else:
+                commands[-1].append(w)
+        for cmd in commands:
+            if "git" not in cmd:
+                continue
+            cmd = cmd[cmd.index("git") + 1:]
+            while cmd and cmd[0].startswith("-"):                  # git -C dir, git -c key=value
+                cmd = cmd[2 if cmd[0] in ("-C", "-c") else 1:]
+            verb, args = (cmd[0], cmd[1:]) if cmd else ("", [])
+            if verb in ("add", "stage"):
+                paths = [w for i, w in enumerate(args) if not w.startswith("-") or "--" in args[:i]]
+                paths = [w for w in paths if not w.startswith((":!", ":^", ":(exclude"))]
+                if not paths or any(w.startswith("--pathspec") for w in args) \
+                        or any(re.search(r"^:|[$`{]", w) or takes(w) for w in paths):
+                    return True
+            elif verb == "commit":
+                if any(re.match(r"--all$|-[^-mFCctSu]*a", w) or (not re.search(r"^-|[\s$]", w) and takes(w))
+                       for w in args):
+                    return True
+    return False
+
+
 def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
     """Ads pushed to main while a crawl runs neither stop its push nor leave a board out of step.
 
@@ -110425,6 +110480,22 @@ def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
     def ad(tag, on, *ids):
         return jd_store.entry(words(tag), "detail", on, ids)
 
+    # --- the reading of a workflow's `git add` lines, in every spelling (blind review,
+    # 2026-12-24: only two spellings of "all of it" were known, one line at a time)
+    for line, want in (("git add -A", True), ("git add --all data/", True), ("git add .", True), ("git add data", True),
+                       ("git add ./data/", True), ("git add -A -- data", True), ("git add -u", True),
+                       ("git add data/news.json \\\n    data/llm_log.jsonl \\\n    data/board.json", True),
+                       ("git add 'data/*.json'", True), ("git add data/jd/acme.json", True),
+                       ("git add -- data/jd", True), ("git add \"$F\"", True), ("git add :/", True),
+                       ("git add ':!data/news.json'", True), ("git commit -qam x", True), ("git commit --all -m x", True),
+                       ("if [ -f x ]; then git add -A; fi", True), ("cd data && git add .", True),
+                       ("git add -A -- data/llm_log.jsonl", False), ("git add data/news.json data/site_pages_index.json", False),
+                       ("git add data/admin_journal.jsonl \\\n    data/journal_archive", False),
+                       ("git commit -q -m 'git add -A'", False), ("git commit -m \"not all data/board.json\"", False),
+                       ("git add data/news.json  # not data/board.json", False), ("python scripts/links.py --all data", False)):
+        if _stages_the_board(line) is not want:
+            errors += fail(f"{line!r} is read as {'not ' if want else ''}able to stage the board or data/jd")
+
     # --- every step that may push the board or the ads puts them in step first
     for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         for name, job in ((_mini_yaml(f.read_text()).get("jobs") or {}).items()):
@@ -110432,9 +110503,11 @@ def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
             carries = False
             for st in steps:
                 run = "\n".join(x for x in str(st.get("run") or "").splitlines() if not x.lstrip().startswith("#"))
-                carries = carries or bool(re.search(r"git add (-A\s*$|-A -- data\s*$|.*data/(board\.json|jd))", run, re.M))
+                adds = _stages_the_board(run)
+                carries = carries or adds
                 # (the keep-the-bill step puts main back whole and adds the spend log alone)
-                if not carries or "git push" not in run or "git reset -q --hard origin/main" in run:
+                if not carries or "git push" not in run \
+                        or ("git reset -q --hard origin/main" in run and not adds):
                     continue
                 if not re.search(r"git pull --rebase.*?python scripts/merge_decisions\.py --after-rebase\s*\n\s*git push",
                                  run, re.S) or run.count("git push") != run.count("--after-rebase"):
