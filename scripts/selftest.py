@@ -43569,6 +43569,11 @@ def check_a_search_for_a_company_we_track_says_so() -> int:
     src = html[i:j + 2] if i >= 0 and j > i else ""
     if "function emptyJobs(" not in src:
         return errors + fail("index.html: emptyJobs is gone")
+    # ...and the page's own unreadSince, which it calls for a board that will not read
+    i = html.find("function unreadSince(")
+    src += "\n" + html[i:html.find("\n}\n", i) + 2]
+    if "function unreadSince(" not in src:
+        return errors + fail("index.html: unreadSince is gone, and emptyJobs calls it")
 
     # ONE ROUTE EACH. The first version of these fixtures let every case be
     # rescued by the host match, so a mutation reverting the name compare to a
@@ -109066,6 +109071,11 @@ def check_a_search_the_quota_pill_empties_offers_the_roles_it_hides() -> int:
     src = html[i:j + 2] if i >= 0 and j > i else ""
     if "function emptyJobs(" not in src:
         return errors + fail("index.html: emptyJobs is gone")
+    # ...and the page's own unreadSince, which it calls for a board that will not read
+    i = html.find("function unreadSince(")
+    src += "\n" + html[i:html.find("\n}\n", i) + 2]
+    if "function unreadSince(" not in src:
+        return errors + fail("index.html: unreadSince is gone, and emptyJobs calls it")
     orgs = [{"id": "gis-webtech", "name": "GIS WebTech", "website": "https://giswebtech.com",
              "open_roles": 0, "enumerable": False}]
     pre = ("const esc=s=>String(s==null?'':s).replace(/[&<>\"']/g,"
@@ -111706,7 +111716,8 @@ def check_the_nightly_carries_the_job_ads_over_a_moved_main() -> int:
         seed = _git_repo(tmp / f"{name}-seed")
         (seed / "data").mkdir()
         (seed / "scripts").mkdir()
-        for f in ("merge_decisions.py", "merge_data.py", "journal.py", "jd_store.py", "privacy.py", "brand.py"):
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py", "jd_store.py", "ad_contacts.py",
+                  "privacy.py", "brand.py"):
             shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
         shutil.copy2(ROOT / "data" / "brand.json", seed / "data" / "brand.json")   # (brand.py reads it)
         (seed / ".gitignore").write_text("__pycache__/\n")
