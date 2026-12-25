@@ -24,8 +24,9 @@ instead of keeping a wrong date for ever.
 
 WHAT IT ASKS is news.shelf_door, the same function the sweep's merge applies:
 furniture (rule 5, which includes a label several different stories were
-headed with) and one story at several addresses (rule 8). Nothing is re-dated,
-re-worded or added; an item either stands as stored or leaves.
+headed with) and one story at several addresses (rule 8). Nothing is re-dated
+or added; an item stands as stored or leaves, but for one thing: a real headline
+with a card's date and reading time glued to it stands without them.
 
 THE SHARED MACHINE DATES (RULE 7) ARE LISTED, AND LEAVE ONLY WITH --dates. The
 sweep asks rule 7 once, of an item it is reading for the first time, with the
@@ -83,6 +84,11 @@ def hold(store: dict, ids: list | None = None, dates: bool = False, skip=()) -> 
             refused += late
         elif late:
             listed[cid] = len(late)
+        # a story's own headline with a card's date and reading time on it stands
+        # without them (news.without_chip): the one thing this command re-words
+        clean = {str(it.get("url")): it["headline"] for it in kept}
+        for it in rec["items"]:
+            it["headline"] = clean.get(str(it.get("url")), it.get("headline"))
         if not refused:
             continue
         gone = {str(it.get("url")) for it in refused}

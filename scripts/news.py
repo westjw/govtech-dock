@@ -1184,12 +1184,50 @@ def _slug(u: str) -> str:
         return ""
 
 
+def _copy_slug(u: str) -> str:
+    """The last path segment without the "-2" a site adds to a second copy."""
+    return re.sub(r"-\d{1,2}\Z", "", _slug(u))
+
+
+_WORD4 = re.compile(r"[^\W\d_]{4,}")
+
+
+def names_its_address(head: str, url: str) -> bool:
+    """Whether a headline is this address's own: three words or more of it stand in
+    the address's last segment, and they are most of the one or of the other. A
+    label ("Want to learn more?", a site's own name) is in no story's address."""
+    said, at = set(_WORD4.findall(norm(head))), set(_WORD4.findall(_slug(url).lower()))
+    both = said & at
+    return len(both) >= 3 and (len(both) >= 0.6 * len(at) or len(both) >= 0.8 * len(said))
+
+
+def without_chip(it: dict) -> dict | None:
+    """The item with the card's date and reading time taken off its headline, or
+    None where what is left is not that story's headline: four words, no chip,
+    and named by the item's own address."""
+    head = str(it.get("headline") or "")
+    if not READ_CHIP.search(norm(head)):
+        return None
+    left = _headline(head)[0]
+    # (a long one is a card's title and its teaser run together: read again instead)
+    if left == head or not MIN_HEAD <= len(left) <= 160 or len(left.split()) < 4 or furniture(left) \
+            or not names_its_address(left, str(it.get("url") or "")):
+        return None
+    return {**it, "headline": left}
+
+
 def _one_story(group: list) -> bool:
     """Whether items sharing a headline are one story at several addresses:
     every one reachable from the first through a pair dated within a day of
-    each other (a time zone) or standing at the same last path segment."""
+    each other (a time zone) or standing at the same last path segment (a
+    site's "-2" for a second copy of it aside)."""
     def near(a: dict, b: dict) -> bool:
         if _slug(a.get("url")) and _slug(a.get("url")) == _slug(b.get("url")):
+            return True
+        # ("-2" is a copy only of an address that says the headline: /release-1
+        # and /release-2 under one label are two releases)
+        if _copy_slug(a.get("url")) == _copy_slug(b.get("url")) \
+                and names_its_address(a.get("headline") or "", str(a.get("url") or "")):
             return True
         try:
             return abs((dt.date.fromisoformat(str(a.get("date")))
@@ -1212,7 +1250,14 @@ def shelf_door(items: list) -> tuple[list, list]:
     kept, refused = [], []
     for it in items:
         why = furniture(it.get("headline") or "")
-        if why:
+        # A REAL HEADLINE WITH THE CARD'S CHIP ON IT IS CLEANED, NOT REFUSED
+        # (2026-12-24: YuJa's 16 college announcements and KYND's ten were due
+        # to leave, "read again on the next sweep" - which follows 12 articles
+        # of a newsroom at most, and only what its first page still lists).
+        clean = without_chip(it) if why else None
+        if clean:
+            kept.append(clean)
+        elif why:
             refused.append({**it, "why": why})
         else:
             kept.append(it)
@@ -1244,6 +1289,19 @@ def shelf_door(items: list) -> tuple[list, list]:
         if len(group) < 2:
             continue
         if not _one_story(group):
+            # EXCEPT THE STORIES WHOSE OWN ADDRESS SAYS THE SAME WORDS: "DroneShield
+            # Appoints Non-Executive Director" is both of two appointments' headline,
+            # at .../non-executive-director-lynne-saint and at the other's name, and
+            # both were due to leave (2026-12-24). One is kept per address, its
+            # "-2" copies aside.
+            own: dict[str, dict] = {}
+            for it in sorted(group, key=lambda x: (str(x.get("date") or ""), str(x.get("url") or ""))):
+                if names_its_address(it.get("headline") or "", str(it.get("url") or "")):
+                    own[_copy_slug(it.get("url"))] = it          # (the newest copy)
+            stays = {id(it) for it in own.values()}
+            group = [it for it in group if id(it) not in stays]
+            if not group:
+                continue
             head = str(group[0].get("headline") or "")[:40]
             why = (f"5. headline {head!r} stands on {len(group)} items of different dates: "
                    f"a label, not any one story's headline")

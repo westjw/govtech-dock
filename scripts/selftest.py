@@ -23704,6 +23704,54 @@ def check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered() -> i
     return errors
 
 
+def check_the_news_shelf_never_drops_a_real_story() -> int:
+    """A REAL HEADLINE IS CLEANED OR KEPT, NEVER REFUSED AS FURNITURE (2026-12-24).
+    The first full look at what news_door.py took out found real stories with no
+    copy left: YuJa's 16 college announcements and KYND's ten, for the reading
+    time glued to their headlines, and both of DroneShield's two appointments,
+    for sharing one headline. "The next sweep reads them again" follows 12
+    articles of a newsroom at most."""
+    import news
+    errors = 0
+    it = lambda slug, head, day: {"url": f"https://zephyr.test/news/{slug}", "headline": head, "date": day}  # noqa: E731
+    say = lambda got: [(x["url"].rsplit("/", 1)[-1], x["headline"]) for x in got]  # noqa: E731
+    chip = [it("boise-college-chooses-zephyr", "Boise College Chooses Zephyr Panorama December 23, 2026 | < 1 min read", "2026-12-23"),
+            it("carson-underwriting-selects-zephyr-offering", "\u2022 2 min read Carson Underwriting selects Zephyr for new offering", "2026-10-26")]
+    kept, off = news.shelf_door(chip)
+    if off or say(kept) != [("boise-college-chooses-zephyr", "Boise College Chooses Zephyr Panorama"),
+                            ("carson-underwriting-selects-zephyr-offering", "Carson Underwriting selects Zephyr for new offering")]:
+        errors += fail(f"a story's own headline with a card's date and reading time on it: kept {say(kept)}, refused "
+                       f"{say(off)}: it is cleaned and it stands")
+    if news.shelf_door(kept) != (kept, []):
+        errors += fail("a cleaned headline does not stand as it is on the next sweep")
+    import news_door
+    store = {"zephyr": {"checked_on": "2026-12-24", "state": "items", "items": [dict(x) for x in chip]}}
+    gone, _l = news_door.hold(store)
+    if gone or [x["headline"] for x in store["zephyr"]["items"]] != [x["headline"] for x in kept]:
+        errors += fail(f"news_door.py leaves the chip on a headline it keeps, or takes it out: {say(store['zephyr']['items'])}")
+    label = [it("sow-vs-pws-vs-soo", "Requirements December 2026 \u00b7 7 min read", "2026-12-24")]
+    if news.shelf_door(label)[0]:
+        errors += fail("a card's label and reading time alone stands as a headline")
+    two = [it("zephyr-appoints-non-executive-director-a-saint", "Zephyr Appoints Non-Executive Director", "2026-09-28"),
+           it("zephyr-appoints-non-executive-director-r-dammery", "Zephyr Appoints Non-Executive Director", "2026-12-08")]
+    kept, off = news.shelf_door(two)
+    if off or len(kept) != 2:
+        errors += fail(f"two appointments under one headline, each at an address that says it: refused {say(off)}")
+    stray = it("agentic-forecasting", "Zephyr Appoints Non-Executive Director", "2026-10-22")
+    kept, off = news.shelf_door(two + [stray])
+    if say(off) != [(stray["url"].rsplit("/", 1)[-1], stray["headline"])] or len(kept) != 2:
+        errors += fail(f"a third story under their headline, at an address that is not about it: refused {say(off)}")
+    copies = [it(f"weekly-webinar-zephyr-intelligence{n}", "Weekly Webinar: Zephyr Intelligence", d)
+              for n, d in (("", "2026-10-15"), ("-2", "2026-10-29"), ("-4", "2026-11-12"))]
+    kept, off = news.shelf_door(copies)
+    if [x["date"] for x in kept] != ["2026-11-12"]:
+        errors += fail(f"one post printed three times (-2, -4) stands {len(kept)} times: the newest is the one kept")
+    more = [it(s, "Want to learn more?", d) for s, d in (("series-b", "2026-01-05"), ("translink", "2026-05-06"))]
+    if news.shelf_door(more)[0]:
+        errors += fail("a label heading two different stories stands")
+    return errors
+
+
 def check_the_news_door_command_only_takes_out() -> int:
     """news_door.py HOLDS THE STORE TO THE DOOR AND DOES NOTHING ELSE (2026-12-24).
 
@@ -140474,6 +140522,7 @@ def main() -> int:
     errors += check_news_headline_is_the_articles_own_and_furniture_is_refused()
     errors += check_the_news_sweep_says_what_it_did_and_when_the_site_last_answered()
     errors += check_the_news_door_command_only_takes_out()
+    errors += check_the_news_shelf_never_drops_a_real_story()
     errors += check_news_reader_pairs_each_headline_with_its_own_date()
     errors += check_news_reader_keeps_only_the_companys_own_links()
     errors += check_news_reader_drops_a_url_python_cannot_parse()
