@@ -969,25 +969,38 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     fetch). `ats.note_refused` keeps the host under `ats.refusal_key` (lower
     case, no port, no trailing dot, no leading 'www.': the www/apex twin and
     http are one target) in memory and in the file `GOVTECH_DOCK_REFUSED_HOSTS`
-    names, which refresh.yml's four crawling steps of one night share
-    (refresh.py, fetch_logos.py, read_descriptions.py, build_board.py); from
-    then nothing is sent there - not robots.txt, another path, endpoint, API or
-    method, nor a browser request (`render_fetch.may_ask`, `refused_earlier`) -
-    until `ats.REFUSED_FOR` (20 h) has passed, so the next night asks once more
-    the same way. No other machine, network, browser, address form or door is
-    tried: `workday_snapshot.py` refuses to run (`PAUSED`); `bot_auth.py --try`
+    names - `${{ runner.temp }}/refused_hosts.json`, set on every crawling step
+    of every workflow (`_WBA_CRAWLING_STEPS`), so the steps of ONE job share it
+    (refresh.yml's refresh.py, fetch_logos.py, read_descriptions.py and
+    build_board.py among them); from then nothing is sent there - not
+    robots.txt, another path, endpoint, API or method, nor a browser request
+    (`render_fetch.may_ask`, `refused_earlier`) - for the rest of that job.
+    THE MEMORY IS THE JOB'S (decided 2026-12-25, "comply with cloudflare"): it
+    is not kept across workflows or days, so a later scheduled run, from the
+    same GitHub network, may ask once more the same way; that is not another
+    machine or network. Do not build cross-workflow persistence for it.
+    (`ats.REFUSED_FOR` only ends the memory of a process that outlives a job,
+    such as the desk's server; /crawler states no hours.) A 429's hold is the
+    job's too: written into the same file ("holds"), so a later step waits it
+    out and a 429 after it is "429 again". No other machine, network,
+    browser, address form or door is tried: `workday_snapshot.py` refuses to run (`PAUSED`); `bot_auth.py --try`
     runs on GitHub Actions only; the desk asks nothing `admin.desk_refusal`
     names (a company in Blocked boards, a board or host the last GitHub run
     recorded refused, a host this process holds refused, Rippling and Gusto
     boards, Workday while PAUSED); the Blocked queue's "Retry now" is gone and
-    `act_retry_board` asks nothing. A 429 in a browser stops that page's
-    requests to that host (a browser cannot honour Retry-After) and does not
-    refuse the host for the run. Known gaps, the owner's to rule: the key is
-    the host, so a refusal at careers.example.com does not cover
-    api.example.com; and a person's hand run on the Mac (`fetch_logos.py
-    --retry`, `blocked_sources.py --check`, a sweep) reads no record of what the
-    last nightly was refused unless it says so itself - never run one at a
-    host that refused.
+    `act_retry_board` asks nothing; `blocked_sources.py --check` runs on GitHub
+    Actions only; `fetch_logos.py` never re-asks a company whose last logged
+    note was a refusal, `--retry` included. A 429 in a browser stops that
+    page's requests to that host (a browser cannot honour Retry-After) and is
+    handed to ats's gate (`render_fetch.hold_browser_429` ->
+    `ats.hold_429`), so the plain requests wait it out and a 429 after it
+    refuses the host for the job. Known gaps, the owner's to rule: the key is
+    the host name, so a refusal at careers.example.com does not cover
+    api.example.com; a browser page drawn while a 429 hold runs does not wait
+    for its other hosts' requests (/crawler says the hold of the plain
+    requests only); and a person's hand run on the Mac (a sweep) reads no
+    record of what the last job was refused unless it says so itself - never
+    run one at a host that refused.
   - **R3, one honest identity.** Plain requests send `ats.UA` (robots.py's `UA`
     is the same string, kept in step by selftest); every headless browser
     (render_fetch, render_floor, discover_js, find_site_boards, page_reader)
@@ -1012,11 +1025,15 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     `co-data-obtained-around-a-refusal-on-the-site`.
   - /crawler (functions/crawler.js) says only what the code keeps:
     `check_the_crawler_page_says_what_the_crawler_does` pins its words and its
-    numbers (`ats.HOLD_MAX`, `ats.REFUSED_FOR`, both user agents);
-    `check_the_crawler_asks_robots_before_every_request`, the
+    numbers (`ats.HOLD_MAX`, `ats.HOST_PAUSE`, both user agents; that
+    `ats.REFUSED_FOR` outlasts any job, and that no workflow keeps the job's
+    file); `check_the_crawler_asks_robots_before_every_request`, the
     `check_a_refused_host_*`, `check_a_refusal_is_shared_by_every_step_of_the_run`,
-    `check_a_long_retry_after_is_never_asked_early` and
-    `check_a_refusal_is_held_for_the_hours_the_crawler_page_says` the
+    `check_a_429_hold_is_honoured_by_the_jobs_later_steps`,
+    `check_a_long_retry_after_is_never_asked_early`, the browser's
+    `check_every_redirect_hop_a_browser_takes_is_asked_first` and
+    `check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows`,
+    and `check_a_refusal_is_the_jobs_and_is_not_kept_for_good` the
     behaviour. Change the code, the page and the checks together.
 - **The crawler honours robots.txt, and says who it is (owner, 2026-10-09).**
   Every PAGE read asks first (`scripts/robots.py`), AT EVERY REDIRECT HOP:
@@ -6452,27 +6469,28 @@ round.
   answers a challenge the board is unread, never zero (open problem
   `co-rippling-boards-unread-cloudflare-challenge`), and the desk asks nothing
   of a Rippling board. The practice as it was, kept as history:
-- **Rippling is read from its board API, not its page (2026-12-19).** From
+- **Rippling WAS read from its board API, not its page (2026-12-19 until
+  2026-12-25, WITHDRAWN above; past tense from here on).** From
   the 2026-12-18 refresh, ats.rippling.com/<slug>/jobs answered our crawler
   with a Cloudflare challenge (HTTP 403, `cf-mitigated: challenge`) on 40 of
   42 boards: a bot check, not a rate limit, and never got around. The list
   that page renders, api.rippling.com/platform/api/ats/v1/board/<slug>/jobs,
-  answers the same honest crawler (no robots.txt there), one entry a place
-  under one uuid; `fetch_rippling` keeps one row a uuid, and the posting's
-  record .../jobs/<uuid> gives the ad (description parts) and
+  answered the same honest crawler (no robots.txt there), one entry a place
+  under one uuid; `fetch_rippling` kept one row a uuid, and the posting's
+  record .../jobs/<uuid> gave the ad (description parts) and
   payRangeDetails (rangeStart/rangeEnd/currency/frequency) behind
   FETCH_DETAILS. **The row's identity is the old path's**: title, the BOARD
   url, no location - promoting the posting url or the stated place would
   re-key every Rippling role (the owner's call); the 2026-12-17 ids of
   codehs, parentsquare, urban-sdk, journal-technologies, routeware and
   modern-campus were reproduced from the API (one modern-campus role had
-  closed). A 404 from the API falls back to the page once; if the page does
-  not serve it either, the record is the API's 404 (gone: an unknown slug
+  closed). A 404 from the API fell back to the page once; if the page did
+  not serve it either, the record was the API's 404 (gone: an unknown slug
   answers it), the page's answer after it. A challenge (any cf-mitigated),
-  a 401/403 or a 429 from either is unreadable, the page is never asked
-  after the API refused, and a refused posting record stops the rest of the
-  night's records. The API's reads never leave api.rippling.com
-  (same_host). `selftest.check_rippling_*` hold each of these. `board_says`
+  a 401/403 or a 429 from either was unreadable, the page was never asked
+  after the API refused, and a refused posting record stopped the rest of the
+  night's records. The API's reads never left api.rippling.com
+  (same_host). `selftest.check_rippling_*` held each of these. `board_says`
   still reads the hosted page, so proving a NEW Rippling board's owner meets
   the challenge.
 - **A plan is read before it is written, and a reader's doubt holds the
@@ -12735,7 +12753,7 @@ or challenge rule moves with it, and the User-Agent keeps its product token
   PAUSED: Workday is asked from GitHub's nightly, and its tenants come back
   there or not at all.
   **Turning it on, only on his word that Cloudflare approved the form:**
-  (1) on the owner's Mac (the key is there), `python3 scripts/bot_auth.py --try
+  (1) in a GitHub Actions workflow (the `WEB_BOT_AUTH_KEY` secret), `python3 scripts/bot_auth.py --try
   https://crawltest.com/cdn-cgi/web-bot-auth` must print `HTTP 200` (401
   "unknown public key" = not registered yet). `--try URL` sends ONE GET signed
   whatever the switch says - the crawler's User-Agent, robots.txt asked first

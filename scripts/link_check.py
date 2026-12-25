@@ -614,15 +614,18 @@ def _register_row(kind: str, rows: list, day: str) -> dict:
         says = (f"At the weekly link check of {day} the website on file for {n} published companies "
                 f"answered with a refusal or a server error, or hung up, each for at least {PILE_CHECKS} checks "
                 f"running; the longest since {oldest}. By answer: {reasons}. This is the site turning the "
-                f"check's network or its user agent away, not a dead site, and a browser may open every "
-                f"one: these are kept apart from the websites that do not answer at all. {listing}")
-        # (it proposed "running the check from another network" until 2026-12-25:
-        # a site that refused the crawler is left alone - the owner, "comply
-        # with cloudflare" - and the only cure is the crawler being let in)
-        nxt = ("Nothing to fix on the records. Open a few in a browser to confirm they load. A site "
-               "that turns the check away is left alone: it is not asked again by any other door. If "
-               "the count keeps growing the cure is on the crawler's side - Cloudflare verifying the "
-               "crawler (Web Bot Auth), or the site letting it in - never one record at a time.")
+                f"check's network or its user agent away, not a dead site: these are kept apart from the "
+                f"websites that do not answer at all. {listing}")
+        # (it proposed "running the check from another network" until 2026-12-25,
+        # and "open a few in a browser" until later that day: a site that
+        # refused the crawler is left alone - the owner, "comply with
+        # cloudflare" - no person's browser is a way round it, and the only
+        # cure is the crawler being let in)
+        nxt = ("Nothing to fix on the records, and none of them is opened by hand. A site that turns the "
+               "check away is left alone until Cloudflare verifies the crawler (Web Bot Auth) or the site "
+               "lets it in: no other door, machine or network asks it, nor a person's browser; only the "
+               "weekly check itself asks again, the same way. If the count keeps growing the cure is on "
+               "the crawler's side, never one record at a time.")
     elif kind == "hidden":
         subject = f"{n} published companies show no website: the link check hides it (spam or for sale)"
         says = (f"At the weekly link check of {day} the website on file for {n} published companies read as "

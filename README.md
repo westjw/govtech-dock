@@ -48,13 +48,20 @@ public page is `functions/crawler.js`, served at `/crawler`):
 
 - It asks `robots.txt` before **every** request, the JSON APIs and feeds above
   included, a POST search included, and at every redirect hop.
-- It paces each host and honours a 429's `Retry-After` once, from the same
-  machine. A refusal (robots.txt, 401/403, a second 429, a bot challenge)
-  leaves that site alone for the run: no other machine, network, browser or
-  address is tried, and the company reads **Unknown**, never "None found".
+- It paces each host and honours a 429's `Retry-After` (up to five minutes)
+  once, from the same machine; the hold is shared by the job's later steps.
+- A refusal (a 401/403, a 429 again after its wait, a `Retry-After` longer
+  than five minutes, `robots.txt` itself answering 401/403/429, a bot
+  challenge) leaves that host alone for the rest of the GitHub Actions job:
+  its steps share one list (`GOVTECH_DOCK_REFUSED_HOSTS`), which is not kept
+  after the job, so a later scheduled run may ask again. No other machine,
+  network, browser or address form is tried, and the company reads
+  **Unknown**, never "None found". A host is its name: the www twin, http and
+  a port are the same host. A `robots.txt` `Disallow` is not a refusal of the
+  host: it closes only the addresses it names.
 - A page is rendered in a headless browser only when it answered normally but
   draws its jobs with JavaScript; the browser asks `robots.txt` for every
-  request it makes.
+  request and redirect hop it makes, and runs no service worker or WebSocket.
 - Workday refuses GitHub's runners. Its read from the owner's Mac is **paused**
   (since 2026-12-25) until Cloudflare authorizes the crawler, so Workday boards
   read Unknown until then.

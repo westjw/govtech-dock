@@ -1,5 +1,5 @@
 {
- "_comment": "Written by scripts/workday_snapshot.py on the owner's machine; read by ats.fetch when GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml). Never edit by hand.",
+ "_comment": "NO LONGER READ: paused 2026-12-25 on the owner's word (\"comply with cloudflare, pause the mac workday read until we are authorized\"). Workday is asked live from GitHub Actions like every other board, and scripts/workday_snapshot.py asks nothing and writes nothing (PAUSED) until the owner adds an explicit switch for it, after the authorization. Written until then by scripts/workday_snapshot.py on the owner's machine and read by ats.fetch when GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml), which no workflow sets now. Kept as the record of the last read. Never edit by hand.",
  "boards": {
   "[\"adtran\", \"wd3\", \"ADTRAN\"]": {
    "read_at": "2026-12-25T12:10:02+00:00",

@@ -14,32 +14,58 @@
  * cloudflare", answering Cloudflare's BotBase review, which found the page
  * said more than the crawler did: the JSON feeds and POST searches never
  * asked robots.txt, and Workday boards GitHub was refused were read again
- * from the owner's Mac). Since then robots.txt is asked before every request
- * and at every redirect hop, feeds and APIs included (ats._asked, ats.follow,
- * render_fetch.route_rule); a robots.txt Disallow keeps out that address, not
- * the host. A refusal - a 401 or 403, a 429 that comes again once its
- * Retry-After was honoured, a Retry-After longer than ats.HOLD_MAX (300 s,
- * "five minutes" below), robots.txt itself answering 401/403/429, a
- * challenge (robots.challenge) - is noted for the host (ats.note_refused,
- * keyed by ats.refusal_key: www/apex and http are one site) in the file
- * GOVTECH_DOCK_REFUSED_HOSTS names, which the steps of one nightly run share
- * (refresh.yml), and nothing is sent there again until ats.REFUSED_FOR (20
- * hours) has passed (ats.refused_host): no other machine, network, browser,
- * endpoint or address form is tried. The headless browser renders only a page
- * that answered normally, asks robots.txt for each request it makes, drops
- * every request to a refused host (render_fetch.may_ask), refuses the host
- * for the run on a 401/403 to the page or its data requests or on a
- * challenge, and stops a page's requests to a host that answers it 429 (it
- * cannot honour Retry-After). Every browser reader sends render_fetch.UA.
+ * from the owner's Mac). Claim by claim, as the code keeps it:
+ *   - robots.txt is asked before every request and at every redirect hop,
+ *     feeds, APIs and POSTs included (ats._asked, ats.follow); a Disallow
+ *     closes that address, never the host;
+ *   - requests to one host start at least ats.HOST_PAUSE (0.5 s, "half a
+ *     second") apart, keyed like a refusal (ats._gate_key is
+ *     ats.refusal_key; Workday's tenants share one gate);
+ *   - a 429 holds that host's gate for its Retry-After (ats.RATE_LIMIT_PAUSE
+ *     where it names none), written into the job's file so the job's later
+ *     steps wait it out too (ats._hold, "holds"); a 429 after that hold, or
+ *     a Retry-After longer than ats.HOLD_MAX (300 s, "five minutes"), refuses
+ *     the host for the job;
+ *   - a refusal - a 401 or 403, that lasting 429, robots.txt itself
+ *     answering 401/403/429 (robots.py), a challenge at any status
+ *     (robots.challenge) - is noted for the host (ats.note_refused, keyed by
+ *     ats.refusal_key: the host name, so www/apex, http and a port are one,
+ *     another host name another) in the file GOVTECH_DOCK_REFUSED_HOSTS
+ *     names in the job's runner temp directory, which that job's steps share
+ *     and nothing keeps after the job: a later scheduled run, from the same
+ *     GitHub network, may ask again. Nothing is sent to a noted host
+ *     (ats.refused_host, at the gate, robots.txt included). The page says
+ *     no number of hours: ats.REFUSED_FOR (20 hours) only ends the memory of
+ *     a process that outlives a job, and no job lasts that long;
+ *   - no other machine, network, browser, endpoint, address form or hand-run
+ *     is used to get round a refusal (workday_snapshot.py and bot_auth --try
+ *     refuse off GitHub, blocked_sources --check too, the desk refuses
+ *     recorded refusals: admin.desk_refusal);
+ *   - the headless browser opens only a page that answered normally and was
+ *     not refused (render_fetch.refusal, refused_earlier), asks robots.txt
+ *     for each request and each redirect hop it makes (route_rule,
+ *     pass_through), drops every request to a refused host (may_ask), runs
+ *     no service worker, opens no WebSocket and loads no other window
+ *     (service_workers="block", no_sockets, only_this_page); a 401/403 to
+ *     the page or its data requests or a challenge refuses the host for the
+ *     job (note_run_refusal); a 429 stops the page's requests to that host
+ *     and holds the host at ats's gate (hold_browser_429 -> ats.hold_429) -
+ *     it cannot wait out a Retry-After itself, and a page drawn while a
+ *     hold runs is not made to wait for its other hosts' requests, so the
+ *     429 sentence is said of the crawler's plain requests;
+ *   - every browser reader sends render_fetch.UA.
  * Change the code and this page together
  * (check_the_crawler_page_says_what_the_crawler_does pins the words and the
- * numbers, check_the_crawler_asks_robots_before_every_request,
+ * numbers; check_the_crawler_asks_robots_before_every_request,
  * check_a_refused_host_is_asked_nothing_more_this_run,
  * check_a_refusal_is_shared_by_every_step_of_the_run,
- * check_a_long_retry_after_is_never_asked_early and
- * check_a_refusal_is_held_for_the_hours_the_crawler_page_says the
- * behaviour). The "Who runs it" paragraph waits on the owner's own facts: add
- * nothing to it that he has not given.
+ * check_a_429_hold_is_honoured_by_the_jobs_later_steps,
+ * check_a_long_retry_after_is_never_asked_early,
+ * check_every_redirect_hop_a_browser_takes_is_asked_first,
+ * check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows
+ * and check_a_refusal_is_the_jobs_and_is_not_kept_for_good the behaviour).
+ * The "Who runs it" paragraph waits on the owner's own facts: add nothing
+ * to it that he has not given.
  *
  * SIGNING IS PAUSED (owner, 2026-12-23: "Pause signing until verified"): while
  * scripts/bot_auth.py's CLOUDFLARE_VERIFIED is "", nothing is signed and this
@@ -118,26 +144,37 @@ platforms publish for them</li>
 <li>Before every request it asks the site's <code>robots.txt</code> whether that address may be read,
 and obeys the answer. That holds for job-board APIs and JSON feeds as much as for pages, for a
 search sent by POST, and at every redirect: each new address is asked before it is requested. An
-address <code>robots.txt</code> closes is never requested.</li>
-<li>It paces its requests to each host. When a site answers HTTP 429 it sends that site nothing more
-until the wait the site's <code>Retry-After</code> asks has passed, and then may ask once more, from
-the same machine. A <code>Retry-After</code> longer than five minutes is not waited out: the crawler leaves
-that site alone for the rest of the run instead.</li>
-<li>When a site refuses it (it answers 401 or 403, it still answers 429 after that wait, its
-<code>robots.txt</code> itself answers 401, 403 or 429, or it shows a challenge or CAPTCHA) the crawler
-leaves that site alone for the rest of the run. The refusal goes on a list shared by every step of
-that night's run, and no step sends the site anything more: no page, feed, API, POST or
-<code>robots.txt</code>, at any form of its address (with or without <code>www</code>, by http or
-https). A refusal is held for 20 hours; the next night's run asks once more, in the same way. It
-never solves a challenge and never tries another way in: not from another machine or network, not
-in a browser, not at another form of the site's address. Jobs from a site that refused
-show on the board as not read, never as no jobs.</li>
+address <code>robots.txt</code> closes is never requested. A <code>Disallow</code> closes only the
+addresses it names; it is not a refusal of the whole site.</li>
+<li>It paces its requests to each site: its plain requests (all but the headless browser's, below)
+to one site start at least half a second apart, longer for a few sites that have asked for it.</li>
+<li>When a site answers HTTP 429, the crawler's plain requests to it wait until the wait the site's <code>Retry-After</code> asks has passed, and then it may ask
+once more, from the same machine. The wait holds for the whole job: a later step of the same job
+waits it out too. A site that still answers 429 after that wait has refused the crawler. A
+<code>Retry-After</code> longer than five minutes is not waited out: the crawler leaves that site
+alone for the rest of the job instead.</li>
+<li>When a site refuses it (it answers 401 or 403, it still answers 429 after that wait, it asks for
+a wait longer than five minutes, its <code>robots.txt</code> itself answers 401, 403 or 429, or it
+shows a challenge or CAPTCHA at any status) the crawler leaves that site alone for the rest of the
+job. The refusal goes on a list that every step of that GitHub Actions job shares, and no step of
+the job sends the site anything more: no page, feed, API, POST or <code>robots.txt</code>. The list
+belongs to that one job and is not kept after it ends, so a later scheduled run, from the same
+GitHub network, may ask the site again, in the same way. It never solves a challenge and never
+tries another way in: not from another machine or network, not in a browser, not through another
+endpoint or another form of the site's address, and not by a person running it by hand or opening
+the site in their own browser. Jobs from a site that refused show on the board as not read, never
+as no jobs.</li>
+<li>A site, to the crawler, is a host name. <code>www.example.com</code> and
+<code>example.com</code> are one site, by http or https and at any port; a different host name,
+such as <code>jobs.example.com</code>, is a different site.</li>
 <li>Some pages answer normally but only show their jobs once their JavaScript runs. Only such a
 page is opened in a headless browser, never one that refused. The browser asks
 <code>robots.txt</code> for every request it makes, the page's scripts, data requests and frames
-included, and drops each one <code>robots.txt</code> closes and each one to a site that has refused
-the crawler. A 401 or 403 to the page or its data requests, or a challenge, is a refusal like any
-other; a 429 stops that page's requests to that site.</li>
+included, and again at every redirect hop of each, and drops each one <code>robots.txt</code> closes
+and each one to a site that has refused the crawler. It runs no service worker, opens no WebSocket
+and loads nothing in a window the page opens. A 401 or 403 to the page or its data requests, or a
+challenge, is a refusal like any other; a 429 stops that page's requests to that site, which the
+crawler's plain requests then wait out as above.</li>
 </ul>
 
 <h2>How to recognise it</h2>
