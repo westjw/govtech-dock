@@ -163,6 +163,7 @@ jobs:
         # below takes it instead of asking again (ats.UNIFY_NIGHT).
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
         run: python scripts/refresh.py --ci --force --render-budget 600
 
@@ -205,6 +206,7 @@ jobs:
         timeout-minutes: 20
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: python scripts/fetch_logos.py --limit 80
 
       - name: Read the job ads the board's list answer leaves out
@@ -234,6 +236,7 @@ jobs:
         timeout-minutes: 15
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: python scripts/read_descriptions.py --limit 300 --minutes 12
 
       - name: Build the job board
@@ -279,6 +282,7 @@ jobs:
         # says when.
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
           PAGE_READER: "1"
           PAGE_READER_MAX_CALLS: "350"

@@ -81,6 +81,16 @@ import ats  # noqa: E402
 import bot_auth  # noqa: E402
 bot_auth.use_key(None)
 
+# NO CHECK INHERITS A REFUSAL FOR THE RUN (2026-12-25, "comply with
+# cloudflare"). ats refuses for the rest of a run every host a response showed
+# refusing us (ats.note_refused), and the checks' stand-ins answer 403s and
+# challenges on real hosts' names one check after another, so what a response
+# shows is not noted here (the checks of it turn it on for themselves), and a
+# file of refusals named in the environment (refresh.yml's crawling steps name
+# the night's) is read by no check, nor by anything a check runs.
+ats.NOTE_REFUSALS_SEEN = False
+os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+
 # NO CHECK ASKS WHETHER THE OWNER'S MAC IS READING WORKDAY (review of
 # 2026-11-28). The wiring door asks no Workday host while
 # scripts/workday_snapshot.py holds ats.WORKDAY_JOB_LOCK, so a check run while
@@ -38499,10 +38509,12 @@ def check_the_crawler_honours_robots_txt() -> int:
     crawler, while one of its two fetchers passed as plain Chrome. The rules
     are RFC 9309's, read by robots.py itself: the stdlib parser took the first
     matching rule, ignored * and $, and lost a group at a blank line. A 4xx
-    means no rules (a 429 too, on every host but Workday's: there it is slow
-    down, kept out like a 5xx and held at the Workday gate; repair R1,
-    2026-11-28), a 5xx keeps out, and no answer is a network error, not a
-    refusal. Every PAGE reader is asked at every redirect hop - and since
+    means no rules - but a 401, a 403 or a 429 is the site refusing us, on
+    every host (2026-12-25, "comply with cloudflare": kept out, held at the
+    gate for a 429, and refused for the run; until then a 429 was "no rules"
+    on every host but Workday's, repair R1, 2026-11-28) - a 5xx keeps out,
+    and no answer is a network error, not a refusal. Every PAGE reader is
+    asked at every redirect hop - and since
     2026-12-25 ("comply with cloudflare") so is every JSON feed and POST, which
     check_every_request_asks_robots_txt_first holds.
     """
@@ -38536,11 +38548,12 @@ def check_the_crawler_honours_robots_txt() -> int:
         "m.robots-fixture": (200, "User-agent: *\nDisallow: /caf%C3%A9\nDisallow: /%7Ejoe\n"),
         # the path a server serves, asked as well as the path written
         "n.robots-fixture": (200, "User-agent: *\nDisallow: /private/\n"),
-        # A 429 IS "NO RULES" LIKE ANY 4xx, ON EVERY HOST BUT WORKDAY'S (repair
-        # R1, 2026-11-28: the first repair kept every host out for an hour on
-        # one 429, and the nightly does not retry a refusal); on a Workday
-        # host it is "slow down", kept out like a 5xx
+        # A 429 IS THE SITE REFUSING US, ON EVERY HOST (2026-12-25, "comply
+        # with cloudflare"; from repair R1, 2026-11-28, it was "no rules" on
+        # every host but Workday's), and so are a 401 and a 403
         "q.robots-fixture": (429, ""),
+        "r.robots-fixture": (401, ""),
+        "s.robots-fixture": (403, ""),
         "acmegov.wd5.myworkdayjobs.com": (429, ""),
         "wd3.myworkdaysite.com": (429, ""),
     }
@@ -38555,6 +38568,8 @@ def check_the_crawler_honours_robots_txt() -> int:
             return (200, "User-agent: *\nDisallow: /x\n")
         return files[host]
     saved = dict(robots._CACHE)
+    for host_ in files:                       # (asked here, never an answer another check left)
+        robots._CACHE.pop("https://" + host_, None)
     try:
         for url, want, why in (
                 ("https://a.robots-fixture/careers", False, "a site that says Disallow: / to every crawler"),
@@ -38601,12 +38616,14 @@ def check_the_crawler_honours_robots_txt() -> int:
                 ("https://n.robots-fixture/private;jsessionid=1/roster", False,
                  "a path parameter a Java server cuts off a closed path's segment"),
                 ("https://n.robots-fixture/jobs;v=1/roster", True, "a path parameter on an open path"),
-                ("https://q.robots-fixture/careers", True,
-                 "a site whose robots.txt answers 429, the 4xx rule: no rules (repair R1)"),
+                ("https://q.robots-fixture/careers", False,
+                 "a site whose robots.txt answers 429: the site refusing us"),
+                ("https://r.robots-fixture/careers", False, "a site whose robots.txt answers 401"),
+                ("https://s.robots-fixture/careers", False, "a site whose robots.txt answers 403"),
                 ("https://acmegov.wd5.myworkdayjobs.com/en-US/Careers", False,
-                 "a Workday host whose robots.txt answers 429: slow down, kept out like a 5xx"),
+                 "a Workday host whose robots.txt answers 429: the site refusing us"),
                 ("https://wd3.myworkdaysite.com/recruiting/acmegov/Careers", False,
-                 "Workday's other host, whose robots.txt answers 429: the same one service"),
+                 "Workday's other host, whose robots.txt answers 429: the site refusing us"),
                 ("https://acme.test/careers", True, "a reserved test domain"),
                 ("https://jobs.example.com/x", True, "a reserved example domain")):
             got = robots.allowed(url, fetch=fetch)
@@ -38626,23 +38643,21 @@ def check_the_crawler_honours_robots_txt() -> int:
         if asked.count("d.robots-fixture") != 1 or "asks crawlers" in robots.verdict(
                 "https://d.robots-fixture/x", fetch=fetch).why:
             errors += fail("a robots.txt answering 503 is asked every time, or reads as a refusal")
-        # A 429 ON robots.txt (repair R1, 2026-11-28): "no rules" for a day on
-        # every host but Workday's - the 4xx rule every board was read under
-        # until the first repair made it "slow down" for all of them, one 429
-        # keeping a shared board host (48 Paylocity boards on one) out for an
-        # hour, which the nightly does not retry. On a Workday host it is kept
-        # out like a 5xx.
-        other, wd = (robots._CACHE["https://q.robots-fixture"][1],
-                     robots._CACHE["https://acmegov.wd5.myworkdayjobs.com"][1])
-        if other.rules != [] or other.ttl != robots.TTL_RULES:
-            errors += fail(f"a robots.txt answering 429 on a host that is not Workday's is cached as "
-                           f"{other}: it is the 4xx rule, no rules, held a day")
-        if wd.rules is not None or wd.kind != "server" or wd.ttl != robots.TTL_SERVER:
-            errors += fail(f"a robots.txt answering 429 on a Workday host is cached as {wd}: it is "
-                           f"slow down, kept out like a 5xx and asked again within the hour")
-        # ...and through the real request, the gate: a 429 from Workday's
-        # robots.txt is held at the Workday gate, and a page there is not read;
-        # from any other host it touches no gate, and the page is read
+        # A 429 ON robots.txt (2026-12-25, "comply with cloudflare"): the site
+        # refusing us on every host, kept out for the hour as a 5xx is, and
+        # refused for the run (check_a_robots_txt_that_refuses_lets_nothing_out). From
+        # repair R1, 2026-11-28, it was "no rules" on every host but Workday's,
+        # which kept a shared board host (48 Paylocity boards on one) read on
+        # a single 429; Cloudflare's review asks that the refusal be honoured.
+        for base_ in ("https://q.robots-fixture", "https://acmegov.wd5.myworkdayjobs.com",
+                      "https://r.robots-fixture", "https://s.robots-fixture"):
+            ans_ = robots._CACHE[base_][1]
+            if ans_.rules is not None or ans_.kind != "refused" or ans_.ttl != robots.TTL_SERVER:
+                errors += fail(f"a robots.txt answering {ans_.detail} on {base_} is cached as {ans_}: it "
+                               f"is the site refusing us, kept out")
+        # ...and through the real request, the gate: a 429 from any host's
+        # robots.txt is held at that host's gate (Workday's one gate for all
+        # of its tenants), and a page there is not read
         import requests as _rq
 
         class SlowDown:
@@ -38672,17 +38687,11 @@ def check_the_crawler_honours_robots_txt() -> int:
                 except ats.RobotsRefused as exc:
                     got = exc
                 held = ats._HOST_NOT_BEFORE.get(gate, 0.0) > _time.monotonic() + 60
-                if gate == "workday":
-                    if not isinstance(got, ats.RobotsRefused) or got.kind != "server" or not held \
-                            or "workday" not in ats._LAST_429:
-                        errors += fail(f"a Workday host's robots.txt answering 429 did not keep the page "
-                                       f"out and hold the Workday gate: {got!r}, held {held}, "
-                                       f"{sorted(ats._LAST_429)}")
-                elif got is not page or ats._HOST_NOT_BEFORE or ats._LAST_429:
-                    errors += fail(f"a robots.txt answering 429 on a host that is not Workday's kept "
-                                   f"its page out or held a gate ({got!r}, "
-                                   f"{sorted(ats._HOST_NOT_BEFORE)}, {sorted(ats._LAST_429)}): every "
-                                   f"other board is read as before")
+                if not isinstance(got, ats.RobotsRefused) or got.kind != "refused" or not got.refusal \
+                        or not held or gate not in ats._LAST_429:
+                    errors += fail(f"a robots.txt answering 429 on {gate} did not keep the page out as "
+                                   f"a refusal and hold the gate: {got!r}, held {held}, "
+                                   f"{sorted(ats._LAST_429)}")
         finally:
             robots._rules, _rq.get, ats._host_gate = rules_was, get_was, gate_was
             ats._HOST_NOT_BEFORE.clear()
@@ -53880,11 +53889,13 @@ def check_successfactors_reads_its_career_site() -> int:
         # A POSTING WHOSE OWN PAGE SAYS IT HAS CLOSED IS NOT PUBLISHED AS OPEN
         # (with details on); one the server refuses, or that failed on the day,
         # is kept - its page said nothing about it - and a list every one of
-        # whose postings has closed is not a zero
+        # whose postings has closed is not a zero. A REFUSAL ENDS THE READ
+        # (2026-12-25, "comply with cloudflare": ats._details stops at the
+        # first refusal): the 403 on 6 leaves 7 unasked, kept as the list says
         routes = {at(0): page([row(n) for n in range(1, 8)], total=7), SF + job(1): posting(),
-                  SF + job(2): (403, None), SF + job(3): (302, SF + "/search/?q=&messageKey=jobNotFound"),
-                  SF + job(4): filled, SF + job(5): (404, None), SF + job(6): (429, None),
-                  SF + job(7): (503, None)}
+                  SF + job(2): (503, None), SF + job(3): (302, SF + "/search/?q=&messageKey=jobNotFound"),
+                  SF + job(4): filled, SF + job(5): (404, None), SF + job(6): (403, None),
+                  SF + job(7): (429, None)}
         said_ = io.StringIO()
         ats.FETCH_DETAILS = True
         with contextlib.redirect_stderr(said_):
@@ -53892,10 +53903,11 @@ def check_successfactors_reads_its_career_site() -> int:
         ats.FETCH_DETAILS = False
         kept = sorted(int(r["url"].rstrip("/").rsplit("/", 1)[-1]) - 1400000000 for r in rows or [])
         if exc or kept != [1, 2, 6, 7] or "3 of the 7 postings" not in said_.getvalue() \
-                or SF + "/search/?q=&messageKey=jobNotFound" in sent:
+                or SF + "/search/?q=&messageKey=jobNotFound" in sent or SF + job(7) in sent:
             errors += fail(f"successfactors: with details on, the postings kept are {kept}, not 1, 2, 6 "
-                           f"and 7 (3, 4 and 5 closed; 2, 6 and 7 said nothing), or it was not said "
-                           f"({said_.getvalue().strip()!r}): {exc}")
+                           f"and 7 (3, 4 and 5 closed; 2 and 6 said nothing; 7 unasked after 6's 403), or "
+                           f"it was not said ({said_.getvalue().strip()!r}), or a posting was asked after "
+                           f"the refusal: {exc}")
         ats.FETCH_DETAILS = True
         with contextlib.redirect_stderr(io.StringIO()):
             rows, exc = go(dict(routes, **{SF + job(k): filled for k in range(1, 8)}),
@@ -72480,7 +72492,8 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
             or int(st["timeout-minutes"]) > 30:
         errors += fail("the nightly's ad read can fail or stall the night's crawl: continue-on-error and a "
                        "timeout of half an hour at most")
-    if set(st.get("env") or {}) - {"WEB_BOT_AUTH_KEY"}:
+    # (and the run's file of refusals, which names no secret: 2026-12-25, "comply with cloudflare")
+    if set(st.get("env") or {}) - {"WEB_BOT_AUTH_KEY", "GOVTECH_DOCK_REFUSED_HOSTS"}:
         errors += fail(f"the nightly's ad read is handed {sorted(st.get('env') or {})}: it calls no model and "
                        f"needs no key but the signing one")
     commit = next((x for x in steps if x.get("name") == "Commit the refreshed data"), {})
@@ -92626,7 +92639,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
 
         # A robots.txt 429 IS "SLOW DOWN", NEVER "NO robots.txt" (review of
         # 2026-11-28: cached a day as allow-all, it held nothing, and the search
-        # and the details went out half a second later). Through the real
+        # and the details went out half a second later) - since 2026-12-25 the
+        # site refusing us, kept out for the hour and refused for the run
+        # ("comply with cloudflare"). Through the real
         # robots.verdict: nothing more is asked, the Workday gate is held, and the
         # sample is withdrawn, of the day.
         ats.ask_robots, robots._rules = keep[2], _ROBOTS_RULES     # (the real one: no 404 stand-in)
@@ -140504,6 +140519,526 @@ def check_the_crawler_asks_robots_before_every_request() -> int:
     return errors
 
 
+# ---- A REFUSAL IS REMEMBERED FOR THE RUN (2026-12-25, the owner: "comply with cloudflare") ----
+#
+# Cloudflare's verified-bot review: a target that refused us is left alone -
+# no other step, machine, network, endpoint or address form. ats notes every
+# refusal it sees (ats.note_refused) and sends nothing more to that host
+# (ats.refused_host; "refused earlier this run: ..."), in memory and in the
+# file GOVTECH_DOCK_REFUSED_HOSTS names, which refresh.yml's crawling steps
+# share. Every check here runs on hosts under an unregistered top-level name,
+# with requests' HTTPAdapter.send answered here, so nothing reaches a network.
+
+_CFR = "cf-refusal-fixture"
+
+
+class _CfrNet:
+    """HTTPAdapter.send answered from `routes` (url -> (status, body, headers);
+    a robots.txt not routed answers 404), every request recorded in `sent`;
+    robots.py's real reading (its _ask, its redirects, its challenge rule),
+    the run's refusals noted as the nightly notes them, into `path`. Put back,
+    the memory emptied and the fixtures' gates and robots answers dropped, on
+    the way out."""
+
+    def __init__(self, path, routes=None):
+        self.path, self.routes, self.sent = str(path), dict(routes or {}), []
+
+    def __enter__(self):
+        import requests
+        import ats
+        import robots
+        self._keep = (requests.adapters.HTTPAdapter.send, robots._rules, ats.HTTP_CACHE, ats.HOST_PAUSE,
+                      ats.NOTE_REFUSALS_SEEN, os.environ.get(ats.REFUSED_HOSTS_ENV))
+        net = self
+
+        def send(adapter, request, **kw):
+            net.sent.append((request.method, request.url))
+            status, body, headers = net.routes.get(request.url, (404, "", {}))
+            r = requests.Response()
+            r.request, r.url, r.status_code = request, request.url, status
+            r.headers.update(headers or {})
+            r._content = body.encode() if isinstance(body, str) else bytes(body or b"")
+            r._content_consumed = True
+            r.encoding = "utf-8"
+            return r
+        requests.adapters.HTTPAdapter.send = send
+        robots._rules = _ROBOTS_RULES                  # (no stand-in fetcher: the real _ask, sent here)
+        ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN = None, 0.0, True
+        os.environ[ats.REFUSED_HOSTS_ENV] = self.path
+        ats._forget_refusals()
+        self._drop()
+        return self
+
+    def _drop(self):
+        import ats
+        import robots
+        for base in [b for b in robots._CACHE if _CFR in b]:
+            robots._CACHE.pop(base, None)
+        with ats._HOST_TABLE:
+            for d in (ats._HOST_NOT_BEFORE, ats._LAST_429, ats._HOST_LAST):
+                for k in [k for k in d if _CFR in k]:
+                    d.pop(k, None)
+
+    def __exit__(self, *exc):
+        import requests
+        import ats
+        import robots
+        (requests.adapters.HTTPAdapter.send, robots._rules, ats.HTTP_CACHE, ats.HOST_PAUSE,
+         ats.NOTE_REFUSALS_SEEN, env) = self._keep
+        if env is None:
+            os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+        else:
+            os.environ[ats.REFUSED_HOSTS_ENV] = env
+        ats._forget_refusals()
+        self._drop()
+        return False
+
+    def to(self, host: str) -> list:
+        """Every request sent to `host`, robots.txt included."""
+        return [f"{m} {u}" for m, u in self.sent if up.urlsplit(u).hostname == host]
+
+
+def _cfr_raised(call):
+    try:
+        return call(), None
+    except Exception as exc:                             # noqa: BLE001 - the refusal is the point
+        return None, exc
+
+
+def check_a_refused_host_is_asked_nothing_more_this_run() -> int:
+    """A host that answered a 401 or a 403 is asked NOTHING more this run - not
+    another page, not its robots.txt, not its www/apex twin or its http
+    address, not by POST - each refused before anything is sent, "refused earlier
+    this run: ...", .refusal True; a 404 refuses nothing; and the refusal is in
+    the run's file. FAILS on any request to a refused host after its refusal."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for status in (403, 401):
+            host = f"jobs{status}.{_CFR}"
+            with _CfrNet(tmp / f"r{status}.json", {f"https://{host}/api/jobs.json": (status, "no", {})}) as net:
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{host}/api/jobs.json"))
+                if not (isinstance(exc, ats.AtsError) and exc.refusal and str(exc).startswith(f"HTTP {status}")):
+                    errors += fail(f"a {status} is not raised as a refusal (.refusal) in its own words: {exc!r}")
+                if not ats.refused_host(f"https://{host}/other") or not ats.refused_host(host.upper() + ":443"):
+                    errors += fail(f"a {status} from {host} did not refuse the host for the run")
+                before = len(net.sent)
+                for why, call in (("another page", lambda: ats._get(f"https://{host}/careers")),
+                                  ("a search by POST", lambda: ats._post_json(f"https://{host}/jobs", {"q": 1})),
+                                  ("one request", lambda: ats._one(f"https://{host}/x", stream=True)),
+                                  ("its www twin", lambda: ats._get(f"https://www.{host}/careers")),
+                                  ("its http address", lambda: ats._get(f"http://{host}/careers")),
+                                  ("a redirect to it", lambda: ats._get(f"https://hop{status}.{_CFR}/go"))):
+                    net.routes[f"https://hop{status}.{_CFR}/go"] = (302, "", {"Location": f"https://{host}/x"})
+                    _, exc = _cfr_raised(call)
+                    if not (isinstance(exc, ats.AtsError) and exc.refusal
+                            and "refused earlier this run:" in str(exc)):
+                        errors += fail(f"{why} after a {status}: {exc!r}, not 'refused earlier this run'")
+                late = [s for s in net.sent[before:] if host in s[1]]
+                if late:
+                    errors += fail(f"after {host} answered {status}, the crawler still sent {late}")
+                saved = json.loads((tmp / f"r{status}.json").read_text()) \
+                    if (tmp / f"r{status}.json").exists() else {}
+                if host not in (saved.get("hosts") or {}):
+                    errors += fail(f"a {status} refusal is not in the run's file: {saved}")
+        with _CfrNet(tmp / "r404.json", {f"https://gone.{_CFR}/a": (404, "gone", {})}) as net:
+            _cfr_raised(lambda: ats._get(f"https://gone.{_CFR}/a"))
+            if ats.refused_host(f"https://gone.{_CFR}/b"):
+                errors += fail("a 404 refused its host for the run: it is a posting gone, not a refusal")
+            # robots.txt's Disallow is about a path, never the host
+            net.routes[f"https://shut.{_CFR}/robots.txt"] = (200, "User-agent: *\nDisallow: /private/\n", {})
+            net.routes[f"https://shut.{_CFR}/open"] = (200, "{}", {})
+            _, exc = _cfr_raised(lambda: ats._get(f"https://shut.{_CFR}/private/x"))
+            got, exc2 = _cfr_raised(lambda: ats._get(f"https://shut.{_CFR}/open"))
+            if not isinstance(exc, ats.RobotsRefused) or not exc.refusal or ats.refused_host(f"shut.{_CFR}") \
+                    or got is None:
+                errors += fail(f"robots.txt's Disallow on one path refused the whole host, or was no refusal "
+                               f"({exc!r}, then {exc2!r})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_refusal_is_shared_by_every_step_of_the_run() -> int:
+    """The nightly's steps are separate processes (refresh.py, fetch_logos.py,
+    read_descriptions.py, build_board.py): a host refused in one is asked
+    NOTHING in the next one sharing the run's file, and a refusal a later
+    process notes is seen by one already running; two processes and many
+    threads noting at once lose none. FAILS if a second process sends any
+    request to a host the first refused."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    run = tmp / "refused_hosts.json"
+    child = r'''
+import json, os, sys
+sys.path.insert(0, sys.argv[1])
+import requests
+sent = []
+def send(adapter, request, **kw):
+    sent.append(request.url)
+    r = requests.Response()
+    r.request, r.url, r.status_code = request, request.url, (403 if "/deny" in request.url else 404)
+    r._content, r._content_consumed = b"", True
+    return r
+requests.adapters.HTTPAdapter.send = send
+import robots, ats, bot_auth
+bot_auth.use_key(None)
+ats.HTTP_CACHE, ats.HOST_PAUSE = None, 0.0
+said = []
+for u in [x for x in sys.argv[3].split(",") if x]:
+    try:
+        ats._get(u)
+        said.append("read")
+    except ats.AtsError as exc:
+        said.append(str(exc))
+for h in sys.argv[4].split(",") if sys.argv[4] else []:
+    ats.note_refused(h, "a child process's note")
+print(json.dumps({"sent": sent, "said": said}))
+'''
+    script = tmp / "child.py"
+    script.write_text(child)
+
+    def second(urls, notes=""):
+        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "WEB_BOT_AUTH_KEY")}
+        env[ats.REFUSED_HOSTS_ENV], env["PYTHONDONTWRITEBYTECODE"] = str(run), "1"
+        return subprocess.Popen([sys.executable, "-I", "-B", str(script), str(ROOT / "scripts"), "x",
+                                 ",".join(urls), notes], env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True)
+    try:
+        host = f"board.{_CFR}"
+        with _CfrNet(run, {f"https://{host}/api/jobs": (403, "no", {})}):
+            _cfr_raised(lambda: ats._get(f"https://{host}/api/jobs"))
+            if not ats.refused_host(host):
+                return errors + fail("a 403 did not refuse its host in the first process: the check proves nothing")
+            p = second([f"https://{host}/api/other", f"https://www.{host}/careers", f"http://{host}/x",
+                        f"https://fresh.{_CFR}/deny"], f"late.{_CFR}")
+            out, err = p.communicate(timeout=120)
+            try:
+                got = json.loads(out.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                return errors + fail(f"the second process did not run: {err[-400:]}")
+            asked = [u for u in got["sent"] if host in u]
+            if asked:
+                errors += fail(f"a second process sharing the run's file asked {asked} of a host the first "
+                               f"refused")
+            if not all(s.startswith("refused earlier this run:") for s in got["said"][:3]):
+                errors += fail(f"the second process did not say the host was refused earlier: {got['said'][:3]}")
+            if not got["sent"] or not got["sent"][-1].endswith("/deny"):
+                errors += fail(f"the second process sent nothing at all, so the check proves nothing: {got}")
+            # what the second process saw and noted is known here, already running
+            for h in (f"fresh.{_CFR}", f"late.{_CFR}"):
+                if not ats.refused_host(f"https://{h}/x"):
+                    errors += fail(f"{h}, refused in a later process, is not seen by one already running")
+            # many threads, and two processes, noting at once: none lost
+            procs = [second([], ",".join(f"p{i}-{j}.{_CFR}" for j in range(15))) for i in (1, 2)]
+            threads = [threading.Thread(target=ats.note_refused, args=(f"t{j}.{_CFR}", "a thread"))
+                       for j in range(15)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            for p in procs:
+                p.communicate(timeout=120)
+            saved = set((json.loads(run.read_text()) if run.exists() else {}).get("hosts") or {})
+            want = {f"p{i}-{j}.{_CFR}" for i in (1, 2) for j in range(15)} | {f"t{j}.{_CFR}" for j in range(15)}
+            if want - saved:
+                errors += fail(f"refusals noted at once by two processes and 15 threads were lost: "
+                               f"{sorted(want - saved)[:5]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_challenge_is_never_read_as_content() -> int:
+    """A challenge - a cf-mitigated header at ANY status (a 200 with a feed's
+    body included), SiteGround's 202 sgcaptcha (by Location, or in its body), a
+    known challenge page - raises a refusal from every sender (_get, _one,
+    _post_json, Workday's _wd_send, Phenom's _ph_send), "HTTP <status>: <host>
+    answered a challenge (...)", .refusal True, and refuses the host for the
+    run. FAILS if a cf-mitigated 200 is parsed as content."""
+    import ats
+    errors = 0
+    feed = json.dumps({"jobs": [{"title": "Account Executive"}], "total": 1})
+    cf = {"cf-mitigated": "challenge", "Content-Type": "application/json"}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for n, (why, status, headers, body, call) in enumerate((
+                ("a GET of a feed", 200, cf, feed, lambda u: ats._json(ats._get(u))),
+                ("a GET followed hop by hop", 403, cf, feed, lambda u: ats._page(u)),
+                ("one request, streamed", 200, cf, feed, lambda u: ats._one(u, stream=True)),
+                ("a POST search", 200, cf, feed, lambda u: ats._post_json(u, {"limit": 20})),
+                ("a Workday search", 200, cf, feed, lambda u: ats._wd_take(u, lambda h: ats._wd_send(h, {}))),
+                ("a Phenom search", 200, cf, feed, lambda u: ats._ph_post(u, {"q": 1})),
+                ("a 429 carrying cf-mitigated", 429, cf, "slow", lambda u: ats._get(u)),
+                ("SiteGround's 202, by Location", 202,
+                 {"Location": "/.well-known/sgcaptcha/?r=%2Fjobs"}, "", lambda u: ats._one(u, stream=True)),
+                ("SiteGround's 202, in its body", 202, {},
+                 '<meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Fjobs">', lambda u: ats._get(u)),
+                ("a known challenge page at 200", 200, {"Content-Type": "text/html"},
+                 "<html><script>window._cf_chl_opt={cvId: '3'};</script></html>", lambda u: ats._get(u)))):
+            host = f"c{n}.{_CFR}"
+            url = f"https://{host}/api/jobs"
+            with _CfrNet(tmp / f"c{n}.json", {url: (status, body, headers)}) as net:
+                got, exc = _cfr_raised(lambda: call(url))
+                if got is not None:
+                    errors += fail(f"{why}: a challenge (HTTP {status}, {headers}) was read as content: "
+                                   f"{str(got)[:80]}")
+                    continue
+                if not (isinstance(exc, ats.AtsError) and exc.refusal
+                        and str(exc).startswith(f"HTTP {status}: {host} answered a challenge (")):
+                    errors += fail(f"{why}: a challenge is not raised as one, a refusal: {exc!r}")
+                if not ats.refused_us(exc):
+                    errors += fail(f"{why}: ats.refused_us does not call a challenge a refusal: {exc!r}")
+                if not ats.refused_host(url):
+                    errors += fail(f"{why}: a challenge did not refuse {host} for the run")
+                n_sent = len(net.sent)
+                _cfr_raised(lambda: ats._get(f"https://{host}/careers"))
+                if len(net.sent) != n_sent:
+                    errors += fail(f"{why}: the host that answered a challenge was asked again: "
+                                   f"{net.sent[n_sent:]}")
+        # NOT a challenge: a page that loads Cloudflare's own scripts, a plain 202
+        with _CfrNet(tmp / "plain.json", {f"https://ok.{_CFR}/p": (200, '<script src="/cdn-cgi/challenge-platform/'
+                                                                          'scripts/jsd/main.js"></script>Jobs', {}),
+                                          f"https://ok.{_CFR}/q": (202, "", {})}):
+            got, exc = _cfr_raised(lambda: ats._get(f"https://ok.{_CFR}/p"))
+            _cfr_raised(lambda: ats._get(f"https://ok.{_CFR}/q"))
+            if got is None or ats.refused_host(f"ok.{_CFR}"):
+                errors += fail(f"a page that only loads Cloudflare's scripts, or a 202 that is no challenge, was "
+                               f"read as a challenge: {exc!r}")
+        # Rippling's own reader asks the same rule and says it as the board unread
+        if not callable(getattr(ats, "_rippling_not_challenged", None)) or "robots.challenge(" not in \
+                inspect.getsource(ats._rippling_not_challenged):
+            errors += fail("Rippling's challenge rule is not the shared one (robots.challenge)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_long_retry_after_is_never_asked_early() -> int:
+    """A 429 whose Retry-After (3600 s) is longer than the gate holds a host
+    (ats.HOLD_MAX, 300 s) is RateLimited with too_long and .refusal, and the
+    host is refused for the run: the caller's one retry - and any request after
+    the 300 s hold has gone - is refused before it is sent. A short 429 is held
+    and may be asked once more; a 429 again after its hold refuses the host.
+    FAILS if a 3600 s Retry-After is asked again after the cap."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        host, url = f"slow.{_CFR}", f"https://slow.{_CFR}/api/jobs"
+        with _CfrNet(tmp / "long.json", {url: (429, "slow", {"Retry-After": "3600"})}) as net:
+            _, exc = _cfr_raised(lambda: ats._get(url))
+            if not isinstance(exc, ats.RateLimited) or exc.too_long is not True or not exc.refusal \
+                    or exc.retry_after != 3600:
+                errors += fail(f"a 3600 s Retry-After is not RateLimited too_long and a refusal: {exc!r}")
+            hold = ats._HOST_NOT_BEFORE.get(host, 0.0) - time.monotonic()
+            if not 0 < hold <= ats.HOLD_MAX:
+                errors += fail(f"the gate holds a 3600 s Retry-After {hold:.0f} s, not at most {ats.HOLD_MAX:g}")
+            # the 300 s have passed (the hold dropped): the caller's one retry, and any other request
+            with ats._HOST_TABLE:
+                ats._HOST_NOT_BEFORE.pop(host, None)
+            n_sent = len(net.sent)
+            for why, call in (("the caller's one retry", lambda: ats._get(url)),
+                              ("a POST", lambda: ats._post_json(url, {})),
+                              ("its robots.txt read again", lambda: (ats.robots._CACHE.pop(f"https://{host}", None),
+                                                                     ats._get(f"https://{host}/x")))):
+                _, exc = _cfr_raised(call)
+                if not (isinstance(exc, ats.AtsError) and str(exc).startswith("refused earlier this run:")):
+                    errors += fail(f"{why} after a 3600 s Retry-After and the cap: {exc!r}")
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host that asked for 3600 s was asked again after the {ats.HOLD_MAX:g} s cap: "
+                               f"{net.sent[n_sent:]}")
+        # a short 429 is a hold, not a refusal; the same host answering 429 again once it has passed is one
+        host, url = f"busy.{_CFR}", f"https://busy.{_CFR}/api/jobs"
+        with _CfrNet(tmp / "again.json", {url: (429, "slow", {"Retry-After": "1"})}) as net:
+            _, first = _cfr_raised(lambda: ats._get(url))
+            if not isinstance(first, ats.RateLimited) or first.too_long or first.refusal or ats.refused_host(url):
+                errors += fail(f"a 429 asking for 1 s refused the host on its first answer: {first!r}")
+            time.sleep(1.1)                              # (the hold honoured: the gate's own wait)
+            _, again = _cfr_raised(lambda: ats._get(url))
+            if not isinstance(again, ats.RateLimited) or not again.refusal or not ats.refused_host(url):
+                errors += fail(f"a 429 again after its hold was honoured did not refuse the host: {again!r}")
+            n_sent = len(net.sent)
+            _cfr_raised(lambda: ats._get(url))
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host that answered 429 twice was asked a third time: {net.sent[n_sent:]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_robots_txt_that_refuses_lets_nothing_out() -> int:
+    """robots.txt answering a challenge (cf-mitigated at any status,
+    SiteGround's 202), a 401, a 403 or a 429 is the site refusing us: kind
+    'refused', ats.ask_robots raises it as a refusal (.refusal), the host is
+    refused for the run, and NOTHING more is sent there - not the page, not
+    robots.txt again; a browser's robots.allowed says no. RFC 9309's 404/410
+    stay allow-all and a 5xx keeps out for the hour without refusing the host;
+    a robots.txt redirect is still followed (RFC 9309 2.3.1.2). FAILS if a
+    challenged robots.txt lets the next request out."""
+    import ats
+    import robots
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for n, (why, status, headers) in enumerate((
+                ("a Cloudflare challenge", 403, {"cf-mitigated": "challenge"}),
+                ("a cf-mitigated 200", 200, {"cf-mitigated": "challenge"}),
+                ("SiteGround's 202", 202, {"Location": "/.well-known/sgcaptcha/?r=%2Frobots.txt"}),
+                ("a 401", 401, {}), ("a 403", 403, {}), ("a 429", 429, {"Retry-After": "5"}))):
+            host = f"r{n}.{_CFR}"
+            with _CfrNet(tmp / f"r{n}.json", {f"https://{host}/robots.txt": (status, "User-agent: *\nAllow: /\n",
+                                                                             headers),
+                                              f"https://{host}/jobs": (200, "{}", {})}) as net:
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{host}/jobs"))
+                if not (isinstance(exc, ats.RobotsRefused) and exc.kind == "refused" and exc.refusal
+                        and ats.refused_us(exc)):
+                    errors += fail(f"robots.txt answering {why} is not a refusal of the host: {exc!r}")
+                if ats.refused_host(host) is None:
+                    errors += fail(f"robots.txt answering {why} did not refuse the host for the run")
+                if robots.allowed(f"https://{host}/careers"):
+                    errors += fail(f"robots.txt answering {why}: a browser's robots.allowed still says yes")
+                # the next request, robots.txt's answer forgotten too: nothing is sent at all
+                robots._CACHE.pop(f"https://{host}", None)
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{host}/other"))
+                if net.to(host) != [f"GET https://{host}/robots.txt"]:
+                    errors += fail(f"robots.txt answering {why} let more out: {net.to(host)}")
+                if not str(exc).startswith("refused earlier this run:"):
+                    errors += fail(f"after robots.txt answered {why}, the next request said {exc!r}")
+                if status == 429 and ats._HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
+                    errors += fail("a robots.txt answering 429 did not hold its host at the gate")
+        for n, (status, want) in enumerate(((404, True), (410, True), (503, False))):
+            host = f"k{n}.{_CFR}"
+            with _CfrNet(tmp / f"k{n}.json", {f"https://{host}/robots.txt": (status, "", {})}):
+                ok = robots.allowed(f"https://{host}/jobs")
+                if ok is not want or ats.refused_host(host):
+                    errors += fail(f"robots.txt answering {status} reads allowed={ok} and refused="
+                                   f"{ats.refused_host(host)!r}: RFC 9309's rule is allow-all for 404/410, "
+                                   f"keep out (never refused for the run) for a 5xx")
+        # a redirect is followed, each hop asked at its gate; never to a host refused this run
+        host = f"moved.{_CFR}"
+        with _CfrNet(tmp / "moved.json", {
+                f"https://{host}/robots.txt": (301, "", {"Location": f"https://files.{_CFR}/robots.txt"}),
+                f"https://files.{_CFR}/robots.txt": (200, "User-agent: *\nDisallow: /private/\n", {})}) as net:
+            if robots.allowed(f"https://{host}/private/x") or not robots.allowed(f"https://{host}/open"):
+                errors += fail("a robots.txt that redirects is not followed to its rules (RFC 9309 2.3.1.2)")
+            ats.note_refused(f"files.{_CFR}", "a refusal noted before")
+            robots._CACHE.pop(f"https://{host}", None)
+            n_sent = len(net.sent)
+            robots.allowed(f"https://{host}/open")
+            if [u for _, u in net.sent[n_sent:] if f"files.{_CFR}" in u]:
+                errors += fail("a robots.txt redirect was followed to a host refused this run")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_resolve_never_hands_a_refusal_on_as_an_address() -> int:
+    """ats.resolve says where a walk lands for a browser about to open it. A
+    walk ending in a 401, a 403, a 429 or a challenge raises a refusal
+    (.refusal) and refuses the host for the run, so no browser opens it; a 200
+    (and a 404) is still the address. FAILS if resolve's 403 reaches a caller
+    as a URL."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for n, (status, headers) in enumerate(((403, {}), (401, {}), (429, {"Retry-After": "2"}),
+                                               (200, {"cf-mitigated": "challenge"}))):
+            host = f"walk{n}.{_CFR}"
+            start, end = f"https://start{n}.{_CFR}/careers", f"https://{host}/jobs"
+            with _CfrNet(tmp / f"w{n}.json", {start: (302, "", {"Location": end}),
+                                              end: (status, "no", headers)}) as net:
+                got, exc = _cfr_raised(lambda: ats.resolve(start))
+                if got is not None:
+                    errors += fail(f"resolve handed a {status} {headers} on as the address {got!r}: a browser "
+                                   f"would open what the site refused")
+                elif not (isinstance(exc, ats.AtsError) and exc.refusal):
+                    errors += fail(f"resolve's {status} {headers} is not raised as a refusal: {exc!r}")
+                if not ats.refused_host(end):
+                    errors += fail(f"resolve's {status} {headers} did not refuse {host} for the run")
+                n_sent = len(net.sent)
+                _cfr_raised(lambda: ats.resolve(end))
+                if len(net.sent) != n_sent:
+                    errors += fail(f"after resolve's {status}, {host} was asked again: {net.sent[n_sent:]}")
+        for status in (200, 404):
+            url = f"https://fine{status}.{_CFR}/jobs"
+            with _CfrNet(tmp / f"f{status}.json", {url: (status, "page", {})}):
+                got, exc = _cfr_raised(lambda: ats.resolve(url))
+                if got != url:
+                    errors += fail(f"resolve's {status} is not the address any more: {got!r} {exc!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_detail_loop_stops_at_the_first_refusal() -> int:
+    """ats._details, the generic per-posting loop, stops at the first refusal
+    - a 403, a challenge, a 429, robots.txt, a host refused earlier this run -
+    and leaves the rest unread; a posting merely gone (404) or unparsable does
+    not stop it. FAILS on any read after a refusal."""
+    import ats
+    errors = 0
+    keep = ats.DETAIL_PAUSE
+    try:
+        ats.DETAIL_PAUSE = 0
+        for wall in (ats.AtsError("HTTP 403 for https://x/1"), ats.AtsError("HTTP 401 for https://x/1"),
+                     ats.Challenged("https://x/1", 200, "cf-mitigated: challenge"),
+                     ats.RateLimited("https://x/1", 30), ats.RobotsRefused("robots.txt asks", "disallowed"),
+                     ats.RefusedEarlier("https://x/1", "x", "HTTP 403")):
+            read: list = []
+
+            def one(row, wall=wall):
+                read.append(row["n"])
+                if row["n"] == 1:
+                    raise wall
+                return f"ad {row['n']}", None
+            rows = ats._details([{"n": i} for i in range(4)], one)
+            if read != [0, 1] or any(r.get("jd") for r in rows[1:]) or rows[0].get("jd") != "ad 0":
+                errors += fail(f"the detail loop read {read} after {type(wall).__name__} {str(wall)[:50]!r}: it "
+                               f"stops at the first refusal, the rows read before keeping their ad")
+        for gone in (ats.AtsError("HTTP 404 for https://x/1"), ValueError("not JSON")):
+            read = []
+
+            def one(row, gone=gone):
+                read.append(row["n"])
+                if row["n"] == 1:
+                    raise gone
+                return "ad", None
+            ats._details([{"n": i} for i in range(4)], one)
+            if read != [0, 1, 2, 3]:
+                errors += fail(f"one posting {gone!r} stopped the detail loop: {read}")
+    finally:
+        ats.DETAIL_PAUSE = keep
+    return errors
+
+
+def check_the_nightlys_crawling_steps_share_one_file_of_refusals() -> int:
+    """refresh.yml's crawling steps (the four handed the signing key) each name
+    the run's one file of refusals, GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp
+    }}/refused_hosts.json, in their own env (the runner context is not given to
+    a job's env, so it cannot be named there), and nothing names it anywhere
+    else in the workflow."""
+    errors = 0
+    want = "${{ runner.temp }}/refused_hosts.json"
+    text = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    wf = _mini_yaml(text)
+    steps = [st for j in (wf.get("jobs") or {}).values() for st in ((j or {}).get("steps") or [])]
+    crawling = _WBA_CRAWLING_STEPS["refresh.yml"]
+    for name in crawling:
+        st = [s for s in steps if s.get("name") == name]
+        if len(st) != 1 or (st[0].get("env") or {}).get("GOVTECH_DOCK_REFUSED_HOSTS") != want:
+            errors += fail(f"refresh.yml's step {name!r} does not name the run's refusals "
+                           f"(GOVTECH_DOCK_REFUSED_HOSTS: {want}): a host refused in an earlier step is asked again")
+    if text.count("GOVTECH_DOCK_REFUSED_HOSTS") != len(crawling):
+        errors += fail("refresh.yml names GOVTECH_DOCK_REFUSED_HOSTS somewhere other than its crawling steps' env")
+    if any("GOVTECH_DOCK_REFUSED_HOSTS" in ((j or {}).get("env") or {}) for j in (wf.get("jobs") or {}).values()):
+        errors += fail("refresh.yml names the run's refusals in a job's env, where ${{ runner.temp }} is not given")
+    return errors
+
+
 # Every step that crawls, by workflow, and the workflows that never do.
 _WBA_CRAWLING_STEPS = {
     "add-company.yml": ("Review the company, then propose the entry", "Write it in, if nothing is blocking"),
@@ -141617,6 +142152,14 @@ def main() -> int:
     errors += check_the_crawler_page_says_which_requests_are_signed()
     errors += check_the_crawler_page_says_what_the_crawler_does()
     errors += check_the_crawler_asks_robots_before_every_request()
+    errors += check_a_refused_host_is_asked_nothing_more_this_run()
+    errors += check_a_refusal_is_shared_by_every_step_of_the_run()
+    errors += check_a_challenge_is_never_read_as_content()
+    errors += check_a_long_retry_after_is_never_asked_early()
+    errors += check_a_robots_txt_that_refuses_lets_nothing_out()
+    errors += check_resolve_never_hands_a_refusal_on_as_an_address()
+    errors += check_the_detail_loop_stops_at_the_first_refusal()
+    errors += check_the_nightlys_crawling_steps_share_one_file_of_refusals()
     errors += check_signing_waits_for_the_owners_cloudflare_switch()
     errors += check_bot_auth_try_sends_one_signed_get_whatever_the_switch()
     errors += check_a_floor_is_read_before_it_is_filed()
