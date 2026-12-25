@@ -257,7 +257,12 @@ async def render(url: str) -> tuple[str, str | None]:
     async with async_playwright() as p:
         browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         try:
-            ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 1000})
+            # no service worker, no WebSocket, no other window (2026-12-25,
+            # "comply with cloudflare": render_fetch.no_sockets)
+            ctx = await browser.new_context(user_agent=UA, service_workers="block",
+                                            viewport={"width": 1280, "height": 1000})
+            await render_fetch.no_sockets_async(ctx)
+            await render_fetch.only_this_page_async(ctx)
             page = await ctx.new_page()
 
             # hosts that answered this page with a refusal (render_fetch.note_refusal)
@@ -268,12 +273,14 @@ async def render(url: str) -> tuple[str, str | None]:
                 # "comply with cloudflare"): a floor app's list arrives from
                 # its JSON API, and that call is a request like any other
                 # (and nothing to a host refused for the run: may_ask)
+                # (and every redirect hop of it, asked before it is sent:
+                # render_fetch.pass_through_async)
                 req = route.request
                 if not render_fetch.may_ask(req.url, refused) or not await asyncio.to_thread(
                         robots.allowed, req.url):
                     await route.abort("blockedbyclient")
                 else:
-                    await route.continue_()
+                    await render_fetch.pass_through_async(route, refused)
             await page.route("**/*", only_allowed)
             page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
             try:

@@ -170,7 +170,9 @@ async def load(ctx, url, seen):
             return
         if req.resource_type in ("xhr", "fetch", "document", "script"):
             seen.append(req.url)
-        await route.continue_()
+        # (and every redirect hop of it, asked before it is sent, 2026-12-25:
+        # render_fetch.pass_through_async)
+        await render_fetch.pass_through_async(route, refused)
     await page.route("**/*", only_allowed)
     page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
     try:
@@ -220,7 +222,12 @@ async def probe_one(browser, comp, sem):
             # words: one honest identity for every browser of ours (2026-12-25,
             # the owner's "comply with cloudflare")
             user_agent=render_fetch.UA,
+            # no service worker, no WebSocket, no other window (2026-12-25,
+            # "comply with cloudflare": render_fetch.no_sockets)
+            service_workers="block",
             viewport={"width": 1280, "height": 900})
+        await render_fetch.no_sockets_async(ctx)
+        await render_fetch.only_this_page_async(ctx)
         seen, best_text, err = [], 0, None
         try:
             dom, text, links, err = await load(ctx, start, seen)

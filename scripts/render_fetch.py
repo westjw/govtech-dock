@@ -251,7 +251,7 @@ class RenderUnavailable(RuntimeError):
 #   - AND THE RUN'S REFUSALS HOLD FOR THE BROWSER (2026-12-25, the same
 #     words): an address whose host ats holds refused for the run
 #     (refused_earlier, ats.refused_host - any step's 401, 403, challenge or
-#     lasting 429 tonight) is never opened, and no request a page makes is
+#     lasting 429 this run) is never opened, and no request a page makes is
 #     sent there (may_ask); a 401 or 403 on the page's own XHR or fetch is the
 #     site refusing us as much as one on the document (ASKS_FOR_DATA); a
 #     refusal the browser sees (not a 429, which it cannot wait out) refuses
@@ -271,7 +271,7 @@ _REFUSAL_WORDS = re.compile(r"\bHTTP (?:401|403|429)\b|\bchalleng(?:e|ed|es)\b|c
 
 class Refused(ValueError):
     """The site said no to this crawler (refused_answer): nothing is read off
-    the page, and it is not asked again by any other door tonight. A
+    the page, and it is not asked again by any other door this run. A
     ValueError, as fetch_page's "the page answered HTTP 4xx" always was."""
 
     refusal = True
@@ -327,7 +327,7 @@ def _ats():
 
 def refused_earlier(url) -> str:
     """Why ats holds the host of `url` refused for the run (ats.refused_host:
-    a 401, 403, challenge or lasting 429 seen by any step tonight), or "".
+    a 401, 403, challenge or lasting 429 seen by any step of this job), or "".
     Every browser reader asks this before it opens an address, and of every
     request a drawn page makes (2026-12-25, the owner's "comply with
     cloudflare": a refused target is not asked again by any door)."""
@@ -406,14 +406,15 @@ def route_rule(route, refused=None) -> None:
     host that has already answered this page with a refusal (`refused`, by
     note_refusal) is aborted without asking: that target is left alone.
     robots.py keeps one robots.txt per host, so this costs about one request
-    per host the page reaches."""
+    per host the page reaches. A request let through is sent by
+    pass_through, so each of its redirect hops is asked the same way."""
     robots = _robots()
     req = route.request
     url = getattr(req, "url", "") or ""
     if not may_ask(url, refused) or not robots.allowed(url):
         route.abort("blockedbyclient")
     else:
-        route.continue_()
+        pass_through(route, refused)
 
 
 def may_ask(url: str, refused=None) -> bool:
@@ -445,8 +446,9 @@ def note_refusal(resp, refused: dict) -> str:
     challenge or "slow down" is, whatever was asked.) Every later request to
     that host from the page is aborted (may_ask). A 401, a 403 or a challenge
     refuses the host for the run too (note_run_refusal), so no other step or
-    door asks it tonight; a 429 is the page's, since the browser cannot wait
-    out a Retry-After the way ats does. Returns the reason, or ""."""
+    door asks it in this job; a 429 is the page's, and is handed to ats's
+    gate (hold_browser_429), since the browser cannot wait out a Retry-After
+    the way ats does. Returns the reason, or ""."""
     try:
         status = getattr(resp, "status", 0)
         headers = getattr(resp, "headers", None)
@@ -460,9 +462,258 @@ def note_refusal(resp, refused: dict) -> str:
             refused.setdefault(host, no)
             if no != "HTTP 429":
                 note_run_refusal(url, no)
+            else:
+                hold_browser_429(url, headers)     # (the next page and plain request wait too)
         return no
     except Exception:                              # noqa: BLE001 - an answer with nothing to read
         return ""
+
+
+def hold_browser_429(url: str, headers) -> None:
+    """A 429 THE BROWSER WAS GIVEN HOLDS THE HOST AT ats's GATE (2026-12-25,
+    the owner's "comply with cloudflare"). The browser cannot wait out a
+    Retry-After itself, and before today only the page that heard it held
+    back: the next page drawn of that host (ats.resolve walks it first, at
+    the gate) and the next plain request went out on their usual pace. So
+    the 429 is handed to ats: ats.hold_429(url, retry_after_seconds), or,
+    where this ats has no hold_429, ats._held, which records the same hold
+    (and refuses the host for the run when the 429 came again after its
+    hold, or asked for longer than ats.HOLD_MAX). Best effort: an ats that
+    cannot take it leaves the page's own refusal (note_refusal) standing."""
+    try:
+        a = _ats()
+        try:
+            said = (headers or {}).get("retry-after") or (headers or {}).get("Retry-After")
+        except Exception:                          # noqa: BLE001 - no headers to read
+            said = None
+        secs = a._retry_after(str(said)) if said else None
+        hold = getattr(a, "hold_429", None)
+        if callable(hold):
+            hold(url, secs)
+        else:
+            a._held(url, _Heard(url, 429, {"Retry-After": str(said)} if said else {}, ""))
+    except Exception:                              # noqa: BLE001 - an ats that cannot take it
+        pass
+
+
+class _Heard:
+    """An answer the browser itself never hears, as note_refusal reads one
+    (a redirect fetched by the route, a hop after it: pass_through)."""
+
+    def __init__(self, url, status, headers, kind):
+        self.url, self.status, self.headers = url, status, dict(headers or {})
+        self.request = type("_Asked", (), {"resource_type": kind})()
+
+
+# A BROWSER'S REDIRECTS, EVERY HOP ASKED (2026-12-25, the owner's "comply
+# with cloudflare": robots.txt for every request, a redirect hop included).
+# Playwright's router sees only the first address of a request; where a
+# server redirects it after that, the browser followed unasked - a script or
+# a frame answering 302 to a host robots.txt closes, or one that had refused
+# us, was fetched anyway. MEASURED 2026-12-25 on Playwright 1.62 (Chromium,
+# a local server): a request answered with route.fulfill(a 302) is followed
+# by the browser, and that next hop is NOT routed either. So no redirect is
+# ever handed to the browser. A request the rule lets through is fetched by
+# the route itself, redirects off (route.fetch(max_redirects=0)), and:
+#   - an answer that is not a redirect is handed to the browser as it came;
+#   - a redirect's Location is asked first: an http(s) address, a host not
+#     refused (may_ask), robots.txt allowing it (`allowed`) - and the
+#     request is aborted where any says no;
+#   - a DOCUMENT's allowed redirect is handed to the browser as a page that
+#     sends it on (ONWARD, a meta refresh): a navigation of its own, which
+#     comes through the route again and is asked like the first, so the
+#     page's address is where it really landed;
+#   - anything else's (a script, a stylesheet, an XHR or fetch) is walked
+#     here, hop by hop, each asked the same way, ats.MAX_HOPS at most, and
+#     the last answer handed to the browser. A refusal on the way (a 429, a
+#     challenge, a 401/403 to a data request) is written down for ITS OWN
+#     host (note_refusal) and the request aborted, never handed over under
+#     the first address's name. A request that is not a GET or HEAD is not
+#     walked through a redirect that would change it (only 307/308 keep a
+#     method): it is aborted.
+# What the route fetches goes out as the browser's request would: from the
+# same machine, with the browser's own headers (render_fetch.UA). A route
+# with no fetch is the suite's stand-in for an old route (Playwright has had
+# route.fetch since 1.29): it is let through as before.
+REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+ONWARD = ('<!doctype html><meta charset="utf-8">'
+          '<meta http-equiv="refresh" content="0;url={to}"><title></title>')
+
+
+def _hops(url: str, kind: str, method: str, refused: dict):
+    """The walk pass_through describes, as steps for a driver: it yields
+    ("fetch", None) - the request as the browser made it - or ("fetch", u),
+    and ("allowed", u); it is sent the answer, or whether robots.txt allows
+    u; it returns what to do: ("fulfill", answer), ("onward", u) or
+    ("abort", why)."""
+    import html as _html
+    try:
+        hops = int(_ats().MAX_HOPS)
+    except Exception:                              # noqa: BLE001
+        hops = 10
+    resp = yield ("fetch", None)
+    for hop in range(hops + 1):
+        status = int(getattr(resp, "status", 0) or 0)
+        try:
+            headers = {str(k).lower(): v for k, v in dict(getattr(resp, "headers", None) or {}).items()}
+        except Exception:                          # noqa: BLE001 - no headers to read
+            headers = {}
+        loc = headers.get("location") if status in REDIRECT_STATUSES else None
+        if hop or loc:
+            # an answer the browser will not hear under its own address is
+            # heard here, for its own host
+            if note_refusal(_Heard(url, status, headers, kind), refused):
+                return ("abort", "blockedbyclient")
+        if not loc:
+            return ("fulfill", resp)
+        try:
+            to = urllib.parse.urljoin(url, str(loc))
+            scheme = urllib.parse.urlsplit(to).scheme
+        except ValueError:
+            return ("abort", "blockedbyclient")
+        if scheme not in ("http", "https") or not may_ask(to, refused):
+            return ("abort", "blockedbyclient")
+        if not (yield ("allowed", to)):
+            return ("abort", "blockedbyclient")
+        if kind == "document":
+            return ("onward", _html.escape(to, quote=True))
+        if str(method or "GET").upper() not in ("GET", "HEAD") and status not in (307, 308):
+            return ("abort", "blockedbyclient")
+        if hop >= hops:                            # (ats.MAX_HOPS followed: no more)
+            return ("abort", "blockedbyclient")
+        url = to
+        resp = yield ("fetch", to)
+    return ("abort", "blockedbyclient")            # (not reached: the loop returns)
+
+
+def _walk_of(route, refused):
+    req = route.request
+    return _hops(getattr(req, "url", "") or "", getattr(req, "resource_type", "") or "",
+                 getattr(req, "method", "GET") or "GET", refused if refused is not None else {})
+
+
+def pass_through(route, refused=None, allowed=None) -> None:
+    """Send a request the rule has let through, every redirect hop asked
+    (the walk above), for Playwright's sync route. `allowed(u)`: robots.txt's
+    answer for a hop (robots.allowed unless given)."""
+    fetch = getattr(route, "fetch", None)
+    if not callable(fetch):
+        route.continue_()                          # (the suite's stand-in: see above)
+        return
+    allowed = allowed or _robots().allowed
+    walk = _walk_of(route, refused)
+    try:
+        step = next(walk)
+        while True:
+            what, arg = step
+            if what == "fetch":
+                got = fetch(max_redirects=0) if arg is None else fetch(url=arg, max_redirects=0)
+            else:
+                got = bool(allowed(arg))
+            step = walk.send(got)
+    except StopIteration as done:
+        act = done.value
+    except Exception:                              # noqa: BLE001 - the network, or a closed page
+        act = ("abort", "failed")
+    try:
+        if act[0] == "fulfill":
+            route.fulfill(response=act[1])
+        elif act[0] == "onward":
+            route.fulfill(status=200, content_type="text/html; charset=utf-8",
+                          body=ONWARD.format(to=act[1]))
+        else:
+            route.abort(act[1])
+    except Exception:                              # noqa: BLE001 - the page closed meanwhile
+        pass
+
+
+async def pass_through_async(route, refused=None, allowed=None) -> None:
+    """pass_through for Playwright's async route (render_floor, discover_js,
+    find_site_boards). `allowed(u)`: an async robots.txt answer for a hop
+    (robots.allowed off the event loop unless given)."""
+    import asyncio
+    fetch = getattr(route, "fetch", None)
+    if not callable(fetch):
+        await route.continue_()                    # (the suite's stand-in: see above)
+        return
+    if allowed is None:
+        async def allowed(u):
+            return await asyncio.to_thread(_robots().allowed, u)
+    walk = _walk_of(route, refused)
+    try:
+        step = next(walk)
+        while True:
+            what, arg = step
+            if what == "fetch":
+                got = await (fetch(max_redirects=0) if arg is None else fetch(url=arg, max_redirects=0))
+            else:
+                got = bool(await allowed(arg))
+            step = walk.send(got)
+    except StopIteration as done:
+        act = done.value
+    except Exception:                              # noqa: BLE001 - the network, or a closed page
+        act = ("abort", "failed")
+    try:
+        if act[0] == "fulfill":
+            await route.fulfill(response=act[1])
+        elif act[0] == "onward":
+            await route.fulfill(status=200, content_type="text/html; charset=utf-8",
+                                body=ONWARD.format(to=act[1]))
+        else:
+            await route.abort(act[1])
+    except Exception:                              # noqa: BLE001 - the page closed meanwhile
+        pass
+
+
+# EVERY CRAWLING CONTEXT: NO SERVICE WORKER, NO WEBSOCKET, NO OTHER WINDOW
+# (2026-12-25, the owner's "comply with cloudflare"). A service worker's own
+# fetches and a WebSocket never pass through the route, so neither is
+# robots.txt's to judge: every browser context that draws a third-party page
+# is made with service_workers="block" (selftest reads every new_context in
+# the crawling files for it), and `no_sockets` routes every WebSocket to a
+# handler that never connects it to the server (Playwright's
+# route_web_socket, since 1.48: a socket whose route does not call
+# connect_to_server is never opened to the server - measured 2026-12-25, no
+# upgrade request reached a local server; its close() hung the sync driver,
+# so the handler does nothing). `only_this_page` routes the context too:
+# a page's own route runs first, so it still decides for that page, and
+# a request from any other window - one window.open made, which a page's
+# route never sees - is aborted.
+_ANY = re.compile(r".*")
+
+
+def _leave_socket(ws) -> None:
+    """A WebSocket's route that never connects it to the server."""
+    return None
+
+
+def no_sockets(ctx) -> None:
+    """No WebSocket from this (sync) context reaches a server."""
+    shut = getattr(ctx, "route_web_socket", None)
+    if callable(shut):
+        shut(_ANY, _leave_socket)
+
+
+async def no_sockets_async(ctx) -> None:
+    """no_sockets for an async context."""
+    shut = getattr(ctx, "route_web_socket", None)
+    if callable(shut):
+        await shut(_ANY, _leave_socket)
+
+
+def _abort_stray(route):
+    return route.abort("blockedbyclient")
+
+
+def only_this_page(ctx) -> None:
+    """Abort any request in this (sync) context its pages' routes do not
+    take: a window a page opened."""
+    ctx.route("**/*", _abort_stray)
+
+
+async def only_this_page_async(ctx) -> None:
+    """only_this_page for an async context."""
+    await ctx.route("**/*", _abort_stray)
 
 
 def _challenge_why(url: str, title, refused: dict) -> str:
@@ -581,7 +832,10 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     #      asked before it is made, and refused ones are aborted (2026-12-25,
     #      the owner's "comply with cloudflare": Cloudflare asked that robots.txt
     #      be obeyed for every request, JSON and API endpoints included, and
-    #      this asked only of a 'document'; only_allowed);
+    #      this asked only of a 'document'; only_allowed), and EVERY REDIRECT
+    #      HOP of each is asked the same way before it is sent (pass_through,
+    #      2026-12-25: the router's one-address limit above held for every
+    #      script, frame and XHR until then);
     #   3. the page we read from must itself be one we may read, or nothing
     #      read off it is kept;
     #   4. a document the site answered with a refusal (refused_answer: 401,
@@ -625,8 +879,11 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
     text, frames, status, embeds = "", [], 0, {}
     with sync_playwright() as p:
         browser = p.chromium.launch(env=browser_env())    # no secret in its environment
-        ctx = browser.new_context(user_agent=UA,
+        # (no service worker, no WebSocket, no other window: no_sockets)
+        ctx = browser.new_context(user_agent=UA, service_workers="block",
                                   viewport={"width": 1280, "height": 1000})
+        no_sockets(ctx)
+        only_this_page(ctx)
         page = ctx.new_page()
         page.route("**/*", only_allowed)
         if callable(getattr(page, "on", None)):

@@ -2170,10 +2170,23 @@ class _Pointed(Exception):
 
 
 def _request(url: str):
-    """One request, redirects off, paced and named like every other fetch."""
+    """One request, redirects off, paced and named like every other fetch.
+
+    A REFUSAL IS NOTED WHERE IT ARRIVES, AS EVERY ats REQUEST NOTES IT
+    (2026-12-25, the owner's "comply with cloudflare"): a challenge raises
+    ats.Challenged (ats._answer_refuses; a 202 is read off its first bytes)
+    and a 401 or a 403 refuses the host for the run, so another company on
+    the same site, or another walk, is not asked it this job; a 429 is held
+    at the gate (ats._held), and one that came again after its hold, or
+    asked for longer than ats.HOLD_MAX, refuses the host the same way. (The
+    host gate, before the send, sends nothing to a host already refused.)"""
     ats._host_gate(url)
-    return requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+    resp = requests.get(url, headers=ats.UA, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
                         allow_redirects=False, stream=True)
+    ats._answer_refuses(url, resp, read=False)
+    if getattr(resp, "status_code", None) == 429:
+        ats._held(url, resp)
+    return resp
 
 
 PEEK = 4096      # enough of a body to know a bot-check page from a real one
@@ -2340,6 +2353,12 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
     except ats.RobotsRefused as exc:
         out.update(status="robots", final=ahead["url"] or (asked[-1] if asked else url),
                    note=str(exc)[:160])
+    except (ats.Challenged, ats.RefusedEarlier) as exc:
+        # a challenge, or a host refused earlier this run (by this company's
+        # walk or another's, or another step): the site has said no, and no
+        # browser is sent to it either (2026-12-25, "comply with cloudflare")
+        out.update(status="blocked", final=ahead["url"] or (asked[-1] if asked else url),
+                   note=" ".join(str(exc).split())[:160])
     except ats.AtsError as exc:              # robots.txt did not answer; a redirect loop
         out.update(final=ahead["url"] or (asked[-1] if asked else url), note=str(exc)[:160])
     except Exception as exc:                 # noqa: BLE001 - DNS, TLS, a timeout
@@ -2600,7 +2619,14 @@ class _Session:
             or fetch) is asked of robots.txt before it goes, and a refused
             one is aborted (2026-12-25, the owner's "comply with cloudflare":
             only documents were asked). Pictures, video and fonts are not
-            loaded at all (_SKIP_RESOURCES).
+            loaded at all (_SKIP_RESOURCES);
+          - AND EVERY REDIRECT HOP OF WHATEVER IS LET THROUGH is asked before
+            it is sent (_send, render_fetch.pass_through_async, 2026-12-25):
+            the route fetches each request with redirects off, a document's
+            redirect comes back through this rule as a navigation of its
+            own, and anything else's hops are asked of robots.txt and of the
+            refusals one by one. The router's first-address limit above no
+            longer lets a frame or a script follow a redirect unasked.
 
         Nothing is submitted: a navigation that is not a GET is refused.
         """
@@ -2623,7 +2649,7 @@ class _Session:
             # (2026-12-25, the owner's "comply with cloudflare"): they went
             # out unasked, a page's calls to a board's JSON API among them
             if await _allowed(req.url):
-                await route.continue_()
+                await self._send(route)
             else:
                 await route.abort("blockedbyclient")
             return
@@ -2633,11 +2659,11 @@ class _Session:
             return
         if top and not self.opened:
             self.opened = True
-            await route.continue_()
+            await self._send(route)
             return
         if not top and not own_site(url, self.website):
             if await _allowed(url):
-                await route.continue_()
+                await self._send(route)
             else:
                 await route.abort("blockedbyclient")
             return
@@ -2677,13 +2703,19 @@ class _Session:
                 self.quiet.set()
         if res["status"] == "ok":
             self.moved = self.moved or top
-            await route.continue_()
+            await self._send(route)
             return
         if top:
             self.stopped = self.stopped or res
         elif res["status"] == "pointer":
             self.pointed[frame] = res
         await route.abort("blockedbyclient")
+
+    async def _send(self, route) -> None:
+        """Send a request this rule let through, each redirect hop asked
+        (render_fetch.pass_through_async), robots.txt on the clock
+        (_allowed)."""
+        await render_fetch.pass_through_async(route, self.refused, allowed=_allowed)
 
 
 _SESSIONS: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
@@ -2712,6 +2744,10 @@ async def _session(ctx) -> _Session:
                 except Exception:            # noqa: BLE001
                     pass
         await ctx.route("**/*", only_allowed)
+        # NO WEBSOCKET REACHES A SERVER (2026-12-25, the owner's "comply with
+        # cloudflare"): a socket never passes through the route, so it is
+        # never opened (render_fetch.no_sockets)
+        await render_fetch.no_sockets_async(ctx)
         try:
             _SESSIONS[ctx] = sess
         except TypeError:
@@ -3730,6 +3766,10 @@ def clearcompany_landing(url: str) -> dict:
         return no(privacy.redact(str(exc))[:160], day=True)
     except ats.RobotsRefused as exc:          # robots.txt says no - or would not say (a 5xx)
         return no(privacy.redact(str(exc))[:160], day=getattr(exc, "kind", "") != "disallowed")
+    except (ats.Challenged, ats.RefusedEarlier) as exc:
+        # a challenge, or a host refused earlier this run: a day's answer,
+        # never filed, and nothing more is sent there this job (_request)
+        return no(privacy.redact(str(exc))[:160], day=True)
     except ats.AtsError as exc:               # robots.txt unanswered, a hop off the host, a loop
         why = privacy.redact(str(exc))[:160]
         return no(why, day=why.startswith("network error"))
