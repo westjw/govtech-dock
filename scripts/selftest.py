@@ -129175,6 +129175,168 @@ def check_a_tag_shows_only_where_a_floor_lists_it() -> int:
     return errors
 
 
+def _refused_floor_problems(tmp: pathlib.Path) -> list:
+    """Everything wrong with the held_after_refusal rule on a fixture, through the code
+    as it is (check_a_floor_read_after_a_refusal_is_no_source)."""
+    import build_board
+    import conference_trace as ct
+    import sweep_exhibitors as sw
+    out = []
+    cat, companies = _trace_fixture(tmp)
+    cat = cat + [{"event_tag": "Shut 2099", "conference": "Shut", "dates": "May 4-6, 2099"},
+                 {"event_tag": "Half 2099", "conference": "Half", "dates": "May 4-6, 2099"}]
+    mark = {"on": "2099-01-01", "refused": "HTTP 403 to the crawler", "read": "a browser", "why": "not a source"}
+    # a list read whole after its site refused the crawler, and one whose hall alone was
+    (tmp / "exhibitors_Shut_2099.json").write_text(json.dumps({
+        "event_tag": "Shut 2099", "found": True, "held_after_refusal": mark, "exhibitors": [
+            {"name": "Traced Co"}, {"name": "Shutco Analytics", "website": "https://shutco.example"}]}))
+    (tmp / "exhibitors_Half_2099.json").write_text(json.dumps({
+        "event_tag": "Half 2099", "found": True, "held_after_refusal": dict(mark, names=["Hallco Systems"]),
+        "exhibitors": [{"name": "Sponsorco Systems"}, {"name": "Hallco Systems"}]}))
+    (tmp / "conference_intake" / "reads" / "Shut_2099.json").write_text(json.dumps([
+        {"file": "exhibitors_Shut_2099.json", "name": "Readshut Co", "verdict": "vendor", "why": "x",
+         "by": "agent:r", "on": "2099-01-01"}]))
+    (tmp / "conference_intake" / "reads" / "Half_2099.json").write_text(json.dumps([
+        {"file": "exhibitors_Half_2099.json", "name": "Hallco Systems", "verdict": "vendor", "why": "x",
+         "by": "agent:r", "on": "2099-01-01"},
+        {"file": "exhibitors_Half_2099.json", "name": "Readhalf Co", "verdict": "vendor", "why": "x",
+         "by": "agent:r", "on": "2099-01-01"}]))
+    companies = companies + [
+        {"id": "shutco", "name": "Shutco", "website": "https://shutco.example", "source": "Shut 2099",
+         "description": "Permits - exhibited at Shut 2099"},
+        {"id": "readshut-co", "name": "Readshut Co", "source": "Shut 2099"},
+        {"id": "sponsorco", "name": "Sponsorco Systems", "source": "Half 2099"},
+        {"id": "hallco", "name": "Hallco Systems", "source": "Half 2099; Alpha 2099"},
+        {"id": "readhalf-co", "name": "Readhalf Co", "source": "Half 2099"}]
+    companies[0] = dict(companies[0], source=companies[0]["source"] + "; Shut 2099")
+    floors = ct.floors_on_file(tmp)
+    ctx = {"issued_tags": build_board.issued_tags(cat), "floors": floors, "out_of_scope": ct.out_of_scope(cat)}
+    co = {c["id"]: c for c in companies}
+    want = {"traced-co": ["Alpha 2099"], "shutco": [], "readshut-co": [], "sponsorco": ["Half 2099"],
+            "hallco": [], "readhalf-co": ["Half 2099"]}
+    for cid, w in want.items():
+        got = build_board.shown_tags(co[cid], ctx)
+        if got != w:
+            out.append(f"{cid} shows {got}, not {w}")
+    oos = ctx["out_of_scope"]
+    for cid, tag in (("shutco", "Shut 2099"), ("readshut-co", "Shut 2099"), ("hallco", "Half 2099"),
+                     ("traced-co", "Shut 2099")):
+        if ct.held_why(co[cid], tag, floors, oos) != "refused_floor":
+            out.append(f"{cid} at {tag} is held as {ct.held_why(co[cid], tag, floors, oos)!r}, not refused_floor")
+    if build_board._shown_description(co["shutco"], ctx) != "Permits":
+        out.append(f"a held tag stays in the story: {build_board._shown_description(co['shutco'], ctx)!r}")
+    rows = {r["tag"]: r["companies"] for r in build_board.conference_rows(cat, [], companies, floors)}
+    if rows.get("Shut 2099") != 0 or rows.get("Half 2099") != 2:
+        out.append(f"the tab counts Shut {rows.get('Shut 2099')} and Half {rows.get('Half 2099')}, not 0 and 2")
+    rep = ct.report(companies, cat, floors)
+    if rep["held_by_why"].get("refused_floor") != 4:
+        out.append(f"the report counts {rep['held_by_why']} held after a refusal, not 4")
+    # AN HONEST RE-READ RELEASES WHAT IT FINDS, and only that; the row is never added twice
+    half = tmp / "exhibitors_Half_2099.json"
+    got = sw.add_new(json.loads(half.read_text()), {"exhibitors": [{"name": "Hallco Systems"}]}, half, "re-read")
+    if not got or ct.HOLD_KEY in got or len(got.get("exhibitors") or []) != 2:
+        out.append(f"an honest re-read of the hall did not release it once: {got and got.get(ct.HOLD_KEY)}")
+    shut = tmp / "exhibitors_Shut_2099.json"
+    # a name an honest read adds to a list held whole is not held with it
+    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Newco Platform"}]}, shut, "re-read")
+    if not got or (got.get(ct.HOLD_KEY) or {}).get("names") != ["Shutco Analytics", "Traced Co"] \
+            or "Newco Platform" in ct.held_names(got):
+        out.append(f"a name an honest read added to a list held whole is held: {got and got.get(ct.HOLD_KEY)}")
+    got = sw.add_new(json.loads(shut.read_text()), {"exhibitors": [{"name": "Shutco Analytics"}]}, shut, "re-read")
+    if not got or (got.get(ct.HOLD_KEY) or {}).get("names") != ["Traced Co"]:
+        out.append(f"an honest re-read of one name on a whole held list released {got and got.get(ct.HOLD_KEY)}")
+    else:
+        shut.write_text(json.dumps(got))
+        f2 = ct.floors_on_file(tmp)
+        if ct.held_why(co["shutco"], "Shut 2099", f2, oos) or \
+                ct.held_why(co["traced-co"], "Shut 2099", f2, oos) != "refused_floor":
+            out.append("a released name does not trace, or the name still held does")
+    return out
+
+
+def check_a_floor_read_after_a_refusal_is_no_source() -> int:
+    """A conference list read after its site refused the crawler puts no tag on the site.
+
+    The owner, 2026-12-25, answering Cloudflare's verified-bot review: "comply with
+    cloudflare". The review: "Do not retry refused targets from another machine or
+    network." On 2026-12-16 eight sites that answer the crawler 403 (PWX, CoSN's hall,
+    ULI, GMIS, APHSA, ALGA, NAGC, NAYS) were read in the desktop app's built-in browser
+    (4928ca01), and StormCon's refusing MapYourShow host was drawn by render_floor
+    (02a907c2). Each such file carries `held_after_refusal`: its rows (all, or the
+    `names` it lists) and the readers' verdicts on them are not on the floor, so a tag
+    resting only on them is held as "refused_floor" off the box, the tab, the story and
+    the report, the honest rows of the same file still trace, nothing is deleted, and an
+    honest re-read (sweep_exhibitors.add_new) releases exactly the names it finds. Then
+    three mutants must be caught (the marker ignored, the readers' verdicts on held rows
+    kept, the release lost), and every committed list whose own notes say it was read
+    after a refusal must carry the marker over the rows read that way."""
+    import conference_trace as ct
+    import sweep_exhibitors as sw
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-refused-floor-"))
+    keep = (ct.held_names, ct._refused, sw.add_new)
+
+    def restore():
+        ct.held_names, ct._refused, sw.add_new = keep
+    try:
+        for p in _refused_floor_problems(tmp):
+            errors += fail(f"the refused-floor hold: {p}")
+        orig_add = sw.add_new
+
+        def no_release(old, fresh, out, how):
+            o = dict(old)
+            mark = o.pop(ct.HOLD_KEY, None)
+            got = orig_add(o, fresh, out, how)
+            if got is not None and mark is not None:
+                got[ct.HOLD_KEY] = mark
+            return got
+        mutants = [
+            ("the marker ignored", lambda: setattr(ct, "held_names", lambda d: set())),
+            ("the readers' verdicts on held rows kept on the floor",
+             lambda: setattr(ct, "_refused", lambda fl: fl)),
+            ("an honest re-read that never releases", lambda: setattr(sw, "add_new", no_release)),
+        ]
+        for label, apply in mutants:
+            shutil.rmtree(tmp, ignore_errors=True)
+            tmp.mkdir()
+            apply()
+            try:
+                caught = _refused_floor_problems(tmp)
+            except Exception as exc:                                    # noqa: BLE001
+                caught = [f"raised {type(exc).__name__}"]
+            finally:
+                restore()
+            if not caught:
+                errors += fail(f"the refused-floor check did not catch {label}")
+    finally:
+        restore()
+        shutil.rmtree(tmp, ignore_errors=True)
+    # THE COMMITTED LISTS: a note saying the list (or rows added to it) was read in a
+    # browser after the crawler was refused means the marker covers those rows
+    said = re.compile(r"built-in browser|the crawler (?:gets 403|is refused)|refuses fetches", re.I)
+    for p in sorted((ROOT / "data").glob("exhibitors_*.json")):
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(d, dict) or not said.search(str(d.get("source_note") or "")):
+            continue
+        mark = d.get(ct.HOLD_KEY)
+        if not isinstance(mark, dict) or not all(mark.get(k) for k in ("on", "refused", "read", "why")):
+            errors += fail(f"data/{p.name} says it was read after a refusal but carries no {ct.HOLD_KEY}")
+            continue
+        rows = {str(e.get("name") or "") for e in d.get("exhibitors") or [] if isinstance(e, dict)}
+        if mark.get("names") is not None and not set(mark["names"]) <= rows:
+            errors += fail(f"data/{p.name}: {ct.HOLD_KEY} names rows the list does not hold: "
+                           f"{sorted(set(mark['names']) - rows)[:3]}")
+    for name in ("PWX_2026", "ALGA_2026", "APHSA_2026", "GMIS_International_2026", "NAGC_2026",
+                 "NAYS_2026", "ULI_Fall_Meeting_2026"):
+        d = json.loads((ROOT / "data" / f"exhibitors_{name}.json").read_text())
+        if not isinstance(d.get(ct.HOLD_KEY), dict) or d[ct.HOLD_KEY].get("names") is not None:
+            errors += fail(f"data/exhibitors_{name}.json, read whole in a browser after a refusal, is not held whole")
+    return errors
+
+
 def check_a_rolled_rows_city_is_its_own_editions_or_none() -> int:
     """`city_for`: the city of the edition on file, set off the organiser's page or cleared.
 
@@ -141511,6 +141673,7 @@ def main() -> int:
     errors += check_the_conferences_box_check_fails_a_missing_or_misplaced_event()
     errors += check_a_tag_shows_only_where_a_floor_lists_it()
     errors += check_an_owner_near_match_ruling_traces_only_its_own_line()
+    errors += check_a_floor_read_after_a_refusal_is_no_source()
     errors += check_a_rolled_rows_city_is_its_own_editions_or_none()
     errors += check_the_desk_publisher_pauses_for_every_data_workflow()
     errors += check_the_scrub_runs_end_to_end_on_fake_pages_and_answers()

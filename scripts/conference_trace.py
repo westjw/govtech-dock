@@ -68,6 +68,20 @@ the line word for word, only by the owner, and only for that tag and company. Th
 misspelling is never added to also_known_as, which the board ships and other matchers
 read: the ruling is about one line on one floor, not a name the company goes by.
 
+A FLOOR READ AFTER THE SITE REFUSED THE CRAWLER IS NOT A SOURCE (2026-12-25). The
+owner, answering Cloudflare's verified-bot review: "comply with cloudflare". The
+review asks that a refused target is never retried from another machine, network or
+browser, and eight conference sites that answer the crawler 403 or a challenge were
+read on 2026-12-16 by Claude in the desktop app's built-in browser (4928ca01: PWX,
+CoSN's hall, ULI, GMIS, APHSA, ALGA, NAGC, NAYS), and StormCon's refusing MapYourShow
+host was drawn by render_floor on 2026-10-15. Such a file carries
+`held_after_refusal` ({on, refused, read, why}, and `names` when only some of its
+rows came that way): its rows, and the readers' verdicts on them, are not on the
+floor, so a tag that rests only on them is held ("refused_floor") like any untraced
+tag. Nothing is deleted - the names stay in the file, unshipped - and a later honest
+read (the crawler, robots.txt allowing, no refusal) that finds a name releases it
+(sweep_exhibitors.add_new takes it off `names`), so it traces with no other step.
+
 build_board reads this for the organisations' `conferences`, the Conferences tab's
 counts and the "exhibited at" tail it ships in a description, so the company page's
 box, the card's "on N exhibitor lists", the story and the tab cannot disagree.
@@ -109,7 +123,23 @@ RULINGS_FILE = "conference_trace_rulings.json"
 # why a tag is held, in the report's words
 WHY = {"no_floor": "no floor on file for this tag",
        "not_on_floor": "the floor on file does not list the company",
+       "refused_floor": "only a list read after the site refused the crawler names it",
        "out_of_scope": "the event is ruled out of scope (sled: false)"}
+# the marker on an exhibitors_*.json read after its site refused the crawler (see the
+# module docstring, 2026-12-25 "comply with cloudflare")
+HOLD_KEY = "held_after_refusal"
+
+
+def held_names(d) -> set:
+    """The exact row names of a floor file held as read after a refusal: every row when
+    its `held_after_refusal` names none, else the rows it names; empty when unmarked."""
+    m = d.get(HOLD_KEY) if isinstance(d, dict) else None
+    if not isinstance(m, dict):
+        return set()
+    names = m.get("names")
+    if names is None:
+        return {str(e.get("name") or "") for e in d.get("exhibitors") or [] if isinstance(e, dict)}
+    return {str(n) for n in names if n}
 
 
 def _norm(name) -> str:
@@ -154,7 +184,14 @@ def _parts(name) -> list:
 
 def _floor() -> dict:
     return {"names": set(), "compact": set(), "lines": [], "hosts": set(), "files": [], "cands": [],
-            "raw": [], "ruled": {}}
+            "raw": [], "ruled": {}, "refused": None}
+
+
+def _refused(fl: dict) -> dict:
+    """The tag's held rows (read after a refusal), kept apart so held_why can say so."""
+    if fl.get("refused") is None:
+        fl["refused"] = _floor()
+    return fl["refused"]
 
 
 def _add(fl: dict, name, website) -> None:
@@ -184,16 +221,27 @@ def floors_on_file(data: pathlib.Path | None = None) -> dict:
     data = data or DATA
     out: dict = collections.defaultdict(_floor)
     tag_of_file: dict = {}
+    # A ROW READ AFTER ITS SITE REFUSED THE CRAWLER is kept apart, never on the floor
+    # (held_after_refusal; owner, 2026-12-25: "comply with cloudflare"); so are the
+    # readers' verdicts on it: {file: (every row held, the held names as intake reads them)}
+    held_of_file: dict = {}
     for p in sorted(data.glob("exhibitors_*.json")):
         d = _read(p)
         if not isinstance(d, dict) or not str(d.get("event_tag") or "").strip():
             continue
         t = d["event_tag"].strip()
         tag_of_file[p.name] = t
-        out[t]["files"].append(f"data/{p.name}")
-        for e in d.get("exhibitors") or []:
-            if isinstance(e, dict):
-                _add(out[t], e.get("name"), e.get("website"))
+        held = held_names(d)
+        rows = [e for e in d.get("exhibitors") or [] if isinstance(e, dict)]
+        kept = [e for e in rows if str(e.get("name") or "") not in held]
+        if held:
+            held_of_file[p.name] = (not kept, {_norm(n) for n in held})
+            _refused(out[t])["files"].append(f"data/{p.name}")
+        if kept or not held:
+            out[t]["files"].append(f"data/{p.name}")
+        for e in rows:
+            on = _refused(out[t]) if str(e.get("name") or "") in held else out[t]
+            _add(on, e.get("name"), e.get("website"))
     for p in sorted((data / "conference_intake" / "staged").glob("*.json")):
         d = _read(p)
         if not isinstance(d, dict):
@@ -217,9 +265,11 @@ def floors_on_file(data: pathlib.Path | None = None) -> dict:
             if not t:
                 continue
             rel = f"data/conference_intake/reads/{p.name}"
-            if rel not in out[t]["files"]:
-                out[t]["files"].append(rel)
-            _add(out[t], r["name"], None)
+            whole, held = held_of_file.get(f) or (False, set())
+            on = _refused(out[t]) if (whole or _norm(r["name"]) in held) else out[t]
+            if rel not in on["files"]:
+                on["files"].append(rel)
+            _add(on, r["name"], None)
     for name in CANDIDATE_FILES:
         rows = _read(data / "conference_intake" / name)
         for r in rows if isinstance(rows, list) else []:
@@ -358,6 +408,11 @@ def held_why(c: dict, tag: str, floors: dict, oos: set) -> str | None:
         return "out_of_scope"
     if traces(c, tag, floors):
         return None
+    # a tag that only a list read after a refusal would trace is held for that reason
+    # (2026-12-25, "comply with cloudflare"), so the pile says which lists to read honestly
+    ref = (floors.get(tag) or {}).get("refused")
+    if ref and traces(c, tag, {tag: ref}):
+        return "refused_floor"
     return "not_on_floor" if (floors.get(tag) or {}).get("files") else "no_floor"
 
 
@@ -403,6 +458,7 @@ def report(companies: list, cat: list, floors: dict | None = None) -> dict:
     instances = 0
     emptied = []
     nears = []
+    whys: collections.Counter = collections.Counter()
     for c in companies:
         tags = build_board._event_tags(c.get("source"), issued)
         if not tags:
@@ -418,15 +474,28 @@ def report(companies: list, cat: list, floors: dict | None = None) -> dict:
             row = by_tag.setdefault(t, {"tag": t, "why": why, "says": WHY[why], "count": 0,
                                         "floor_files": list((floors.get(t) or {}).get("files") or []),
                                         "companies": []})
+            # A TAG CAN BE HELD BOTH WAYS (CoSN 2026: its sponsors were read, its hall was
+            # read after a refusal), so the reason is counted per company, not per tag
+            whys[why] += 1
+            if why == "refused_floor":
+                row["refused"] = row.get("refused", 0) + 1
+                row["refused_files"] = list(((floors.get(t) or {}).get("refused") or {}).get("files") or [])
             row["count"] += 1
             row["companies"].append(c["id"])
             if why == "not_on_floor":
                 for line, how in near(c, floors.get(t) or {}):
                     nears.append({"tag": t, "id": c["id"], "floor_line": line, "how": how})
+    for row in by_tag.values():
+        # the tag's reason is the one most of its held companies carry
+        if row.get("refused", 0) * 2 > row["count"]:
+            row["why"], row["says"] = "refused_floor", WHY["refused_floor"]
+        elif row.get("refused") and row["why"] == "refused_floor":
+            row["why"] = "not_on_floor" if row["floor_files"] else "no_floor"
+            row["says"] = WHY[row["why"]]
     rows = sorted(by_tag.values(), key=lambda r: (-r["count"], r["tag"]))
     return {"tag_instances": instances, "companies_tagged": tagged,
             "held": sum(r["count"] for r in rows), "companies_with_a_held_tag": held_cos,
-            "held_by_why": dict(collections.Counter(r["why"] for r in rows for _ in r["companies"])),
+            "held_by_why": dict(whys),
             "box_empties": len(emptied), "box_empties_ids": sorted(emptied), "by_tag": rows,
             "near_matches": nears,
             "near_match_tags": len({(n["tag"], n["id"]) for n in nears})}
