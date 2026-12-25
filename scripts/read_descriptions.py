@@ -439,7 +439,9 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
         if cid not in docs:
             docs[cid] = jd_store.load(JD, cid)
         have = docs[cid].get(url)
-        flat = atype in FLAT_IN_THE_LIST and jd_store.has_text(have) and jd_store.one_block(have["text"])
+        # (a page read and itself without a line break waits like any other)
+        flat = atype in FLAT_IN_THE_LIST and jd_store.has_text(have) and have.get("source") != "detail" \
+            and jd_store.one_block(have["text"])
         if jd_store.has_text(have) and not flat and (have.get("source") != "detail"
                                         or _days_since(have.get("read_on"), today) < jd_store.REREAD_DAYS):
             continue

@@ -42119,6 +42119,7 @@ def check_an_ad_keeps_its_words_and_its_shape() -> int:
             ("<p><span>Remote</span><span>Full time</span></p>", "Remote Full time"),
             ("<p>One<img src='x'>two</p>", "One two"),
             ("<p>We sell to counties\n   and cities.</p>\n<p>Apply.</p>", "We sell to counties and cities.\n\nApply."),
+            ("<pre>line one\nline two</pre><p>Apply.</p>", "line one\nline two\n\nApply."),
             ("line one\nline two", "line one\nline two"), ("<b>line one</b>\nline two", "line one\nline two")):
         if shape(markup) != want:
             errors += fail(f"an ad's words run together, or its lines are lost: {markup!r} is drawn {shape(markup)!r}")
@@ -42185,6 +42186,25 @@ def check_an_ad_keeps_its_words_and_its_shape() -> int:
         if first != [row["url"]] or second:
             errors += fail(f"zohorecruit: asked {first} with the flat copy on file and {second} with the shaped "
                            f"one: the first is the reason to ask, the second has nothing left to ask for")
+        # a page read and ITSELF one block is not asked for again every night
+        keep_cache, rd.CACHE = rd.CACHE, tmp / "cache.json"
+        try:
+            rd.CACHE.write_text(json.dumps({row["url"]: {"tried": day, "read_on": day}}))
+            jd_store.put(tmp, "co", row["url"], flat, "detail", day, ["a"])
+            if not jd_store.one_block(jd_store.load(tmp, "co")[row["url"]]["text"]) or rd.worklist(board, cos, None):
+                errors += fail("zohorecruit: a posting whose own page has no line break is asked for every night, "
+                               "not after jd_store.REREAD_DAYS")
+        finally:
+            rd.CACHE = keep_cache
+            (tmp / "cache.json").unlink()
+        # and --fill asks a Zoho board for its list copy, flat as it is, before a page is read
+        (tmp / "co.json").unlink()
+        said_ = io.StringIO()
+        with contextlib.redirect_stdout(said_):
+            rd.fill({"postings": [dict(board["postings"][0], jd_seen=True)]}, cos, None, 0, False)
+        if "1 zohorecruit" not in said_.getvalue():
+            errors += fail("read_descriptions --fill no longer asks a Zoho board for the copy its list carries")
+        jd_store.put(tmp, "co", row["url"], shaped, "detail", day, ["a"])
         night = [{"company_id": "co", "key": row["url"], "id": "a", "text": flat, "source": "list"}]
         kept = jd_store.plan(tmp, [dict(board["postings"][0])], night, day)["docs"]["co"][row["url"]]
         if "\n- Duty number" not in kept["text"] or kept["ids"] != ["a"] or kept["source"] != "detail":
