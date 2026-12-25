@@ -168,7 +168,8 @@ _MORE = re.compile(r"^(?:(?:click|tap)(?: here)? to )?(?:read|learn|see|view|sho
                    r"continue reading)\W*$", re.I)
 # A line that ends the ad: everything from here on is the page's, not the job's.
 _STOP = re.compile(
-    r"^(?:application form|(?:\d+\W{0,4})?job (?:application )?form|job application(?: for.{0,100})?|start your application|"
+    r"^(?:application form|required\W{0,2}\*|we['\u2019]ve received your resume.{0,40}|(?:attach|paste) (?:your )?resume|"
+    r"(?:\d+\W{0,4})?job (?:application )?form|job application(?: for.{0,100})?|start your application|"
     r"(?:all|our|see|view|browse|explore|more|other|current|related|similar|additional|latest)"
     r"(?: (?:all|our|other|more|current))* "
     r"(?:open |job |career )*(?:positions?|jobs?|roles?|openings?|vacancies|opportunities|careers|posts|news|articles)"

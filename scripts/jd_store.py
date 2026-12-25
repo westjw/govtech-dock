@@ -128,6 +128,9 @@ _UNSEEN = re.compile("[\u00ad\u034f\u061c\u180b-\u180f\u200b\u200c\u200e\u200f\u
 # a hyphen typed as U+2010 or U+2011 is a hyphen to a reader and to a phone number
 _HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-"})
 _SPACES = re.compile(r"[^\S\n]+")
+_PLAIN = {"amp": "&", "nbsp": " ", "quot": '"', "#39": "'"}
+_ESCAPED = re.compile(r"&(amp|nbsp|quot|#39);", re.I)
+_HIDDEN_ADDRESS = re.compile(r"\[email\s*protected\]", re.I)
 
 def digest(text: str) -> str:
     # (surrogatepass: a digest is asked of text clean() has not seen too, and
@@ -137,12 +140,15 @@ def digest(text: str) -> str:
 
 def leaks(text: str) -> bool:
     """Does `text` still carry somebody's e-mail address or a telephone number -
-    AS IT IS, OR AS ITS FILE SPELLS IT? body() writes ASCII, so a character
-    outside it reaches the repository as an escape, and the repository's own
-    check (selftest check_no_person_in_the_repo) reads the file's bytes, not the
-    text. And ad_contacts.carries is a second look as well as the scrub's own: a
-    shape the scrub has no rule for, beside a word for a telephone, is refused."""
-    return bool(privacy.addresses(text)) or bool(privacy.addresses(json.dumps(text))) \
+    AS IT IS, OR AS ITS FILE SPELLS IT? The repository's own check (selftest
+    check_no_person_in_the_repo) reads the file, not the text, so body() writes
+    the characters themselves (UTF-8). Written as ASCII escapes, the curly quote
+    of a fraud notice ("mail comes from an address ending in @company.com", the
+    domain in curly quotes) stood in the file as letters and digits before the
+    @, and the whole ad was refused (Grant Street Group's two, 2026-12-24).
+    And ad_contacts.carries is a second look as well as the scrub's own: a shape
+    the scrub has no rule for, beside a word for a telephone, is refused."""
+    return bool(privacy.addresses(text)) or bool(privacy.addresses(json.dumps(text, ensure_ascii=False))) \
         or ad_contacts.carries(text)
 
 
@@ -153,6 +159,11 @@ def _scrub(t: str) -> str:
     and "4567" on the next line was no number until the space was stripped,
     which used to happen after the look - so the store filed what its own check
     then refused (review, 2026-12-24)."""
+    # A page's own markup left in its words, seen in 4 of 1,754 ads read by eye
+    # (2026-12-24): an ampersand escaped twice, and the words a site prints where
+    # it hides an address from robots, which mean what our own mask says.
+    t = _ESCAPED.sub(lambda m: _PLAIN[m.group(1).lower()], t)
+    t = _HIDDEN_ADDRESS.sub("[address removed]", t)
     t = _UNSEEN.sub("", t).translate(_HYPHENS)
     t = _CONTROL.sub(" ", t)
     t = "\n".join(_SPACES.sub(" ", line).strip() for line in t.split("\n"))
@@ -257,13 +268,13 @@ def reclean(jd_dir: pathlib.Path) -> tuple[dict[str, str], int, int]:
 def body(ads: dict) -> str:
     """One company's file, as written: stable key order, ASCII, a final newline
     (the shape data/detail/ files have, so a diff is only what changed)."""
-    return json.dumps({"ads": ads}, indent=1, sort_keys=True) + "\n"
+    return json.dumps({"ads": ads}, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 def load(jd_dir: pathlib.Path, cid: str) -> dict:
     """One company's ads, {key: entry}; {} for no file or one that will not read."""
     try:
-        doc = json.loads((jd_dir / f"{cid}.json").read_text())
+        doc = json.loads((jd_dir / f"{cid}.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
     ads = doc.get("ads") if isinstance(doc, dict) else None
@@ -377,7 +388,7 @@ def pass_on(jd_dir: pathlib.Path, postings: list) -> int:
                 f.unlink(missing_ok=True)
             elif _ID.match(cid):
                 tmp = f.with_suffix(".json.tmp")
-                tmp.write_text(body(new[cid]))
+                tmp.write_text(body(new[cid]), encoding="utf-8")
                 tmp.replace(f)
     return n
 
@@ -550,9 +561,9 @@ def write(bodies: dict[str, str], jd_dir: pathlib.Path) -> tuple[int, int]:
     wrote = gone = 0
     for cid, text in bodies.items():
         f = jd_dir / f"{cid}.json"
-        if not f.exists() or f.read_text() != text:
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
             tmp = f.with_suffix(".json.tmp")
-            tmp.write_text(text)
+            tmp.write_text(text, encoding="utf-8")
             tmp.replace(f)
             wrote += 1
     for f in jd_dir.glob("*.json"):
@@ -589,9 +600,9 @@ def put(jd_dir: pathlib.Path, cid: str, key: str, text, source: str, today: str,
     jd_dir.mkdir(parents=True, exist_ok=True)
     f = jd_dir / f"{cid}.json"
     text_out = body(ads)
-    if not f.exists() or f.read_text() != text_out:
+    if not f.exists() or f.read_text(encoding="utf-8") != text_out:
         tmp = f.with_suffix(".json.tmp")
-        tmp.write_text(text_out)
+        tmp.write_text(text_out, encoding="utf-8")
         tmp.replace(f)
     return e
 
@@ -624,7 +635,7 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
                 out.append(f"{rel}: only <company_id>.json files live here")
                 continue
             try:
-                doc = json.loads(f.read_text())
+                doc = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 out.append(f"{rel}: does not read as JSON")
                 continue
@@ -632,7 +643,7 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
             if not isinstance(ads, dict) or not ads or set(doc) != {"ads"}:
                 out.append(f"{rel}: is not {{\"ads\": {{address: entry}}}} with at least one entry")
                 continue
-            if f.read_text() != body(ads):
+            if f.read_text(encoding="utf-8") != body(ads):
                 out.append(f"{rel}: is not written as jd_store writes it (hand-edited?)")
             for n, key in enumerate(sorted(ads), 1):
                 e, where = ads[key], f"{rel} entry {n}"
@@ -785,7 +796,7 @@ def settle(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> dict:
 def main() -> int:
     check = "--check" in sys.argv[1:]
     try:
-        board = json.loads((ROOT / "data" / "board.json").read_text())
+        board = json.loads((ROOT / "data" / "board.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         print("no data/board.json to read the store against", file=sys.stderr)
         return 1

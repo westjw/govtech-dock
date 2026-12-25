@@ -395,9 +395,23 @@ def _own_site(row: dict) -> str:
         return _adp(row)
     page = ats._page(url).text or ""
     try:
-        return _schema_ad_on(page, row, alone_is_mine=False)
+        block = _schema_ad_on(page, row, alone_is_mine=False)
     except NoAd:
         return _own_text(page, row)
+    # A BLOCK MAY HOLD ONLY THE AD'S OPENING (Firescape, 2026-12-24: 442
+    # characters in the block, the duties and the requirements on the page under
+    # it). The page's own text is taken where it is much longer AND holds the
+    # block's opening words, so it is the same ad and more of it.
+    try:
+        whole = _own_text(page, row)
+    except Exception:                     # noqa: BLE001 - the block was read and stands
+        return block
+    opening = _squashed(block)[:120]
+    return whole if opening and opening in _squashed(whole) and len(whole) > 1.5 * len(block) else block
+
+
+def _squashed(text: str) -> str:
+    return re.sub(r"\W+", " ", text or "").casefold().strip()
 
 
 def _jazzhr(row: dict) -> str:
@@ -741,6 +755,15 @@ def rate_limited(exc) -> bool:
         isinstance(exc, ats.AtsError) and bool(re.match(r"HTTP 429\b", str(exc))))
 
 
+# A posting that says its description is somewhere else (a link, a PDF, a mailbox)
+# is not that description: a county's posting was its hiring conditions and "Click
+# here to view the full job description" (2 of 236 read by eye, 2026-12-24). A long
+# ad that also offers a PDF of itself is an ad.
+_ELSEWHERE = re.compile(r"\b(?:click here|follow (?:this|the) link|for (?:a|the|our))\b[^.\n]{0,40}"
+                        r"\b(?:full|complete|detailed) (?:job |position |role )?description\b", re.I)
+ELSEWHERE_MAX = 4000
+
+
 def attempt(row: dict) -> tuple[str, str, BaseException | None]:
     """read_one, with the exception a failed read raised (main() needs to
     tell a 429 from a 403: REFUSALS_SHUT).
@@ -761,6 +784,8 @@ def attempt(row: dict) -> tuple[str, str, BaseException | None]:
         return "", outcome_of(exc), exc
     if not isinstance(jd, str) or len(jd.strip()) < jd_store.MIN_CHARS:
         return "", "no_ad", None          # a label, a teaser, an empty field: not an ad
+    if len(jd) < ELSEWHERE_MAX and _ELSEWHERE.search(jd):
+        return "", "no_ad", None          # it says itself that the full description is not here
     return jd, "read", None
 
 
@@ -881,6 +906,9 @@ def fill(board: dict, companies: list, only: str | None, limit: int, write: bool
                     try:
                         if jd_store.put(JD, cid, key, text, "list", today, lot) is not None:
                             filed[atype] += len(lot)
+                        else:            # said, never silent: a refused ad is a job shown without one
+                            why = jd_store.refusal(text) or "no text"
+                            print(f"  {cid} ({atype}): \"{title}\" was read and not filed ({why})")
                     except Exception as exc:  # noqa: BLE001 - one ad must not end the fill
                         print(f"  {cid} ({atype}): one ad could not be filed ({type(exc).__name__})")
     except KeyboardInterrupt:

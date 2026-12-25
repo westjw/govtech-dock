@@ -41245,10 +41245,28 @@ def check_job_ad_text_lives_in_data_jd_only() -> int:
         ("a number typed with non-breaking hyphens", pad + "Call 555\u2011123\u20114567 today."),
         ("an international number", pad + "Call " + intl + " today."),
         ("a lone surrogate, which utf-8 will not encode", pad + "We are hiring \ud83d today."))
+    # ...AND A COMPANY'S OWN DOMAIN IS NOBODY'S ADDRESS, whatever quotes it stands in
+    # (2026-12-24): the file was written ASCII-escaped, so a curly quote before the @
+    # was letters and digits there, and an employer's whole ad was refused for its
+    # fraud notice. The text is kept word for word, and its file reads clean.
+    for q1, q2 in ("\u201c\u201d", "\u2018\u2019", "\u00ab\u00bb", '""', "()"):
+        notice = pad + "Our mail comes from an address ending in " + q1 + at + "agency-hr.org" + q2 + "."
+        e = jd_store.entry(notice, "list", today, ["co::AE::1"])
+        filed_as = jd_store.body({"u": e}) if e else ""
+        if not e or q1 + at + "agency-hr.org" + q2 not in e["text"] \
+                or _privacy.addresses(_tracked_text("data/jd/co.json", filed_as.encode("utf-8")) or ""):
+            errors += fail(f"an ad whose fraud notice names the company's domain in {q1}{q2} is "
+                           f"{'filed as an address' if e else 'refused whole'}: the job is shown with no description")
+    # a page's own markup left in the words: an ampersand escaped twice, and what a site
+    # prints where it hides an address from robots
+    e = jd_store.entry(pad + "Sales &amp; marketing. Write to [email\u00a0protected] or [email protected].", "list",
+                       today, ["co::AE::1"])
+    if not e or "Sales & marketing. Write to [address removed] or [address removed]." not in e["text"]:
+        errors += fail(f"an ad is filed with a page's markup in its words: {(e or {}).get('text', '')[-90:]!r}")
     for label, text in hidden:
         if "@" in label and not jd_store.leaks(text):
-            # (the gate reads the text AS ITS FILE SPELLS IT: an accented letter
-            # before the @ is no address to the pattern and is one, escaped)
+            # (an accented letter before the @ is no address to privacy's pattern:
+            # ad_contacts is what sees it)
             errors += fail(f"jd_store.leaks does not see {label} as an address: the store's last check, and "
                            f"problems() on a hand-edited file, would pass what the repository's check refuses")
         try:
@@ -71164,6 +71182,28 @@ def check_a_company_page_gives_only_this_postings_ad() -> int:
             jd, how = drive(html_)
             if how != want or jd:
                 errors += fail(f"a refusal of the page reader is counted {how!r}, not {want!r}")
+        # A BLOCK THAT HOLDS ONLY THE AD'S OPENING (Firescape, 2026-12-24): the page's own
+        # text is that ad and the rest of it. Never where the two do not open alike.
+        lead = "As our Account Executive you will own the work with counties and cities, end to end. " * 4
+        short = lambda said: ('<script type="application/ld+json">' + json.dumps(  # noqa: E731
+            {"@type": "JobPosting", "title": "Account Executive", "description": f"<p>{said}</p>"}) + "</script>")
+        jd, how = drive(page("Account Executive", f"<p>{lead}</p>" + ad + short(lead)))
+        if how != "read" or "Zephyr duty two" not in jd or len(asked) != 1:
+            errors += fail(f"a block with only the ad's opening paragraph was filed as the whole ad ({how}, "
+                           f"{len(jd)} characters): the duties and requirements stand on the same page")
+        # THE FULL DESCRIPTION IS SOMEWHERE ELSE, and the posting says so (2 of 236)
+        for said in ("Click here to view the full job description", "For a full job description or to apply, write to us"):
+            jd, how = drive(page("Account Executive", ad + short(f"{said}. " + "Conditions of employment apply. " * 30)))
+            if how != "no_ad" or jd:
+                errors += fail(f"a posting that says {said!r} was filed as its description ({how})")
+        jd, how = drive(page("Account Executive", short("The duties are these. " * 250 + "Click here to view the full job description.")))
+        if how != "read":
+            errors += fail(f"a long ad that also links a copy of itself is refused ({how})")
+        # the application form printed under a JazzHR ad is not the ad (Allocore: half of 11,446 characters)
+        jd, how = drive(page("Account Executive", ad + "<p>Required*</p><p>We've received your resume. Click here to "
+                             "update it.</p><p>Attach resume</p><p>Voluntary self-identification of disability</p>"), "jazzhr")
+        if how != "read" or "self-identification" in jd or "Required*" in jd or "Zephyr duty two" not in jd:
+            errors += fail(f"the application form under an ad is filed as part of it, or cost the ad ({how})")
         jd, how = drive(page("Account Executive", listing + ad))
         if how != "not_this_posting":
             errors += fail(f"the nightly read hands the page reader none of the company's other titles ({how}): a "
