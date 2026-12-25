@@ -32054,5 +32054,70 @@
   ],
   "read_on": "2026-12-24",
   "by": "agent:role-review-ci-2026-12-24"
+ },
+ "greensight": {
+  "does": "Makes drone-based turf monitoring technology and custom robotic vehicles, sold mainly to golf courses and sports turf operations for turf health analytics, with some defense/technology hardware work",
+  "buyers_why": "Pages emphasize a Turf Division selling to golf and sports turf customers (private golf courses, turf managers) and mention custom robotics for unspecified 'missions' and references to defense/technology perspective, but no explicit mention of state/local government, education, or public sector buyers as customers",
+  "generic_title_rule": "A generic title like 'Account Executive' or 'Sales Executive' most likely refers to regional turf/golf sales (e.g. Southeast Sales Executive, West Sales Executive) targeting golf courses and sports turf facilities, not government agencies",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Turf Division",
+   "Golf and Sports Turf",
+   "Sales Executive",
+   "Sales and Service Representative"
+  ],
+  "federal_markers": [
+   "front lines of defense and technology"
+  ],
+  "sources": [
+   {
+    "url": "https://www.greensightag.com/about",
+    "quote": "GreenSight develops and manufactures catalog and fully custom robotic vehicles to help our customers achieve their missions."
+   },
+   {
+    "url": "https://www.greensightag.com/about",
+    "quote": "Our Turf Division is led by the people who have spent their careers in the shop and on the greens."
+   }
+  ],
+  "read_on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
+ },
+ "professional-computer-solutions-llc": {
+  "does": "Sells utility billing, customer information, financial, and field operations software (Springboard, Utilit-e Insight) to electric, water, and municipal utilities, including municipal light/public power departments and public utility districts.",
+  "buyers_why": "Customer testimonials are overwhelmingly from municipal utilities, public utility districts, and rural electric/municipal light departments (e.g., Norwood Municipal Light Department, Atlantic Municipal Utilities, PUD No.1 of Kittitas County), indicating its core buyers are local government and municipal utility entities, though some rural electric cooperatives may not be strictly government.",
+  "generic_title_rule": "A generic title like 'Account Executive' at this company most likely sells utility software to municipal, county, or public utility district customers, i.e., a state/local government seat, since its customer base is dominated by municipal and public utilities.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Utility partners",
+   "Municipal and public utility customers"
+  ],
+  "gov_markers": [
+   "municipal utilities",
+   "public utility district",
+   "PUD",
+   "municipal light department",
+   "utility partners"
+  ],
+  "non_gov_markers": [
+   "rural electric cooperative",
+   "generation company"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://pcs-csa.com/",
+    "quote": "Since moving to PCS from our old system, we are more streamlined and have become nearly twice as efficient as before."
+   },
+   {
+    "url": "https://pcs-csa.com/",
+    "quote": "I owe my success at Kittitas PUD to the staff members at PCS."
+   }
+  ],
+  "read_on": "2026-12-25",
+  "by": "agent:role-review-ci-2026-12-25"
  }
 }

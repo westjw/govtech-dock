@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Field Trip Transportation Software: 3 Types Compared",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/field-trip-transportation-software-3-types-compared"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/school-bus-software-for-parent-and-ridership-visibility"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Best School Transportation Software for Special Needs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-transportation-software-for-special-needs"
   }
  ],
  "profile": {

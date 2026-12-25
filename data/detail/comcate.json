@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "Why City Managers Have Poor Visibility into Resident Requests: 5 Organizational Barriers",
    "kind": "press",

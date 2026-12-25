@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Choosing an Emergency Management Partner: Moving Beyond Transactional Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-partner-beyond-transactional-software"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-24",
@@ -71,15 +80,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/risk-assessment-emergency-management"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Choosing an Emergency Management Partner: Moving Beyond Transactional Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/emergency-management-partner-software"
   },
   {
    "date": "2026-11-25",

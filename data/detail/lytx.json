@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Small Details, Big Claims: Why Fleet Video Detail Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lytx.com/blog/the-details-that-decide-a-claim"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
@@ -94,7 +103,7 @@
    "date": "2026-08-12",
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "As Scrutiny of Fleet Technology Grows, Lytx Doubles Down on Configurable Privacy",
+   "headline": "Lytx Doubles Down on Configurable Privacy",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lytx.com/blog/as-scrutiny-of-fleet-technology-grows-lytx-doubles-down-on-configurable-privacy"

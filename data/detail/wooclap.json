@@ -1,8 +1,35 @@
 {
  "news": [
   {
-   "date": "2026-12-21",
-   "date_source": "json-ld",
+   "date": "2026-12-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-07",
+   "headline": "The Best AI Quiz Generators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/top-quiz-ia/"
+  },
+  {
+   "date": "2026-12-24",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Neuroscience and education: how brain science is reshaping modern teaching",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/neuroscience-education/"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Creating Wooclap events for learners with cognition and learning disabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/wooclap-support-cognition-disabilities/"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "Christmas trivia questions and answers: 45 ideas for your holiday quiz",
    "kind": "press",
@@ -19,8 +46,26 @@
    "url": "https://www.wooclap.com/en/blog/top-interactive-presentation-tools/"
   },
   {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-12",
+   "headline": "Inclusive active learning: what it takes to bring every student in",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/inclusive-active-learning/"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Personalized learning in education: how to reach every student",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/inclusion-and-personalization/"
+  },
+  {
    "date": "2026-12-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Wooclap 2026 in review",
    "kind": "press",
@@ -28,13 +73,13 @@
    "url": "https://www.wooclap.com/en/blog/wooclap-2026-in-review/"
   },
   {
-   "date": "2026-12-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-12",
-   "headline": "Inclusive active learning: what it takes to bring every student in",
+   "date": "2026-11-27",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "From expertise to teaching: helping specialists share what they know",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/inclusive-active-learning/"
+   "url": "https://www.wooclap.com/en/blog/expertise-pedagogy/"
   },
   {
    "date": "2026-11-20",
@@ -55,58 +100,13 @@
    "url": "https://www.wooclap.com/en/blog/sales-presentation-software/"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-11-17",
    "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "How to make a presentation interactive? Our top tips",
+   "first_seen": "2026-10-21",
+   "headline": "Data-informed teaching in practice at Ghent University and the University of Strasbourg",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/how-to-make-a-presentation-interactive/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "AI Training for Employees: How to close the Skill Gaps and Drive Performance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/ai-training-for-employees/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "The Best Memorization Techniques for Students",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/memorization-techniques/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Digital Ecosystem: How Wooflash Fits In",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/wooflash-digital-ecosystem/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Digital Transformation in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/digital-transformation-in-higher-education/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "What's new in Wooclap in october: a new way to read your polls, a cleaner screen, and attendance checks at any point in your session",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/new-in-wooclap-october-2026/"
+   "url": "https://www.wooclap.com/en/blog/data-informed-teaching/"
   }
  ],
  "profile": {

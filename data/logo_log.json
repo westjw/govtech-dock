@@ -10000,5 +10000,51 @@
   "via": "declared-icon",
   "url": "https://www.closure-intel.com/icon3.png",
   "sha256": "e2a15fb6d83db81f93241ffdb0c84487a4aeb44106976a29a8af7f54c704c80d"
+ },
+ "zed-digital": {
+  "ok": true,
+  "note": "https://zed.digital/wp-content/uploads/2022/01/zed-icon.svg",
+  "site": "https://zed.digital/",
+  "on": "2026-12-25",
+  "via": "declared-icon",
+  "url": "https://zed.digital/wp-content/uploads/2022/01/zed-icon.svg",
+  "sha256": "fe8c2171688ff283d58c5297e3ef71245f01dc1d9216d48728fa1835cc754761"
+ },
+ "reframe": {
+  "ok": true,
+  "note": "https://reframesolutions.com/wp-content/uploads/2025/12/ReFrameSolutions_Logomark.svg",
+  "site": "https://reframesolutions.com/",
+  "on": "2026-12-25",
+  "via": "declared-icon",
+  "url": "https://reframesolutions.com/wp-content/uploads/2025/12/ReFrameSolutions_Logomark.svg",
+  "sha256": "269f0ba0dd4d6ccd3e8e30ddeb5e6c070faa38c647d097e6ca4c3c8c3f06aa8f"
+ },
+ "astral8": {
+  "ok": true,
+  "note": "https://astral8.io/android-chrome-512x512.png",
+  "site": "https://astral8.io",
+  "on": "2026-12-25",
+  "via": "declared-icon",
+  "url": "https://astral8.io/android-chrome-512x512.png",
+  "sha256": "15d717ea47535e89b3a11bfdd86edc0150916e7a53015bef9b98be76d713efc0"
+ },
+ "torsh": {
+  "ok": true,
+  "note": "https://www.torsh.co/wp-content/uploads/2025/07/torsh_logo_512x512.png",
+  "site": "https://www.torsh.co",
+  "on": "2026-12-25",
+  "via": "declared-icon",
+  "url": "https://www.torsh.co/wp-content/uploads/2025/07/torsh_logo_512x512.png",
+  "sha256": "68441188756f35065b0ef39b38474cc933baccb5fdd671cc7797c1f75ec06a75"
+ },
+ "copa-data": {
+  "ok": true,
+  "note": "https://5842238.fs1.hubspotusercontent-na1.net/hubfs/5842238/raw_assets/public/copadata-theme/images/copadata-logo.png",
+  "site": "https://www.copadata.com/en/",
+  "on": "2026-12-25",
+  "via": "markup-logo",
+  "url": "https://5842238.fs1.hubspotusercontent-na1.net/hubfs/5842238/raw_assets/public/copadata-theme/images/copadata-logo.png",
+  "sha256": "35460cc12e0e1d6283639b7968b57f49d53c965f0e4541c14cf9aecc4e1fc32b",
+  "review": true
  }
 }

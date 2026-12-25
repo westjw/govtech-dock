@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Does Waste Management Software Reduce Costs? What the Evidence Shows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evreka.co/blog/waste-management-software-cost-savings/"
+  },
+  {
+   "date": "2026-12-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Automated Waste Billing: From Completed Service to Correct Invoice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evreka.co/blog/automated-waste-billing/"
+  },
+  {
+   "date": "2026-12-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "EPR vs CSRD Reporting: Two Questions, One Set of Material Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evreka.co/blog/epr-vs-csrd-reporting/"
+  },
+  {
+   "date": "2026-12-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "ESRS E5 Waste Reporting in 2027: What to Report and How to Prove It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://evreka.co/blog/esrs-e5-waste-reporting/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://evreka.co/blog/bin-sensors-revolutionize-your-waste-management-for-the-better/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Why Waste Segregation Is More Important Than You Think",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://evreka.co/blog/why-waste-segregation-is-more-important-than-you-think/"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Data vs. Waste: Waste Management Compliance Through Evidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://evreka.co/blog/data-vs-waste-waste-management-compliance-through-evidence/"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "AI Assistants for Municipal Waste Operations: Less Admin, Faster Service",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://evreka.co/blog/ai-assistants-municipal-waste-operations/"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How AI Assistants Are Simplifying EPR CSRD Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://evreka.co/blog/ai-assistants-epr-csrd-reporting/"
   }
  ],
  "profile": {

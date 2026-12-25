@@ -28,15 +28,6 @@
    "url": "https://www.julota.com/news/closed-loop-referrals-mih-cp/"
   },
   {
-   "date": "2026-12-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-14",
-   "headline": "What Is a CIT Officer? The Role, the Training, and Where Co-Responders Fit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/what-is-a-cit-officer-the-role-the-training-and-where-co-responders-fit/"
-  },
-  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -107,6 +98,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/blood-transfusions-at-home-how-mih-cp-brings-hospital-level-care-to-the-living-room/"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-12",
+   "headline": "How AI Is Changing Youth Suicide Crisis Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/how-ai-is-changing-youth-suicide-crisis-response/"
   }
  ],
  "profile": {

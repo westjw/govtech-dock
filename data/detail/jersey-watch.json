@@ -1,6 +1,96 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-11-12",
+   "headline": "Youth Sports Refund Policy Template and Exceptions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/youth-sports-refund-policy"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Online Baseball Registration Tips for Easy Sign-Ups",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/baseball-online-registration-tips"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Register More Football Players By Fixing Your Signup Page",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/register-more-youth-football-players"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Travel Baseball Team Budgets: Plan Costs and Collect Fees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/travel-baseball-team-budget"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Is Your Basketball Registration Template Missing These Fields?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/youth-basketball-sign-up-forms"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "A Guide to Collecting Online Payments for Your Volleyball Club",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/how-to-collect-online-payments-for-your-volleyball-club"
+  },
+  {
+   "date": "2026-12-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "How to Increase Youth Sports Participation Locally",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/how-to-increase-youth-sports-participation"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Switching From Paper to Digital Youth Sports Registration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/switching-paper-to-digital-youth-sports-registration"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Complete Youth Sports Registration Form Template Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/youth-sports-registration-form-template"
+  },
+  {
+   "date": "2026-12-22",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "How to Create a Youth Sports Waiver That Holds Up + Free Template",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/create-a-waiver-for-youth-sports"
+  },
+  {
    "date": "2026-12-18",
    "date_source": "index-text",
    "first_seen": "2026-12-24",
@@ -17,96 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jerseywatch.com/blog/crm-for-sports-clubs"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "6 Best Sports Team Payment Apps | Jersey Watch Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/sports-team-payment-apps"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Youth Sports Contracts: Types, Terms, and Tips for Leagues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/youth-sports-contracts"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "How to Run a Youth Sports Background Check",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/guide-to-youth-sports-background-checks"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "How to Build a Youth Sports Website in 2026: 6 Steps and the Tools to Get Started",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/build-youth-sports-website"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Start a Youth Baseball League in 9 Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/how-to-start-a-youth-baseball-league"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "How to Start a Travel Softball Team From Scratch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/how-to-start-a-travel-softball-team"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Simple Team Roster Template for Any Sport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/team-roster-template"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-12",
-   "headline": "Baseball Sponsorship Form: What to Include and How to Collect Payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/baseball-sponsorship-form"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "How to Start a Youth Wrestling Club: 6 Essential Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/how-to-start-a-youth-wrestling-club"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "What Do You Need to Start a Cheerleading Team From Scratch?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/start-a-cheerleading-team"
   }
  ],
  "profile": {
