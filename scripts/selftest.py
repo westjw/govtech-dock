@@ -42076,7 +42076,9 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
     finally:
         ac.numbers = keep
     # ... and so for an address, with the scrub's rules for one gone; and as the
-    # file's own ASCII spells it, with everything else gone
+    # file spells it, with everything else gone: JSON writes a line's end as a
+    # backslash and an n, so a line that opens with "@company.gov" stands in the
+    # file with a letter before its @
     keep_all = ac.scrub_addresses, ac.carries
     try:
         ac.scrub_addresses = lambda t: t
@@ -42084,7 +42086,7 @@ def check_a_job_ad_carries_no_contact_detail() -> int:
         if not ac.suspects(leaky) or jd_store.refusal(leaky) != "leak":
             errors += fail("the second look does not see an address the scrub has no rule for")
         ac.carries = lambda t: False
-        if not jd_store.leaks(pad + real("\u00e9@acmegov.test")) or jd_store.leaks(pad):
+        if not jd_store.leaks(pad + real("\n@acmegov.test")) or jd_store.leaks(pad):
             errors += fail("jd_store.leaks does not read an ad as its file spells it: the repository's own check "
                            "reads the escaped letters as an address and stops the next night")
     finally:
