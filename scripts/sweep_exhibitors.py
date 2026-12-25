@@ -717,6 +717,14 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     import promote_candidates as pc
     import read_floor as rf
     known = {pc.norm(e.get("name") or ""): e.get("name") for e in old.get("exhibitors") or []}
+    # A NAME HELD AS READ AFTER A REFUSAL COMES BACK WHEN AN HONEST READ FINDS IT
+    # (2026-12-25, the owner: "comply with cloudflare"; conference_trace.HOLD_KEY).
+    # This read is the crawler's own, robots.txt asked and not refused, so a held row it
+    # finds again is on the floor from now on; the row itself is never re-added.
+    import conference_trace as ct
+    held = ct.held_names(old)
+    held_known = {pc.norm(n): n for n in held}
+    released: set = set()
     reads, coded = {}, {}
     rec = DATA / "conference_intake" / "reads" / out.name.replace("exhibitors_", "")
     try:
@@ -732,6 +740,10 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
     new, skipped = [], 0
     for e in fresh.get("exhibitors") or []:
         k = pc.norm(e.get("name") or "")
+        if k and held_known:
+            hit = pc.same_company(k, held_known)
+            if hit:
+                released.add(hit)
         if not k or pc.same_company(k, known):
             continue
         r = reads.get(k) or (coded.get(rf.name_sha(e.get("name"))) if coded else None)
@@ -752,14 +764,28 @@ def add_new(old: dict, fresh: dict, out: pathlib.Path, how: str) -> dict | None:
             e["read"] = {k2: r.get(k2) for k2 in ("verdict", "why", "by", "on")}
         known[k] = e.get("name")
         new.append(e)
-    if not new:
+    if not new and not released:
         return None
     merged = dict(old)
     merged["exhibitors"] = sorted((old.get("exhibitors") or []) + new,
                                   key=lambda r: (r.get("name") or "").lower())
-    note = f"Added {len(new)} name(s) {how} on {dt.date.today().isoformat()}"
+    note = (f"Added {len(new)} name(s) {how} on {dt.date.today().isoformat()}" if new
+            else f"Re-read {how} on {dt.date.today().isoformat()}")
     if skipped:
         note += f"; {skipped} a reader had dropped stayed dropped"
+    if held:
+        # the held rows are named from now on, so a name this read adds is never held
+        # under a whole-list marker it did not come by
+        still = sorted(held - released)
+        mark = dict(old.get(ct.HOLD_KEY) or {})
+        if still:
+            mark["names"] = still
+            merged[ct.HOLD_KEY] = mark
+        else:
+            merged.pop(ct.HOLD_KEY, None)
+        if released:
+            note += (f"; {len(released)} name(s) held as read after a refusal were found by this "
+                     f"read and released ({len(still)} still held)")
     merged["source_note"] = f"{old.get('source_note') or ''} {note}.".strip()
     return merged
 

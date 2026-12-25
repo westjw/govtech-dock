@@ -5,6 +5,20 @@
  "quality": "read",
  "source_url": "https://scon26.mapyourshow.com/",
  "source_note": "The StormCon 2026 expo exhibitor page ('74 Results'), pasted by the owner on 2026-09-10 and then researched one company at a time. scon26.mapyourshow.com refuses fetches, so no name could be confirmed against the show's own URL - the list's provenance is the owner's paste, and every website beside it was confirmed from the company's own page. Added 35 name(s) read in a browser from https://scon26.mapyourshow.com/8_0/explore/exhibitor-gallery.cfm?featured=false by scripts/render_floor.py on 2026-10-15.",
+ "held_after_refusal": {
+  "on": "2026-12-25",
+  "refused": "scon26.mapyourshow.com refuses the crawler's fetches (2026-09-10)",
+  "read": "6 names drawn from that host by scripts/render_floor.py's headless browser on 2026-10-15 (02a907c2); the list the owner pasted and every name researched on its own company's page stay on the floor",
+  "why": "Not a source. The owner, 2026-12-25: 'comply with cloudflare' - a site that refuses the crawler is left alone, never read from another machine, network or browser. These names are kept here unshipped (scripts/conference_trace.py holds every tag that rests only on them) and come back when an honest read - the crawler, robots.txt allowing, no refusal - finds them.",
+  "names": [
+   "Blocksom & Co. and Fiber Bond Operating LLC",
+   "DuraTrench - The Drain Brains",
+   "Environmental Protection Agency",
+   "NMSA",
+   "StormTank",
+   "Zurn Industries, LLC"
+  ]
+ },
  "exhibitors": [
   {
    "name": "3P Technik Filtersysteme GmbH",
