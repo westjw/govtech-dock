@@ -48,12 +48,27 @@ jobs:
           GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: python scripts/link_check.py --write --workers 8
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/links.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow links \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit what changed
         run: |
           git config user.name  "westjw"
           git config user.email "67345260+westjw@users.noreply.github.com"
           # the pile rows link_check.py keeps in the register ride with it
           git add data/link_health.json data/open_problems.json
+          # and the job's refusals (the ledger step above; 2026-12-25)
+          if [ -d data/refusals ]; then git add -- data/refusals; fi
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0

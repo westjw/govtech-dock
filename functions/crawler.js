@@ -31,16 +31,23 @@
  *     (robots.challenge) - is noted for the host (ats.note_refused, keyed by
  *     ats.refusal_key: the host name, so www/apex, http and a port are one,
  *     another host name another) in the file GOVTECH_DOCK_REFUSED_HOSTS
- *     names in the job's runner temp directory, which that job's steps share
- *     and nothing keeps after the job: a later scheduled run, from the same
- *     GitHub network, may ask again. Nothing is sent to a noted host
- *     (ats.refused_host, at the gate, robots.txt included). The page says
- *     no number of hours: ats.REFUSED_FOR (20 hours) only ends the memory of
- *     a process that outlives a job, and no job lasts that long;
+ *     names in the job's runner temp directory, which that job's steps
+ *     share; and (2026-12-25) folded before each workflow's commit
+ *     into the committed ledger data/refusals/<workflow>.json
+ *     (scripts/refusals_ledger.py --merge), which every job and workflow
+ *     reads at first use (ats._seed_refusals): a host one of them noted
+ *     within ats.REFUSED_FOR (20 hours) is asked nothing by any of them.
+ *     Nothing is sent to a noted host (ats.refused_host, at the gate,
+ *     robots.txt included). THE PAGE'S SENTENCE "The list belongs to that
+ *     one job and is not kept after it ends" IS NOW NARROWER THAN THE CODE
+ *     (it keeps the refusal 20 hours across jobs): re-word it with the page;
  *   - no other machine, network, browser, endpoint, address form or hand-run
- *     is used to get round a refusal (workday_snapshot.py and bot_auth --try
- *     refuse off GitHub, blocked_sources --check too, the desk refuses
- *     recorded refusals: admin.desk_refusal);
+ *     is used to get round a refusal (workday_snapshot.py reads nothing at
+ *     all while PAUSED, on GitHub or off it; bot_auth --try and
+ *     blocked_sources --check refuse off GitHub; off GitHub every script
+ *     seeds its refused hosts from the board's records whatever their age,
+ *     refusal_records.board_refusals, and the desk refuses the same records:
+ *     admin.desk_refusal);
  *   - the headless browser opens only a page that answered normally and was
  *     not refused (render_fetch.refusal, refused_earlier), asks robots.txt
  *     for each request and each redirect hop it makes (route_rule,

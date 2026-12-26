@@ -299,6 +299,19 @@ jobs:
         continue-on-error: true
         run: python scripts/queue_stats.py
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/refresh.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow refresh \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit the refreshed data
         id: data
         # BEFORE the spreadsheet and everything after it, deliberately: the

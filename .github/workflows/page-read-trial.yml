@@ -79,11 +79,23 @@ jobs:
       - name: What it cost
         run: python scripts/llm.py --spend
 
+      - name: Keep the job's refusals
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # This job commits nothing, so the hosts it saw refuse the crawler leave in its
+        # artifact: data/refusals/page-read-trial.json, host names and short reasons
+        # only, beside the results.
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow page-read-trial \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Keep the results
         # verdicts and grounded job titles; no page text (page_reader.trial)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: page-read-trial
-          path: trial-results.json
+          path: |
+            trial-results.json
+            data/refusals/page-read-trial.json
           if-no-files-found: warn

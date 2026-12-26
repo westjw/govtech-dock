@@ -133,6 +133,29 @@ jobs:
           python scripts/find_site_boards.py --render --shard "$PART/$PARTS" \
             --budget "$BUDGET" --limit "$LIMIT" --out "sweep/site-boards-$PART.json"
 
+      - name: Keep this machine's refusals
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # This job commits nothing, so the hosts this machine saw refuse the crawler
+        # leave as an artifact of their own beside its findings:
+        # data/refusals/board-sweep-<part>.json, host names and short reasons only,
+        # one file a machine so no two collide. It enters data/ the way the findings
+        # do, by a person, and is then read by every job (ats.REFUSED_FOR, 20 hours).
+        if: always()
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow "board-sweep-$PART" \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
+      - name: Hand the refusals back
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refusals-board-sweep-${{ matrix.part }}
+          path: data/refusals/board-sweep-${{ matrix.part }}.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Hand the findings back
         # even when the step above failed or ran out of time: the file is
         # rewritten every few companies, and what was read is still read

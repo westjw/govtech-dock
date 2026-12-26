@@ -284,6 +284,19 @@ jobs:
         if: ${{ !cancelled() && steps.redraw.outcome == 'success' }}
         run: python scripts/show_conferences_box.py --expect "$RUNNER_TEMP/scrub/tagged.json"
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/conference-scrub.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: ${{ always() && steps.again.outputs.due == 'true' }}
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow conference-scrub \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Stage what the scrub wrote
         id: stage
         # BEFORE the second self-test, so its scan of what git tracks
@@ -308,7 +321,9 @@ jobs:
             # here and to the selftest's _CS_SCRUB_WRITES in the same change.
             git add -A -- data
           fi
-          ALLOWED='^data/(agent_proposals\.json|companies\.json|suppliers\.json|conferences\.json|conference_facts\.json|conference_date_report\.json|conference_dates_medium\.json|conference_scrub_tries\.json|board\.json|held_roles\.json|llm_log\.jsonl|admin_journal\.jsonl|exhibitors_[A-Za-z0-9_]+\.json|conference_intake/govtech_candidates\.json|conference_intake/reads/[A-Za-z0-9_]+\.json|journal_archive/[^/]+|detail/[^/]+)$'
+          # and the job's refusals, a dry run's too (the ledger step above; 2026-12-25)
+          if [ -d data/refusals ]; then git add -- data/refusals; fi
+          ALLOWED='^data/(refusals/conference-scrub\.json|agent_proposals\.json|companies\.json|suppliers\.json|conferences\.json|conference_facts\.json|conference_date_report\.json|conference_dates_medium\.json|conference_scrub_tries\.json|board\.json|held_roles\.json|llm_log\.jsonl|admin_journal\.jsonl|exhibitors_[A-Za-z0-9_]+\.json|conference_intake/govtech_candidates\.json|conference_intake/reads/[A-Za-z0-9_]+\.json|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the scrub does not write:"

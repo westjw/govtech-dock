@@ -2344,6 +2344,10 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
             # answered 200 (discover_ats.BLOCK_PAT, and its size gate)
             elif len(text) < 2048 and discover_ats.BLOCK_PAT.search(text):
                 out.update(status="blocked", note="a bot-check page, served as HTTP 200")
+                # (a refusal like any other: the host is left alone for the
+                # job, and by the ledger after it - 2026-12-25, "comply with
+                # cloudflare")
+                ats._note_seen(out["final"], "a bot-check page, served as HTTP 200")
             else:
                 out.update(status="ok", html=text if body else "")
     except _Pointed as p:
@@ -2970,6 +2974,9 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
         except Exception:                    # noqa: BLE001 - the body is gone, or was never text
             pass
         if len(served) < 2048 and discover_ats.BLOCK_PAT.search(served):
+            # (a refusal like any other: the host is left alone for the job,
+            # and by the ledger after it - 2026-12-25, "comply with cloudflare")
+            ats._note_seen(final, "a bot-check page, shown to the browser")
             return {**pr, "status": "blocked", "final": final, "html": "",
                     "note": "a bot-check page, shown to the browser"}
         pr = {**pr, "opened": pr["final"], "final": final, "html": html,

@@ -422,12 +422,25 @@ def may_ask(url: str, refused=None) -> bool:
     this page with a refusal (`refused`, note_refusal), and not to one ats
     holds refused for the run (refused_earlier) - by any address form, the
     www/apex twin and http included (ats.refusal_key). robots.txt is asked
-    after this, by the caller."""
+    after this, by the caller.
+
+    NOR TO ONE WHOSE GATE A 429 IS HOLDING (2026-12-25, the owner: "comply
+    with cloudflare"): a drawn page cannot queue at ats's gate, so while a
+    host's 429 hold runs - one this page heard (hold_browser_429), one a
+    plain request heard, or one an earlier step of the job wrote into its
+    file - every request the page makes to that host is dropped, not sent
+    early (ats.hold_remaining)."""
     if refused:
         key = _ats().refusal_key(url)
         if host_of(url) in refused or (key and key in {_ats().refusal_key(h) for h in refused}):
             return False
-    return not refused_earlier(url)
+    if refused_earlier(url):
+        return False
+    try:
+        held = float(_ats().hold_remaining(url))
+    except Exception:                              # noqa: BLE001 - an ats with no gate to ask
+        held = 0.0
+    return held <= 0
 
 
 # What a drawn page asks for that is the site's data, not its furniture: a
@@ -435,15 +448,24 @@ def may_ask(url: str, refused=None) -> bool:
 # the document (2026-12-25, the owner's "comply with cloudflare": a page's
 # script calling a board's JSON API that answers 403 had its next calls sent).
 ASKS_FOR_DATA = frozenset({"document", "xhr", "fetch"})
+# AND ON ANYTHING BUT A PICTURE, A SOUND OR A FONT (2026-12-25, the same
+# day's review: a 401 or 403 to the page's script, stylesheet, frame,
+# manifest, beacon or event stream is the host answering the crawler with
+# a refusal - only those three are furniture a CDN guards by referrer, as
+# hotlink protection, whoever asks). A 401 or 403 on any other kind refuses
+# the host for the job (note_refusal).
+PASSIVE_KINDS = frozenset({"image", "media", "font"})
 
 
 def note_refusal(resp, refused: dict) -> str:
     """Write down, in `refused` ({host: why}), a host that answered a drawn
     page with a refusal: a document (the page or a frame), an XHR or a fetch
     answered 401, 403, 429, a challenge (SiteGround's 202 among them) or a
-    cf-mitigated header, or any answer with a cf-mitigated header or a 429.
-    (A 401 or 403 on a picture or a script is not the site refusing us; a
-    challenge or "slow down" is, whatever was asked.) Every later request to
+    cf-mitigated header - a script, a stylesheet or any other request alike,
+    all but a picture, a sound or a font (PASSIVE_KINDS) - or any answer at
+    all with a cf-mitigated header or a 429. (A 401 or 403 on a picture, a
+    sound or a font is not the site refusing us; a challenge or "slow down"
+    is, whatever was asked.) Every later request to
     that host from the page is aborted (may_ask). A 401, a 403 or a challenge
     refuses the host for the run too (note_run_refusal), so no other step or
     door asks it in this job; a 429 is the page's, and is handed to ats's
@@ -454,7 +476,7 @@ def note_refusal(resp, refused: dict) -> str:
         headers = getattr(resp, "headers", None)
         kind = getattr(getattr(resp, "request", None), "resource_type", "")
         no = refused_answer(status, headers)
-        if kind not in ASKS_FOR_DATA and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
+        if kind in PASSIVE_KINDS and not (no.startswith("a Cloudflare") or no == "HTTP 429"):
             no = ""
         url = getattr(resp, "url", "") or ""
         host = host_of(url)

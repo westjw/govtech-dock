@@ -84,6 +84,19 @@ jobs:
           python scripts/add_company.py --journal-added --by "bot:add-company" \
             || echo "::warning::the public form's adds were not journalled; run scripts/add_company.py --journal-added"
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/discovery.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow discovery \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit what changed
         run: |
           git config user.name  "westjw"
@@ -104,6 +117,8 @@ jobs:
           git add data/companies.json data/discovery_log.json data/ats_suspects.json \
                   data/embedded_ats.json data/admin_journal.jsonl \
                   data/journal_archive
+          # and the job's refusals (the ledger step above; 2026-12-25)
+          if [ -d data/refusals ]; then git add -- data/refusals; fi
           if git diff --cached --quiet; then
             echo "nothing new to commit"
             exit 0

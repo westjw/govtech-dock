@@ -4166,8 +4166,12 @@ def act_retry_board(body: dict) -> dict:
 #     Workday for as long as workday_snapshot.PAUSED holds the Mac's read paused);
 #   - any address on a host the weekly link check (data/link_health.json) or
 #     the conference scrub's tries (data/conference_scrub_tries.json) recorded
-#     refusing GitHub's runner (recorded_refusals);
-#   - a host this process has seen refuse (ats.refused_host).
+#     refusing GitHub's runner (recorded_refusals), the website of a company in
+#     the Blocked boards queue, a source blocked_sources.py logged blocked - all
+#     of the board's records at once, refusal_records.board_refusals, the very
+#     list ats seeds its refused hosts from on this machine (2026-12-25);
+#   - a host this process has seen refuse, or that the committed ledger
+#     (data/refusals/) holds refused within ats.REFUSED_FOR (ats.refused_host).
 # An edit the person made is still saved; the answer says plainly that the probe
 # was skipped and why. A reason is a sentence the desk shows as it stands.
 DESK_PLATFORMS_REFUSED = {
@@ -4204,92 +4208,36 @@ def desk_platforms_refused() -> dict:
     return out
 
 
+# THE RECORDS ARE READ IN ONE PLACE (2026-12-25, the owner: "comply with
+# cloudflare"): scripts/refusal_records.py, which ats reads too - off GitHub it
+# seeds its refused hosts from the same records, so a script a person runs on
+# this machine asks none of them either. These three are its names here.
 def says_refused(said) -> bool:
-    """Is a note the last run left (an `unreadable` reason, a hiring note) the site
-    refusing the crawler? render_fetch.refusal's rule, read off its words."""
-    s = " ".join(str(said or "").split())
-    if not s:
-        return False
-    import render_fetch
-    return bool(render_fetch.refusal(ats.AtsError(s)) or _REFUSED_SAID.search(s))
+    """Is a note the last run left the site refusing the crawler (refusal_records)?"""
+    import refusal_records
+    return refusal_records.says_refused(said)
 
 
 def last_run_refusals(companies: list, board: dict) -> tuple[dict, dict]:
-    """({company id: why}, {host key: why}) as the last GitHub run left them: a
-    company whose board's read was refused, and the host it was refused at (its
-    board's address, and the address its note names). Hosts are keyed as the run
-    keys them (ats.refusal_key: the www/apex twin and http are one host)."""
-    orgs = {o.get("id"): o for o in (board or {}).get("organizations") or [] if isinstance(o, dict)}
-    by_co: dict = {}
-    by_host: dict = {}
-    for c in companies or []:
-        if not isinstance(c, dict) or not c.get("id"):
-            continue
-        o = orgs.get(c["id"]) or {}
-        h = c.get("hiring") if isinstance(c.get("hiring"), dict) else {}
-        notes = [o.get("unreadable")]
-        if (h.get("status") or "Unknown") == "Unknown":
-            notes.append(h.get("note"))
-        said = next((str(n) for n in notes if n and says_refused(n)), "")
-        if not said:
-            continue
-        by_co[c["id"]] = said
-        named = re.search(r"https?://[^\s'\"()<>]+", said)
-        for u in (o.get("board_url"), named.group(0) if named else None):
-            k = ats.refusal_key(u) if u else ""
-            if k:
-                by_host.setdefault(k, said)
-    return by_co, by_host
+    """({company id: why}, {host key: why}) as the last GitHub run left them
+    (refusal_records.last_run_refusals)."""
+    import refusal_records
+    return refusal_records.last_run_refusals(companies, board)
 
 
 # THE SCHEDULED CHECKS' REFUSALS HOLD AT THE DESK TOO (2026-12-25, the owner:
 # "comply with cloudflare"). The weekly link check (data/link_health.json)
 # and the conference scrub (data/conference_scrub_tries.json) each record
 # the sites that turned GitHub's runner away; a desk probe of one is the
-# same target asked again from another machine. A link check row is a
-# refusal where it answered 401, 403 or 429, SiteGround's 202, or was filed
-# "refused" (a challenge, robots.txt itself refusing, a host the run held
-# refused); a scrub try is one where a host it names is in the scrub's
-# statuses that turn a host away, while its rest has not run out.
-_LINK_REFUSED_STATUSES = (202, 401, 403, 429)
-_SCRUB_TURNED = ("robots", "http_401", "http_403", "http_429", "challenge")
-
-
+# same target asked again from another machine (refusal_records holds the
+# rule: which link check rows and scrub tries are refusals).
 def recorded_refusals(today: str | None = None) -> dict:
     """{host key: why} for every host the last link check or the conference
     scrub's tries recorded refusing GitHub's runner, keyed as the run keys
-    them (ats.refusal_key: the www/apex twin and http are one host)."""
-    today = today or dt.date.today().isoformat()
-    out: dict = {}
-    health = read("link_health.json", {})
-    links = health.get("links") if isinstance(health.get("links"), dict) else {}
-    for rows in links.values():
-        for r in rows if isinstance(rows, list) else ():
-            if not isinstance(r, dict) or r.get("kind") != "unread":
-                continue
-            status = r.get("status")
-            if not (status in _LINK_REFUSED_STATUSES or (status is None and r.get("why") == "refused")):
-                continue
-            said = (f"the link check of {health.get('checked_on') or 'last week'} was answered "
-                    + (f"HTTP {status}" if status is not None else "with a refusal"))
-            for u in (r.get("final"), r.get("url")):
-                k = ats.refusal_key(u) if isinstance(u, str) and u else ""
-                if k:
-                    out.setdefault(k, said)
-    tries = read("conference_scrub_tries.json", {})
-    for part in ("cards", "dates", "facts", "floors"):
-        sec = tries.get(part) if isinstance(tries.get(part), dict) else {}
-        for name, t in sec.items():
-            if not isinstance(t, dict) or str(t.get("rest_until") or "9999") < today:
-                continue
-            for h in t.get("refused") or []:
-                if not isinstance(h, dict) or h.get("status") not in _SCRUB_TURNED:
-                    continue
-                k = ats.refusal_key(h.get("host") or "")
-                if k:
-                    out.setdefault(k, f"the conference scrub of {t.get('tried') or 'its last run'} was "
-                                      f"answered {h.get('status')} for {str(name)[:60]}")
-    return out
+    them (ats.refusal_key: the www/apex twin and http are one host).
+    refusal_records.recorded_refusals, read with this desk's reader (read)."""
+    import refusal_records
+    return refusal_records.recorded_refusals(today, read)
 
 
 def _platform_of(url) -> str:
@@ -4347,7 +4295,9 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
                         f"site is not asked again from this machine")
         address = _block_address(block)
         urls = list(urls) + ([address] if address else [])
-    recorded = None                       # (recorded_refusals(), read once if an address is asked about)
+    # (refusal_records.board_refusals - the link check, the scrub's tries, the
+    # Blocked boards queue, the blocked sources - read once if an address is asked about)
+    recorded = None
     for u in urls:
         if not u:
             continue
@@ -4359,9 +4309,10 @@ def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
             return (f"{k} refused the last GitHub run ({by_host[k][:120]}): a refused site is not asked "
                     f"again from this machine")
         if recorded is None:
-            recorded = recorded_refusals()
+            import refusal_records
+            recorded = refusal_records.board_refusals(read, companies=companies, board=board, last_run=by_host)
         if k and k in recorded:
-            return (f"{k} refused GitHub's runner ({recorded[k][:120]}): a refused site is not asked "
+            return (f"{k} refused the crawler ({recorded[k][:120]}): a refused site is not asked "
                     f"again from this machine")
         why = ats.refused_host(u)
         if why:

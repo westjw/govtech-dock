@@ -402,6 +402,7 @@ def sitemaps(url: str) -> list[str]:
 def _rules(base: str, fetch=None) -> _Answer:
     """What one host's robots.txt says to us. `fetch(url) -> (status, text)`,
     or (status, text, headers), stands in for the network in tests."""
+    _ANSWERED.url = None
     try:
         got = _ask(base + "/robots.txt") if fetch is None else fetch(base + "/robots.txt")
         status, text = got[0], got[1]
@@ -409,11 +410,15 @@ def _rules(base: str, fetch=None) -> _Answer:
     except Exception as exc:                            # noqa: BLE001 - no answer
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
     # THE SITE REFUSING US (WHAT EACH ANSWER MEANS above): a challenge at any
-    # status, a 401, a 403 or a 429 - the host is refused for the run
+    # status, a 401, a 403 or a 429 - the host is refused for the run. THE HOST
+    # THAT ANSWERED IT is the one noted (2026-12-25, "comply with cloudflare"):
+    # robots.txt redirected to another host that refused is that host's
+    # refusal, not the first one's, which only redirected (_ask says where
+    # the answer came from)
     said = challenge(status, headers, text or "")
     if said or status in (401, 403, 429):
         detail = f"HTTP {status}" + (f", a challenge ({said})" if said else "")
-        _note(base, f"robots.txt answered {detail}")
+        _note(getattr(_ANSWERED, "url", None) or base, f"robots.txt answered {detail}")
         # (kept out as a 5xx is, for the hour: what holds it for the run is
         # ats's memory of the refusal, which a long-running process outlives)
         return _Answer(None, "refused", detail, None, TTL_SERVER)
@@ -433,6 +438,11 @@ def _rules(base: str, fetch=None) -> _Answer:
     return _Answer(None, "server", f"HTTP {status}", None, TTL_SERVER)
 
 
+# Where the last robots.txt this thread asked for was answered from (_ask sets
+# it, after any redirects): the host a refusal is noted under (_rules).
+_ANSWERED = threading.local()
+
+
 def _ask(url: str) -> tuple[int, str, dict]:
     """GET one robots.txt, PACED like every other request at that host and
     read no further than the RFC asks: (status, text, headers).
@@ -450,7 +460,15 @@ def _ask(url: str) -> tuple[int, str, dict]:
     for _ in range(MAX_REDIRECTS + 1):
         if ats is not None:
             ats._host_gate(url)
-        r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True, allow_redirects=False)
+        try:
+            r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True, allow_redirects=False)
+        except Exception:
+            if ats is not None:
+                ats.heard(url, None)                    # (no answer: the gate's probe, if this was it)
+            raise
+        if ats is not None:
+            ats.heard(url, getattr(r, "status_code", None))    # (the gate's probe after a hold, answered)
+        _ANSWERED.url = url
         headers = getattr(r, "headers", None) or {}
         loc = headers.get("Location") if getattr(r, "status_code", None) in (301, 302, 303, 307, 308) \
             and not challenge(r.status_code, headers) else None

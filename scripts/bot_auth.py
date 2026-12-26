@@ -547,6 +547,18 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     try:
         signed = all(n in r.request.headers for n in HEADERS)
         mitigated = r.headers.get("cf-mitigated")
+        # A REFUSAL HERE IS A REFUSAL (2026-12-25, the owner: "comply with
+        # cloudflare"): read as every crawler answer is read (ats._answer_refuses:
+        # a 401 or 403 refuses the host, a challenge at any status too), and a
+        # 429 held at the gate as any 429 is, so this one GET is the last one
+        # the host is sent while it refuses - for the job, and by the ledger
+        # after it
+        try:
+            ats._answer_refuses(url, r, read=False)
+        except ats.Challenged:
+            mitigated = mitigated or "a challenge"
+        if r.status_code == 429:
+            ats._held(url, r)
     finally:
         r.close()
     where = " (a redirect, not followed)" if 300 <= r.status_code < 400 else ""

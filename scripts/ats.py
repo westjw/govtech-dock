@@ -922,6 +922,26 @@ _HOST_429_UNTIL: dict[str, float] = {}
 # within one process. {refusal key: {"until": epoch seconds, "gate": gate
 # key, "why": ...}}, the file's as this process last read or wrote it.
 _HOLDS: dict[str, dict] = {}
+# ONE REQUEST WHEN A HOLD ENDS, AND ITS ANSWER BEFORE ANY OTHER (2026-12-25,
+# the owner: "comply with cloudflare"). The gate let every worker queued
+# behind a 429's hold out the moment it ended, HOST_PAUSE apart: ten build
+# workers at Workday's one gate sent ten requests in five seconds, so the
+# "ask once more" /crawler promises was ten asks, and the second to the
+# tenth went before the first one's answer - a 429 again, a refusal - was
+# known. Now a gate whose hold has ended (_HOLD_PENDING: a hold was set on it,
+# here or by an earlier step of the job) lets exactly one request out, the
+# probe (_PROBES[gate]: its thread, its answer), and every other worker at
+# that gate waits for that answer (_probe_wait, holding no lock): a 429 is
+# raised to each of them as the refusal it is (RefusedEarlier, or
+# RateLimited with .refusal), anything else lets them go on at the gate's
+# pace. The answer is heard where the crawler reads it (heard: _answer_refuses,
+# robots.py's robots.txt, a network error, any 429 at the gate); a worker
+# whose probe's answer was never said moves on to its next request, which
+# answers it, and a probe heard from in no PROBE_WAIT seconds (longer than a
+# request may take) is given up and the next worker asks, still one at a time.
+PROBE_WAIT = TIMEOUT + 10.0
+_HOLD_PENDING: set[str] = set()
+_PROBES: dict[str, dict] = {}
 
 
 # A REFUSAL IS REMEMBERED FOR THE RUN, ACROSS STEPS (owner, 2026-12-25:
@@ -937,8 +957,10 @@ _HOLDS: dict[str, dict] = {}
 # the JSON file GOVTECH_DOCK_REFUSED_HOSTS names (every crawling step of
 # every workflow names one in the job's runner temp directory, never
 # committed), so refresh.py, fetch_logos.py, read_descriptions.py and
-# build_board.py of one night share it - the steps of one job, and no more:
-# it is not kept across workflows or days. One host is one target whatever
+# build_board.py of one night share it - the steps of one job; what outlives
+# the job is the committed ledger it is folded into (data/refusals/, below
+# REFUSED_FOR: honoured by every job and workflow for 20 hours, and off
+# GitHub the board's records besides). One host is one target whatever
 # form its address takes: the key is the host name, lower case, any port,
 # trailing dot and leading 'www.' dropped, so the www/apex twin and http are
 # the same refused host.
@@ -956,6 +978,37 @@ NOTE_REFUSALS_SEEN = True
 _REFUSED: dict[str, dict] = {}
 _REFUSED_LOCK = threading.RLock()
 _REFUSED_READ: tuple | None = None           # (path, mtime_ns, size) of the file last read
+# A REFUSAL IS KEPT ACROSS JOBS AND WORKFLOWS FOR REFUSED_FOR, AND OFF GITHUB
+# FOR AS LONG AS THE BOARD'S RECORDS SAY SO (2026-12-25, the owner: "comply
+# with cloudflare"; Cloudflare's review: "Do not retry refused targets from
+# another machine or network"). The job's file above dies with its runner, so
+# a refusal one job met was asked again by the next workflow, and by every
+# script a person ran on the Mac. Now:
+#   - every workflow that crawls folds its job's file into a committed ledger,
+#     data/refusals/<workflow>.json (scripts/refusals_ledger.py --merge, before
+#     its commit), and at first use this process takes in every ledger entry
+#     noted within REFUSED_FOR (20 h), on GitHub and off it: a refusal is
+#     honoured by every job and workflow for 20 hours;
+#   - OFF GITHUB (GITHUB_ACTIONS is not 'true': the owner's Mac, a hand-run)
+#     it takes in the board's last records too, whatever their age
+#     (refusal_records.board_refusals: board.json's unreadable refusals,
+#     companies.json's refusing hiring notes, link_health.json and the
+#     conference scrub's tries, the desk's Blocked boards queue, the blocked
+#     sources), so refresh.py, build_board.py, the finders and readers, the
+#     desk and bot_auth --try ask none of them from this machine.
+# Kept apart from _REFUSED (_SEEDED), so a seeded refusal is never written
+# into this job's file and so into another workflow's ledger. Taken in again
+# once an hour by a process that outlives that (the desk's server).
+# SEED_REFUSALS: the suite turns it off in its preamble (its stand-ins answer
+# on real hosts' names) and on for the checks of it, with fixture ledgers
+# (REFUSAL_LEDGER_DIR) and records (REFUSAL_RECORDS_DIR); a process the suite
+# starts inherits GOVTECH_DOCK_SELFTEST_NO_SEED=1.
+SEED_REFUSALS = os.environ.get("GOVTECH_DOCK_SELFTEST_NO_SEED", "") != "1"
+SEED_AGAIN_AFTER = 3600.0
+REFUSAL_LEDGER_DIR = None                    # None: data/refusals/ beside these scripts
+REFUSAL_RECORDS_DIR = None                   # None: data/
+_SEEDED: dict[str, dict] = {}
+_SEEDED_AT: float | None = None              # (monotonic) when the records were last taken in
 
 
 def refusal_key(url_or_host) -> str:
@@ -1021,13 +1074,16 @@ def _hold_take(key, entry) -> None:
         return
     gate = str((entry or {}).get("gate") or key)
     have = _HOLDS.get(key)
-    if have is None or until > float(have.get("until") or 0.0):
+    newer = have is None or until > float(have.get("until") or 0.0)
+    if newer:
         _HOLDS[key] = {"until": until, "gate": gate, "why": str((entry or {}).get("why") or "HTTP 429")[:200]}
     mono = time.monotonic() + (until - time.time())
     with _HOST_TABLE:
         _HOST_LOCKS.setdefault(gate, threading.Lock())
         _HOST_NOT_BEFORE[gate] = max(_HOST_NOT_BEFORE.get(gate, 0.0), mono)
         _HOST_429_UNTIL[key] = max(_HOST_429_UNTIL.get(key, 0.0), mono)
+        if newer:
+            _HOLD_PENDING.add(gate)              # (one probe when it ends: _PROBES)
 
 
 def _refused_write() -> None:
@@ -1094,14 +1150,51 @@ def note_refused(url_or_host, why) -> None:
 
 
 def refused_host(url) -> str | None:
-    """Why the host of `url` is refused for the run, or None where it is not."""
+    """Why the host of `url` is refused - for the run, by the committed ledger
+    within REFUSED_FOR, or off GitHub by the board's records - or None where
+    it is not."""
     key = refusal_key(url)
     if not key:
         return None
     with _REFUSED_LOCK:
         _refused_read()
+        _seed_refusals()
         hit = _REFUSED.get(key)
-    return hit["why"] if _held_still(hit) else None
+        seeded = _SEEDED.get(key)
+    if _held_still(hit):
+        return hit["why"]
+    return seeded["why"] if _held_still(seeded) else None
+
+
+def _seed_refusals() -> None:
+    """Take in the committed ledger's refusals noted within REFUSED_FOR and,
+    off GitHub, the board's recorded refusals (the comment above
+    SEED_REFUSALS), into _SEEDED: once, and again after SEED_AGAIN_AFTER.
+    Under _REFUSED_LOCK. Records that will not read leave what was taken in
+    before, and say so."""
+    global _SEEDED_AT
+    if not SEED_REFUSALS:
+        return
+    now = time.monotonic()
+    if _SEEDED_AT is not None and now - _SEEDED_AT < SEED_AGAIN_AFTER:
+        return
+    _SEEDED_AT = now
+    got: dict = {}
+    try:
+        import refusal_records
+        for key, e in refusal_records.ledger_refusals(REFUSAL_LEDGER_DIR, within=REFUSED_FOR).items():
+            got[key] = {"why": f"refused {e['at']} ({e['workflow']}: {e['why']}), within "
+                               f"{REFUSED_FOR.total_seconds() / 3600:g} hours", "at": e["at"]}
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            for key, why in refusal_records.board_refusals(REFUSAL_RECORDS_DIR).items():
+                # (no time on it: held for as long as the records say it)
+                got.setdefault(key, {"why": f"the board's records: {why}"[:300], "at": ""})
+    except Exception as exc:                       # noqa: BLE001 - records that will not read
+        print(f"warning: the crawler's recorded refusals did not read ({type(exc).__name__}: "
+              f"{' '.join(str(exc).split())[:120]}); only this run's refusals are known", file=sys.stderr)
+        return
+    _SEEDED.clear()
+    _SEEDED.update(got)
 
 
 def _held_still(entry) -> bool:
@@ -1132,12 +1225,19 @@ def _forget_refusals() -> None:
     """This process's memory of refusals, emptied (the suite's, between its
     own checks). The run's file is left as it is."""
     global _REFUSED_READ
+    global _SEEDED_AT
     with _REFUSED_LOCK:
         _REFUSED.clear()
         _HOLDS.clear()
         _REFUSED_READ = None
+        _SEEDED.clear()
+        _SEEDED_AT = None
     with _HOST_TABLE:
         _HOST_429_UNTIL.clear()
+        for p in _PROBES.values():
+            p["event"].set()
+        _PROBES.clear()
+        _HOLD_PENDING.clear()
 
 
 def _gate_key(url: str) -> str:
@@ -1172,39 +1272,127 @@ def _host_gate(url: str) -> None:
     # 2026-11-23: GOVTECH_DOCK_HOST_PAUSE=0 returned before either was read,
     # and two feed requests went to app.jobvite.com back to back)
     pause = max(HOST_PAUSE, _GATE_PAUSES.get(host, 0.0))
-    with _HOST_TABLE:                       # only guards the dicts, never a sleep
-        if pause <= 0 and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
-            lock = None
-        else:
-            lock = _HOST_LOCKS.setdefault(host, threading.Lock())
     may = _GATE_MAY.get(host)
-    if lock is None:
-        if may is not None:
-            may(url)
-        return
-    with lock:
-        now = time.monotonic()
-        last = _HOST_LAST.get(host)
-        wait = pause - (now - last) if last is not None else 0.0
-        # A SERVER'S OWN INSTRUCTION OUTRANKS OUR INTERVAL. The first version
-        # folded a 429's Retry-After into _HOST_LAST as a stamp in the future,
-        # written outside this lock - so a same-host worker already asleep
-        # here woke, stamped "now" over it, and the backoff was gone before
-        # anybody honoured it. A separate not-before time, read here and
-        # written under the table lock, cannot be overwritten by a waker.
+    while True:
+        # (another worker's probe after a hold, answered first: no lock held)
+        _probe_wait(url, host)
+        with _HOST_TABLE:                   # only guards the dicts, never a sleep
+            probing = host in _HOLD_PENDING or host in _PROBES
+            if pause <= 0 and not probing and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
+                lock = None
+            else:
+                lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+        if lock is None:
+            if may is not None:
+                may(url)
+            return
+        with lock:
+            now = time.monotonic()
+            last = _HOST_LAST.get(host)
+            wait = pause - (now - last) if last is not None else 0.0
+            # A SERVER'S OWN INSTRUCTION OUTRANKS OUR INTERVAL. The first version
+            # folded a 429's Retry-After into _HOST_LAST as a stamp in the future,
+            # written outside this lock - so a same-host worker already asleep
+            # here woke, stamped "now" over it, and the backoff was gone before
+            # anybody honoured it. A separate not-before time, read here and
+            # written under the table lock, cannot be overwritten by a waker.
+            with _HOST_TABLE:
+                hold = _HOST_NOT_BEFORE.get(host, 0.0) - now
+            wait = max(wait, hold)
+            if wait > 0:
+                time.sleep(wait)
+                # (and a host another worker saw refuse us while this one waited
+                # is not sent this request)
+                _not_refused(url)
+            # (after the wait, right before the send: a request that waited past
+            # what its caller allows is never sent)
+            if may is not None:
+                may(url)
+            # (the one probe when a hold has ended; another worker's went out
+            # while this one waited, so this one waits for its answer)
+            if not _probe_claim(host):
+                continue
+            _HOST_LAST[host] = time.monotonic()
+            return
+
+
+def _probe_claim(gate: str) -> bool:
+    """At the gate, after the wait: False where another worker's probe is out
+    unanswered (this request must wait for it: _probe_wait), or a new hold
+    began while it waited. Where the gate's hold has ended and no request has
+    gone since, this request is the probe."""
+    me = threading.get_ident()
+    with _HOST_TABLE:
+        p = _PROBES.get(gate)
+        if p is not None and not p["event"].is_set():
+            if p["thread"] != me:
+                return False
+            # (this worker's own earlier probe: it has moved on, so it was answered)
+            _PROBES.pop(gate, None)
+            p["event"].set()
+        if gate in _HOLD_PENDING:
+            if _HOST_NOT_BEFORE.get(gate, 0.0) > time.monotonic():
+                return False                     # (a hold set while this one waited: it waits that out)
+            _HOLD_PENDING.discard(gate)
+            _PROBES[gate] = {"event": threading.Event(), "status": None, "thread": me}
+    return True
+
+
+def _probe_wait(url: str, gate: str) -> None:
+    """Wait, holding no lock, for the answer to another worker's probe at this
+    gate (the comment above PROBE_WAIT); raise the refusal a 429 to it is."""
+    me = threading.get_ident()
+    while True:
         with _HOST_TABLE:
-            hold = _HOST_NOT_BEFORE.get(host, 0.0) - now
-        wait = max(wait, hold)
-        if wait > 0:
-            time.sleep(wait)
-            # (and a host another worker saw refuse us while this one waited
-            # is not sent this request)
+            p = _PROBES.get(gate)
+            if p is None:
+                return
+            if p["thread"] == me or p["event"].is_set():
+                # (this worker's own: it has moved on, so it was answered)
+                _PROBES.pop(gate, None)
+                p["event"].set()
+                return
+        if not p["event"].wait(PROBE_WAIT):
+            with _HOST_TABLE:
+                if _PROBES.get(gate) is p:       # never heard from: the next request asks
+                    _PROBES.pop(gate, None)
+                    _HOLD_PENDING.add(gate)
+                    p["event"].set()
+            continue
+        if p.get("status") == 429:
             _not_refused(url)
-        # (after the wait, right before the send: a request that waited past
-        # what its caller allows is never sent)
-        if may is not None:
-            may(url)
-        _HOST_LAST[host] = time.monotonic()
+            raise RateLimited(url, None, refusal=True)
+
+
+def heard(url, status) -> None:
+    """The answer to a request sent through the gate (its status; None for no
+    answer): where it was the gate's one probe after a hold, the workers
+    waiting for it go on - or, on a 429, stop (_probe_wait). A 429 at the
+    gate from any request answers the probe as one."""
+    gate = _gate_key(url) if isinstance(url, str) and url else ""
+    if not gate:
+        return
+    me = threading.get_ident()
+    with _HOST_TABLE:
+        p = _PROBES.get(gate)
+        if p is None or p["event"].is_set() or (p["thread"] != me and status != 429):
+            return
+        p["status"] = status
+        _PROBES.pop(gate, None)
+        p["event"].set()
+
+
+def hold_remaining(url) -> float:
+    """Seconds left of the 429 hold on `url`'s gate (0.0 for none): what a
+    browser reads, as it cannot queue at the gate (render_fetch.may_ask). The
+    job's file's holds are taken in first."""
+    if not isinstance(url, str) or not url:
+        return 0.0
+    with _REFUSED_LOCK:
+        _refused_read()
+    gate = _gate_key(url)
+    with _HOST_TABLE:
+        return max(0.0, _HOST_NOT_BEFORE.get(gate, 0.0) - time.monotonic())
 
 
 def _held(url: str, resp) -> float | None:
@@ -1258,6 +1446,11 @@ def _hold(url, wait: float | None) -> float | None:
             _HOST_LOCKS.setdefault(host, threading.Lock())
             _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
                                          now + min(hold, HOLD_MAX))
+            _HOLD_PENDING.add(host)              # (one probe when it ends: _PROBES)
+        p = _PROBES.pop(host, None)              # (a probe out at this gate: answered, a 429)
+        if p is not None:
+            p["status"] = 429
+            p["event"].set()
         until = _HOST_429_UNTIL.get(key)
         again = until is not None and now >= until
         ends = max(until or 0.0, now + min(hold or 0.0, HOLD_MAX))
@@ -1550,6 +1743,7 @@ def _answer_refuses(url: str, resp, *, read: bool) -> None:
     """Raise Challenged for an answer that is a challenge; note the host
     refused for a 401 or a 403. `read`: the body is in memory to look at."""
     status = getattr(resp, "status_code", None)
+    heard(url, status)                    # (the gate's probe after a hold, answered)
     headers = getattr(resp, "headers", None) or {}
     body = ""
     if read:
@@ -1579,6 +1773,7 @@ def _one(url: str, **kw):
         resp = requests.get(url, headers=UA, timeout=TIMEOUT,
                             allow_redirects=False, **kw)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
     _answer_refuses(url, resp, read=not kw.get("stream"))
     return resp
@@ -1659,6 +1854,7 @@ def _get(url: str, *, fresh: bool = False, **kw):
     try:
         resp = requests.get(url, headers=headers, timeout=TIMEOUT, allow_redirects=False, **kw)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
     # (a challenge, at any status, is never read as the answer; a 401/403
     # refuses the host for the run - _answer_refuses)
@@ -1679,6 +1875,7 @@ def _get(url: str, *, fresh: bool = False, **kw):
         try:
             resp = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=False, **kw)
         except requests.RequestException as exc:
+            heard(url, None)                  # (no answer: the gate's probe, if this was it)
             raise AtsError(f"network error: {exc}") from exc
         _answer_refuses(url, resp, read=not kw.get("stream"))
     if resp.status_code == 429:
@@ -1743,6 +1940,7 @@ def _post_json(url: str, body: dict | list) -> dict | list:
         resp = requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
                              timeout=TIMEOUT, allow_redirects=False)
     except requests.RequestException as exc:
+        heard(url, None)                  # (no answer: the gate's probe, if this was it)
         raise AtsError(f"network error: {exc}") from exc
     _answer_refuses(url, resp, read=True)    # (a challenge is never parsed as JSON)
     if resp.status_code == 429:

@@ -90,6 +90,12 @@ bot_auth.use_key(None)
 # the night's) is read by no check, nor by anything a check runs.
 ats.NOTE_REFUSALS_SEEN = False
 os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+# Nor the committed ledger's refusals, nor (off GitHub) the board's recorded
+# ones, which ats seeds its refused hosts from at first use (ats.SEED_REFUSALS,
+# 2026-12-25): the checks of the seeding turn it on with fixture ledgers and
+# records, and a process a check starts inherits the switch.
+ats.SEED_REFUSALS = False
+os.environ["GOVTECH_DOCK_SELFTEST_NO_SEED"] = "1"
 
 # NO CHECK ASKS WHETHER THE OWNER'S MAC IS READING WORKDAY (review of
 # 2026-11-28). The wiring door asks no Workday host while
@@ -36239,8 +36245,10 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     # data/buyer_reads.json too (2026-12-15): the model's buyer reads, which the redraw files by
     must = ["data/scope_decisions.json", "data/scope_reviews.json", "data/scope_profiles.json",
             "data/held_roles.json", "data/board.json", "data/llm_log.jsonl", "data/admin_journal.jsonl",
-            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json", "data/buyer_reads.json"]
+            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json", "data/buyer_reads.json",
+            "data/refusals/role-review.json"]
     never = ["data/companies.json", "data/agent_proposals.json", "data/admin_journal.archive.jsonl",
+             "data/refusals/conference-scrub.json", "data/refusals/role-review.json.tmp",
              "data/detail/sub/x.json", "scripts/review_roles.py", ".github/workflows/role-review.yml",
              "data/scope_reviews.json.bak", "xdata/board.json", "data/site_pages/acme.json",
              "data/buyer_reads.json.tmp", "data/schema.json"]
@@ -118416,7 +118424,11 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
                           "page_reader.py --limits", "page_reader.py --trial",
                           "python scripts/llm.py --spend", "actions/upload-artifact")]
     upload = next((st for st in steps if "actions/upload-artifact" in (st.get("uses") or "")), {})
-    if -1 in order or order != sorted(order) or (upload.get("with") or {}).get("path") != "trial-results.json" \
+    # (and the job's refusals beside the results, 2026-12-25: the job commits nothing,
+    # so its ledger file leaves in the artifact - refusals_ledger.py)
+    if -1 in order or order != sorted(order) \
+            or str((upload.get("with") or {}).get("path") or "").split() \
+            != ["trial-results.json", "data/refusals/page-read-trial.json"] \
             or upload.get("if") != "always()":
         errors += fail("page-read-trial.yml is not: install the browser, self-test, say what may "
                        "be spent, run the trial, say what it cost, upload trial-results.json "
@@ -128488,7 +128500,7 @@ def _cs_flat(text) -> str:
 _CS_SCRUB_WRITES = ("agent_proposals.json",
                     "companies.json", "suppliers.json", "conferences.json", "conference_date_report.json",
                     "conference_dates_medium.json", "conference_facts.json",
-                    "conference_scrub_tries.json",
+                    "conference_scrub_tries.json", "refusals/conference-scrub.json",
                     "board.json", "held_roles.json", "llm_log.jsonl", "admin_journal.jsonl",
                     "conference_intake/govtech_candidates.json", "exhibitors_*.json",
                     "conference_intake/reads/*.json", "journal_archive/*", "detail/*")
@@ -128804,8 +128816,10 @@ def _cs_workflow_problems(yml: str) -> list:
             "data/conference_facts.json",
             "data/admin_journal.jsonl", "data/exhibitors_GFOA_2027.json",
             "data/conference_intake/govtech_candidates.json", "data/conference_intake/reads/GFOA_2027.json",
-            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json"]
+            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json",
+            "data/refusals/conference-scrub.json"]
     never = ["data/schema.json", "data/agent_proposals.json.tmp", "data/scope_decisions.json",
+             "data/refusals/role-review.json", "data/refusals/conference-scrub.json.tmp",
              "data/scope_reviews.json", "data/subscribers.json", "data/exhibitors_GFOA_2027.json.tmp",
              "data/exhibitors_../x.json", "data/conference_intake/reads/sub/x.json", "data/companies.json.bak",
              "data/http_cache/x.json", "data/conference_facts.json.tmp", "xdata/companies.json",
@@ -141149,10 +141163,14 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         if "GOVTECH_DOCK_HOST_PAUSE" in text:
             errors += fail(f"{wf.name} sets GOVTECH_DOCK_HOST_PAUSE, but /crawler says half a second")
         for line in text.splitlines():
-            # the job's refusals live in its runner temp directory and go nowhere after it (the page: "not kept
-            # after it ends"): only the env line names the file, never a cache, an artifact or a commit
+            # the job's refusals live in its runner temp directory: only the env line names the file, and
+            # the one step that folds its hosts and short reasons into the committed ledger
+            # (refusals_ledger.py --merge, 2026-12-25), never a cache, an artifact or a commit of the file
             if "refused_hosts" in line and not re.match(
                     r"^\s*GOVTECH_DOCK_REFUSED_HOSTS: \$\{\{ runner\.temp \}\}/refused_hosts\.json\s*$", line) \
+                    and not re.match(r'^\s*python scripts/refusals_ledger\.py --merge '
+                                     r'"\$RUNNER_TEMP/refused_hosts\.json" --workflow "?[A-Za-z0-9$_-]+"?( \\)?\s*$',
+                                     line) \
                     and not line.lstrip().startswith("#"):
                 errors += fail(f"{wf.name} names the job's refusals outside its env ({line.strip()[:120]!r}): "
                                f"/crawler says the list is not kept after the job")
@@ -141844,6 +141862,477 @@ def check_a_refusal_is_the_jobs_and_is_not_kept_for_good() -> int:
                 if not held and exc is not None:
                     errors += fail(f"{host}, refused more than {ats.REFUSED_FOR} ago, was not asked again: {exc!r}")
     finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+# ---- A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare") ----
+#
+# Cloudflare's review: "Do not retry refused targets from another machine or
+# network." A job's refusals are folded into the committed ledger
+# (data/refusals/<workflow>.json, scripts/refusals_ledger.py), and ats seeds
+# its refused hosts from every ledger entry younger than ats.REFUSED_FOR, on
+# GitHub and off it, and off GitHub from the board's records whatever their
+# age (refusal_records.board_refusals), which the desk reads too. A 429's hold
+# ends in one request; a browser refuses on any request but furniture and
+# waits out a hold. Run on hosts under the unregistered _CFR name.
+
+
+class _CfrSeed:
+    """ats seeding its refused hosts (ats.SEED_REFUSALS) from `ledger` and
+    `records` (fixture folders), on GitHub (GITHUB_ACTIONS 'true') or off it;
+    put back, and the seeds forgotten, on the way out. Inside a _CfrNet."""
+
+    def __init__(self, ledger, records, github: bool):
+        self.ledger, self.records, self.github = ledger, records, github
+
+    def __enter__(self):
+        import ats
+        self._keep = (ats.SEED_REFUSALS, ats.REFUSAL_LEDGER_DIR, ats.REFUSAL_RECORDS_DIR,
+                      os.environ.get("GITHUB_ACTIONS"))
+        ats.SEED_REFUSALS, ats.REFUSAL_LEDGER_DIR, ats.REFUSAL_RECORDS_DIR = True, self.ledger, self.records
+        if self.github:
+            os.environ["GITHUB_ACTIONS"] = "true"
+        else:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        ats._forget_refusals()
+        return self
+
+    def __exit__(self, *exc):
+        import ats
+        ats.SEED_REFUSALS, ats.REFUSAL_LEDGER_DIR, ats.REFUSAL_RECORDS_DIR, env = self._keep
+        if env is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = env
+        ats._forget_refusals()
+        return False
+
+
+def check_a_refusal_in_the_ledger_is_honoured_for_twenty_hours_by_every_job() -> int:
+    """A host a ledger entry (data/refusals/<workflow>.json) noted 2 hours ago
+    is refused before anything is sent to it - robots.txt included, any
+    address form, on GitHub and off it - by a job that never saw it refuse;
+    one noted 30 hours ago (past ats.REFUSED_FOR) is asked; and the seeded
+    refusal is never written into the job's own file (so never into another
+    workflow's ledger). ats.SEED_REFUSALS is on by default. FAILS if a
+    refusal in the ledger lets a request out within 20 hours, or an old one
+    keeps a site shut."""
+    import ats
+    errors = 0
+    if not re.search(r'^SEED_REFUSALS = os\.environ\.get\("GOVTECH_DOCK_SELFTEST_NO_SEED", ""\) != "1"$',
+                     (ROOT / "scripts" / "ats.py").read_text(), re.M):
+        errors += fail("ats.SEED_REFUSALS is not on by default: no job would honour the ledger's refusals")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    led, rec = tmp / "refusals", tmp / "records"
+    led.mkdir()
+    rec.mkdir()
+    now = dt.datetime.now(dt.timezone.utc)
+    young, old = f"ledger-young.{_CFR}", f"ledger-old.{_CFR}"
+    (led / "news.json").write_text(json.dumps({"hosts": {
+        young: {"why": "HTTP 403", "at": (now - dt.timedelta(hours=2)).isoformat(timespec="seconds")},
+        old: {"why": "HTTP 403", "at": (now - dt.timedelta(hours=30)).isoformat(timespec="seconds")}}}))
+    try:
+        for github in (True, False):
+            job = tmp / f"job-{github}.json"
+            with _CfrNet(job, {f"https://{h}/jobs": (200, "{}", {}) for h in (young, old)}) as net, \
+                    _CfrSeed(led, rec, github):
+                where = "on GitHub" if github else "off GitHub"
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{young}/jobs"))
+                if not isinstance(exc, ats.RefusedEarlier) or net.to(young):
+                    errors += fail(f"{where}, a host the news ledger noted refusing 2 hours ago was not refused "
+                                   f"before any send ({exc!r}; sent {net.to(young)})")
+                for form in (f"http://www.{young}:8080/x", young.upper()):
+                    if not ats.refused_host(form):
+                        errors += fail(f"{where}, the ledger's refusal of {young} does not hold for {form}")
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{old}/jobs"))
+                if exc is not None or not net.to(old):
+                    errors += fail(f"{where}, a ledger refusal 30 hours old (past ats.REFUSED_FOR) still kept "
+                                   f"{old} shut: {exc!r}")
+                saved = json.loads(job.read_text()) if job.exists() else {}
+                if young in (saved.get("hosts") or {}):
+                    errors += fail("a refusal seeded from the ledger was written into the job's own file, and so "
+                                   "into this workflow's ledger as if this job had met it")
+        with _CfrNet(tmp / "job-off.json", {f"https://{young}/jobs": (200, "{}", {})}):
+            if ats.refused_host(f"https://{young}/jobs"):
+                errors += fail("with ats.SEED_REFUSALS off (the suite's preamble), the real ledger was read")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_off_github_the_boards_records_refuse_a_host() -> int:
+    """Off GitHub (GITHUB_ACTIONS not 'true': the owner's Mac, any hand-run)
+    a host the board's records say refused the crawler - board.json's
+    unreadable refusal, the desk's Blocked boards queue (discovery_log.json),
+    the link check's 403 - is refused before anything is sent, however old
+    the record; on GitHub the same hosts are asked (the runner's own crawl
+    and the ledger decide there), unless the ledger names one. The desk
+    refuses the same hosts (admin.desk_refusal reads
+    refusal_records.board_refusals). FAILS if a script on the Mac could ask
+    a host the board recorded refusing."""
+    import ats
+    import admin
+    import refusal_records
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    led, rec = tmp / "refusals", tmp / "records"
+    led.mkdir()
+    rec.mkdir()
+    hb, hq, hl, hf = (f"{n}.rec.{_CFR}" for n in ("board", "blocked", "linkcheck", "free"))
+    (rec / "companies.json").write_text(json.dumps([
+        {"id": "rec-board", "name": "Rec Board", "website": f"https://{hb}"},
+        {"id": "rec-blocked", "name": "Rec Blocked", "website": f"https://www.{hq}"},
+        {"id": "rec-free", "name": "Rec Free", "website": f"https://{hf}"}]))
+    (rec / "board.json").write_text(json.dumps({"organizations": [
+        {"id": "rec-board", "board_url": f"https://{hb}/jobs",
+         "unreadable": f"HTTP 403 for https://{hb}/jobs"}]}))
+    (rec / "discovery_log.json").write_text(json.dumps({
+        "rec-blocked": {"on": "2025-01-05", "found": False, "note": "blocked at the door (HTTP 403)",
+                        "retry_soon": True}}))
+    (rec / "link_health.json").write_text(json.dumps({"checked_on": "2025-01-04", "links": {
+        "rec-free": [{"kind": "unread", "status": 403, "url": f"https://{hl}/a"}]}}))
+    routes = {f"https://{h}/jobs": (200, "{}", {}) for h in (hb, hq, hl, hf)}
+    try:
+        got = refusal_records.board_refusals(rec)
+        if not {hb, hq, hl} <= set(got) or hf in got:
+            errors += fail(f"refusal_records.board_refusals read {sorted(got)}: the board's refusal, the Blocked "
+                           f"boards queue and the link check's 403, and not the company that refused nothing")
+        if tuple(refusal_records.BLOCKED_MARKERS) != tuple(admin.BLOCKED_MARKERS):
+            errors += fail("refusal_records.BLOCKED_MARKERS is not the desk's Blocked boards rule (admin.BLOCKED_MARKERS)")
+        with _CfrNet(tmp / "off.json", routes) as net, _CfrSeed(led, rec, False):
+            for h in (hb, hq, hl):
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{h}/jobs"))
+                if not isinstance(exc, ats.RefusedEarlier) or net.to(h):
+                    errors += fail(f"off GitHub, {h}, which the board's records say refused, was not refused "
+                                   f"before any send ({exc!r}; sent {net.to(h)})")
+            _, exc = _cfr_raised(lambda: ats._get(f"https://{hf}/jobs"))
+            if exc is not None:
+                errors += fail(f"off GitHub, {hf}, which refused nothing, was not asked: {exc!r}")
+        with _CfrNet(tmp / "on.json", routes) as net, _CfrSeed(led, rec, True):
+            for h in (hb, hq, hl):
+                _, exc = _cfr_raised(lambda: ats._get(f"https://{h}/jobs"))
+                if exc is not None:
+                    errors += fail(f"on GitHub, the board's old record of {h} refused it ({exc!r}): there the "
+                                   f"ledger decides, for 20 hours")
+        (led / "refresh.json").write_text(json.dumps({"hosts": {hb: {
+            "why": "HTTP 403", "at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)).isoformat()}}}))
+        with _CfrNet(tmp / "on2.json", routes) as net, _CfrSeed(led, rec, True):
+            _, exc = _cfr_raised(lambda: ats._get(f"https://{hb}/jobs"))
+            if not isinstance(exc, ats.RefusedEarlier) or net.to(hb):
+                errors += fail(f"on GitHub, {hb} in the ledger 2 hours ago was asked: {exc!r}")
+        keep = admin.DATA
+        try:
+            admin.DATA = rec
+            for h in (hb, hq, hl):
+                if not admin.desk_refusal(None, [f"https://{h}/careers"]):
+                    errors += fail(f"the desk would probe {h}, which the board's records say refused")
+            if admin.desk_refusal(None, [f"https://{hf}/careers"]):
+                errors += fail(f"the desk refuses {hf}, which refused nothing")
+        finally:
+            admin.DATA = keep
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+_LEDGER_STAGE = "if [ -d data/refusals ]; then git add -- data/refusals; fi"
+
+
+def check_every_crawling_workflow_keeps_its_refusals_in_the_ledger() -> int:
+    """Every workflow that crawls (_WBA_CRAWLING_STEPS) runs
+    `python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json"
+    --workflow <its name>` (a board sweep machine's: board-sweep-$PART; an
+    add-company issue's: add-company-$ISSUE) after its last crawling step,
+    whatever failed (if: always(), the step itself never failing: a warning,
+    as a step may not be continue-on-error in every workflow), and the first
+    step after it that commits stages data/refusals/ (its guarded add, or
+    the whole tree; an ALLOWED list takes the file) - or, for a job that
+    commits nothing, hands the file back as an artifact. FAILS where a
+    job's refusals die with its runner."""
+    errors = 0
+    wf_dir = ROOT / ".github" / "workflows"
+    names = {"board-sweep.yml": "board-sweep-$PART", "add-company.yml": "add-company-$ISSUE"}
+    for wf_name, crawling in sorted(_WBA_CRAWLING_STEPS.items()):
+        wf = _mini_yaml((wf_dir / wf_name).read_text())
+        want = names.get(wf_name, wf_name[:-len(".yml")])
+        steps = next((list((j or {}).get("steps") or []) for j in (wf.get("jobs") or {}).values()
+                      if any(s.get("name") in crawling for s in ((j or {}).get("steps") or []))), [])
+        at = [i for i, st in enumerate(steps) if "refusals_ledger.py --merge" in str(st.get("run") or "")]
+        if len(at) != 1:
+            errors += fail(f"{wf_name} does not fold its job's refusals into the ledger once "
+                           f"(refusals_ledger.py --merge): they die with the runner")
+            continue
+        i, st = at[0], steps[at[0]]
+        run = " ".join(str(st.get("run") or "").replace("\\\n", " ").split())
+        merge = (f'python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow '
+                 + (f'"{want}"' if "$" in want else want))
+        if not re.fullmatch(re.escape(merge) + r' \|\| echo "::warning::[^"]+"', run):
+            errors += fail(f"{wf_name}'s ledger step runs {run!r}: the job's file of refusals into "
+                           f"data/refusals/{want}.json, a failure only a warning")
+        if "always()" not in str(st.get("if") or ""):
+            errors += fail(f"{wf_name}'s ledger step does not run whatever failed above it (if: always())")
+        last_crawl = max((j for j, s in enumerate(steps) if s.get("name") in crawling), default=-1)
+        if last_crawl > i:
+            errors += fail(f"{wf_name}'s ledger step runs before its last crawling step")
+        after = [s for s in steps[i + 1:] if re.search(r"\bgit add\b", str(s.get("run") or ""))
+                 or "upload-artifact" in str(s.get("uses") or "")]
+        if not after:
+            errors += fail(f"{wf_name}: nothing after the ledger step commits it or hands it back")
+            continue
+        first = after[0]
+        if "upload-artifact" in str(first.get("uses") or ""):
+            path = str((first.get("with") or {}).get("path") or "")
+            if f"data/refusals/{want.replace('$PART', '${{ matrix.part }}')}.json" not in path:
+                errors += fail(f"{wf_name} commits nothing and does not hand data/refusals/{want}.json back "
+                               f"(its artifact's path is {path!r})")
+            continue
+        body = str(first.get("run") or "")
+        if _LEDGER_STAGE not in body and not re.search(r"^\s*git add -A\s*$", body, re.M):
+            errors += fail(f"{wf_name}'s step {first.get('name')!r} does not stage data/refusals/ "
+                           f"({_LEDGER_STAGE!r}, or the whole tree)")
+        m = re.search(r"ALLOWED='([^']+)'", body)
+        if m and not re.search(m.group(1), f"data/refusals/{want}.json"):
+            errors += fail(f"{wf_name}'s ALLOWED list refuses data/refusals/{want}.json: the commit would stop")
+        if m and re.search(m.group(1), "data/refusals/another-workflow.json"):
+            errors += fail(f"{wf_name}'s ALLOWED list takes another workflow's ledger")
+    return errors
+
+
+def check_a_refusals_ledger_holds_hosts_and_short_reasons_only() -> int:
+    """refusals_ledger.merge folds a job's file into data/refusals/<name>.json
+    as host names (ats.refusal_key) and short reasons with every address cut
+    to its host - no path, no query, no mail address - the newest time kept,
+    entries past KEEP_DAYS dropped, nothing but {"hosts": ...}; --check
+    (problems) refuses a file holding a path, a query, a mail address, a key
+    that is no host or a time with no zone; the repository's own ledger
+    passes; a workflow's name is a plain name. FAILS on anything a public
+    repository must not carry, or a refusal lost in the fold."""
+    import refusals_ledger as rl
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    led = tmp / "refusals"
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda h=0, d=0: (now - dt.timedelta(hours=h, days=d)).isoformat(timespec="seconds")  # noqa: E731
+    acme, mail, bare, stale = (f"{n}.led.{_CFR}" for n in ("acme", "mail", "bare", "stale"))
+    job = tmp / "job.json"
+    job.write_text(json.dumps({"hosts": {
+        f"WWW.{acme.upper()}:443": {"why": f"HTTP 403 for https://www.{acme}/jobs/1?token=abc&u=x", "at": iso(1)},
+        mail: {"why": "refused; written to someone" + chr(64) + "example.com", "at": iso(1)},
+        bare: "HTTP 401",
+        stale: {"why": "HTTP 403", "at": iso(d=15)},
+        "not a host/": {"why": "x", "at": iso(1)}},
+        "holds": {acme: {"until": 1.0, "gate": acme}}}))
+    try:
+        rl.merge(job, "news", ledger_dir=led, now=now)
+        got = json.loads((led / "news.json").read_text())
+        hosts = got.get("hosts") or {}
+        if set(got) != {"hosts"} or set(hosts) != {acme, mail, bare}:
+            errors += fail(f"the ledger holds {sorted(got)} / {sorted(hosts)}: the job's hosts as the crawler "
+                           f"keys them, the stale and the hostless dropped, nothing but 'hosts'")
+        whys = " ".join(str((e or {}).get("why")) for e in hosts.values())
+        if any(x in whys for x in ("://", "?", "token", "/jobs", "@", "example.com")) or acme not in whys:
+            errors += fail(f"a ledger reason carries a path, a query or a mail address: {whys!r}")
+        if rl.problems(led):
+            errors += fail(f"refusals_ledger --check refuses what merge wrote: {rl.problems(led)}")
+        # (the newest time is kept: an older note does not move it back)
+        job.write_text(json.dumps({"hosts": {acme: {"why": "HTTP 401", "at": iso(5)}}}))
+        rl.merge(job, "news", ledger_dir=led, now=now)
+        if json.loads((led / "news.json").read_text())["hosts"][acme]["at"] != iso(1):
+            errors += fail("a fold put an older time over a newer one: the 20 hours would end early")
+        for bad, what in (({"hosts": {acme: {"why": f"see https://{acme}/a?b=1", "at": iso()}}}, "an address"),
+                          ({"hosts": {acme: {"why": "mail x" + chr(64) + "y.org", "at": iso()}}}, "a mail address"),
+                          ({"hosts": {acme: {"why": "HTTP 403", "at": "2026-12-25T01:00:00"}}}, "a time with no zone"),
+                          ({"hosts": {"WWW.X.COM": {"why": "HTTP 403", "at": iso()}}}, "a key not as keyed"),
+                          ({"hosts": {acme: {"why": "HTTP 403", "at": iso(), "url": "/a"}}}, "another field"),
+                          ({"hosts": {}, "holds": {}}, "another top-level key")):
+            (led / "bad.json").write_text(json.dumps(bad))
+            if not [p for p in rl.problems(led) if "bad.json" in p]:
+                errors += fail(f"refusals_ledger --check passes a ledger holding {what}")
+        (led / "bad.json").unlink()
+        try:
+            rl.merge(job, "../elsewhere", ledger_dir=led, now=now)
+            errors += fail("refusals_ledger.merge took '../elsewhere' as a workflow's name")
+        except ValueError:
+            pass
+        mine = rl.problems()
+        if mine:
+            errors += fail(f"the repository's own ledger (data/refusals/) does not pass --check: {mine[:3]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_one_request_goes_out_when_a_429_hold_ends() -> int:
+    """When a gate's 429 hold ends, exactly one request goes out, and the six
+    workers queued behind it send nothing until its answer is known: a 200
+    lets them on (each sent after the first's answer came back), a 429
+    again stops every one of them as a refusal, with nothing more sent.
+    Threads; the probe's answer takes 0.6 s to come back. FAILS on any
+    request sent while the first one after the hold is still unanswered."""
+    import ats
+    import requests
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        for again in (False, True):
+            url = f"https://probe{int(again)}.{_CFR}/jobs"
+            with _CfrNet(tmp / f"p{int(again)}.json", {url: (429, "slow down", {"Retry-After": "1"})}) as net:
+                _cfr_raised(lambda: ats._get(url))           # (the 429: its gate held a second)
+                # (what the six are answered; the first one's answer takes 0.6 s)
+                net.routes[url] = (429, "still", {"Retry-After": "1"}) if again else (200, "{}", {})
+                inner = requests.adapters.HTTPAdapter.send
+                log: list = []
+
+                def slow(adapter, request, inner=inner, log=log, url=url, **kw):
+                    t0 = time.monotonic()
+                    if request.url == url:
+                        time.sleep(0.6)
+                    r = inner(adapter, request, **kw)
+                    log.append((t0, time.monotonic(), request.url))
+                    return r
+                requests.adapters.HTTPAdapter.send = slow
+                out: dict = {}
+                ts = [threading.Thread(target=lambda n=n: out.__setitem__(n, _cfr_raised(lambda: ats._get(url))))
+                      for n in range(6)]
+                for t in ts:
+                    t.start()
+                for t in ts:
+                    t.join(30)
+                sends = sorted(x for x in log if x[2] == url)
+                if not sends:
+                    errors += fail("after the hold, nothing was sent at all")
+                    continue
+                early = [s for s in sends[1:] if s[0] < sends[0][1]]
+                if early:
+                    errors += fail(f"{len(early)} request(s) went out before the answer to the first one after "
+                                   f"the hold was known ({'429 again' if again else '200'})")
+                excs = [e for _, e in out.values()]
+                if again:
+                    if len(sends) != 1 or len(excs) != 6 or not all(
+                            isinstance(e, ats.AtsError) and e.refusal for e in excs):
+                        errors += fail(f"a 429 to the one request after the hold did not stop the others: "
+                                       f"{len(sends)} sent, {[type(e).__name__ for e in excs]}")
+                elif len(sends) != 6 or any(e is not None for e in excs):
+                    errors += fail(f"a 200 to the one request after the hold did not let the others on: "
+                                   f"{len(sends)} sent, {excs}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_browser_refused_on_a_script_leaves_the_host_and_waits_out_a_hold() -> int:
+    """A 401 or 403 a drawn page is answered on any request but a picture, a
+    sound or a font - a script, a stylesheet, a manifest, the document, an
+    XHR - refuses that host for the job (render_fetch.note_refusal writes it
+    down for the page and ats.note_refused for the job), and the page's next
+    request there is dropped (may_ask); a 403 on a picture, a sound or a font
+    refuses nothing. While a host's gate is under a 429 hold - this process's
+    or one an earlier step wrote into the job's file - may_ask drops every
+    request to it, by any address form. FAILS on a request a refusal or a
+    hold should have kept."""
+    import ats
+    import render_fetch as rf
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    job = tmp / "b.json"
+    try:
+        with _CfrNet(job):
+            for kind in ("script", "stylesheet", "manifest", "other", "document", "xhr"):
+                host = f"{kind}.br.{_CFR}"
+                page: dict = {}
+                no = rf.note_refusal(rf._Heard(f"https://{host}/a.js", 403, {}, kind), page)
+                if not no or host not in page or not ats.refused_host(f"https://{host}/"):
+                    errors += fail(f"a 403 on a {kind} did not refuse {host} for the page and the job ({no!r})")
+                if rf.may_ask(f"https://{host}/next", {}):
+                    errors += fail(f"after a 403 on a {kind}, the page may still ask {host}")
+            for kind in ("image", "media", "font"):
+                host = f"{kind}.br.{_CFR}"
+                page = {}
+                if rf.note_refusal(rf._Heard(f"https://{host}/a.png", 403, {}, kind), page) or page \
+                        or ats.refused_host(f"https://{host}/"):
+                    errors += fail(f"a 403 on a {kind} (hotlink furniture) refused {host}")
+            held, free, earlier = (f"{n}.hold.{_CFR}" for n in ("held", "free", "earlier"))
+            ats.hold_429(f"https://{held}/a", 30)
+            for form in (f"https://{held}/b", f"http://www.{held}:8443/c"):
+                if rf.may_ask(form, {}):
+                    errors += fail(f"during {held}'s 429 hold the page may still ask {form}")
+            if not rf.may_ask(f"https://{free}/b", {}):
+                errors += fail("a host with no hold is refused by may_ask")
+            # (a hold an earlier step of the job wrote into its file)
+            saved = json.loads(job.read_text()) if job.exists() else {}
+            saved.setdefault("holds", {})[earlier] = {"until": time.time() + 60, "gate": earlier, "why": "HTTP 429"}
+            job.write_text(json.dumps(saved))
+            if rf.may_ask(f"https://{earlier}/b", {}):
+                errors += fail("a 429 hold an earlier step of the job wrote did not stop the page asking that host")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_robots_txt_refusal_after_a_redirect_is_the_answering_hosts() -> int:
+    """robots.txt redirected to another host that answered 403: that host - the
+    one that refused - is refused for the job, not the host that only
+    redirected; the page robots.txt was asked for is not sent. FAILS where
+    the refusal is filed under the wrong host."""
+    import ats
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    first, second = f"first.rb.{_CFR}", f"second.rb.{_CFR}"
+    try:
+        with _CfrNet(tmp / "r.json", {f"https://{first}/robots.txt": (301, "", {"Location": f"https://{second}/robots.txt"}),
+                                      f"https://{second}/robots.txt": (403, "no", {}),
+                                      f"https://{first}/jobs": (200, "{}", {})}) as net:
+            _, exc = _cfr_raised(lambda: ats._get(f"https://{first}/jobs"))
+            if not isinstance(exc, ats.RobotsRefused):
+                errors += fail(f"robots.txt answered 403 after a redirect, and the page was not refused: {exc!r}")
+            if not ats.refused_host(f"https://{second}/x"):
+                errors += fail(f"the host that answered robots.txt 403 ({second}) is not refused for the job")
+            if ats.refused_host(f"https://{first}/x"):
+                errors += fail(f"the refusal was noted under {first}, which only redirected")
+            if f"GET https://{first}/jobs" in net.to(first):
+                errors += fail("the page was sent although its robots.txt was refused")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_bot_check_page_and_a_try_refusal_are_noted_refused() -> int:
+    """find_site_boards files a small 200 that is a bot-check page
+    (discover_ats.BLOCK_PAT) 'blocked' AND refuses its host for the job;
+    bot_auth --try reads its one answer as the crawler reads every answer, so
+    a 403 refuses the host and a second --try sends nothing. FAILS where
+    either refusal is left unnoted."""
+    import io
+    import ats
+    import bot_auth
+    import find_site_boards as fsb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    page = f"https://botcheck.{_CFR}/careers"
+    try_url = f"https://try.{_CFR}/jobs"
+    keep = os.environ.get("GITHUB_ACTIONS")
+    try:
+        with _CfrNet(tmp / "k.json", {page: (200, "<html><title>Just a moment...</title></html>",
+                                             {"content-type": "text/html"})}):
+            got = fsb._land(page, page, True, None, {})
+            if got.get("status") != "blocked" or not ats.refused_host(page):
+                errors += fail(f"a bot-check page served as 200 was filed {got.get('status')!r} and its host "
+                               f"{'is' if ats.refused_host(page) else 'is not'} refused for the job")
+        with _CfrNet(tmp / "t.json", {try_url: (403, "no", {})}) as net:
+            os.environ["GITHUB_ACTIONS"] = "true"
+            rc = bot_auth.try_signed(try_url, k=_wba_key(), out=io.StringIO())
+            if rc != 1 or not ats.refused_host(try_url):
+                errors += fail(f"bot_auth --try answered 403 (exit {rc}) did not refuse the host for the job")
+            n = len(net.sent)
+            rc = bot_auth.try_signed(try_url, k=_wba_key(), out=io.StringIO())
+            if rc != 2 or len(net.sent) != n:
+                errors += fail(f"a second --try of a host that refused sent {net.sent[n:]} (exit {rc})")
+    finally:
+        if keep is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = keep
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
@@ -144284,6 +144773,14 @@ def main() -> int:
     errors += check_the_detail_loop_stops_at_the_first_refusal()
     errors += check_every_crawling_step_shares_its_jobs_file_of_refusals()
     errors += check_a_refusal_is_the_jobs_and_is_not_kept_for_good()
+    errors += check_a_refusal_in_the_ledger_is_honoured_for_twenty_hours_by_every_job()
+    errors += check_off_github_the_boards_records_refuse_a_host()
+    errors += check_every_crawling_workflow_keeps_its_refusals_in_the_ledger()
+    errors += check_a_refusals_ledger_holds_hosts_and_short_reasons_only()
+    errors += check_one_request_goes_out_when_a_429_hold_ends()
+    errors += check_a_browser_refused_on_a_script_leaves_the_host_and_waits_out_a_hold()
+    errors += check_a_robots_txt_refusal_after_a_redirect_is_the_answering_hosts()
+    errors += check_a_bot_check_page_and_a_try_refusal_are_noted_refused()
     errors += check_a_429_hold_is_one_host_whatever_its_address_form()
     errors += check_a_429_hold_is_honoured_by_the_jobs_later_steps()
     errors += check_discovery_and_the_add_company_review_read_every_answer_for_a_refusal()

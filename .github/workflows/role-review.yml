@@ -149,6 +149,19 @@ jobs:
         if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/selftest.py
 
+      - name: Keep the job's refusals in the ledger
+        # A REFUSAL OUTLIVES THE JOB (2026-12-25, the owner: "comply with cloudflare").
+        # The hosts this job saw refuse the crawler, from the job's file of refusals,
+        # folded into data/refusals/role-review.json (host names and short reasons
+        # only), which every later job and workflow reads and leaves those hosts
+        # alone for 20 hours (ats.REFUSED_FOR); the commit below stages it. Whatever
+        # failed above, and never the reason the crawl itself is not committed (a
+        # failure of its own is a warning).
+        if: always()
+        run: |
+          python scripts/refusals_ledger.py --merge "$RUNNER_TEMP/refused_hosts.json" --workflow role-review \
+            || echo "::warning::the job's refusals were not folded into the ledger (scripts/refusals_ledger.py)"
+
       - name: Commit the review
         id: commit
         env:
@@ -159,15 +172,16 @@ jobs:
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           if [ "$DRY_RUN" = "true" ]; then
-            # a dry run keeps the bill and nothing else
+            # a dry run keeps the bill, and the job's refusals (2026-12-25), and nothing else
             git add -- data/llm_log.jsonl
+            if [ -d data/refusals ]; then git add -- data/refusals; fi
           else
             # everything the run changed under data/, then held to the list of
             # what the review writes: never a hand-written list of names (the
             # journal prunes into whichever archive files main uses)
             git add -A -- data
           fi
-          ALLOWED='^data/(scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
+          ALLOWED='^data/(refusals/role-review\.json|scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|buyer_reads\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
           EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
           if [ -n "$EXTRA" ]; then
             echo "refusing to commit what the review does not write:"
@@ -196,6 +210,8 @@ jobs:
             if [ "$KEEP" = "true" ] && [ "$DRY_RUN" != "true" ]; then
               git add -- data/buyer_reads.json
             fi
+            # (the job's refusals are kept on such a night too: 2026-12-25)
+            if [ -d data/refusals ]; then git add -- data/refusals; fi
             if git diff --cached --quiet; then
               echo "nothing landed, nothing kept and no new spend line bills more than \$0: nothing committed"
               exit 0
