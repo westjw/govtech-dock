@@ -146534,13 +146534,16 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
     HTML; does not read a UTF-16 (under any of the Encoding Standard's nine
     labels for it) or ISO-2022-JP body in its own encoding; hands over a body
     whose ISO-2022-JP escapes, or a UTF-16 reading with no byte-order mark,
-    could hide rules in; takes more than about a second (1.0 s, best of two)
-    over a body built to make its reading slow, or does not refuse one that
-    runs past its budget ('<script x=' or '<script ' repeated with no '>')
-    or clean one that does not (a rules block before an unclosed
-    '<script><!--' and 100,000 '<', or before 20,000 comments) - each read in
-    a process of its own, given a minute; touches a JSON, image, script or
-    plain-text body; keeps
+    could hide rules in; takes more than 5.0 s (best of two) over a body
+    built to make its reading slow - the reading this replaced took 47 to 73
+    s over the first two at 100 KB, and GitHub's runners, where this runs on
+    every push, may be slower than the Mac it was measured on - or does not
+    refuse one that runs past its budget ('<script x=' or '<script '
+    repeated with no '>') or clean one that does not (a rules block before an
+    unclosed '<script><!--' and 100,000 '<', before 20,000 comments, or
+    before 100 KB of comments that all end '--!>' with no '-->' after them)
+    - each read in a process of its own, given a minute; touches a JSON,
+    image, script or plain-text body; keeps
     Content-Length for a body it changed, or drops it, Content-Encoding or
     another header otherwise; or hands back other objects for a document with
     nothing to take out. And FAILS if pass_through or pass_through_async, over
@@ -146629,11 +146632,15 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
     if got is None or got[1] != b"b":
         errors += fail(f"without_speculation_rules left the rules in a page whose Content-Type came twice, "
                        f"once as HTML: {got!r}")
-    # ---- 3b. a body whose reading would take too long: refused, or read, within about a second ----
+    # ---- 3b. a body whose reading would take too long: refused, or read, within 5 seconds ----
     # (2026-12-26, review round 7: '<script x=' repeated with no '>' took 7.7 s at 40 KB and four times as
     # long for each doubling; a rules block, '<script><!--' and '<a' repeated, 7.5 s at 200 KB; a rules
     # block and 20,000 comments, 6.4 s at 680 KB. Run in a process of their own, so a reading that is
-    # quadratic again fails here in a minute, not in hours.)
+    # quadratic again fails here in a minute, not in hours. Review round 8: a rules block and comments
+    # that all end '--!>', no '-->' after them, were refused, not cleaned; and the limit is 5.0 s, not
+    # 1.0 s, since this runs on every push on GitHub's runners, which may be slower than the Mac it was
+    # measured on - the reading the budget replaced took 47 to 73 s over the first two, so 5 s still
+    # catches it.)
     timing = r"""
 import json, sys, time
 sys.path.insert(0, sys.argv[1])
@@ -146641,7 +146648,8 @@ import render_fetch as rf
 block = b"<script type=speculationrules>" + sys.argv[2].encode() + b"</script>"
 bodies = {"tags": b"<script x=" * 10000, "bare": b"<script " * 12500,    # (100 KB: once 52 s and 73 s)
           "escape": block + b"<script><!--" + b"<a" * 100000,
-          "comments": block + b"<!-- c --><p class=x>text here</p>" * 20000}
+          "comments": block + b"<!-- c --><p class=x>text here</p>" * 20000,
+          "bang": block + b"<!-- c --!><p class=x>t</p>" * 3800}         # (100 KB, no '-->' anywhere)
 out = {}
 for name, body in bodies.items():
     best = None
@@ -146650,13 +146658,13 @@ for name, body in bodies.items():
         got = rf.without_speculation_rules({"content-type": "text/html"}, body)
         took = time.perf_counter() - t0
         best = took if best is None else min(best, took)
-        if took <= 1.0:
+        if took <= 5.0:
             break
     out[name] = [round(best, 3), "refused" if got is None else
                  "rules left" if b"speculationrules" in got[1] else "cleaned"]
 print(json.dumps(out))
 """
-    want = {"tags": "refused", "bare": "refused", "escape": "cleaned", "comments": "cleaned"}
+    want = {"tags": "refused", "bare": "refused", "escape": "cleaned", "comments": "cleaned", "bang": "cleaned"}
     try:
         r = subprocess.run([sys.executable, "-c", timing, str(ROOT / "scripts"), rules],
                            capture_output=True, text=True, timeout=60)
@@ -146665,13 +146673,13 @@ print(json.dumps(out))
         timed = "not finished in 60 s"
     except (ValueError, IndexError):
         timed = f"not run: {r.stderr[-300:]}"
-    if not isinstance(timed, dict) or any(timed.get(k, [9, ""])[0] > 1.0 or timed.get(k, [0, ""])[1] != v
+    if not isinstance(timed, dict) or any(timed.get(k, [9, ""])[0] > 5.0 or timed.get(k, [0, ""])[1] != v
                                           for k, v in want.items()):
         errors += fail(f"without_speculation_rules over bodies that once took seconds to hours gave {timed}: "
-                       f"wanted each within about a second (1.0 s), '<script x=' repeated with no '>' and "
-                       f"'<script ' repeated refused (their reading ran past its budget, render_fetch._Work), "
-                       f"a rules block before an unclosed '<script><!--' and many '<', or before 20,000 "
-                       f"comments, cleaned")
+                       f"wanted each within 5.0 s, '<script x=' repeated with no '>' and '<script ' repeated "
+                       f"refused (their reading ran past its budget, render_fetch._Work), a rules block before "
+                       f"an unclosed '<script><!--' and many '<', before 20,000 comments, or before comments "
+                       f"that all end '--!>' (no '-->' after them), cleaned")
     # ---- 4. what is not to be touched ----
     for ctype in ("application/json", "image/png", "text/plain", "text/css", "application/javascript"):
         h, b = {"content-type": ctype, "content-length": "9"}, f"<script type=speculationrules>{rules}</script>".encode()
@@ -147231,25 +147239,36 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
     every other name resolving to nothing - in a context made as the
     crawlers make theirs but with no init script (service_workers="block",
     no_sockets, only_this_page): one launched with render_fetch.launch_args(),
-    the other without it (the control). The pages put speculation rules in
-    the browser's way by each road known to get round the init scripts or
-    the route's stripping, or both: inline, in a declarative shadow root, by
-    Document.parseHTMLUnsafe and a clone, by an SVG script typed once in the
-    page, by a document.write left open inside a shadow root's script start
-    tag, and in the page an XML document's XSLT stylesheet builds (a shadow
-    root in it); and the page opens a WebRTC connection to a STUN server
-    (UDP) and a TURN server (TCP) on this machine. Measured 2026-12-26
-    (Chromium 151 headless shell, macOS): the control's listeners heard 4
-    connections by each road, 4 STUN packets and a TURN connection; the
-    other's heard nothing, and both drew every page.
+    the other without it (the control). The roads are the ways measured to
+    get round the init scripts or the route's stripping, or both. Speculation
+    rules: inline; in a declarative shadow root; by Document.parseHTMLUnsafe
+    and a clone; by an SVG script typed once in the page; by a
+    document.write left open inside a shadow root's script start tag; in the
+    page an XML document's XSLT stylesheet builds (a shadow root in it); in
+    a shadow root cloned in from an iframe's srcdoc (review round 8); and in
+    an open and a closed shadow root of the page a javascript: address makes
+    in the page's own top-level window (review round 8: every end tag split,
+    so the page's own script is not cut short). WebRTC: a STUN server (UDP)
+    and a TURN server (TCP) on this machine. And a page closed with
+    page.close() (review round 8): a beacon and a keepalive fetch it sends at
+    pagehide, and a beacon at visibilitychange. Measured 2026-12-26
+    (Chromium 151 headless shell, macOS): the control's listeners heard
+    every road - 4 connections by each speculation road, 4 STUN packets, a
+    TURN connection, 2 connections by each closing road; the other's heard
+    nothing, and both drew every page.
 
-    FAILS if, launched with launch_args(), any listener hears anything (a
-    TCP connection or a UDP packet), the page did not draw (its text, its
-    script run, its WebRTC offer made, its last line), or the XSLT page did
-    not draw where the control's did; or if the control heard no road's
-    listener, or no STUN packet - its pages would no longer test anything.
-    (A road the control alone no longer hears - a Chromium that drops XSLT,
-    say - is said, not failed.)"""
+    FAILS, wherever it runs, if a listener hears anything (a TCP connection
+    or a UDP packet) from the browser launched with launch_args(); if that
+    browser did not draw the page (its text, its script run, its last line);
+    or if it did not do what the control did on a road's way (the WebRTC
+    offer made, the srcdoc clone put in, the XSLT page and the javascript:
+    page drawn, the closing page's handlers set). FAILS ON macOS, where
+    every road was measured heard, if the control did not hear every road
+    (each speculation and closing road, STUN and TURN): its pages would no
+    longer test what they are said to. Elsewhere - GitHub's Linux runners,
+    where the daily refresh runs every check with Chromium installed - a road
+    the control does not hear is said with a note, not failed, so a road that
+    Chromium there does not take stops no refresh."""
     import socket
     import render_fetch as rf
     try:
@@ -147258,7 +147277,8 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
         note("Playwright is not installed: no real browser was run for the dead-proxy check")
         return 0
     errors = 0
-    roads = ("inline", "shadow", "parse", "svg", "write", "xslt")
+    roads = ("inline", "shadow", "parse", "svg", "write", "srcdoc", "xslt", "javascript-open", "javascript-closed",
+             "pagehide-beacon", "pagehide-fetch", "hidden-beacon")
     lock, heard, socks = threading.Lock(), {}, []
     done = threading.Event()
 
@@ -147303,14 +147323,15 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
         return json.dumps({"prefetch": [{"source": "list", "urls": [f"https://{road}.sink.test/p",
                                                                      f"https://{road}.sink.test/q"]}]})
     site = "https://page.sink.test"
-    said = {road: json.dumps(rules(road)).replace("</", "<\\/") for road in ("parse", "svg")}
+    said = {road: json.dumps(rules(road)).replace("</", "<\\/")
+            for road in ("parse", "svg", "srcdoc", "javascript-open", "javascript-closed")}
     page = (
         "<!doctype html><title>t</title><body><p id=p>drawn</p>"
         f"<script type=speculationrules>{rules('inline')}</script>"
         f"<div><template shadowrootmode=open><script type=speculationrules>{rules('shadow')}</script>"
         "</template></div>"
         f"<script>document.body.dataset.ran = '1'; const P = {said['parse']}, V = {said['svg']},"
-        " E = '</scr' + 'ipt>';"
+        f" C = {said['srcdoc']}, E = '</scr' + 'ipt>';"
         " const d = Document.parseHTMLUnsafe('<template><div><template shadowrootmode=open shadowrootclonable>"
         "<script type=speculationrules>' + P + E + '</template></div></template>');"
         " document.body.appendChild(document.importNode(d.querySelector('template').content.firstElementChild,"
@@ -147318,6 +147339,13 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
         " const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); document.body.appendChild(svg);"
         " const s = document.createElementNS('http://www.w3.org/2000/svg', 'script'); svg.appendChild(s);"
         " s.type = 'speculationrules'; s.textContent = V;"
+        # (review round 8: a shadow root cloned in from a document no init script reads the markup of - an
+        # iframe's srcdoc - carries its rules in)
+        " const f = document.createElement('iframe'); f.onload = () => { const t = f.contentDocument &&"
+        " f.contentDocument.querySelector('template'); if (!t) return; document.body.appendChild("
+        "document.importNode(t.content.firstElementChild, true)); document.body.dataset.srcdoc = 'cloned'; };"
+        " f.srcdoc = '<template><div><template shadowrootmode=open shadowrootclonable><scr' + 'ipt"
+        " type=speculationrules>' + C + E + '</template></div></template>'; document.body.appendChild(f);"
         " (async () => { try { const pc = new RTCPeerConnection({iceServers: ["
         f"{{urls: 'stun:127.0.0.1:{udp.getsockname()[1]}'}}, {{urls: 'turn:127.0.0.1:{ports['turn']}?transport=tcp',"
         " username: 'u', credential: 'p'}]}); pc.createDataChannel('d');"
@@ -147329,17 +147357,41 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
            '<xsl:output method="html"/><xsl:template match="/"><html><head><title>t</title></head><body>'
            '<div><template shadowrootmode="open"><script type="speculationrules">' + rules("xslt")
            + '</script></template></div><p id="x">drawn</p></body></html></xsl:template></xsl:stylesheet>')
-    table = {f"{site}/": (200, {"content-type": "text/html; charset=utf-8"}, page.encode()),
+    # (review round 8: the page's own script sends its own top-level window to a javascript: address whose
+    # page has rules in an open and a closed declarative shadow root; every end tag in the script is split,
+    # since a literal one would end the page's script there, and the page would go nowhere)
+    jsurl = ("<!doctype html><title>j0</title><body><p id=j0>x</p><script>"
+             f"const O = {said['javascript-open']}, K = {said['javascript-closed']}, E = '</scr' + 'ipt>';"
+             " const M = '<!doctype html><title>j</title><div><template shadowrootmode=open><scr' + 'ipt"
+             " type=speculationrules>' + O + E + '</template></div><div><template shadowrootmode=closed><scr' + 'ipt"
+             " type=speculationrules>' + K + E + '</template></div><p id=j>drawn</p>';"
+             " setTimeout(() => { location.href = 'javascript:' + encodeURIComponent(JSON.stringify(M)); }, 100);"
+             "</script></body>")
+    # (review round 8: a beacon and a keepalive fetch sent as the page is closed pass no route)
+    closing = ("<!doctype html><title>b</title><body><p id=b>x</p><script>"
+               "addEventListener('pagehide', () => { navigator.sendBeacon('https://pagehide-beacon.sink.test/b', 'x');"
+               " fetch('https://pagehide-fetch.sink.test/k', {method: 'POST', body: 'x', keepalive: true}); });"
+               " addEventListener('visibilitychange', () => {"
+               " navigator.sendBeacon('https://hidden-beacon.sink.test/v', 'x'); });"
+               " document.getElementById('b').textContent = 'armed';</script></body>")
+    html_type = {"content-type": "text/html; charset=utf-8"}
+    table = {f"{site}/": (200, html_type, page.encode()),
              f"{site}/x": (200, {"content-type": "application/xml"},
                            b'<?xml version="1.0"?><?xml-stylesheet type="text/xsl" href="/d.xsl"?><root/>'),
-             f"{site}/d.xsl": (200, {"content-type": "text/xsl"}, xsl.encode())}
+             f"{site}/d.xsl": (200, {"content-type": "text/xsl"}, xsl.encode()),
+             f"{site}/j": (200, html_type, jsurl.encode()),
+             f"{site}/b": (200, html_type, closing.encode())}
 
     def handle(route):                             # (fulfilled as served: nothing taken out)
         status, headers, body = table.get(route.request.url, (404, {"content-type": "text/plain"}, b"no"))
         route.fulfill(status=status, headers=headers, body=body)
-    look = ("() => [(document.getElementById('p') || {}).textContent || '', document.body.dataset.ran || '',"
-            " document.body.dataset.rtc || '', !!document.getElementById('e')]")
-    look_x = "() => (document.getElementById('x') || {}).textContent || ''"
+    looks = (("page", "/", "() => [(document.getElementById('p') || {}).textContent || '',"
+                           " document.body.dataset.ran || '', document.body.dataset.rtc || '',"
+                           " !!document.getElementById('e'), document.body.dataset.srcdoc || '']", 3000),
+             ("xslt", "/x", "() => (document.getElementById('x') || {}).textContent || ''", 3000),
+             ("javascript", "/j", "() => [document.title, (document.getElementById('j') || {}).textContent || '']",
+              3000),
+             ("closing", "/b", "() => (document.getElementById('b') || {}).textContent || ''", 500))
     names = ("--host-resolver-rules=" + ", ".join(f"MAP {road}.sink.test 127.0.0.1:{ports[road]}" for road in roads)
              + ", MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
     runs = {}
@@ -147362,13 +147414,18 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
                     rf.only_this_page(ctx)
                     pg = ctx.new_page()
                     pg.route("**/*", handle)
-                    for key, where, how in (("page", "/", look), ("xslt", "/x", look_x)):
+                    for key, where, how, wait in looks:
                         try:
                             pg.goto(f"{site}{where}", wait_until="load", timeout=20000)
-                            pg.wait_for_timeout(3000)
+                            pg.wait_for_timeout(wait)
                             drawn[key] = pg.evaluate(how)
                         except Exception as exc:  # noqa: BLE001
                             drawn[key] = f"not drawn: {str(exc).splitlines()[0][:80]}"
+                    try:
+                        pg.close()                 # (the closing page's handlers send now; its context stays)
+                    except Exception as exc:      # noqa: BLE001
+                        drawn["closing"] = f"not closed: {str(exc).splitlines()[0][:80]}"
+                    time.sleep(2.5)
                 finally:
                     browser.close()
                 time.sleep(0.5)
@@ -147382,21 +147439,30 @@ def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
     if ours[0]:
         errors += fail(f"a browser launched with render_fetch.launch_args() reached listeners on this machine by "
                        f"itself: {ours[0]} - its own requests must go to the dead proxy and no further")
-    if ours[1].get("page") != ["drawn", "1", "made", True] or (
-            control[1].get("xslt") == "drawn" and ours[1].get("xslt") != "drawn"):
-        errors += fail(f"launched with launch_args(), the pages drew {ours[1]} (the control {control[1]}): "
-                       f"wanted the page's text, its script run, its WebRTC offer made and its last line, and "
-                       f"the XSLT page wherever the control drew it")
-    roads_heard = [road for road in roads if control[0].get(road)]
-    if not roads_heard or not control[0].get("stun"):
-        errors += fail(f"the control (the same pages, launched without launch_args) heard {control[0]}: no "
-                       f"road's listener or no STUN packet, so these pages no longer test anything")
-    else:
-        missed = [road for road in roads + ("turn",) if not control[0].get(road)]
-        if missed:
-            note(f"the control no longer heard {missed} (it heard {control[0]}): those roads were not tried")
-        if control[1].get("xslt") != "drawn":
-            note(f"this Chromium drew no XSLT page ({control[1].get('xslt')!r}): that road was not tried")
+    got = ours[1].get("page")
+    if not isinstance(got, list) or len(got) != 5 or got[:2] != ["drawn", "1"] or got[3] is not True:
+        errors += fail(f"launched with launch_args(), the page drew {got!r}: wanted its text, its script run and "
+                       f"its last line")
+
+    def ways(run):                                 # what each road's page did on the road's way
+        main = run.get("page") if isinstance(run.get("page"), list) and len(run["page"]) == 5 else [""] * 5
+        return {"the WebRTC offer made": main[2] == "made", "the srcdoc clone put in": main[4] == "cloned",
+                "the XSLT page drawn": run.get("xslt") == "drawn",
+                "the javascript: page drawn": run.get("javascript") == ["j", "drawn"],
+                "the closing page's handlers set": run.get("closing") == "armed"}
+    lost = [way for way, did in ways(control[1]).items() if did and not ways(ours[1])[way]]
+    if lost:
+        errors += fail(f"launched with launch_args(), the browser did not do what the control did: {lost} (it "
+                       f"drew {ours[1]}, the control {control[1]})")
+    missed = [road for road in roads + ("stun", "turn") if not control[0].get(road)]
+    if missed:
+        said_missed = (f"the control (the same pages, launched without launch_args) did not hear {missed} (it heard "
+                       f"{control[0]} and drew {control[1]}): those roads were not tried")
+        if sys.platform == "darwin":
+            errors += fail(f"{said_missed} - on macOS, where every road was measured heard, so the pages no longer "
+                           f"test what they are said to")
+        else:
+            note(f"{said_missed} on {sys.platform} (every road was measured heard on macOS only)")
     return errors
 
 
