@@ -222,12 +222,14 @@ async def probe_one(browser, comp, sem):
             # words: one honest identity for every browser of ours (2026-12-25,
             # the owner's "comply with cloudflare")
             user_agent=render_fetch.UA,
-            # no service worker, no WebSocket, no other window (2026-12-25,
-            # "comply with cloudflare": render_fetch.no_sockets)
+            # no service worker, no WebSocket, no other window, no worker
+            # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
+            # only_this_page, no_workers)
             service_workers="block",
             viewport={"width": 1280, "height": 900})
         await render_fetch.no_sockets_async(ctx)
         await render_fetch.only_this_page_async(ctx)
+        await render_fetch.no_workers_async(ctx)
         seen, best_text, err = [], 0, None
         try:
             dom, text, links, err = await load(ctx, start, seen)

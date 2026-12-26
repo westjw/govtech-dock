@@ -181,6 +181,23 @@ try:
 except ImportError:                                # pragma: no cover
     render_fetch = None
 
+# (a refusal check that could not answer, said once: render_fetch's, where
+# there is one - the reader's and the browser's checks then speak as one)
+_FAILED_CHECKS: set = set()
+
+
+def _check_failed(what: str, exc: BaseException) -> str:
+    """Why nothing is asked where the check `what` raised `exc` (Reader.host_refused)."""
+    if render_fetch is not None and callable(getattr(render_fetch, "_check_failed", None)):
+        return render_fetch._check_failed(what, exc)
+    why = f"the reader's {what} check could not answer ({type(exc).__name__}), so nothing is sent there"
+    if what not in _FAILED_CHECKS:
+        _FAILED_CHECKS.add(what)
+        said = " ".join(str(exc).split())[:160]
+        print(f"warning: {why}{f' - {said}' if said else ''} (said once)", file=sys.stderr)
+    return why
+
+
 ROOT = HERE.parent
 DATA = ROOT / "data"
 CACHE = DATA / "page_reads.json"
@@ -4002,9 +4019,19 @@ class Reader:
     def host_refused(self, url: str) -> str:
         """Why the host of `url` is left alone tonight - it refused one of
         tonight's pages (refused_hosts), or ats holds it refused for the run
-        (ats.refused_host) - or ""."""
-        key = ats.refusal_key(url)
-        return (self.refused_hosts.get(key) if key else "") or str(ats.refused_host(url) or "")
+        (ats.refused_host) - or "".
+
+        A CHECK THAT RAISES IS A NO (2026-12-25, the owner's "comply with
+        cloudflare"): where asking ats raised, the read crashed out of its
+        page's net - or, behind a caller's own net, the page was asked
+        anyway. Now the failure is the reason the page is left alone (and
+        what is on file carried), said on stderr once for the run
+        (_check_failed, render_fetch's)."""
+        try:
+            key = ats.refusal_key(url)
+            return (self.refused_hosts.get(key) if key else "") or str(ats.refused_host(url) or "")
+        except Exception as exc:                   # noqa: BLE001 - fails closed: a no
+            return _check_failed("refusal", exc)
 
     def _refused_at(self, cid: str, url: str, why) -> None:
         """Company `cid`'s page at `url` refused us: the company and its host

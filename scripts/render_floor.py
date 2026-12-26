@@ -257,12 +257,14 @@ async def render(url: str) -> tuple[str, str | None]:
     async with async_playwright() as p:
         browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         try:
-            # no service worker, no WebSocket, no other window (2026-12-25,
-            # "comply with cloudflare": render_fetch.no_sockets)
+            # no service worker, no WebSocket, no other window, no worker
+            # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
+            # only_this_page, no_workers)
             ctx = await browser.new_context(user_agent=UA, service_workers="block",
                                             viewport={"width": 1280, "height": 1000})
             await render_fetch.no_sockets_async(ctx)
             await render_fetch.only_this_page_async(ctx)
+            await render_fetch.no_workers_async(ctx)
             page = await ctx.new_page()
 
             # hosts that answered this page with a refusal (render_fetch.note_refusal)
