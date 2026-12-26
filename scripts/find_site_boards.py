@@ -2174,7 +2174,9 @@ def _request(url: str):
 
     A REFUSAL IS NOTED WHERE IT ARRIVES, AS EVERY ats REQUEST NOTES IT
     (2026-12-25, the owner's "comply with cloudflare"): a challenge raises
-    ats.Challenged (ats._answer_refuses; a 202 is read off its first bytes)
+    ats.Challenged (ats._answer_refuses: read off the answer's first
+    CHALLENGE_SNIFF bytes, at any status since 2026-12-26 - land's own read
+    of a page is PEEK bytes, and a challenge page's marker can lie further in)
     and a 401 or a 403 refuses the host for the run, so another company on
     the same site, or another walk, is not asked it this job; a 429 is held
     at the gate (ats._held), and one that came again after its hold, or
@@ -2193,10 +2195,25 @@ def _request(url: str):
     except Exception:
         ats.heard(url, None)                 # (no answer: the gate's probe, if this was it)
         raise
-    ats._answer_refuses(url, resp, read=False)
+    # (its first bytes are read for a challenge, and handed on: an answer a
+    # company's clock can hang up on while they arrive - _ARRIVING)
+    me = threading.get_ident()
+    _ARRIVING[me] = resp
+    try:
+        ats._answer_refuses(url, resp, read=False)
+    finally:
+        _ARRIVING.pop(me, None)
     if getattr(resp, "status_code", None) == 429:
         ats._held(url, resp)
     return resp
+
+
+# THE ANSWER _request IS STILL LOOKING INTO, by the thread reading it
+# (2026-12-26, "comply with cloudflare"). ats._answer_refuses reads the first
+# bytes of every answer for a challenge before _request hands it back, so the
+# answer a company's clock must hang up on (land) can be one the walk has not
+# been given yet: land hangs up on this one too.
+_ARRIVING: dict = {}
 
 
 PEEK = 4096      # enough of a body to know a bot-check page from a real one
@@ -2290,6 +2307,7 @@ def land(url: str, website: str, *, body: bool = True,
     if done:
         return done[0]
     state["stop"] = True
+    _hang_up(_ARRIVING.get(reader.ident))     # (an answer whose first bytes were still being read)
     _hang_up(state.get("resp"))
     return _gave_up(url, state)
 
@@ -2346,7 +2364,16 @@ def _land(url: str, website: str, body: bool, deadline: float | None, state: dic
                 text = raw.decode(enc, errors="replace")
             except LookupError:
                 text = raw.decode("utf-8", errors="replace")
-            if late and len(raw) < cap:
+            said = robots.challenge(code, getattr(resp, "headers", None) or {}, text)
+            if said:
+                # A CHALLENGE ANY PLAIN READ RECOGNISES (2026-12-26, "comply
+                # with cloudflare": robots.challenge, at any size): the host
+                # is refused for the run, as _request's look at the answer's
+                # first bytes refuses it (ats._answer_refuses), and nothing is
+                # read off it - a browser is not sent to it either
+                out.update(status="blocked", note=f"a challenge ({said}), served as HTTP {code}")
+                ats._note_seen(out["final"], f"HTTP {code}: a challenge ({said})")
+            elif late and len(raw) < cap:
                 # half a page is not a page: what it had not yet sent is
                 # where the board's frame usually is
                 out.update(note="the page was still arriving when this company's time was up")
@@ -2728,8 +2755,24 @@ class _Session:
     async def _send(self, route) -> None:
         """Send a request this rule let through, each redirect hop asked
         (render_fetch.pass_through_async), robots.txt on the clock
-        (_allowed)."""
-        await render_fetch.pass_through_async(route, self.refused, allowed=_allowed)
+        (_allowed).
+
+        A CHALLENGE IS NEVER HANDED TO THE BROWSER (2026-12-26, the owner's
+        "comply with cloudflare"): pass_through_async aborts a document or an
+        HTML answer to an XHR or fetch that is one, its host refused for the
+        page and the run; where it was the main frame's own navigation, that
+        is the page's refusal (`refusal`), so read_rendered files the page
+        "blocked", never an error ("the browser could not open it", as the
+        load the abort cut short would have had it)."""
+        no = await render_fetch.pass_through_async(route, self.refused, allowed=_allowed)
+        if no and not self.refusal:
+            try:
+                req = route.request
+                if self.page is not None and req.is_navigation_request() \
+                        and req.frame == self.page.main_frame:
+                    self.refusal = f"{no}, answered to the browser"
+            except Exception:                # noqa: BLE001 - a request with no frame to ask
+                pass
 
 
 _SESSIONS: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
@@ -2898,6 +2941,22 @@ def _stopped(pr: dict, res: dict, trail: list[str]) -> dict:
             "note": f"{why} ({res['note']})" if res.get("note") else why}
 
 
+def _on_page(page, otherwise: str) -> str:
+    """The address the page is on, or `otherwise` where it is on none of the
+    web's (an aborted load leaves the browser on its own error page)."""
+    at = getattr(page, "url", "") or ""
+    return at if at.startswith(("http://", "https://")) else otherwise
+
+
+def _refused_here(url: str, sess: _Session) -> str:
+    """Why the host of `url`, the page being opened, has refused this page or
+    the run (render_fetch.page_refused: the session's refusals, the run's),
+    in read_rendered's words, or "". (A challenge the route refused writes
+    the host down before the browser is told of the abort - 2026-12-26.)"""
+    why = render_fetch.page_refused(url, None, sess.refused)
+    return f"{why}, answered to the browser" if why else ""
+
+
 async def read_rendered(ctx, url: str, website: str, deadline: float | None = None,
                         landed: dict | None = None) -> dict:
     """One address in the browser: what the page drew, where its frames went
@@ -2936,22 +2995,40 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
             # A page whose script moves it on before it has finished loading
             # interrupts the load that was asked for. That is not a page
             # failing to open: where it went (or was stopped from going) is
-            # still to be read below.
-            if sess.stopped is None and not (sess.moved or sess.walking) and not sess.refusal:
+            # still to be read below. Nor is a page whose own document the
+            # route refused as a challenge, aborting the load (2026-12-26,
+            # "comply with cloudflare"): that is the site refusing us, read
+            # below (_refused_here, whichever of the abort and the failed
+            # load the browser told first).
+            if sess.stopped is None and not (sess.moved or sess.walking) and not sess.refusal \
+                    and not _refused_here(pr["final"], sess):
                 raise
         # A REFUSAL IS READ BEFORE THE PAGE IS WAITED ON (2026-12-25, the
         # owner's "comply with cloudflare"): a main document answered
         # 401/403/429, a cf-mitigated header or SiteGround's challenge
-        # (sess.heard), or a challenge page by its title, stops the page here
-        # - its scripts are not left to run for _settle's twelve seconds, and
-        # nothing is read off it
-        early = sess.refusal or await render_fetch.challenge_seen(page, sess.refused)
+        # (sess.heard), a challenge the route refused before the browser had
+        # it (_send, 2026-12-26), or a challenge page by its title, stops the
+        # page here - its scripts are not left to run for _settle's twelve
+        # seconds, and nothing is read off it
+        early = sess.refusal or _refused_here(pr["final"], sess) \
+            or await render_fetch.challenge_seen(page, sess.refused)
         if early:
-            return {**pr, "status": "blocked", "final": page.url or pr["final"], "html": "",
+            # (where the browser was left on its own error page, the address
+            # it was refused at is the one written down - never chromewebdata)
+            return {**pr, "status": "blocked", "final": _on_page(page, pr["final"]), "html": "",
                     "note": early[:160]}
         await _settle(page, sess)
         if sess.stopped is not None:
             return _stopped(pr, sess.stopped, watch.trail)
+        # AND ONE THAT CAME WHILE IT DREW (2026-12-26, "comply with
+        # cloudflare"): a later document of the main frame the route refused as
+        # a challenge (sess.refusal, _send), a refusal from the page's own host
+        # to anything it asked, or a challenge page by its title once its
+        # scripts ran - the page is "blocked", and nothing is read off it
+        late = sess.refusal or await render_fetch.challenge_seen(page, sess.refused)
+        if late:
+            return {**pr, "status": "blocked", "final": _on_page(page, pr["final"]), "html": "",
+                    "note": late[:160]}
         final = page.url or ""
         if not final.startswith("http"):
             return {**pr, "status": "error", "html": "",
@@ -2983,6 +3060,14 @@ async def read_rendered(ctx, url: str, website: str, deadline: float | None = No
                 served = await resp.text()
         except Exception:                    # noqa: BLE001 - the body is gone, or was never text
             pass
+        # A CHALLENGE ANY PLAIN READ RECOGNISES TOO, AT ANY SIZE (2026-12-26,
+        # "comply with cloudflare": robots.challenge, the one rule - a known
+        # challenge page's own marker, which no ordinary page carries)
+        said = robots.challenge(code or 0, getattr(resp, "headers", None) or {}, served)
+        if said:
+            ats._note_seen(final, f"HTTP {code or 0}: a challenge ({said}), shown to the browser")
+            return {**pr, "status": "blocked", "final": final, "html": "",
+                    "note": f"a challenge ({said}), shown to the browser"}
         if len(served) < 2048 and discover_ats.BLOCK_PAT.search(served):
             # (a refusal like any other: the host is left alone for the job,
             # and by the ledger after it - 2026-12-25, "comply with cloudflare")

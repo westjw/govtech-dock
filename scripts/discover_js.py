@@ -154,6 +154,9 @@ async def load(ctx, url, seen):
     page = await ctx.new_page()
     # hosts that answered this page with a refusal (render_fetch.note_refusal)
     refused: dict = {}
+    # the page's own document, aborted by the route as a challenge
+    # (render_fetch.pass_through_async, 2026-12-26)
+    stopped: dict = {}
 
     async def only_allowed(route):
         # EVERY REQUEST ASKS robots.txt, not only a document (2026-12-25, the
@@ -170,14 +173,26 @@ async def load(ctx, url, seen):
             return
         if req.resource_type in ("xhr", "fetch", "document", "script"):
             seen.append(req.url)
-        # (and every redirect hop of it, asked before it is sent, 2026-12-25:
+        # (and every redirect hop of it, asked before it is sent, 2026-12-25,
+        # and a challenge never handed to the browser, 2026-12-26:
         # render_fetch.pass_through_async)
-        await render_fetch.pass_through_async(route, refused)
+        no = await render_fetch.pass_through_async(route, refused)
+        if no and render_fetch.top_document(route):
+            stopped.setdefault("why", no)
     await page.route("**/*", only_allowed)
     page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
     try:
-        reply = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
-        no = await render_fetch.browser_refused_async(url, reply)
+        try:
+            reply = await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        except Exception:
+            # A PAGE THE ROUTE REFUSED IS A REFUSAL, NOT A PAGE THAT DID NOT
+            # LOAD (2026-12-26, "comply with cloudflare"): render_fetch.page_refused
+            why = render_fetch.page_refused(url, stopped, refused)
+            if why:
+                await page.close()
+                return "", "", [], f"the page answered the browser with {why}"
+            raise
+        no = await render_fetch.browser_refused_async(url, reply) or stopped.get("why", "")
         if no:
             # A PAGE THAT REFUSED THE BROWSER is a refusal, not a page to read
             # (2026-12-25): nothing is kept off it
@@ -188,6 +203,10 @@ async def load(ctx, url, seen):
         except Exception:
             pass
         await page.wait_for_timeout(1500)
+        if stopped.get("why"):
+            # (the page's own document, refused by the route while it drew)
+            await page.close()
+            return "", "", [], f"the page answered the browser with {stopped['why']}"
         if not await asyncio.to_thread(robots.allowed, page.url):
             await page.close()
             return "", "", [], "robots.txt asks crawlers not to read this site"

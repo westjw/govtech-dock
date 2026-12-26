@@ -149,6 +149,9 @@ TIMEOUT = 20
 # clock is asked per receive (_answer_chunks), so an answer that is slow is read and one that does not finish is an
 # AtsError in words, kept Unknown - never a part of a board, never a zero. The older streamed
 # readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are not changed.
+# The clock counts from the answer's first byte read (_answer_began, 2026-12-26, "comply with
+# cloudflare"): where _answer_refuses has looked at an answer's first bytes for a challenge
+# (_peeked), that look is inside the reader's clock, never a second clock before it.
 ANSWER_SECONDS = 60
 
 
@@ -1898,20 +1901,164 @@ def plain_address(u: str) -> None:
 # A CHALLENGE IS NEVER CONTENT, AND A REFUSAL IS NOTED WHERE IT ARRIVES
 # (2026-12-25, the owner: "comply with cloudflare"). Every request ats sends
 # - _one, _get, _post_json, _wd_send, _ph_send - hands its answer here before
-# anybody reads it. A challenge (robots.challenge: a cf-mitigated header at
-# any status, SiteGround's 202 sgcaptcha, a known challenge page in a body
-# already read) raises Challenged, a refusal, and the host is refused for the
-# run; a 401 or a 403 refuses the host for the run and is left to the reader
-# to raise in its own words (the readers' "HTTP 403 for ..."). Only a body
-# already in memory is looked at, and a streamed 202's first bytes: a
-# streamed page is read by its reader, under its cap.
+# anybody reads it, and so do the other doors' own senders (discover_ats.get,
+# find_site_boards._request, bot_auth's one signed GET). A challenge
+# (robots.challenge: a cf-mitigated header at any status, AWS WAF's header,
+# SiteGround's 202 sgcaptcha, a known challenge page) raises Challenged, a
+# refusal, and the host is refused for the run; a 401 or a 403 refuses the
+# host for the run and is left to the reader to raise in its own words (the
+# readers' "HTTP 403 for ...").
+# THE FIRST BYTES OF EVERY ANSWER, STREAMED OR NOT (2026-12-26, "comply with
+# cloudflare"). Only a body already in memory was looked at here, and a
+# streamed 202's first bytes, so a challenge page served at 200 to a streamed
+# reader - every vendor feed read in chunks, Workday's and Phenom's, the
+# sitemap, logo and board readers, the discovery probe, and the walk before a
+# browser (resolve) - was read as the site's own page, and a browser was then
+# opened on it. Now the first CHALLENGE_SNIFF bytes of a streamed answer are
+# read here (_peeked), looked at, and HANDED ON: its reader is served those
+# bytes first and then the rest of the stream, the whole body as it was sent,
+# never cut (_HandedOn). An answer already in memory - a body read whole, a
+# redirect requests has already read - is looked at where it lies. (A
+# stand-in a check builds with no stream behind it is read as before.)
 CHALLENGE_SNIFF = 65536
+
+
+def _stream_of(resp):
+    """The urllib3 stream a requests answer is still arriving on, or None:
+    a body already in memory, or a check's stand-in with none behind it."""
+    if getattr(resp, "_content", None) is not False or getattr(resp, "_content_consumed", True):
+        return None
+    raw = getattr(resp, "raw", None)
+    try:
+        import urllib3.response
+    except ImportError:                            # pragma: no cover - requests brings it
+        return None
+    return raw if isinstance(raw, urllib3.response.HTTPResponse) else None
+
+
+class _HandedOn:
+    """A streamed answer whose first bytes _peeked has read: read1, read and
+    stream serve those bytes first and then the rest of the stream, all of it
+    through the one call _peeked read with (urllib3 reads a chunked body two
+    ways - read1 through http.client, stream through its own parser - and a
+    body read partly one way and partly the other comes out torn). Every byte
+    is served decoded, as requests' iter_content and _answer_chunks read an
+    answer (nothing here reads one undecoded). A read error _peeked met is
+    raised where the reader reaches it. Everything else - close,
+    release_conn, the connection a clock hangs up on - is the stream's own."""
+
+    def __init__(self, raw, head: bytes, err, take, began: float):
+        self._raw, self._buf, self._err, self._take = raw, bytearray(head), err, take
+        self._began = began                        # (when its first byte was asked for: _answer_began)
+
+    def __getattr__(self, name):
+        if name in ("_raw", "_buf", "_err", "_take", "_began"):     # (not yet set: no recursion)
+            raise AttributeError(name)
+        return getattr(self._raw, name)
+
+    def read1(self, amt=None, decode_content=None) -> bytes:
+        if amt == 0:
+            return b""
+        if not self._buf:
+            if self._err is not None:
+                err, self._err = self._err, None
+                raise err
+            chunk = self._take(amt if amt and amt > 0 else 16384)
+            if not chunk:
+                return b""
+            self._buf += chunk
+        n = len(self._buf) if amt is None or amt < 0 else amt
+        out = bytes(self._buf[:n])
+        del self._buf[:n]
+        return out
+
+    def read(self, amt=None, decode_content=None, cache_content=False) -> bytes:
+        """As urllib3's read: `amt` bytes, fewer only at the end (all of it
+        for None)."""
+        out = bytearray()
+        while amt is None or amt < 0 or len(out) < amt:
+            chunk = self.read1(16384 if amt is None or amt < 0 else amt - len(out))
+            if not chunk:
+                break
+            out += chunk
+        return bytes(out)
+
+    def stream(self, amt=2 ** 16, decode_content=None):
+        """As urllib3's stream: read(amt) until the body ends."""
+        if amt == 0:
+            return
+        while True:
+            chunk = self.read(amt)
+            if not chunk:
+                return
+            yield chunk
+
+
+def _peeked(resp, raw) -> str:
+    """The first CHALLENGE_SNIFF bytes of an answer still arriving on `raw`
+    (its urllib3 stream), as text, read here and handed on (_HandedOn: the
+    answer's reader gets them first, then the rest). Read decoded, as every
+    reader reads, one receive at a time under the answer clock
+    (ANSWER_SECONDS): a host that drips is looked at for what it has sent by
+    then, and its reader goes on as it would have. A torn stream is no
+    challenge seen: what came is looked at, and the reader meets the error
+    where it would have met it."""
+    read1 = getattr(raw, "read1", None)
+    if callable(read1):
+        def take(n):
+            return read1(n, decode_content=True)
+    else:                                          # (a urllib3 with no read1: one stream, read one way)
+        chunks = raw.stream(16384, decode_content=True)
+
+        def take(n):
+            return next(chunks, b"")
+    head, err = bytearray(), None
+    began = time.monotonic()
+    clock = began + ANSWER_SECONDS
+    try:
+        while len(head) < CHALLENGE_SNIFF and time.monotonic() < clock:
+            chunk = take(min(16384, CHALLENGE_SNIFF - len(head)))
+            if not chunk:
+                break
+            head += chunk
+    except Exception as exc:                       # noqa: BLE001 - kept for the reader
+        err = exc
+    resp.raw = _HandedOn(raw, bytes(head), err, take, began)
+    return bytes(head[:CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+
+
+def _first_bytes(resp) -> str:
+    """The first CHALLENGE_SNIFF bytes of an answer that was not read whole,
+    as text: what is already in memory (a redirect requests has read, a
+    check's stand-in), else the stream's own first bytes, handed on
+    (_peeked). A stand-in with no stream behind it is read as before: a 202's
+    first bytes alone (_sniffed)."""
+    content = getattr(resp, "_content", None)
+    if getattr(resp, "_content_consumed", False) and isinstance(content, (bytes, bytearray)):
+        return bytes(content[:CHALLENGE_SNIFF]).decode("utf-8", errors="replace")
+    raw = _stream_of(resp)
+    if raw is not None:
+        return _peeked(resp, raw)
+    if getattr(resp, "status_code", None) == 202:
+        return _sniffed(resp)
+    return ""
+
+
+def _answer_began(resp) -> float:
+    """When a streamed answer's body began to be read, for its reader's answer
+    clock (ANSWER_SECONDS): where _answer_refuses looked at its first bytes
+    (_peeked), when that look began, so the look is inside the one clock and a
+    host that drips holds a reader ANSWER_SECONDS in all, not twice; else now."""
+    began = getattr(getattr(resp, "raw", None), "_began", None) \
+        if isinstance(getattr(resp, "raw", None), _HandedOn) else None
+    return began if isinstance(began, float) else time.monotonic()
 
 
 def _sniffed(resp) -> str:
     """The first CHALLENGE_SNIFF bytes of a streamed answer, as text, kept
     on the response as its whole body (a 202 is never content: no reader
-    reads one as a page)."""
+    reads one as a page). For a stand-in with no urllib3 stream behind it
+    (_first_bytes); a real stream is peeked at and handed on whole."""
     raw = bytearray()
     try:
         for chunk in resp.iter_content(chunk_size=16384):
@@ -1927,7 +2074,9 @@ def _sniffed(resp) -> str:
 
 def _answer_refuses(url: str, resp, *, read: bool) -> None:
     """Raise Challenged for an answer that is a challenge; note the host
-    refused for a 401 or a 403. `read`: the body is in memory to look at."""
+    refused for a 401 or a 403. `read`: the body is in memory to look at;
+    otherwise, unless its headers already say so, its first CHALLENGE_SNIFF
+    bytes are read and handed on to its reader (_first_bytes)."""
     status = getattr(resp, "status_code", None)
     heard(url, status)                    # (the gate's probe after a hold, answered)
     headers = getattr(resp, "headers", None) or {}
@@ -1937,8 +2086,8 @@ def _answer_refuses(url: str, resp, *, read: bool) -> None:
             body = bytes(resp.content or b"")[:CHALLENGE_SNIFF].decode("utf-8", errors="replace")
         except Exception:                          # noqa: BLE001 - no body is no challenge page
             body = ""
-    elif status == 202 and "cf-mitigated" not in headers:
-        body = _sniffed(resp)
+    elif not robots.challenge(status, headers, ""):
+        body = _first_bytes(resp)
     said = robots.challenge(status, headers, body)
     if said:
         _note_seen(url, f"HTTP {status}: a challenge ({said})")
@@ -1966,26 +2115,38 @@ def _one(url: str, **kw):
 
 
 def resolve(url: str, *, may=None) -> str:
-    """Where `url` lands, every hop asked first, no body read. For a browser
-    that is about to open it: it follows redirects without asking anybody.
+    """Where `url` lands, every hop asked first, and of the answer it lands on
+    only the first CHALLENGE_SNIFF bytes read, to see it is no challenge. For
+    a browser that is about to open it: it follows redirects without asking
+    anybody.
 
     `may(u)`: a caller's own rule for every hop, asked before anything is
     sent to it (follow). The page reader's is "still on the company's own
     site".
 
     A REFUSAL IS NOT AN ADDRESS (2026-12-25, "comply with cloudflare"):
-    where the walk ends in a 401, a 403, a 429 or a challenge, the site has
+    where the walk ends in a 401, a 403 or a challenge - at any status, a
+    challenge page served as a 200 too, read off the answer's first
+    CHALLENGE_SNIFF bytes (_answer_refuses, since 2026-12-26) - the site has
     said no, and a browser opened on it would be asking again by another
-    door. It raises a refusal (.refusal) and the host is refused for the run
-    - a 429 here too, held at the gate as any 429 is - so no browser opens."""
+    door. It raises a refusal (.refusal) and the host is refused for the run,
+    so no browser opens.
+
+    A FIRST 429 IS A HOLD, NOT A REFUSAL (2026-12-26, "comply with
+    cloudflare"), here as everywhere else (R2: a 429 that comes again after
+    its wait). It is held at the host's gate (_held: its Retry-After honoured,
+    up to HOLD_MAX, the job's file told) and RateLimited is raised, so no
+    browser opens on it now and the page is not drawn this time - unread,
+    never a zero; the host is not refused for it. A 429 that comes again once
+    its hold has passed, or asks for longer than HOLD_MAX, refuses the host
+    for the run as anywhere else (_held), and the RateLimited is a refusal
+    (.refusal). (It was noted refused on its first answer here.)"""
     resp = follow(url, lambda u: _one(u, stream=True), may=may)
     status = getattr(resp, "status_code", None)
     where = str(getattr(resp, "url", None) or url)
     try:
         if status == 429:
-            wait = _held(where, resp)
-            _note_seen(where, "HTTP 429 before a browser was to open it")
-            raise RateLimited(where, wait, refusal=True)
+            _back_off(where, resp)        # (held; raises RateLimited, a refusal only where _held refused)
         if status in (401, 403):
             _note_seen(where, f"HTTP {status} before a browser was to open it")
             raise AtsError(f"HTTP {status} for {where}: the site refused our crawler, so no browser "
@@ -3536,7 +3697,7 @@ def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -6430,7 +6591,7 @@ def _trakstar_read(url: str) -> bytes:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -9836,7 +9997,7 @@ def _aj_get(url: str) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
@@ -10314,7 +10475,7 @@ def _ibmc_post(body: dict) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {IBMC_API}")
         raw = bytearray()
-        quit_at = time.monotonic() + ANSWER_SECONDS
+        quit_at = _answer_began(resp) + ANSWER_SECONDS      # (the look at its first bytes inside it)
         try:
             for chunk in _answer_chunks(resp):
                 raw += chunk
