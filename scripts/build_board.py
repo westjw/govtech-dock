@@ -883,12 +883,47 @@ def posting_id(company_id: str, title: str, url: str | None, location: str) -> s
 
     A PAYLOCITY ROW IS HASHED FROM ITS BOARD'S ADDRESS, NOT ITS OWN LINK
     (2026-12-25). Its link moved from the board to the job's own page, and the
-    crawl passes the address the id was always hashed from (`_id_url`,
-    ats.fetch_paylocity), so no saved role or shared link broke. So the id of a
+    crawl hashes the address it always did (kept_ids), so no saved role or shared link broke. So the id of a
     Paylocity row cannot be worked out from the row's `url`: carry the id, as
     quick_rebuild.takeover does.
     """
     return f"{opening_id(company_id, title)}::{posting_disc(url, location)}"
+
+
+def kept_ids(cid: str, jobs: list, was: dict) -> dict:
+    """{id(row): posting id} for the rows whose link is not what their id is
+    hashed from (`_id_url`, ats.fetch_paylocity). `was` is {id: url} of last
+    night's board and the roles waiting to be read.
+
+    SEVERAL JOBS, ONE TITLE, ONE PLACE: the board's address gives them all one
+    id, and one of them can have it. AN OPEN JOB NEVER CHANGES ID (blind review,
+    2026-12-25: with the lowest number simply taking it, the other job lost its
+    own id the night the lowest closed, and the job on show was dated anew when
+    a lower number came back). So: a job last seen under an id of its own keeps
+    it; the job last seen under the shared id keeps that; and only where nobody
+    open holds the shared id does the lowest-numbered newcomer take it, as a job
+    put up again always has."""
+    def job(url):
+        return ats.paylocity_job(url) or url
+    groups: dict = collections.defaultdict(list)
+    plainly = set()                                  # ids that rows with no link of their own have
+    for j in jobs:
+        title, loc = (j.get("title") or "").strip(), j.get("location") or ""
+        if j.get("_id_url") and j.get("url"):
+            groups[(title, loc, j["_id_url"])].append(j)
+        elif j.get("url"):
+            plainly.add(posting_id(cid, title, j["url"], loc))
+    out: dict = {}
+    for (title, loc, board), rows in groups.items():
+        shared = posting_id(cid, title, board, loc)
+        own = {id(j): posting_id(cid, title, j["url"], loc) for j in rows}
+        out.update(own)
+        free = [j for j in rows if own[id(j)] not in was]
+        holder = [j for j in free if shared in was and job(was[shared]) == job(j["url"])]
+        if free and shared not in plainly:
+            num = lambda j: (len(str(job(j["url"]))), str(job(j["url"])))            # noqa: E731
+            out[id((holder or sorted(free, key=num))[0])] = shared
+    return out
 
 
 def posting_disc(url: str | None, location: str) -> str:
@@ -3307,8 +3342,8 @@ def same_link(postings: list[dict], prev_postings: list[dict], boards: dict) -> 
       - the address is not the company's board, careers page or website
         (board_addresses): a row with no link of its own carries the board's;
       - exactly ONE posting at the company has it on each night. Workable
-        answers six cities with one requisition address, Rippling's and
-        Paylocity's rows link to the list: those are never matched;
+        answers six cities with one requisition address, Rippling's rows
+        link to the list: those are never matched;
       - last night's id is not on tonight's board (it would be the same row);
       - neither row is a hand capture or an HQ job, which are dated by their
         own rules (date_captures, merge_hq).
@@ -4126,6 +4161,8 @@ def main() -> int:
     prev_night = str(prev_board.get("generated") or "")[:10] or None
     # {company id: postings its board listed on that board} (listed_last_night)
     had = listed_last_night(prev_board)
+    # {posting id: the link it had} last night, waiting roles too (kept_ids)
+    last_url = {r["id"]: r.get("url") for r in [*prev_let, *prev_notes, *(prev_board.get("postings") or [])] if r.get("id")}
 
     fetched = []
     with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
@@ -4408,6 +4445,7 @@ def main() -> int:
                 if isinstance(t, str) and t == t.strip() and isinstance(jd, str) and jd:
                     opening_ad.setdefault(opening_id(c["id"], t), jd)
         no_ones = shared_addresses(c, jobs)
+        kept = kept_ids(c["id"], jobs, last_url)
         for j in jobs:
             title = (j.get("title") or "").strip()
             if roles.not_a_listing(title, c.get("name")):
@@ -4415,9 +4453,7 @@ def main() -> int:
             loc = j.get("location") or ""
             url = j.get("url") or board_url(c)
             oid = opening_id(c["id"], title)
-            # (`_id_url`: what a fetcher whose links moved says the id is still
-            # hashed from - ats.fetch_paylocity)
-            rid = posting_id(c["id"], title, j.get("_id_url") or url, loc)
+            rid = kept.get(id(j)) or posting_id(c["id"], title, url, loc)
             # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY (roles.giants_posting,
             # 2026-12-08): the giant's own read carries it, under the giant's rules, so
             # here it is left off, never noted, and counted by the giant's name apart from

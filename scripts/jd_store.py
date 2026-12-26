@@ -310,13 +310,15 @@ def mark(postings: list, docs: dict[str, dict]) -> int:
     """Set `jd_chars` on every posting whose ad is in `docs`, take it off every
     other one, and say how many carry it. The crawl and a redraw both end here,
     so the mark on the board is always a statement about the files beside it."""
+    url = {(p.get("company_id"), p.get("id")): p.get("url") or "" for p in postings if isinstance(p, dict)}
     chars: dict[tuple, int] = {}
     for cid, ads in docs.items():
         for key in sorted(ads):
             e = ads[key]
             if has_text(e):
                 for pid in e.get("ids") or ():
-                    chars.setdefault((cid, pid), e.get("chars") or len(e["text"]))
+                    if not _another_job(key, url.get((cid, pid))):
+                        chars.setdefault((cid, pid), e.get("chars") or len(e["text"]))
     n = 0
     for p in postings:
         if not isinstance(p, dict):
@@ -648,7 +650,9 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     Held always: only <company_id>.json files; each entry whole, cleaned
     (clean() leaves it as it is), free of addresses and numbers as the text
     and as the file spells it, its length and digest its own; no posting in two
-    entries and no entry under two titles; and THE MARK IS THE FILE'S: a
+    entries and no entry under two titles; no entry of one Paylocity job under
+    a posting that links to another (a job put up again keeps its id, not its
+    ad: _another_job); and THE MARK IS THE FILE'S: a
     posting carries `jd_chars` exactly when an entry lists it, with that length.
     Held on a board straight from a crawl, and waived on one redrawn since (a
     redraw never writes the store): every id an entry lists is on the board.
@@ -658,6 +662,7 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
     postings = [p for p in (board.get("postings") or []) if isinstance(p, dict)]
     on = {(p.get("company_id"), p.get("id")) for p in postings}
     title = {(p.get("company_id"), p.get("id")): p.get("title") for p in postings}
+    url = {(p.get("company_id"), p.get("id")): p.get("url") or "" for p in postings}
     redrawn = isinstance(board.get("redrawn"), dict)
     listed: dict[tuple, int] = {}
     if jd_dir.is_dir():
@@ -704,6 +709,8 @@ def problems(jd_dir: pathlib.Path, board: dict, today: str | None = None) -> lis
                 if len({title[(f.stem, i)] for i in ids if (f.stem, i) in on}) > 1:
                     out.append(f"{where}: the postings it lists carry different titles; one ad is one "
                                f"job's, never two titles'")
+                if any(_another_job(key, url.get((f.stem, i))) for i in ids):
+                    out.append(f"{where}: a posting it lists links to another job; the ad is the old one's")
                 gone = [i for i in ids if (f.stem, i) not in on]
                 if gone and not redrawn:
                     out.append(f"{where}: {len(gone)} of its {len(ids)} posting(s) are not on the board; "

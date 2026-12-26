@@ -708,7 +708,8 @@ _PAYLOCITY_BOARD = re.compile(r"/recruiting/jobs/(?:all|list)/([^/?#]+)", re.I)
 def paylocity_ad(page: str, ref: str) -> "ats.Ad":
     """The ad on a Paylocity job's own page (/Recruiting/Jobs/Details/<JobId>).
 
-    The page has no data block: the ad is the boxes under .job-preview-details,
+    A data block repeats the ad on some pages only (72 of 120), so it is not
+    asked: the ad is the boxes under .job-preview-details,
     each headed by a .job-listing-header (Job Type, Description, Requirements,
     ...), between two Apply buttons. All of it is taken and nothing else.
 
@@ -724,16 +725,22 @@ def paylocity_ad(page: str, ref: str) -> "ats.Ad":
     box = [n for n in _walk(root) if has(n, "job-preview-details")]
     if len(box) != 1:
         raise NoAd(f"{len(box)} job boxes on the page")
+    heads = set()
     for n in list(_walk(box[0])):
         if has(n, "job-listing-header"):
             n.tag = "h3"
+            heads.add(" ".join(words(n).split()).casefold())
         n.kids = [k for k in n.kids if isinstance(k, str)
                   or not ({"apply-link-marker", "icon-return", "custom-link-color"}
                           & set((k.attrs.get("class") or "").split())
                           or (k.tag == "a" and _PAYLOCITY_BOARD.search(k.attrs.get("href") or "")))]
     lines = _lines_of(_markup(box[0], box[0].at, box[0].end))
-    while lines and (not lines[-1].strip() or lines[-1].startswith(ats.AD_HEADING)):
-        lines.pop()                      # (a box the employer left empty)
+    # a box the employer left empty: the vendor's own header, never the ad's last
+    # line, which is a heading here too where the employer set it in bold
+    while lines and (not lines[-1].strip() or (
+            lines[-1].startswith(ats.AD_HEADING)
+            and " ".join(lines[-1][len(ats.AD_HEADING):].split()).casefold() in heads)):
+        lines.pop()
     shaped = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
     flat = "\n".join(b for b in (_bare(x) for x in lines) if b)
     if len(flat) < MIN_SHORT:

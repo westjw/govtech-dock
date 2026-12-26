@@ -2439,8 +2439,8 @@ def fetch_paylocity(ref: str) -> list[dict]:
     all 148 a new id: every saved role and shared link to them broken. The row
     therefore says what its id is hashed from, `_id_url`, the board's address as
     before. Two jobs with one title in one place were one row under that
-    address and are two now: the lowest JobId keeps the id they shared, and the
-    others are hashed from their own address, so no two rows share an id.
+    address and are two now, and only one can have the id they shared: which one
+    is the crawl's to say, off last night's board (build_board.kept_ids).
     """
     resp = _page(ref)
     m = re.search(r"window\.pageData\s*=\s*(\{.*?\})\s*;", resp.text, re.S)
@@ -2450,13 +2450,13 @@ def fetch_paylocity(ref: str) -> list[dict]:
         data = json.loads(m.group(1))
     except json.JSONDecodeError as exc:
         raise AtsError(f"paylocity pageData did not parse: {exc}") from exc
-    out, first = [], {}
+    out = []
     for j in data.get("Jobs", []) or []:
         title = (j.get("JobTitle") or "").strip()
         if not title:
             continue
         num = j.get("JobId")
-        num = num if isinstance(num, int) and not isinstance(num, bool) and num > 0 else None
+        num = str(num) if not isinstance(num, bool) and re.fullmatch(r"[1-9][0-9]{0,14}", str(num)) else None
         row = {"title": title,
                "location": (j.get("LocationName") or j.get("Location") or "").strip(),
                "url": f"{PAYLOCITY_JOB}{num}" if num else j.get("JobUrl") or ref,
@@ -2469,13 +2469,9 @@ def fetch_paylocity(ref: str) -> list[dict]:
                "jd": plain_html(j.get("Description") or "")}
         if row["jd"]:
             row["_jd_is_teaser"] = True
-        out.append(row)
         if num:
-            at = (plain(title), plain(row["location"]))      # as the id reads them (plain_rows)
-            if at not in first or num < first[at][0]:
-                first[at] = (num, row)
-    for _num, row in first.values():
-        row["_id_url"] = ref
+            row["_id_url"] = ref
+        out.append(row)
     return out
 
 

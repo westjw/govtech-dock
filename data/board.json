@@ -9744,11 +9744,11 @@
    "Health & Human Services": 406,
    "Higher Education": 159
   },
-  "pay_stated": 1114,
-  "pay_stated_postings": 1280,
+  "pay_stated": 1119,
+  "pay_stated_postings": 1285,
   "pay_source": {
    "ats": 403,
-   "text": 877
+   "text": 882
   },
   "jd_read_postings": 2508,
   "jd_unread_postings": 594
@@ -219687,16 +219687,9 @@
    "location": "United States",
    "is_us": true,
    "jd_seen": true,
-   "comp": {
-    "min": 120000,
-    "max": 125000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$120,000 - $125,000"
-   },
-   "comp_floor": 120000,
-   "comp_period": "year",
+   "comp": null,
+   "comp_floor": null,
+   "comp_period": null,
    "posted": "2026-10-14",
    "url": "https://job-boards.greenhouse.io/goguardian/jobs/4722036006",
    "sector": "K-12 Schools",
@@ -231224,7 +231217,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3305
+   "jd_chars": 3305,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Senior Software Developer::00dbd3d0",
@@ -231256,7 +231251,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4415
+   "jd_chars": 4415,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Software Developer::1847b66f",
@@ -231288,7 +231285,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4195
+   "jd_chars": 4195,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Associate Support Specialist::1847b66f",
@@ -231320,7 +231319,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4068
+   "jd_chars": 4068,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Product Manager, Utility Billing & Resident Portal::bf12b0c2",
@@ -231352,7 +231353,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 6931
+   "jd_chars": 6931,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Director of Customer Support::1847b66f",
@@ -231384,7 +231387,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4806
+   "jd_chars": 4806,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Product Manager, Community Development::1ad7e975",
@@ -231416,7 +231421,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 4840
+   "jd_chars": 4840,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Cloud Upgrade Implementation Specialist \u2013 Tax::1847b66f",
@@ -231448,7 +231455,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 7025
+   "jd_chars": 7025,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bs-a-software::Cloud Upgrade Implementation Specialist \u2013 Assessing::1847b66f",
@@ -231480,7 +231489,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 7046
+   "jd_chars": 7046,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "caselle::Account Manager - Sales::af8502d5",
@@ -232191,7 +232202,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 3524
+   "jd_chars": 3524,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Account Executive (Tax & CAMA)::128e3915",
@@ -232626,7 +232639,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 4297
+   "jd_chars": 4297,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Finance Service Representative::6b801b55",
@@ -232658,7 +232673,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 4193
+   "jd_chars": 4193,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Finance Service Representative::fd21c426",
@@ -232690,7 +232707,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 4111
+   "jd_chars": 4111,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Operations Finance Analyst::28bf055e",
@@ -232784,7 +232803,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3996
+   "jd_chars": 3996,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Project Manager::128e3915",
@@ -232816,7 +232837,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 1,
-   "jd_chars": 5444
+   "jd_chars": 5444,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Project Manager::6c874ee8",
@@ -232851,7 +232874,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 1,
-   "jd_chars": 5509
+   "jd_chars": 5509,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "catalis::Payment Processor::7f95d8d2",
@@ -232924,7 +232949,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4884
+   "jd_chars": 4884,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "debtbook::Contracts & Legal Operations Specialist::39578156",
@@ -236027,7 +236054,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4531
+   "jd_chars": 4531,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "es-s::Summer Internship 2027 - IT Service Center::704358e6",
@@ -244821,7 +244850,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 1545
+   "jd_chars": 1545,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "leotech::AI Engineer::3e819a86",
@@ -244853,7 +244884,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 5519
+   "jd_chars": 5519,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "leotech::AI Enablement Platform Engineer::3e819a86",
@@ -244885,7 +244918,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 9069
+   "jd_chars": 9069,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "leotech::SDET::3e819a86",
@@ -244917,7 +244952,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3811
+   "jd_chars": 3811,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "leotech::DevOps Manager::3e819a86",
@@ -244949,7 +244986,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 9420
+   "jd_chars": 9420,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "leotech::Senior DevOps Engineer::3e819a86",
@@ -244981,7 +245020,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3574
+   "jd_chars": 3574,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "tek84::International Business Development Representative::e5a6c82a",
@@ -245783,7 +245824,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4056
+   "jd_chars": 4056,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "beep::Sr. Financial Analyst, Strategic Finance::97e1965e",
@@ -245815,7 +245858,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3537
+   "jd_chars": 3537,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "beep::Shuttle Attendant (Autonomous Vehicle Operator) - Part-Time::d0f484ba",
@@ -245895,7 +245940,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4635
+   "jd_chars": 4635,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "beep::Shuttle Attendant (Autonomous Vehicle Operator)::8e9621fa",
@@ -250475,7 +250522,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 6240
+   "jd_chars": 6240,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icc-innovation::Sr. Technical Service Staff::8260f20d",
@@ -250651,7 +250700,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3101
+   "jd_chars": 3101,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icc-innovation::Project Manager (Automotive)::395f6a26",
@@ -250683,7 +250734,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4797
+   "jd_chars": 4797,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icc-innovation::Project Manager (Structural)::395f6a26",
@@ -250715,7 +250768,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4822
+   "jd_chars": 4822,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icc-innovation::Inventory Control Analyst::8260f20d",
@@ -250791,7 +250846,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 5024
+   "jd_chars": 5024,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "imagesource-inc::Business Development Manager::910d1a6a",
@@ -254961,14 +255018,7 @@
    "location": "Remote Worker",
    "is_us": null,
    "jd_seen": true,
-   "comp": {
-    "min": 200000,
-    "max": 220000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$200k \u2013 $220k / year"
-   },
+   "comp": null,
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4666953",
    "sector": "Transit & Parking",
    "category": "Fleet & Operations",
@@ -254978,8 +255028,8 @@
    "opening_postings": 1,
    "opening_locations": 1,
    "jd_chars": 16079,
-   "comp_floor": 200000,
-   "comp_period": "year"
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "rta-fleet-management::Mid-Market Account Executive (Fleet Problem Solver, Master of Discovery, Deal Closer)::11cc6ecf",
@@ -255052,7 +255102,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 17278
+   "jd_chars": 17278,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "rta-fleet-management::Revenue Operations Manager (Forecast Builder, HubSpot Wrangler, Comp Plan Calculator)::0f5a7bd7",
@@ -255125,7 +255177,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 18370
+   "jd_chars": 18370,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "rta-fleet-management::HR Generalist - Follow-Through Fanatic | Employee Lifecycle Operator | HRIS Craftsperson::0f5a7bd7",
@@ -256220,7 +256274,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 7430
+   "jd_chars": 7430,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "iworq-systems::Account Executive - GovTech Software Sales::1240c34c",
@@ -256359,7 +256415,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 5025
+   "jd_chars": 5025,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Business Analyst - Workforce Development::fa4de080",
@@ -256394,7 +256452,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 5164
+   "jd_chars": 5164,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Business Analyst Group Lead::fa4de080",
@@ -256463,7 +256523,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 6272
+   "jd_chars": 6272,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Project Manager Team Lead::d69cb879",
@@ -256498,7 +256560,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 8267
+   "jd_chars": 8267,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Proposal Manager/Writer II::d69cb879",
@@ -256533,7 +256597,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3314
+   "jd_chars": 3314,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::UI Business Analyst::fa4de080",
@@ -256568,7 +256634,9 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2,
-   "jd_chars": 5333
+   "jd_chars": 5333,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::UI Business Analyst::d7902ea9",
@@ -256668,7 +256736,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 2950
+   "jd_chars": 2950,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Business Development Executive, Unemployment Insurance::d69cb879",
@@ -256703,7 +256773,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3021
+   "jd_chars": 3021,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "geographic-solutions::Programmer/Analyst II::fa4de080",
@@ -256738,7 +256810,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 2141
+   "jd_chars": 2141,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "sagitec-solutions::Software Engineer::4b11580f",
@@ -258641,7 +258715,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3481
+   "jd_chars": 3481,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "robis-elections::Election Services Specialist::8f4e29a1",
@@ -259023,7 +259099,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4461
+   "jd_chars": 4461,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "edupoint-educational-systems::Product Expert::fd7f5790",
@@ -259055,7 +259133,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4461
+   "jd_chars": 4461,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "genesis-educational-services::Payroll & Budgetary Accounting Systems Support \u2013 Call Center::bf8d83d4",
@@ -259515,7 +259595,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 1075
+   "jd_chars": 1075,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "swing-education::Product Engineer::cc56105e",
@@ -259731,7 +259813,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 9635
+   "jd_chars": 9635,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "classlink::Director of Agentic Security Engineering::d00638c4",
@@ -259763,7 +259847,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 10860
+   "jd_chars": 10860,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "classlink::AI Designer, IC2::d00638c4",
@@ -259836,7 +259922,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 8820
+   "jd_chars": 8820,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "classlink::Regional Vice President of Sales- Education Technology::9fe8c374",
@@ -259868,7 +259956,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 6749
+   "jd_chars": 6749,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "clever::Premium support::4441675c",
@@ -278797,7 +278887,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3279
+   "jd_chars": 3279,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "eleven-x::Senior Full Stack Engineer::148e34cd",
@@ -280626,7 +280718,14 @@
    "location": "Coconut Grove, FL, FL",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 17,
+    "max": 17,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$17.00"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750609",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280635,7 +280734,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3216
+   "jd_chars": 3216,
+   "comp_floor": 17,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::Driver Ambassador- Shuttle Driver (Chula Vista)::58586e9d",
@@ -280661,7 +280762,14 @@
    "location": "Chula Vista, CA",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 17,
+    "max": 17,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$17.00"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750606",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280670,7 +280778,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3383
+   "jd_chars": 3383,
+   "comp_floor": 17,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::Driver Ambassador - Electric Shuttle Van (Woburn, MA) Part Time::6784cb26",
@@ -280706,7 +280816,7 @@
     "currency": "USD",
     "period": "hour",
     "source": "text",
-    "raw": "$20/hour"
+    "raw": "$20.00"
    },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750598",
    "sector": "Transit & Parking",
@@ -280744,7 +280854,14 @@
    "location": "Hollywood, FL",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 15,
+    "max": 15,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$15.00"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750595",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280753,7 +280870,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3333
+   "jd_chars": 3333,
+   "comp_floor": 15,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::Driver Ambassador- Electric Van (Intuit Dome)::80c111e4",
@@ -280779,7 +280898,14 @@
    "location": "Inglewood, CA",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 21,
+    "max": 21,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$21.00"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750177",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280788,7 +280914,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 2973
+   "jd_chars": 2973,
+   "comp_floor": 21,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::Driver Ambassador- Electric Shuttle (Warner Center)::21c9a154",
@@ -280814,7 +280942,14 @@
    "location": "Woodland Hills, CA",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 20,
+    "max": 20,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$20"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4750174",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280823,7 +280958,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3489
+   "jd_chars": 3489,
+   "comp_floor": 20,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::On Call Driver Ambassador (CDL Required) - Watertown, MA::6df55108",
@@ -280859,7 +280996,7 @@
     "currency": "USD",
     "period": "hour",
     "source": "text",
-    "raw": "$35/hour"
+    "raw": "$35.00"
    },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4746620",
    "sector": "Transit & Parking",
@@ -280897,7 +281034,14 @@
    "location": "Los Alamitos, CA",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 18,
+    "max": 18,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$18"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4742475",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280906,7 +281050,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3491
+   "jd_chars": 3491,
+   "comp_floor": 18,
+   "comp_period": "hour"
   },
   {
    "id": "circuit::Driver Ambassador- Electric Shuttle (Whittier)::339f7891",
@@ -280932,7 +281078,14 @@
    "location": "Whittier, CA",
    "is_us": true,
    "jd_seen": true,
-   "comp": null,
+   "comp": {
+    "min": 18,
+    "max": 18,
+    "currency": "USD",
+    "period": "hour",
+    "source": "text",
+    "raw": "$18"
+   },
    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4742423",
    "sector": "Transit & Parking",
    "category": "Demand-Response & AV",
@@ -280941,7 +281094,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3471
+   "jd_chars": 3471,
+   "comp_floor": 18,
+   "comp_period": "hour"
   },
   {
    "id": "freebee::Workforce Operations Coordinator::19d9f1ad",
@@ -283091,7 +283246,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3140
+   "jd_chars": 3140,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "karpel-solutions::Solution Consultant::34c50657",
@@ -283123,7 +283280,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 3050
+   "jd_chars": 3050,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "karpel-solutions::Business Development Representative::34c50657",
@@ -283155,7 +283314,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 6856
+   "jd_chars": 6856,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "tybera-development-group::Software Engineer::b13a9bef",
@@ -295380,7 +295541,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4661
+   "jd_chars": 4661,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "orlo::Product Manager::1fb6a17d",
@@ -296677,7 +296840,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4556
+   "jd_chars": 4556,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icev::Customer Success Associate::cdc6bc6c",
@@ -296709,7 +296874,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4010
+   "jd_chars": 4010,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icev::Territory Manager (Ohio)::af3120a1",
@@ -296745,7 +296912,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 5351
+   "jd_chars": 5351,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icev::Territory Manager (Pennsylvania and New Jersey)::af3120a1",
@@ -296783,7 +296952,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 5407
+   "jd_chars": 5407,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "icev::Territory Manager (Arizona and California)::af3120a1",
@@ -296821,7 +296992,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 5300
+   "jd_chars": 5300,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "doorman::Full Stack Engineer::ef5f1eb5",
@@ -297987,7 +298160,7 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 5372,
+   "jd_chars": 5424,
    "comp_floor": 130000,
    "comp_period": "year"
   },
@@ -298028,7 +298201,7 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 7305,
+   "jd_chars": 7364,
    "comp_floor": 190000,
    "comp_period": "year"
   },
@@ -298069,7 +298242,7 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 4087,
+   "jd_chars": 4146,
    "comp_floor": 100000,
    "comp_period": "year"
   },
@@ -298110,7 +298283,7 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 6231,
+   "jd_chars": 6290,
    "comp_floor": 75000,
    "comp_period": "year"
   },
@@ -302278,7 +302451,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 8118
+   "jd_chars": 8118,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "bk-technologies::Director of Engineering::1457407e",
@@ -302310,7 +302485,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 4895
+   "jd_chars": 4895,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "deccan-international::Mid-West US Regional Sales Manager::ca78e0ad",
@@ -304950,7 +305127,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1,
-   "jd_chars": 2836
+   "jd_chars": 2836,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "vulcan-technologies::Founding Head of Marketing::51008712",
@@ -313557,7 +313736,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 2648
+   "jd_chars": 2648,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "project-lead-the-way::SR HR Payroll & Benefits Generalist::57bc7d89",
@@ -313589,7 +313770,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 4417
+   "jd_chars": 4417,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "project-lead-the-way::Customer Success Director - Central Region::57bc7d89",
@@ -313621,7 +313804,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 5887
+   "jd_chars": 5887,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "project-lead-the-way::Customer Campaign Manager::57bc7d89",
@@ -313653,7 +313838,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 4998
+   "jd_chars": 4998,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "project-lead-the-way::Account Executive - Eastern Region::57bc7d89",
@@ -313685,7 +313872,9 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0,
-   "jd_chars": 5219
+   "jd_chars": 5219,
+   "comp_floor": null,
+   "comp_period": null
   },
   {
    "id": "closure::Founding AI Engineer::acd9a92e",
@@ -313995,7 +314184,7 @@
   "unchecked": 122
  },
  "redrawn": {
-  "at": "2026-12-26T01:30:41Z",
+  "at": "2026-12-26T01:42:36Z",
   "inputs": "1ad909abec231f4754b518a9308f616d79f51f0906f6434e602dffb12e3b5307"
  }
 }

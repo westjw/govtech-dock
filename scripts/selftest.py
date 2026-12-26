@@ -577,9 +577,24 @@ SALARY_CASES = [
     ("Total cash: $101,000–$130,000 USD, with on-target earnings (OTE) of $276,000.00 –$305,000.00 at 100% quota. "
      "Base Pay Range $276,000—$305,000 USD", None),
     # ...but the OTE beside a base is not the base (three real ads)
-    ("Base salary: $90,000 - $110,000 per year. OTE: $180,000 - $220,000.", (90000, 110000, "USD", "year")),
     ("Compensation: $120,000 base salary, $240,000 on-target earnings (OTE), uncapped commission",
      (120000, 120000, "USD", "year")),
+    ("Base salary $120,000, OTE $240,000.\nSalary Description $120,000 per year", (120000, 120000, "USD", "year")),
+    ("The OTE is $240,000 ($120,000 base plus $120,000 variable). Base salary: $120,000 per year.",
+     (120000, 120000, "USD", "year")),
+    ("Salary Range: $90,000 - $110,000 per year. Compensation: $90,000 - $110,000 / OTE: $180,000+",
+     (90000, 110000, "USD", "year")),
+    ("OTE: $160,000 - $200,000, with $80,000 - $100,000 guaranteed.\nBase Salary Range\n$80,000 - $100,000 per year",
+     (80000, 100000, "USD", "year")),
+    # ...in the other words an ad says it, and total compensation the same (RTA)
+    ("On Target Earnings (base salary + commission): $250,000 - $300,000. This will vary by location. "
+     "Salary Description $250,000 - $300,000", None),
+    ("$250,000 - $300,000 total OTE. Salary Description $250,000 - $300,000", None),
+    ("$250,000 - $300,000 annualized OTE. Salary Description $250,000 - $300,000", None),
+    ("$250,000 - $300,000 (base + commission OTE). Salary Description $250,000 - $300,000", None),
+    ("$200k – $220k / year. Total compensation for the role is between $200k and $220k. "
+     "Salary Description $200k – $220k / year", None),
+    ("Hourly base rate of $17.00 plus tips\nSalary Description\n17.00/hour", (17, 17, "USD", "hour")),
     ("Base salary for the role is between $75,000 and $85,000, based on experience, plus commissions (typically "
      "$160,000 OTE).", (75000, 85000, "USD", "year")),
     ("Base salary for this role is between $150,000 and $180,000, plus variable compensation on the team number, "
@@ -71899,13 +71914,15 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
             {"JobId": 52, "JobTitle": "Account Executive", "LocationName": "Boise, ID", "Description": ""},
             {"JobTitle": "Payroll Clerk", "LocationName": "", "Description": "Runs payroll for $140,0"},
             {"JobId": True, "JobTitle": "Trainer", "LocationName": "", "Description": None}]
-    rid = lambda j: bb.posting_id("acme-gov", j["title"], j.get("_id_url") or j["url"], j["location"])  # noqa: E731
     keep = ats._page
     try:
         for order in (jobs, jobs[::-1]):
             ats._page = lambda url, **_k: types.SimpleNamespace(  # noqa: E731
                 url=url, text=f"<script>window.pageData = {json.dumps({'Jobs': order})};</script>")
-            rows = {(j["url"], j["title"]): j for j in ats.fetch_paylocity(ref)}
+            got = ats.fetch_paylocity(ref)
+            ids = bb.kept_ids("acme-gov", got, {})
+            rid = lambda j: ids.get(id(j)) or bb.posting_id("acme-gov", j["title"], j["url"], j["location"])  # noqa: E731
+            rows = {(j["url"], j["title"]): j for j in got}
             a, b, c = (rows.get((own + n, "Account Executive")) for n in ("31", "40", "52"))
             if not (a and b and c) or len(rows) != 5:
                 errors += fail(f"a Paylocity job does not link to its own page: {sorted(rows)}")
@@ -71922,6 +71939,30 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
                     or a.get("_jd_is_teaser"):
                 errors += fail("a Paylocity row with no job number does not fall back to the board, a preview is not "
                                "flagged, or an empty description is flagged as one")
+        # NIGHT AFTER NIGHT an open job never changes id, whatever opens or closes beside it
+        def night(nums, was, extra=()):
+            ats._page = lambda url, **_k: types.SimpleNamespace(  # noqa: E731
+                url=url, text="<script>window.pageData = " + json.dumps({"Jobs": [
+                    dict(jobs[0], JobId=n) for n in nums] + list(extra)}) + ";</script>")
+            got = ats.fetch_paylocity(ref)
+            ids = bb.kept_ids("acme-gov", got, was)
+            return {j["url"][len(own):] if j["url"] != ref else "": ids.get(id(j))
+                    or bb.posting_id("acme-gov", j["title"], j["url"], j["location"]) for j in got}
+        shared = bb.posting_id("acme-gov", "Account Executive", ref, "Austin, TX")
+        asof = lambda ids: {i: own + n for n, i in ids.items()}  # noqa: E731
+        both = night([40, 31], {shared: ref})                      # the night the links move
+        high = night([40], asof(both))                             # the lowest closes
+        back = night([31, 40], asof(high))                         # ...and is put back
+        late = night([9, 40], asof(night([40], {})))               # a lower number joins the one on show
+        anew = night([77], asof(night([31], {})))                  # closed, and put up again
+        if both["31"] != shared or high["40"] != both["40"] or back["40"] != both["40"] or back["31"] != shared \
+                or late["40"] != shared or late["9"] == shared or anew["77"] != shared:
+            errors += fail(f"an open Paylocity job changes id when a job of the same title opens or closes beside it: "
+                           f"{both} {high} {back} {late} {anew}")
+        bare = night(["31"], {}, [{"JobTitle": "Account Executive", "LocationName": "Austin, TX"}])
+        if bare.get("") != shared or bare.get("31") in (None, shared):
+            errors += fail(f"a Paylocity job with a number written as text and one with none share an id: {bare}")
+
         for bad in ("https://recruiting.paylocity.com.evil.test/Recruiting/Jobs/Details/31", ref, own, own + "3x", None):
             if ats.paylocity_job(bad) is not None:
                 errors += fail(f"{bad!r} is read as a Paylocity job's own address")
@@ -71945,6 +71986,11 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
         if any(w not in got for w in want) or re.search(r"(?m)^(?:## )?(?:Apply|Benefits|All Jobs|Powered by.*)$", got) \
                 or [got.index(w) for w in want] != sorted(got.index(w) for w in want):
             errors += fail(f"a Paylocity job's page is not read whole, in order, without its buttons: {got[:300]!r}")
+        last = "The pay for this role is $30.00 per hour."
+        if last not in ats.ad_shape(page_ad.paylocity_ad(doc.replace(
+                '<div class="job-listing-header">Benefits', f'<p><strong>{last}</strong></p><div class="job-listing-header">Benefits'),
+                ref)).splitlines()[-1]:
+            errors += fail("a Paylocity ad's own last line, set in bold, is dropped as an empty box's header")
         for what, page, r, exc in (
                 ("another company's page", doc, ref.replace("0f0f", "1e1e"), page_ad.NotThisPosting),
                 ("a page with no job on it", doc.replace("job-preview-details", "x"), ref, page_ad.NoAd),
@@ -72024,6 +72070,17 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
         if again[0].get(jd_store.MARK) or planned["docs"].get("acme-gov"):
             errors += fail("a Paylocity job put up again under a new number shows the old one's ad, and the reader "
                            "asks nothing for a posting that carries an ad: it would stand for good")
+        # ...nor after a rebase joins the old number's ad to a board drawn with the new one
+        shutil.rmtree(tmp, ignore_errors=True)
+        jd_store.put(tmp, "acme-gov", own + "31", ad, "detail", today, [pid])
+        board = {"postings": post("77")}
+        if jd_store.mark(post("77"), jd_store.load_all(tmp)) or jd_store.mark(post("31"), jd_store.load_all(tmp)) != 1:
+            errors += fail("a redraw marks a Paylocity job put up again with the old number's ad")
+        wrong = {"postings": [dict(q, **{jd_store.MARK: len(ad)}) for q in post("77")]}
+        said = jd_store.problems(tmp, wrong, today)
+        done = jd_store.settle(tmp, board, today)
+        if not any("links to another job" in x for x in said) or board["postings"][0].get(jd_store.MARK) or done["left"]:
+            errors += fail("after a rebase a Paylocity job put up again is marked with the old number's ad")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors

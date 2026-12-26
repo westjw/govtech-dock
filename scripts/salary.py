@@ -131,7 +131,7 @@ ACCEPT_RE = re.compile(
     r"base salary|salary range|salary band|salary|base pay|pay range|pay band|"
     r"pay rate|pay scale|rate of pay|hourly rate|hourly pay|annual rate|"
     r"base compensation|compensation range|compensation|remuneration|"
-    r"base range|expected pay|starting pay|starting salary|\bwages?\b|"
+    r"base range|base rate|expected pay|starting pay|starting salary|\bwages?\b|"
     r"pay for this (role|position|job)|range for this (role|position|job)",
     re.I,
 )
@@ -165,12 +165,23 @@ TAIL_REJECT_RE = re.compile(
     re.I,
 )
 
-# What makes a figure on-target earnings: base and commission together.
-OTE_RE = re.compile(r"\bote\b|on.target (?:earnings|compensation)|total target (?:earnings|compensation)", re.I)
-# ...and said right behind it, nothing between but a currency or a period:
-# "$75,000 and $85,000, plus commissions (typically $160,000 OTE)" is a base.
-_OTE_NEXT = re.compile(r"[\s,;:()/–—-]*(?:(?:usd|cad|gbp|eur|aud|annual|annually|yearly|per year|a year|year|yr|in|as)\b"
-                       r"[\s,;:()/–—-]*){0,3}(?:" + OTE_RE.pattern + ")", re.I)
+# A figure that is base and more together: on-target earnings, or the total.
+_TOGETHER = (r"(?:\bote\b|\bon.target (?:earnings|compensation)|"
+             r"\btotal (?:cash |target |annual )?(?:compensation|earnings))")
+# ...said right BEHIND it: nothing between but a currency, a period or what it is
+# made of, and no figure after it that the words are really about ("base $120,000,
+# OTE $240,000").
+_TOGETHER_NEXT = re.compile(
+    r"[\s,;:()/–—-]*(?:(?:usd|cad|gbp|eur|aud|annual|annually|annualized|yearly|per year|a year|year|yr|in|as|is|the|"
+    r"total|target|(?:base|salary|base salary)\s*(?:\+|plus|and|&)\s*(?:commissions?|bonus(?:es)?|variable))\b"
+    r"[\s,;:()/–—-]*){0,5}" + _TOGETHER +
+    r"(?![\s)]*(?:of|is|are|:|=|-|–|—|at|up to|from|between|\s)*[$£€]?\s?\d)", re.I)
+# ...or right BEFORE it, with nothing between but the words that join them: a
+# second figure, "base", "with" or "on top of" in between is about something else.
+_TOGETHER_BEFORE = re.compile(
+    _TOGETHER + r"(?:\s*\([^()\d]{0,80}\))?[\s:,–—-]*(?:(?:of|is|are|ranges?|from|between|at|up to|for|the|this|role|"
+    r"position|job|will be|target|annual|expected|estimated|approximately|around|in|year|one|first|your|usd)\b"
+    r"[\s:,–—-]*){0,12}$", re.I)
 
 PERIOD_RE = re.compile(
     r"/\s?(?P<slash>hrs?|hours?|yrs?|years?|mos?|months?|wks?|weeks?|days?)\b|"
@@ -387,26 +398,29 @@ def _finish(text: str, lo, hi, cur, m_start: int, m_end: int, quote_from: int):
             "source": "text", "raw": _quote(text, quote_from, quote_to)}
 
 
-def _called_ote(text: str) -> set[tuple]:
-    """The amounts, (low, high), the text itself calls on-target earnings: the
-    nearest label before one, or the words right behind it, say so.
+def _called_together(text: str) -> set[tuple]:
+    """The amounts, (low, high), the text itself calls on-target earnings or
+    total compensation, right before or right behind one.
 
-    AN OTE SAID TWICE IS STILL AN OTE (2026-12-25). Celona's ad reads "between
+    SAID TWICE, IT IS STILL NOT BASE PAY (2026-12-25). Celona's ad reads "between
     $250,000 - $300,000 On Target Earnings (base salary + commission)" and, in
     the vendor's own box under it, "Salary Description: $250,000 - $300,000".
-    The first was refused and the second published as base pay."""
-    out = set()
+    The first was refused and the second published as base pay. RTA's says
+    "Total compensation for the role is between $200k and $220k", and the same
+    range bare above and below it."""
+    out, spans = set(), []
     for rx in (RANGE_RE, SINGLE_RE):
         for m in rx.finditer(text):
             g = m.groupdict()
+            if rx is RANGE_RE:
+                spans.append(m.span())
+            elif any(s <= m.start("n1") < e for s, e in spans):
+                continue                              # half of a range, not a figure of its own
             start = m.start("c1") if g["c1"] else m.start("n1")
-            before = text[max(0, start - LOOKBACK):start]
-            said = [x for x in REJECT_RE.finditer(before)]
-            if not (_OTE_NEXT.match(text, m.end())
-                    or (said and OTE_RE.fullmatch(said[-1].group(0)) and _label(text, start) == "reject")):
-                continue
-            lo = _amount(g["n1"], g["m1"])
-            out.add((lo, _amount(g["n2"], g["m2"]) if rx is RANGE_RE else lo))
+            if _TOGETHER_NEXT.match(text, m.end()) \
+                    or _TOGETHER_BEFORE.search(text[max(0, start - LOOKBACK):start]):
+                lo = _amount(g["n1"], g["m1"])
+                out.add((lo, _amount(g["n2"], g["m2"]) if rx is RANGE_RE else lo))
     return out
 
 
@@ -491,9 +505,9 @@ def parse(text: str, abroad: bool = False) -> dict | None:
     cands = _candidates(hay)
     if not cands:
         return None
-    ote = _called_ote(hay)
+    together = _called_together(hay)
     if any((c["min"] if c["min"] is not None else c["max"],
-            c["max"] if c["max"] is not None else c["min"]) in ote for c in cands):
+            c["max"] if c["max"] is not None else c["min"]) in together for c in cands):
         return None
 
     two_sided = [c for c in cands if c["min"] is not None and c["max"] is not None]
