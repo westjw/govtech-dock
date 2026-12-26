@@ -454,6 +454,19 @@ def get(url: str) -> Fetch:
         body = raw.decode(enc, errors="replace")
     except LookupError:
         body = raw.decode("utf-8", errors="replace")
+    # A CHALLENGE ANY PLAIN READ RECOGNISES, AT ANY STATUS AND SIZE (2026-12-26,
+    # "comply with cloudflare": robots.challenge, the one rule - Sucuri's,
+    # Imperva's, PerimeterX's, DataDome's or DDoS-Guard's page among them). The
+    # answer's first bytes were looked at before it was handed here
+    # (ats._answer_refuses in `one`); this is the same test of the body as read
+    # here, for an answer whose first bytes could not all be looked at there
+    # (a host that sent them slower than ats.ANSWER_SECONDS allows, a stand-in
+    # with no stream behind it). The host is refused for the run, so the probe
+    # that asked it sends it nothing more (probe: "blocked at the door").
+    said = robots.challenge(r.status_code, r.headers or {}, body)
+    if said:
+        ats._note_seen(str(r.url), f"HTTP {r.status_code}: a challenge ({said})")
+        return Fetch(status=r.status_code, url=str(r.url), outcome="blocked")
     # 202 is SiteGround's tell; the rest are the usual refusals (a 401 one
     # too since 2026-12-25, "comply with cloudflare": it was read as a page).
     if r.status_code in (202, 401, 403, 429, 503):

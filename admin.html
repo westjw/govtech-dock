@@ -7445,8 +7445,24 @@ function pbJobs(r) {
     const a = el('a', null, j.name); a.href = j.url; a.target = '_blank'; a.rel = 'noopener';
     b.appendChild(a);
   } else b.appendChild(el('span', null, j.name));
+  /* SHOWN, NOT LINKED (2026-12-26, "comply with cloudflare"): where the desk
+     holds the address (j.held: for a company the Scrub tab would list, the
+     tab's own hold) the server sends no link, only the address, drawn as text
+     as Blocked boards draws one; j.held_back is why the tab holds the company
+     back, and Submit to workflow is not offered for it */
+  if (!j.url && j.held && j.address)
+    b.appendChild(el('span', 'kv', ' · ' + String(j.address).replace(/^https?:\/\//, '')));
   if (j.posts_at) b.appendChild(el('span', 'kv', ' · posts on ' + j.posts_at.label));
   box.appendChild(b);
+  if (j.held || j.held_back) {
+    const h = el('div', 'pbjrow');
+    h.appendChild(el('span', 'pblabel', 'Held back'));
+    h.appendChild(el('span', 'kv warn', j.held
+      ? j.held + ' — not linked: a site that turned the crawler away is not opened from the desk, '
+        + 'in a person\u2019s browser either'
+      : j.held_back + ' — not sent to the Scrub tab'));
+    box.appendChild(h);
+  }
   const rd = el('div', 'pbjrow');
   rd.appendChild(el('span', 'pblabel', 'Readable'));
   rd.appendChild(el('span', j.readable ? 'ok' : 'warn', j.readable ? 'yes' : 'no'));
@@ -7458,6 +7474,8 @@ function pbJobs(r) {
   if (j.on_scrub)
     sw.appendChild(el('span', j.due ? 'kv warn' : 'kv',
       ' · on the Scrub tab, ' + (j.due ? 'due now' : 'next sweep due ' + j.due_on)));
+  else if (j.scrub_held)
+    sw.appendChild(el('span', 'kv', ' · held back from the Scrub tab'));
   box.appendChild(sw);
   const msg = el('div', 'kv');
   const inp = el('input', 'txt');
@@ -7475,7 +7493,8 @@ function pbJobs(r) {
   wf.title = 'put it at the top of the Scrub tab, to sweep by hand with the extension';
   wf.disabled = !!j.sent_from_belt;
   wf.onclick = () => pbDo('page-scrub', {}, msg);
-  const row = el('div', 'row'); row.append(go, wf);
+  /* a company the Scrub tab holds back is sent to no Scrub list (page-scrub refuses it) */
+  const row = el('div', 'row'); row.append(...(j.held_back ? [go] : [go, wf]));
   box.append(inp, row, msg);
   box.appendChild(pbExplain({key: 'board'}));
   return box;

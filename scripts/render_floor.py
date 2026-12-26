@@ -255,7 +255,8 @@ async def render(url: str) -> tuple[str, str | None]:
     if earlier:
         return "", f"refused earlier this run ({earlier[:80]}); not opened"
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         try:
             # no service worker, no WebSocket, no other window, no worker
             # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
@@ -269,27 +270,46 @@ async def render(url: str) -> tuple[str, str | None]:
 
             # hosts that answered this page with a refusal (render_fetch.note_refusal)
             refused: dict = {}
+            # the floor's own document, aborted by the route as a challenge
+            # (render_fetch.pass_through_async, 2026-12-26)
+            stopped: dict = {}
 
             async def only_allowed(route):
                 # EVERY REQUEST, not only a document (2026-12-25, the owner's
                 # "comply with cloudflare"): a floor app's list arrives from
                 # its JSON API, and that call is a request like any other
                 # (and nothing to a host refused for the run: may_ask)
-                # (and every redirect hop of it, asked before it is sent:
+                # (and every redirect hop of it, asked before it is sent, and a
+                # challenge never handed to the browser:
                 # render_fetch.pass_through_async)
                 req = route.request
                 if not render_fetch.may_ask(req.url, refused) or not await asyncio.to_thread(
                         robots.allowed, req.url):
                     await route.abort("blockedbyclient")
                 else:
-                    await render_fetch.pass_through_async(route, refused)
+                    no = await render_fetch.pass_through_async(route, refused)
+                    if no and render_fetch.top_document(route):
+                        stopped.setdefault("why", no)
+
+            async def refused_now() -> str:
+                # the floor's own document refused by the route, then the page
+                # as the browser drew it (render_fetch.challenge_seen)
+                if stopped.get("why"):
+                    return f"the floor answered the browser with {stopped['why']}"
+                return await render_fetch.challenge_seen(page, refused)
             await page.route("**/*", only_allowed)
             page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
             try:
                 reply = await page.goto(url, wait_until="domcontentloaded", timeout=40000)
             except Exception as exc:                           # noqa: BLE001
+                # A FLOOR THE ROUTE REFUSED IS A REFUSAL, NOT A PAGE THAT DID
+                # NOT LOAD (2026-12-26, "comply with cloudflare"):
+                # render_fetch.page_refused
+                why = render_fetch.page_refused(url, stopped, refused)
+                if why:
+                    return "", f"the floor answered the browser with {why}; nothing is read off it"
                 return "", f"the page did not load: {str(exc)[:80]}"
-            no = await render_fetch.browser_refused_async(url, reply)
+            no = await render_fetch.browser_refused_async(url, reply) or stopped.get("why", "")
             if no:
                 return "", f"the floor answered the browser with {no}; nothing is read off it"
             try:
@@ -297,14 +317,17 @@ async def render(url: str) -> tuple[str, str | None]:
             except Exception:                                  # noqa: BLE001
                 pass
             await page.wait_for_timeout(2500)
+            if stopped.get("why"):
+                # (the floor's own document, refused by the route while it drew)
+                return "", f"the floor answered the browser with {stopped['why']}; nothing is read off it"
             if not await asyncio.to_thread(robots.allowed, page.url):
                 return "", "robots.txt asks crawlers not to read the page it landed on"
-            no = await render_fetch.challenge_seen(page, refused)
+            no = await refused_now()
             if no:
                 return "", f"{no}; nothing is read off it"
             if not await expand(page):
                 return "", "a control on the page left the list, and the browser could not come back to it"
-            no = await render_fetch.challenge_seen(page, refused)
+            no = await refused_now()
             if no:
                 return "", f"{no}; nothing is read off it"
             parts = [await page.content()]

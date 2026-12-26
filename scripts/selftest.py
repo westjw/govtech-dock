@@ -27276,6 +27276,391 @@ const $ = () => VIEW;
     return errors
 
 
+def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
+    """A TASK NOTE IS NO WAY ROUND A REFUSAL (2026-12-26, "comply with
+    cloudflare"). The capture extension's task notes - "their board is at
+    this address", "nothing here", a founding year, a website, where they
+    post - are what a person read off a page in their own browser, and
+    scripts/apply_task_notes.py writes them onto the map. A review found
+    admin.act_task_note took a note from any page, or from none, asking
+    nothing of the refusal records, and apply_task_notes applied every
+    kind - the "nothing here" manual check too - asking nothing either: a
+    note read off a site that refused the crawler landed as if the crawler
+    had read it.
+
+    Driven on a sandbox, every fetcher stubbed (nothing leaves this
+    machine): a company whose own website the link check saw answer 403, a
+    company in Blocked boards, a company on Rippling with a clean website, a
+    clean company, and a host this process holds refused. FAILS if
+    act_task_note takes a note of any kind taken on a page on a refused
+    host, recording an address on one or a board on a refused platform, for
+    a company held at company level or by its own website, or naming no
+    http(s) page; if such a refusal writes task_notes.json or the journal,
+    or does not say DESK_SKIPPED (or that it names no web page); if it
+    refuses a clean note - the Rippling company's, from its own clean site,
+    included: its board's platform is not its own site; or if
+    apply_task_notes, run with --write over notes staged before the
+    endpoint asked, applies one it holds back (companies.json and
+    manual.json as they were, the note still pending, its reason printed),
+    asks find_ats of one, wires a board on a refused platform that a clean
+    page names, or leaves a clean note unapplied."""
+    import add_company
+    import admin as _admin
+    import apply_task_notes as atn
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block=None):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+    files = {"companies.json": [co("zn-linkcheck"), co("zn-blocked"),
+                                co("zn-rippling", {"type": "rippling", "ref": "zn-rippling"}), co("zn-clean")],
+             "board.json": {"organizations": [{"id": "zn-rippling",
+                                               "board_url": "https://ats.rippling.com/zn-rippling/jobs"}],
+                            "postings": []},
+             "task_notes.json": [],
+             "discovery_log.json": {"zn-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zn-linkcheck": [
+                 {"kind": "unread", "status": 403, "url": "https://zn-linkcheck.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    asked: list = []
+    # (what a page names, as find_ats would say: a clean board, and a Rippling board named by a clean page)
+    names = {"https://boards.greenhouse.io/znclean": {"type": "greenhouse", "ref": "znclean"},
+             "https://zn-clean.com/jobs": {"type": "rippling", "ref": "zn-clean"}}
+    keep = (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv)
+    try:
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zn-process.com"
+                                      else keep[0](u))
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)),
+                                                        (names.get(url), None, ["nothing named"]))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        with _sandbox_admin(files) as tmp:
+            def on_disk():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("companies.json", "task_notes.json", "manual.json", "admin_journal.jsonl")}
+            # 1. THE ENDPOINT: refused, said plainly, nothing written
+            for what, kind, cid, value, page, says in (
+                    ("a 'nothing here' taken on a page on a refused host", "nothing", "zn-clean", "",
+                     "https://www.zn-process.com/careers", _admin.DESK_SKIPPED),
+                    ("a board on a refused host", "board", "zn-clean", "https://www.zn-process.com/jobs",
+                     "https://zn-clean.com/careers", _admin.DESK_SKIPPED),
+                    ("a board on Rippling", "board", "zn-clean", "https://ats.rippling.com/zn-clean/jobs",
+                     "https://zn-clean.com/careers", _admin.DESK_SKIPPED),
+                    ("a website on a refused host", "website", "zn-clean", "https://www.zn-process.com",
+                     "https://zn-clean.com/", _admin.DESK_SKIPPED),
+                    ("a founding year for a company in Blocked boards", "founded", "zn-blocked", "2014",
+                     "https://zn-elsewhere.com/about", _admin.DESK_SKIPPED),
+                    ("a 'nothing here' for a company whose own website refused the link check", "nothing",
+                     "zn-linkcheck", "", "https://www.linkedin.com/company/zn-linkcheck/jobs/", _admin.DESK_SKIPPED),
+                    ("where a company whose own website refused posts", "posts-at", "zn-linkcheck",
+                     "https://www.linkedin.com/company/zn-linkcheck/jobs/",
+                     "https://www.linkedin.com/company/zn-linkcheck/jobs/", _admin.DESK_SKIPPED),
+                    ("a note naming no page", "founded", "zn-clean", "2011", None, "names no web page"),
+                    ("a note whose page is blank", "founded", "zn-clean", "2011", "  ", "names no web page"),
+                    ("a note whose page is no web address", "nothing", "zn-clean", "", "zn-clean.com/careers",
+                     "names no web page"),
+                    ("a note whose page is not text", "nothing", "zn-clean", "", 42, "names no web page")):
+                before = on_disk()
+                body = dict({"kind": kind, "company_id": cid, "value": value},
+                            **({"page_url": page} if page is not None else {}))
+                r, exc = _cfr_raised(lambda: _admin.act_task_note(body))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or says not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                    errors += fail(f"act_task_note of {what}: {r} - it is refused, says {says!r}, and writes "
+                                   f"nothing (task_notes.json and the journal as they were)")
+            for what, kind, cid, value, page in (
+                    ("a founding year for the company on Rippling, from its own clean site", "founded",
+                     "zn-rippling", "2011", "https://zn-rippling.com/about"),
+                    ("a clean board", "board", "zn-clean", "https://boards.greenhouse.io/znclean",
+                     "https://zn-clean.com/careers"),
+                    ("a clean 'nothing here'", "nothing", "zn-clean", "", "https://zn-clean.com/careers")):
+                r = _admin.act_task_note({"kind": kind, "company_id": cid, "value": value, "page_url": page})
+                if r.get("error") or not r.get("ok"):
+                    errors += fail(f"act_task_note refused {what}: {r}")
+            took = json.loads((tmp / "task_notes.json").read_text())
+            if [(n.get("company_id"), n.get("kind"), n.get("saw")) for n in took] != [
+                    ("zn-rippling", "founded", "https://zn-rippling.com/about"),
+                    ("zn-clean", "board", "https://zn-clean.com/careers"),
+                    ("zn-clean", "nothing", "https://zn-clean.com/careers")]:
+                errors += fail(f"task_notes.json holds {[(n.get('company_id'), n.get('kind')) for n in took]}: "
+                               f"the three clean notes, each with the page it was taken on")
+            if asked:
+                errors += fail(f"taking a note asked {asked}: the endpoint stages, it reads nothing")
+            # 2. APPLY_TASK_NOTES --write: notes staged before the endpoint asked (written here by hand)
+            # are asked again; the clean ones land
+            staged = [{"company_id": "zn-linkcheck", "kind": "nothing", "value": None,
+                       "saw": "https://www.linkedin.com/company/zn-linkcheck/jobs/"},
+                      {"company_id": "zn-blocked", "kind": "board", "value": "https://boards.greenhouse.io/znblocked",
+                       "saw": "https://zn-elsewhere.com/careers"},
+                      {"company_id": "zn-clean", "kind": "website", "value": "https://www.zn-process.com",
+                       "saw": "https://zn-clean.com/"},
+                      {"company_id": "zn-rippling", "kind": "website", "value": "https://zn-rippling-new.com",
+                       "saw": None},
+                      {"company_id": "zn-clean", "kind": "board", "value": "https://zn-clean.com/jobs",
+                       "saw": "https://zn-clean.com/careers"}]
+            for i, n in enumerate(staged):
+                n.update(at=f"{today}T09:0{i}:00-05:00", by="capture-extension", applied=False)
+            (tmp / "task_notes.json").write_text(json.dumps(took + staged))
+            was = {x["id"]: x for x in json.loads((tmp / "companies.json").read_text())}
+            asked.clear()
+            sys.argv = ["apply_task_notes.py", "--write"]
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc, exc = _cfr_raised(atn.main)
+            said = out.getvalue()
+            now = {x["id"]: x for x in json.loads((tmp / "companies.json").read_text())}
+            notes = json.loads((tmp / "task_notes.json").read_text())
+            checks = json.loads((tmp / "manual.json").read_text()).get("checks") or {}
+            if exc is not None or rc != 0:
+                errors += fail(f"apply_task_notes --write raised {exc!r} or answered {rc}: {said[-300:]}")
+            if [bool(n.get("applied")) for n in notes] != [True] * 3 + [False] * 5:
+                marked = [(n["company_id"], n["kind"], bool(n.get("applied"))) for n in notes]
+                errors += fail(f"apply_task_notes marked {marked} applied: the three clean notes, and none "
+                               f"of the five it holds back")
+            for cid in ("zn-linkcheck", "zn-blocked"):
+                if now.get(cid) != was.get(cid):
+                    errors += fail(f"apply_task_notes changed {cid}'s record from a note it holds back: "
+                                   f"{was.get(cid)} -> {now.get(cid)}")
+            got = now.get("zn-clean") or {}
+            if got.get("website") != "https://zn-clean.com" or got.get("ats") != {"type": "greenhouse", "ref": "znclean"} \
+                    or not got.get("ats_note") or (now.get("zn-rippling") or {}).get("year_founded") != 2011 \
+                    or (now.get("zn-rippling") or {}).get("website") != "https://zn-rippling.com":
+                errors += fail(f"apply_task_notes left zn-clean as {got} and zn-rippling as {now.get('zn-rippling')}: "
+                               f"the clean board, 'nothing here' and founding year land, the website on a refused "
+                               f"host, the note naming no page and the Rippling board a page names do not")
+            if set(checks) != {"zn-clean"}:
+                errors += fail(f"manual.json checks {sorted(checks)}: a 'nothing here' held back is no manual check")
+            if asked != [("find_ats", "https://boards.greenhouse.io/znclean"), ("find_ats", "https://zn-clean.com/jobs")]:
+                errors += fail(f"apply_task_notes asked {asked}: only the clean board notes' pages are read")
+            pend = [ln for ln in said.splitlines() if "PENDING" in ln]
+            if len(pend) != 5 or said.count(_admin.DESK_SKIPPED) < 4 or "names no web page" not in said \
+                    or "the board that page names" not in said:
+                errors += fail(f"apply_task_notes printed {pend}: five notes pending, each with why "
+                               f"({_admin.DESK_SKIPPED!r}, the note naming no page, the board a page names)")
+    finally:
+        ats.refused_host, add_company.find_ats, add_company.verify, sys.argv = keep
+    return errors
+
+
+def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> int:
+    """THE PAGE BELT IS NO WAY ROUND THE SCRUB TAB'S HOLD (2026-12-26, "comply
+    with cloudflare"). The Scrub tab holds back a company the desk holds -
+    its board, its place in Blocked boards, any address on file on a host
+    that refused the crawler (admin.scrub_split, of_row) - but a review
+    found the page belt's jobs box still said "on the Scrub tab, due now",
+    linked the refused careers page and offered "Move to the top of
+    Scrub", its checklist linked the Scrub queue, and act_scrub answered
+    "is on the scrub list" of a company no list shows. And capture and Add
+    board asked the company only at company level, so a company whose own
+    website the link check saw refuse took a capture from LinkedIn and was
+    wired to a new board, while one held only because its board is on
+    Rippling could not be moved to a clean board at all.
+
+    Driven on a sandbox, every fetcher stubbed (nothing leaves this
+    machine): a company whose own website refused the link check, with its
+    careers page on that site; a company on Rippling; a company on
+    Greenhouse whose own website refused; and a clean careers page. FAILS
+    if the held company's jobs box links its careers page, calls it on the
+    Scrub tab, or gives no address or reason; if its checklist offers the
+    Scrub queue or says the sweep is due, or any item's green, `cadence` or
+    the loss test (reds) differs from what it is with the hold left out; if
+    the Rippling board is linked, or the Greenhouse company's clean board
+    loses its link; if the clean page is not linked and on the Scrub tab;
+    if act_scrub sends a held company or writes for it, or refuses the
+    clean one; if capture or Add board takes the company whose own website
+    refused (nothing written, nothing asked), or refuses the Rippling
+    company a clean page or a clean board; or if pbJobs (admin.html, run
+    under node) draws a link, "Move to the top of Scrub" or "Submit to
+    workflow" for a held company, or no link and no Scrub button for the
+    clean one."""
+    import add_company
+    import verify_boards
+    import admin as _admin
+    import page_belt as pb
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block, note_=""):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "", "ats": ats_block,
+                "hiring": {"status": "Unknown", "roles": [], "note": note_, "checked": today}}
+    cos = [co("zb-linkcheck", {"type": "html", "ref": "https://zb-linkcheck.com/careers"}, "page scan found no listings"),
+           co("zb-rippling", {"type": "rippling", "ref": "zb-rippling"}),
+           co("zb-greenhouse", {"type": "greenhouse", "ref": "zbgreenhouse"}),
+           co("zb-clean", {"type": "html", "ref": "https://zb-clean.com/careers"}, "page scan found no listings")]
+    board = {"organizations": [{"id": "zb-linkcheck", "enumerable": False}, {"id": "zb-clean", "enumerable": False},
+                               {"id": "zb-rippling", "board_url": "https://ats.rippling.com/zb-rippling/jobs"},
+                               {"id": "zb-greenhouse", "board_url": "https://job-boards.greenhouse.io/zbgreenhouse"}],
+             "postings": []}
+    files = {"companies.json": cos, "board.json": board, "scrub.json": {}, "discovery_log.json": {},
+             "link_health.json": {"checked_on": today, "links": {
+                 cid: [{"kind": "unread", "status": 403, "url": f"https://{cid}.com/"}]
+                 for cid in ("zb-linkcheck", "zb-greenhouse")}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    asked: list = []
+    keep = (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
+            _admin.outward_url, pb.held_back)
+    jobs: dict = {}
+    try:
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)), (None, None, []))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": None})[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [])[1]
+        _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
+        with _sandbox_admin(files) as tmp:
+            def on_disk():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("companies.json", "scrub.json", "manual.json", "admin_journal.jsonl")}
+            cs, bd = _admin.read_companies(), _admin.read("board.json", {})
+
+            def belt():
+                ctx = pb.context(cs, bd)
+                return ({c["id"]: pb.jobs_box(c, ctx) for c in cs},
+                        {c["id"]: {i["key"]: (i["green"], bool(i.get("cadence")), i["queue"], i["state"], i["detail"])
+                                   for i in pb.checklist(c, ctx)} for c in cs},
+                        {c["id"]: pb.reds(c, ctx) for c in cs})
+            jobs, items, reds = belt()
+            pb.held_back = lambda c, ctx: ""                   # (the hold left out: what the belt said before)
+            _jobs0, items0, reds0 = belt()
+            pb.held_back = keep[5]
+            # 1. THE JOBS BOX AND THE CHECKLIST
+            j = jobs["zb-linkcheck"]
+            if j["url"] or j["address"] != "https://zb-linkcheck.com/careers" or "refused the crawler" not in j["held"] \
+                    or not j["held_back"] or j["on_scrub"] or not j["scrub_held"]:
+                errors += fail(f"the jobs box of a company the Scrub tab holds back says {j}: no link, the address "
+                               f"as text, why, and not on the Scrub tab")
+            board_item = items["zb-linkcheck"]["board"]
+            if board_item[2] or "held back" not in board_item[3] or "sweep due" in board_item[3] \
+                    or not board_item[4].startswith("held back from the Scrub tab: "):
+                errors += fail(f"the checklist's board item for a company the Scrub tab holds back is {board_item}: "
+                               f"no Scrub queue, no sweep due, and why it is held back")
+            if jobs["zb-rippling"]["url"] or "Rippling" not in jobs["zb-rippling"]["held"] \
+                    or not jobs["zb-rippling"]["held_back"]:
+                errors += fail(f"the jobs box links a board on Rippling: {jobs['zb-rippling']}")
+            j = jobs["zb-greenhouse"]
+            if j["url"] != "https://job-boards.greenhouse.io/zbgreenhouse" or j["held"] or not j["held_back"] \
+                    or j["on_scrub"] or j["scrub_held"]:
+                errors += fail(f"the jobs box of a company held only by its own website says {j}: its board, which "
+                               f"refused nothing, keeps its link, and Submit to workflow is held back")
+            j = jobs["zb-clean"]
+            if j["url"] != "https://zb-clean.com/careers" or j["held"] or j["held_back"] or not j["on_scrub"] \
+                    or j["scrub_held"] or items["zb-clean"]["board"][2] != "scrub":
+                errors += fail(f"the jobs box of a clean careers page says {j} (board item "
+                               f"{items['zb-clean']['board']}): linked, and on the Scrub tab")
+            for cid in items:
+                if reds[cid] != reds0[cid] or {k: v[:2] for k, v in items[cid].items()} != \
+                        {k: v[:2] for k, v in items0[cid].items()}:
+                    errors += fail(f"{cid}: the hold changed what the checklist counts - reds {reds0[cid]} -> "
+                                   f"{reds[cid]}: the loss test reads what it read")
+            # 2. SUBMIT TO WORKFLOW (act_scrub): no held company is sent
+            for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse"):
+                before = on_disk()
+                r, exc = _cfr_raised(lambda: pb.act_scrub({"id": cid, "by": "owner"}))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "held back from the Scrub tab" not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                    errors += fail(f"act_scrub of {cid}, which the Scrub tab holds back: {r} - refused, said, "
+                                   f"nothing written")
+            r = pb.act_scrub({"id": "zb-clean", "by": "owner"})
+            if r.get("error") or "zb-clean" not in _admin.read("scrub.json", {}):
+                errors += fail(f"act_scrub refused a clean careers page: {r}")
+            # 3. CAPTURE AND ADD BOARD: the company's own addresses, not its board's platform
+            job = {"title": "Account Executive", "location": "Austin, TX"}
+            for what, call in (
+                    ("a capture from LinkedIn for a company whose own website refused", lambda: _admin.act_capture({
+                        "company_id": "zb-linkcheck", "by": "owner",
+                        "page_url": "https://www.linkedin.com/company/zb-linkcheck/jobs/",
+                        "jobs": [dict(job, url="https://www.linkedin.com/jobs/view/1")]})),
+                    ("an empty-handed report for a company on Greenhouse whose own website refused",
+                     lambda: _admin.act_capture({"company_id": "zb-greenhouse", "by": "owner", "found": False,
+                                                 "page_url": "https://job-boards.greenhouse.io/zbgreenhouse",
+                                                 "jobs": []})),
+                    ("Add board of a clean board for a company whose own website refused", lambda: pb.act_board({
+                        "id": "zb-linkcheck", "url": "https://boards.greenhouse.io/zblinkcheck", "by": "owner"})),
+                    ("Add board wired anyway for a company whose own website refused", lambda: pb.act_board({
+                        "id": "zb-linkcheck", "url": "https://zb-other.com/jobs", "force": True, "by": "owner"}))):
+                before = on_disk()
+                r, exc = _cfr_raised(call)
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or "mismatch" in r or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "own address is held" not in (r.get("error") or "") or on_disk() != before or asked:
+                    errors += fail(f"{what}: {r}; asked {asked} - refused before anything is asked, says why, "
+                                   f"and writes nothing")
+                asked.clear()
+            r = _admin.act_capture({"company_id": "zb-rippling", "by": "owner",
+                                    "page_url": "https://www.linkedin.com/company/zb-rippling/jobs/",
+                                    "jobs": [dict(job, url="https://www.linkedin.com/jobs/view/2")]})
+            if r.get("error") or r.get("added") != 1:
+                errors += fail(f"a capture from a clean page for a company held only by its board's platform "
+                               f"(Rippling) was refused: {r}")
+            r, exc = _cfr_raised(lambda: pb.act_board({"id": "zb-rippling", "url": "https://boards.greenhouse.io/zbrippling",
+                                                       "by": "owner"}))
+            rec = next((x for x in _admin.read_companies() if x["id"] == "zb-rippling"), {})
+            if exc is not None or (r or {}).get("outcome") != "wired" or rec.get("ats", {}).get("type") != "greenhouse":
+                errors += fail(f"Add board could not move a company on Rippling onto a clean board: {r or exc!r}")
+    finally:
+        (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
+         _admin.outward_url, pb.held_back) = keep
+    # 4. THE JOBS BOX, DRAWN BY admin.html's pbJobs UNDER NODE
+    if not shutil.which("node"):
+        note("node is not installed: the page belt's jobs box was not drawn by admin.html's own script")
+        return errors
+    src = (ROOT / "admin.html").read_text()
+    el_line = re.search(r"^const el = \(t, cls, txt\) => \{.*?\};$", src, re.M | re.S)
+    i = src.find("function pbJobs(r) {")
+    k = src.find("\n}\n", i) if i >= 0 else -1
+    if not el_line or k < 0:
+        return errors + fail("admin.html no longer defines el or pbJobs as this check reads them")
+    js = r"""
+const mk = tag => ({tagName: String(tag).toUpperCase(), className: '', children: [], style: {}, dataset: {},
+  attrs: {}, _t: '', parent: null,
+  appendChild(c) { this.children.push(c); c.parent = this; return c; },
+  append(...cs) { cs.forEach(c => this.appendChild(typeof c === 'string' ? document.createTextNode(c) : c)); },
+  setAttribute(k, v) { this.attrs[k] = String(v); },
+  get textContent() { return this._t + this.children.map(c => c.textContent).join(''); },
+  set textContent(v) { this._t = String(v); this.children = []; }});
+const document = {createElement: mk, createTextNode: s => ({nodeType: 3, textContent: String(s), children: []})};
+const walk = (n, f) => f(n).concat(...(n.children || []).map(c => walk(c, f)));
+const pbDo = async () => ({}), pbWireAnyway = () => {}, pbExplain = () => mk('div');
+""" + el_line.group(0) + "\n" + src[i:k + 3] + "\nconst IN = " + json.dumps(
+        [{"id": cid, "jobs": jobs.get(cid) or {}}
+         for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse", "zb-clean")]) + r""";
+console.log(JSON.stringify(IN.map(x => { const n = pbJobs({jobs: x.jobs, company: {id: x.id, name: x.id}});
+  return {id: x.id, links: walk(n, m => m.tagName === 'A' ? [String(m.href)] : []),
+          buttons: walk(n, m => m.tagName === 'BUTTON' ? [m.textContent] : []), text: n.textContent}; })));
+"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return errors + fail(f"admin.html's pbJobs did not run under node: {r.stderr.strip()[-400:]}")
+    drawn = {d["id"]: d for d in json.loads(r.stdout.strip().splitlines()[-1])}
+    scrub_buttons = {"Move to the top of Scrub", "Submit to workflow", "Sent to the Scrub tab"}
+    for cid in ("zb-linkcheck", "zb-rippling"):
+        d = drawn[cid]
+        if d["links"] or set(d["buttons"]) & scrub_buttons or "not linked" not in d["text"] \
+                or "on the Scrub tab," in d["text"]:
+            errors += fail(f"pbJobs drew {cid}, which the desk holds, with links {d['links']} and buttons "
+                           f"{d['buttons']}: no link, no Scrub button, and a line saying it is not linked")
+    if "zb-linkcheck.com/careers" not in drawn["zb-linkcheck"]["text"]:
+        errors += fail("pbJobs does not show a held company's careers page as text")
+    d = drawn["zb-greenhouse"]
+    if d["links"] != ["https://job-boards.greenhouse.io/zbgreenhouse"] or set(d["buttons"]) & scrub_buttons \
+            or "not sent to the Scrub tab" not in d["text"]:
+        errors += fail(f"pbJobs drew a company held by its own website as links {d['links']}, buttons "
+                       f"{d['buttons']}: its clean board linked, no Scrub button, and why")
+    d = drawn["zb-clean"]
+    if d["links"] != ["https://zb-clean.com/careers"] or "Move to the top of Scrub" not in d["buttons"] \
+            or "on the Scrub tab," not in d["text"]:
+        errors += fail(f"pbJobs drew a clean careers page as links {d['links']}, buttons {d['buttons']}")
+    return errors
+
+
 def check_records_that_will_not_read_hold_the_desk() -> int:
     """RECORDS THAT WILL NOT READ HOLD THE DESK, AND ANSWER NO 500 (2026-12-26,
     "comply with cloudflare"). Off GitHub ats.refused_host raises
@@ -27292,13 +27677,16 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
     board found, the extension's worklists and the Scrub tab offer no row
     with an address, and the Scrub tab's `held` line says the record would
     not read; act_capture, Add board (wired anyway too), Check a website,
-    Check a board, a submission's inspection, an identity ruling's read and
-    the Ask box's probe each say DESK_UNREAD and write nothing; the board
-    probe after a website is saved is skipped, the website kept; accepting
-    a found board is held (desk_refusal of its block). Through the real
-    handler on loopback no route answers 500, and an action the crawler's
-    gate stops after desk_refusal (the POST net) answers 400 with refused:
-    true and says nothing was written. FAILS if any of these raises, answers
+    Check a board, a submission's inspection, an identity ruling's read,
+    the Ask box's probe, a task note (a "nothing here" too) and Submit to
+    workflow (act_scrub) each say DESK_UNREAD and write nothing, and
+    apply_task_notes applies no note (2026-12-26); the board probe after a
+    website is saved is skipped, the website kept; accepting a found board
+    is held (desk_refusal of its block). Through the real handler on
+    loopback no route answers 500, and an action the crawler's gate stops
+    after desk_refusal (the POST net) answers 400 with refused: true and
+    says nothing MORE was sent and nothing was written (a request made
+    before it may have gone out). FAILS if any of these raises, answers
     500, writes, offers a row it could not check, or sends anything,
     robots.txt included."""
     import http.server
@@ -27307,6 +27695,7 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
     import add_company
     import verify_boards
     import admin as _admin
+    import apply_task_notes as atn
     import page_belt as pb
     errors = 0
     today = dt.date.today().isoformat()
@@ -27399,7 +27788,13 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                             {"url": f"https://zr-sub.{_CFR}"})),
                         ("an identity ruling's read", lambda: _admin.act_identity_ruling(
                             {"id": "zr-clean", "verdict": "same", "by": "owner"})),
-                        ("the Ask box's probe", lambda: _admin._ask_probe(f"https://{clean}/careers"))):
+                        ("the Ask box's probe", lambda: _admin._ask_probe(f"https://{clean}/careers")),
+                        ("a task note", lambda: _admin.act_task_note({
+                            "kind": "founded", "company_id": "zr-clean", "value": "2014",
+                            "page_url": f"https://{clean}/about"})),
+                        ("a 'nothing here' task note", lambda: _admin.act_task_note({
+                            "kind": "nothing", "company_id": "zr-sent", "page_url": f"https://{sent}/careers"})),
+                        ("Submit to workflow", lambda: pb.act_scrub({"id": "zr-clean", "by": "owner"}))):
                     r = quiet(what, call)
                     if _admin.DESK_UNREAD not in (r.get("error") or "") or "mismatch" in r:
                         errors += fail(f"{what}: {r} - it says {_admin.DESK_UNREAD!r}, and offers nothing "
@@ -27407,6 +27802,12 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                 if on_disk() != before:
                     errors += fail(f"a refused desk action wrote "
                                    f"{sorted(k for k in set(on_disk()) | set(before) if on_disk().get(k) != before.get(k))}")
+                got = quiet("apply_task_notes", lambda: atn.apply_one(
+                    {"kind": "nothing", "company_id": "zr-clean", "saw": f"https://{clean}/careers",
+                     "at": f"{today}T09:00:00-05:00"}, dict(companies[0])))
+                if not isinstance(got, tuple) or got[0] is not False or _admin.DESK_UNREAD not in str(got[1]):
+                    errors += fail(f"apply_task_notes applied a note it could not check ({got}): it is left "
+                                   f"pending, and says {_admin.DESK_UNREAD!r}")
                 held = quiet("accepting a found board",
                              lambda: _admin.desk_refusal("zr-clean", block={"type": "greenhouse", "ref": "zrclean"}))
                 if not str(held or "").startswith(_admin.DESK_UNREAD_WHY):
@@ -27452,6 +27853,9 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                                               "jobs": [dict(job)], "by": "owner"}, 400),
                             ("/api/page-board", {"id": "zr-clean", "url": "https://boards.greenhouse.io/zrc",
                                                  "by": "owner"}, 400),
+                            ("/api/task-note", {"kind": "founded", "company_id": "zr-clean", "value": "2014",
+                                                "page_url": f"https://{clean}/about"}, 400),
+                            ("/api/page-scrub", {"id": "zr-clean", "by": "owner"}, 400),
                             ("/api/verify-website", {"id": "zr-clean", "url": f"https://{clean}"}, 400)):
                         code, r = ask(path, body)
                         if code != want or (want == 400 and not r.get("refused")):
@@ -27466,8 +27870,11 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                                                         or (r.get("counts") or {}).get("boards")):
                             errors += fail(f"the badges count rows that could not be checked: {r.get('counts')}")
                         elif path == "/api/verify-website" and ("nothing was written" not in (r.get("error") or "")
-                                                                or _admin.DESK_UNREAD not in (r.get("error") or "")):
-                            errors += fail(f"the POST net's answer does not say why it stopped or that nothing was "
+                                                                or _admin.DESK_UNREAD not in (r.get("error") or "")
+                                                                or "Nothing more was sent" not in (r.get("error") or "")
+                                                                or "Nothing was sent" in (r.get("error") or "")):
+                            errors += fail(f"the POST net's answer does not say why it stopped, that nothing more "
+                                           f"was sent (a request before it may have been) and that nothing was "
                                            f"written: {r}")
                     if on_disk() != before:
                         errors += fail("a request through the handler wrote while the records would not read")
@@ -52657,7 +53064,14 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
       - an answer that never finishes raises AtsError saying the seconds, its reason first and its
         address last, after exactly the chunk that passed the limit (never read in part, never a zero);
       - a slow answer that does finish inside the limit is read (the limit is not a hair trigger);
+      - an answer whose first bytes were looked at for a challenge before its reader had it
+        (ats._answer_refuses, the look every sender gives its answer, 2026-12-26) is held to the
+        same one clock, the look inside it: the seventh receive counted from the look's first read
+        is the first past 60 seconds, and it ends the read (ats._answer_began) - never a look's
+        60 seconds and then the reader's own 60;
       - the shipped limit is 60 seconds (a cost rule, raised only with its docs and this pin).
+    FAILS if a dripping answer is read, or stopped without the clock's words, or after any other
+    receive than the first past the limit, the look's included.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import ats
@@ -52719,6 +53133,54 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
             if not ok:
                 errors += fail(f"{what}: a slow answer that finished in 50 seconds was not read whole "
                                f"(the limit is not a hair trigger): {exc or got!r}")
+        # THE LOOK AT ITS FIRST BYTES IS INSIDE THE CLOCK (2026-12-26, "comply with cloudflare"):
+        # a real urllib3 stream under a requests answer, whose body never ends - 5 bytes a
+        # receive, each 10 seconds of this check's clock after the last - looked at as every
+        # sender's answer is (ats._answer_refuses -> _peeked) before the reader reads it
+        import io
+        import requests
+        import urllib3
+        from requests.structures import CaseInsensitiveDict
+
+        class DripFile(io.BytesIO):
+            """A body that never ends: 5 bytes a receive, each 10 seconds after the last."""
+            receives, shut = 0, False
+
+            def read1(self, n=-1):
+                clock["t"] += 10.0
+                DripFile.receives += 1
+                return b" " * 5
+
+            def read(self, n=-1):
+                return self.read1(n)
+
+            def close(self):
+                DripFile.shut = True
+                super().close()
+
+        def looked(url):
+            heads = {"content-type": "application/json"}
+            resp = requests.Response()
+            resp.raw = urllib3.response.HTTPResponse(body=DripFile(), headers=heads, status=200,
+                                                     preload_content=False, decode_content=False)
+            resp.status_code, resp.url, resp.encoding = 200, url, "utf-8"
+            resp.headers = CaseInsensitiveDict(heads)
+            ats._answer_refuses(url, resp, read=False)      # (the look _one, _ph_send and the rest give it)
+            return resp
+        for what, call in helpers:
+            clock["t"], DripFile.receives, DripFile.shut = 1000.0, 0, False
+            ats.follow = lambda url, one, **kw: looked(url)
+            try:
+                got, exc = call(), None
+            except ats.AtsError as e:
+                got, exc = None, e
+            if exc is None or f"no whole answer in {ats.ANSWER_SECONDS} seconds" not in str(exc) \
+                    or DripFile.receives != 7 or not DripFile.shut:
+                errors += fail(f"{what}: an answer dripping 5 bytes every 10 seconds, its first bytes looked at "
+                               f"for a challenge first, was read, or stopped without the clock saying so, after "
+                               f"{DripFile.receives} receive(s) (the seventh is the first past 60 seconds counted "
+                               f"from the look's first read: the look is inside the one clock, never a second "
+                               f"before it): {exc or got!r}")
     finally:
         ats.follow, ats.time = held
     return errors
@@ -94911,19 +95373,26 @@ def check_task_notes_land_honestly() -> int:
              card as "where they post".
     nothing  set a note nothing read; the worklist re-offered the company.
     And the endpoint accepted 2027-2099, which the founded action refuses.
+    (Every note names the page it was taken on, as the endpoint has required
+    since 2026-12-26, and is asked of a record that holds no refusal: a note
+    from a refused site is check_a_note_from_a_refused_site_is_neither_taken_nor_applied's.)
     """
     import admin as _admin
     import apply_task_notes as atn
     errors = 0
 
+    class _NoRefusal:                                   # (an admin._DeskRefusals that holds none)
+        def why(self, *a, **kw):
+            return ""
+    clear, saw = _NoRefusal(), "https://acme.test/careers"
     c = {"id": "acme", "name": "Acme", "ats": {"type": "greenhouse", "ref": "acme"},
          "year_founded": None}
-    ok, _ = atn.apply_one({"kind": "founded", "value": "1999"}, c)
+    ok, _ = atn.apply_one({"kind": "founded", "value": "1999", "saw": saw}, c, clear)
     if not ok or c["year_founded"] != 1999 or isinstance(c["year_founded"], str):
         print(f"  FAIL: a founded note landed as {c['year_founded']!r}; the map "
               f"holds years as integers")
         errors += 1
-    ok, _ = atn.apply_one({"kind": "founded", "value": "2099"}, c)
+    ok, _ = atn.apply_one({"kind": "founded", "value": "2099", "saw": saw}, c, clear)
     if ok:
         print("  FAIL: a founding year in the future was applied")
         errors += 1
@@ -94941,33 +95410,33 @@ def check_task_notes_land_honestly() -> int:
         atn.add_company.find_ats = lambda url, paths=None: (
             None, None, ["no careers page or ATS marker found"])
         c2 = {"id": "b", "name": "B", "ats": {"type": "unknown", "ref": None}}
-        ok, why = atn.apply_one({"kind": "board", "value": "https://b.test/careers"}, c2)
+        ok, why = atn.apply_one({"kind": "board", "value": "https://b.test/careers", "saw": saw}, c2, clear)
         if ok or (c2["ats"] or {}).get("type") == "html":
             print("  FAIL: an address find_ats could not read was filed as an "
                   "html board - the public card would link a page nobody read")
             errors += 1
         atn.add_company.find_ats = lambda url, paths=None: (
             {"type": "html", "ref": url}, url, [])
-        ok, why = atn.apply_one({"kind": "board", "value": "https://acme.test/careers"}, c)
+        ok, why = atn.apply_one({"kind": "board", "value": "https://acme.test/careers", "saw": saw}, c, clear)
         if ok or c["ats"]["type"] != "greenhouse":
             print("  FAIL: a page scan replaced a structured greenhouse board")
             errors += 1
     finally:
         atn.add_company.find_ats = keep
 
-    ok, why = atn.apply_one({"kind": "posts-at",
-                             "value": "https://www.linkedin.com/company/acme"}, c)
+    ok, why = atn.apply_one({"kind": "posts-at", "saw": saw,
+                             "value": "https://www.linkedin.com/company/acme"}, c, clear)
     if ok:
         print("  FAIL: a LinkedIn brochure page was recorded as where they post")
         errors += 1
-    ok, why = atn.apply_one({"kind": "posts-at",
-                             "value": "https://www.linkedin.com/company/acme/jobs"}, c)
+    ok, why = atn.apply_one({"kind": "posts-at", "saw": saw,
+                             "value": "https://www.linkedin.com/company/acme/jobs"}, c, clear)
     if not ok or (c.get("posts_at") or {}).get("where") != "linkedin":
         print(f"  FAIL: a LinkedIn jobs page did not land as posts_at/linkedin ({why})")
         errors += 1
 
     n = {"kind": "nothing", "at": "2026-09-02T10:00:00-04:00", "saw": "https://x"}
-    ok, _ = atn.apply_one(n, c)
+    ok, _ = atn.apply_one(n, c, clear)
     chk = n.get("_check") or {}
     if not ok or chk.get("found") is not False or chk.get("checked_on") != "2026-09-02":
         print("  FAIL: a 'nothing here' note does not become a manual check, so "
@@ -94975,12 +95444,12 @@ def check_task_notes_land_honestly() -> int:
         errors += 1
 
     with _sandbox_admin({"companies.json": [_ACME], "task_notes.json": []}):
-        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "2099"})
+        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "2099", "page_url": saw})
         if "error" not in r:
             print("  FAIL: the task-note endpoint accepts 2099 as a founding year, "
                   "which validate() and the founded action both refuse")
             errors += 1
-        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "1999"})
+        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "1999", "page_url": saw})
         if "error" in r:
             print(f"  FAIL: the task-note endpoint refused 1999: {r['error']}")
             errors += 1
@@ -142373,10 +142842,17 @@ class _CfrNet:
     robots.py's real reading (its _ask, its redirects, its challenge rule),
     the run's refusals noted as the nightly notes them, into `path`. Put back,
     the memory emptied and the fixtures' gates and robots answers dropped, on
-    the way out."""
+    the way out.
 
-    def __init__(self, path, routes=None):
+    `streamed` (2026-12-26): every answer handed back as requests' own
+    adapter hands one back - its body still on a stream (urllib3's, over the
+    bytes), read by requests itself where the request was not streamed - so
+    a streamed reader reads it as it reads one off the network. Without it a
+    body is already in memory, as it was."""
+
+    def __init__(self, path, routes=None, *, streamed=False):
         self.path, self.routes, self.sent = str(path), dict(routes or {}), []
+        self.streamed = streamed
 
     def __enter__(self):
         import requests
@@ -142392,8 +142868,16 @@ class _CfrNet:
             r = requests.Response()
             r.request, r.url, r.status_code = request, request.url, status
             r.headers.update(headers or {})
-            r._content = body.encode() if isinstance(body, str) else bytes(body or b"")
-            r._content_consumed = True
+            data = body.encode() if isinstance(body, str) else bytes(body or b"")
+            if net.streamed:
+                import io
+                import urllib3
+                r.raw = urllib3.response.HTTPResponse(
+                    body=io.BytesIO(data), headers=dict(headers or {}), status=status,
+                    preload_content=False, decode_content=False, request_url=request.url)
+            else:
+                r._content = data
+                r._content_consumed = True
             r.encoding = "utf-8"
             return r
         requests.adapters.HTTPAdapter.send = send
@@ -142698,6 +143182,298 @@ def check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host() ->
     return errors
 
 
+# SIX VENDORS' CHALLENGE PAGES, EACH AS ITS VENDOR SERVES IT IN PLACE OF THE
+# SITE (2026-12-26, "comply with cloudflare"), for the checks below: served as
+# a 200 with no vendor header, each is known by its own marker alone
+# (robots.challenge, a known challenge page) - Sucuri's cloudproxy script,
+# Imperva's challenge frame, PerimeterX's captcha block, DataDome's captcha
+# frame, DDoS-Guard's title and Imperva's "Pardon Our Interruption" - and
+# Sucuri's once more with its marker past the first 4 KB (the part of a page
+# find_site_boards.land reads before a browser is sent, PEEK) and past
+# discover_ats.BLOCK_PAT's 2 KB size gate.
+_VENDOR_CHALLENGES = {
+    "Sucuri's": "<html><head><title>You are being redirected...</title></head><body><script>"
+                "var s={},u,c,U,r,i,l=0,a,e=eval,w=String.fromCharCode,sucuri_cloudproxy_js='',"
+                "S='cz0iNCIgKyAi';document.cookie='sucuri_cloudproxy_uuid_0=1;path=/';location.reload();"
+                "</script></body></html>",
+    "Imperva's": '<html><head><meta name="robots" content="noindex,nofollow"></head><body>'
+                 '<iframe id="main-iframe" src="/_Incapsula_Resource?CWUDNSAI=24&xinfo=8-1-0" frameborder=0 '
+                 'width="100%" height="100%">Request unsuccessful. Incapsula incident ID: 8-1</iframe>'
+                 '</body></html>',
+    "PerimeterX's": '<html><head><title>Access to this page has been denied</title></head><body>'
+                    '<div id="px-captcha"></div><script>window._pxAppId="PXa1b2c3";</script></body></html>',
+    "DataDome's": "<html><head><title>acme.example</title></head><body><script>var dd={'rt':'c','cid':'x'}"
+                  "</script><iframe src=\"https://geo.captcha-delivery.com/captcha/?initialCid=x\" "
+                  "width=\"100%\" height=\"100%\"></iframe></body></html>",
+    "DDoS-Guard's": "<html><head><title>DDoS-Guard</title></head><body><p>One moment.</p></body></html>",
+    "Imperva's bot page": "<html><head><title>Pardon Our Interruption</title></head><body><p>As you were "
+                          "browsing, something about your browser made us think you were a bot.</p>"
+                          "</body></html>",
+    "Sucuri's, its marker past 4 KB": "<html><head><title>You are being redirected...</title>"
+                                      + "<!-- " + "padding " * 750 + "-->"
+                                      + "<script>var sucuri_cloudproxy_js='';location.reload();</script>"
+                                      "</head><body></body></html>",
+}
+# An ordinary careers page that loads DataDome's and PerimeterX's own client
+# scripts, as protected sites' ordinary pages do - longer than CHALLENGE_SNIFF,
+# so the first bytes looked at must be handed on for it to arrive whole.
+_ORDINARY_PROTECTED_PAGE = ("<html><head><title>Careers at Acme</title><script src=\"https://js.datadome.co/"
+                            "tags.js\" async></script><script>window._pxAppId='PXa1b2c3';</script><script src="
+                            "\"/a1b2c3/init.js\"></script></head><body><h1>Open roles</h1>"
+                            + "".join(f"<p>Role {i}: Account Executive, State and Local</p>" for i in range(2500))
+                            + "</body></html>")
+
+
+def check_a_vendor_challenge_page_refuses_the_host_at_every_plain_door() -> int:
+    """A CHALLENGE PAGE SERVED AS A 200 IS A REFUSAL AT EVERY PLAIN DOOR,
+    STREAMED OR NOT (2026-12-26, "comply with cloudflare"). Each of
+    _VENDOR_CHALLENGES, served as a 200 with no vendor header - its body on a
+    stream as requests' own adapter hands one over (_CfrNet streamed), and
+    already in memory - is refused by one streamed request (ats._one), by the
+    walk before a browser (ats.resolve), by two feed readers (Workday's
+    _wd_take, read by iter_content; Oracle's _ora_take, by _answer_chunks), by
+    the discovery probe's request (discover_ats.get: "blocked") and the probe
+    itself (discover_ats.probe: "blocked at the door"), and by the board
+    finder's walk (find_site_boards.land, with its body and before a browser:
+    "blocked"): each raises ats.Challenged or files the page blocked, the
+    host is refused for the run, the page was asked once, and nothing more
+    is sent to the host - not another page, not the finder's next walk, not
+    the probe's next request. Where the first bytes arrive slower than the
+    answer clock lets them be looked at (ats.ANSWER_SECONDS 0), the doors
+    that read the page themselves - discover_ats.get, the probe, land -
+    refuse it off what they read (robots.challenge beside BLOCK_PAT). And
+    _ORDINARY_PROTECTED_PAGE, which loads DataDome's and PerimeterX's own
+    client scripts and runs past CHALLENGE_SNIFF, is read whole at every
+    door, byte for byte, its host never refused. FAILS if any door reads a
+    vendor's challenge page as the site's, leaves its host unrefused or asks
+    it again, or cuts, refuses or misreads the ordinary page."""
+    import ats
+    import discover_ats
+    import find_site_boards as fsb
+    errors = 0
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    html = {"Content-Type": "text/html; charset=utf-8"}
+
+    def raised(call):
+        def door(u):
+            got, exc = _cfr_raised(lambda: call(u))
+            if got is not None:
+                return f"read it as content: {str(got)[:60]!r}"
+            if not (isinstance(exc, ats.Challenged) and exc.refusal):
+                return f"raised {str(exc)[:120]!r} ({type(exc).__name__}), not a challenge"
+            return ""
+        return door
+
+    def filed(call, key, want):
+        def door(u):
+            got, exc = _cfr_raised(lambda: call(u))
+            said = got.get(key) if isinstance(got, dict) else getattr(got, key, None)
+            if exc is not None or not str(said or "").startswith(want):
+                return f"filed it {said!r} ({exc!r:.80})"
+            return ""
+        return door
+
+    doors = (
+        ("one streamed request (ats._one)", "/careers", raised(lambda u: ats._one(u, stream=True))),
+        ("the walk before a browser (ats.resolve)", "/careers", raised(ats.resolve)),
+        ("Workday's feed reader (_wd_take, iter_content)", "/wday/cxs/acme/ext/jobs",
+         raised(lambda u: ats._wd_take(u, lambda h: ats._one(h, stream=True)))),
+        ("Oracle's feed reader (_ora_take, _answer_chunks)", "/hcmRestApi/resources/latest/x",
+         raised(lambda u: ats._ora_take(u, 3_000_000))),
+        ("the discovery probe's request (discover_ats.get)", "/careers",
+         filed(discover_ats.get, "outcome", "blocked")),
+        ("the discovery probe (discover_ats.probe)", "/",
+         filed(lambda u: discover_ats.probe({"id": "acme-co", "website": u}), "note", "blocked at the door")),
+        ("the board finder's walk before a browser (land, body=False)", "/careers",
+         filed(lambda u: fsb.land(u, u, body=False), "status", "blocked")),
+        ("the board finder's walk (land)", "/careers", filed(lambda u: fsb.land(u, u, body=True), "status",
+                                                             "blocked")))
+    keep_clock = ats.ANSWER_SECONDS
+    try:
+        # (the third way: the first bytes arrive slower than the answer clock lets the look wait, so
+        # nothing of them is looked at before they are handed on - the doors that read a page
+        # themselves look at what they read: discover_ats.get, land; land before a browser reads
+        # PEEK bytes, so a marker past them is the look's to see, and the browser's after it)
+        for m, (how, streamed, clock) in enumerate((("on a stream", True, None), ("in memory", False, None),
+                                                    ("its first bytes slower than the look", True, 0))):
+            for v, (vendor, page) in enumerate(_VENDOR_CHALLENGES.items()):
+                for d, (where, path, door) in enumerate(doors):
+                    if clock is not None and (d < 4 or (d == 6 and "past 4 KB" in vendor)):
+                        continue
+                    host = f"v{v}d{d}m{m}.{_CFR}"
+                    url = f"https://{host}{path}"
+                    with _CfrNet(tmp / f"{host}.json", {url: (200, page, html)}, streamed=streamed) as net:
+                        try:
+                            if clock is not None:
+                                ats.ANSWER_SECONDS = clock
+                            bad = door(url)
+                        finally:
+                            ats.ANSWER_SECONDS = keep_clock
+                        if bad:
+                            errors += fail(f"{where}, {how}, met {vendor} challenge page at 200 and {bad}")
+                        if not ats.refused_host(url):
+                            errors += fail(f"{where}, {how}: {vendor} challenge page did not refuse {host} "
+                                           f"for the run")
+                        asked = [s for s in net.to(host) if not s.endswith("/robots.txt")]
+                        if asked != [f"GET {url}"]:
+                            errors += fail(f"{where}, {how}: {vendor} challenge page was asked {asked}, not "
+                                           f"once")
+                        n_sent = len(net.to(host))
+                        _cfr_raised(lambda: ats._get(f"https://{host}/next"))
+                        _cfr_raised(lambda: fsb.land(f"https://{host}/next", f"https://{host}/", body=False))
+                        _cfr_raised(lambda: discover_ats.get(f"https://{host}/jobs"))
+                        if len(net.to(host)) != n_sent:
+                            errors += fail(f"{where}, {how}: {host} was asked again after {vendor} challenge "
+                                           f"page: {net.to(host)[n_sent:]}")
+        # AN ORDINARY PAGE IS READ, WHOLE: the first bytes looked at are handed on, never cut
+        whole = _ORDINARY_PROTECTED_PAGE.encode()
+        if len(whole) <= ats.CHALLENGE_SNIFF:
+            errors += fail(f"the ordinary page is {len(whole)} bytes, not past CHALLENGE_SNIFF: it shows nothing")
+
+        def drained(resp, read):
+            try:
+                return read(resp)
+            finally:
+                resp.close()
+        for streamed in (True, False):
+            how = "on a stream" if streamed else "in memory"
+            host = f"plain{'s' if streamed else 'm'}.{_CFR}"
+            url = f"https://{host}/careers"
+            with _CfrNet(tmp / f"{host}.json", {url: (200, _ORDINARY_PROTECTED_PAGE, html)},
+                         streamed=streamed):
+                for where, call, right in (
+                        ("one streamed request, read by iter_content",
+                         lambda: drained(ats._one(url, stream=True), lambda r: b"".join(r.iter_content(65536))),
+                         lambda got: got == whole),
+                        ("one streamed request, read by _answer_chunks",
+                         lambda: drained(ats._one(url, stream=True), lambda r: b"".join(ats._answer_chunks(r))),
+                         lambda got: got == whole),
+                        ("one streamed request, read as .content",
+                         lambda: drained(ats._one(url, stream=True), lambda r: r.content),
+                         lambda got: got == whole),
+                        ("Oracle's feed reader", lambda: ats._ora_take(url, 3_000_000)[0],
+                         lambda got: got == whole),
+                        ("the walk before a browser", lambda: ats.resolve(url), lambda got: got == url),
+                        ("the discovery probe's request", lambda: discover_ats.get(url),
+                         lambda got: got.outcome == "ok" and got.text == _ORDINARY_PROTECTED_PAGE),
+                        ("the board finder's walk", lambda: fsb.land(url, url, body=True),
+                         lambda got: got["status"] == "ok" and got["html"] == _ORDINARY_PROTECTED_PAGE)):
+                    got, exc = _cfr_raised(call)
+                    if exc is not None or not right(got):
+                        errors += fail(f"{where}, {how}: an ordinary page that loads DataDome's and PerimeterX's "
+                                       f"scripts was not read whole: {str(got)[:80]!r} {exc!r:.120}")
+                if ats.refused_host(url):
+                    errors += fail(f"an ordinary page, {how}, refused its host: {ats.refused_host(url)!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_streamed_answer_is_looked_at_and_handed_on_whole() -> int:
+    """THE FIRST BYTES OF A STREAMED ANSWER ARE LOOKED AT, THEN HANDED ON
+    (2026-12-26, "comply with cloudflare"). Over a REAL stream - a socket
+    pair, http.client and urllib3 as requests reads an answer, nothing that
+    can reach a host - ats._answer_refuses reads the first CHALLENGE_SNIFF
+    bytes of an answer for a challenge and hands them on: a 300 KB page sent
+    chunked, and sent gzip-encoded and chunked (urllib3 reads a chunked body
+    two ways, and one read partly each way is torn), reaches requests'
+    iter_content, ats._answer_chunks and .content byte for byte, decoded, as
+    it would have arrived unlooked-at; and a chunked gzip page whose
+    challenge marker (Sucuri's) lies 44 KB in, chunks past the first, raises
+    ats.Challenged and refuses the host for the run. FAILS if a handed-on
+    body differs from what was sent by a byte, or the challenge is read as
+    content."""
+    import ats
+    import gzip as gz
+    import hashlib
+    import http.client
+    import socket
+    import requests
+    import urllib3
+    from requests.structures import CaseInsensitiveDict
+    errors = 0
+    ends: list = []
+
+    def answer(body: bytes, gzipped: bool):
+        a, b = socket.socketpair()
+        ends.extend((a, b))
+        data = gz.compress(body) if gzipped else body
+
+        def serve():
+            try:
+                b.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nTransfer-Encoding: chunked\r\n"
+                          + (b"Content-Encoding: gzip\r\n" if gzipped else b"") + b"\r\n")
+                for i in range(0, len(data), 7000):
+                    part = data[i:i + 7000]
+                    b.sendall(b"%x\r\n" % len(part) + part + b"\r\n")
+                b.sendall(b"0\r\n\r\n")
+            except OSError:
+                pass
+        threading.Thread(target=serve, daemon=True).start()
+        hr = http.client.HTTPResponse(a, method="GET")
+        hr.begin()
+        heads = dict(hr.getheaders())
+        raw = urllib3.response.HTTPResponse(body=hr, headers=heads, status=hr.status, preload_content=False,
+                                            decode_content=False, original_response=hr)
+        resp = requests.Response()
+        resp.raw, resp.status_code, resp.headers = raw, hr.status, CaseInsensitiveDict(heads)
+        resp.encoding, resp.url = "utf-8", ""
+        return resp
+
+    page = "".join(f"<p>Role {i}: Account Executive, State and Local Government</p>\n"
+                   for i in range(5000)).encode()
+    pad = "".join(hashlib.sha256(str(i).encode()).hexdigest() for i in range(700))
+    wall = ("<html><head><title>You are being redirected...</title><!-- " + pad + " --></head><body><script>"
+            "var sucuri_cloudproxy_js='';location.reload();</script></body></html>").encode()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    try:
+        with _CfrNet(tmp / "stream.json") as net:
+            for gzipped in (False, True):
+                how = "gzip-encoded and chunked" if gzipped else "chunked"
+                for what, read in (("iter_content", lambda r: b"".join(r.iter_content(chunk_size=65536))),
+                                   ("ats._answer_chunks", lambda r: b"".join(ats._answer_chunks(r))),
+                                   (".content", lambda r: r.content)):
+                    url = f"https://whole.{_CFR}/careers"
+                    resp = answer(page, gzipped)
+                    try:
+                        ats._answer_refuses(url, resp, read=False)
+                        got = read(resp)
+                    except Exception as exc:          # noqa: BLE001
+                        got = exc
+                    finally:
+                        resp.close()
+                    if got != page:
+                        errors += fail(f"a {len(page):,}-byte page sent {how}, looked at for a challenge, reached "
+                                       f"{what} as {len(got) if isinstance(got, bytes) else got!r} - not the page "
+                                       f"byte for byte")
+                if ats.refused_host(f"whole.{_CFR}"):
+                    errors += fail(f"an ordinary page sent {how} refused its host")
+            url = f"https://wall.{_CFR}/careers"
+            resp = answer(wall, True)
+            try:
+                ats._answer_refuses(url, resp, read=False)
+                got, exc = resp.content, None
+            except Exception as e:                    # noqa: BLE001 - the refusal is the point
+                got, exc = None, e
+            finally:
+                resp.close()
+            if got is not None or not isinstance(exc, ats.Challenged):
+                errors += fail(f"a challenge page sent gzip-encoded and chunked, its marker 44 KB in, was not "
+                               f"refused: {exc!r}")
+            if not ats.refused_host(url):
+                errors += fail("a streamed challenge page did not refuse its host for the run")
+            if net.sent:
+                errors += fail(f"the streamed answers' check sent a request: {net.sent}")
+    finally:
+        for s in ends:
+            try:
+                s.close()
+            except OSError:
+                pass
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def check_a_long_retry_after_is_never_asked_early() -> int:
     """A 429 whose Retry-After (3600 s) is longer than the gate holds a host
     (ats.HOLD_MAX, 300 s) is RateLimited with too_long and .refusal, and the
@@ -142869,20 +143645,31 @@ def check_a_robots_txt_that_refuses_lets_nothing_out() -> int:
 
 def check_resolve_never_hands_a_refusal_on_as_an_address() -> int:
     """ats.resolve says where a walk lands for a browser about to open it. A
-    walk ending in a 401, a 403, a 429 or a challenge raises a refusal
-    (.refusal) and refuses the host for the run, so no browser opens it; a 200
-    (and a 404) is still the address. FAILS if resolve's 403 reaches a caller
-    as a URL."""
+    walk ending in a 401, a 403 or a challenge - a cf-mitigated header, or a
+    known challenge page served as a 200, read off the answer's first bytes
+    (2026-12-26) - raises a refusal (.refusal) and refuses the host for the
+    run, so no browser opens it, and nothing more is sent there. A FIRST 429
+    IS A HOLD, NOT A REFUSAL (2026-12-26, "comply with cloudflare"; R2: a 429
+    again after its wait): it raises RateLimited, not a refusal, so no
+    browser opens it now; the host's gate is held for its Retry-After and
+    the host is not refused. A 429 again once that hold has passed, or one
+    asking longer than ats.HOLD_MAX, raises a refusal and refuses the host,
+    and nothing more is sent. A 200 (and a 404) is still the address. FAILS
+    if resolve's 403 or challenge reaches a caller as a URL, a first 429
+    refuses the host, is handed on as an address or holds nothing, or a 429
+    again after its hold does not refuse."""
     import ats
     errors = 0
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
     try:
-        for n, (status, headers) in enumerate(((403, {}), (401, {}), (429, {"Retry-After": "2"}),
-                                               (200, {"cf-mitigated": "challenge"}))):
+        for n, (status, headers, body) in enumerate((
+                (403, {}, "no"), (401, {}, "no"), (200, {"cf-mitigated": "challenge"}, "no"),
+                (200, {"Content-Type": "text/html"}, _VENDOR_CHALLENGES["Sucuri's"]),
+                (429, {"Retry-After": "3600"}, "slow"))):
             host = f"walk{n}.{_CFR}"
             start, end = f"https://start{n}.{_CFR}/careers", f"https://{host}/jobs"
             with _CfrNet(tmp / f"w{n}.json", {start: (302, "", {"Location": end}),
-                                              end: (status, "no", headers)}) as net:
+                                              end: (status, body, headers)}) as net:
                 got, exc = _cfr_raised(lambda: ats.resolve(start))
                 if got is not None:
                     errors += fail(f"resolve handed a {status} {headers} on as the address {got!r}: a browser "
@@ -142895,6 +143682,34 @@ def check_resolve_never_hands_a_refusal_on_as_an_address() -> int:
                 _cfr_raised(lambda: ats.resolve(end))
                 if len(net.sent) != n_sent:
                     errors += fail(f"after resolve's {status}, {host} was asked again: {net.sent[n_sent:]}")
+        # A FIRST 429 IS A HOLD: raised, not a refusal, the gate held, the host not refused; a 429
+        # again once the hold has passed refuses it, and it is asked nothing more
+        host = f"held.{_CFR}"
+        start, end = f"https://starth.{_CFR}/careers", f"https://{host}/jobs"
+        with _CfrNet(tmp / "held.json", {start: (302, "", {"Location": end}),
+                                         end: (429, "slow", {"Retry-After": "1"})}) as net:
+            got, first = _cfr_raised(lambda: ats.resolve(start))
+            if got is not None:
+                errors += fail(f"resolve handed a first 429 on as the address {got!r}: a browser would open "
+                               f"what the site asked us to wait for")
+            elif not isinstance(first, ats.RateLimited) or first.refusal:
+                errors += fail(f"resolve's first 429 is not raised as a hold (RateLimited, not a refusal): "
+                               f"{first!r}")
+            if ats.refused_host(end):
+                errors += fail(f"resolve's first 429 refused {host} for the run: {ats.refused_host(end)!r}")
+            if not ats._HOST_NOT_BEFORE.get(host, 0.0) > time.monotonic():
+                errors += fail(f"resolve's first 429 did not hold {host}'s gate for its Retry-After")
+            time.sleep(1.1)                              # (the hold honoured: the gate's own wait)
+            got, again = _cfr_raised(lambda: ats.resolve(end))
+            if got is not None or not (isinstance(again, ats.RateLimited) and again.refusal) \
+                    or not ats.refused_host(end):
+                errors += fail(f"a 429 again after resolve's hold was honoured did not refuse {host}: "
+                               f"{got!r} {again!r}, refused: {ats.refused_host(end)!r}")
+            n_sent = len(net.sent)
+            _cfr_raised(lambda: ats.resolve(end))
+            if len(net.sent) != n_sent:
+                errors += fail(f"a host that answered resolve 429 twice was asked a third time: "
+                               f"{net.sent[n_sent:]}")
         for status in (200, 404):
             url = f"https://fine{status}.{_CFR}/jobs"
             with _CfrNet(tmp / f"f{status}.json", {url: (status, "page", {})}):
@@ -145102,6 +145917,204 @@ def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
     return errors
 
 
+def check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_runs() -> int:
+    """A REAL BROWSER NEVER RUNS A CHALLENGE PAGE'S SCRIPT (2026-12-26,
+    "comply with cloudflare"). Offline - a listener on this machine answers
+    every request, and Chromium resolves every other name to nothing - a
+    careers page answers our plain request with the site, and the browser
+    (its Chrome user agent) with Sucuri's challenge page at 200, whose script
+    sets a cookie and loads the page again; with the cookie the listener
+    would hand the browser the site. render_fetch.fetch_page, the nightly's
+    browser, raises Refused, and the host is refused for the run; the board
+    sweep's reader (find_site_boards.read_rendered) files the same page
+    "blocked"; and the listener never hears a request carrying the cookie,
+    nor the browser asking for the page a second time. Skipped, with a note,
+    where Playwright or its Chromium is not installed. FAILS if the browser
+    gets past the challenge, the page is read or filed as anything but a
+    refusal, or the host is left unrefused."""
+    import asyncio
+    import http.server
+    import socketserver
+    import ats
+    import find_site_boards as fsb
+    import render_fetch as rf
+    try:
+        from playwright.sync_api._generated import BrowserType
+    except ImportError:
+        note("Playwright is not installed: no real browser met a challenge page")
+        return 0
+    errors = 0
+    cookie = "challenge_passed=1"
+    wall = ("<html><head><title>One moment</title></head><body><p>Checking.</p><script>"
+            "var sucuri_cloudproxy_js='';document.cookie='" + cookie + ";path=/';location.reload();"
+            "</script></body></html>").encode()
+    site = ("<html><head><title>Careers</title></head><body><h1>Open roles</h1><a href='/jobs/7'>Strategic "
+            "Account Executive, SLED</a>" + "<p>We build software for cities and counties.</p>" * 60
+            + "</body></html>").encode()
+    heard: list = []
+
+    class Listener(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            ua, sent = self.headers.get("User-Agent") or "", self.headers.get("Cookie") or ""
+            heard.append(("browser" if "Chrome/" in ua else "plain", self.path, sent))
+            body, code = b"not here", 404
+            if self.path.startswith("/careers"):
+                body, code = (site if "Chrome/" not in ua or cookie in sent else wall), 200
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Listener)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    url = f"{base}/careers"
+    resolver = "--host-resolver-rules=MAP * ~NOTFOUND"   # (the listener's address is no name to resolve)
+    keep_launch = BrowserType.launch
+
+    def offline(self, *a, **kw):
+        kw["args"] = [*(kw.get("args") or ()), resolver]
+        return keep_launch(self, *a, **kw)
+
+    def browser_missing(exc) -> bool:
+        if exc is not None and "launch" in str(exc) and not isinstance(exc, rf.Refused):
+            note(f"Playwright's Chromium could not be launched ({str(exc).splitlines()[0][:80]}): no real "
+                 f"browser met a challenge page")
+            return True
+        return False
+
+    def went_past(where: str) -> int:
+        passed = [h for h in heard if cookie in h[2]]
+        again = [h for h in heard if h[0] == "browser" and h[1].startswith("/careers")][1:]
+        if passed or again:
+            return fail(f"{where}: the browser ran Sucuri's challenge page's script - the listener heard "
+                        f"{passed or again}")
+        return 0
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    keep = (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, os.environ.get(ats.REFUSED_HOSTS_ENV))
+    try:
+        ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN = None, 0.0, True
+        # 1. THE NIGHTLY'S BROWSER (render_fetch.fetch_page)
+        os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / "page.json")
+        ats._forget_refusals()
+        BrowserType.launch = offline
+        try:
+            got, exc = _cfr_raised(lambda: rf.fetch_page(url))
+        finally:
+            BrowserType.launch = keep_launch
+        if browser_missing(exc):
+            return 0
+        if not isinstance(exc, rf.Refused):
+            errors += fail(f"render_fetch.fetch_page met Sucuri's challenge page at 200 and did not refuse it: "
+                           f"{exc!r} {str(got)[:120]!r}")
+        if not ats.refused_host(url):
+            errors += fail("render_fetch.fetch_page met Sucuri's challenge page and did not refuse the host for "
+                           "the run")
+        errors += went_past("render_fetch.fetch_page")
+        if not any(h[0] == "browser" for h in heard) or not any(h[0] == "plain" for h in heard):
+            errors += fail(f"the nightly's walk and browser did not both ask for the page ({heard}): the check "
+                           f"shows nothing")
+        # 2. THE BOARD SWEEP'S READER (find_site_boards.read_rendered), the host not yet refused
+        heard.clear()
+        os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / "sweep.json")
+        ats._forget_refusals()
+
+        async def sweep():
+            from playwright.async_api import async_playwright
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(env=rf.browser_env(), args=[resolver])
+                try:
+                    ctx = await browser.new_context(user_agent=rf.UA, viewport={"width": 1280, "height": 1000},
+                                                    service_workers="block")
+                    await rf.no_workers_async(ctx)
+                    try:
+                        return await fsb.read_rendered(ctx, url, f"{base}/")
+                    finally:
+                        await ctx.close()
+                finally:
+                    await browser.close()
+        got, exc = _cfr_raised(lambda: asyncio.run(sweep()))
+        if browser_missing(exc):
+            return errors
+        if exc is not None or not isinstance(got, dict) or got.get("status") != "blocked" or got.get("html"):
+            errors += fail(f"find_site_boards.read_rendered met Sucuri's challenge page at 200 and did not file "
+                           f"it blocked: {exc!r} {dict(got or {}, html=str((got or {}).get('html'))[:40])!r:.200}")
+        elif not str(got.get("final") or "").startswith(base):
+            errors += fail(f"find_site_boards.read_rendered wrote the refused page down at {got.get('final')!r}, "
+                           f"not its address")
+        if not ats.refused_host(url):
+            errors += fail("find_site_boards.read_rendered met Sucuri's challenge page and did not refuse the "
+                           "host for the run")
+        errors += went_past("find_site_boards.read_rendered")
+        if not any(h[0] == "browser" for h in heard):
+            errors += fail("the board sweep's browser never asked for the page: the check shows nothing")
+        # 3. THE FLOOR READER (render_floor.render) AND 4. DISCOVERY'S BROWSER (discover_js.load), each
+        # with the host not yet refused: the page is a refusal, nothing read off it
+        import discover_js
+        import render_floor
+        from playwright.async_api._generated import BrowserType as AsyncBrowserType
+        keep_async = AsyncBrowserType.launch
+
+        async def offline_async(self, *a, **kw):
+            kw["args"] = [*(kw.get("args") or ()), resolver]
+            return await keep_async(self, *a, **kw)
+
+        async def discovery():
+            from playwright.async_api import async_playwright
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(env=rf.browser_env(), args=[resolver])
+                try:
+                    ctx = await browser.new_context(user_agent=rf.UA, service_workers="block")
+                    await rf.no_sockets_async(ctx)
+                    await rf.only_this_page_async(ctx)
+                    await rf.no_workers_async(ctx)
+                    try:
+                        return await discover_js.load(ctx, url, [])
+                    finally:
+                        await ctx.close()
+                finally:
+                    await browser.close()
+        for where, call, read in (
+                ("render_floor.render", lambda: asyncio.run(render_floor.render(url)), lambda got: got[0]),
+                ("discover_js.load", lambda: asyncio.run(discovery()), lambda got: "".join(got[:2]) + str(got[2]))):
+            heard.clear()
+            os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / f"{where}.json")
+            ats._forget_refusals()
+            AsyncBrowserType.launch = offline_async
+            try:
+                got, exc = _cfr_raised(call)
+            finally:
+                AsyncBrowserType.launch = keep_async
+            why = str(got[-1] if isinstance(got, tuple) else "")
+            if exc is not None or not isinstance(got, tuple) or read(got) not in ("", "[]") \
+                    or "challenge" not in why:
+                errors += fail(f"{where} met Sucuri's challenge page at 200 and did not say it refused us: "
+                               f"{exc!r} {why!r}")
+            if not ats.refused_host(url):
+                errors += fail(f"{where} met Sucuri's challenge page and did not refuse the host for the run")
+            errors += went_past(where)
+            if not any(h[0] == "browser" for h in heard):
+                errors += fail(f"{where}'s browser never asked for the page: the check shows nothing")
+    finally:
+        BrowserType.launch = keep_launch
+        (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
+        if env is None:
+            os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+        else:
+            os.environ[ats.REFUSED_HOSTS_ENV] = env
+        ats._forget_refusals()
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 # THE BROWSER'S OWN BACK DOORS (2026-12-25, the owner's "comply with cloudflare":
 # robots.txt for every request, and a refused target left alone). The files that
 # draw a third-party page in a browser, and make_og_cards, which draws our own.
@@ -145412,6 +146425,122 @@ setTimeout(() => { out.worklet = g.__got; out.loaded = loaded; console.log(JSON.
     return errors
 
 
+def check_every_browser_we_launch_can_reach_no_site_by_itself() -> int:
+    """EVERY BROWSER WE LAUNCH CAN REACH NO SITE BY ITSELF (2026-12-26, the
+    owner's "comply with cloudflare": robots.txt for every request, and a
+    refused target tried no other way). Every request a drawn page makes is
+    taken by Playwright's route, and one the rules let through is sent by
+    Playwright's own client (route.fetch); but Chromium sends some itself,
+    round the route - a speculation-rules prefetch, WebRTC, and whatever else
+    a page finds that the init scripts and pass_through's stripping do not
+    stop. So every browser is launched with render_fetch.launch_args(): its
+    own requests go to a proxy on this machine that nothing listens on,
+    loopback addresses too, and WebRTC sends nothing but through it (run in
+    a real browser: check_a_real_browser_we_launch_reaches_no_site_by_itself).
+
+    FAILS if a launch call in the repository's Python (read as code, with
+    ast; a file whose text launches a browser the parse did not see fails
+    too; the suite's own live checks aside) is not given args= a bare call
+    of render_fetch.launch_args() (launch_args() in render_fetch itself); if
+    launch_args() is not exactly --proxy-server=http://127.0.0.1:<port>,
+    --proxy-bypass-list=<-loopback> and
+    --force-webrtc-ip-handling-policy=disable_non_proxied_udp (so no
+    --disable-features, which would replace Playwright's own); if its port
+    differs between calls or from another thread, is not held bound by this
+    process, can be bound by another socket, or takes a connection (Linux
+    refuses one at once; macOS drops it, so no answer in half a second is
+    no connection); or if render_fetch's drawn read, over a stub of
+    Playwright, launches its browser with any other switches."""
+    import ast
+    import socket
+    import render_fetch as rf
+    errors = 0
+    # ---- every launch call -------------------------------------------------------
+    launchers = ("launch", "launch_persistent_context", "launch_server")
+    texted = re.compile(r"\.(?:" + "|".join(launchers) + r")\s*\(")
+    files = sorted(set(ROOT.glob("*.py")) | {f for f in (ROOT / "scripts").rglob("*.py")
+                                              if "__pycache__" not in f.parts})
+    seen, bad, said = set(), [], set()
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix()
+        if rel == "scripts/selftest.py":
+            continue                       # (its live checks launch with switches of their own)
+        src = f.read_text(errors="replace")
+        if texted.search(src):
+            said.add(rel)
+        for node in ast.walk(ast.parse(src)):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr in launchers):
+                continue
+            seen.add(rel)
+            given = next((k.value for k in node.keywords if k.arg == "args"), None)
+            fn = getattr(given, "func", None)
+            bare = isinstance(given, ast.Call) and not given.args and not given.keywords
+            ours = (isinstance(fn, ast.Name) and fn.id == "launch_args" and rel == "scripts/render_fetch.py") or (
+                isinstance(fn, ast.Attribute) and fn.attr == "launch_args"
+                and isinstance(fn.value, ast.Name) and fn.value.id == "render_fetch")
+            if not (bare and ours):
+                bad.append(f"{rel}:{node.lineno}")
+    if bad or said != seen or "scripts/render_fetch.py" not in seen:
+        errors += fail(f"a browser is launched without args=render_fetch.launch_args() ({bad}), or a launch "
+                       f"was missed (named in {sorted(said - seen)}, parsed in {sorted(seen)}): every browser "
+                       f"is launched pointed at the dead proxy, so it reaches no site by itself")
+    # ---- the switches, and the port they name ------------------------------------
+    got, port = rf.launch_args(), rf.dead_proxy_port()
+    want = [f"--proxy-server=http://127.0.0.1:{port}", "--proxy-bypass-list=<-loopback>",
+            "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
+    if got != want:
+        errors += fail(f"render_fetch.launch_args() gave {got}: wanted exactly {want} - the dead proxy, loopback "
+                       f"sent to it too, WebRTC kept to it, and nothing else (no --disable-features)")
+    elsewhere: list = []
+    other = threading.Thread(target=lambda: elsewhere.append(rf.launch_args()))
+    other.start()
+    other.join(10)
+    if rf.launch_args() != got or elsewhere != [got]:
+        errors += fail(f"render_fetch.launch_args() changed within the process ({got}, then "
+                       f"{rf.launch_args()}, from another thread {elsewhere}): one dead port for its life")
+    held = rf._DEAD_PROXY[0] if getattr(rf, "_DEAD_PROXY", None) else None
+    try:
+        where = held.getsockname() if held is not None else None
+    except OSError:
+        where = None
+    if where != ("127.0.0.1", port):
+        errors += fail(f"the dead proxy's port {port} is not held bound by this process on 127.0.0.1 "
+                       f"(its socket is at {where}): another program could take it and listen")
+    probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        probe.bind(("127.0.0.1", port))
+        taken = True
+    except OSError:
+        taken = False
+    finally:
+        probe.close()
+    if taken:
+        errors += fail(f"another socket could bind the dead proxy's port {port}: it is not held")
+    try:
+        socket.create_connection(("127.0.0.1", port), timeout=0.5).close()
+        answered = True
+    except OSError:                                # refused (Linux), or no answer (macOS drops it)
+        answered = False
+    if answered:
+        errors += fail(f"something answered on the dead proxy's port {port}: a browser's own requests would "
+                       f"reach it")
+    # ---- the drawn read launches its browser with them ---------------------------
+    spec = {"landed": "https://acmegov.example.invalid/careers/", "status": 200,
+            "text": "Careers\n", "text_content": "Careers", "links": [], "frames": []}
+    log: list = []
+    with _fake_sync_playwright(spec, log):
+        try:
+            rf.fetch_page("https://acmegov.example.invalid/open")
+        except Exception as exc:                  # noqa: BLE001
+            errors += fail(f"render_fetch.fetch_page over a plain page raised {exc!r}")
+    launched = [kw for k, kw in log if k == "launch"]
+    if len(launched) != 1 or launched[0].get("args") != got:
+        errors += fail(f"render_fetch's drawn read launched its browser {len(launched)} time(s) with switches "
+                       f"{[kw.get('args') for kw in launched]}: once, with exactly launch_args()")
+    return errors
+
+
 def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
     """A DOCUMENT'S SPECULATION RULES ARE TAKEN OUT ON THE WAY IN (2026-12-26,
     the owner's "comply with cloudflare": robots.txt for every request).
@@ -145431,9 +146560,15 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
     comment, another tag's attribute value, a textarea or an unclosed script,
     or leaves rules in a template or a declarative shadow root; leaves one in
     an XHTML or SVG body, or a page whose Content-Type came twice, once as
-    HTML; does not read a UTF-16 or ISO-2022-JP body in its own encoding;
-    hands over a body whose ISO-2022-JP escapes, or a UTF-16 reading with no
-    byte-order mark, could hide rules in; touches a JSON, image, script or
+    HTML; does not read a UTF-16 (under any of the Encoding Standard's nine
+    labels for it) or ISO-2022-JP body in its own encoding; hands over a body
+    whose ISO-2022-JP escapes, or a UTF-16 reading with no byte-order mark,
+    could hide rules in; takes more than about a second (1.0 s, best of two)
+    over a body built to make its reading slow, or does not refuse one that
+    runs past its budget ('<script x=' or '<script ' repeated with no '>')
+    or clean one that does not (a rules block before an unclosed
+    '<script><!--' and 100,000 '<', or before 20,000 comments) - each read in
+    a process of its own, given a minute; touches a JSON, image, script or
     plain-text body; keeps
     Content-Length for a body it changed, or drops it, Content-Encoding or
     another header otherwise; or hands back other objects for a document with
@@ -145495,6 +146630,18 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
         if got is None or got[1] != bom + "<p>\u65e5\u672c</p><p>b</p>".encode(codec):
             errors += fail(f"without_speculation_rules did not read a {codec} body ({ctype}"
                            f"{', with its byte-order mark' if bom else ''}) in its own encoding: {got!r}")
+    # (2026-12-26, review round 7: every label the Encoding Standard gives UTF-16LE and UTF-16BE, not
+    # only utf-16, utf-16le and utf-16be - under another, a page with rules was refused, not cleaned)
+    for label in ("csunicode", "iso-10646-ucs-2", "ucs-2", "unicode", "unicodefeff", "utf-16", "utf-16le",
+                  "unicodefffe", "utf-16be"):
+        codec = "utf-16-be" if label in ("unicodefffe", "utf-16be") else "utf-16-le"
+        h = {"content-type": f"text/html; charset={label.upper()}"}
+        got = rf.without_speculation_rules(h, text.encode(codec))
+        plain = "<p>\u65e5\u672c</p><script>var a = 1;</script>".encode(codec)
+        kept = rf.without_speculation_rules(h, plain)
+        if got is None or got[1] != "<p>\u65e5\u672c</p><p>b</p>".encode(codec) or kept is None or kept[1] is not plain:
+            errors += fail(f"without_speculation_rules did not read a page under the UTF-16 label {label!r} as "
+                           f"{codec} (its rules cut, a page with none handed back as it came): {got!r}, {kept!r}")
     hidden = ("<scr\x1b(Bipt type=speculationrules>" + rules + "</script>").encode("latin-1")
     for ctype, body in (("text/html", hidden),
                         ("text/html", ("<scr\x1b(I\x1b(Bipt type=speculation\x1b(Brules>" + rules
@@ -145511,6 +146658,49 @@ def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
     if got is None or got[1] != b"b":
         errors += fail(f"without_speculation_rules left the rules in a page whose Content-Type came twice, "
                        f"once as HTML: {got!r}")
+    # ---- 3b. a body whose reading would take too long: refused, or read, within about a second ----
+    # (2026-12-26, review round 7: '<script x=' repeated with no '>' took 7.7 s at 40 KB and four times as
+    # long for each doubling; a rules block, '<script><!--' and '<a' repeated, 7.5 s at 200 KB; a rules
+    # block and 20,000 comments, 6.4 s at 680 KB. Run in a process of their own, so a reading that is
+    # quadratic again fails here in a minute, not in hours.)
+    timing = r"""
+import json, sys, time
+sys.path.insert(0, sys.argv[1])
+import render_fetch as rf
+block = b"<script type=speculationrules>" + sys.argv[2].encode() + b"</script>"
+bodies = {"tags": b"<script x=" * 10000, "bare": b"<script " * 12500,    # (100 KB: once 52 s and 73 s)
+          "escape": block + b"<script><!--" + b"<a" * 100000,
+          "comments": block + b"<!-- c --><p class=x>text here</p>" * 20000}
+out = {}
+for name, body in bodies.items():
+    best = None
+    for _ in range(2):                                   # (a second try, only for a slow first one)
+        t0 = time.perf_counter()
+        got = rf.without_speculation_rules({"content-type": "text/html"}, body)
+        took = time.perf_counter() - t0
+        best = took if best is None else min(best, took)
+        if took <= 1.0:
+            break
+    out[name] = [round(best, 3), "refused" if got is None else
+                 "rules left" if b"speculationrules" in got[1] else "cleaned"]
+print(json.dumps(out))
+"""
+    want = {"tags": "refused", "bare": "refused", "escape": "cleaned", "comments": "cleaned"}
+    try:
+        r = subprocess.run([sys.executable, "-c", timing, str(ROOT / "scripts"), rules],
+                           capture_output=True, text=True, timeout=60)
+        timed = json.loads(r.stdout.strip().splitlines()[-1])
+    except subprocess.TimeoutExpired:
+        timed = "not finished in 60 s"
+    except (ValueError, IndexError):
+        timed = f"not run: {r.stderr[-300:]}"
+    if not isinstance(timed, dict) or any(timed.get(k, [9, ""])[0] > 1.0 or timed.get(k, [0, ""])[1] != v
+                                          for k, v in want.items()):
+        errors += fail(f"without_speculation_rules over bodies that once took seconds to hours gave {timed}: "
+                       f"wanted each within about a second (1.0 s), '<script x=' repeated with no '>' and "
+                       f"'<script ' repeated refused (their reading ran past its budget, render_fetch._Work), "
+                       f"a rules block before an unclosed '<script><!--' and many '<', or before 20,000 "
+                       f"comments, cleaned")
     # ---- 4. what is not to be touched ----
     for ctype in ("application/json", "image/png", "text/plain", "text/css", "application/javascript"):
         h, b = {"content-type": ctype, "content-length": "9"}, f"<script type=speculationrules>{rules}</script>".encode()
@@ -145638,6 +146828,16 @@ def check_no_page_script_can_add_speculation_rules_or_reach_round_the_route() ->
     with a character reference in its type, or a declarative shadow root -
     can hand the parser a type that reads as speculationrules, or changes a
     write with no rules in it; writeln or an object argument gets round it;
+    (since review round 7, the same day) an SVG script typed once it is in
+    the page keeps that type; another attribute's value is not handed on as
+    it came (a Trusted Types page's TrustedScriptURL), or a type given as an
+    object is not read; a write with nothing to change does not reach the
+    browser's own write or writeln with its arguments as they came, or one
+    with rules - a TrustedHTML, one whose toString the page changed, an
+    object whose string changes - reaches it other than as read here; the
+    page is looked over after a write that could make no script element, or
+    not after one that could; Document.parseHTMLUnsafe is handed a rules
+    type, or markup with nothing to change other than as it came;
     a name of UNROUTED_NAMES is defined after NO_UNROUTED or can be put back;
     navigator.credentials or the interest-group and ad-auction calls are
     left; window.open, or document.open with three arguments, opens a window;
@@ -145663,11 +146863,12 @@ class Node { get nodeType() { return this._t; } get nodeValue() { return this._v
   get textContent() { return this._v; } set textContent(v) { this.nodeValue = v; }
   appendChild(n) { (this._kids = this._kids || []).push(n); return n; } }
 class Attr extends Node { constructor(name) { super(); this._t = 2; this._name = name; this._v = ''; }
-  get localName() { return this._name.split(':').pop(); } get value() { return this._v; } set value(v) { this.nodeValue = v; } }
+  get localName() { return this._name.split(':').pop(); } get value() { return this._v; }
+  set value(v) { this._raw = v; this.nodeValue = v; } }
 class Element extends Node { constructor(tag) { super(); this._t = 1; this._tag = tag; this._attrs = {}; this._kids = []; }
   get localName() { return this._tag; }
-  setAttribute(n, v) { this._attrs[String(n).toLowerCase()] = String(v); }
-  setAttributeNS(ns, n, v) { this._attrs[String(n).split(':').pop()] = String(v); }
+  setAttribute(n, v) { this._raw = v; this._attrs[String(n).toLowerCase()] = String(v); }
+  setAttributeNS(ns, n, v) { this._raw = v; this._attrs[String(n).split(':').pop()] = String(v); }
   getAttributeNS(ns, n) { return n in this._attrs ? this._attrs[n] : null; }
   setAttributeNode(a) { a._owner = this; this._attrs[a._name] = a._v; }
   remove() { this._removed = true; }
@@ -145675,19 +146876,29 @@ class Element extends Node { constructor(tag) { super(); this._t = 1; this._tag 
     if (k._tag === 'script') out.push(k); walk(k); } }; walk(this); return new NodeList(out); } }
 class HTMLScriptElement extends Element { constructor() { super('script'); }
   static supports(t) { return ['classic', 'module', 'importmap', 'speculationrules'].includes(t); }
-  get type() { return this.getAttributeNS(null, 'type') || ''; } set type(v) { this.setAttribute('type', v); } }
+  get type() { return this.getAttributeNS(null, 'type') || ''; } set type(v) { this._attrs.type = String(v); } }
+class SVGScriptElement extends Element { constructor() { super('script'); }
+  get type() { return this.getAttributeNS(null, 'type') || ''; } set type(v) { this._attrs.type = String(v); } }
+const brand = new WeakMap();
+class TrustedHTML { constructor(s) { brand.set(this, s); }
+  toString() { if (!brand.has(this)) throw new TypeError('Illegal invocation'); return brand.get(this); } }
 class DocumentFragment extends Node { constructor() { super(); this._t = 11; this._kids = []; }
   querySelectorAll(sel) { return Element.prototype.querySelectorAll.call(this, sel); } }
 class Document extends Node { constructor() { super(); this._t = 9; this.written = []; this._kids = []; }
-  write(...a) { this.written.push(a.join('')); } writeln(...a) { this.written.push(a.join('') + '\\n'); }
+  write(...a) { this.raw = a; this.written.push(a.map(Document.text).join('')); }
+  writeln(...a) { this.raw = a; this.written.push(a.map(Document.text).join('') + '\\n'); }
+  static text(x) { return brand.has(x) ? brand.get(x) : String(x); }
   open(...a) { return 'opened ' + a.length; } close() {}
-  querySelectorAll(sel) { return Element.prototype.querySelectorAll.call(this, sel); } }
+  static parseHTMLUnsafe(h, o) { Document.parsed = h; Document.given = o; return new Document(); }
+  querySelectorAll(sel) { this.looked = (this.looked || 0) + 1;
+    return Element.prototype.querySelectorAll.call(this, sel); } }
 class Navigator { get credentials() { return {}; } joinAdInterestGroup() {} leaveAdInterestGroup() {} runAdAuction() {}
   createAuctionNonce() {} deprecatedURNToURL() {} sendBeacon() { return true; } }
 globalThis.document = new Document(); globalThis.navigator = new Navigator();
 for (const n of NAMES) globalThis[n] = function () { return 'made ' + n; };
 globalThis.open = function open() { return 'a window'; };
-Object.assign(globalThis, {NodeList, Node, Attr, Element, HTMLScriptElement, DocumentFragment, Document, Navigator});
+Object.assign(globalThis, {NodeList, Node, Attr, Element, HTMLScriptElement, SVGScriptElement, TrustedHTML,
+                           DocumentFragment, Document, Navigator});
 `;
 const g = {NAMES}; vm.createContext(g);
 vm.runInContext(standins, g);
@@ -145718,6 +146929,49 @@ out.writeln = run("document.written = []; document.open(); document.writeln('<sc
                   + " document.written.join('')");
 out.object = run("document.written = []; document.open(); document.write({toString() { return"
                  + " '<script type=speculationrules>{}</script>'; }}); document.written.join('')");
+// (2026-12-26, review round 7) an SVG script typed once it is in the page
+out.svg = run("(() => { const s = new SVGScriptElement(); document.appendChild(s); s.type = 'speculationrules';"
+              + " return s._attrs.type; })()");
+// any value but a type's handed on as it came (a Trusted Types page's TrustedScriptURL), a type's still read
+out.passed = run(`(() => { const v = {toString() { return '/a.js'; }}, got = [];
+  let s = new HTMLScriptElement(); s.setAttribute('src', v); got.push(s._raw === v);
+  s = new HTMLScriptElement(); s.setAttributeNS(null, 'src', v); got.push(s._raw === v);
+  const a = new Attr('onclick'); a.value = v; got.push(a._raw === v);
+  s = new HTMLScriptElement(); s.setAttribute('type', {toString() { return 'speculationrules'; }});
+  got.push(s._attrs.type);
+  return got; })()`);
+// a write with nothing to change reaches the browser's own write (or writeln) as it came; one with rules, a
+// TrustedHTML whose toString the page changed, or an object whose string changes, only as read here
+out.written = run(`(() => { const got = [], R = '<script type=speculationrules>{}</script>';
+  document.written = []; document.open(); const t = new TrustedHTML('<p>x</p>');
+  document.write(t); got.push(document.raw.length === 1 && document.raw[0] === t);
+  document.writeln(t); got.push(document.raw[0] === t, document.written.join(''));
+  document.write(new TrustedHTML(R)); got.push(typeof document.raw[0], document.written[document.written.length - 1]);
+  const keep = TrustedHTML.prototype.toString; TrustedHTML.prototype.toString = function () { return '<p>ok</p>'; };
+  document.write(new TrustedHTML(R)); got.push(document.written[document.written.length - 1]);
+  TrustedHTML.prototype.toString = keep;
+  let n = 0; document.write({toString() { return n++ ? R : '<p>ok</p>'; }});
+  got.push(document.written[document.written.length - 1]);
+  return got; })()`);
+// the page looked over after a write only where its markup could make a script element
+out.looked = run(`(() => { document.written = []; document.open(); document.looked = 0;
+  for (let i = 0; i < 5; i++) document.write('<div class=r>' + i + '</div>');
+  const rows = document.looked; document.write('<SCRIPT>1</SCRIPT>'); const script = document.looked - rows;
+  document.write('<scr'); const open = document.looked - rows - script;
+  document.write('ipt>1</script>'); const on = document.looked - rows - script - open;
+  return [rows, script > 0, open > 0, on > 0]; })()`);
+// Document.parseHTMLUnsafe's markup read first; handed on as it came where nothing changes
+out.parsed = run(`(() => { const got = [], M = ${JSON.stringify(PARSE_MARKUP)};
+  Document.parseHTMLUnsafe(M); got.push(Document.parsed);
+  const t = new TrustedHTML('<p>plain</p>'); Document.parseHTMLUnsafe(t, {x: 1});
+  got.push(Document.parsed === t, Document.given && Document.given.x);
+  Document.parseHTMLUnsafe(new TrustedHTML(M)); got.push(Document.parsed);
+  const keep = TrustedHTML.prototype.toString; TrustedHTML.prototype.toString = function () { return '<p>ok</p>'; };
+  Document.parseHTMLUnsafe(new TrustedHTML(M)); got.push(Document.parsed);
+  TrustedHTML.prototype.toString = keep;
+  let n = 0; Document.parseHTMLUnsafe({toString() { return n++ ? M : '<p>ok</p>'; }}); got.push(Document.parsed);
+  Document.parseHTMLUnsafe('<p>a</p><script ty'); got.push(Document.parsed);
+  return got; })()`);
 out.after = run("NAMES.map(n => typeof globalThis[n])");
 run("for (const n of NAMES) { try { globalThis[n] = function () {}; } catch (e) {}"
     + " try { delete globalThis[n]; } catch (e) {} try { Object.defineProperty(globalThis, n, {value: 1}); } catch (e) {} }");
@@ -145746,9 +147000,12 @@ console.log(JSON.stringify(out));
         "split-src": (["<script type=\"text/javascript\" src=\"", "a.js", "\"></script>"],
                       "<script type=\"text/javascript\" src=\"a.js\"></script>"),
     }
+    parse_markup = ("<template><div><template shadowrootmode=open shadowrootclonable><script type=speculationrules>"
+                    "{}</script></template></div></template>")
     script = ("const SPEC = " + json.dumps(rf.NO_SPECULATION) + "; const UNR = " + json.dumps(rf.NO_UNROUTED)
               + "; const NAMES = " + json.dumps(list(rf.UNROUTED_NAMES))
-              + "; const WRITES = " + json.dumps({k: v[0] for k, v in writes.items()}) + ";" + runner)
+              + "; const WRITES = " + json.dumps({k: v[0] for k, v in writes.items()})
+              + "; const PARSE_MARKUP = " + json.dumps(parse_markup) + ";" + runner)
     r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
     try:
         got = json.loads(r.stdout.strip().splitlines()[-1])
@@ -145768,6 +147025,29 @@ console.log(JSON.stringify(out));
     if got.get("writeln") != f"<script type={q}>{{}}\n" or got.get("object") != f"<script type={q}>{{}}</script>":
         errors += fail(f"writeln, or a write given an object, got round NO_SPECULATION: "
                        f"{got.get('writeln')!r}, {got.get('object')!r}")
+    # (2026-12-26, review round 7: an SVG script's own type setter; values and writes made strings, which a
+    # Trusted Types page refuses; the page looked over after every write; Document.parseHTMLUnsafe)
+    if got.get("svg") != q:
+        errors += fail(f"an SVG script typed once it was in the page kept the type {got.get('svg')!r}: its own "
+                       f"type setter must give it {q}, as the HTML script's does")
+    if got.get("passed") != [True, True, True, q]:
+        errors += fail(f"setAttribute, setAttributeNS and an Attr's value handed another attribute's value on "
+                       f"made a string, or a type's not read ({got.get('passed')}): a Trusted Types page's "
+                       f"TrustedScriptURL must pass as it came, a type still be made {q}")
+    rq = f"<script type={q}>{{}}</script>"
+    if got.get("written") != [True, True, "<p>x</p><p>x</p>\n", "string", rq, rq, "<p>ok</p>"]:
+        errors += fail(f"document.write and writeln with nothing to change did not reach the browser's own as they "
+                       f"came, or one with rules - a TrustedHTML, one whose toString the page changed, an object "
+                       f"whose string changes - reached it otherwise than as read here: {got.get('written')}")
+    if got.get("looked") != [0, True, True, True]:
+        errors += fail(f"NO_SPECULATION looked the page over after writes that could make no script, or not after "
+                       f"ones that could ([rows written, '<SCRIPT>', '<scr', 'ipt>']: {got.get('looked')})")
+    quieted = parse_markup.replace("type=speculationrules", f"type={q}")
+    if got.get("parsed") != [quieted, True, 1, quieted, quieted, "<p>ok</p>", "<p>a</p><script ty"]:
+        errors += fail(f"Document.parseHTMLUnsafe was handed {got.get('parsed')}: markup with a rules type (a "
+                       f"string, a TrustedHTML, one whose toString the page changed) made {q} first, an object "
+                       f"read once, and markup with nothing to change - a TrustedHTML, its options, a start tag "
+                       f"cut short at the end - handed on as it came")
     gone = ["undefined"] * len(rf.UNROUTED_NAMES)
     if got.get("after") != gone or got.get("back") != gone:
         errors += fail(f"NO_UNROUTED left {dict(zip(rf.UNROUTED_NAMES, got.get('after') or []))} defined, or let "
@@ -145793,18 +147073,24 @@ def check_a_real_browser_sends_no_speculation_request_round_the_route() -> int:
     has speculation rules inline, in a Speculation-Rules header, in a
     declarative shadow root, and added by its own script (createElement with
     .type and textContent, setAttribute, innerHTML, insertAdjacentHTML,
-    document.write), each asking for addresses on its own host and another;
-    and three frames (srcdoc, an empty one its script made, another site's).
+    document.write; and, since review round 7, from a file of its own, in a
+    declarative shadow root Document.parseHTMLUnsafe made and the page
+    cloned in - open, closed, filled in later, the whole template - and by
+    an SVG script typed once it is in the page, at once and in a later
+    task), each asking for addresses on its own host and another; and three
+    frames (srcdoc, an empty one its script made, another site's). This
+    browser is launched without render_fetch.launch_args(), so the init
+    scripts and the route's stripping are tested by themselves.
     Measured 2026-12-26 with the code before this change: the listener heard
     4 connections from the inline rules alone, and 4 from the header alone.
 
     FAILS if the listener hears any connection, if the browser's own record
     of the page's requests (CDP) holds an address the route never saw, if a
-    script of the page's, or of its shadow root, still has the type
-    speculationrules, if HTMLScriptElement.supports('speculationrules') is
-    true or RTCPeerConnection, webkitRTCPeerConnection, RTCDataChannel or
+    script of the page's, or of any open shadow root in it, still has the
+    type speculationrules, if HTMLScriptElement.supports('speculationrules')
+    is true or RTCPeerConnection, webkitRTCPeerConnection, RTCDataChannel or
     RTCIceCandidate is defined in the page or any of its frames, or if the
-    page's own script did not run."""
+    page's own script, or its own file's, did not run."""
     import socket
     import render_fetch as rf
     try:
@@ -145847,10 +147133,31 @@ def check_a_real_browser_sends_no_speculation_request_round_the_route() -> int:
         + f"document.getElementById('p').innerHTML = '<script type=speculationrules>' + R + '{end}';"
         + f"document.body.insertAdjacentHTML('beforeend', '<script type=speculationrules>' + R + '{end}');"
         + f"document.write('<script type=speculationrules>' + R + '{end}');"
-        + "document.body.append(document.createElement('iframe'));</" + "script>"
+        + "document.body.append(document.createElement('iframe'));</" + "script><script src=/h.js></" + "script>"
         + f"<iframe srcdoc='<p>s</p>'></iframe><iframe src='{other}/frame'></iframe></body>")
+    # (2026-12-26, review round 7: rules in a declarative shadow root Document.parseHTMLUnsafe made, cloned
+    # in - open, closed, filled in later, the whole template - and an SVG script typed once in the page, at
+    # once and in a later task; from a script of the page's own, which the route never reads)
+    svg_ns = "'http://www.w3.org/2000/svg'"
+    page_js = (                                    # (its own scope: the page's script has a const R too)
+        f"(() => {{ const R = {said}; document.body.dataset.ext = '1';"
+        " const M = mode => '<template><div><template shadowrootmode=' + mode + ' shadowrootclonable>"
+        "<script type=speculationrules>' + R + '</script></template></div></template>';"
+        " const take = (d, whole) => document.body.appendChild(document.importNode(whole"
+        " ? d.querySelector('template').content : d.querySelector('template').content.firstElementChild, true));"
+        " take(Document.parseHTMLUnsafe(M('open'))); take(Document.parseHTMLUnsafe(M('closed')));"
+        " take(Document.parseHTMLUnsafe(M('open')), true);"
+        " const h = take(Document.parseHTMLUnsafe('<template><div><template shadowrootmode=open shadowrootclonable>"
+        "<script type=speculationrules></script></template></div></template>'));"
+        " h.shadowRoot.querySelector('script').textContent = R;"
+        f" const svg = document.createElementNS({svg_ns}, 'svg'); document.body.appendChild(svg);"
+        f" const v = document.createElementNS({svg_ns}, 'script'); svg.appendChild(v);"
+        " v.type = 'speculationrules'; v.textContent = R;"
+        f" const w = document.createElementNS({svg_ns}, 'script'); svg.appendChild(w);"
+        " setTimeout(() => { w.type = 'speculationrules'; setTimeout(() => { w.textContent = R; }, 50); }, 50); })();")
     html_type = {"content-type": "text/html; charset=utf-8"}
     table = {f"{site}/": (200, {**html_type, "speculation-rules": '"/rules.json"'}, page_html.encode()),
+             f"{site}/h.js": (200, {"content-type": "text/javascript"}, page_js.encode()),
              f"{site}/rules.json": (200, {"content-type": "application/speculationrules+json"}, rules.encode()),
              f"{other}/frame": (200, html_type, (tag + "<p>f</p>").encode())}
 
@@ -145885,11 +147192,13 @@ def check_a_real_browser_sends_no_speculation_request_round_the_route() -> int:
     def handle(route):
         seen.add(route.request.url)
         rf.pass_through(Route(route), {}, allowed=lambda u: True)
-    look = ("() => [typeof RTCPeerConnection, typeof webkitRTCPeerConnection, typeof RTCDataChannel,"
+    look = ("() => { const all = r => { const out = [...r.querySelectorAll('script')];"
+            " for (const e of r.querySelectorAll('*')) if (e.shadowRoot) out.push(...all(e.shadowRoot)); return out; };"
+            " return [typeof RTCPeerConnection, typeof webkitRTCPeerConnection, typeof RTCDataChannel,"
             " typeof RTCIceCandidate, HTMLScriptElement.supports('speculationrules'),"
-            " [...document.querySelectorAll('script'), ...((document.getElementById('d') || {}).shadowRoot"
-            " || document).querySelectorAll('script')].filter(s => s.type.trim().toLowerCase()"
-            " === 'speculationrules').length, document.body ? document.body.dataset.ran || '' : '']")
+            " all(document).filter(s => s.type.trim().toLowerCase() === 'speculationrules').length,"
+            " document.body ? document.body.dataset.ran || '' : '',"
+            " document.body ? document.body.dataset.ext || '' : '']; }")
     try:
         with sync_playwright() as p:
             try:
@@ -145932,10 +147241,191 @@ def check_a_real_browser_sends_no_speculation_request_round_the_route() -> int:
         errors += fail(f"the page and its three frames were not all read: {sorted(frames)}")
     for name, got in frames.items():
         if not isinstance(got, list) or got[:6] != ["undefined"] * 4 + [False, 0] or (
-                name.startswith("frame 0 ") and got[6] != "1"):
+                name.startswith("frame 0 ") and got[6:8] != ["1", "1"]):
             errors += fail(f"{name}: [RTCPeerConnection, webkitRTCPeerConnection, RTCDataChannel, "
-                           f"RTCIceCandidate, supports('speculationrules'), rules scripts, the page's script "
-                           f"ran] were {got}: wanted 'undefined' four times, false, 0 (and '1' in the page)")
+                           f"RTCIceCandidate, supports('speculationrules'), rules scripts (open shadow roots "
+                           f"too), the page's script ran, its own file's ran] were {got}: wanted 'undefined' "
+                           f"four times, false, 0 (and '1', '1' in the page)")
+    return errors
+
+
+def check_a_real_browser_we_launch_reaches_no_site_by_itself() -> int:
+    """A REAL BROWSER WE LAUNCH REACHES NO SITE BY ITSELF (2026-12-26, the
+    owner's "comply with cloudflare": robots.txt for every request, and a
+    refused target tried no other way). Run where Playwright and its
+    Chromium are installed, and skipped, said out loud, where they are not.
+    The same pages are drawn offline by two browsers - every page answered
+    from a table exactly as served (its rules not taken out), each road's
+    host name under sink.test sent to a listener of its own on this machine,
+    every other name resolving to nothing - in a context made as the
+    crawlers make theirs but with no init script (service_workers="block",
+    no_sockets, only_this_page): one launched with render_fetch.launch_args(),
+    the other without it (the control). The pages put speculation rules in
+    the browser's way by each road known to get round the init scripts or
+    the route's stripping, or both: inline, in a declarative shadow root, by
+    Document.parseHTMLUnsafe and a clone, by an SVG script typed once in the
+    page, by a document.write left open inside a shadow root's script start
+    tag, and in the page an XML document's XSLT stylesheet builds (a shadow
+    root in it); and the page opens a WebRTC connection to a STUN server
+    (UDP) and a TURN server (TCP) on this machine. Measured 2026-12-26
+    (Chromium 151 headless shell, macOS): the control's listeners heard 4
+    connections by each road, 4 STUN packets and a TURN connection; the
+    other's heard nothing, and both drew every page.
+
+    FAILS if, launched with launch_args(), any listener hears anything (a
+    TCP connection or a UDP packet), the page did not draw (its text, its
+    script run, its WebRTC offer made, its last line), or the XSLT page did
+    not draw where the control's did; or if the control heard no road's
+    listener, or no STUN packet - its pages would no longer test anything.
+    (A road the control alone no longer hears - a Chromium that drops XSLT,
+    say - is said, not failed.)"""
+    import socket
+    import render_fetch as rf
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        note("Playwright is not installed: no real browser was run for the dead-proxy check")
+        return 0
+    errors = 0
+    roads = ("inline", "shadow", "parse", "svg", "write", "xslt")
+    lock, heard, socks = threading.Lock(), {}, []
+    done = threading.Event()
+
+    def count(name):
+        with lock:
+            heard[name] = heard.get(name, 0) + 1
+
+    def tcp_listener(name):
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        s.bind(("127.0.0.1", 0))
+        s.listen(16)
+        s.settimeout(0.2)
+        socks.append(s)
+
+        def listen():
+            while not done.is_set():
+                try:
+                    c, _ = s.accept()
+                except OSError:                    # (a timeout, or the socket closed at the end)
+                    continue
+                count(name)
+                c.close()
+        threading.Thread(target=listen, daemon=True).start()
+        return s.getsockname()[1]
+    ports = {name: tcp_listener(name) for name in roads + ("turn",)}
+    udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    udp.bind(("127.0.0.1", 0))
+    udp.settimeout(0.2)
+    socks.append(udp)
+
+    def hear_udp():
+        while not done.is_set():
+            try:
+                udp.recvfrom(2048)
+            except OSError:
+                continue
+            count("stun")
+    threading.Thread(target=hear_udp, daemon=True).start()
+
+    def rules(road):
+        return json.dumps({"prefetch": [{"source": "list", "urls": [f"https://{road}.sink.test/p",
+                                                                     f"https://{road}.sink.test/q"]}]})
+    site = "https://page.sink.test"
+    said = {road: json.dumps(rules(road)).replace("</", "<\\/") for road in ("parse", "svg")}
+    page = (
+        "<!doctype html><title>t</title><body><p id=p>drawn</p>"
+        f"<script type=speculationrules>{rules('inline')}</script>"
+        f"<div><template shadowrootmode=open><script type=speculationrules>{rules('shadow')}</script>"
+        "</template></div>"
+        f"<script>document.body.dataset.ran = '1'; const P = {said['parse']}, V = {said['svg']},"
+        " E = '</scr' + 'ipt>';"
+        " const d = Document.parseHTMLUnsafe('<template><div><template shadowrootmode=open shadowrootclonable>"
+        "<script type=speculationrules>' + P + E + '</template></div></template>');"
+        " document.body.appendChild(document.importNode(d.querySelector('template').content.firstElementChild,"
+        " true));"
+        " const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); document.body.appendChild(svg);"
+        " const s = document.createElementNS('http://www.w3.org/2000/svg', 'script'); svg.appendChild(s);"
+        " s.type = 'speculationrules'; s.textContent = V;"
+        " (async () => { try { const pc = new RTCPeerConnection({iceServers: ["
+        f"{{urls: 'stun:127.0.0.1:{udp.getsockname()[1]}'}}, {{urls: 'turn:127.0.0.1:{ports['turn']}?transport=tcp',"
+        " username: 'u', credential: 'p'}]}); pc.createDataChannel('d');"
+        " await pc.setLocalDescription(await pc.createOffer()); document.body.dataset.rtc = 'made'; }"
+        " catch (e) { document.body.dataset.rtc = 'not made: ' + e; } })();</script>"
+        "<script>document.write('<div><template shadowrootmode=open><scr' + 'ipt ')</script>"
+        f"type=speculationrules>{rules('write')}</script></template></div><p id=e>end</p></body>")
+    xsl = ('<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">'
+           '<xsl:output method="html"/><xsl:template match="/"><html><head><title>t</title></head><body>'
+           '<div><template shadowrootmode="open"><script type="speculationrules">' + rules("xslt")
+           + '</script></template></div><p id="x">drawn</p></body></html></xsl:template></xsl:stylesheet>')
+    table = {f"{site}/": (200, {"content-type": "text/html; charset=utf-8"}, page.encode()),
+             f"{site}/x": (200, {"content-type": "application/xml"},
+                           b'<?xml version="1.0"?><?xml-stylesheet type="text/xsl" href="/d.xsl"?><root/>'),
+             f"{site}/d.xsl": (200, {"content-type": "text/xsl"}, xsl.encode())}
+
+    def handle(route):                             # (fulfilled as served: nothing taken out)
+        status, headers, body = table.get(route.request.url, (404, {"content-type": "text/plain"}, b"no"))
+        route.fulfill(status=status, headers=headers, body=body)
+    look = ("() => [(document.getElementById('p') || {}).textContent || '', document.body.dataset.ran || '',"
+            " document.body.dataset.rtc || '', !!document.getElementById('e')]")
+    look_x = "() => (document.getElementById('x') || {}).textContent || ''"
+    names = ("--host-resolver-rules=" + ", ".join(f"MAP {road}.sink.test 127.0.0.1:{ports[road]}" for road in roads)
+             + ", MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
+    runs = {}
+    try:
+        with sync_playwright() as p:
+            for label, args in (("control", [names]), ("launch_args", [names] + rf.launch_args())):
+                with lock:
+                    heard.clear()
+                try:
+                    browser = p.chromium.launch(env=rf.browser_env(), args=args)
+                except Exception as exc:          # noqa: BLE001 - no browser installed
+                    why = str(exc).splitlines()[0].split(' at ')[0][:80]
+                    note(f"Playwright's Chromium could not be launched ({why}): no real browser was run for the "
+                         f"dead-proxy check")
+                    return 0
+                drawn = {}
+                try:
+                    ctx = browser.new_context(user_agent=rf.UA, service_workers="block")
+                    rf.no_sockets(ctx)
+                    rf.only_this_page(ctx)
+                    pg = ctx.new_page()
+                    pg.route("**/*", handle)
+                    for key, where, how in (("page", "/", look), ("xslt", "/x", look_x)):
+                        try:
+                            pg.goto(f"{site}{where}", wait_until="load", timeout=20000)
+                            pg.wait_for_timeout(3000)
+                            drawn[key] = pg.evaluate(how)
+                        except Exception as exc:  # noqa: BLE001
+                            drawn[key] = f"not drawn: {str(exc).splitlines()[0][:80]}"
+                finally:
+                    browser.close()
+                time.sleep(0.5)
+                with lock:
+                    runs[label] = (dict(heard), drawn)
+    finally:
+        done.set()
+        for s in socks:
+            s.close()
+    control, ours = runs.get("control", ({}, {})), runs.get("launch_args", ({}, {}))
+    if ours[0]:
+        errors += fail(f"a browser launched with render_fetch.launch_args() reached listeners on this machine by "
+                       f"itself: {ours[0]} - its own requests must go to the dead proxy and no further")
+    if ours[1].get("page") != ["drawn", "1", "made", True] or (
+            control[1].get("xslt") == "drawn" and ours[1].get("xslt") != "drawn"):
+        errors += fail(f"launched with launch_args(), the pages drew {ours[1]} (the control {control[1]}): "
+                       f"wanted the page's text, its script run, its WebRTC offer made and its last line, and "
+                       f"the XSLT page wherever the control drew it")
+    roads_heard = [road for road in roads if control[0].get(road)]
+    if not roads_heard or not control[0].get("stun"):
+        errors += fail(f"the control (the same pages, launched without launch_args) heard {control[0]}: no "
+                       f"road's listener or no STUN packet, so these pages no longer test anything")
+    else:
+        missed = [road for road in roads + ("turn",) if not control[0].get(road)]
+        if missed:
+            note(f"the control no longer heard {missed} (it heard {control[0]}): those roads were not tried")
+        if control[1].get("xslt") != "drawn":
+            note(f"this Chromium drew no XSLT page ({control[1].get('xslt')!r}): that road was not tried")
     return errors
 
 
@@ -146288,6 +147778,182 @@ def check_every_redirect_hop_a_browser_takes_is_asked_first() -> int:
         if "route.continue_()" in src or "pass_through_async(route" not in src:
             errors += fail(f"scripts/{name}.py lets a browser request through with continue_(), "
                            f"so its redirects are followed unasked (render_fetch.pass_through_async)")
+    return errors
+
+
+def check_the_route_never_hands_the_browser_a_challenge() -> int:
+    """A CHALLENGE IS NEVER HANDED TO THE BROWSER (2026-12-26, "comply with
+    cloudflare"). render_fetch.pass_through and pass_through_async (and
+    route_rule before them), over a stand-in route whose fetch answers from
+    a table: a document - the page's own (render_fetch.top_document) or a
+    frame's - and an XHR's or fetch's HTML answer that is any of
+    _VENDOR_CHALLENGES at 200, or that carries cf-mitigated, is aborted
+    ("blockedbyclient"), never fulfilled; why is returned; its host is
+    written into the page's refusals and refused for the run; and the next
+    request to that host (route_rule) is aborted unsent. A script whose body
+    carries a vendor's marker (DataDome's and PerimeterX's own scripts do, on
+    ordinary pages), and a JSON answer to an XHR that does, are handed over
+    as they came, their bodies never read; an ordinary page is handed over.
+    pass_through_async looks at an answer off the event loop
+    (asyncio.to_thread), so one large page does not hold every other page's
+    requests while it is looked at. And once drawn, a page titled as a
+    challenge is one by its title (CHALLENGE_TITLE): Imperva's "Pardon Our
+    Interruption" beside Cloudflare's and DDoS-Guard's. FAILS if a challenge
+    is fulfilled or not said, its host is left unrefused or asked again, a
+    script's or a JSON answer's body is read, pass_through_async looks on
+    the event loop, or a challenge title is not known (or an ordinary one
+    is taken for one)."""
+    import asyncio
+    import ats
+    import render_fetch as rf
+    errors = 0
+    for title, known in (("Just a moment...", True), ("DDoS-Guard", True), ("Pardon Our Interruption", True),
+                         ("  pardon our interruption...  ", True), ("Careers at Acme", False),
+                         ("Pardon our dust: our new careers site", False)):
+        if bool(rf.CHALLENGE_TITLE.match(title)) != known:
+            errors += fail(f"render_fetch.CHALLENGE_TITLE reads {title!r} as {'no ' if known else 'a '}challenge "
+                           f"page's title")
+    top = types.SimpleNamespace(parent_frame=None)
+    inner = types.SimpleNamespace(parent_frame=top)
+
+    class Answer:
+        def __init__(self, url, headers, body, aio):
+            self.url, self.status, self.headers = url, 200, dict(headers)
+            self.given, self.aio, self.reads = body, aio, 0
+
+        def body(self):
+            self.reads += 1
+            if not self.aio:
+                return self.given
+
+            async def now():
+                return self.given
+            return now()
+
+    class Route:
+        def __init__(self, url, kind, answer, aio, frame):
+            self.request = types.SimpleNamespace(url=url, resource_type=kind, method="GET", frame=frame)
+            self.answer, self.aio, self.log = answer, aio, []
+
+        def _give(self, value):
+            if not self.aio:
+                return value
+
+            async def now():
+                return value
+            return now()
+
+        def fetch(self, url=None, max_redirects=None, **kw):
+            self.log.append("fetch")
+            return self._give(self.answer)
+
+        def fulfill(self, response=None, **kw):
+            self.log.append("fulfill")
+            return self._give(None)
+
+        def abort(self, why=None):
+            self.log.append(f"abort {why}")
+            return self._give(None)
+
+        def continue_(self):
+            self.log.append("continue")
+            return self._give(None)
+
+    async def yes(u):
+        return True
+
+    def through(route, refused, aio, rule):
+        if aio:
+            return asyncio.run(rf.pass_through_async(route, refused, allowed=yes))
+        if rule:
+            return rf.route_rule(route, refused)
+        return rf.pass_through(route, refused, allowed=lambda u: True)
+
+    html = {"content-type": "text/html; charset=utf-8"}
+    walls = [(f"{vendor} challenge page", html, page.encode()) for vendor, page in _VENDOR_CHALLENGES.items()]
+    walls.append(("a cf-mitigated answer", {**html, "cf-mitigated": "challenge"}, b"<p>Jobs</p>"))
+    looked_on: list = []                       # (async or not, looked at on the main thread)
+    keep_look = rf._looked_at
+
+    def looked(*a):
+        looked_on.append((asyncio_running(), threading.current_thread() is threading.main_thread()))
+        return keep_look(*a)
+
+    def asyncio_running() -> bool:
+        try:
+            asyncio.get_running_loop()
+            return True
+        except RuntimeError:
+            return False
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfr-", dir=os.environ.get("TMPDIR") or None))
+    rf._looked_at = looked
+    try:
+        with _CfrNet(tmp / "route.json"):
+            n = 0
+            for aio in (False, True):
+                which = "pass_through_async" if aio else "pass_through"
+                for kind, frame, said in (("document", top, "the page's own document"),
+                                          ("document", inner, "a frame's document"),
+                                          ("xhr", top, "an XHR's HTML answer"),
+                                          ("fetch", top, "a fetch's HTML answer")):
+                    for what, headers, body in walls:
+                        n += 1
+                        host = f"r{n}.{_CFR}"
+                        url = f"https://{host}/careers"
+                        rule = not aio and n % 2 == 0          # (every other one through route_rule)
+                        answer = Answer(url, headers, body, aio)
+                        route = Route(url, kind, answer, aio, frame)
+                        refused: dict = {}
+                        got, exc = _cfr_raised(lambda: through(route, refused, aio, rule))
+                        door = "route_rule" if rule else which
+                        if exc is not None or route.log != ["fetch", "abort blockedbyclient"]:
+                            errors += fail(f"{door} handed the browser {said}, {what}, as {route.log} "
+                                           f"({exc!r}): a challenge is aborted, never fulfilled")
+                        if not (isinstance(got, str) and "challenge" in got):
+                            errors += fail(f"{door} did not say why it refused {said}, {what}: {got!r}")
+                        if host not in refused:
+                            errors += fail(f"{door}: {said}, {what}, is not one of the page's refusals: {refused}")
+                        if not ats.refused_host(url):
+                            errors += fail(f"{door}: {said}, {what}, did not refuse {host} for the run")
+                        if rf.top_document(route) != (kind == "document" and frame is top):
+                            errors += fail(f"render_fetch.top_document reads {said} as "
+                                           f"{'not ' if kind == 'document' and frame is top else ''}the page's own")
+                        again = Route(f"https://{host}/next", "document", Answer(url, html, b"<p>ok</p>", False),
+                                      False, top)
+                        rf.route_rule(again, refused)
+                        if again.log != ["abort blockedbyclient"]:
+                            errors += fail(f"after {said}, {what}, the next request to {host} went {again.log}, "
+                                           f"not aborted unsent")
+                # NOT READ, NOT REFUSED: a script carrying a marker, a JSON answer carrying one, a plain page
+                for kind, headers, body, said in (
+                        ("script", {"content-type": "application/javascript"},
+                         b"var dd={}; document.write('<div id=\"px-captcha\"></div>'); var sucuri_cloudproxy_js='';",
+                         "a script whose body carries vendors' markers"),
+                        ("xhr", {"content-type": "application/json"},
+                         json.dumps({"note": "px-captcha geo.captcha-delivery.com sucuri_cloudproxy_js"}).encode(),
+                         "a JSON answer whose body carries vendors' markers"),
+                        ("document", html, _ORDINARY_PROTECTED_PAGE.encode(), "an ordinary page")):
+                    n += 1
+                    host = f"r{n}.{_CFR}"
+                    url = f"https://{host}/x"
+                    answer = Answer(url, headers, body, aio)
+                    route = Route(url, kind, answer, aio, top)
+                    refused = {}
+                    got, exc = _cfr_raised(lambda: through(route, refused, aio, False))
+                    if exc is not None or route.log != ["fetch", "fulfill"] or got:
+                        errors += fail(f"{which} did not hand over {said} as it came: {route.log} {got!r} {exc!r}")
+                    if kind != "document" and answer.reads:
+                        errors += fail(f"{which} read {said}: a script's or a JSON answer's body is never read "
+                                       f"for a challenge")
+                    if refused or ats.refused_host(url):
+                        errors += fail(f"{which} refused {host} for {said}")
+    finally:
+        rf._looked_at = keep_look
+        shutil.rmtree(tmp, ignore_errors=True)
+    # (pass_through runs on the caller's thread; pass_through_async's look is never on the event loop's)
+    if not looked_on or any(loop and main for loop, main in looked_on):
+        errors += fail(f"pass_through_async looked at an answer on the event loop, not off it (asyncio.to_thread): "
+                       f"{sorted(set(looked_on))}")
     return errors
 
 
@@ -147830,6 +149496,8 @@ def main() -> int:
     errors += check_a_refusal_is_shared_by_every_step_of_the_run()
     errors += check_a_challenge_is_never_read_as_content()
     errors += check_a_challenge_page_the_logo_and_board_readers_meet_refuses_the_host()
+    errors += check_a_vendor_challenge_page_refuses_the_host_at_every_plain_door()
+    errors += check_a_streamed_answer_is_looked_at_and_handed_on_whole()
     errors += check_a_long_retry_after_is_never_asked_early()
     errors += check_a_robots_txt_that_refuses_lets_nothing_out()
     errors += check_resolve_never_hands_a_refusal_on_as_an_address()
@@ -147866,14 +149534,18 @@ def main() -> int:
     errors += check_a_board_on_a_host_refused_this_run_is_unread_never_zero()
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
+    errors += check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_runs()
     errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
     errors += check_every_crawling_browser_context_runs_no_worker()
+    errors += check_every_browser_we_launch_can_reach_no_site_by_itself()
     errors += check_a_documents_speculation_rules_never_reach_the_browser()
     errors += check_no_page_script_can_add_speculation_rules_or_reach_round_the_route()
     errors += check_a_real_browser_sends_no_speculation_request_round_the_route()
+    errors += check_a_real_browser_we_launch_reaches_no_site_by_itself()
     errors += check_a_browser_drops_a_request_while_its_hosts_one_probe_is_pending()
     errors += check_a_browser_refusal_check_that_raises_is_a_no()
     errors += check_every_redirect_hop_a_browser_takes_is_asked_first()
+    errors += check_the_route_never_hands_the_browser_a_challenge()
     errors += check_a_429_a_browser_hears_holds_the_host_for_every_door()
     errors += check_the_board_finders_plain_request_notes_what_refuses_it()
     errors += check_the_board_finders_network_error_answers_the_gates_one_probe()
@@ -148086,6 +149758,8 @@ def main() -> int:
     errors += check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler()
     errors += check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler()
     errors += check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site()
+    errors += check_a_note_from_a_refused_site_is_neither_taken_nor_applied()
+    errors += check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds()
     errors += check_records_that_will_not_read_hold_the_desk()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()

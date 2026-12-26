@@ -334,10 +334,13 @@ _CHALLENGE_PAGE = re.compile(r"window\._cf_chl_opt\b|/\.well-known/sgcaptcha\b|\
                              r"\bcf-browser-verification\b|"
                              r"<title>\s*Attention Required! \| Cloudflare\s*</title>|"
                              # OTHER VENDORS' CHALLENGE PAGES (2026-12-26, "comply with cloudflare"):
-                             # Imperva/Incapsula's, PerimeterX's, DataDome's, Sucuri's and DDoS-Guard's
-                             # own markers - the page they serve in place of the site (Incapsula's
-                             # challenge frame, not the script it adds to ordinary pages), never a
-                             # script tag an ordinary protected page also carries
+                             # each vendor's own marker of the page it serves in place of the site -
+                             # Imperva/Incapsula's challenge frame (not the script it adds to ordinary
+                             # pages) and incident ID, PerimeterX's px-captcha, DataDome's captcha
+                             # frame, Sucuri's cloudproxy script, DDoS-Guard's title, and "Pardon Our
+                             # Interruption", the title of Imperva's bot page (Distil Networks' before
+                             # Imperva bought it, not DDoS-Guard's) - never a script tag an ordinary
+                             # protected page also carries
                              r"_Incapsula_Resource\?CWUDNSAI=|Incapsula incident ID|\bpx-captcha\b|"
                              r"geo\.captcha-delivery\.com|\bsucuri_cloudproxy_js\b|"
                              r"<title>\s*(?:DDoS-Guard|Pardon Our Interruption)\s*</title>", re.I)
