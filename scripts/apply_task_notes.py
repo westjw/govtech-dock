@@ -37,6 +37,14 @@ FIVE KINDS, because the useful answer on a company's website is often not
 EVERY NOTE IS VALIDATED AFTER IT IS APPLIED AND ROLLED BACK IF IT BREAKS
 ANYTHING. A note that cannot land stays pending and says why, rather than being
 silently discarded - the person who wrote it is not here to be asked again.
+
+NOTHING READ OFF A SITE THAT REFUSED THE CRAWLER IS APPLIED (2026-12-26, the
+owner's "comply with cloudflare"). The endpoint takes no note from a refused
+site (admin.act_task_note), and the records change between a note's staging
+and its applying, so every note - a "nothing here" and its manual check too -
+is asked again here before anything is read or written (held_back): the page
+it was taken on, the address it records, the board that address names, and
+the company with its own addresses. A note held back stays pending, with why.
 """
 from __future__ import annotations
 
@@ -44,23 +52,27 @@ import argparse
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import add_company                                      # noqa: E402
 import admin                                            # noqa: E402
+import ats                                              # noqa: E402
 import coverage                                         # noqa: E402
+import page_belt                                        # noqa: E402
 import posts_at                                         # noqa: E402
 
+# (read and written in admin.DATA, resolved at call time, so a sandboxed test
+# reads and writes its sandbox and never the real file, 2026-12-26)
 NOTES = "task_notes.json"
 
 
 def pending() -> list:
     try:
-        return [n for n in json.loads((DATA / NOTES).read_text())
+        return [n for n in json.loads((admin.DATA / NOTES).read_text())
                 if not n.get("applied")]
     except Exception:                                   # noqa: BLE001
         return []
@@ -87,8 +99,35 @@ def _where(value: str) -> tuple[str, str | None, str]:
     return "other", None, v
 
 
-def apply_one(note: dict, c: dict) -> tuple[bool, str]:
-    """Put one note onto one company record. Returns (changed, what happened)."""
+def held_back(note: dict, c: dict, held) -> str:
+    """Why this note is not applied, or "": it names no web page it was
+    taken on, so it cannot be checked; or admin.desk_refusal's reason
+    (`held`, an admin._DeskRefusals over the companies `c` is one of) for
+    that page, the address the note records, the board that address names,
+    and the company with its own addresses - the endpoint's own questions,
+    asked again."""
+    saw = str(note.get("saw") or "").strip()
+    if not (re.match(r"https?://", saw, re.I) and ats.refusal_key(saw)):
+        return ("it names no web page it was taken on, so it cannot be checked against the sites "
+                "that refused the crawler")
+    value = str(note.get("value") or "").strip()
+    why = held.why(c.get("id"), [saw] + ([value] if re.match(r"https?://", value, re.I) else []),
+                   page_belt._block_from_url(value) if note.get("kind") == "board" else None, own=True)
+    return f"{admin.desk_skipped(why)}: {why}" if why else ""
+
+
+def apply_one(note: dict, c: dict, held=None) -> tuple[bool, str]:
+    """Put one note onto one company record. Returns (changed, what happened).
+
+    ASKED AGAIN FIRST, EVERY KIND (2026-12-26, "comply with cloudflare"):
+    held_back, before anything is read or written; a note it names a reason
+    for is not applied (False, "not applied: ..."), and main leaves it
+    pending. `held`: the run's admin._DeskRefusals (main keeps one for every
+    note); without one, the records on file are read here."""
+    held = admin._DeskRefusals() if held is None else held
+    why = held_back(note, c, held)
+    if why:
+        return False, f"not applied: {why}"
     kind, value = note.get("kind"), note.get("value")
     was_ats = c.get("ats") or {}
 
@@ -107,6 +146,13 @@ def apply_one(note: dict, c: dict) -> tuple[bool, str]:
             # public card link a page nobody could read - the note stays
             # pending with the reason, for a person.
             return False, f"no board found behind that address ({'; '.join(notes)[:60]})"
+        # (the board or careers page the page names, before it is wired - as
+        # Add board asks it, page_belt.act_board)
+        if block.get("type") not in (None, "unknown"):
+            ref = block.get("ref")
+            said = held.why(None, [ref] if isinstance(ref, str) and ref.startswith("http") else [], block)
+            if said:
+                return False, f"not applied: {admin.desk_skipped(said)}: the board that page names: {said}"
         if (block.get("type") == "html"
                 and was_ats.get("type") in coverage.STRUCTURED):
             return False, (f"would replace a {was_ats.get('type')} board with a "
@@ -176,10 +222,12 @@ def main() -> int:
         print("no task notes waiting")
         return 0
 
-    rows = json.loads((DATA / NOTES).read_text())
+    rows = json.loads((admin.DATA / NOTES).read_text())
     companies = admin.read_companies()
     by_id = {c["id"]: c for c in companies}
+    held = admin._DeskRefusals(companies, admin.read("board.json", {}))
     done, failed = [], []
+    landed = []         # (the notes themselves that applied: what is marked, and whose checks are written)
 
     for note in todo:
         cid = note.get("company_id")
@@ -189,7 +237,7 @@ def main() -> int:
                            "no such company - merged away since the note"))
             continue
         before = json.loads(json.dumps(c))
-        ok, what = apply_one(note, c)
+        ok, what = apply_one(note, c, held)
         if not ok:
             c.clear(); c.update(before)
             failed.append((cid, note.get("kind"), what))
@@ -201,6 +249,7 @@ def main() -> int:
             failed.append((cid, note.get("kind"), err))
             continue
         done.append((cid, note.get("kind"), what))
+        landed.append(note)
         for r in rows:
             if (r.get("company_id") == cid and r.get("kind") == note.get("kind")
                     and r.get("at") == note.get("at")):
@@ -212,6 +261,8 @@ def main() -> int:
         print(f"  {kind:9} {cid[:26]:28} {what[:52]}")
     for cid, kind, why in failed:
         print(f"  PENDING {kind:9} {str(cid)[:22]:24} {str(why)[:48]}")
+        if len(str(why)) > 48:
+            print(f"{'':12}{str(why)[:400]}")       # (the whole reason: a held note says why)
 
     if not a.write or not done:
         if done:
@@ -231,8 +282,10 @@ def main() -> int:
     # The "nothing" notes become manual checks, so the worklist stops
     # offering the company for STALE_DAYS. Staged file, written after the map
     # landed, so a refused map write leaves no orphan check behind.
-    checks = {n["company_id"]: n["_check"] for n in todo if n.get("_check")
-              and any(d[0] == n.get("company_id") and d[1] == "nothing" for d in done)}
+    # (from the notes that LANDED, 2026-12-26: matched on company and kind
+    # alone, a "nothing here" held back took the manual check of another that
+    # landed for the same company)
+    checks = {n["company_id"]: n["_check"] for n in landed if n.get("_check")}
     if checks:
         man = admin.read("manual.json", {"checks": {}, "postings": []})
         man.setdefault("checks", {}).update(checks)
@@ -241,12 +294,14 @@ def main() -> int:
     # RE-READ BEFORE MARKING. The admin appends to this file while this runs;
     # rewriting the copy read before the board fetches would drop any note
     # saved in between. Rows are matched on (company, kind, at), and a note
-    # this run never saw is left exactly as it was.
-    applied = {(cid, kind, n.get("at")) for n in todo
-               for cid, kind, _ in done
-               if n.get("company_id") == cid and n.get("kind") == kind}
+    # this run never saw is left exactly as it was. ONLY THE NOTES THAT LANDED
+    # (2026-12-26): matched on company and kind, a note left pending - one
+    # held back because its site refused the crawler included - was marked
+    # applied whenever another of the same company and kind landed beside it,
+    # and dropped without a word.
+    applied = {(n.get("company_id"), n.get("kind"), n.get("at")) for n in landed}
     try:
-        rows = json.loads((DATA / NOTES).read_text())
+        rows = json.loads((admin.DATA / NOTES).read_text())
     except Exception:                                   # noqa: BLE001
         rows = []
     for r in rows:

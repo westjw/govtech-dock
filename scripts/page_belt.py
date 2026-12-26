@@ -169,6 +169,8 @@ def context(companies: list, board: dict) -> dict:
         "names": {c["id"]: c.get("name") for c in companies},
         "scrub": admin.read(SCRUB, {}),
         "reviews": admin.read("page_reviews.json", {}),
+        # held_back's: the records it reads (made the first time it asks) and its answers
+        "of": (companies, board), "refusals": None, "held": {},
     }
 
 
@@ -239,6 +241,25 @@ def on_scrub(c: dict, ctx: dict) -> bool:
                 or c["id"] in (ctx["scrub"] or {}))
 
 
+def held_back(c: dict, ctx: dict) -> str:
+    """Why the desk sends no person to this company's pages, or "": the rule
+    the Scrub tab holds its rows back by (admin.scrub_split, of_row - the
+    company, its board block and every address on file). Asked once a
+    company in a context, and only where a screen needs it.
+
+    THE BELT IS NO WAY ROUND THE SCRUB TAB'S HOLD (2026-12-26, "comply with
+    cloudflare"). on_scrub stays the tab's rule before the hold - the tab
+    splits its rows by this - but the jobs box and the checklist no longer
+    say "on the Scrub tab, due now", link the refused careers page or offer
+    the Scrub queue for a company the tab holds back."""
+    memo = ctx["held"]
+    if c["id"] not in memo:
+        if ctx["refusals"] is None:
+            ctx["refusals"] = admin._DeskRefusals(*ctx["of"])
+        memo[c["id"]] = ctx["refusals"].of_row({"id": c["id"]})
+    return memo[c["id"]]
+
+
 # --------------------------------------------------------------- checklist
 
 def _item(key, green, state, detail="", queue=None, **extra) -> dict:
@@ -249,9 +270,23 @@ def _item(key, green, state, detail="", queue=None, **extra) -> dict:
             "state": state, "detail": detail, "queue": queue, **extra}
 
 
-def jobs_box(c: dict, ctx: dict) -> dict:
+def jobs_box(c: dict, ctx: dict, linked: bool = True) -> dict:
     """The drawing's JOBS box: the board by name, whether we can read it,
-    and when a person last swept it."""
+    and when a person last swept it.
+
+    HELD BACK, NOT LINKED (2026-12-26, "comply with cloudflare"). The board
+    or careers page on file is `address`; `url`, the link, is None where
+    `held` says why it is not linked - shown as text, as RENDER.blocked
+    shows a blocked site. For a company the Scrub tab's rule takes, that is
+    the tab's own hold (held_back): such a company is not `on_scrub`, since
+    the tab does not list it, and `scrub_held` says the tab would but for
+    the hold. For any other company it is desk_refusal of the company and
+    this address with its board - a company held only by another address
+    keeps a link to a board that refused nothing. `held_back`: why Submit to
+    workflow (act_scrub) refuses the company ("" where it takes it).
+    `linked=False` - the checklist, which shows no address - asks the hold
+    only where the Scrub tab's rule takes the company (of_row reads every
+    address on file, so a loop over the whole map asks it only there)."""
     import posts_at as _pa
     ats = c.get("ats") or {}
     kind = ats.get("type") or "unknown"
@@ -266,8 +301,13 @@ def jobs_box(c: dict, ctx: dict) -> dict:
     readable, why = board_verdict(c, ctx["orgs"].get(c["id"]))
     pa = c.get("posts_at")
     cad = cadence(c["id"], ctx)
+    scrub = on_scrub(c, ctx)
+    back = held_back(c, ctx) if (scrub or linked) else ""
+    held = back if (scrub or not back or not url) else ctx["refusals"].why(
+        c["id"], [url], ats if kind != "unknown" else None)      # (the block as of_row passes it)
     return {
-        "type": kind, "name": ATS_NAME.get(kind, kind), "url": url,
+        "type": kind, "name": ATS_NAME.get(kind, kind), "url": None if held else url,
+        "address": url, "held": held if url else "", "held_back": back,
         "readable": bool(readable), "why": why,
         "open_roles": org.get("open_roles", 0) or 0,
         "checked": h.get("checked"),
@@ -276,9 +316,11 @@ def jobs_box(c: dict, ctx: dict) -> dict:
                      if isinstance(pa, dict) else None),
         "last_swept": cad["last_swept"], "due": cad["due"],
         "due_on": cad["due_on"],
-        # on the Scrub tab by the tab's own rule, and separately whether it
-        # was sent from the belt (which puts it at the top)
-        "on_scrub": on_scrub(c, ctx),
+        # on the Scrub tab by the tab's own rule - listed there, so not held
+        # back - and separately whether it was sent from the belt (which puts
+        # it at the top)
+        "on_scrub": scrub and not back,
+        "scrub_held": scrub and bool(back),
         "sent_from_belt": c["id"] in (ctx["scrub"] or {}),
     }
 
@@ -309,11 +351,16 @@ def checklist(c: dict, ctx: dict) -> list:
     # a careers page whose scan produced a verdict, a place they post that
     # has nothing to capture (an outside recruiter, email), or a capture
     # swept within the cadence.
-    jb = jobs_box(c, ctx)
+    jb = jobs_box(c, ctx, linked=False)
     pa = c.get("posts_at")
     reach = _pa.reach(pa) if pa else None
     swept = jb["last_swept"]
     scrubq = "scrub" if jb["on_scrub"] else None
+    # HELD BACK FROM THE SCRUB TAB (2026-12-26, "comply with cloudflare"): no
+    # queue link, no "sweep due", and the reason in the detail - green, red
+    # and `cadence` exactly as before, so the sign-off loss test (reds) reads
+    # what it read
+    held = f"held back from the Scrub tab: {jb['held_back']}" if jb["scrub_held"] else ""
     if jb["type"] in admin.STRUCTURED_ATS or (jb["type"] == "html" and jb["readable"]):
         out.append(_item("board", jb["readable"],
                          f"{jb['name']}{'' if jb['readable'] else ' - not reading'}",
@@ -325,14 +372,17 @@ def checklist(c: dict, ctx: dict) -> list:
         # `cadence` marks a red that is ONLY the sweep coming due: nothing was
         # taken off the page, so an approved page is not reported as having
         # LOST its board every 14 days
-        out.append(_item("board", not jb["due"],
-                         (f"swept {swept}" + (" - sweep due" if jb["due"] else "")
-                          if swept else "never swept by hand"),
-                         jb["why"] if jb["type"] == "html"
-                         else f"posts on {jb['posts_at']['label']}",
+        sweep = f"swept {swept}" if swept else "never swept by hand"
+        if held:
+            sweep += " - held back"
+        elif swept and jb["due"]:
+            sweep += " - sweep due"
+        out.append(_item("board", not jb["due"], sweep,
+                         held or (jb["why"] if jb["type"] == "html"
+                                  else f"posts on {jb['posts_at']['label']}"),
                          queue=scrubq, cadence=bool(swept and jb["due"])))
     else:
-        out.append(_item("board", False, "no board on file", jb["why"],
+        out.append(_item("board", False, "no board on file", held or jb["why"],
                          queue=scrubq or ("boards" if cid in ctx["boards_q"] else None)))
 
     # DESCRIPTION / WRITE-UP, one item to the owner. Green: a write-up is on
@@ -707,7 +757,12 @@ def act_board(body: dict) -> dict:
     page names, before that is asked. Where it names a reason - or the
     crawler's record of refused sites will not read - nothing is written,
     no sweep is stamped, and the answer is admin.desk_refused_board's
-    (DESK_SKIPPED, refused: true, no "wire anyway").
+    (DESK_SKIPPED, refused: true, no "wire anyway"). The company is asked
+    with its own addresses too (2026-12-26, desk_refusal's `own`): a company
+    whose website, careers page, board or openings page refused the crawler
+    - the link check, the profile reader, the logo read - is wired to no
+    board, as the Scrub tab holds it back; its board's platform is not
+    counted, so a company on Workday or Rippling can move to a clean board.
     """
     import add_company
     import discover_ats
@@ -720,7 +775,7 @@ def act_board(body: dict) -> dict:
     c = _find(companies, body.get("id"))
     if not c:
         return {"error": "company not found"}
-    held = admin.desk_refusal(c["id"], [url], block=_block_from_url(url), companies=companies)
+    held = admin.desk_refusal(c["id"], [url], block=_block_from_url(url), companies=companies, own=True)
     if held:
         return admin.desk_refused_board(held)
     force = bool(body.get("force"))
@@ -825,12 +880,24 @@ def act_board(body: dict) -> dict:
 
 
 def act_scrub(body: dict) -> dict:
-    """"Submit to workflow": put this company on the manual scrub list."""
+    """"Submit to workflow": put this company on the manual scrub list.
+
+    NOT ONE THE SCRUB TAB HOLDS BACK (2026-12-26, "comply with cloudflare"):
+    the tab lists no company held_back names (admin.scrub_split), so this
+    said "<name> is on the scrub list" of a company no list would show.
+    Such a company is refused, nothing written, with the reason - or, where
+    the crawler's record of refused sites will not read, that."""
     cid = (body.get("id") or "").strip()
     companies = admin.read_companies()
     c = _find(companies, cid)
     if not c:
         return {"error": "company not found"}
+    held = admin._DeskRefusals(companies, admin.read("board.json", {})).of_row({"id": cid})
+    if held:
+        return {"error": f"Not sent: {admin.desk_skipped(held)}. {c['name']} is held back from the Scrub "
+                         f"tab: {held[:1].upper()}{held[1:]}. Nothing was written (owner, 2026-12-25: "
+                         f"\"comply with cloudflare\").",
+                "refused": True}
     rows = admin.read(SCRUB, {})
     row = dict(rows.get(cid) or {})
     row.update({"sent_on": _today(), "sent_by": _by(body), "from": "page belt"})

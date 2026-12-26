@@ -4382,8 +4382,10 @@ class _DeskRefusals:
                                                             board=self.board, last_run=self.by_host)
         return self._recorded
 
-    def why(self, cid: str | None = None, urls=(), block: dict | None = None) -> str:
-        """desk_refusal's answer for this company, these addresses, this board block."""
+    def why(self, cid: str | None = None, urls=(), block: dict | None = None, own: bool = False) -> str:
+        """desk_refusal's answer for this company, these addresses, this board
+        block - and, with `own`, every address of the company's own
+        (own_urls), asked as these are save the platform clause."""
         c = self.byid.get(cid) if cid else None
         name = (c or {}).get("name") or cid or "this company"
         if c is not None:
@@ -4397,6 +4399,19 @@ class _DeskRefusals:
         if cid and cid in self.by_co:
             return (f"{name}'s board refused the last GitHub run ({self.by_co[cid][:120]}): a refused site is "
                     f"not asked again from this machine")
+        if own and c is not None:
+            # A COMPANY WHOSE OWN SITE REFUSED THE CRAWLER (2026-12-26, "comply
+            # with cloudflare"): its website, careers page or board, the board's
+            # own address or where it posts, on a host that refused - the link
+            # check, the profile reader, the logo read, the ledger - holds the
+            # company, as the Scrub tab holds it (of_row). Not its board's
+            # PLATFORM: an address on Workday while the Mac's read is paused, or
+            # on Rippling or Gusto, is left out, so such a company can still be
+            # captured from another site or wired onto a clean board (a company
+            # whose board there refused the last GitHub run is held above).
+            said = self._addresses(self.own_urls(cid), platforms=False)
+            if said:
+                return said if desk_skipped(said) == DESK_UNREAD else f"{name}'s own address is held: {said}"
         kind = ((block or {}).get("type") or "").lower()
         if kind in self.platforms:
             return self.platforms[kind]
@@ -4408,11 +4423,20 @@ class _DeskRefusals:
                         f"site is not asked again from this machine")
             address = _block_address(block)
             urls += [address] if address else []
+        return self._addresses(urls)
+
+    def _addresses(self, urls, platforms: bool = True) -> str:
+        """why()'s answer for these addresses alone, or "". `platforms`: an
+        address on a platform the desk asks nothing of today (DESK_PLATFORMS_REFUSED,
+        Workday while paused) is held for that; False leaves such an address
+        out altogether (why()'s `own`)."""
         for u in urls:
             if not u:
                 continue
             plat = _platform_of(u)
             if plat in self.platforms:
+                if not platforms:
+                    continue
                 return self.platforms[plat]
             k = ats.refusal_key(u)
             if k and k in self.by_host:
@@ -4435,6 +4459,23 @@ class _DeskRefusals:
                 return f"{k} refused the crawler earlier ({why[:120]}), so nothing more is sent there"
         return ""
 
+    def own_urls(self, cid) -> list:
+        """The company's own addresses, as its record and the last run name
+        them: the website, the careers page or board on file (an http ref),
+        the board's own address (board.json's board_url) and every place it
+        posts (posts_at) - of_row's, a queue row's own aside."""
+        c = self.byid.get(cid) or {}
+        a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
+        posts = c.get("posts_at") if isinstance(c.get("posts_at"), list) else [c.get("posts_at")]
+        if self._orgs is None:
+            self._orgs = {o.get("id"): o for o in self.board.get("organizations") or [] if isinstance(o, dict)}
+        org = self._orgs.get(cid) or {}
+        urls = [c.get("website"),
+                a.get("ref") if isinstance(a.get("ref"), str) and a.get("ref", "").startswith("http") else None,
+                org.get("board_url")]
+        urls += [p.get("url") for p in posts if isinstance(p, dict)]
+        return [u for u in urls if isinstance(u, str) and u]
+
     def of_row(self, r: dict) -> str:
         """Why a queue row a person's browser would be sent to is held back,
         or "": the company (its board, its place in Blocked boards), its
@@ -4446,26 +4487,22 @@ class _DeskRefusals:
         c = self.byid.get(cid) or {}
         a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
         block = a if (a.get("type") or "unknown") != "unknown" else None
-        posts = c.get("posts_at") if isinstance(c.get("posts_at"), list) else [c.get("posts_at")]
-        if self._orgs is None:
-            self._orgs = {o.get("id"): o for o in self.board.get("organizations") or [] if isinstance(o, dict)}
-        org = self._orgs.get(cid) or {}
-        urls = [r.get("website"), r.get("url"), c.get("website"),
-                a.get("ref") if isinstance(a.get("ref"), str) and a.get("ref", "").startswith("http") else None,
-                org.get("board_url")]
-        urls += [p.get("url") for p in posts if isinstance(p, dict)]
-        return self.why(cid, [u for u in urls if isinstance(u, str) and u], block)
+        urls = [u for u in (r.get("website"), r.get("url")) if isinstance(u, str) and u]
+        return self.why(cid, urls + self.own_urls(cid), block)
 
 
 def desk_refusal(cid: str | None = None, urls=(), block: dict | None = None,
-                 companies: list | None = None, board: dict | None = None) -> str:
+                 companies: list | None = None, board: dict | None = None, own: bool = False) -> str:
     """Why the desk must send no crawler request for this company, these
     addresses or this board block - a sentence - or "" when it may. See the
     comment above DESK_PLATFORMS_REFUSED. Reads companies.json and board.json
     itself unless handed them (never through read_companies: that is the
     journal's before-image). One call's records (_DeskRefusals); a queue that
-    asks of every row keeps one _DeskRefusals for them all."""
-    return _DeskRefusals(companies, board).why(cid, urls, block)
+    asks of every row keeps one _DeskRefusals for them all. `own` asks the
+    company's own addresses too (_DeskRefusals.own_urls, its board's platform
+    left out), as a capture, a board pasted at the desk and a task note do
+    (2026-12-26, "comply with cloudflare")."""
+    return _DeskRefusals(companies, board).why(cid, urls, block, own=own)
 
 
 def desk_refused_answer(why: str) -> dict:
@@ -4485,6 +4522,20 @@ def desk_refused_capture(why: str) -> dict:
             if desk_skipped(why) == DESK_UNREAD else
             "a site that refused the crawler is not captured by hand either")
     return {"error": f"Not captured: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
+                     f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
+            "refused": True}
+
+
+def desk_refused_note(why: str) -> dict:
+    """The error act_task_note gives where desk_refusal names the page a note
+    was taken on, the address it records, the board that address names or
+    the company (2026-12-26, "comply with cloudflare"): nothing is written,
+    so apply_task_notes.py has nothing to apply. Where the reason is that
+    the crawler's record of refused sites would not read, it says that."""
+    tail = ("a note is taken only once it can be checked against that record"
+            if desk_skipped(why) == DESK_UNREAD else
+            "what a person read off a site that refused the crawler is not kept either")
+    return {"error": f"Not noted: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. Nothing was "
                      f"written: {tail} (owner, 2026-12-25: \"comply with cloudflare\").",
             "refused": True}
 
@@ -6188,6 +6239,12 @@ def act_capture(body: dict) -> dict:
     from (no page_url, or one with no host) cannot be checked at all, and is
     refused the same way, nothing written; and where the crawler's record
     of refused sites will not read, nothing is taken (desk_refused_capture).
+    Nor is anything taken for a company whose own site refused the crawler
+    (2026-12-26): its website, careers page or board, the board's own
+    address or where it posts on a host that refused (desk_refusal's `own`,
+    the addresses the Scrub tab holds a row back for), its board's platform
+    aside - a company on Workday, Rippling or Gusto is still captured from
+    another site.
     """
     cid = body.get("company_id")
     companies = read_companies()
@@ -6203,7 +6260,7 @@ def act_capture(body: dict) -> dict:
                 "refused": True}
     asked = [page] + [j.get("url") for j in raw if isinstance(j, dict)]
     refused = desk_refusal(cid, [u.strip() for u in asked if isinstance(u, str) and u.strip()],
-                           companies=companies)
+                           companies=companies, own=True)
     if refused:
         return desk_refused_capture(refused)
     # "I LOOKED AND THERE IS NOTHING HERE" IS THE COMMONEST OUTCOME ON THIS
@@ -6356,8 +6413,10 @@ def act_submit(body: dict) -> dict:
     if kind not in ("company", "job"):
         return {"error": "kind must be company or job"}
     url = clean_url(body.get("url"))
-    if kind == "company" and not url:
-        return {"error": "a company submission needs a URL"}
+    # (a job too, 2026-12-26: a job with no link raised TypeError at `why=url[:120]`,
+    # and could never be approved - act_capture takes no capture that names no page)
+    if not url:
+        return {"error": f"a {kind} submission needs a URL"}
     if kind == "job" and not (body.get("title") or "").strip():
         return {"error": "a job submission needs a title"}
     subs = read("submissions.json", {"items": []})
@@ -6823,6 +6882,18 @@ def act_task_note(body: dict) -> dict:
 
     Nothing here is validated as true - a person typed it. What IS validated
     is the shape, because a note nobody can act on later is not a note.
+
+    NOTHING FROM A SITE THAT REFUSED THE CRAWLER (2026-12-26, "comply with
+    cloudflare"). A note is what a person read off a page in their own
+    browser, and apply_task_notes.py applies it: a board, a "nothing here"
+    (the empty-handed report act_capture refuses), a founding year or a
+    website read off a refused site is that site asked again by hand. So a
+    note names the http(s) page it was taken on, as a capture does, and
+    desk_refusal is asked of that page, the address the note records (a
+    board, a website, where they post), the board that address names, and
+    the company with its own addresses (`own`); where it names a reason, or
+    the crawler's record of refused sites will not read, nothing is written
+    (desk_refused_note). apply_task_notes.py asks again before it applies.
     """
     kind = (body.get("kind") or "").strip().lower()
     cid = (body.get("company_id") or "").strip()
@@ -6833,7 +6904,8 @@ def act_task_note(body: dict) -> dict:
         return {"error": f"kind must be one of {sorted(KINDS)}"}
     if not cid:
         return {"error": "a note has to name the company it is about"}
-    if not any(c["id"] == cid for c in read_companies()):
+    companies = read_companies()
+    if not any(c["id"] == cid for c in companies):
         return {"error": f"no company with id {cid!r}"}
     # "nothing here" is the one kind whose value may be empty: it IS the
     # finding. Everything else without a value is an empty record.
@@ -6848,6 +6920,17 @@ def act_task_note(body: dict) -> dict:
         this_year = dt.date.today().year
         if not (value.isdigit() and 1800 <= int(value) <= this_year):
             return {"error": f"a founding year is four digits between 1800 and {this_year}"}
+    page = body.get("page_url").strip() if isinstance(body.get("page_url"), str) else ""
+    if not (re.match(r"https?://", page, re.I) and ats.refusal_key(page)):
+        return {"error": "Not noted: it names no web page it was taken on (page_url, an http or https "
+                         "address), so it cannot be checked against the sites that refused the crawler. "
+                         "Nothing was written (2026-12-26: \"comply with cloudflare\").",
+                "refused": True}
+    held = desk_refusal(cid, [page] + ([value] if re.match(r"https?://", value, re.I) else []),
+                        block=_page_belt()._block_from_url(value) if kind == "board" else None,
+                        companies=companies, own=True)
+    if held:
+        return desk_refused_note(held)
 
     path = DATA / "task_notes.json"
     try:
@@ -6862,7 +6945,7 @@ def act_task_note(body: dict) -> dict:
         # reason every ruling here stores its brief: a note whose context is
         # gone cannot be checked later, and this project treats a label
         # without its input as useless.
-        "saw": (body.get("page_url") or "").strip() or None,
+        "saw": page,
         "by": "capture-extension",
         "at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "applied": False,
@@ -9082,11 +9165,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             # action asks anything, and this is the net for a request an action
             # sent after it (the crawler's gate stopped it, so nothing went out).
             # Whether anything was written before it is said from the journal.
+            # "Nothing MORE was sent" (2026-12-26): a request the action made
+            # before the records stopped reading may have gone out.
             why, done = _unread_reason(exc), len(journal.WRITTEN)
             wrote = (f"what this action wrote before that stands ({done} journal "
                      f"entr{'y' if done == 1 else 'ies'})" if done else "nothing was written")
             return self._json({"error": f"Not done: {desk_skipped(why)}. {why[:1].upper()}{why[1:]}. "
-                                        f"Nothing was sent to the site, and {wrote}.",
+                                        f"Nothing more was sent to the site, and {wrote}.",
                                "refused": True}, 400)
         except Exception as exc:
             return self._json({"error": f"{type(exc).__name__}: {exc}"}, 500)
