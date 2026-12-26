@@ -293,10 +293,16 @@ async def render(url: str) -> tuple[str, str | None]:
 
             async def refused_now() -> str:
                 # the floor's own document refused by the route, then the page
-                # as the browser drew it (render_fetch.challenge_seen)
+                # as the browser drew it (render_fetch.challenge_seen: its host
+                # answered this page with a refusal, or a challenge title),
+                # then its host refused this run by another door
                 if stopped.get("why"):
                     return f"the floor answered the browser with {stopped['why']}"
-                return await render_fetch.challenge_seen(page, refused)
+                why = await render_fetch.challenge_seen(page, refused)
+                if why:
+                    return why
+                earlier = render_fetch.refused_earlier(page.url)
+                return f"the floor's site refused the crawler this run ({earlier[:80]})" if earlier else ""
             await page.route("**/*", only_allowed)
             page.on("response", lambda resp: render_fetch.note_refusal(resp, refused))
             try:
@@ -317,14 +323,18 @@ async def render(url: str) -> tuple[str, str | None]:
             except Exception:                                  # noqa: BLE001
                 pass
             await page.wait_for_timeout(2500)
-            if stopped.get("why"):
-                # (the floor's own document, refused by the route while it drew)
-                return "", f"the floor answered the browser with {stopped['why']}; nothing is read off it"
-            if not await asyncio.to_thread(robots.allowed, page.url):
-                return "", "robots.txt asks crawlers not to read the page it landed on"
+            # A REFUSAL IS ASKED BEFORE robots.txt IS (2026-12-26, "comply with
+            # cloudflare"; review round 8): the floor's own document refused by
+            # the route while it drew, its host refusing the page (a frame, an
+            # XHR or an <object> the route refused as a challenge) or the run,
+            # a challenge title. robots.allowed answers no for a host refused
+            # this run, so asked first it told each of those as robots.txt
+            # closing the page.
             no = await refused_now()
             if no:
                 return "", f"{no}; nothing is read off it"
+            if not await asyncio.to_thread(robots.allowed, page.url):
+                return "", "robots.txt asks crawlers not to read the page it landed on"
             if not await expand(page):
                 return "", "a control on the page left the list, and the browser could not come back to it"
             no = await refused_now()

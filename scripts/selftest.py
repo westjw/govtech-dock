@@ -68907,6 +68907,79 @@ def check_the_board_finder_keeps_its_clock_and_its_manners() -> int:
         if half["status"] != "error" or half["html"] or "still arriving" not in half["note"]:
             errors += fail(f"a body cut short by the clock is handed back as {half['status']!r} "
                            f"with {len(half['html'])} characters of it")
+        # AN ANSWER STILL ARRIVING WHILE ITS FIRST BYTES ARE LOOKED INTO
+        # (2026-12-26, "comply with cloudflare"; review round 8). _request
+        # reads the first bytes of every answer for a challenge before it
+        # hands the answer back, so when the clock runs out there the answer
+        # is in _ARRIVING, not yet the walk's: land hangs up on it too. A
+        # real listener on this machine (the real _request, robots.txt
+        # stubbed) sends its headers and then one byte every quarter second;
+        # land(body=False) with a 2 s deadline is back by then, the listener
+        # sees its connection closed within 1.5 s of that, and the thread
+        # that was reading has ended. FAILS if land is late, the connection
+        # is left open (the thread asleep in the read for as long as the
+        # server keeps sending) or the thread lives on.
+        import http.server
+        import select
+        import socket
+        import socketserver
+        dripped = {"sent": 0, "closed": None, "stop": False}
+
+        class _Dripper(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", "100000")
+                self.end_headers()
+                began = time.monotonic()
+                try:
+                    while not dripped["stop"] and time.monotonic() - began < 10:
+                        self.wfile.write(b"<")
+                        self.wfile.flush()
+                        dripped["sent"] += 1
+                        if select.select([self.connection], [], [], 0.25)[0] \
+                                and not self.connection.recv(1, socket.MSG_PEEK):
+                            dripped["closed"] = time.monotonic()     # (the reader hung up)
+                            break
+                except OSError:
+                    dripped["closed"] = time.monotonic()             # (hung up on, mid-write)
+                self.close_connection = True
+
+        drip_srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), _Dripper)
+        drip_srv.daemon_threads = True
+        threading.Thread(target=drip_srv.serve_forever, daemon=True).start()
+        drip = f"http://127.0.0.1:{drip_srv.server_address[1]}"
+        before, keep_pause, was = set(_readers()), ats.HOST_PAUSE, fsb._request
+        try:
+            fsb._request, ats.HOST_PAUSE = keep[0], 0.0
+            began = time.monotonic()
+            pr = fsb.land(f"{drip}/careers", f"{drip}/", body=False, deadline=began + 2.0)
+            back = time.monotonic()
+            while dripped["closed"] is None and time.monotonic() < back + 1.5:
+                time.sleep(0.05)
+            left = [t for t in _readers() if t not in before]
+            for t in left:
+                t.join(max(0.0, back + 2.0 - time.monotonic()))
+            if back - began > 3.0 or pr["status"] != "error" or "time was up" not in pr["note"]:
+                errors += fail(f"an answer dripping its first bytes held land for {back - began:.1f}s against a "
+                               f"2s deadline, or came back {pr['status']!r} ({pr['note']!r:.80})")
+            if dripped["closed"] is None or not dripped["sent"]:
+                errors += fail(f"an answer still arriving while its first bytes were looked into was not hung up "
+                               f"on ({dripped['sent']} bytes sent, the connection open 1.5s after the deadline): "
+                               f"the thread reading it sleeps in the read for as long as the server keeps sending")
+            if [t for t in left if t.is_alive()]:
+                errors += fail("the thread reading an answer whose first bytes were still arriving lived on after "
+                               "its company's time was up")
+        finally:
+            dripped["stop"] = True
+            fsb._request, ats.HOST_PAUSE = was, keep_pause
+            drip_srv.shutdown()
+            drip_srv.server_close()
 
         # ---- and no further than the cap ----------------------------------------
         pulls: list = []
@@ -145814,7 +145887,15 @@ def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
     a refusal (refused_answer, a drawn page answered with it raises Refused);
     a 401 or 403 on a page's XHR or fetch refuses that host - for the page,
     whose later requests there are aborted, and for the run (ats.refused_host)
-    - while a 403 on a picture does neither. FAILS on each if it comes back."""
+    - while a 403 on a picture does neither. A CHALLENGE ON A PICTURE, A
+    SOUND OR VIDEO, OR A FONT REFUSES AS ON ANY REQUEST (2026-12-26, "comply
+    with cloudflare"; review round 8: render_fetch.note_refusal blanked
+    every reason there but cf-mitigated and a 429): an image, a font and a
+    media answer 202 with AWS WAF's x-amzn-waf-action: challenge each refuse
+    their host for the page (its next request there is aborted) and for the
+    run, as do a 405 or 403 with x-amzn-waf-action: captcha and SiteGround's
+    202; a bare 401 or 403 on any of the three refuses neither. FAILS on each
+    if it comes back."""
     import asyncio
     import ats
     import render_fetch
@@ -145883,6 +145964,44 @@ def check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals() -> int:
                                    f"host is asked nothing more from the page, a picture's 403 refuses nothing")
                 if not ats.refused_host(f"{api}/x") or ats.refused_host(f"{img}/x"):
                     errors += fail(f"a {kind} answered 403 did not refuse its host for the run, or a picture's did")
+            # A CHALLENGE ON FURNITURE (2026-12-26): what note_refusal says of each answer by itself ...
+            waf = {"x-amzn-waf-action": "challenge"}
+            for n, (kind, status, headers, want, what) in enumerate((
+                    ("image", 202, waf, True, "an image answered 202 with x-amzn-waf-action: challenge"),
+                    ("font", 202, waf, True, "a font answered 202 with x-amzn-waf-action: challenge"),
+                    ("media", 202, waf, True, "a sound or video answered 202 with x-amzn-waf-action: challenge"),
+                    ("image", 405, {"x-amzn-waf-action": "captcha"}, True, "an image answered AWS WAF's 405 captcha"),
+                    ("image", 403, {"x-amzn-waf-action": "captcha"}, True, "an image answered 403 with x-amzn-waf-action"),
+                    ("font", 202, sg, True, "a font answered SiteGround's 202 with its sgcaptcha address"),
+                    ("image", 403, {}, False, "an image answered a bare 403"),
+                    ("font", 401, {}, False, "a font answered a bare 401"),
+                    ("media", 403, {}, False, "a sound or video answered a bare 403"))):
+                ats._forget_refusals()
+                host, page = f"{kind}{n}.passive.{_CFR}", {}
+                no = render_fetch.note_refusal(render_fetch._Heard(f"https://{host}/a", status, headers, kind), page)
+                run = bool(ats.refused_host(f"https://{host}/"))
+                if bool(no) != want or (host in page) != want or run != want:
+                    rule = ("a challenge refuses its host whatever was asked" if want
+                            else "a bare 401 or 403 on furniture refuses nothing")
+                    errors += fail(f"{what}: note_refusal said {no!r}, the page holds {sorted(page)}, refused for "
+                                   f"the run {run} - {rule}")
+            # ... and a drawn page that is given one: its next request there aborted, its host refused for the run
+            for kind, path in (("image", "a.png"), ("font", "a.woff2"), ("media", "a.mp3")):
+                ats._forget_refusals()
+                log = []
+                furn = f"https://{kind}.waf.{_CFR}"
+                with _refusal_browser({"landed": page_url, "status": 200, "links": jobs, "events": [
+                        ("answer", f"{furn}/{path}", kind, 202, waf), ("ask", f"{furn}/again-{path}", kind),
+                        ("answer", f"{img}/c.png", "image", 403, {}), ("ask", f"{img}/d.png", "image")]}, log):
+                    got, exc = _cfr_raised(lambda: render_fetch.fetch_rendered(page_url))
+                stopped = [u for k, u in log if k == "abort"]
+                if exc is not None or stopped != [f"{furn}/again-{path}"]:
+                    errors += fail(f"a page whose {kind} was answered 202 with AWS WAF's challenge header aborted "
+                                   f"{stopped} ({exc!r}): that host is asked nothing more from the page, and a "
+                                   f"picture's bare 403 stops nothing")
+                if not ats.refused_host(f"{furn}/x") or ats.refused_host(f"{img}/x"):
+                    errors += fail(f"a {kind} answered with AWS WAF's challenge did not refuse its host for the run, "
+                                   f"or a picture's bare 403 did")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
@@ -146074,6 +146193,326 @@ def check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_run
                 errors += fail(f"{where}'s browser never asked for the page: the check shows nothing")
     finally:
         BrowserType.launch = keep_launch
+        (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
+        if env is None:
+            os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+        else:
+            os.environ[ats.REFUSED_HOSTS_ENV] = env
+        ats._forget_refusals()
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+# A SITE ON THIS MACHINE FOR A REAL BROWSER (2026-12-26, "comply with
+# cloudflare"; review round 8): the two checks below. Sucuri's challenge page
+# (its script sets _OFFLINE_COOKIE and loads the page again) and an ordinary
+# careers page, over 2 KB as sent, with room for more at {more}.
+_OFFLINE_COOKIE = "challenge_passed=1"
+_OFFLINE_WALL = ("<html><head><title>One moment</title></head><body><p>Checking.</p><script>"
+                 "var sucuri_cloudproxy_js='';document.cookie='" + _OFFLINE_COOKIE
+                 + ";path=/';location.reload();</script></body></html>")
+_OFFLINE_SITE = ("<html><head><title>Careers</title></head><body><h1>Open roles</h1><a href='/jobs/7'>Strategic "
+                 "Account Executive, SLED</a>" + "<p>We build software for cities and counties.</p>" * 60
+                 + "{more}</body></html>")
+_OFFLINE_RESOLVER = "--host-resolver-rules=MAP * ~NOTFOUND"   # (the listener's address is no name to resolve)
+
+
+def _offline_site(answer):
+    """A listener on 127.0.0.1 whose `answer(path, browser, cookie)` gives
+    (status, content type, body bytes, seconds to wait before answering),
+    each request logged as ("browser" for a Chrome user agent, else
+    "plain", path, its Cookie header). Returns (server, base address, the
+    log); the caller shuts the server down. A client that hung up is let
+    go quietly."""
+    import http.server
+    import socketserver
+    heard: list = []
+
+    class Listener(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            ua, sent = self.headers.get("User-Agent") or "", self.headers.get("Cookie") or ""
+            heard.append(("browser" if "Chrome/" in ua else "plain", self.path, sent))
+            code, ctype, body, wait = answer(self.path.split("?")[0], "Chrome/" in ua, sent)
+            if wait:
+                time.sleep(wait)
+            try:
+                self.send_response(code)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except OSError:
+                pass
+
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Listener)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}", heard
+
+
+def _offline_no_browser(exc) -> bool:
+    """True, with a note, where the error is Playwright failing to launch its
+    Chromium (not installed here): the real-browser checks are then skipped."""
+    if exc is not None and ("launch" in str(exc) or "Executable doesn't exist" in str(exc)):
+        note(f"Playwright's Chromium could not be launched ({str(exc).splitlines()[0][:80]}): no real "
+             f"browser read the offline site")
+        return True
+    return False
+
+
+def check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what_it_drew() -> int:
+    """THE BOARD FINDER TELLS A CHALLENGE BY WHAT THE SITE SENT, AND FILES A
+    REFUSAL THE RUN MET WHILE THE PAGE DREW AS ONE (2026-12-26, "comply
+    with cloudflare"; review round 8). Offline - a listener on this machine
+    answers every request, and Chromium resolves every other name to
+    nothing - find_site_boards.read_rendered is given four careers pages,
+    each in a fresh context with the run's refusals forgotten:
+    1. an ordinary page, over 2 KB as sent, whose script fetches a JSON
+       answer quoting px-captcha, geo.captcha-delivery.com and
+       sucuri_cloudproxy_js and writes it into the page: read "ok", the
+       quote among its words, its host not refused. While the challenge test
+       read the page as drawn, it was filed "blocked" and its host refused
+       for a refusal that never happened;
+    2. Sucuri's challenge page sent to the browser as text/html: "blocked"
+       (the route refuses it before the browser has it), its host refused;
+    3. the same challenge sent to the browser as text/plain, over 2 KB (the
+       route hands a text/plain document over without reading its body, and
+       the size-gated bot-check test is not reached): "blocked" by
+       read_rendered's own test of what the server sent, its host refused;
+    4. a page whose same-host frame answers after 1.5 s, the plain request
+       and the browser alike, with Sucuri's challenge page: the frame's
+       plain walk (land) refuses the host for the run while the page draws,
+       and the page is "blocked", "refused this run: ...". It was filed
+       "robots" (robots.txt answers no for a host refused this run), a
+       refusal told as robots.txt closing the page.
+    In none does the listener hear the challenge's cookie, nor the browser
+    ask for the slow frame itself. Skipped, with a note, where Playwright or
+    its Chromium is not installed. FAILS if the ordinary page is filed
+    anything but "ok" or its host refused, a challenge is read or left
+    unrefused, or the frame's refusal is filed as anything but "blocked"."""
+    import asyncio
+    import ats
+    import find_site_boards as fsb
+    import render_fetch as rf
+    try:
+        from playwright.async_api import async_playwright
+    except ImportError:
+        note("Playwright is not installed: the board finder read no page in a real browser")
+        return 0
+    errors = 0
+    quote = "px-captcha geo.captcha-delivery.com sucuri_cloudproxy_js"
+    sent_wall = ("var sucuri_cloudproxy_js='';\n" + "We build software for cities and counties.\n" * 70).encode()
+    site = _OFFLINE_SITE.format(more="").encode()
+
+    def answer(path, browser, cookie):
+        html, passed = "text/html; charset=utf-8", _OFFLINE_COOKIE in cookie
+        if path == "/robots.txt":
+            return 200, "text/plain", b"User-agent: *\nAllow: /\n", 0
+        if path == "/drawn":
+            return 200, html, _OFFLINE_SITE.format(
+                more="<div id=out></div><script>fetch('/drawn.json').then(r => r.json()).then(j => "
+                     "{document.getElementById('out').textContent = 'JSON-OK ' + j.note})</script>").encode(), 0
+        if path == "/drawn.json":
+            return 200, "application/json", json.dumps({"note": quote}).encode(), 0
+        if path == "/wall":
+            return (200, html, _OFFLINE_WALL.encode(), 0) if browser and not passed else (200, html, site, 0)
+        if path == "/sent-wall":
+            return (200, "text/plain; charset=utf-8", sent_wall, 0) if browser and not passed \
+                else (200, html, site, 0)
+        if path == "/slow":
+            return 200, html, _OFFLINE_SITE.format(more="<iframe src='/slow-frame'></iframe>").encode(), 0
+        if path == "/slow-frame":
+            return 200, html, (b"<html><body><p>frame content</p></body></html>" if passed
+                               else _OFFLINE_WALL.encode()), 1.5
+        return 404, "text/plain", b"not here", 0
+    srv, base, heard = _offline_site(answer)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfs-", dir=os.environ.get("TMPDIR") or None))
+    keep = (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, os.environ.get(ats.REFUSED_HOSTS_ENV))
+    read: dict = {}
+
+    async def sweep():
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(env=rf.browser_env(), args=[_OFFLINE_RESOLVER])
+            try:
+                for name in ("drawn", "wall", "sent-wall", "slow"):
+                    os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / f"{name}.json")
+                    ats._forget_refusals()
+                    mark = len(heard)
+                    ctx = await browser.new_context(user_agent=rf.UA, viewport={"width": 1280, "height": 1000},
+                                                    service_workers="block")
+                    await rf.no_workers_async(ctx)
+                    try:
+                        got = await fsb.read_rendered(ctx, f"{base}/{name}", f"{base}/")
+                    finally:
+                        await ctx.close()
+                    read[name] = (got, ats.refused_host(f"{base}/{name}"), heard[mark:])
+            finally:
+                await browser.close()
+    try:
+        ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN = None, 0.0, True
+        _, exc = _cfr_raised(lambda: asyncio.run(sweep()))
+        if _offline_no_browser(exc):
+            return 0
+        if exc is not None:
+            return fail(f"find_site_boards.read_rendered raised on the offline site: {exc!r}")
+        for name, (got, refused, asked) in read.items():
+            passed = [h for h in asked if _OFFLINE_COOKIE in h[2]]
+            if passed:
+                errors += fail(f"/{name}: the browser ran Sucuri's challenge page's script - the listener heard "
+                               f"{passed}")
+            if not any(h[0] == "browser" for h in asked):
+                errors += fail(f"/{name}: the browser never asked for the page: the check shows nothing")
+        got, refused, asked = read["drawn"]
+        if got.get("status") != "ok" or refused:
+            errors += fail(f"an ordinary page whose script wrote a JSON answer quoting a challenge vendor's "
+                           f"marker into itself was filed {got.get('status')!r} ({got.get('note')!r:.120}), "
+                           f"its host refused: {refused!r:.80} - the challenge test reads what the server sent, "
+                           f"never the page as drawn")
+        elif f"JSON-OK {quote}" not in str(got.get("words") or ""):
+            errors += fail(f"the ordinary page's script never wrote its JSON answer into the page "
+                           f"({str(got.get('words'))[-80:]!r}): the check shows nothing")
+        for name, what in (("wall", "Sucuri's challenge page, sent as text/html"),
+                           ("sent-wall", "Sucuri's challenge, sent as text/plain")):
+            got, refused, asked = read[name]
+            if got.get("status") != "blocked" or got.get("html") or "challenge" not in str(got.get("note")):
+                errors += fail(f"{what}, was filed {got.get('status')!r} ({got.get('note')!r:.120}), not "
+                               f"blocked as a challenge")
+            if not refused:
+                errors += fail(f"{what}, did not refuse its host for the run")
+        got, refused, asked = read["slow"]
+        if got.get("status") != "blocked" or got.get("html") or "challenge" not in str(got.get("note")):
+            errors += fail(f"a page whose same-host frame's plain walk met Sucuri's challenge page while the page "
+                           f"drew was filed {got.get('status')!r} ({got.get('note')!r:.120}), not blocked: the "
+                           f"run's refusal of the page's host is a refusal, not robots.txt closing it")
+        if not refused:
+            errors += fail("the same-host frame's challenge did not refuse its host for the run")
+        if ("plain", "/slow-frame", "") not in asked or any(h[:2] == ("browser", "/slow-frame") for h in asked):
+            errors += fail(f"the slow frame was not walked by the plain request alone ({asked}): the check "
+                           f"shows nothing")
+    finally:
+        (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
+        if env is None:
+            os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
+        else:
+            os.environ[ats.REFUSED_HOSTS_ENV] = env
+        ats._forget_refusals()
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_render_floor_and_discover_js_say_challenge_for_one_met_while_the_page_draws() -> int:
+    """A CHALLENGE MET WHILE THE PAGE DRAWS IS TOLD AS ONE, NEVER AS
+    robots.txt (2026-12-26, "comply with cloudflare"; review round 8).
+    Offline - a listener on this machine answers every request, and
+    Chromium resolves every other name to nothing - render_floor.render and
+    discover_js.load are each given three careers pages that every request
+    for the page itself is answered with, each with one part answered to
+    the browser with Sucuri's challenge page: a same-host frame, a fetch
+    whose answer is HTML, and an <object>. The route refuses the part as a
+    challenge, and its host for the page and for the run; robots.allowed
+    then answers no for that host, and asked before the refusal it told
+    each page as "robots.txt asks crawlers not to read ...". Each reason
+    now names the challenge ("challenge" in it, "robots.txt" nowhere),
+    nothing is read off the page, the host is refused for the run, and the
+    listener never hears the challenge's cookie. Skipped, with a note, where
+    Playwright or its Chromium is not installed. FAILS if a reason says
+    robots.txt or not "challenge", anything is read off the page, or the
+    host is left unrefused."""
+    import asyncio
+    import ats
+    import discover_js
+    import render_floor
+    import render_fetch as rf
+    try:
+        from playwright.async_api import async_playwright
+        from playwright.async_api._generated import BrowserType as AsyncBrowserType
+    except ImportError:
+        note("Playwright is not installed: neither the floor reader nor discovery drew a page in a real browser")
+        return 0
+    errors = 0
+    parts = {"frame": "<iframe src='/frame/part'></iframe>",
+             "fetch": "<div id=out></div><script>fetch('/fetch/part').then(r => r.text()).then(t => "
+                      "{document.getElementById('out').textContent = 'GOT ' + t.length})</script>",
+             "object": "<object data='/object/part' type='text/html' width=300 height=100></object>"}
+
+    def answer(path, browser, cookie):
+        html = "text/html; charset=utf-8"
+        if path == "/robots.txt":
+            return 200, "text/plain", b"User-agent: *\nAllow: /\n", 0
+        kind, _, rest = path.strip("/").partition("/")
+        if kind in parts and rest == "careers":
+            return 200, html, _OFFLINE_SITE.format(more=parts[kind]).encode(), 0
+        if kind in parts and rest == "part":
+            if browser and _OFFLINE_COOKIE not in cookie:
+                return 200, html, _OFFLINE_WALL.encode(), 0
+            return 200, html, b"<html><body><p>the part</p></body></html>", 0
+        return 404, "text/plain", b"not here", 0
+    srv, base, heard = _offline_site(answer)
+    keep_async = AsyncBrowserType.launch
+
+    async def offline(self, *a, **kw):
+        kw["args"] = [*(kw.get("args") or ()), _OFFLINE_RESOLVER]
+        return await keep_async(self, *a, **kw)
+
+    async def discovery(url):
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(env=rf.browser_env(), args=[_OFFLINE_RESOLVER])
+            try:
+                ctx = await browser.new_context(user_agent=rf.UA, service_workers="block")
+                await rf.no_sockets_async(ctx)
+                await rf.only_this_page_async(ctx)
+                await rf.no_workers_async(ctx)
+                try:
+                    return await discover_js.load(ctx, url, [])
+                finally:
+                    await ctx.close()
+            finally:
+                await browser.close()
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cfj-", dir=os.environ.get("TMPDIR") or None))
+    keep = (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, os.environ.get(ats.REFUSED_HOSTS_ENV))
+    try:
+        ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN = None, 0.0, True
+        for where, call, drawn in (
+                ("render_floor.render", lambda u: asyncio.run(render_floor.render(u)), lambda got: got[0]),
+                ("discover_js.load", lambda u: asyncio.run(discovery(u)),
+                 lambda got: "".join(got[:2]) + "".join(map(str, got[2])))):
+            for kind in parts:
+                url = f"{base}/{kind}/careers"
+                os.environ[ats.REFUSED_HOSTS_ENV] = str(tmp / f"{where}-{kind}.json")
+                ats._forget_refusals()
+                mark = len(heard)
+                AsyncBrowserType.launch = offline
+                try:
+                    got, exc = _cfr_raised(lambda: call(url))
+                finally:
+                    AsyncBrowserType.launch = keep_async
+                if _offline_no_browser(exc):
+                    return errors
+                asked = heard[mark:]
+                why = str(got[-1] if isinstance(got, tuple) else "")
+                if exc is not None or not isinstance(got, tuple) or drawn(got) \
+                        or "challenge" not in why or "robots.txt" in why:
+                    errors += fail(f"{where}: a page whose {kind} was answered to the browser with Sucuri's "
+                                   f"challenge page came back {exc!r} {why!r} - a refusal met while the page "
+                                   f"draws is told as the challenge it was, and nothing is read off the page")
+                if not ats.refused_host(url):
+                    errors += fail(f"{where}: the {kind}'s challenge did not refuse the host for the run")
+                passed = [h for h in asked if _OFFLINE_COOKIE in h[2]]
+                if passed:
+                    errors += fail(f"{where}: the browser ran the {kind}'s challenge script - the listener "
+                                   f"heard {passed}")
+                if not any(h[0] == "browser" and h[1] == f"/{kind}/part" for h in asked):
+                    errors += fail(f"{where}: the browser never asked for the {kind} ({asked}): the check "
+                                   f"shows nothing")
+    finally:
+        AsyncBrowserType.launch = keep_async
         (ats.HTTP_CACHE, ats.HOST_PAUSE, ats.NOTE_REFUSALS_SEEN, env) = keep
         if env is None:
             os.environ.pop(ats.REFUSED_HOSTS_ENV, None)
@@ -149506,6 +149945,8 @@ def main() -> int:
     errors += check_no_browser_opens_or_asks_a_host_refused_this_run()
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
     errors += check_a_challenge_page_a_real_browser_meets_is_refused_before_its_script_runs()
+    errors += check_the_board_finder_in_a_real_browser_refuses_what_the_site_sent_not_what_it_drew()
+    errors += check_render_floor_and_discover_js_say_challenge_for_one_met_while_the_page_draws()
     errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
     errors += check_every_crawling_browser_context_runs_no_worker()
     errors += check_every_browser_we_launch_can_reach_no_site_by_itself()
