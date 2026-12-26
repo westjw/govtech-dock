@@ -332,7 +332,8 @@ async def main():
     print(f"rendering {len(targets)} companies\n", flush=True)
     sem = asyncio.Semaphore(2)
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         res = await asyncio.gather(*[probe_one(browser, c, sem) for c in targets])
         await browser.close()
     found = 0

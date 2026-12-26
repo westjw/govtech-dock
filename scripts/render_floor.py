@@ -255,7 +255,8 @@ async def render(url: str) -> tuple[str, str | None]:
     if earlier:
         return "", f"refused earlier this run ({earlier[:80]}); not opened"
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         try:
             # no service worker, no WebSocket, no other window, no worker
             # (2026-12-25, "comply with cloudflare": render_fetch.no_sockets,
