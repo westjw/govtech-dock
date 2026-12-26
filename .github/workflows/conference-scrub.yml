@@ -404,24 +404,39 @@ jobs:
         # self-test, a timeout, a rebase only a person can settle): the lines this run
         # appended to data/llm_log.jsonl go to main alone, on main as it is now. Only
         # a BILL is kept: lines that all bill $0 commit nothing (break-test 1).
+        # AND THE JOB'S REFUSALS (2026-12-25, the owner: "comply with
+        # cloudflare"): the ledger step folded them into
+        # data/refusals/conference-scrub.json, which the reset would drop. It is
+        # set aside before it, put back over main's (no other workflow writes it)
+        # and goes in with the bill - alone, when nothing billed.
         if: ${{ always() && steps.commit.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git rebase --abort 2>/dev/null || true
           cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          LEDGER=data/refusals/conference-scrub.json
+          if [ -f "$LEDGER" ]; then cp "$LEDGER" "$RUNNER_TEMP/refusals.mine"; fi
           git fetch -q origin main
           git reset -q --hard origin/main
+          if [ -f "$RUNNER_TEMP/refusals.mine" ]; then
+            mkdir -p data/refusals
+            cp "$RUNNER_TEMP/refusals.mine" "$LEDGER"
+            git add -- data/refusals/conference-scrub.json
+          fi
           # the lines this run added: the ones main does not have
           grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
           cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
           if [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then
             git checkout -q -- data/llm_log.jsonl
-            echo "nothing billed more than \$0 that main does not already record: nothing kept"
-            exit 0
+            : > "$RUNNER_TEMP/spend.new"
+            if git diff --cached --quiet; then
+              echo "nothing billed more than \$0 that main does not already record, and no refusal it does not: nothing kept"
+              exit 0
+            fi
           fi
           git add -- data/llm_log.jsonl
-          git commit -q -m "Weekly conference scrub $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git commit -q -m "Weekly conference scrub $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))$(git diff --cached --quiet -- data/refusals || echo ', and its refusals')"
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push

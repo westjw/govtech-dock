@@ -540,6 +540,7 @@ def try_signed(url: str, *, k=_UNSET, out=None) -> int:
     try:
         r = requests.get(url, headers=dict(ats.UA), timeout=ats.TIMEOUT, allow_redirects=False, stream=True)
     except requests.RequestException as exc:
+        ats.heard(url, None)                              # (no answer: the gate's probe, if this was it)
         print(f"no answer: {type(exc).__name__}", file=out)
         return 1
     finally:

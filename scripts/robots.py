@@ -28,22 +28,34 @@ the blind review of the first version, 2026-10-09.
 
 WHAT EACH ANSWER MEANS:
   - 200: the file's rules, for our product token or else `*`;
-  - 404, 410 and every other 4xx but the three below (RFC 9309's
-    "unavailable"): no rules, so reading is allowed;
-  - 401, 403 or 429, or a CHALLENGE at any status (a cf-mitigated header,
-    SiteGround's 202 sgcaptcha: challenge() below): THE SITE REFUSED US
-    (2026-12-25, the owner: "comply with cloudflare"). Kind 'refused': the
-    host is kept out (this answer held for the hour, as a 5xx's is),
-    ats.ask_robots raises it as a refusal (.refusal), and
-    it is noted refused for the whole run (ats.note_refused), so nothing
-    more is sent there - from this step or any later one, by any door. A
-    429 is held at the host's gate too (ats._held). This is stricter than
-    RFC 9309, which lets a crawler read a site whose robots.txt answers a
-    4xx, and until 2026-12-25 a 401/403 read as allow-all and a 429 did on
-    every host but Workday's (repair R1, 2026-11-28, kept 48 Paylocity
-    boards on one host read on a single 429). Cloudflare's verified-bot
-    review asks that a refusal be honoured, and a robots.txt the site will
-    not hand us is the site saying no;
+  - 401, 404, 410 and every other 4xx but 403 and 429 (RFC 9309's
+    "unavailable"): no rules, so reading is allowed. THE OWNER'S RULING ON
+    ASHBY, 2026-12-25 ("yes keep ashby"): api.ashbyhq.com/robots.txt answers
+    401 "Unauthorized", RFC 9309 2.3.1.3 lets a crawler read a site whose
+    robots.txt is unavailable, and Ashby's ~515 postings keep reading. A
+    robots.txt 401 is no rules, never a refusal (from earlier on 2026-12-25
+    until the ruling it was read as one);
+  - 403, or a CHALLENGE at any status (a cf-mitigated header, SiteGround's
+    202 sgcaptcha: challenge() below): THE SITE REFUSED US (2026-12-25, the
+    owner: "comply with cloudflare"). Kind 'refused': the host is kept out
+    (this answer held for the hour, as a 5xx's is), ats.ask_robots raises
+    it as a refusal (.refusal), and it is noted refused for the whole run
+    (ats.note_refused), so nothing more is sent there - from this step or
+    any later one, by any door. Stricter than RFC 9309, which lets a
+    crawler read a site whose robots.txt answers a 4xx; Cloudflare's
+    verified-bot review asks that a refusal be honoured, and a robots.txt
+    the site forbids us is the site saying no;
+  - 429: HELD, THEN REFUSED IF IT COMES AGAIN (the same ruling). The first
+    is held at the host's gate (ats._held: its Retry-After, at most
+    ats.HOLD_MAX, or ats.RATE_LIMIT_PAUSE where it names none) and the host
+    is kept out for that wait (kind 'held', the answer kept for as long as
+    the hold), never refused for it; once the wait is over robots.txt is
+    asked once more - the gate's one probe - and a 429 again then, or a 429
+    asking for longer than HOLD_MAX, is the site refusing us, kind
+    'refused' as a 403 is (ats._hold notes it). Until 2026-12-25 a
+    robots.txt 429 read as "no rules" on every host but Workday's (repair
+    R1, 2026-11-28, which kept 48 Paylocity boards on one host read on a
+    single 429);
   - 5xx (and any other answer, a 202 that is no challenge among them):
     keep out, and ask again within the hour;
   - a redirect: followed, as RFC 9309 2.3.1.2 allows (it asks a crawler
@@ -80,6 +92,8 @@ MAX_BYTES = 500 * 1024        # RFC 9309 2.5: parse at least the first 500 KiB
 TTL_RULES = 24 * 3600         # 200 or 4xx: the file as read
 TTL_SERVER = 3600             # 5xx: keep out, and ask again within the hour
 TTL_NETWORK = 0               # no answer: never cached; the next read asks
+# (a 429: kept for as long as the hold its gate keeps - _held_for - and then
+# asked once more)
 
 _CACHE: dict[str, tuple[float, "_Answer"]] = {}
 _TABLE = threading.Lock()                       # guards the dicts only
@@ -98,7 +112,7 @@ class Refused(Exception):
 class Verdict(NamedTuple):
     ok: bool
     why: str = ""                 # "" when ok
-    kind: str = "allowed"         # allowed | disallowed | server | network | refused
+    kind: str = "allowed"         # allowed | disallowed | server | network | refused | held
     error: BaseException | None = None
 
 
@@ -107,7 +121,7 @@ ALLOWED = Verdict(True)
 
 class _Answer(NamedTuple):
     rules: list | None            # [(allow, pattern)] for us; None = keep out
-    kind: str = "allowed"         # how a None came about: server | network | refused
+    kind: str = "allowed"         # how a None came about: server | network | refused | held
     detail: str = ""              # "HTTP 503" or the exception's name
     error: BaseException | None = None
     ttl: float = TTL_RULES
@@ -399,6 +413,25 @@ def sitemaps(url: str) -> list[str]:
         return list(_SITEMAPS.get(f"{p.scheme}://{p.netloc.lower()}", ()))
 
 
+def _held_for(url: str, headers) -> float:
+    """How long a robots.txt 429 keeps its host out: what is left of the hold
+    its gate keeps (ats.hold_remaining - _ask set it), or, for an answer no
+    gate saw (a stand-in fetcher's), the wait it asked for, as ats._hold
+    would hold it: its Retry-After, RATE_LIMIT_PAUSE where it names none, at
+    most HOLD_MAX. Never 0 for an answer that asked a wait: a 429 is not
+    asked again at once."""
+    try:
+        import ats
+    except ImportError:                                 # pragma: no cover
+        return float(TTL_SERVER)
+    left = ats.hold_remaining(url)
+    if left > 0:
+        return left
+    h = {str(k).lower(): str(v) for k, v in dict(headers or {}).items()}
+    wait = ats._retry_after(h.get("retry-after"))
+    return max(1.0, min(wait or ats.RATE_LIMIT_PAUSE, ats.HOLD_MAX))
+
+
 def _rules(base: str, fetch=None) -> _Answer:
     """What one host's robots.txt says to us. `fetch(url) -> (status, text)`,
     or (status, text, headers), stands in for the network in tests."""
@@ -410,18 +443,31 @@ def _rules(base: str, fetch=None) -> _Answer:
     except Exception as exc:                            # noqa: BLE001 - no answer
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
     # THE SITE REFUSING US (WHAT EACH ANSWER MEANS above): a challenge at any
-    # status, a 401, a 403 or a 429 - the host is refused for the run. THE HOST
-    # THAT ANSWERED IT is the one noted (2026-12-25, "comply with cloudflare"):
+    # status, or a 403 - the host is refused for the run. THE HOST THAT
+    # ANSWERED IT is the one noted (2026-12-25, "comply with cloudflare"):
     # robots.txt redirected to another host that refused is that host's
     # refusal, not the first one's, which only redirected (_ask says where
-    # the answer came from)
+    # the answer came from). A 401 is not among them: it is "unavailable",
+    # no rules (the owner's Ashby ruling, 2026-12-25)
+    where = getattr(_ANSWERED, "url", None) or base
     said = challenge(status, headers, text or "")
-    if said or status in (401, 403, 429):
+    if said or status == 403:
         detail = f"HTTP {status}" + (f", a challenge ({said})" if said else "")
-        _note(getattr(_ANSWERED, "url", None) or base, f"robots.txt answered {detail}")
+        _note(where, f"robots.txt answered {detail}")
         # (kept out as a 5xx is, for the hour: what holds it for the run is
         # ats's memory of the refusal, which a long-running process outlives)
         return _Answer(None, "refused", detail, None, TTL_SERVER)
+    if status == 429:
+        # HELD, THEN REFUSED IF IT COMES AGAIN (WHAT EACH ANSWER MEANS above).
+        # _ask held it at the host's gate (ats._held), which refuses the host
+        # where this 429 came after the last one's hold had ended, or asks for
+        # longer than the gate holds one: then it is the site refusing us
+        earlier = _refused_earlier(where)
+        if earlier:
+            detail = ("HTTP 429 asking for a longer wait than this crawler holds a host"
+                      if "longer than" in earlier else "HTTP 429 again after its wait was honoured")
+            return _Answer(None, "refused", detail, None, TTL_SERVER)
+        return _Answer(None, "held", "HTTP 429", None, _held_for(where, headers))
     # (the sitemaps the file lists are kept beside its rules: sitemaps(). What
     # a read that returned no file leaves is none, never the last file's. The
     # lines are found BEFORE the lock is taken: nothing is run under it.)
@@ -482,7 +528,9 @@ def _ask(url: str) -> tuple[int, str, dict]:
     else:
         raise ValueError(f"robots.txt redirects more than {MAX_REDIRECTS} times")
     if r.status_code == 429 and ats is not None:
-        ats._held(url, r)                               # held at the host's gate, as any 429
+        # held at the host's gate, as any 429; refused where it came again
+        # after its hold, said as robots.txt's answer (the ledger's phrase)
+        ats._held(url, r, what="robots.txt answered ")
     try:
         raw = b""
         for chunk in r.iter_content(chunk_size=65536):
@@ -552,6 +600,10 @@ def verdict(url: str, fetch=None) -> Verdict:
         if ans.kind == "refused":
             return Verdict(False, f"robots.txt on {host} answered {ans.detail}: the site refused "
                                   f"our crawler, so nothing more is sent there this run", "refused")
+        if ans.kind == "held":
+            return Verdict(False, f"robots.txt on {host} answered {ans.detail}: held at its gate for "
+                                  f"the wait it asked, then asked once more; a 429 again is the "
+                                  f"site refusing us", "held")
         return Verdict(False, f"robots.txt on {host} answered {ans.detail}; "
                               f"kept out until it answers", "server")
     if decide(ans.rules, url):

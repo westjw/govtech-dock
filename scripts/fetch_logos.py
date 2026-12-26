@@ -495,7 +495,13 @@ def fetch_one(row: tuple[str, str, str, bool]) -> dict:
             # earlier steps' included - and a host refused this run, before
             # anything is sent; a 429 is then held there (ats._held).
             ats._host_gate(u)
-            r = sess.get(u, headers=ats.UA, timeout=timeout, allow_redirects=False)
+            try:
+                r = sess.get(u, headers=ats.UA, timeout=timeout, allow_redirects=False)
+            except requests.RequestException:
+                # (no answer: where this was the gate's one probe after a 429
+                # hold, the requests waiting on it are told, 2026-12-25)
+                ats.heard(u, None)
+                raise
             if r.status_code == 429:
                 ats._held(u, r)
             ats._answer_refuses(u, r, read=True)

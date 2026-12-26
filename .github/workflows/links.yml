@@ -32,6 +32,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Take main's ledger of refusals
+        # A RUN THAT WAITED ASKS NOTHING MAIN'S LEDGER REFUSES (2026-12-25, the
+        # owner: "comply with cloudflare"). The checkout above is of the commit
+        # this run was started on, and a run queued behind another can be hours
+        # behind main: a refusal another workflow committed meanwhile is not in
+        # its data/refusals/, and the crawl would ask that site again. So the
+        # ledger alone is taken from main as it is now, before the first request
+        # (main with no ledger yet, or a fetch that fails, leaves the checkout's).
+        run: git fetch -q --no-tags --depth=1 origin main && git checkout FETCH_HEAD -- data/refusals 2>/dev/null || true
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

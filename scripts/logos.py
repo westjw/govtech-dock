@@ -116,6 +116,15 @@ def _fetch(url: str) -> tuple[bytes, str]:
         return b"", f"could not be fetched ({type(e).__name__}: {str(e)[:120]})"
     try:
         r = ats._one(url, stream=True)
+        if r.status_code == 429:
+            # A 429 IS AN INSTRUCTION, HERE TOO (2026-12-25, the owner: "comply
+            # with cloudflare"): held at the host's gate (ats._held: its
+            # Retry-After honoured, the job's file told, and a 429 that comes
+            # again after the hold refuses the host for the run), and nothing
+            # else is asked for this logo
+            ats._held(url, r)
+            r.close()
+            return b"", "answered 429: the site asked us to slow down, so it is not asked again for now"
         if 300 <= r.status_code < 400:
             return b"", ("redirects, and we only check the address you give "
                          "us. Send the address it ends at")

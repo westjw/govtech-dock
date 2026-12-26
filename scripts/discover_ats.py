@@ -401,8 +401,14 @@ def get(url: str) -> Fetch:
         # (connect, read) rather than one number. A bare timeout still let an
         # ssl.read sit for over a minute, which stalls a worker and - with an
         # in-order result iterator - stalled the entire sweep's reporting.
-        r = requests.get(u, headers=ats.UA, timeout=(5, PROBE_TIMEOUT),
-                         allow_redirects=False, stream=True)
+        try:
+            r = requests.get(u, headers=ats.UA, timeout=(5, PROBE_TIMEOUT),
+                             allow_redirects=False, stream=True)
+        except requests.RequestException:
+            # (no answer: where this was the gate's one probe after a 429 hold,
+            # the requests waiting on it are told, 2026-12-25 "comply with cloudflare")
+            ats.heard(u, None)
+            raise
         # EVERY ANSWER IS READ FOR A REFUSAL, AT EVERY HOP (2026-12-25, the
         # owner: "comply with cloudflare"): a 429 is held at the host's gate
         # (ats._held: its Retry-After honoured, the job's file told, and a

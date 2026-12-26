@@ -245,23 +245,35 @@ jobs:
         # person can settle) would lose those lines with the runner, and the
         # month's record would under-count what the Console billed. Here they go
         # to main alone, on main as it is now: nothing else the run wrote.
+        # AND THE JOB'S REFUSALS (2026-12-25, the owner: "comply with
+        # cloudflare"): the ledger step folded them into
+        # data/refusals/role-review.json, which the reset would drop. It is set
+        # aside before it, put back over main's (no other workflow writes it) and
+        # goes in with the bill - alone, when nothing was spent.
         if: ${{ always() && steps.commit.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
           git rebase --abort 2>/dev/null || true
           cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          LEDGER=data/refusals/role-review.json
+          if [ -f "$LEDGER" ]; then cp "$LEDGER" "$RUNNER_TEMP/refusals.mine"; fi
           git fetch -q origin main
           git reset -q --hard origin/main
+          if [ -f "$RUNNER_TEMP/refusals.mine" ]; then
+            mkdir -p data/refusals
+            cp "$RUNNER_TEMP/refusals.mine" "$LEDGER"
+            git add -- data/refusals/role-review.json
+          fi
           # the lines this run added: the ones main does not have
           grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
-          if [ ! -s "$RUNNER_TEMP/spend.new" ]; then
-            echo "nothing was spent that main does not already record"
+          if [ ! -s "$RUNNER_TEMP/spend.new" ] && git diff --cached --quiet; then
+            echo "nothing was spent that main does not already record, and no refusal it does not"
             exit 0
           fi
           cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
           git add -- data/llm_log.jsonl
-          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))$(git diff --cached --quiet -- data/refusals || echo ', and its refusals')"
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push

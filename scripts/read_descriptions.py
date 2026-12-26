@@ -790,12 +790,25 @@ def note_refusal(host: str, exc) -> None:
     leaves the host alone. A 429 is noted only where ats calls it a refusal
     (it came again after its hold, or asked for longer than the gate holds
     a host): a single "slow down" shuts the host for this step alone. Not
-    where ats.NOTE_REFUSALS_SEEN is off (the suite's preamble)."""
+    where ats.NOTE_REFUSALS_SEEN is off (the suite's preamble).
+
+    UNDER THE HOST THAT ANSWERED (2026-12-25, "comply with cloudflare"): a
+    read whose redirect took it to another host that refused is that host's
+    refusal (ats.answered_host), never the host first asked (`host`, the
+    fallback where the error names none), which only said "go there". A
+    refusal noted where it was met is not noted again: a host refused
+    earlier (RefusedEarlier; RefusalsUnread among them - records that would
+    not read refuse nothing - and a host the Mac's own rule refuses, which
+    is no refusal this job met), or robots.txt refusing us (RobotsRefused:
+    robots.py noted the host whose robots.txt answered, which a redirect
+    makes another than the host asked)."""
     if not ats.NOTE_REFUSALS_SEEN or not host:
+        return
+    if isinstance(exc, (ats.RefusedEarlier, ats.RobotsRefused)):
         return
     if rate_limited(exc) and not getattr(exc, "refusal", False):
         return
-    ats.note_refused(host, " ".join(str(exc or "refused").split())[:200])
+    ats.note_refused(ats.answered_host(exc) or host, " ".join(str(exc or "refused").split())[:200])
 
 
 def rate_limited(exc) -> bool:

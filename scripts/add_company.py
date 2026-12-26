@@ -187,7 +187,13 @@ def fetch(url: str, hops: list | None = None) -> tuple[str, str]:
         # is held there (ats._held), a challenge raises ats.Challenged, and a
         # 401 or 403 notes the host that answered refused for the run.
         ats._host_gate(u)
-        r = requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        try:
+            r = requests.get(u, headers=ats.UA, timeout=ats.TIMEOUT, allow_redirects=False)
+        except requests.RequestException:
+            # (no answer: where this was the gate's one probe after a 429 hold,
+            # the requests waiting on it are told, 2026-12-25 "comply with cloudflare")
+            ats.heard(u, None)
+            raise
         if r.status_code == 429:
             ats._held(u, r)
         ats._answer_refuses(u, r, read=True)

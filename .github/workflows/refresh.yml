@@ -64,6 +64,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Take main's ledger of refusals
+        # A RUN THAT WAITED ASKS NOTHING MAIN'S LEDGER REFUSES (2026-12-25, the
+        # owner: "comply with cloudflare"). The checkout above is of the commit
+        # this run was started on, and a run queued behind another can be hours
+        # behind main: a refusal another workflow committed meanwhile is not in
+        # its data/refusals/, and the crawl would ask that site again. So the
+        # ledger alone is taken from main as it is now, before the first request
+        # (main with no ledger yet, or a fetch that fails, leaves the checkout's).
+        run: git fetch -q --no-tags --depth=1 origin main && git checkout FETCH_HEAD -- data/refusals 2>/dev/null || true
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -131,10 +141,19 @@ jobs:
         # claimant. Without the secrets the script prints that claiming is not
         # configured and exits 0 - a refresh must never fail because nobody
         # set up claiming.
+        #
+        # IT CRAWLS, SO IT SIGNS AND SHARES THE JOB'S REFUSALS (2026-12-25, the
+        # owner: "comply with cloudflare"): a logo a claimant sent is fetched
+        # from the address they gave (logos.py, through ats), like every other
+        # request of this job - asking robots.txt first, leaving alone a site
+        # an earlier step was refused by, and noting one that refuses here for
+        # the steps after it.
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          GOVTECH_DOCK_REFUSED_HOSTS: ${{ runner.temp }}/refused_hosts.json
         run: |
           if [ -n "$CF_API_TOKEN" ]; then
             python scripts/sync_claims.py --write
@@ -664,6 +683,13 @@ jobs:
         # was lost (review, 2026-12-08). merge_decisions.py --carry puts on
         # main only the records this run changed against $GITHUB_SHA, by
         # merge_data's rule; where main changed the same record, main's stands.
+        #
+        # AND THE JOB'S REFUSALS (2026-12-25, the owner: "comply with
+        # cloudflare"). The ledger step folded them into data/refusals/refresh.json,
+        # which only the data commit carried; the reset below would drop it, and
+        # the next workflow would ask those sites again. It is set aside before
+        # the reset, put back over main's (no other workflow writes it) and goes
+        # in this commit - alone, when the reader read and spent nothing.
         if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
@@ -683,8 +709,15 @@ jobs:
               READS=1
             fi
           fi
+          LEDGER=data/refusals/refresh.json
+          if [ -f "$LEDGER" ]; then cp "$LEDGER" "$KEEP/refusals.mine"; fi
           git fetch -q origin main
           git reset -q --hard origin/main
+          if [ -f "$KEEP/refusals.mine" ]; then
+            mkdir -p data/refusals
+            cp "$KEEP/refusals.mine" "$LEDGER"
+            git add -- data/refusals/refresh.json
+          fi
           touch data/llm_log.jsonl
           grep -vxF -f data/llm_log.jsonl "$KEEP/spend.mine" > "$KEEP/spend.new" || true
           if [ -s "$KEEP/spend.new" ]; then cat "$KEEP/spend.new" >> data/llm_log.jsonl; fi
@@ -696,10 +729,10 @@ jobs:
           git add -- data/llm_log.jsonl
           if [ -f data/page_reads.json ]; then git add -- data/page_reads.json; fi
           if git diff --cached --quiet; then
-            echo "Nothing the page reader read or spent is missing from main."
+            echo "Nothing the page reader read or spent, and no refusal, is missing from main."
             exit 0
           fi
-          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))"
+          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))$(git diff --cached --quiet -- data/refusals || echo ', and its refusals')"
           git pull --rebase origin main \
             || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
           git push
