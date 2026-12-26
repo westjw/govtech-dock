@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Introducing the new Honeywell x Active911 Partnership",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://active911.com/2024/06/introducing-the-new-honeywell-x-active911-partnership/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ActiveAlert Feature Spotlight: Customizable Response Buttons",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://active911.com/2022/04/activealert-feature-spotlight-customizable-response-buttons/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Get Insightful Agency Analytics through ActiveAlert Reporting",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://active911.com/2021/10/get-insightful-agency-analytics-through-activealert-reporting/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "An Overview of ActiveTeam \u2013 A New Product from Active911",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://active911.com/2021/10/an-overview-of-activeteam-a-new-product-from-active911/"

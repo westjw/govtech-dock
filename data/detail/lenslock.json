@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Body Worn Camera Law Changes Effective January 1, 2027, And The Thirty Minutes In December That Keeps Them Off February's Desk",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The Storage Bill Nobody Budgeted For: What Body Camera Cloud Storage Overage Costs",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Preparing Body Cameras For Holiday Impaired Driving Enforcement: The Two Weeks That Test Your Program",

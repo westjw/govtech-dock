@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "What Are Decodable Passages and How Do They Help Children Learn to Read?",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "The Science of Reading for Public Libraries: A Practical Implementation Guide",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How Do I Choose the Right Decodable Texts for My Child?",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Building and Organizing a Decodable Book Collection for Your Public Library",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "How Public Libraries Can Launch a Science of Reading Tutoring Program Without Overloading Staff",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Why Do Decodable Texts Matter for Early Reading Development?",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "What Is the Difference Between Decodable Books and Leveled Readers?",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What Are Digraphs and How Do They Help Children Learn to Read?",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How Can I Help My Child Learn to Blend Sounds When Reading?",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-11-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How Do Word Families Help Children Learn to Read?",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "How Can I Improve My Child\u2019s Decoding Skills?",

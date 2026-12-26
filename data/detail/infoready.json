@@ -38,18 +38,22 @@
   },
   {
    "date": "2025-04-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clever Ways to Use Dates and Deadlines",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/clever-ways-to-use-dates-and-deadlines?hsLang=en"
   },
   {
    "date": "2025-04-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Best Practices in Form Collection & Routing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/ut-southwestern-medical-center-best-practices-form-collection-routing?hsLang=en"
@@ -65,24 +69,29 @@
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Streamlining Limited Submissions with InfoReady: A Webinar Recap",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/streamlining-limited-submissions-with-infoready-a-webinar-recap?hsLang=en"
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Reducing the Administrative Burden of Academic Program Reviews in 2025",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/reducing-the-administrative-burden-of-academic-program-reviews-in-2025?hsLang=en"
   },
   {
    "date": "2025-04-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "2024 InfoReady Release Highlights",

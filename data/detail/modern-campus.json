@@ -74,27 +74,33 @@
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "University Website Management: How Large Institutions Run Sites Across Departments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://moderncampus.com/blog/university-website-management-how-large-institutions-run-sites-across-departments"
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Academic Catalog Management Best Practices for Higher Education",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://moderncampus.com/blog/academic-catalog-management-best-practices-for-higher-education"
   },
   {
    "date": "2026-08-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Continuing Education Administration Teams Can Reduce Complexity Without Growing Staff",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://moderncampus.com/blog/how-continuing-education-administration-teams-can-reduce-complexity-without-growing-staff"

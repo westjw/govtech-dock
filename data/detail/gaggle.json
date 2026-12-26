@@ -29,6 +29,7 @@
   },
   {
    "date": "2025-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "School safety tip lines aimed at protecting lives across Tucson",

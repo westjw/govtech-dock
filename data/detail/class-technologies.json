@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-04-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Class Recognized Amongst TIME\u2019s Top 10 EdTech Companies of 2026",
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The State of Live Virtual Training in 2026: Overcoming Barriers to Training Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.class.com/resources/virtual-training-report-2026/"

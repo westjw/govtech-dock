@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "The business of trust: What to ask before the next security incident",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/business-of-trust-what-boards-should-ask"
+  },
+  {
    "date": "2026-12-19",
    "date_source": "index-text",
    "first_seen": "2026-12-22",
    "headline": "How distributors free up working capital with AI inventory optimization",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/ai-inventory-optimization-working-capital"
@@ -14,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "2027 healthcare outlook: Six priorities for health system leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/2027-healthcare-outlook-six-priorities-for-health-system-leaders"
@@ -22,7 +34,8 @@
    "date": "2026-12-14",
    "date_source": "og:published",
    "first_seen": "2026-12-14",
-   "headline": "AI-powered open shift automation",
+   "headline": "AI that helps healthcare teams keep every shift covered",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/ai-that-helps-healthcare-teams-keep-every-shift-covered"
@@ -31,7 +44,8 @@
    "date": "2026-12-11",
    "date_source": "og:published",
    "first_seen": "2026-12-11",
-   "headline": "Four ways to lower cloud migration risk",
+   "headline": "Four ways to lower the risk of moving to the cloud",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/four-ways-to-lower-the-risk-of-moving-to-the-cloud"
@@ -41,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "AI gets to work: Four trends shaping ERP outcomes in 2027 and beyond",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/infor-aws-trends-2027"
@@ -50,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-11",
    "headline": "Why technology flexibility is becoming hospitality's competitive advantage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/technology-flexibility-hospitality-competitive-advantage"
@@ -59,12 +75,14 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Growing without limits through Internal Mobility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/growing-without-limits-through-internal-mobility"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Plastics industry ERP buyer\u2019s guide",
@@ -74,9 +92,11 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-11",
-   "headline": "Revenue management built for today\u2019s hospitality industry",
+   "headline": "A new era of revenue management in the hospitality industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/a-new-era-of-revenue-management-in-the-hospitality-industry"
@@ -86,27 +106,21 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Moving healthcare interoperability from connection to action",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/moving-healthcare-interoperability-connection-to-action"
   },
   {
-   "date": "2026-12-08",
-   "date_source": "og:published",
-   "first_seen": "2026-12-10",
-   "headline": "Modern hotel property management made simpler",
+   "date": "2026-12-09",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Find an ERP that fits the way plastics manufacturing actually works",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.infor.com/resources/infor-hospitality-management-solution-hms-brochure"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "Your most experienced employees are your AI advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/your-most-experienced-employees-are-your-ai-advantage"
+   "url": "https://www.infor.com/resources/plastics-industry-erp-buyers-guide"
   }
  ],
  "profile": {

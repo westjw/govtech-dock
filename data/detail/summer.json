@@ -68,6 +68,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "New look. Still on your side.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meetsummer.com/post/new-look-still-on-your-side"
@@ -77,6 +78,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Why Student Loan Borrowers Can't Navigate the System on Their Own",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meetsummer.com/post/why-student-loan-borrowers-cant-navigate-the-system-on-their-own"
@@ -86,6 +88,7 @@
    "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Who Is the New Repayment Assistance Plan (RAP) Actually Good For?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.meetsummer.com/post/who-is-the-new-repayment-assistance-plan-rap-actually-good-for"

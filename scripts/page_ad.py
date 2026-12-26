@@ -702,6 +702,47 @@ def posting_ad(page: str, title: str, others=(), url: str = "") -> "ats.Ad":
     raise why
 
 
+_PAYLOCITY_BOARD = re.compile(r"/recruiting/jobs/(?:all|list)/([^/?#]+)", re.I)
+
+
+def paylocity_ad(page: str, ref: str) -> "ats.Ad":
+    """The ad on a Paylocity job's own page (/Recruiting/Jobs/Details/<JobId>).
+
+    The page has no data block: the ad is the boxes under .job-preview-details,
+    each headed by a .job-listing-header (Job Type, Description, Requirements,
+    ...), between two Apply buttons. All of it is taken and nothing else.
+
+    WHOSE JOB IT IS IS READ OFF THE PAGE: it links its own board, and a page
+    whose board is not `ref`'s is another company's job."""
+    root = tree(page)
+    has = lambda n, c: c in (n.attrs.get("class") or "").split()            # noqa: E731
+    want = _PAYLOCITY_BOARD.search(ref or "")
+    boards = {m.group(1).casefold() for n in _walk(root) if n.tag == "a"
+              for m in [_PAYLOCITY_BOARD.search(n.attrs.get("href") or "")] if m}
+    if not want or want.group(1).casefold() not in boards:
+        raise NotThisPosting("the page does not link this company's own board")
+    box = [n for n in _walk(root) if has(n, "job-preview-details")]
+    if len(box) != 1:
+        raise NoAd(f"{len(box)} job boxes on the page")
+    for n in list(_walk(box[0])):
+        if has(n, "job-listing-header"):
+            n.tag = "h3"
+        n.kids = [k for k in n.kids if isinstance(k, str)
+                  or not ({"apply-link-marker", "icon-return", "custom-link-color"}
+                          & set((k.attrs.get("class") or "").split())
+                          or (k.tag == "a" and _PAYLOCITY_BOARD.search(k.attrs.get("href") or "")))]
+    lines = _lines_of(_markup(box[0], box[0].at, box[0].end))
+    while lines and (not lines[-1].strip() or lines[-1].startswith(ats.AD_HEADING)):
+        lines.pop()                      # (a box the employer left empty)
+    shaped = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    flat = "\n".join(b for b in (_bare(x) for x in lines) if b)
+    if len(flat) < MIN_SHORT:
+        raise NoAd(f"{len(flat)} characters in the job's box")
+    if says_closed(flat[:600]) and len(flat) < 4000:
+        raise Closed("the page says the posting has closed")
+    return ats.Ad(flat, shaped)
+
+
 def _up(n: Node) -> list[Node]:
     out = []
     while n.up is not None:

@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "KYND named among the world's top 100 InsurTechs, year after year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kynd.io/news/kynd_insurtech100_2026/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Cyber insurers gain greater AI visibility at point of risk selection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kynd.io/news/ai_visibility_cyber_insurers/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "From Spain to Australia: AI agents raise the stakes for cyber fundamentals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kynd.io/news/from-spain-to-australia-ai-agents-raise-the-stakes-for-cyber-fundamentals/"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Digital footprint data improves cyber claim prediction, Gallagher Re and KYND study finds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kynd.io/news/gallagher_re_kynd_research/"

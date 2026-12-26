@@ -68,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "AI transparency is key for local governments, residents say",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/ai-transparency-is-key-for-local-governments-residents-say/"
@@ -86,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI Search Emerges as Top-3 Way Gen Z Finds Government Services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/ai-search-emerges-as-top-3-way-gen-z-finds-government-services/"
@@ -95,12 +97,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "As State and Local Government Enters the AI Era, New Research Charts the Path to 90%+ Adoption of Digital Services",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/news/as-state-and-local-government-enters-the-ai-era-new-research-charts-the-path-to-90-adoption-of-digital-services/"
   },
   {
    "date": "2026-09-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "Digital government discovery in the AI era: What public-sector leaders should prioritize",

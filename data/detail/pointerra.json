@@ -5,15 +5,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Electric Utilities Can Prepare the Grid to Keep Pace with Data Center Load Growth",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/how-electric-utilities-can-prepare-the-grid-to-keep-pace-with-data-center-load-growth/"
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Pointerra and Carahsoft Partner to Expand Access to Cloud-Native Platform for the Public Sector",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/pointerra-signs-aggregator-agreement-with-carahsoft-to-expand-public-sector-reach/"
@@ -23,6 +26,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Pointerra Signs Channel Partnership with Inertial Labs, a ViaviSolutions Company",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/pointerra-signs-channel-partnership-with-inertial-labs-a-viavisolutions-company/"
@@ -32,6 +36,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Proof of Concept to Proof of Value: How Pointerra is Building Scalable Enterprise SaaS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/from-proof-of-concept-to-proof-of-value-how-pointerra-is-building-scalable-enterprise-saas/"
@@ -41,6 +46,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Business Case: Reducing Wildfire Risk Exposure with Smarter Vegetation Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/business-case-reducing-wildfire-risk-exposure-with-smarter-vegetation-management/"
@@ -50,6 +56,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Defense Geospatial Data Bottleneck: A Data Workflow Problem, Not a Sensor Problem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/the-defense-geospatial-data-bottleneck-an-integration-problem-not-a-sensor-problem/"
@@ -59,6 +66,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Scaling Digital Twins: From Workflow Compression to Enterprise Adoption",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/scaling-digital-twins-from-workflow-compression-to-enterprise-adoption/"
@@ -68,6 +76,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Driving the Future: Why Geospatial Integration is Critical in Transportation Twins",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/driving-the-future-why-geospatial-integration-is-critical-in-transportation-twins/"
@@ -77,6 +86,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Pointerra US Winter Conference Marathon 2026: Kicking Off the Year Across Key Industry Events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/pointerra-us-winter-conference-marathon-2026-industry-events/"
@@ -86,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Visualizing your Assets: The Role of Mapping and Sensor Data in Transportation Twins",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/visualizing-your-assets-the-role-of-mapping-and-sensor-data-in-transportation-twins/"
@@ -95,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Pointerra US Roadshow 2025: Engaging with Industry Leaders on Today\u2019s Biggest Challenges",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/news/pointerra-us-roadshow-engaging-with-industry-leaders-on-todays-biggest-challenges/"
@@ -104,6 +116,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Paving the Way for Smarter Cities: Planning Urban Growth with Transportation-Centric Digital Twins",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointerra.com/blog/paving-the-way-for-smarter-cities-planning-urban-growth-with-transportation-centric-digital-twins/"

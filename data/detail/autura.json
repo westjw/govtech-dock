@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Read the latest news",
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Autura Welcomes New Leadership Team Members, Strengthening Its Commitment to Operational Excellence, Customer Success, and the Towing and Recovery Community",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community"
@@ -104,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Q&A About M&A in the Towing Industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry"

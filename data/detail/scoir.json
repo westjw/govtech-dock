@@ -5,108 +5,130 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "For Colleges: How to Make Parents and Guardians Part of Your Enrollment Strategy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/parent-marketing-college-enrollment-tips"
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "For Colleges: How to Write to Prospective College Students (and Their Parents/Guardians)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/admissions-copywriting-tips"
   },
   {
    "date": "2026-05-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "For Colleges: 3 New Plans Built Around Your Enrollment Goals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/for-colleges-3-news-plans-built-around-your-enrollment-goals"
   },
   {
    "date": "2026-05-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Admitted Yield Strategies: Boost Yield & Reduce Melt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/admissions-yield-strategies"
   },
   {
    "date": "2026-04-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Spring Resource Round Up for Seniors",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/spring-resource-round-up-for-seniors"
   },
   {
    "date": "2026-04-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Update on College Naming and Closings 2025 | Scoir",
-   "kind": "product",
-   "kind_rule": "Update",
+   "headline": "on College Closings & Mergers",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
    "url": "https://www.scoir.com/blog/college-name-changes"
   },
   {
    "date": "2025-10-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "ACT and SAT Must-Knows for High Schoolers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/act-sat-must-knows"
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Inside the Financial Aid Process: A Guide for Students and Parents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/inside-financial-aid-process"
   },
   {
    "date": "2025-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Recent FAFSA Changes Counselors Need to Know",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/what-you-need-to-know-about-the-new-fafsa"
   },
   {
    "date": "2025-09-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "A Guide to College Application Deadlines",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/guide-to-college-admissions-application-process"
   },
   {
    "date": "2025-08-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
-   "headline": "Unlock the Power of Visits+ Premium",
+   "headline": "TLDW: Unlocking Visits+ Premium Webinar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.scoir.com/blog/unlocking-visits-premium-webinar-recap"
   },
   {
-   "date": "2024-11-15",
+   "date": "2025-06-26",
    "date_source": "json-ld",
-   "first_seen": "2026-12-19",
-   "headline": "Writing to your audience",
+   "first_seen": "2026-12-25",
+   "headline": "9 College Admissions Marketing Tools to Strengthen Your Enrollment Strategy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.scoir.com/blog/student-centered-enrollment-marketing-trends"
+   "url": "https://www.scoir.com/blog/college-enrollment-marketing-tools"
   }
  ],
  "profile": {

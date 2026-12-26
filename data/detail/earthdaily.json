@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "EarthDaily Deploys Satellite-Based Production Intelligence at National Scale in Ukraine",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "EarthDaily Recognized as Top Geospatial Intelligence and Mission Data Analytics Platform 2026",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "November World in 10: From Soil Moisture Recovery to Emerging Dry Spells",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "People Behind the Data: Felippe Reis on Reading the Season Ahead",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "EarthDaily Recognized for Data Analytics Excellence 2026",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Tracking Dark Vessels: SynMax Advances Maritime Intelligence with EarthDaily Imagery",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "What Are the Different Types of AI Models in Earth Observation?",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Decision-Making Under Uncertainty: How Much Confidence Is Enough?",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "What Makes Earth Observation Data Trustworthy? Seven Questions to Ask",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "The EarthDaily Monitor Nov 2026: EarthDaily-Landsat Integration, COP31\u2019s Evidence Test and Persistent GEOINT",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "EarthDaily and Geosolutions Partner to Bring High-Frequency Satellite Intelligence to Central America",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "October World in 10: From Soybean Planting Uncertainty to Winter Wheat Concerns",

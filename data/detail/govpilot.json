@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Instant Solar Permitting: What Local Governments Need to Know",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-18",
    "headline": "GovPilot and SolarAPP+ Partner to Bring Instant Solar Permitting to Local Governments at No Cost",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-05",
    "headline": "Your GIS Data Is Only as Useful as the People Who Can Reach It",
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Pennsylvania Put $1 Billion on the Table. Most Boroughs Can Not Claim It.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpilot.com/blog/pennsylvania-put-1-billion-on-the-table.-most-boroughs-can-not-claim-it?hsLang=en"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "GovPilot Announces State-wide Local Permitting and Licensing Portal for New Jersey",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpilot.com/blog/govpilot-announces-state-wide-local-permitting-and-licensing-portal-for-new-jersey?hsLang=en"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Texas Just Made Slow Permitting a Legal Risk. The Rest of the Country Is Next.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpilot.com/blog/texas-just-made-slow-permitting-a-legal-risk.-the-rest-of-the-country-is-next?hsLang=en"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Miss a Permit Deadline. Lose the Fee.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpilot.com/blog/miss-a-permit-deadline.-lose-the-fee?hsLang=en"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Costs of \"Good Enough\" Permitting Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govpilot.com/blog/the-hidden-costs-of-good-enough-permitting-software?hsLang=en"
@@ -83,6 +91,7 @@
   },
   {
    "date": "2025-09-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-11",
    "headline": "Avalon, NJ Adopts GovPilot to Expand Online Services and Improve Government Efficiency",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2025-09-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-11",
    "headline": "GovPilot Achieves Soc 2, Type II Compliance",

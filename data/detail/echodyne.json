@@ -59,6 +59,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Echodyne Announces ATAK Integration for MESA\u00ae Radar Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/echodyne-announces-atak-integration-for-mesa-r-radar-platform"
@@ -68,6 +69,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Flytrap 5.0: Echodyne Proves Radar Effectiveness in Squadron-Scale Testing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/flytrap-5-0-echodyne-proves-radar-effectiveness-in-squadron-scale-testing"
@@ -77,6 +79,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Echodyne Opens New Manufacturing Facility to Meet Surging Global Demand for Advanced MESA\u00ae Radar",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/echodyne-opens-new-manufacturing-facility-to-meet-surging-global-demand-for-advanced-mesa-r-radar"
@@ -86,6 +89,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Echodyne Expands Public Safety Radar Applications Through Partnership with Axon",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/echodyne-expands-public-safety-radar-applications-through-partnership-with-axon"
@@ -95,6 +99,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Echodyne and Moog Successfully Demonstrate Reconfigurable Integrated-weapon Platform (RIwP\u00ae) at U.S. Army Exercise",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.echodyne.com/newsroom/echodyne-and-moog-successfully-demonstrate-riwp-at-us-army-exercise"

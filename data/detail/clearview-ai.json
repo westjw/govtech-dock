@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "How We Approach Security at Clearview AI: Inside the Core Principles Shaping Our Security Program",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-04-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Working Together to Protect Children in the Age of AI",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2025-01-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Honoring Our Customers on National Law Enforcement Appreciation Day",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2024-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "from IACP 2024: Innovation, Wellness & Technology in Law Enforcement",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2023-07-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clearview AI Expands Its Advisory Board With Law Enforcement, Military, & Intelligence Experts",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2023-06-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Debunking the Three Biggest Myths About Clearview AI",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2023-06-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Clearview AI vs Vigilant FaceSearch: A Comparison of Two Facial Recognition Products",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2023-06-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Facial Recognition is The Best Biometric",

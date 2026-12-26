@@ -1,16 +1,52 @@
 {
  "news": [
   {
+   "date": "2026-12-15",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "How to Grow an NFL FLAG League: Lessons from 3 League Operators",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/how-to-grow-an-nfl-flag-league"
+  },
+  {
+   "date": "2026-12-09",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "How to Run a Successful Soccer Fundraiser",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/how-to-run-a-successful-soccer-fundraiser"
+  },
+  {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Sports League Management Software Reviews: TeamLinkt Ranks in the Top 1% on G2",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/sports-league-management-software-reviews-g2"
   },
   {
+   "date": "2026-11-25",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "How Big Should Your Youth Sports Team Be? A Data Breakdown Across 10 Sports",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/average-youth-sports-roster-size-by-sport"
+  },
+  {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-15",
    "headline": "Sports Website Templates: What to Look for Before You Build",
@@ -20,6 +56,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "How West Ottawa Basketball Cut Admin Time by 15+ Hours a Week",
@@ -29,6 +66,7 @@
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Why Fraser Valley Volleyball Stays on TeamLinkt",
@@ -38,12 +76,25 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "5 Signs It's Time to Switch Your Sports Management Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/signs-its-time-to-switch-your-sports-management-platform"
+  },
+  {
+   "date": "2026-09-24",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "What Actually Happens to Your Website When You Switch Sports Platforms",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/what-actually-happens-to-your-website-when-you-switch-sports-platforms"
   },
   {
    "date": "2026-09-15",
@@ -56,9 +107,11 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Switching from Crossbar to TeamLinkt: What the Migration Actually Looks Like",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-crossbar"
@@ -71,42 +124,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/fort-saskatchewan-soccer-registration-software"
-  },
-  {
-   "date": "2026-08-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Switching from LeagueLineup to TeamLinkt: What the Migration Actually Looks Like",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-leaguelineup"
-  },
-  {
-   "date": "2026-08-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How the Second-Largest Little League in the World Runs Its Programs on TeamLinkt",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/lower-merion-little-league-teamlinkt"
-  },
-  {
-   "date": "2026-07-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Switching from SportsEngine to TeamLinkt: What the Migration Actually Looks Like",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/what-to-know-before-switching-from-sportsengine"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Real Gap in Parks and Recreation Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/the-real-gap-in-parks-and-recreation-software"
   }
  ],
  "profile": {

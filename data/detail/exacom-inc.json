@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How Hybrid Recording Protects Agencies from the Unexpected",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/articles/how-hybrid-recording-protects-agencies-from-the-unexpected/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Storms. Floods. Wildfires. Power Outages. How Cloud Keeps Your Recordings Safe.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/articles/storms-floods-wildfires-power-outages-how-cloud-keeps-your-recordings-safe/"
@@ -23,15 +25,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "From On-Prem to Hybrid Recording: A Real PSAPs Experience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/articles/from-on-prem-to-hybrid-recording-a-real-psaps-experience/"
   },
   {
    "date": "2026-03-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Motorola Solutions Acquires Exacom",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/"
@@ -41,15 +46,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "AI Readiness Calculator for PSAP / Communications Centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/articles/ai-readiness/"
   },
   {
    "date": "2025-09-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Exacom Achieves JITC Recertification with Extended Approval for Virtual Deployments on Windows Server 2022",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/articles/exacom-achieves-jitc-recertification-with-extended-approval-for-virtual-deployments-on-windows-server-2022/"
@@ -74,9 +82,11 @@
   },
   {
    "date": "2022-06-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Best Customer Support in the Industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://exacom.com/announcements/best-customer-support/"

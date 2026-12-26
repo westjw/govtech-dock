@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Two New Modules for Codio's Python Course: Exception Handling and Packaging",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "GitHub Universe 2026: What We Learned About Teaching CS in the Agent Era",
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI Courseware Launch Party & Live Demo: Three New Courses, One AI Curriculum for Every Level",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://www.codio.com/blog/ai-courseware-launch-party-live-demo-three-new-courses-one-ai-curriculum-for-every-level"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Introducing Codio AI Literacy: The Course Every Discipline Needs, Not Just Computer Science",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.codio.com/blog/introducing-codio-ai-literacy-the-course-every-discipline-needs-not-just-computer-science"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Codio's Response to the Canvas LMS Security Incident",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.codio.com/blog/codios-response-to-the-canvas-lms-security-incident"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ZyBooks vs Codio: How They Fit into a Modern CS Course",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.codio.com/blog/zybooks-vs-codio"
@@ -59,12 +65,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rethinking Assessment in the Age of AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.codio.com/blog/rethinking-assessment-in-the-age-of-ai"
   },
   {
    "date": "2026-03-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "After GitHub Classroom: What CS Educators Need to Know",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-02-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI is here, your workforce isn't.",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Codio Now Supports AWS Sandboxes for Hands-On Cloud Learning",

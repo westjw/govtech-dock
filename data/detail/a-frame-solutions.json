@@ -1,19 +1,93 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "SOW vs. PWS vs. SOO: What's the Difference, and Which One Should You Use?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/sow-vs-pws-vs-soo"
+  },
+  {
+   "date": "2026-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Federal Acquisition in 2026: The Year in Review, and What to Watch in 2027",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/federal-acquisition-2026-year-in-review"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Source Selection Lessons From November 2026: GAO's 10% Sustain Rate and the Army's AI Protest",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/source-selection-protest-lessons-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Contract Writing System With AI Built In: One Buy, From Requisition to Award",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/contract-writing-system"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Grants Management Software: One Award, From Drawdown to Closeout",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/grants-management-software"
+  },
+  {
    "date": "2026-11-15",
    "date_source": "card-date",
    "first_seen": "2026-11-15",
    "headline": "ArcSuite AI Is Now A-Frame One",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aframesolutions.com/news/a-frame-one"
+  },
+  {
+   "date": "2026-11-15",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "PALT: What Procurement Administrative Lead Time Measures, and How to Shorten It",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/palt-procurement-administrative-lead-time"
+  },
+  {
+   "date": "2026-10-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "FOIA Case Management With AI: One Request, From Intake to Release",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/foia-case-management-software"
   },
   {
    "date": "2026-09-30",
    "date_source": "card-date",
    "first_seen": "2026-10-06",
    "headline": "A-Frame One Added to A-Frame Solutions\u2019 GSA Multiple Award Schedule",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aframesolutions.com/news/gsa-schedule-arcsuite"
@@ -22,37 +96,33 @@
    "date": "2026-09-30",
    "date_source": "index-text",
    "first_seen": "2026-10-06",
-   "headline": "Product Feature September 30, 2026",
+   "headline": "A-Frame One Tracker Item Relationships: Link Every Contract Record",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aframesolutions.com/news/arcsuite-item-relationships"
   },
   {
-   "date": "2026-09-28",
-   "date_source": "card-date",
-   "first_seen": "2026-10-06",
-   "headline": "A-Frame Solutions Awarded State of Montana Contract to Provide A-Frame One to State Agencies",
-   "kind": "contract",
-   "kind_rule": "Awarded State of Montana Contract",
-   "url": "https://www.aframesolutions.com/news/montana-ai-contract"
-  },
-  {
-   "date": "2026-08-18",
+   "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A-Frame Solutions Releases A-Frame One Build, a Free Builder for the PWS, PRS and QASP",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.aframesolutions.com/news/arcperform-free-pws-qasp-builder"
-  },
-  {
-   "date": "2026-08-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A-Frame One Compose Turns a Document Into a Record That Tracks Itself",
+   "first_seen": "2026-12-25",
+   "headline": "Why the Pentagon keeps failing its audit, and what your contract file has to do with it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.aframesolutions.com/news/arccompose-controlled-records"
+   "url": "https://www.aframesolutions.com/blog/pentagon-audit-contract-file"
+  },
+  {
+   "date": "2026-09-29",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "America.gov: what the executive order requires agencies to do, and what it means for contracts",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/america-gov-executive-order-agencies"
   }
  ],
  "profile": {

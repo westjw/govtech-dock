@@ -33,7 +33,8 @@ Where the description lives, per board (measured, 2026-08-23):
     workable     description, behind ?details=true - same endpoint, same request
     recruitee    description + requirements, and a structured salary block
     breezy       pay only ("$160,000 - $200,000 / year"); description is not there
-    paylocity    a 110-character preview, cut mid-word, and never text-parsed
+    paylocity    nothing since 2026-12-24 (a 110-character preview before, never
+                 text-parsed); the ad is on each job's own page (page_ad.paylocity_ad)
     html         schema.org JobPosting blocks already embedded in the page -
                  read because the page is already downloaded, but rare: none of
                  ten careers indexes sampled carried one. Ten is not 887, so
@@ -2410,11 +2411,36 @@ def workday_hired_by(api: str, path: str) -> str:
     return name
 
 
+# One Paylocity job's own page. The number is the vendor's, one per job.
+PAYLOCITY_JOB = "https://recruiting.paylocity.com/Recruiting/Jobs/Details/"
+_PAYLOCITY_JOB = re.compile(r"https://recruiting\.paylocity\.com/recruiting/jobs/details/(\d+)/?(?:[?#].*)?", re.I)
+
+
+def paylocity_job(url) -> str | None:
+    """The job number a Paylocity posting's own address names, else None."""
+    m = _PAYLOCITY_JOB.fullmatch(url.strip()) if isinstance(url, str) else None
+    return m.group(1) if m else None
+
+
 def fetch_paylocity(ref: str) -> list[dict]:
     """Paylocity publishes no JSON API; the board ships its data in the page.
 
     The list lives in a window.pageData assignment, so the titles are exact
     rather than scraped out of markup.
+
+    EACH JOB LINKS TO ITS OWN PAGE (owner, 2026-12-25). The list states a JobId
+    and no address (measured 2026-12-24), so every role linked to the company's
+    whole board and no reader had a page to ask. The page is
+    /Recruiting/Jobs/Details/<JobId>, the address the page itself states as its
+    own (og:url).
+
+    AND KEEPS THE ID IT HAD. A posting's id is hashed from its address and its
+    place (build_board.posting_id), so the new address alone would have given
+    all 148 a new id: every saved role and shared link to them broken. The row
+    therefore says what its id is hashed from, `_id_url`, the board's address as
+    before. Two jobs with one title in one place were one row under that
+    address and are two now: the lowest JobId keeps the id they shared, and the
+    others are hashed from their own address, so no two rows share an id.
     """
     resp = _page(ref)
     m = re.search(r"window\.pageData\s*=\s*(\{.*?\})\s*;", resp.text, re.S)
@@ -2424,23 +2450,32 @@ def fetch_paylocity(ref: str) -> list[dict]:
         data = json.loads(m.group(1))
     except json.JSONDecodeError as exc:
         raise AtsError(f"paylocity pageData did not parse: {exc}") from exc
-    out = []
+    out, first = [], {}
     for j in data.get("Jobs", []) or []:
         title = (j.get("JobTitle") or "").strip()
         if not title:
             continue
-        out.append({"title": title,
-                    "location": (j.get("LocationName") or j.get("Location") or "").strip(),
-                    "url": j.get("JobUrl") or ref,
-                    # Paylocity's Description is a ~110-character preview cut
-                    # mid-word, and the posting page carries neither pageData
-                    # nor a schema.org block to get the rest from. It ships as
-                    # the description because it IS what the board gave us, but
-                    # it is flagged so no money regex ever runs over it: a
-                    # truncation turns "$140,0" into $140, a figure nobody
-                    # advertised, and a made-up number is worse than no number.
-                    "jd": plain_html(j.get("Description") or ""),
-                    "_jd_is_teaser": True})
+        num = j.get("JobId")
+        num = num if isinstance(num, int) and not isinstance(num, bool) and num > 0 else None
+        row = {"title": title,
+               "location": (j.get("LocationName") or j.get("Location") or "").strip(),
+               "url": f"{PAYLOCITY_JOB}{num}" if num else j.get("JobUrl") or ref,
+               # Paylocity's Description was a ~110-character preview cut
+               # mid-word, and is empty since 2026-12-24. Where one is given it
+               # ships as what the board said, flagged so no money regex ever
+               # runs over it: a truncation turns "$140,0" into $140, a figure
+               # nobody advertised, and a made-up number is worse than no
+               # number. The ad is on the job's own page (page_ad.paylocity_ad).
+               "jd": plain_html(j.get("Description") or "")}
+        if row["jd"]:
+            row["_jd_is_teaser"] = True
+        out.append(row)
+        if num:
+            at = (plain(title), plain(row["location"]))      # as the id reads them (plain_rows)
+            if at not in first or num < first[at][0]:
+                first[at] = (num, row)
+    for _num, row in first.values():
+        row["_id_url"] = ref
     return out
 
 

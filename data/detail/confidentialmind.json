@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-16",
    "headline": "F9 Distribution and ConfidentialMind to Collaborate in the Distribution of Secure Artificial Intelligence Solutions",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-23",
    "headline": "Vivicta and ConfidentialMind Partner to Accelerate Sovereign AI Adoption in the Nordics",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-23",
    "headline": "Solita and ConfidentialMind Partner to Advance Sovereign and Hybrid AI for European Organisations",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Tenstorrent and ConfidentialMind Partner to Deliver Sovereign AI on Open Hardware",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Your AI service could run on the GPUs you already own",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "ConfidentialMind\u2019s SampoTron: adapting queries, reusing the index",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Large-Model Retrieval Quality With Right-Sized Embeddings",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-06-16",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "ConfidentialMind Adds NVIDIA NIM Support",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-04-04",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Introducing CM PurplePill: Kubernetes GPU Monitoring Solution",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-02-19",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Building Advanced RAG Pipelines For High Accuracy Output",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2025-02-12",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Using BM25 to Optimize Q&A and Search Accuracy",
@@ -101,9 +112,11 @@
   },
   {
    "date": "2024-12-10",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-10-21",
    "headline": "Elastx: Generative AI for a Cloud Computing Provider",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://confidentialmind.com/blog/generative-ai-and-cloud-computing"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2025-03-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "A dart loaded with a GPS tracker: N.C. sheriffs office tests StarChase tech for high-speed chases",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2025-02-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Massachusetts State Police features StarChase for NBC News",

@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "bids&tenders Awarded National Master Agreement with Kinetic GPO",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded National Master Agreement",
    "url": "https://bidsandtenders.com/news/bidstenders-awarded-national-master-agreement-with-kinetic-gpo/"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Expanding verified procurement opportunities for First Nation businesses",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://bidsandtenders.com/news/bidsandtenders-tibt-indigenous-procurement-partnership/"

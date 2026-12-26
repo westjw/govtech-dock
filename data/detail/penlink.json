@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Organized Retail Crime Intelligence: The Context Behind the Incident",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Social Media Investigations: Why Public and Private Data Work Better Together",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "TikTok Investigations: What Investigators Should Know About the Platform",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Social Media Intercepts: When Suspects Move Platforms",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "OSINT for GSOC Teams: Seeing Threats Before They Arrive",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Small Boats, Big Networks: Tracking Organised Immigration Crime Across the Channel",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Organized Retail Crime Signs: Isolated or Networked?",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Pen Register vs. Live Intercept: Why the Terminology Matters",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Digital Evidence Overload: Is Death by Data the New Normal?",

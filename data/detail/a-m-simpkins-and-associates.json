@@ -32,6 +32,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Protecting Financial Aid: Using AI to Stop Synthetic Student Fraud at Scale",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/protecting-financial-aid-using-ai-to-stop-synthetic-student-fraud-at-scale/"
@@ -41,6 +42,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "The Hidden Threat to Higher Ed: Understanding Ghost Students and Pell Runners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/the-hidden-threat-to-higher-ed-understanding-ghost-students-and-pell-runners/"
@@ -50,6 +52,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "5 Essential Steps to Automate Student Identity Verification in Enrollment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/5-essential-steps-to-automate-student-identity-verification-in-enrollment/"
@@ -68,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "The Rise of Ghost Students: Why Higher Education Needs Application Fraud Detection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/the-rise-of-ghost-students-why-higher-education-needs-application-fraud-detection/"
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "5 Best Practices for Implementing College Application Fraud Detection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/5-best-practices-for-implementing-college-application-fraud-detection/"

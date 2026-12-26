@@ -419,7 +419,7 @@
       "forms": {
         "paylocity-other": "An address on recruiting.paylocity.com that names no board (a job page, the vendor's own scripts); it says nothing once the page has named a Paylocity board."
       },
-      "publishes": "No JSON API: the board's page ships its data in a window.pageData assignment, read exactly (Jobs[] with JobTitle, LocationName and JobUrl). Description is a ~110-character preview cut mid-word, flagged _jd_is_teaser so no money pattern runs over it; the posting page carries no more. One request; no paging.",
+      "publishes": "No JSON API: the board's page ships its data in a window.pageData assignment, read exactly (Jobs[] with JobId, JobTitle and LocationName). Since 2026-12-24 it states no JobUrl and an empty Description (a ~110-character preview before, flagged _jd_is_teaser so no money pattern runs over it). Each job has its own page, /Recruiting/Jobs/Details/<JobId>, which is the role's link since 2026-12-25; the role's id is still hashed from the board's address. The whole ad is on that page as headed boxes (page_ad.paylocity_ad, asked by read_descriptions.py), with no data block; a job that is gone answers 200 at /Recruiting/Jobs/JobNotFound. One request a board, no paging, and one a new job.",
       "link": "The ref (a full address).",
       "robots": "Asked at every hop (ats._page). Not measured.",
       "employer": "Stated on the board's own page: pageData.ModuleTitle, the name the employer gave the board, never the address's tail (Centegix's ends '34ED-LLC', Circuit's 'TFR-Transit-Inc'). verify_boards._paylocity also gives the board's own /jobs/All/<uuid> address from og:url, when the page's LeadJoinUrl, if any, names the same uuid: an address, never a name.",

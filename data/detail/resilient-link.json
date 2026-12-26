@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EIDO: An Idea Whose Time Has Come",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://resilientlink.com/blog/eido-an-idea-whose-time-has-come-2026/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EIDO, the Stanley Cup, and the Center of the Ice",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://resilientlink.com/blog/eido-stanley-cup-center-of-the-ice-2026/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EIDO: Making Interoperability Operational",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://resilientlink.com/blog/eido-making-interoperability-operational/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EIDO at NENA 2026 in Columbus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://resilientlink.com/blog/eido-at-nena-2026/"
@@ -41,6 +45,7 @@
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "DistribuTECH 2026 in San Diego",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://resilientlink.com/blog/distributech-san-diego-feb-5th-8th-2026-by-chris-flynn/"

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "VOCAL Helps Utility Companies Overcome Meter Reading Challenges",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vocal.com/press-releases/utility_meter_modem_voip/"
@@ -14,15 +15,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "VOCAL Creates Unique Solution to Help Transition from Analog to VoIP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vocal.com/press-releases/alarm_transition_to_voip/"
   },
   {
    "date": "2015-03-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Teletics MoNet MoIP Gateway Implements VOCAL\u2019s Enhanced Modem",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Implements",
    "url": "https://vocal.com/press-releases/monet-moip-gateway-uses-modem-over-ip/"
@@ -41,15 +45,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "HD Video Reference Design Lowers Cost of 1080P Videoconferencing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vocal.com/press-releases/hd-video-reference-design-low-cost-video-conferencing/"
   },
   {
    "date": "2014-05-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AEC Plus Integrates Speech Enhancement, AGC and Echo Tail Search",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://vocal.com/press-releases/acoustic-echo-cancellation-plus/"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Budget Season Is RFP Season: Why Q1 Is When ERP Replacement Decisions Are Actually Made",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Fraud Awareness Week: What It Means for Local Government Finance Teams",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Unhappy With Your Licensing System? Here\u2019s Where to Start",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How to Choose a Municipal ERP",
@@ -38,42 +42,51 @@
   },
   {
    "date": "2026-09-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Code Enforcement Management Platforms Compared",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govsense.com/blog/best-code-enforcement-management-platforms-compared-govsens/"
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building The Technology Case Before Budget Season Starts, Not During It",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govsense.com/blog/build-you-tech-case-before-budget-season/"
   },
   {
    "date": "2026-07-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why \u201cModern\u201d Isn\u2019t the Same as \u201cPurpose-Built\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govsense.com/blog/modern-vs-purpose-built-government-erp/"
   },
   {
    "date": "2026-05-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "10 Questions Every Government Agency Should Ask Before Choosing a New ERP",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govsense.com/blog/questions-before-choosing-new-erp/"
   },
   {
    "date": "2026-04-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building Strong Accountability in Municipal Leadership",

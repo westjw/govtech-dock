@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "Cybersecurity news NemesIIS zero-day: Patch info and urgent security steps for unauthenticated RCE vulnerability on .NET Framework A zero-day in internet-facing IIS servers can give an attacker comple",
@@ -29,9 +30,11 @@
   },
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "from the front line of Zero Trust",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/resources/blogs"

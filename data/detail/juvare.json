@@ -20,18 +20,22 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Juvare Partners with California to Strengthen Statewide Behavioral Health Bed Capacity Visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.juvare.com/thought-leadership/news/juvare-partners-with-california-to-strengthen-statewide-behavioral-health-bed-capacity-visibility/"
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Juvare Partners with Healthcare Association of Hawai'i to Power Statewide Healthcare Capacity Visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.juvare.com/thought-leadership/news/juvare-partners-with-healthcare-association-of-hawaii-to-power-statewide-healthcare-capacity-visibility/"

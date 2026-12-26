@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-11-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "SB 457: Housing element compliance: committed assistance: in-kind services: realistic capacity formula \u2014 California Local Government Guide",
@@ -74,6 +75,7 @@
   },
   {
    "date": "2026-11-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "SB 222: Residential heat pump water heater or heat pump HVAC systems \u2014 California Local Government Guide",

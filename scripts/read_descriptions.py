@@ -74,8 +74,8 @@ still unread after a fill and a night's batch (1,390 of 3,092):
   2026-12-24). No id and no link on the board changes for any of this.
 
 NOT READ HERE, and each is said in the run's own output: IBM (its page answers
-our crawler 202 and empty), Paylocity and TriNet Hire (the owner's call, open;
-by address as well as by board type), linkedin.com (never asked), Workday
+our crawler 202 and empty), TriNet Hire (the owner's call, open; by address as
+well as by board type. Paylocity was the other until 2026-12-25: _paylocity), linkedin.com (never asked), Workday
 whenever GOVTECH_DOCK_WORKDAY_SNAPSHOT is set (only the owner's Mac asks
 Workday), and a posting on any other board type at an address it shares.
 
@@ -179,8 +179,9 @@ NO_FLOOR = {"html"}
 FILL_PAUSE = 1.0
 NEVER_HOSTS = ("linkedin.com",)          # manual.py: LinkedIn is never scraped
 # Vendors waiting on the owner's ruling: not asked, whatever board type the
-# posting's company is filed as (NO_KEY_TYPES holds the same two by type).
-WAITING_HOSTS = ("paylocity.com", "trinethire.com")
+# posting's company is filed as (NO_KEY_TYPES holds the same one by type).
+# Paylocity left this list on the owner's word, 2026-12-25.
+WAITING_HOSTS = ("trinethire.com",)
 
 
 def on_workday(url: str) -> bool:
@@ -437,6 +438,25 @@ def _adp(row: dict) -> str:
     return ats.adp_ad(row["url"], row.get("title") or "")
 
 
+def _paylocity(row: dict) -> str:
+    """The job's own page. A job that is gone answers 200 at /JobNotFound."""
+    if not ats.paylocity_job(row["url"]):
+        raise NotThisPosting(row["url"])
+    got = ats._page(row["url"])
+    if urllib.parse.urlsplit(got.url or "").path.rstrip("/").lower().endswith("/jobnotfound"):
+        raise Gone(row["url"])
+    if ats.paylocity_job(got.url or row["url"]) != ats.paylocity_job(row["url"]):
+        raise NotThisPosting(row["url"])
+    try:
+        return page_ad.paylocity_ad(got.text or "", row["ref"])
+    except page_ad.NoAd as exc:
+        raise NoAd(str(exc)) from exc
+    except page_ad.NotThisPosting as exc:
+        raise NotThisPosting(str(exc)) from exc
+    except page_ad.Closed as exc:
+        raise Gone(str(exc)) from exc
+
+
 # The most records asked to settle which of several under one title is ours.
 RIPPLING_TWINS = 3
 
@@ -487,6 +507,8 @@ READERS = {
     "eightfold": lambda r: ats.eightfold_ad_at(r["url"], r["ref"], r.get("title") or ""),
     # its id is not on the board: looked up on the board's own list
     "rippling": _rippling,
+    # its number is in its own address, its company's board on its page
+    "paylocity": _paylocity,
 }
 # The types whose reader can tell postings at ONE address apart, and so the
 # only ones asked about an address two titles share, or the board's own.
@@ -521,8 +543,7 @@ DETAIL_TYPES = set(READERS)
 # and --fill file it as it is, and the posting's own page is asked for the shape.
 FLAT_IN_THE_LIST = {"zohorecruit"}
 # Unread, with no reader: counted and said by every run, never asked.
-NO_KEY_TYPES = {"paylocity": "the owner's call; the list sends no description and no posting link",
-                "trinethire": "the owner's call (robots content signals)",
+NO_KEY_TYPES = {"trinethire": "the owner's call (robots content signals)",
                 "ibmcareers": "its page answers our crawler 202 and empty"}
 
 
@@ -657,7 +678,7 @@ def worklist(board: dict, companies: list, only: str | None, today: dt.date | No
             skipped["linkedin.com (never asked)"] += 1
             continue
         if _under(url, WAITING_HOSTS):
-            skipped["waiting for the owner (Paylocity, TriNet Hire)"] += 1
+            skipped["waiting for the owner (TriNet Hire)"] += 1
             continue
         ref = a.get("ref")
         if shares and atype not in SHARED_TYPES:

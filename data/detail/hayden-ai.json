@@ -29,9 +29,11 @@
   },
   {
    "date": "2026-07-30",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI Announces New Leadership",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Announces New",
    "url": "https://www.hayden.ai/press/hayden-ai-announces-new-leadership"
@@ -68,6 +70,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI Wins AI Breakthrough Award for Computer Vision Innovation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/press/hayden-ai-wins-ai-breakthrough-award-for-computer-vision-innovation"
@@ -86,6 +89,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI Receives UK Vehicle Certification Agency (VCA) Approval for Vehicle-Mounted Civil Traffic Enforcement System in Wales",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/press/hayden-ai-receives-uk-vehicle-certification-agency-vca-approval-for-vehicle-mounted-civil-traffic-enforcement-system-in-wales"
@@ -95,6 +99,7 @@
    "date_source": "og:published",
    "first_seen": "2026-09-05",
    "headline": "Hayden AI Receives UK Vehicle Certification Agency (VCA) Approval for Vehicle-Mounted Civil Traffic Enforcement System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hayden.ai/press/hayden-ai-receives-uk-vehicle-certification-agency-vca-approval-for-vehicle-mounted-civil-traffic-enforcement-system"

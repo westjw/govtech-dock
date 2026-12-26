@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "ASC 842 Lease Accounting Explained with Examples, Journal Entries, and More",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "ASC 360-10: Accounting for Property, Plant, and Equipment, Impairments, and Disposals Explained",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Bonds Payable: Understanding the Basics of Accounting for Bonds",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Lease Purchase Options and More Intersections of Fixed Assets and Lease Accounting Explained with a Full Example",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Capital Asset Overview: Classification, Accounting, and Best Practices",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Debt Accounting under ASC 470: Overview, Loans/Notes Payable, Bonds Payable, and Advanced Compliance",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Revolver Debt and Revolving Lines of Credit in Accounting Explained",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Leasehold Improvements Accounting and Amortization under US GAAP",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "The Mathematics of FRS 102 Lease Accounting: Break Clauses, Peppercorn Rents, and More",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Debt Disclosure Requirements under ASC 470: Short & Long Term",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-10-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Materiality, Material Misstatements, and Deficiencies in Accounting Explained",
@@ -104,6 +115,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Accrued Expenses and Accrued Liabilities: Journal Entries, Examples, and More Explained",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://finquery.com/blog/accrued-expenses-liabilities-definition-example-journal-entry/"

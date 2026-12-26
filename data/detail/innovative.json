@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Extend library services beyond the branch",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://iii.com/resources/case-study-extend-library-services-beyond-the-branch/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Extending library services beyond the building",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://iii.com/resources/case-study-extending-library-services-beyond-the-building/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Modern library transformation with Polaris and the Vega LX platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://iii.com/resources/case-study-modern-library-transformation-with-polaris-and-the-vega-lx-platform/"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Redesigning the Patron Experience with Polaris and Vega LX \u2013 West Des Moines Public Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://iii.com/resources/case-study-redesigning-the-patron-experience-with-polaris-and-vega-lx-west-des-moines-public-library/"
@@ -59,6 +63,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Scaling library operations with confidence \u2013 Allen County Public Library",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://iii.com/resources/case-study-scaling-library-operations-with-confidence-allen-county-public-library/"

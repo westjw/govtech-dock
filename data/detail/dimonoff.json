@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Freemansburg, PA: one wireless network for every decorative light",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Laval: smart parking signs speed up snow removal",
@@ -83,6 +85,7 @@
   },
   {
    "date": "2026-03-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Partnership March 2026 Dimonoff joins the Wi-SUN Alliance as a contributing member Vectanor Group, Dimonoff's parent company, joined the Wi-SUN Alliance as a contributing member in March 2026, giving ",

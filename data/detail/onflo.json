@@ -14,12 +14,14 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "K12 Insight Is Now Onflo. Here's Why.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onflo.com/news/k12-insight-is-now-onflo/"
   },
   {
    "date": "2026-06-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "K12 Insight is now officially Onflo!",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-05-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI-Powered Automation in K-12 Schools: Promise or Mirage?",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-04-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Lead a Customer Service Transformation That Sticks",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-04-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Building an HR Service Center Employees Can Trust",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-04-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Before You Buy, Map Your IT Architecture",
@@ -101,6 +107,7 @@
   },
   {
    "date": "2026-04-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Why a Chatbot Isn\u2019t Enough for HR",

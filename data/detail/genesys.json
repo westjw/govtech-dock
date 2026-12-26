@@ -29,6 +29,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Persona Studio: The Voice Customers Expect | Genesys Arena",
@@ -38,6 +39,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Who's Liable When an AI Agent Moves The Money? | Genesys",
@@ -47,6 +49,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Retail Agent Kits: Turn Holiday Rush Into an AI Roadmap | Genesys",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "The intelligence layer connecting employee and customer experience",
@@ -74,6 +78,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "AI for CX Buying Criteria: Look Beyond the Demo | Genesys",
@@ -83,6 +88,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Genesys Standalone AI Agents: Start Agentic CX Without Migrating",
@@ -92,6 +98,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Genesys Agent Kits: Industry-Built Virtual Agents in 10 Minutes",
@@ -101,6 +108,7 @@
   },
   {
    "date": "2026-11-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Your Next Customer May Be an AI Agent | Genesys Cloud",

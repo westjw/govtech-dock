@@ -29,6 +29,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Flock Built Leading Safety and Accountability Tools Into the Product",
@@ -38,6 +39,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Updating Flock\u2019s LPR and Video Audit Log Retention",
@@ -47,6 +49,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Flock and Getac: Why Agencies Deserve Open, Connected Tools With Privacy Built In",
@@ -56,6 +59,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "How Flock Helps Police, Texas EquuSearch Find Missing Children Faster",
@@ -65,6 +69,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Safety is One of the Strongest Economic Drivers for American Families",
@@ -74,6 +79,7 @@
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "An Important Update on Our Team",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "How One San Diego Neighborhood Broke a 10-Year Streak of Hate Crimes",
@@ -92,6 +99,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Desert Hot Springs Police Recover $50,000 Stolen Generator Using Flock",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Flock\u2019s Solved Story Hub Showcases Thousands of Crimes Solved, Missing People Found",

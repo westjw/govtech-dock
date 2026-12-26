@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Frankfurt Airport Terminal 3: What It Takes to Go Ticketless at Scale",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://designa.com/news/frankfurt-airport-terminal-3-goes-ticketless"
@@ -23,6 +24,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Intertraffic Amsterdam 2026: Digitalization and platform-based approaches shaping the future of parking",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://designa.com/news/intertraffic-amsterdam-2026-digitalization-and-platform-based-approaches-shaping-the-future-of-parking"
@@ -32,6 +34,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Designa achieves ISO/IEC 27001 certification for information security management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://designa.com/news/designa-achieves-iso-certification-for-information-security-management"
@@ -41,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Designa engages with UK parking industry at Durham and Manchester events",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://designa.com/news/designa-engages-with-uk-parking-industry-at-durham-and-manchester-events"

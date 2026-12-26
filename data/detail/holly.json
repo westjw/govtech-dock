@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Holly Powers Local Government Modernization for 1 in 2 Californians",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hollygov.com/blog/press-release-holly-powers-local-government-modernization-for-1-in-2-californians"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Intern Spotlight: Soumya Singh",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hollygov.com/blog/intern-spotlight-soumya-singh"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Intern Spotlight: Majed Fitaihi",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hollygov.com/blog/intern-spotlight-majed-fitaihi"

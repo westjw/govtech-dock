@@ -56,27 +56,33 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Why Your Community Health Data Needs a Public Home",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://metopio.com/blog/why-your-community-health-data-needs-a-public-home"
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Mapping Food Deserts by Drive Time: Takeaways From the SDOH and Places Symposium",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://metopio.com/blog/notes-from-the-2026-sdoh-and-places-symposium"
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "What Switching from Spreadsheets to Metopio Actually Looks Like",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://metopio.com/blog/what-switching-from-spreadsheets-to-metopio-actually-looks-like"

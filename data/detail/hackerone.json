@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Get a Jump on 2027: The Best Continuous Threat Exposure Management (CTEM) Content of 2026",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "How Cohere Health Builds Confidence Through Continuous Security",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "How to Manage AI Risk with Continuous Security",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Navigating the AI Wave: How We're Keeping Security Research Meaningful",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Make no mistakes: Blameless postmortems in an age of agents",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-18",
    "headline": "National Vulnerability Database Modernization in the Age of AI",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "Your Releases Outpace Your Testing. It\u2019s Time to Close the Gap.",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "AI Security Has an Accountability Problem: What Our Latest Data Says About Who Owns the Call",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-27",
    "headline": "Measuring The Fix: How We Evaluate Frontier Models on Remediation Quality",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The Exposure Debt Benchmark: What the 2026 Data Says About the Find-to-Fix Gap",
@@ -104,6 +114,7 @@
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Finding Fast, Fixing Slow: The Rising Exposure Debt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hackerone.com/blog/finding-fast-fixing-slow-rising-exposure-debt"

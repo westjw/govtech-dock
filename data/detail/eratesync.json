@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The E-Rate Application Process: Every Step, Every Form, and Every Status Explained",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eratesync.com/blog/e-rate-application-process"
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "E-Rate for Service Providers: The Complete Process from SPIN to SPAC to Payment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eratesync.com/blog/e-rate-service-provider-process"
@@ -59,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "E-Rate SPIN Numbers: What They Are, How to Get One, and How SPIN Changes Work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eratesync.com/blog/e-rate-spin"
@@ -68,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Is E-Rate? History, Eligibility, and How the Program Works",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eratesync.com/blog/what-is-e-rate"
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "E-Rate Changes 2026: Every Update for Schools, Libraries, and Consortiums",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.eratesync.com/blog/e-rate-changes-schools-libraries"

@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stop Hunting for Buses. Start Running Your Yard.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://etatransit.com/resources/blog/stop-hunting-for-buses-start-running-your-yard/"
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Transit terms, explained plainly",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://etatransit.com/resources/transit-glossary/"

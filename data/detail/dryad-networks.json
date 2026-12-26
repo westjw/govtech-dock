@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Dryad Wins International XPRIZE Wildfire Award for Autonomous Wildfire Detection and Suppression",
@@ -14,12 +15,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "CAL FIRE demonstrates Dryad Silvanet to Korean National Park Service",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dryad.net/post/cal-fire-demonstrates-dryad-silvanet-to-korean-national-park-service"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Networks Reaches XPRIZE Wildfire Finals Milestone, Demonstrating Autonomous Detection and Suppression of Wildfires in Alaska",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-05-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Launches Gen-4-Pro Silvanet Wildfire Sensor, Setting New Standard in Ultra-Early Fire Detection",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-01-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Networks Named XPRIZE Wildfire Finalist",
@@ -47,15 +52,18 @@
   },
   {
    "date": "2026-01-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Physical AI for Forests: How Dryad is Building the Intelligence Layer for Climate Infrastructure",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dryad.net/post/physical-ai-for-forests-how-dryad-is-building-the-intelligence-layer-for-climate-infrastructure"
   },
   {
    "date": "2025-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Demonstrates Wildfire Detection and Suppression System Sensing, Locating and Extinguishing Fire in Under 12 Minutes \u2013 With No Human Involved",
@@ -65,6 +73,7 @@
   },
   {
    "date": "2025-03-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Networks Demonstrates First Fully Functional Drone Prototype for Detecting, Locating and Monitoring Wildfires",
@@ -74,6 +83,7 @@
   },
   {
    "date": "2025-03-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Networks Launches in Australia and New Zealand to Combat Bushfires with AI-Driven Early Detection",
@@ -83,6 +93,7 @@
   },
   {
    "date": "2025-03-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad's Silvanet Wins Best Mobile Innovation for Climate Action at the GLOMO Awards 2025",
@@ -92,6 +103,7 @@
   },
   {
    "date": "2025-01-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Networks Leads the Charge in Global Wildfire Mitigation with Record Growth in 2024",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2024-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Dryad Reseller Conference 2024: Driving Innovation Together",

@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Rethinking identity validation in the era of synthetic fraud",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ididata.com/blog/rethinking-identity-validation-in-the-era-of-synthetic-fraud/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Turning cold case dead ends into breakthroughs with idiCORE",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ididata.com/blog/turning-cold-case-dead-ends-into-breakthroughs-with-idicore/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Please serve yourself: How consumer behavior is reshaping collections and recovery",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ididata.com/blog/please-serve-yourself-how-consumer-behavior-is-reshaping-collections-and-recovery/"

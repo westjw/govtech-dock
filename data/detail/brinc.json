@@ -41,6 +41,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Schenectady PD Use Drones to Track Armed Suspect and Recover Illegal Firearm",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brincdrones.com/news/schenectady-pd-use-drones-to-track-armed-suspect-and-recover-illegal-firearm/"
@@ -50,6 +51,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BRINC Drones Adds Free Wildfire and Smoke Tracking as Agencies Across America Battle Active Fires",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brincdrones.com/news/brinc-drones-adds-free-wildfire-and-smoke-tracking-as-agencies-across-america-battle-active-fires/"
@@ -59,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "DFR Is Now Core 911 Infrastructure. And the Integrations Have to Match.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brincdrones.com/news/dfr-is-now-core-911-infrastructure-and-the-integrations-have-to-match/"
@@ -68,6 +71,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BRINC Raises $125M to Put a 911 Response Drone on Every Police and Fire Station Roof",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Raises $125M",
    "url": "https://brincdrones.com/news/brinc-raises-125m-to-put-a-911-response-drone-on-every-police-and-fire-station-roof/"
@@ -77,6 +81,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "BRINC Drones and Nova Software Company Partner to Deliver Advanced Aerial Mapping for Public Safety Agencies",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brincdrones.com/news/brinc-drones-and-nova-software-company-partner-to-deliver-advanced-aerial-mapping-for-public-safety-agencies/"
@@ -86,12 +91,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "The Importance of Time on Scene for DFR",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brincdrones.com/news/the-importance-of-time-on-scene-for-dfr/"
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Schenectady PD Improved Public Safety From the Sky",

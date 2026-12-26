@@ -5,6 +5,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "WeaveGrid and Enphase Energy Collaborate to Expand Utility Orchestration Across Residential Battery Systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.weavegrid.com/news/weavegrid-and-enphase-energy-collaborate-to-expand-utility-orchestration-across-residential-battery-systems"
@@ -14,6 +15,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "WeaveGrid Brings GM Electric Vehicles into BGE Smart Charge Management Program",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.weavegrid.com/news/weavegrid-brings-gm-electric-vehicles-into-bge-smart-charge-management-program"
@@ -23,6 +25,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "WeaveGrid Partners with Potomac Edison to Launch New EV Programs in Maryland",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launch",
    "url": "https://www.weavegrid.com/news/weavegrid-partners-with-potomac-edison-to-launch-new-ev-programs-in-maryland"
@@ -32,6 +35,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-12-19",
    "headline": "WeaveGrid to Power V1G, V2X Developments with Hyundai and Kia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.weavegrid.com/news/weavegrid-to-power-v1g-v2x-developments-with-hyundai-and-kia"

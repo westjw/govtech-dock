@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Extended Operational Technology (xOT)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/extended-operational-technology"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "AI for xOT Security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/ai-for-ot-security"
@@ -101,9 +103,11 @@
   },
   {
    "date": "2025-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Risk and Resilience in Industrial Environments",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dragos.com/insights/industrial-cyber-risk-management/"

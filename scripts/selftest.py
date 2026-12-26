@@ -570,6 +570,20 @@ SALARY_CASES = [
     # cannot see it. This shipped a $74k-$124k OTE as a base range until the
     # tail check learned the word.
     ("US Salary Range: $74,000- $124,000 USD OTE", None),
+    # ...and the same range said twice, called OTE once: the vendor's own salary
+    # box repeats it with no such word (Celona, 2026-12-25)
+    ("Compensation for this role is between $250,000 - $300,000 On Target Earnings (base salary + commission). "
+     "This will vary by location and experience level. Salary Description $250,000 - $300,000", None),
+    ("Total cash: $101,000–$130,000 USD, with on-target earnings (OTE) of $276,000.00 –$305,000.00 at 100% quota. "
+     "Base Pay Range $276,000—$305,000 USD", None),
+    # ...but the OTE beside a base is not the base (three real ads)
+    ("Base salary: $90,000 - $110,000 per year. OTE: $180,000 - $220,000.", (90000, 110000, "USD", "year")),
+    ("Compensation: $120,000 base salary, $240,000 on-target earnings (OTE), uncapped commission",
+     (120000, 120000, "USD", "year")),
+    ("Base salary for the role is between $75,000 and $85,000, based on experience, plus commissions (typically "
+     "$160,000 OTE).", (75000, 85000, "USD", "year")),
+    ("Base salary for this role is between $150,000 and $180,000, plus variable compensation on the team number, "
+     "for an on-target earnings (OTE) of $300,000.", (150000, 180000, "USD", "year")),
     # ...and their US/Canada tiers are two different ranges for one job
     ("US Salary Range: $124,000 - $205,000 USD\n"
      "Canadian Salary Range: $152,000- $190,000 CAD", None),
@@ -71074,12 +71088,12 @@ def check_jd_backfill_targets_real_pages() -> int:
             bad += fail(f"read_descriptions would read {r['url'][:80]} as {r['ats']!r}, which is not its "
                         f"company's board type ({kind!r}) or has no reader")
             break
-    waiting = {"paylocity", "trinethire"}
+    waiting = {"trinethire"}
     if set(rd.READERS) & (set(rd.NO_KEY_TYPES) | waiting) or not waiting <= set(rd.NO_KEY_TYPES) \
-            or any(re.search(r"(^|\.)(paylocity|trinethire|linkedin)\.com$", (up.urlsplit(r["url"]).hostname or "").lower())
+            or any(re.search(r"(^|\.)(trinethire|linkedin)\.com$", (up.urlsplit(r["url"]).hostname or "").lower())
                    for r in rows):
         bad += fail("a board type is both read and listed as having no reader, or a vendor waiting for the owner "
-                    "(Paylocity, TriNet Hire) or LinkedIn would be asked")
+                    "(TriNet Hire) or LinkedIn would be asked")
     # AND NO WORKDAY ADDRESS FROM THE NIGHTLY, re-derived from the hosts and not
     # from the board types (review, 2026-12-24: the skip tested the company's
     # type, and an html-type company's two roles on its parent's Workday tenant
@@ -71765,7 +71779,7 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
              p("lone", "Account Executive", "https://ats.rippling.com/lone/jobs"),
              p("jazz", "Account Executive", "https://jazz.applytojob.com/all"),
              p("jazz", "Payroll Clerk", "https://jazz.applytojob.com/all"),
-             dict(p("lone", "Field Trainer", "https://recruiting.paylocity.com/x/1"), source="manual")]
+             dict(p("lone", "Field Trainer", "https://app.trinethire.com/x/1"), source="manual")]
     cos = [{"id": "zeph", "ats": {"type": "html", "ref": site}}, {"id": "rip", "ats": {"type": "rippling", "ref": "rip"}},
            {"id": "lone", "ats": {"type": "rippling", "ref": "lone"}}, {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}}]
     board = {"postings": posts, "organizations": [
@@ -71794,10 +71808,10 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
         if set(rows) != want or any(r["ids"] != [r["key"].split("#")[1]] for k, r in rows.items() if "#" in k) \
                 or not all(r["shares"] for r in rows.values()) \
                 or skipped.get("no page of its own (shares its address)") != 2 \
-                or skipped.get("waiting for the owner (Paylocity, TriNet Hire)") != 1:
+                or skipped.get("waiting for the owner (TriNet Hire)") != 1:
             errors += fail(f"the description worklist asks {sorted(rows)} and skips {dict(skipped)}: one row a posting "
                            f"where two titles share an address and the reader can tell them apart, keyed by the "
-                           f"address and its id; never where it cannot; never Paylocity, whatever the company's type")
+                           f"address and its id; never where it cannot; never TriNet Hire, whatever the company's type")
         first = rows.get(f"{site}#{posts[0]['id']}") or {}
         if first.get("others") != ["Payroll Clerk", "Sales Engineer"] or first.get("titles") != sorted(q["title"] for q in posts[:3]):
             errors += fail("a description row does not carry the company's other titles, which the page reader needs to "
@@ -71851,6 +71865,166 @@ def check_a_shared_address_is_read_posting_by_posting() -> int:
     finally:
         ats._page, rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, sys.argv, bb._JD_CACHE = keep
         rd._ONCE.clear()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
+    """Each Paylocity job links to its own page, under the id it always had.
+
+    WHAT WAS WRONG (until 2026-12-25). The list states a job number and no
+    address, so all 148 roles linked to the company's whole board and none had
+    its ad read. An id is hashed from the address, so moving the link alone
+    would have given every one a new id: saved roles and shared links broken,
+    and 148 old roles dated tonight.
+
+    Driven: the link is the job's own page; the id is the one the board's
+    address gives; two jobs under one title in one place are two rows with two
+    ids, whatever order the board lists them in; a row with no number falls
+    back to the board; the page's ad is read whole, with its headings and
+    without its buttons, and only off a page that links the company's own
+    board; a job that is gone (200 at /JobNotFound) is "gone"; and an old
+    number's ad never stands under a job put up again."""
+    import build_board as bb
+    import page_ad
+    import read_descriptions as rd
+    import jd_store
+    errors = 0
+    today = dt.date.today().isoformat()
+    uuid = "0f0f0f0f-1111-4222-8333-444444444444"
+    ref = f"https://recruiting.paylocity.com/recruiting/jobs/All/{uuid}/Acme-Gov-LLC"
+    own = "https://recruiting.paylocity.com/Recruiting/Jobs/Details/"
+    jobs = [{"JobId": 40, "JobTitle": "Account Executive", "LocationName": "Austin, TX", "Description": ""},
+            {"JobId": 31, "JobTitle": "Account Executive", "LocationName": "Austin, TX", "Description": ""},
+            {"JobId": 52, "JobTitle": "Account Executive", "LocationName": "Boise, ID", "Description": ""},
+            {"JobTitle": "Payroll Clerk", "LocationName": "", "Description": "Runs payroll for $140,0"},
+            {"JobId": True, "JobTitle": "Trainer", "LocationName": "", "Description": None}]
+    rid = lambda j: bb.posting_id("acme-gov", j["title"], j.get("_id_url") or j["url"], j["location"])  # noqa: E731
+    keep = ats._page
+    try:
+        for order in (jobs, jobs[::-1]):
+            ats._page = lambda url, **_k: types.SimpleNamespace(  # noqa: E731
+                url=url, text=f"<script>window.pageData = {json.dumps({'Jobs': order})};</script>")
+            rows = {(j["url"], j["title"]): j for j in ats.fetch_paylocity(ref)}
+            a, b, c = (rows.get((own + n, "Account Executive")) for n in ("31", "40", "52"))
+            if not (a and b and c) or len(rows) != 5:
+                errors += fail(f"a Paylocity job does not link to its own page: {sorted(rows)}")
+                continue
+            was = lambda t, loc: bb.posting_id("acme-gov", t, ref, loc)  # noqa: E731
+            if rid(a) != was("Account Executive", "Austin, TX") or rid(c) != was("Account Executive", "Boise, ID"):
+                errors += fail("a Paylocity role lost the id its board's address gave it: every saved role and "
+                               "shared link to it breaks, and it is dated tonight")
+            if len({rid(j) for j in rows.values()}) != 5 or rid(b) == rid(a):
+                errors += fail("two Paylocity jobs under one title in one place share an id, or which one keeps the "
+                               "old id depends on the order the board lists them in")
+            clerk, trainer = rows.get((ref, "Payroll Clerk")), rows.get((ref, "Trainer"))
+            if not clerk or not trainer or not clerk.get("_jd_is_teaser") or trainer.get("_jd_is_teaser") \
+                    or a.get("_jd_is_teaser"):
+                errors += fail("a Paylocity row with no job number does not fall back to the board, a preview is not "
+                               "flagged, or an empty description is flagged as one")
+        for bad in ("https://recruiting.paylocity.com.evil.test/Recruiting/Jobs/Details/31", ref, own, own + "3x", None):
+            if ats.paylocity_job(bad) is not None:
+                errors += fail(f"{bad!r} is read as a Paylocity job's own address")
+        if ats.paylocity_job(own.lower() + "31/") != "31":
+            errors += fail("a Paylocity job's address in lower case is not read as one")
+
+        duty = "You will sell records software to county clerks across the region and keep the forecast honest. "
+        needs = "Five years of public sector sales and a valid driver's license are required for this role. "
+        doc = (f'<html><body><a href="/Recruiting/Jobs/All/{uuid}">All Jobs</a><div class="job-preview-header">'
+               f'<span class="job-preview-title left"><span>Account Executive</span></span></div>'
+               f'<div class="job-preview-details"><div class="mobile-apply-btn"><a class="apply-link-marker button" '
+               f'href="/Recruiting/Jobs/Apply/31">Apply</a></div><div class="vertical-padding">'
+               f'<div class="job-listing-header">Job Type</div><div>Full-time</div></div>'
+               f'<div class="job-listing-header">Description</div><div><p>{duty * 3}</p><ul><li>Own the quota</li></ul></div>'
+               f'<div class="job-listing-header">Requirements</div><div><p>{needs * 2}</p></div>'
+               f'<div class="job-listing-header">Benefits</div><div></div></div>'
+               f'<div class="preview-bottom-apply-btn"><a class="apply-link-marker" href="#">Apply</a></div>'
+               f'<div>Powered by Paylocity</div></body></html>')
+        got = ats.ad_shape(page_ad.paylocity_ad(doc, ref))
+        want = ["## Job Type", "Full-time", "## Description", duty.strip(), "- Own the quota", "## Requirements", needs.strip()]
+        if any(w not in got for w in want) or re.search(r"(?m)^(?:## )?(?:Apply|Benefits|All Jobs|Powered by.*)$", got) \
+                or [got.index(w) for w in want] != sorted(got.index(w) for w in want):
+            errors += fail(f"a Paylocity job's page is not read whole, in order, without its buttons: {got[:300]!r}")
+        for what, page, r, exc in (
+                ("another company's page", doc, ref.replace("0f0f", "1e1e"), page_ad.NotThisPosting),
+                ("a page with no job on it", doc.replace("job-preview-details", "x"), ref, page_ad.NoAd),
+                ("a page whose box is all but empty", doc.replace(duty * 3, "").replace(needs * 2, ""), ref, page_ad.NoAd)):
+            try:
+                page_ad.paylocity_ad(page, r)
+                errors += fail(f"{what} was filed as this Paylocity job's ad")
+            except exc:
+                pass
+        row = {"url": own + "31", "ref": ref, "title": "Account Executive"}
+        for what, at, exc in (("a job that is gone", "https://recruiting.paylocity.com/Recruiting/Jobs/JobNotFound", rd.Gone),
+                              ("an answer at another job's address", own + "99", rd.NotThisPosting)):
+            ats._page = lambda url, _at=at, **_k: types.SimpleNamespace(url=_at, text=doc)  # noqa: E731
+            try:
+                rd._paylocity(row)
+                errors += fail(f"{what} was filed as the Paylocity job asked for")
+            except exc:
+                pass
+        ats._page = lambda url, **_k: types.SimpleNamespace(url=url, text=doc)  # noqa: E731
+        if ats.ad_shape(rd.READERS["paylocity"](row)) != got:
+            errors += fail("the nightly description read does not use the Paylocity page reader")
+    finally:
+        ats._page = keep
+
+    # THE CRAWL ITSELF keeps the ids: the whole of main(), offline, over a board
+    # that already shows these roles under the ids their board's address gave
+    import quick_rebuild as qr
+    schema = json.loads((DATA / "schema.json").read_text())
+    tmpl = next(c for c in json.loads((DATA / "companies.json").read_text())
+                if (c.get("ats") or {}).get("type") == "paylocity")
+    co = dict({k: tmpl[k] for k in ("govtech", "vendor_type", "source") if k in tmpl},
+              id="acme-gov", name="Acme Gov", website="https://acme.example.invalid", sector="Fixture Safety",
+              category="Patrol", ats={"type": "paylocity", "ref": ref}, hiring={"status": "Unknown", "roles": [], "checked": None})
+    sellers = [("Account Executive", "Austin, TX"), ("Account Executive", "Boise, ID")]
+    old = [{"id": bb.posting_id("acme-gov", t, ref, loc), "opening_id": bb.opening_id("acme-gov", t), "company_id": "acme-gov",
+            "company": "Acme Gov", "title": t, "location": loc, "url": ref, "source": "ats", "first_seen": "2026-09-16"}
+           for t, loc in sellers]
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [co], "board.json": {"organizations": [], "postings": old},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_reviews.json": {}, "schema.json": schema,
+                  "scope_decisions.json": {}, "held_roles.json": {"roles": []},
+                  "scope_profiles.json": {"acme-gov": {"buyers": "government-first"}}})
+    argv = sys.argv
+    try:
+        with _board_sandbox(files) as box:
+            (box / "history").mkdir()
+            with qr.no_network():
+                ats._page = lambda url, **_k: types.SimpleNamespace(  # noqa: E731
+                    url=url, text=f"<script>window.pageData = {json.dumps({'Jobs': jobs[:3]})};</script>")
+                bb.ats.fetch = lambda a: ats.plain_rows(ats.fetch_paylocity(a["ref"]))
+                sys.argv = ["build_board.py", "--no-render", "--workers", "1"]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    bb.main()
+            drawn = {p["url"]: p for p in json.loads((box / "board.json").read_text())["postings"]}
+    finally:
+        sys.argv, ats._page = argv, keep
+    a, b, c = (drawn.get(own + n) or {} for n in ("31", "40", "52"))
+    if [a.get("id"), c.get("id")] != [q["id"] for q in old] or {a.get("first_seen"), c.get("first_seen")} != {"2026-09-16"}:
+        errors += fail(f"the crawl gave a Paylocity role a new id or a new date when its link moved to the job's own "
+                       f"page: {[(q.get('id'), q.get('first_seen')) for q in (a, c)]}")
+    if len(drawn) != 3 or not b.get("id") or b["id"] == a.get("id"):
+        errors += fail("the crawl does not draw two Paylocity jobs under one title in one place as two rows")
+
+    # A JOB PUT UP AGAIN: same title, same place, so the same id; another number
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    try:
+        pid = bb.posting_id("acme-gov", "Account Executive", ref, "Austin, TX")
+        ad = "\n\n".join([duty * 3, needs * 2]).strip()
+        jd_store.put(tmp, "acme-gov", own + "31", ad, "detail", today, [pid])
+        post = lambda n: [{"id": pid, "company_id": "acme-gov", "title": "Account Executive", "url": own + n}]  # noqa: E731
+        fresh = lambda n: [{"company_id": "acme-gov", "key": own + n, "id": pid, "text": "", "source": "list"}]  # noqa: E731
+        same, again = post("31"), post("77")
+        jd_store.plan(tmp, same, fresh("31"), today)
+        if not same[0].get(jd_store.MARK):
+            errors += fail("a Paylocity ad on file is dropped while its job is still open")
+        planned = jd_store.plan(tmp, again, fresh("77"), today)
+        if again[0].get(jd_store.MARK) or planned["docs"].get("acme-gov"):
+            errors += fail("a Paylocity job put up again under a new number shows the old one's ad, and the reader "
+                           "asks nothing for a posting that carries an ad: it would stand for good")
+    finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
@@ -72026,7 +72200,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                   posting("com", 1, "www.comeet.com"),
                   dict(posting("com", 2, "www.comeet.com"), jd_chars=900),
                   posting("off", 1, "off.example"),
-                  posting("pay", 1, "recruiting.paylocity.com"),
+                  posting("pay", 1, "app.trinethire.com"),
                   dict(posting("jazz", 50, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared"),
                   dict(posting("jazz", 51, "jazz.applytojob.com"), url="https://jazz.applytojob.com/shared")]
         board = {"postings": posts, "organizations": []}
@@ -72035,7 +72209,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                {"id": "jazz", "ats": {"type": "jazzhr", "ref": "jazz"}},
                {"id": "wd", "ats": {"type": "workday", "ref": "wd"}},
                {"id": "com", "ats": {"type": "comeet", "ref": "com"}}, {"id": "off"},
-               {"id": "pay", "ats": {"type": "paylocity", "ref": "pay"}}]
+               {"id": "pay", "ats": {"type": "trinethire", "ref": "pay"}}]
         (tmp / "board.json").write_text(json.dumps(board))
         (tmp / "companies.json").write_text(json.dumps(cos))
         rd.DATA, rd.CACHE, rd.JD, rd.PAUSE, rd.FILL_PAUSE = tmp, tmp / "jd_cache.json", tmp / "jd", 0, 0
@@ -72055,7 +72229,7 @@ def check_the_description_reader_asks_each_board_its_own_way() -> int:
                            f"whatever board type its company is filed as - only the owner's machine asks Workday")
         if got != {"bamboohr": 12, "html": 12, "jazzhr": 3} or len(twice) != 1 or len(twice[0]["ids"]) != 2 \
                 or not any("workday" in k for k in skipped) or not any("linkedin" in k for k in skipped) \
-                or skipped.get("no reader for paylocity") != 1 \
+                or skipped.get("no reader for trinethire") != 1 \
                 or skipped.get("no page of its own (shares its address)") != 2:
             errors += fail(f"the description worklist asks {dict(got)} and skips {dict(skipped)}: it must ask each "
                            f"address once (listing every posting on it), and never Workday under the snapshot "
@@ -139860,6 +140034,7 @@ def main() -> int:
     errors += check_each_vendor_ad_is_held_to_its_posting()
     errors += check_a_shared_address_is_read_posting_by_posting()
     errors += check_the_description_reader_asks_each_board_its_own_way()
+    errors += check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id()
     errors += check_public_csv_neutralises_formulas()
     errors += check_pay_band_is_not_an_estimate()
     errors += check_shared_board_links_open_the_board()

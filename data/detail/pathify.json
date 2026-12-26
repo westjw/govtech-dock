@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Enterprise AI\u2019s Next Test: Moving From Answers to Action",
@@ -83,6 +84,7 @@
   },
   {
    "date": "2026-04-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Final Word In a world of \"Perfect Storms\" and declining enrollment, Matt Hammond explores why institutions must evolve Read More \u2192",

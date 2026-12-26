@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "AI Customer Service Laws Are a Verdict on Bad Chatbots. Here\u2019s What Comes Next.",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Be Careful What You Optimize For \u2013 The Biggest AI ROI Often Comes from Unexpected Places",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Customers Are Sending Personal AI Agents. Is Your Contact Center Ready?",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Automated QA: 5 Hurdles and How to Build a Winning Business Case",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Contact Center Scheduling: A WFM Expert\u2019s Guide to Building Better Schedules",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Verint Engage 2027 Registration Is Open: The Customer Experience Conference Comes to Washington, DC",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "The Real Seasonal Challenge Isn\u2019t Only Volume. It\u2019s How Fast Your Workforce Can Flex.",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Explainable AI Quality Management: Evidence vs. Blind Trust",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Recording, Analytics, and Conduct Risk: The $10B Opportunity",

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "And the Award Goes To\u2026 Celebrating the 2026 Gratavid Award Ceremony Winners!",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Who Supports the People Who Support Your Students?",

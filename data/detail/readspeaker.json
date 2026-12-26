@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Integrity Meets Inclusion: Building Reliable Online Assessments in the Age of AI",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Building Trusted Learning Ecosystems in Moodle That Are Ready for What's Next",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "UDL within ILIAS: Creating More Flexible Learning Experiences through Text to Speech",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-09-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "What We\u2019ve Learned About Digital Assessments in 2026",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Enterprise Custom Voice Development: A Guide to Creating a Voice for Your Brand, Products and Services",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-08-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "AI Governance, Accessibility, and Digital Voice Systems in Europe",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How to make a digital service accessible: website, app, PDF, training, kiosks, ATMs and IVR",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-06-26",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "ReadSpeaker Joins Bitkom to Learn, Collaborate, and Contribute to the Future of German Digital Technology",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-05-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Standard Transport Audio: Unified Voice for National Transit Networks",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-05-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Mobile App Accessibility After the EAA: Why Inclusive UX Is Becoming Core Mobile Strategy",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-04-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "On-Device Text to Speech and Edge Computing",

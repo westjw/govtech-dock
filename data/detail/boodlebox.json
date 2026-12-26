@@ -86,6 +86,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Beyond the Static Page: Reimagining the Business Case Study with AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://boodlebox.ai/blog/beyond-the-static-page-reimagining-the-business-case-study-with-ai"
@@ -95,6 +96,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "The AI company that wins by being human",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://boodlebox.ai/blog/the-ai-company-that-wins-by-being-human"
@@ -104,6 +106,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Why we\u2019re building better roads, not selling faster cars",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://boodlebox.ai/blog/manifesto"

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Cellebrite + Vetric: Device Evidence Meets Web Intelligence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/cellebrite-acquires-vetric-adding-web-intelligence/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Cellebrite Celebrates the Passage of the Safe Cloud Storage Act: Protecting Kids by Giving Investigators a Lawful Path to the Cloud",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/safe-cloud-storage-act/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Mobile App Security Checklist: A 30-Day Plan for iOS and Android",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/mobile-app-security-checklist/"
@@ -56,6 +59,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Cellebrite\u2019s Mission is to Protect Communities, Nations and Businesses",

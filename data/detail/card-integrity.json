@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AP and Finance Resources",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cardintegrity.com/resources/ap-and-finance-resources/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Card Integrity Service Highlights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cardintegrity.com/resources/card-integrity-service-highlights/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Sourcing and Procurement Resources",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cardintegrity.com/resources/sourcing-and-procurement-resources/"

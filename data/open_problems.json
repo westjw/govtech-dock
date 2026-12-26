@@ -1676,7 +1676,7 @@
     "topic": "descriptions",
     "kind": "pile",
     "count": 147,
-    "status": "open",
+    "status": "resolved",
     "subject": "Owner question: 147 Paylocity roles link to the company's whole job list, and none has its ad read",
     "says": "Paylocity's list answer no longer gives a description or a link per job (measured 2026-12-24: keys JobId, JobTitle and so on, Description empty, no JobUrl), so all 147 Paylocity roles on the board of 2026-12-24 carry the board's address (28 addresses in all) and none has an ad on file. Each job does have its own page, /Recruiting/Jobs/Details/<JobId>. Pointing each role at that page would fix the link and give the ad reader a page to ask, but a posting's id is hashed from its address and place, so every Paylocity role's id would change once: saved roles and shared links to those 147 would break that one time. The page has no data block; the ad would be cut out of its markup.",
     "next": "Owner: switch the links (ids change once) or leave them. On yes, an agent changes fetch_paylocity to give each row its Details address, writes the page reader, proves it on three companies and files the id change in the release notes.",
@@ -1685,7 +1685,10 @@
     "evidence": [
       "scripts/ats.py",
       "scripts/read_descriptions.py"
-    ]
+    ],
+    "resolved_on": "2026-12-25",
+    "resolved_by": "owner",
+    "resolved_why": "Owner, 2026-12-25: switch them. Each role links to its own page and keeps the id it had, so no saved role or shared link broke (148 of 148 ids the same). 120 of the 148 ads are read and shown; the nightly reads the other 28 under its 120-a-host cap."
   },
   {
     "id": "co-jd-workday-ads-from-the-mac",

@@ -2,78 +2,95 @@
  "news": [
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "WI.Plat Showcases Smart Water Management Technology at AQUATECH MEXICO 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/aquatech-mexico-2026/"
   },
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "WI.Plat Participates in Uzbekistan\u2019s District Heating Infrastructure Modernization Project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/uzbekistan-district-heating-leak-detection-project/"
   },
   {
    "date": "2026-08-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "WI.Plat Signs Second Performance-Based NRW Reduction Project in Indonesia with Banjar PDAM",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-banjar-pdam-performance-based-nrw-reduction-indonesia/"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WI.Plat Selected for WIN-WIN HONORS through AI-Based Leak Management Demonstration with Korea Midland Power",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WI.Plat Participates in ACE26 and Discusses Smart Leak Management Opportunities in North America",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WI.Plat Participates in SIWW 2026 and Engages with Global Water Industry Stakeholders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/"
   },
   {
    "date": "2026-04-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WI.Plat Showcases NELOW AI at WATER KOREA 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/"
   },
   {
    "date": "2026-03-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "WI.Plat Participates in WETEX 2025 to Expand Global Water Industry Collaboration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wiplat-wetex-2025-water-exhibition/"
   },
   {
    "date": "2025-10-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Pilot to Community: P-LINK Thailand Smart Water Management Project Transitions to Local Ownership",

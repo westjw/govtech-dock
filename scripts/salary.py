@@ -165,6 +165,13 @@ TAIL_REJECT_RE = re.compile(
     re.I,
 )
 
+# What makes a figure on-target earnings: base and commission together.
+OTE_RE = re.compile(r"\bote\b|on.target (?:earnings|compensation)|total target (?:earnings|compensation)", re.I)
+# ...and said right behind it, nothing between but a currency or a period:
+# "$75,000 and $85,000, plus commissions (typically $160,000 OTE)" is a base.
+_OTE_NEXT = re.compile(r"[\s,;:()/–—-]*(?:(?:usd|cad|gbp|eur|aud|annual|annually|yearly|per year|a year|year|yr|in|as)\b"
+                       r"[\s,;:()/–—-]*){0,3}(?:" + OTE_RE.pattern + ")", re.I)
+
 PERIOD_RE = re.compile(
     r"/\s?(?P<slash>hrs?|hours?|yrs?|years?|mos?|months?|wks?|weeks?|days?)\b|"
     r"\bper\s+(?P<per>hour|year|annum|month|week|day)\b|"
@@ -380,6 +387,29 @@ def _finish(text: str, lo, hi, cur, m_start: int, m_end: int, quote_from: int):
             "source": "text", "raw": _quote(text, quote_from, quote_to)}
 
 
+def _called_ote(text: str) -> set[tuple]:
+    """The amounts, (low, high), the text itself calls on-target earnings: the
+    nearest label before one, or the words right behind it, say so.
+
+    AN OTE SAID TWICE IS STILL AN OTE (2026-12-25). Celona's ad reads "between
+    $250,000 - $300,000 On Target Earnings (base salary + commission)" and, in
+    the vendor's own box under it, "Salary Description: $250,000 - $300,000".
+    The first was refused and the second published as base pay."""
+    out = set()
+    for rx in (RANGE_RE, SINGLE_RE):
+        for m in rx.finditer(text):
+            g = m.groupdict()
+            start = m.start("c1") if g["c1"] else m.start("n1")
+            before = text[max(0, start - LOOKBACK):start]
+            said = [x for x in REJECT_RE.finditer(before)]
+            if not (_OTE_NEXT.match(text, m.end())
+                    or (said and OTE_RE.fullmatch(said[-1].group(0)) and _label(text, start) == "reject")):
+                continue
+            lo = _amount(g["n1"], g["m1"])
+            out.add((lo, _amount(g["n2"], g["m2"]) if rx is RANGE_RE else lo))
+    return out
+
+
 def _candidates(text: str) -> list[dict]:
     out, spans = [], []
     for m in RANGE_RE.finditer(text):
@@ -460,6 +490,10 @@ def parse(text: str, abroad: bool = False) -> dict | None:
     hay = text.replace(" ", " ")
     cands = _candidates(hay)
     if not cands:
+        return None
+    ote = _called_ote(hay)
+    if any((c["min"] if c["min"] is not None else c["max"],
+            c["max"] if c["max"] is not None else c["min"]) in ote for c in cands):
         return None
 
     two_sided = [c for c in cands if c["min"] is not None and c["max"] is not None]

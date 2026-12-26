@@ -345,6 +345,14 @@ def at(url) -> str:
     return re.sub(r"\A(?:https?://)?(?:www\.)?", "", str(url or "").strip(), flags=re.I).rstrip("/")
 
 
+def _another_job(key: str, url: str) -> bool:
+    """Do an ad's key and a posting's address each name a Paylocity job, and not
+    the same one?"""
+    import ats                                              # noqa: E402 - ats is heavy, and only this asks it
+    a, b = ats.paylocity_job(key.split("#", 1)[0]), ats.paylocity_job(url)
+    return bool(a and b and a != b)
+
+
 def hand_over(old: dict[str, dict], postings: list, keys=()) -> tuple[dict[str, dict], int]:
     """`old` with the ads of a company that LEFT THE BOARD under the company its
     postings are now under, and how many moved. `old` itself is not changed.
@@ -558,6 +566,12 @@ def plan(jd_dir: pathlib.Path, postings: list, fresh: list, today: str, boards: 
                 continue
             was = was_all[key]
             ids = set(was.get("ids") or ()) & set(on.get(cid, {}))
+            # A JOB PUT UP AGAIN IS ANOTHER JOB'S AD. A Paylocity role keeps its
+            # id when the company closes it and posts the title anew in the same
+            # place (ats.fetch_paylocity), under another job number: the old
+            # number's ad would stand under it for good, because the reader asks
+            # nothing for a posting that carries an ad.
+            ids = {i for i in ids if not _another_job(key, on[cid][i])}
             if (cid, key) not in many:
                 ids |= by_url.get((cid, key), set())
             ids = sorted(ids - claimed)

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Four Institutions Integrate Student Voice Into the Systems Their Teams Already Use",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/how-four-institutions-integrate-student-voice-into-the-systems-their-teams-already-use"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Three Institutions Use Engagement Signals to Support Students Sooner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/how-three-institutions-use-engagement-signals-to-support-students-sooner"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "How Western Technical College Turns Student Feedback Into Support From Admission to Graduation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/1-how-western-technical-college-turns-student-feedback-into-support-from-admission-to-graduation"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Student Success at Scale: How Dallas College Re-Enrolled 366 Students Who Weren't Sure They'd Return",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/student-success-at-scale-how-dallas-college-re-enrolled-366-students-who-werent-sure-theyd-return"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "PERSIST 2026 Keynotes: Why Students Drift Away and How to Reach Them Sooner",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/persist-2026-keynotes-why-students-drift-away-and-how-to-reach-them-sooner"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "New in EdSights Retain: An interactive home for institutional insights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/new-in-edsights-retain-an-interactive-home-for-institutional-insights"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Recap | Removing Barriers, Building Connections, and Driving Yield",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/webinar-recap"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What's Actually Driving Student Satisfaction at 4-Year Public Institutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/whats-actually-driving-student-satisfaction-at-4-year-public-institutions"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Value Gap: What Students at 4-Year Private Institutions Are Telling Us",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/the-value-gap-what-students-at-4-year-private-institutions-are-telling-us"
@@ -86,15 +95,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Celebrating the PERSIST 2026 Award Winners",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/celebrating-the-persist-2026-award-winners"
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EdSights acquires Edvise to strengthen its AI innovation capabilities",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "acquires",
    "url": "https://www.edsights.com/blog/edsights-acquires-edvise-to-strengthen-its-ai-innovation-capabilities"
@@ -104,6 +116,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Recap | Reaching Every Student: How Arizona Is Building a More Connected Student Support Ecosystem",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.edsights.com/blog/webinar-recap-reaching-every-student-how-arizona-is-building-a-more-connected-student-support-ecosystem"

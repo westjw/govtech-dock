@@ -14,6 +14,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Advancing Level-4 Automated Transit: Insights from ADASTEC's Sleeping Bear Dunes Deployment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adastec.com/post/insights-from-adastecs-sleeping-bear-dunes-deployment"
@@ -23,6 +24,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Automated Public Transport for a Sustainable Future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adastec.com/post/automated-public-transport-for-a-sustainable-future"
@@ -32,6 +34,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Automated Buses at Airports: ADASTEC's Innovative Project at Rotterdam",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adastec.com/post/automated-buses-at-airports"
@@ -41,6 +44,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Overcoming Deployment Hurdles: ADASTEC's Approach to Automated Bus Integration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adastec.com/post/overcoming-deployment-hurdles"

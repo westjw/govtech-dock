@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The Basics of Fixed Asset Management for public schools: A Comprehensive Guide to Getting Started",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://divotassets.com/blog/guide-to-fixed-asset-management-for-public-schools/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Zombie Assets: What They Are and How to Avoid Them\ufffc",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://divotassets.com/blog/what-are-zombie-assets/"
@@ -22,7 +24,8 @@
    "date": "2022-02-01",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
-   "headline": "what assets meet reporting requirements",
+   "headline": "\ufffcWhat Items Should Be Included in a school Fixed Asset Inventory?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://divotassets.com/blog/what-should-you-include-in-your-fixed-asset-inventory/"

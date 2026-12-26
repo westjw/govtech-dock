@@ -1,0 +1,64 @@
+{
+ "ads": {
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/1353468": {
+   "chars": 1343,
+   "ids": [
+    "edmunds-govtech::Customer Support Specialist::12a49358"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "01d411b6e7b108dc",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThe Customer Support Specialist is the heartbeat of our organization. They provide exceptional customer support in a professional and positive manner while speaking to customers via telephone or by email. Our Support Specialists are the subject matter experts of our local government ERP software applications.\n\n## ROLE AND RESPONSIBILITIES WITH ESSENTIAL FUNCTIONS\n\n- Aides in identifying a customer issue and provides a solution.\n- Creates a detailed record of client interactions.\n- Maintains a current case load and does regular follow ups with customers.\n- Ability to accurately report software issues to the Development team.\n- Conducts remote training sessions with customers.\n- Creates documentation in an effort to aide customers within software.\n- Collaborates with teammates and other outside departments across our organization to enhance software knowledge.\n\n## Requirements\n\n## QUALIFICATIONS AND EDUCATION REQUIREMENTS\n\n- Bachelor’s Degree\n- Some technical experience (Salesforce, Jira, MS Office)\n- Strong communication skills\n- Attention to detail\n- Strong problem solving and interpersonal skills\n- Ability to work under pressure and multi-task\n- Self-motivated and able to work well independently\n- Strong organizational skills\n\n## Salary Description\n\n$48,000 - $62,000 (Employer est)"
+  },
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/2884973": {
+   "chars": 1454,
+   "ids": [
+    "edmunds-govtech::Implementation Consultant::656a93cf"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "6343433ec0c6998f",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThe Implementation Consultant is responsible for executing several critical activities throughout our ERP software implementations including gathering business and workflow requirements, gap analysis, data conversion review, validation, training, and system configuration.\n\n## Requirements\n\nLead clients through successful implementation of EGT ERP & Finance Software Products\n\nReview and identify customer business process and workflow requirements\n\nUse subject matter expertise to consult clients on optimal use of our products for their business\n\nEducate and train users on software functionality, remote or onsite\n\nWork with client and QA analysts on data mapping documents while delivering high-quality customer service\n\nValidate data conversions are accurate and meet project scope requirements\n\nProvide instruction and guidance to clients for proper data review and validation\n\nMay work with QA and Product Management teams to document and test product features and change requests\n\nCreate training agendas, client specific process documentation, and other required project documents\n\nAbility to use technical tools such as MS SQL, My SQL, Adobe LiveCycle, Monarch to assist with various project tasks\n\nMay create custom forms and reports for client specific needs\n\nOrganize project documentation and keep internal project tracking systems up to date\n\n## Salary Description\n\n$68,000 - $89,000 (Employer est)"
+  },
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3051142": {
+   "chars": 1625,
+   "ids": [
+    "edmunds-govtech::Data Analyst::982a0cf0"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "4688adcd69bb4873",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThis position is responsible for interacting directly with our clients to discover, acquire, and extract data from their legacy software systems using a wide range of technologies such as SQL, Python, and reporting systems. This role is a fast-paced position that involves working on multiple client engagements at various points within the SDLC. Great communication skills, being detail oriented, and overall organization skills are a must.\n\n$60,000 - $75,000 (Employer est)\n\n## ROLE AND RESPONSIBILITIES WITH ESSENTIAL FUNCTIONS\n\n- Work on a team of developers, analysts, and consultants focused on data acquisition and migration\n- Perform data acquisition techniques for gathering system requirements\n- Extract data from a wide variety of structured, semi-structured, and unstructured formats\n- Assist in the development of process automations using scripting languages such as Python and Bash\n- Leverage technical platforms and SQL database scripts to develop data extraction methods\n- Deliver high-quality customer service.\n\n## Requirements\n\n## QUALIFICATIONS AND EDUCATION REQUIREMENTS\n\n- Bachelor’s Degree in MIS, Computer Science, Business Administration, Accounting, Finance or equivalent work experience.\n- 1-3 years of experience in professional services, client implementation, and/or data migrations.\n- Experience with Database Management Systems (MSSQL, Oracle, AS400, MySQL, etc.) is a plus.\n- Knowledge of generalized business practices, accounting reports, financial reports, and payroll reports is a plus.\n\n## Salary Description\n\n$60,000 - $75,000 Based on Experience"
+  },
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3051175": {
+   "chars": 1571,
+   "ids": [
+    "edmunds-govtech::Project Manager::982a0cf0"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "0d86c97457f6dfac",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThe Project Manager is a key member of the Professional Services team and will report to the Director of Project Management. The Project Manager will be the primary point of contact for EGT software implementations and will take on the responsibility planning and monitoring the project plan through successful completion and go live.\n\nDevelop, and manage the overall implementation project plan from start to finish for multiple ERP software projects concurrently\n\nManage project communication for all internal and external project stakeholders\n\nConduct kick-off meetings and consistent project touchpoints during the software implementation\n\nDeliver concise project updates as needed to internal and external project stakeholders and keep internal systems up to date\n\nDocument and communicate lessons learned to continually improve implementation processes\n\nManage assignment and calendars of project resources across Implementation and Data Services team to meet project objectives\n\nWork with other project managers to ensure overall team resources are utilized at capacity to deliver EGT software and meet business delivery and revenue objectives\n\n## Requirements\n\nBachelor’s Degree in Business or IT related subject area\n\nPMP certification preferred but not required\n\nInternal Candidates – Applicable knowledge and experience of EGT products preferred with a minimum of?4?years?of experience working on implementations and must have worked in?a senior level capacity.?\n\n## Salary Description\n\n$85,000 - $110,000 (Employer est)"
+  },
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3384162": {
+   "chars": 1745,
+   "ids": [
+    "edmunds-govtech::Data Engineer::982a0cf0"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "98c1beb13fb7a093",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThe Data Engineer is responsible for migrating customer’s data from their legacy software applications stored in databases, reports, and other forms of data file structures to the client’s new Edmunds GovTech ERP system. This position will regularly engage with our customers and serve as a critical role on the project teams by developing conversion templates and conversion tools using Java, Python, SQL and other programming languages.\n\n$60,000 - $75,000 (Employer est)\n\n## ROLE AND RESPONSIBILITIES WITH ESSENTIAL FUNCTIONS\n\n- Develop data conversion programs using Java and other related technologies.\n- Work with internal team members on mapping client’s legacy source data.\n- Validate that data conversions meet customer expectations and requirements.\n- Utilize a variety of tools and programs to facilitate the data conversion process.\n- Work on multiple project teams and handle competing priorities effectively.\n- Deliver high-quality customer service.\n\n## Requirements\n\n## QUALIFICATIONS AND EDUCATION REQUIREMENTS\n\n- Bachelor’s Degree in MIS, Computer Science, Mathematics, Physics, or other degree that would provide the necessary skills to effectively develop programs, or equivalent work experience.\n- 1-3 years of experience in professional services, client implementation, and/or data migrations.\n- Working knowledge of multiple system/database platforms (MSSQL, Oracle, AS400, Windows, etc.) is a plus.\n- Knowledge of generalized business practices, accounting reports, financial reports, and payroll reports is a plus.\n- Working knowledge and abilities in programming using Java, Python, SQL, and other related technologies.\n\n## Salary Description\n\n$60,000 - $75,000 Based on Experience"
+  },
+  "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3413639": {
+   "chars": 2435,
+   "ids": [
+    "edmunds-govtech::IT Engineer I::12a49358"
+   ],
+   "read_on": "2026-12-25",
+   "sha": "a1e560a55fbc61c4",
+   "source": "detail",
+   "text": "## Job Type\n\nFull-time\n\n## Description\n\nThe IT Engineer I is responsible for handling various operational tasks in the department, including supporting both internal and external users with their IT needs. This role is the front line for internal staff and MSP customer support, hardware provisioning, and account setup.\n\nThis role reports to the Director of IT and receives day-to-day technical direction from the IT Engineering Team Lead.\n\n- Role and Responsibilities with Essential Functions\n- • Performs helpdesk support for EGT staff and our contracted MSP clients\n- • Handles hardware acquisition, provisioning, deprovisioning, and disposal for employee PCs and Macs, monitors, docks and peripherals, desk phones, and mobile devices\n- • Performs account setup and access provisioning and deprovisioning in line with standards set by the Identity & Endpoint Engineer\n- • Conducts employee IT orientations for new hires\n- • Handles file server backup and restore requests, including single-file restores and directory object lookups\n- • Sets up new PCs for company staff and MSP clients, including configuration of needed software and drivers\n- • Monitors critical systems (e.g. VM hosts, Datto, AWS, N-Able) to proactively troubleshoot any issues\n- • Maintains and monitors all devices for both EGT and MSP clients\n- • As needed, conducts on-site support for MSP clients for both network and computer issues\n- • Assists with configuration and setup of networks for contracted clients\n- • Maintains and repairs network related equipment and peripheral devices\n- • Performs regular upgrades to ensure systems remain current and patched\n- • Coordinates secure equipment disposal and maintains associated records\n- Supports collaboration and productivity platforms under the direction of the Systems Administrator\n- Troubleshoots system failures and provides solutions to restore functionality\n\n## Requirements\n\n- A Bachelor’s Degree in Computer Science or related field preferred (or relevant experience)\n- Ability to think logically with strong problem-solving skills\n- Strong customer service focus & superior phone etiquette\n- Excellent communication skills to explain complex concepts to customers\n- Ability to manage several competing priorities\n- Quality focused\n- Database experience (mySql, MS SQL Server) a plus\n- CompTIA A+ or comparable certification preferred\n\n## Salary Description\n\n$50,000 - $60,000 Based on Experience"
+  }
+ }
+}

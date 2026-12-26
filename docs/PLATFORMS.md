@@ -81,39 +81,39 @@ measured_on lists the days the code or the research records a live measurement; 
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-12-21. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-12-25. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
-| `unknown` (no board on file) | 924 | 0 |
-| [`html`](#a-careers-page-html) | 881 | 113 |
-| [`greenhouse`](#greenhouse) | 127 | 78 |
-| [`ashby`](#ashby) | 98 | 52 |
-| [`workday`](#workday) | 61 | 49 |
-| [`bamboohr`](#bamboohr) | 56 | 20 |
-| [`paylocity`](#paylocity) | 51 | 14 |
+| `unknown` (no board on file) | 915 | 0 |
+| [`html`](#a-careers-page-html) | 867 | 109 |
+| [`greenhouse`](#greenhouse) | 127 | 77 |
+| [`ashby`](#ashby) | 98 | 51 |
+| [`workday`](#workday) | 61 | 47 |
+| [`bamboohr`](#bamboohr) | 56 | 21 |
+| [`paylocity`](#paylocity) | 49 | 13 |
 | [`lever`](#lever) | 46 | 20 |
-| [`rippling`](#rippling) | 42 | 18 |
+| [`rippling`](#rippling) | 42 | 19 |
 | [`workable`](#workable) | 36 | 15 |
 | [`jazzhr`](#jazzhr) | 27 | 5 |
 | [`adp`](#adp-workforce-now) | 18 | 5 |
 | [`breezy`](#breezy-hr) | 14 | 3 |
 | [`comeet`](#comeet-spark-hire-recruit) | 12 | 6 |
 | [`icims`](#icims) | 12 | 0 |
-| [`teamtailor`](#teamtailor) | 12 | 4 |
+| [`teamtailor`](#teamtailor) | 12 | 3 |
 | [`gusto`](#gusto) | 7 | 0 |
 | [`jibe`](#jibe-icims-talent-cloud) | 7 | 0 |
 | [`smartrecruiters`](#smartrecruiters) | 6 | 3 |
 | [`successfactors`](#sap-successfactors-career-site-builder) | 6 | 5 |
 | [`jobvite`](#jobvite) | 5 | 4 |
-| [`phenom`](#phenom) | 5 | 5 |
+| [`phenom`](#phenom) | 5 | 4 |
 | [`pinpoint`](#pinpoint) | 5 | 3 |
 | [`recruitee`](#recruitee) | 5 | 4 |
 | [`zohorecruit`](#zoho-recruit) | 5 | 0 |
 | [`applicantpro`](#applicantpro-isolved) | 4 | 2 |
 | [`eightfold`](#eightfold) | 4 | 4 |
 | [`trinethire`](#trinet-hire) | 4 | 2 |
-| [`gem`](#gem) | 3 | 1 |
+| [`gem`](#gem) | 3 | 0 |
 | [`hirebridge`](#hirebridge) | 3 | 2 |
 | [`clearcompany`](#clearcompany) | 2 | 1 |
 | [`jobscore`](#jobscore) | 2 | 1 |
@@ -158,7 +158,7 @@ From data/companies.json as last refreshed 2026-12-21. **On file** is how many c
 
 <!-- live -->
 
-On file today: 881 companies, 113 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 867 companies, 109 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -281,7 +281,7 @@ On file today: 4 companies (Caselle, GPS Insight, LYT, Springbrook Software), 2 
 
 <!-- live -->
 
-On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 98 companies, 51 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -307,7 +307,7 @@ On file today: 98 companies, 52 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 56 companies, 20 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 56 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -471,7 +471,7 @@ On file today: 4 companies (Aventiv Technologies, Eightfold AI, Qlik, UKG), 4 of
 
 <!-- live -->
 
-On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 3 companies (City Detect, Nutrislice, Token Transit), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -502,7 +502,7 @@ On file today: 3 companies (City Detect, Nutrislice, Token Transit), 1 of them w
 
 <!-- live -->
 
-On file today: 127 companies, 78 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+On file today: 127 companies, 77 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
 
 <!-- /live -->
 
@@ -866,7 +866,7 @@ On file today: 1 company (Oracle), 1 with roles. The last sweep (2026-11-22): di
 
 - `paylocity-other`: An address on recruiting.paylocity.com that names no board (a job page, the vendor's own scripts); it says nothing once the page has named a Paylocity board.
 
-**How it publishes.** No JSON API: the board's page ships its data in a window.pageData assignment, read exactly (Jobs[] with JobTitle, LocationName and JobUrl). Description is a \~110-character preview cut mid-word, flagged \_jd_is_teaser so no money pattern runs over it; the posting page carries no more. One request; no paging.
+**How it publishes.** No JSON API: the board's page ships its data in a window.pageData assignment, read exactly (Jobs[] with JobId, JobTitle and LocationName). Since 2026-12-24 it states no JobUrl and an empty Description (a \~110-character preview before, flagged \_jd_is_teaser so no money pattern runs over it). Each job has its own page, /Recruiting/Jobs/Details/\<JobId>, which is the role's link since 2026-12-25; the role's id is still hashed from the board's address. The whole ad is on that page as headed boxes (page_ad.paylocity_ad, asked by read_descriptions.py), with no data block; a job that is gone answers 200 at /Recruiting/Jobs/JobNotFound. One request a board, no paging, and one a new job.
 
 **Public link** (`build_board.board_url`). The ref (a full address).
 
@@ -881,7 +881,7 @@ On file today: 1 company (Oracle), 1 with roles. The last sweep (2026-11-22): di
 
 <!-- live -->
 
-On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 49 companies, 13 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -929,7 +929,7 @@ On file today: 51 companies, 14 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 5 companies (Adobe, Conduent, Fiserv, Qualtrics, Snowflake), 5 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 5 companies (Adobe, Conduent, Fiserv, Qualtrics, Snowflake), 4 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -1018,7 +1018,7 @@ On file today: 5 companies (Amilia, Cyclomedia, Greyparrot, Sensys Gatso Group, 
 
 <!-- live -->
 
-On file today: 42 companies, 18 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 42 companies, 19 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1120,7 +1120,7 @@ On file today: 6 companies (Dimonoff, IFS (Ultimo), Nearmap, Skyward, Turnitin, 
 
 <!-- live -->
 
-On file today: 12 companies (AM, Copenhagen Optimization, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, NIRA Dynamics, Powerfleet, Transit, VODA.ai), 4 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
+On file today: 12 companies (AM, Copenhagen Optimization, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, NIRA Dynamics, Powerfleet, Transit, VODA.ai), 3 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
 
 <!-- /live -->
 
@@ -1266,7 +1266,7 @@ On file today: 36 companies, 15 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 61 companies, 49 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 61 companies, 47 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 

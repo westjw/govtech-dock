@@ -38,6 +38,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Quicklaunch Armor Brings Coordinated Identity Protection to Higher Ed",
@@ -47,6 +48,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "IAM Security Checklist for Colleges and Universities: 9 Essential Best Practices",
@@ -56,6 +58,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Self-Healing Agents Don't Decide When Humans Step In. You Do.",
@@ -65,6 +68,7 @@
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-12",
    "headline": "Quicklaunch and Carahsoft Partner to Expand AI-Powered Identity and Integration Solutions Across Higher Education and the Public Sector",
@@ -74,6 +78,7 @@
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Kilgore College Goes Live on Quicklaunch Student Provisioning",
@@ -83,6 +88,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Your Sync Already Stopped. Here's What Breaks Next",
@@ -92,6 +98,7 @@
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "The College of Science, Technology and Applied Arts of Trinidad and Tobago Goes Live on Quicklaunch IntegrationX",
@@ -101,6 +108,7 @@
   },
   {
    "date": "2026-10-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Your First AI Agent Audit Is Closer Than You Think",

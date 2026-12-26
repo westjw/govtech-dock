@@ -880,6 +880,13 @@ def posting_id(company_id: str, title: str, url: str | None, location: str) -> s
     title slug JobScore writes anew, moves the address and so the id; the
     first-seen day is carried across by the 22-character job id
     (carry_first_seen).
+
+    A PAYLOCITY ROW IS HASHED FROM ITS BOARD'S ADDRESS, NOT ITS OWN LINK
+    (2026-12-25). Its link moved from the board to the job's own page, and the
+    crawl passes the address the id was always hashed from (`_id_url`,
+    ats.fetch_paylocity), so no saved role or shared link broke. So the id of a
+    Paylocity row cannot be worked out from the row's `url`: carry the id, as
+    quick_rebuild.takeover does.
     """
     return f"{opening_id(company_id, title)}::{posting_disc(url, location)}"
 
@@ -4408,7 +4415,9 @@ def main() -> int:
             loc = j.get("location") or ""
             url = j.get("url") or board_url(c)
             oid = opening_id(c["id"], title)
-            rid = posting_id(c["id"], title, url, loc)
+            # (`_id_url`: what a fetcher whose links moved says the id is still
+            # hashed from - ats.fetch_paylocity)
+            rid = posting_id(c["id"], title, j.get("_id_url") or url, loc)
             # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY (roles.giants_posting,
             # 2026-12-08): the giant's own read carries it, under the giant's rules, so
             # here it is left off, never noted, and counted by the giant's name apart from

@@ -4,7 +4,8 @@
    "date": "2025-01-08",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "B2Gnow Launches Certification Sharing Functionality Supporting Interstate Application Timelines",
+   "headline": "B2Gnow Launches Certification Sharing Functionality Supporting Interstate Application Timelines; Strengthens Position as DBE/ACDBE Compliance Software Leader",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://b2gnow.com/company/news/b2gnow-launches-certification-sharing-functionality-supporting-interstate-application-timelines-strengthens-position-as-dbe-acdbe-compliance-software-leader/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "DBE Compliance Resource & Updates",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://b2gnow.com/resources/dbe-resource-center/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "B2Gnow DRIVE Conference 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://b2gnow.com/resources/b2gnow-drive-conference/"
