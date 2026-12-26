@@ -4235,7 +4235,9 @@ async def sweep(todo: list[dict], a, out: pathlib.Path, results: dict,
                          "python -m playwright install chromium") from exc
     gate = asyncio.Semaphore(RENDER_AT_ONCE)
     async with async_playwright() as p:
-        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
+        # no secret in it, and no site it can reach itself (render_fetch.launch_args)
+        browser = await p.chromium.launch(env=render_fetch.browser_env(),
+                                          args=render_fetch.launch_args())
 
         async def one(c: dict) -> None:
             async with gate:

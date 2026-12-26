@@ -127,7 +127,9 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "scripts"))
     import render_fetch            # browser_env: no secret in a browser's environment
     with sync_playwright() as pw:
-        br = pw.chromium.launch(env=render_fetch.browser_env())
+        # no secret in its environment, and no site it could reach itself
+        # (render_fetch.launch_args), as every browser here is launched
+        br = pw.chromium.launch(env=render_fetch.browser_env(), args=render_fetch.launch_args())
         # one honest identity, though it asks nothing of anybody (NO_REQUESTS)
         ctx = br.new_context(user_agent=render_fetch.UA, service_workers="block",
                              viewport={"width": 1200, "height": 630},
