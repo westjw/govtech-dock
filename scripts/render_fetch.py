@@ -686,9 +686,419 @@ def _walk_of(route, refused):
                  getattr(req, "method", "GET") or "GET", refused if refused is not None else {})
 
 
+# A DOCUMENT'S SPECULATION RULES, TAKEN OUT ON THE WAY IN (2026-12-26, the
+# owner's "comply with cloudflare": robots.txt for every request). A page can
+# ask Chromium to prefetch or prerender other addresses with speculation
+# rules - a <script type=speculationrules> block, or a Speculation-Rules
+# response header naming a rules file - and MEASURED 2026-12-26 on Playwright
+# 1.62 (Chromium headless shell, offline: every request the route saw
+# fulfilled by it, test host names sent to a listener on this machine, every
+# other name resolving to nothing): Chromium sends those prefetches and
+# prerenders from the browser itself, round the route, unasked - to the
+# page's own host, to another host of the site, and to another site. So a
+# document the route hands to the browser (pass_through) is handed over
+# without them:
+#   - a Speculation-Rules header is dropped, so the rules file it names is
+#     never asked for;
+#   - in an HTML body, each script element whose type is speculationrules
+#     (any case, quoted or not, padded, or spelt with character references)
+#     is cut out, start tag to end tag, read as the HTML tokenizer reads it:
+#     comments, other tags' attribute values, style, title and the like, and
+#     a script's own <!-- --> escapes are stepped over, and where the reading
+#     is in doubt nothing is cut;
+#   - then any <script start tag left anywhere at all - in a comment, in an
+#     attribute value, in a template, in a declarative shadow root (whose
+#     rules Chromium obeys too, and which a page's own scripts can never see
+#     into) - whose type attribute could read as speculationrules is given
+#     the inert type QUIET_RULES_TYPE in place. An XML body (XHTML, SVG) is
+#     given only this, with any entity reference in the type counted as
+#     rules (a document's own entities are not expanded here);
+#   - nothing else changes: every other byte of the body and every other
+#     header are handed over as they came (Content-Length aside, which
+#     Playwright counts again for a body that changed - measured: a gzip or
+#     deflate page, so handed over, still drew whole).
+# The body is read in its own encoding where the letters of a tag are not one
+# byte each (UTF-16, by its byte-order mark or charset; ISO-2022-JP, by its
+# charset), and byte for byte otherwise (every other encoding a browser reads
+# keeps <, >, quotes, = and spaces one ASCII byte each); a body another
+# reading could show rules in (ISO-2022-JP escapes taken out, or UTF-16 with
+# no byte-order mark) is refused, not drawn. A document with nothing to take
+# out goes to the browser exactly as before. What a page's scripts add later
+# is NO_SPECULATION's.
+SPECULATION_HEADER = "speculation-rules"
+QUIET_RULES_TYPE = "text/x-speculationrules-off"
+_TAG_WS = "\t\n\f\r "
+_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+_RAWTEXT = frozenset({"style", "xmp", "iframe", "noembed", "noframes", "noscript", "textarea", "title"})
+_SCRIPT_TAG = re.compile(r"<script(?=[\t\n\f\r />])", re.I)
+_XML_SCRIPT_TAG = re.compile(r"<(?:[^\s<>/!?:=\"']+:)?script(?=[\s/>])", re.I)
+_SNIFFED_TYPES = frozenset({"", "unknown/unknown", "application/unknown", "*/*"})
+_XML_TYPES = frozenset({"application/xhtml+xml", "application/xml", "text/xml", "image/svg+xml"})
+
+
+def _markup_kind(ctype) -> tuple:
+    """("html" | "xml" | None, charset) for a document's Content-Type: html
+    for text/html, a multipart page and a type the browser sniffs (none
+    given), xml for XHTML, SVG and the other XML types, None for the rest.
+    A header sent more than once (Playwright joins them with commas) counts
+    as markup if any of its types is (a browser takes the last good one)."""
+    kinds, charset = set(), ""
+    for one in str(ctype or "").split(","):
+        main, _, params = one.partition(";")
+        main = main.strip().translate(_ASCII_LOWER)
+        for part in params.split(";"):
+            name, _, value = part.partition("=")
+            if name.strip().translate(_ASCII_LOWER) == "charset":
+                charset = value.strip().strip("\"'").strip().translate(_ASCII_LOWER)
+        if main in ("text/html", "multipart/x-mixed-replace") or main in _SNIFFED_TYPES:
+            kinds.add("html")
+        elif main in _XML_TYPES or main.endswith("+xml"):
+            kinds.add("xml")
+    return ("html" if "html" in kinds else "xml" if kinds else None), charset
+
+
+def _named(text: str, p: int, name: str) -> bool:
+    """text[p:] spells the tag name `name` (any case) and the name ends there."""
+    q = p + len(name)
+    return q < len(text) and text[p:q].translate(_ASCII_LOWER) == name and text[q] in _TAG_WS + "/>"
+
+
+def _tag_attrs(text: str, i: int) -> tuple:
+    """A tag's attributes, read from text[i] (just past its name) as the HTML
+    tokenizer reads them: (attrs, end) - attrs a list of (name, value, start,
+    stop), start:stop the value's place in text inside any quotes (start -1
+    where the attribute has no value); end just past the tag's '>', or -1
+    where the text ends inside the tag."""
+    n, attrs = len(text), []
+    while True:
+        while i < n and (text[i] in _TAG_WS or text[i] == "/"):
+            if text[i] == "/" and i + 1 < n and text[i + 1] == ">":
+                return attrs, i + 2
+            i += 1
+        if i >= n:
+            return attrs, -1
+        if text[i] == ">":
+            return attrs, i + 1
+        start = i
+        i += 1                                     # (a name may begin with '=')
+        while i < n and text[i] not in _TAG_WS + "/>=":
+            i += 1
+        name = text[start:i].translate(_ASCII_LOWER)
+        while i < n and text[i] in _TAG_WS:
+            i += 1
+        if i >= n or text[i] != "=":
+            attrs.append((name, "", -1, -1))
+            continue
+        i += 1
+        while i < n and text[i] in _TAG_WS:
+            i += 1
+        if i >= n:
+            attrs.append((name, "", -1, -1))
+            return attrs, -1
+        if text[i] in "\"'":
+            close = text.find(text[i], i + 1)
+            stop = n if close < 0 else close
+            attrs.append((name, text[i + 1:stop], i + 1, stop))
+            if close < 0:
+                return attrs, -1
+            i = close + 1
+            continue
+        if text[i] == ">":
+            attrs.append((name, "", -1, -1))
+            return attrs, i + 1
+        start = i
+        while i < n and text[i] not in _TAG_WS + ">":
+            i += 1
+        attrs.append((name, text[start:i], start, i))
+
+
+def _is_rules(value: str, xml: bool = False) -> bool:
+    """A type attribute's value a browser could read as speculation rules:
+    the word in any case, padded, or spelt with character references - and,
+    in XML, any value with an entity reference in it."""
+    import html as _html
+    if xml and "&" in value:
+        return True
+    return _html.unescape(value).strip().translate(_ASCII_LOWER) == "speculationrules"
+
+
+def _script_close(text: str, i: int):
+    """(start, stop) of the end tag closing a script element whose text
+    begins at text[i], read through the script's own <!-- --> escapes as the
+    tokenizer reads them (a </script> inside <!-- <script> ... --> does not
+    close it); None where the text ends first."""
+    state = 0                                      # 0 script data, 1 escaped, 2 double escaped
+    while True:
+        lt = text.find("<", i)
+        if state == 0:
+            if lt < 0:
+                return None
+            if text.startswith("</", lt) and _named(text, lt + 2, "script"):
+                stop = _tag_attrs(text, lt + 8)[1]
+                return None if stop < 0 else (lt, stop)
+            if text.startswith("<!--", lt):
+                state, i = 1, lt + 2               # (its own dashes count toward a closing -->)
+            else:
+                i = lt + 1
+            continue
+        out = text.find("-->", i)
+        if lt < 0 and out < 0:
+            return None
+        if out >= 0 and (lt < 0 or out < lt):
+            state, i = 0, out + 3
+            continue
+        if text.startswith("</", lt) and _named(text, lt + 2, "script"):
+            if state == 1:
+                stop = _tag_attrs(text, lt + 8)[1]
+                return None if stop < 0 else (lt, stop)
+            state, i = 1, lt + 9
+            continue
+        if state == 1 and _named(text, lt + 1, "script"):
+            state, i = 2, lt + 8
+            continue
+        i = lt + 1
+
+
+def _rawtext_close(text: str, i: int, name: str) -> int:
+    """Just past the end tag closing a style, title (and the like) element
+    whose text begins at text[i]; -1 where the text ends first."""
+    while True:
+        lt = text.find("</", i)
+        if lt < 0:
+            return -1
+        if _named(text, lt + 2, name):
+            return _tag_attrs(text, lt + 2 + len(name))[1]
+        i = lt + 2
+
+
+def _rules_blocks(text: str) -> list:
+    """(start, stop) of each script element in an HTML body whose type is
+    speculation rules, start tag to end tag, read as the tokenizer reads the
+    body. Where the reading is in doubt (where a comment or a CDATA section
+    ends) the longer reading is taken and what it covers skipped, so a block
+    is never invented here - _quiet_in_place answers for any missed."""
+    out, i, n = [], 0, len(text)
+    while True:
+        lt = text.find("<", i)
+        if lt < 0 or lt + 1 >= n:
+            return out
+        nxt = text[lt + 1]
+        if text.startswith("<!--", lt):
+            ends = [k + 3 for k in (text.find("-->", lt + 2),) if k >= 0] + \
+                   [k + 4 for k in (text.find("--!>", lt + 4),) if k >= 0]
+            if not ends:
+                return out
+            i = min(ends)
+            continue
+        if nxt in "!?":
+            if text.startswith("<![CDATA[", lt):
+                k = text.find("]]>", lt + 9)
+                i = -1 if k < 0 else k + 3
+            else:
+                k = text.find(">", lt + 2)
+                i = -1 if k < 0 else k + 1
+            if i < 0:
+                return out
+            continue
+        if nxt == "/":
+            if lt + 2 < n and text[lt + 2].isascii() and text[lt + 2].isalpha():
+                k = lt + 2
+                while k < n and text[k] not in _TAG_WS + "/>":
+                    k += 1
+                i = _tag_attrs(text, k)[1]
+            else:
+                k = text.find(">", lt + 2)
+                i = -1 if k < 0 else k + 1
+            if i < 0:
+                return out
+            continue
+        if not (nxt.isascii() and nxt.isalpha()):
+            i = lt + 1
+            continue
+        k = lt + 1
+        while k < n and text[k] not in _TAG_WS + "/>":
+            k += 1
+        name = text[lt + 1:k].translate(_ASCII_LOWER)
+        attrs, end = _tag_attrs(text, k)
+        if end < 0:
+            return out
+        if name == "script":
+            close = _script_close(text, end)
+            if close is None:
+                return out
+            first = next((v for a, v, _s, _t in attrs if a == "type"), None)
+            if first is not None and _is_rules(first):
+                out.append((lt, close[1]))
+            i = close[1]
+        elif name in _RAWTEXT:
+            i = _rawtext_close(text, end, name)
+            if i < 0:
+                return out
+        elif name == "plaintext":
+            return out
+        else:
+            i = end
+
+
+def _quiet_in_place(text: str, xml: bool = False) -> tuple:
+    """(text, how many): every type attribute that could read as speculation
+    rules, on anything that could be a script start tag wherever it stands,
+    given QUIET_RULES_TYPE in place (inside its quotes, if it had them)."""
+    spans = []
+    for m in (_XML_SCRIPT_TAG if xml else _SCRIPT_TAG).finditer(text):
+        for name, value, start, stop in _tag_attrs(text, m.end())[0]:
+            if (name.rsplit(":", 1)[-1] if xml else name) == "type" and start >= 0 and _is_rules(value, xml):
+                spans.append((start, stop))
+    if not spans:
+        return text, 0
+    merged = []
+    for start, stop in sorted(spans):              # (a start tag inside another's value: one stretch)
+        if merged and start < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(stop, merged[-1][1]))
+        else:
+            merged.append((start, stop))
+    out, last = [], 0
+    for start, stop in merged:
+        out += [text[last:start], QUIET_RULES_TYPE]
+        last = stop
+    out.append(text[last:])
+    return "".join(out), len(merged)
+
+
+def _text_without_rules(text: str, kind: str):
+    """A markup body's text with its speculation rules taken out (above), the
+    same object where there were none; None where they would not come out."""
+    xml = kind == "xml"
+    if not _quiet_in_place(text, xml)[1]:
+        return text
+    if not xml:
+        blocks = _rules_blocks(text)
+        if blocks:
+            kept, last = [], 0
+            for start, stop in blocks:
+                kept.append(text[last:start])
+                last = stop
+            kept.append(text[last:])
+            text = "".join(kept)
+    for _ in range(3):
+        text, found = _quiet_in_place(text, xml)
+        if not found:
+            return text
+    return None
+
+
+def _codec_of(body: bytes, charset: str) -> tuple:
+    """(codec, bytes to keep as they are) a browser would read the body with,
+    as far as a tag's letters go: a byte-order mark first, then the charset.
+    Every other encoding a browser reads keeps those letters one ASCII byte
+    each, so it is read byte for byte (latin-1)."""
+    if body.startswith(b"\xff\xfe"):
+        return "utf-16-le", 2
+    if body.startswith(b"\xfe\xff"):
+        return "utf-16-be", 2
+    if body.startswith(b"\xef\xbb\xbf"):
+        return "latin-1", 0
+    if charset in ("utf-16", "utf-16le"):
+        return "utf-16-le", 0
+    if charset == "utf-16be":
+        return "utf-16-be", 0
+    if charset in ("iso-2022-jp", "csiso2022jp"):
+        return "iso2022_jp", 0
+    return "latin-1", 0
+
+
+def _body_without_rules(body: bytes, kind: str, charset: str):
+    """The body with its speculation rules taken out (the same object where
+    there were none), or None where it must be refused."""
+    codec, keep = _codec_of(body, charset)
+    head, rest, odd = body[:keep], body[keep:], b""
+    if codec.startswith("utf-16") and len(rest) % 2:
+        rest, odd = rest[:-1], rest[-1:]
+    errors = "surrogatepass" if codec.startswith("utf-16") else "replace"
+    text = rest.decode(codec, errors)
+    new = _text_without_rules(text, kind)
+    if new is None:
+        return None
+    out = body if new is text else head + new.encode(codec, errors) + odd
+    return None if _hidden_rules(out, codec, kind == "xml") else out
+
+
+_ESCAPES = re.compile(rb"\x1b(?:\([BJI]|\$[@B])")
+
+
+def _hidden_rules(out: bytes, codec: str, xml: bool) -> bool:
+    """Rules another reading of the body would show that ours did not: a
+    page can be read as ISO-2022-JP (by a meta tag, or sniffed), whose
+    escapes can split a tag that the byte-for-byte reading then misses; and
+    an XML page can be read as UTF-16 with no byte-order mark."""
+    views = []
+    if b"\x1b" in out:
+        views.append(_ESCAPES.sub(b"", out).decode("latin-1"))
+    for alt, mark in (("utf-16-le", b"<\x00"), ("utf-16-be", b"\x00<")):
+        if codec != alt and mark in out:
+            views.append(out[:len(out) // 2 * 2].decode(alt, "replace"))
+    return any(_quiet_in_place(view, xml)[1] for view in views)
+
+
+def without_speculation_rules(headers: dict, body):
+    """A document's answer with its speculation rules taken out (above):
+    (headers, body) - `headers` a dict as Playwright gives a response's,
+    `body` bytes or None (not read) - the same objects back where there was
+    nothing to take out, Content-Length dropped where the body changed; or
+    None where the document must be refused."""
+    kept = {k: v for k, v in headers.items() if str(k).lower() != SPECULATION_HEADER}
+    if len(kept) == len(headers):
+        kept = headers
+    if not body:
+        return kept, body
+    ctype = next((v for k, v in headers.items() if str(k).lower() == "content-type"), "")
+    kind, charset = _markup_kind(ctype)
+    if kind is None:
+        return kept, body
+    new = _body_without_rules(bytes(body), kind, charset)
+    if new is None:
+        return None
+    if new == body:
+        return kept, body
+    return {k: v for k, v in kept.items() if str(k).lower() != "content-length"}, new
+
+
+def _is_document(route) -> bool:
+    return (getattr(getattr(route, "request", None), "resource_type", "") or "") == "document"
+
+
+def _needs_body(resp) -> bool:
+    """A document answer is read only where its rules may be in it: a markup
+    body, or a header to drop (the answer is then handed over whole)."""
+    try:
+        headers = {str(k).lower(): v for k, v in dict(getattr(resp, "headers", None) or {}).items()}
+    except Exception:                              # noqa: BLE001 - no headers to read
+        return False
+    return SPECULATION_HEADER in headers or _markup_kind(headers.get("content-type", ""))[0] is not None
+
+
+def _rules_out(resp, body) -> tuple:
+    """What pass_through does with a document's answer: ("fulfill", resp) as
+    it came, ("rewritten", resp, headers, body) or ("abort", why)."""
+    try:
+        headers = dict(getattr(resp, "headers", None) or {})
+    except Exception:                              # noqa: BLE001
+        headers = {}
+    got = without_speculation_rules(headers, body)
+    if got is None:
+        return ("abort", "blockedbyclient")
+    kept, new = got
+    if kept is headers and new is body:
+        return ("fulfill", resp)
+    if new is None and not kept:                   # (Playwright would hand the old headers back)
+        return ("abort", "blockedbyclient")
+    return ("rewritten", resp, kept, new)
+
+
 def pass_through(route, refused=None, allowed=None) -> None:
     """Send a request the rule has let through, every redirect hop asked
-    (the walk above), for Playwright's sync route. `allowed(u)`: robots.txt's
+    (the walk above), for Playwright's sync route; a document is handed over
+    without its speculation rules (above). `allowed(u)`: robots.txt's
     answer for a hop (robots.allowed unless given)."""
     fetch = getattr(route, "fetch", None)
     if not callable(fetch):
@@ -710,8 +1120,20 @@ def pass_through(route, refused=None, allowed=None) -> None:
     except Exception:                              # noqa: BLE001 - the network, or a closed page
         act = ("abort", "failed")
     try:
+        if act[0] == "fulfill" and _is_document(route):
+            read = getattr(act[1], "body", None) if _needs_body(act[1]) else None
+            act = _rules_out(act[1], read() if callable(read) else None)
+    except Exception:                              # noqa: BLE001 - its body could not be read
+        act = ("abort", "failed")
+    try:
         if act[0] == "fulfill":
             route.fulfill(response=act[1])
+        elif act[0] == "rewritten":
+            _, resp, headers, body = act
+            if body is None:
+                route.fulfill(response=resp, headers=headers)
+            else:
+                route.fulfill(status=int(getattr(resp, "status", 200) or 200), headers=headers, body=body)
         elif act[0] == "onward":
             route.fulfill(status=200, content_type="text/html; charset=utf-8",
                           body=ONWARD.format(to=act[1]))
@@ -723,8 +1145,9 @@ def pass_through(route, refused=None, allowed=None) -> None:
 
 async def pass_through_async(route, refused=None, allowed=None) -> None:
     """pass_through for Playwright's async route (render_floor, discover_js,
-    find_site_boards). `allowed(u)`: an async robots.txt answer for a hop
-    (robots.allowed off the event loop unless given)."""
+    find_site_boards), a document's speculation rules taken out the same way.
+    `allowed(u)`: an async robots.txt answer for a hop (robots.allowed off the
+    event loop unless given)."""
     import asyncio
     fetch = getattr(route, "fetch", None)
     if not callable(fetch):
@@ -748,8 +1171,21 @@ async def pass_through_async(route, refused=None, allowed=None) -> None:
     except Exception:                              # noqa: BLE001 - the network, or a closed page
         act = ("abort", "failed")
     try:
+        if act[0] == "fulfill" and _is_document(route):
+            read = getattr(act[1], "body", None) if _needs_body(act[1]) else None
+            act = _rules_out(act[1], (await read()) if callable(read) else None)
+    except Exception:                              # noqa: BLE001 - its body could not be read
+        act = ("abort", "failed")
+    try:
         if act[0] == "fulfill":
             await route.fulfill(response=act[1])
+        elif act[0] == "rewritten":
+            _, resp, headers, body = act
+            if body is None:
+                await route.fulfill(response=resp, headers=headers)
+            else:
+                await route.fulfill(status=int(getattr(resp, "status", 200) or 200), headers=headers,
+                                    body=body)
         elif act[0] == "onward":
             await route.fulfill(status=200, content_type="text/html; charset=utf-8",
                                 body=ONWARD.format(to=act[1]))
@@ -826,9 +1262,8 @@ async def only_this_page_async(ctx) -> None:
 # worklet's addModule refuses without loading anything. A page that needs one
 # draws without it. selftest reads every new_context in the crawling files for
 # it, and runs the script (check_every_crawling_browser_context_runs_no_worker).
-# NOT COVERED, measured the same day: a speculation-rules prefetch or
-# prerender (measured to the page's own host) goes out unrouted too, and no
-# Chromium switch tried stopped it - open, for the owner.
+# NOT COVERED that day, NARROWED 2026-12-26: a page's speculation rules - see
+# NO_SPECULATION below.
 NO_WORKERS = (
     "(() => { const shut = (o, name, value) => {"
     " try { Object.defineProperty(o, name, {value, writable: false, configurable: false,"
@@ -842,20 +1277,378 @@ NO_WORKERS = (
     " : new Error('not loaded: this crawler runs no worklet')); }); })();")
 WORKER_NAMES = ("Worker", "SharedWorker", "WebTransport")
 
+# NO SPECULATION RULES FROM A PAGE'S OWN SCRIPTS (2026-12-26, the owner's
+# "comply with cloudflare": robots.txt for every request). The rules a
+# document arrives with are taken out on the way in (pass_through, above);
+# NO_SPECULATION keeps the page from adding any once it runs, in every frame,
+# before the page's own scripts: HTMLScriptElement.supports('speculationrules')
+# is false, and no script element can be given that type - the type setter,
+# setAttribute, setAttributeNS, an Attr's value, nodeValue or textContent,
+# setAttributeNode(NS) and setNamedItem(NS) all give it QUIET_RULES_TYPE
+# instead; a node handed to any insertion (appendChild and the others, a
+# Range's, a contextual fragment's) has such scripts made inert first, so a
+# template's clone or a node taken from a parsed document carries none in;
+# what document.write hands the parser is read as the tokenizer reads a
+# script start tag, so such a type is made inert in the markup itself (in a
+# declarative shadow root too, which no script can see into once parsed), a
+# write that stops inside a script start tag has a type it could still finish
+# broken, and the next write is read on from there (a page that splits a
+# script's type across two writes may find that script not run); and whatever
+# the parser puts in a page anyway is made inert and taken out by a
+# MutationObserver, which the parser runs before it reads a script. A window
+# a page opens is given a document of its own at once, so the next one it is
+# sent to gets a new window, where these scripts run again (Chromium otherwise
+# keeps the window, and runs no init script for the next document); a page's
+# own blob: or data: address in a top-level window is stopped before it is
+# read.
+# MEASURED 2026-12-26 (offline, as above, each page's rules asking for its
+# own host): of 74 ways tried for a page to have speculation rules acted on -
+# inline in every spelling, the header and its rules file, a script given the
+# type by each door above, innerHTML, insertAdjacentHTML, outerHTML,
+# setHTMLUnsafe, templates and their clones, DOMParser and an XHR document,
+# document.write while parsing and after, declarative shadow roots served,
+# written and moved, frames of every kind, windows opened by window.open, a
+# named or blank target, a form, a blob: or javascript: address, a
+# three-argument document.open, XHTML and an XSLT page - 54 had Chromium send
+# 4 connections round the route with the code before this change, and 72 sent
+# none with it; so did rules for another host of the site and another site,
+# and a document rule acted on when a link is hovered. supports
+# ('speculationrules') answered false, and every page's own script still ran.
+# NOT COVERED, measured that day: a page's own script that sends its own
+# top-level window to a javascript: address whose markup puts speculation
+# rules inside a declarative shadow root (open or closed). Chromium parses
+# that markup itself, in the same window (so no init script runs again), the
+# route and document.write never see it, and no script can see into the
+# shadow root: 4 connections went round the route, to the page's own host.
+# No Chromium switch tried turns speculation rules off
+# (--disable-blink-features and --disable-features with SpeculationRules,
+# Prerender2, Prefetch and the like); a browser-wide block through the
+# DevTools protocol was not tried. Open, for the owner.
+NO_SPECULATION = r"""
+(() => {
+  const SR = 'speculationrules', INERT = 'text/x-speculationrules-off';
+  const G = globalThis, call = Reflect.apply, gopd = Object.getOwnPropertyDescriptor;
+  const dp = Object.defineProperty;
+  const own = (o, n) => { try { return (o && gopd(o, n)) || {}; } catch (e) { return {}; } };
+  const put = (o, n, d) => {
+    try { if (o) { d.configurable = true; d.enumerable = false; dp(o, n, d); } } catch (e) {} };
+  const SP = String.prototype, trim = SP.trim, lower = SP.toLowerCase, cut = SP.slice, find = SP.indexOf,
+        last = SP.lastIndexOf;
+  const str = v => `${v}`, low = s => call(lower, s, []);
+  const isSR = s => typeof s === 'string' && low(call(trim, s, [])) === SR;
+  const quiet = s => isSR(s) ? INERT : s;
+  const isTypeName = n => {
+    const i = call(last, n, [':']); return low(i < 0 ? n : call(cut, n, [i + 1])) === 'type'; };
+  const D = G.Document, DP = D && D.prototype, nOpen = DP && DP.open, nClose = DP && DP.close,
+        nWrite = DP && DP.write;
+  // A top-level window the route served no document for draws nothing of its own: a page's own blob: or
+  // data: address is stopped before it is read, and a window a page opened starts on a document of its own,
+  // so the next one it is sent to gets a new window, where these scripts run again (Chromium otherwise keeps
+  // the first window, and no init script runs for the next document).
+  try {
+    if (G.top === G) {
+      const href = str(G.location.href);
+      if (/^(blob|data|filesystem):/i.test(href)) G.stop();
+      else if (href === 'about:blank' && G.opener !== null && typeof nOpen === 'function') {
+        call(nOpen, G.document, []); call(nClose, G.document, []);
+      }
+    }
+  } catch (e) {}
+  const E = G.Element, N = G.Node, A = G.Attr, F = G.DocumentFragment, S = G.HTMLScriptElement;
+  if (typeof E !== 'function' || typeof N !== 'function') return;
+  const EP = E.prototype, NP = N.prototype, AP = A && A.prototype, FP = F && F.prototype;
+  const setA = EP.setAttribute, setANS = EP.setAttributeNS, getANS = EP.getAttributeNS, removeEl = EP.remove;
+  const nodeType = own(NP, 'nodeType').get, tagOf = own(EP, 'localName').get;
+  const attrName = own(AP, 'localName').get, attrGet = own(AP, 'value').get, attrSet = own(AP, 'value').set;
+  const NL = G.NodeList && G.NodeList.prototype, nlLen = own(NL, 'length').get, nlItem = NL && NL.item;
+  const qsa = [[1, EP.querySelectorAll], [11, FP && FP.querySelectorAll], [9, DP && DP.querySelectorAll]];
+  const isTypeAttr = a => { try { return call(nodeType, a, []) === 2 && low(call(attrName, a, [])) === 'type'; }
+                            catch (e) { return false; } };
+  // a script element whose type is speculation rules is given the inert type (and, once in a document,
+  // taken out of it)
+  const quietScript = (el, drop) => {
+    try {
+      if (call(tagOf, el, []) !== 'script') return;
+      const t = call(getANS, el, [null, 'type']);
+      if (t !== null && isSR(t)) { call(setANS, el, [null, 'type', INERT]); if (drop) call(removeEl, el, []); }
+    } catch (e) {}
+  };
+  const quietTree = (node, drop) => {
+    try {
+      const k = call(nodeType, node, []);
+      if (k === 1) quietScript(node, drop);
+      for (let j = 0; j < qsa.length; j++) {
+        if (qsa[j][0] !== k || typeof qsa[j][1] !== 'function') continue;
+        const found = call(qsa[j][1], node, ['script']);
+        for (let i = 0, n = call(nlLen, found, []); i < n; i++) quietScript(call(nlItem, found, [i]), drop);
+      }
+    } catch (e) {}
+  };
+  // HTMLScriptElement.supports('speculationrules') is false, and a script's type is never that
+  if (typeof S === 'function') {
+    const sup = S.supports;
+    if (typeof sup === 'function') put(S, 'supports', {writable: true, value: function supports(type) {
+      const s = str(type); return isSR(s) ? false : call(sup, S, [s]); }});
+    const ty = own(S.prototype, 'type');
+    if (ty.set) put(S.prototype, 'type', {get: ty.get,
+      set: function type(v) { call(ty.set, this, [quiet(str(v))]); }});
+  }
+  // nor is any attribute named type, by any door: setAttribute, setAttributeNS, an Attr's value, nodeValue
+  // or textContent, setAttributeNode(NS), setNamedItem(NS)
+  put(EP, 'setAttribute', {writable: true, value: function setAttribute(n, v) {
+    if (arguments.length < 2) return call(setA, this, arguments);
+    const name = str(n), value = str(v);
+    return call(setA, this, [name, isTypeName(name) ? quiet(value) : value]); }});
+  put(EP, 'setAttributeNS', {writable: true, value: function setAttributeNS(ns, n, v) {
+    if (arguments.length < 3) return call(setANS, this, arguments);
+    const name = str(n), value = str(v);
+    return call(setANS, this, [ns, name, isTypeName(name) ? quiet(value) : value]); }});
+  if (attrSet) put(AP, 'value', {get: attrGet, set: function value(v) {
+    const s = str(v); call(attrSet, this, [isTypeAttr(this) ? quiet(s) : s]); }});
+  for (const n of ['nodeValue', 'textContent']) {
+    const d = own(NP, n);
+    if (d.set) put(NP, n, {get: d.get, set: { [n](v) {
+      return call(d.set, this, [isTypeAttr(this) && v !== null ? quiet(str(v)) : v]); } }[n]});
+  }
+  const quietAttr = a => {
+    try { if (isTypeAttr(a) && isSR(call(attrGet, a, []))) call(attrSet, a, [INERT]); } catch (e) {} };
+  const NNM = G.NamedNodeMap && G.NamedNodeMap.prototype;
+  for (const [P, n] of [[EP, 'setAttributeNode'], [EP, 'setAttributeNodeNS'], [NNM, 'setNamedItem'],
+                       [NNM, 'setNamedItemNS']]) {
+    const f = P && P[n];
+    if (typeof f === 'function') put(P, n, {writable: true,
+      value: { [n](a) { quietAttr(a); return call(f, this, arguments); } }[n]});
+  }
+  // nothing put into a page carries such a script: every node handed to an insertion is made inert first
+  // (a template's clone, a node from a parsed document, a contextual fragment)
+  const wrap = (P, n) => {
+    const f = P && P[n];
+    if (typeof f === 'function') put(P, n, {writable: true, value: { [n]() {
+      for (let i = 0; i < arguments.length; i++) {
+        const a = arguments[i]; if (a !== null && typeof a === 'object') quietTree(a, false); }
+      return call(f, this, arguments); } }[n]});
+  };
+  for (const n of ['appendChild', 'insertBefore', 'replaceChild']) wrap(NP, n);
+  for (const P of [EP, DP, FP])
+    for (const n of ['append', 'prepend', 'replaceChildren', 'moveBefore']) wrap(P, n);
+  const CP = G.CharacterData && G.CharacterData.prototype, TP = G.DocumentType && G.DocumentType.prototype;
+  for (const P of [EP, CP, TP])
+    for (const n of ['before', 'after', 'replaceWith']) wrap(P, n);
+  wrap(EP, 'insertAdjacentElement');
+  const RP = G.Range && G.Range.prototype;
+  wrap(RP, 'insertNode'); wrap(RP, 'surroundContents');
+  const ccf = RP && RP.createContextualFragment;
+  if (typeof ccf === 'function') put(RP, 'createContextualFragment', {writable: true,
+    value: function createContextualFragment() {
+      const fr = call(ccf, this, arguments); quietTree(fr, false); return fr; }});
+  // What document.write hands the parser is read first, as the HTML tokenizer reads a tag, wherever a
+  // <script start tag could stand (a declarative shadow root's included, which no script can see into
+  // once parsed): a type that could read as speculation rules is made inert in the markup itself. A write
+  // that stops inside a script start tag has what could still become such a type broken (an 'x' put in),
+  // and the next write to that document is read on from it. What the parser made of it is checked again
+  // after (made inert and taken out).
+  const WS = c => c === ' ' || c === '\n' || c === '\t' || c === '\f' || c === '\r';
+  const toSR = v => {
+    const s = low(call(trim, v, [])); return call(find, s, ['&']) >= 0 || call(cut, SR, [0, s.length]) === s; };
+  // a tag's attributes from s[i], just past its name, read as the tokenizer reads them: each(name, value,
+  // start, stop) for each (start -1: no value); returns just past the '>', or -1 (s ends inside the tag),
+  // with at.what saying where: 'name', 'eq' (after a name and '='), 'value' (inside one), or 'gap'
+  const at = {what: 'gap', name: '', value: ''};
+  const readTag = (s, i, each) => {
+    const n = s.length;
+    for (;;) {
+      while (i < n && (WS(s[i]) || s[i] === '/')) {
+        if (s[i] === '/' && i + 1 < n && s[i + 1] === '>') return i + 2;
+        i++;
+      }
+      if (i >= n) { at.what = 'gap'; return -1; }
+      if (s[i] === '>') return i + 1;
+      let b = i++;
+      while (i < n && !WS(s[i]) && s[i] !== '/' && s[i] !== '>' && s[i] !== '=') i++;
+      const name = low(call(cut, s, [b, i]));
+      if (i >= n) { at.what = 'name'; at.name = name; return -1; }
+      while (i < n && WS(s[i])) i++;
+      if (i >= n) { at.what = 'name'; at.name = name; return -1; }
+      if (s[i] !== '=') { each(name, '', -1, -1); continue; }
+      i++;
+      while (i < n && WS(s[i])) i++;
+      if (i >= n) { at.what = 'eq'; at.name = name; return -1; }
+      const q = s[i];
+      if (q === '"' || q === "'") {
+        const c = call(find, s, [q, i + 1]);
+        if (c < 0) {
+          at.what = 'value'; at.name = name; at.value = call(cut, s, [i + 1]);
+          each(name, at.value, i + 1, n); return -1;
+        }
+        each(name, call(cut, s, [i + 1, c]), i + 1, c); i = c + 1; continue;
+      }
+      if (q === '>') { each(name, '', -1, -1); return i + 1; }
+      b = i;
+      while (i < n && !WS(s[i]) && s[i] !== '>') i++;
+      if (i >= n) {
+        at.what = 'value'; at.name = name; at.value = call(cut, s, [b]); each(name, at.value, b, n); return -1;
+      }
+      each(name, call(cut, s, [b, i]), b, i);
+    }
+  };
+  // s with each speculation-rules type made inert from `from` on (what is before it was written already),
+  // where the text ends inside a script start tag: `open`, its '<', and `tail`, what breaks a type there
+  const quietMarkup = (s, from) => {
+    const spans = [];
+    let open = -1, tail = '', i = 0;
+    for (;;) {
+      const j = call(find, s, ['<', i]);
+      if (j < 0) break;
+      const rest = s.length - j;
+      if (rest <= 7 && low(call(cut, s, [j])) === call(cut, '<script', [0, rest])) {
+        if (open < 0) open = j;
+        break;
+      }
+      const c = s[j + 7];
+      if (low(call(cut, s, [j + 1, j + 7])) === 'script' && (WS(c) || c === '/' || c === '>')) {
+        const end = readTag(s, j + 7, (name, value, start, stop) => {
+          if (name === 'type' && start >= 0 && stop > from && (call(find, value, ['&']) >= 0 || isSR(value)))
+            dp(spans, spans.length, {value: [start < from ? from : start, stop], writable: true,
+                                     enumerable: true, configurable: true});
+        });
+        if (end < 0) {
+          if (open < 0) open = j;
+          if ((at.what === 'name' && call(cut, 'type', [0, at.name.length]) === at.name) ||
+              (at.what === 'eq' && at.name === 'type') ||
+              (at.what === 'value' && at.name === 'type' && toSR(at.value))) tail = 'x ';
+        }
+      }
+      i = j + 1;
+    }
+    for (let a = 1; a < spans.length; a++)
+      for (let b = a; b > 0 && spans[b - 1][0] > spans[b][0]; b--) {
+        const t = spans[b]; spans[b] = spans[b - 1]; spans[b - 1] = t;
+      }
+    let out = '', k = from;
+    for (let a = 0; a < spans.length; a++) {
+      let x = spans[a][0], y = spans[a][1];
+      while (a + 1 < spans.length && spans[a + 1][0] < y) { a++; if (spans[a][1] > y) y = spans[a][1]; }
+      if (x < k) x = k;
+      if (y <= k) continue;
+      out += call(cut, s, [k, x]) + INERT; k = y;
+    }
+    return {out: out + call(cut, s, [k]) + tail, open, tail};
+  };
+  const WM = G.WeakMap, wmGet = WM.prototype.get, wmSet = WM.prototype.set, wmDel = WM.prototype.delete;
+  const carry = new WM();
+  const writeAll = (doc, args, nl) => {
+    let s = '', before = '';
+    for (let i = 0; i < args.length; i++) s += str(args[i]);
+    if (nl) s += '\n';
+    try { const b = call(wmGet, carry, [doc]); if (typeof b === 'string') before = b; } catch (e) {}
+    const all = before + s, q = quietMarkup(all, before.length);
+    try {
+      if (q.open >= 0) call(wmSet, carry, [doc, call(cut, all, [q.open]) + q.tail]);
+      else call(wmDel, carry, [doc]);
+    } catch (e) {}
+    try { return call(nWrite, doc, [q.out]); } finally { quietTree(doc, true); }
+  };
+  if (typeof nWrite === 'function') {
+    put(DP, 'write', {writable: true, value: function write() { return writeAll(this, arguments, false); }});
+    put(DP, 'writeln', {writable: true, value: function writeln() { return writeAll(this, arguments, true); }});
+    for (const n of ['open', 'close']) {
+      const f = DP[n];
+      if (typeof f === 'function') put(DP, n, {writable: true, value: { [n]() {
+        try { call(wmDel, carry, [this]); } catch (e) {} return call(f, this, arguments); } }[n]});
+    }
+  }
+  // and whatever a parser puts in a page anyway (one these scripts saw no markup of) is made inert and
+  // taken out as it arrives: the parser runs this before it reads a script, so the rules are never read
+  const MO = G.MutationObserver, added = own(G.MutationRecord && G.MutationRecord.prototype, 'addedNodes').get;
+  if (typeof MO === 'function' && added && typeof G.document === 'object' && G.document) {
+    try {
+      const seen = recs => { for (let i = 0; i < recs.length; i++) { const l = call(added, recs[i], []);
+        for (let j = 0, n = call(nlLen, l, []); j < n; j++) quietTree(call(nlItem, l, [j]), true); } };
+      call(MO.prototype.observe, new MO(seen), [G.document, {childList: true, subtree: true}]);
+    } catch (e) {}
+  }
+})();
+"""
+
+# NOR ANYTHING ELSE A PAGE COULD SEND ROUND THE ROUTE (2026-12-26, "comply
+# with cloudflare"). MEASURED that day (offline, as above): fetchLater, a
+# WebSocketStream, a shared-storage worklet's module, a FedCM sign-in
+# (navigator.credentials.get) and an interest group joined and put to an ad
+# auction each sent connections the route never saw; WebRTC
+# (RTCPeerConnection, with webkitRTCPeerConnection, RTCDataChannel and
+# RTCIceCandidate) makes connections no route sees. NO_UNROUTED makes each
+# undefined for good, as NO_WORKERS does its names - measured gone in the
+# page, a srcdoc frame (and one inside it), an empty frame a script made and
+# read in the same breath, another site's frame, and windows opened by a
+# blank, a noopener and a named target; assigning, deleting or redefining
+# them back does nothing or throws - and window.open, and document.open given
+# a window's three arguments, open no window (only_this_page aborts a
+# window's requests, but not what a page writes into it). Chromium's WebRTC
+# switches (--webrtc-ip-handling-policy, --force-webrtc-ip-handling-policy)
+# are not used: the crawling browsers are launched in four places
+# (render_fetch, render_floor, discover_js, find_site_boards), while every
+# crawling context passes through no_workers. Measured passing the route, so
+# left as they are: sendBeacon, EventSource, a keepalive fetch, <a ping>,
+# link and Link-header prefetch, preload and modulepreload, CSS @import and
+# url(), web fonts, img srcset and picture, a CSP report, a compression
+# dictionary, media, object, embed, SVG images and attributionsrc. Measured
+# sending nothing at all in the headless shell, so left too: preconnect,
+# dns-prefetch, prerender and next links and headers, icons, the manifest,
+# PaymentRequest, fenced frames and the Reporting API (75 seconds). Not
+# measured: the attribution reports Chromium would send later.
+NO_UNROUTED = r"""
+(() => {
+  const G = globalThis, call = Reflect.apply, dp = Object.defineProperty;
+  const shut = (o, n) => {
+    try { if (o) dp(o, n, {value: undefined, writable: false, configurable: false, enumerable: false}); }
+    catch (e) { try { o[n] = undefined; } catch (e2) {} }
+  };
+  // what a page could send that never passes the route (measured 2026-12-26): a WebRTC connection, a
+  // fetchLater request, a WebSocketStream, a shared-storage worklet, a FedCM sign-in, an interest group or
+  // an ad auction - each undefined for good
+  for (const n of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'RTCIceCandidate',
+                   'fetchLater', 'WebSocketStream', 'sharedStorage', 'SharedStorage', 'SharedStorageWorklet',
+                   'IdentityCredential', 'IdentityProvider']) shut(G, n);
+  const NP = G.Navigator && G.Navigator.prototype;
+  if (NP) {
+    shut(NP, 'credentials');
+    for (const n of Object.getOwnPropertyNames(NP))
+      if (/AdInterestGroup|AdAuction|^deprecated(URNToURL|ReplaceInURN)$|^createAuctionNonce$|^protectedAudience$/
+          .test(n)) shut(NP, n);
+  }
+  // and no window of the page's own: window.open, and document.open given a window's three arguments, open
+  // none (a window's documents never pass the route, and its requests are aborted)
+  try { dp(G, 'open', {value: function open() { return null; }, writable: true, configurable: true,
+                       enumerable: true}); } catch (e) {}
+  const DP = G.Document && G.Document.prototype, dopen = DP && DP.open;
+  if (typeof dopen === 'function') try {
+    dp(DP, 'open', {value: function open() { return arguments.length > 2 ? null : call(dopen, this, arguments); },
+                    writable: true, configurable: true, enumerable: true});
+  } catch (e) {}
+})();
+"""
+UNROUTED_NAMES = ("RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel", "RTCIceCandidate",
+                  "fetchLater", "WebSocketStream", "sharedStorage", "SharedStorage", "SharedStorageWorklet",
+                  "IdentityCredential", "IdentityProvider")
+CONTEXT_SCRIPTS = (NO_WORKERS, NO_SPECULATION, NO_UNROUTED)
+
 
 def no_workers(ctx) -> None:
-    """No page of this (sync) context can start a worker or open a
-    connection the route never sees (NO_WORKERS, in every frame)."""
+    """No page of this (sync) context can start a worker, add speculation
+    rules or open a connection the route never sees (NO_WORKERS,
+    NO_SPECULATION and NO_UNROUTED, in every frame)."""
     add = getattr(ctx, "add_init_script", None)
     if callable(add):
-        add(script=NO_WORKERS)
+        for script in CONTEXT_SCRIPTS:
+            add(script=script)
 
 
 async def no_workers_async(ctx) -> None:
     """no_workers for an async context."""
     add = getattr(ctx, "add_init_script", None)
     if callable(add):
-        await add(script=NO_WORKERS)
+        for script in CONTEXT_SCRIPTS:
+            await add(script=script)
 
 
 def _challenge_why(url: str, title, refused: dict) -> str:
