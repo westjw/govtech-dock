@@ -8968,10 +8968,10 @@
  },
  "implan::Regional Sales Manager Q22024": {
   "verdict": "UNCLEAR",
-  "why": "No ad text could be read and the title names no buyer; IMPLAN is held until read and sells to mixed public/private customers, so a generic title cannot settle it.",
+  "why": "No ad text is available and the generic title names no buyer segment; IMPLAN is held until read and sells to mixed public/private customers, so this cannot be settled.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "instructure::Account Executive - Canvas - BizGov": {
   "verdict": "MIXED",
@@ -9094,10 +9094,10 @@
  },
  "pantheon::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "This is a generic enterprise/mid-market hunter role targeting technical and C-suite personas with no public-sector qualifier, and Pantheon is held until read with no quote naming government or education buyers.",
+  "why": "This is a generic mid-market hunter role with no education or public-sector qualifier, and Pantheon is held until read; nothing in the ad names government or education buyers.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "precisely::Account Executive": {
   "verdict": "B2B",
@@ -9108,10 +9108,10 @@
  },
  "precisely::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "The ad defines Enterprise accounts only by size tier (top 20% of customer base) and names no sector or buyer type, public or private.",
+  "why": "The ad defines Enterprise accounts only by size tier within the customer base and names no public-sector or government buyers, so it stays unclear at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "precisely::Senior Account Executive - IBM Mainframe Software": {
   "verdict": "UNCLEAR",
@@ -9192,38 +9192,38 @@
  },
  "ukg::Account Executive 3": {
   "verdict": "UNCLEAR",
-  "why": "Generic net-new mid-market template with no buyer sector named.",
+  "why": "Generic net-new mid-market/enterprise template with no buyer sector named.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Account Executive 4": {
   "verdict": "UNCLEAR",
-  "why": "Generic mid-market/enterprise template naming no buyer sector; UKG's generic titles stay unclear absent Public Sector or SLED language.",
+  "why": "Generic mid-market/enterprise template naming no buyer sector at all.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Account Executive, SMB, Net New Sales": {
   "verdict": "UNCLEAR",
-  "why": "SMB net-new role naming no buyer sector; SMB is a size tier at UKG, not a sector marker, so it stays unclear.",
+  "why": "SMB net-new role naming no buyer sector; stays unclear per UKG's generic title rule.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Generic enterprise AE role with no mention of Public Sector, State and Local, or Government buyers; at UKG this stays unclear since enterprise spans both commercial and public sector tiers.",
+  "why": "Generic Enterprise AE role with no mention of Public Sector, State and Local, or Government buyers; held until read.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::HCM Specialty Sales Executive (Enterprise)": {
   "verdict": "UNCLEAR",
-  "why": "Enterprise overlay role operating 'across verticals' with global payroll focus, but no buyer sector named to settle it either way.",
+  "why": "Enterprise overlay role operating across verticals with no Public Sector or SLED language to settle it.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Install Base Account Executive - Enterprise": {
   "verdict": "B2B",
@@ -9248,10 +9248,10 @@
  },
  "ukg::Net New Account Executive - SMB": {
   "verdict": "UNCLEAR",
-  "why": "Generic SMB boilerplate with no named buyer sector; SMB at UKG is a size tier, not a sector marker.",
+  "why": "Generic SMB boilerplate naming no buyer sector; SMB is a size tier, not a sector marker at UKG.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Net New Account Executive 2 MM": {
   "verdict": "SLED",
@@ -9262,10 +9262,10 @@
  },
  "ukg::Net New Account Executive 3 SMB": {
   "verdict": "UNCLEAR",
-  "why": "Identical generic SMB boilerplate naming no buyer sector at all.",
+  "why": "Identical generic SMB boilerplate with no named buyer sector.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ukg::Public Sector Account Executive, Enterprise - East": {
   "verdict": "SLED",
@@ -9283,10 +9283,10 @@
  },
  "ukg::SR SALES EXECUTIVE": {
   "verdict": "UNCLEAR",
-  "why": "Names only mid-market and enterprise space with no buyer sector mentioned, and UKG staffs public sector roles across these size tiers too.",
+  "why": "Names only mid-market and enterprise space with no buyer sector mentioned; no Public Sector or SLED language.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "vaisala::Account Manager, Data Centers": {
   "verdict": "B2B",
@@ -9318,10 +9318,10 @@
  },
  "vitruvi-software::Senior Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "The ad describes a generic enterprise SaaS sales role focused on telecom deployments without naming government agencies, municipalities, or public-sector buyers; the company is held until read and this does not settle to SLED or MIXED.",
+  "why": "The ad is generic enterprise SaaS sales language about telecom deployments with no mention of government, municipal, or public-sector buyers, consistent with the company's business-first profile; it does not settle to SLED or MIXED so it stays unclear.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "workday::Account Executive Large Enterprise Diversified Industries": {
   "verdict": "B2B",
@@ -15632,10 +15632,10 @@
  },
  "delinea::Regional Partner Sales Manager ( Central)": {
   "verdict": "UNCLEAR",
-  "why": "A channel/partner sales role with no mention of SLED, education, or public sector buyers; targets general IT/security partners and end-customers broadly, so it waits unread at this held-until-read company.",
+  "why": "A general channel/partner sales management role with no mention of SLED, education, or public sector buyers; targets general IT/security partners and end-customers broadly, so it stays unread at this held-until-read company.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "esri::Account Manager - Construction": {
   "verdict": "UNCLEAR",
@@ -15648,8 +15648,8 @@
   "verdict": "UNCLEAR",
   "why": "No ad text is available and the generic title gives no indication of whether it maps to the public safety/911 line or the commercial contact center line at this mixed-buyer company.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "hqe-systems::Regional Sales Executive \u2014 GovTech Solutions (Southeast)": {
   "verdict": "UNCLEAR",
@@ -15660,24 +15660,24 @@
  },
  "huntress::Account Executive II, Mid-Market": {
   "verdict": "UNCLEAR",
-  "why": "This is a generic Mid-Market AE role selling to mid-sized businesses via VARs, with no mention of state and local government, SLED, or education in the ad itself.",
+  "why": "Generic Mid-Market AE role selling via VARs to mid-sized businesses with no mention of state and local government, SLED, or education in the ad itself; per the company's profile this stays unclear and waits.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "hydropoint-data-systems::Regional Sales Manager Florida": {
   "verdict": "UNCLEAR",
-  "why": "Generic regional sales title with no ad text; company is held until read and sells to mixed government and commercial buyers, so no quote establishes a public-sector buyer for this role.",
+  "why": "Generic regional sales title with no ad text available; the company is held until read and sells to mixed government and commercial buyers, so nothing establishes a public-sector buyer for this specific role.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "ito-health::Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Held-until-read company with a mixed buyer base; no ad or posting page text exists to tie this generic title to government buyers, so there is no quote to support SLED or MIXED.",
+  "why": "Held-until-read company with mixed government and commercial buyers; no ad or posting page text is available to tie this generic title to government buyers, so there is no quote to support SLED or MIXED.",
   "quote": null,
-  "on": "2026-12-12",
-  "by": "agent:role-review-ci-2026-12-12"
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  },
  "liberty-defense::Sales Manager": {
   "verdict": "UNCLEAR",
@@ -24324,6 +24324,565 @@
   "quote": null,
   "on": "2026-12-25",
   "by": "agent:role-review-ci-2026-12-25",
+  "ad_sha": ""
+ },
+ "laserfiche::Account Executive (Direct Sales)": {
+  "verdict": "UNCLEAR",
+  "why": "Generic title with no ad text; Laserfiche sells to mixed verticals and this role lacks any buyer-specific qualifier, so it waits until read with more detail.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
+ },
+ "luminator-technology-group::Hardware Product Manager": {
+  "verdict": "SLED",
+  "why": "The role manages hardware/firmware products specifically for the transit industry, tying it to transit agency buyers.",
+  "quote": "Life cycle management of Hardware and Firmware products in the transit industry",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "d9eb037b418d8bb9"
+ },
+ "luminator-technology-group::Quality Supervisor": {
+  "verdict": "UNCLEAR",
+  "why": "SLED not shown by the role's own words at a company held until read: The role is embedded in the Mass Transit Quality organization, naming the transit line as its own work context.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "e257b873cc9d9464"
+ },
+ "luminator-technology-group::Field Service Technician - D.C.": {
+  "verdict": "SLED",
+  "why": "The technician services transit equipment at bus shelters, stops, and stations, which are public transit infrastructure.",
+  "quote": "troubleshooting, repair, and support of Luminator stationary transit equipment installed at bus shelters, passenger stops, transit stations",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "1fb87d423fd6a222"
+ },
+ "luminator-technology-group::Technical Support Specialist with German": {
+  "verdict": "UNCLEAR",
+  "why": "Support role for Luminator products generally, but no named buyer like transit agencies or bus/rail in the text.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "luminator-technology-group::Demand Planner": {
+  "verdict": "UNCLEAR",
+  "why": "Supply chain forecasting role with no mention of transit, agencies, bus, or rail buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "ba63981b8579451e"
+ },
+ "luminator-technology-group::Field Service Technician - Chicago Metro": {
+  "verdict": "SLED",
+  "why": "The role explicitly names transit agencies as the customers whose onboard public transit vehicle systems it maintains.",
+  "quote": "reliable solutions that transit agencies and passengers depend on every day",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "25c4d0ed0bb21a87"
+ },
+ "luminator-technology-group::Industrial Engineer - TX": {
+  "verdict": "UNCLEAR",
+  "why": "Manufacturing process improvement role with no mention of transit, bus, rail or agency buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "354a56089ba475fd"
+ },
+ "luminator-technology-group::Sr. Field Service Technician II - New York City": {
+  "verdict": "UNCLEAR",
+  "why": "Field service role for Luminator products generally, without naming transit agencies, bus, or rail customers in its own text.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "fa550df17fef7a0d"
+ },
+ "luminator-technology-group::Field Service Technician, Site Lead - Chicago Metro": {
+  "verdict": "UNCLEAR",
+  "why": "Field service leadership role describing customer support generically, without naming transit, bus, rail or agency buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "104b5c931d2c68de"
+ },
+ "luminator-technology-group::Shipping Clerk I - TX": {
+  "verdict": "UNCLEAR",
+  "why": "Warehouse/shipping role with no mention of transit, agencies, bus, or rail buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "e071d64c76299df6"
+ },
+ "luminator-technology-group::Senior Accountant - TX": {
+  "verdict": "UNCLEAR",
+  "why": "Corporate accounting role naming no buyer of any kind.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "f050ceae79f40a83"
+ },
+ "luminator-technology-group::Engineering Manager - Validation (TX)": {
+  "verdict": "UNCLEAR",
+  "why": "Hardware validation and quality engineering role for mobile video solutions products, with no named transit or government buyer in the text.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "f0c03f5df62b4bb3"
+ },
+ "luminator-technology-group::Quality Inspector - LAP, Plano TX": {
+  "verdict": "UNCLEAR",
+  "why": "Generic quality inspection role with no mention of transit, bus, rail, aerospace or any named buyer.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "c0e28800116eeb7b"
+ },
+ "luminator-technology-group::Customer Quality Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "References automotive standards and EMEA customers but names no transit agency, bus, rail or aerospace buyer tied to this job's work.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "55c1cadac3ef2b9d"
+ },
+ "kloudgin::DevOps Architect": {
+  "verdict": "UNCLEAR",
+  "why": "The page content is only the generic site navigation menu; no job duties or buyer words are given for this specific role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Field Service Management Business Analyst": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Field Service Management Solution Architect": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::GTM Engineer / RevOps Architect": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting page content could be read; only the title and link are available.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Java Lead": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Pre Sales Engineer \u2013 Utilities (FSM / EAM / Construction Work Management)": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Security Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "kloudgin::Senior Director, Utilities Software Sales": {
+  "verdict": "UNCLEAR",
+  "why": "Only the site's generic navigation menu is present; no role-specific text names any buyer for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "civilgrid::Director/Senior Director, Product Management": {
+  "verdict": "UNCLEAR",
+  "why": "Describes product management duties generically, without naming specific buyer segments for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "bd2ac2a0dd23fef4"
+ },
+ "civilgrid::Senior/Staff Product Manager": {
+  "verdict": "MIXED",
+  "why": "The role's own duties name staying close to utilities, civil engineers, and municipalities as customers whose workflows the product serves, naming both public and private buyers for this job.",
+  "quote": "Stay close to customers, including utilities, civil engineers, and municipalities, to deeply understand their workflows",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "51798a416768b157"
+ },
+ "civilgrid::Project Manager - Utilities Engineering": {
+  "verdict": "UNCLEAR",
+  "why": "Describes delivery of utility engineering data to a portfolio of customers without naming public or private buyer types.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "3f53b2ca82386f3b"
+ },
+ "civilgrid::Senior/Staff Machine Learning Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Focuses on ML systems for utility records data without naming specific buyer segments for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "f069862315658b76"
+ },
+ "civilgrid::Senior/Staff Security Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Mentions scaling into large utilities and civil engineering firms, but public sector appears only as a bonus point, not a named buyer of this role's work.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "f0728a1f344907ea"
+ },
+ "civilgrid::Senior Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes general engineering duties without naming specific public or private buyer segments for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "8303d764fe87d804"
+ },
+ "civilgrid::Software Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Describes general full-stack engineering duties without naming specific buyer segments for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "a3eee81a3d93ad04"
+ },
+ "civilgrid::Customer Support Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "MIXED not shown by the role's own words at a company held until read: The role's own description names being a frontline resource for engineers, designers, and planners at utilities, engineering firms, and DOTs it serves, naming both private and public buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "de65553a5b27c13d"
+ },
+ "embross::Field Service Technician": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Full Stack Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Service Technician (Part-Time)": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Software Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Software Developer \u2013 CUPPS Solutions": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available; CUPPS is a technical product term, not a named buyer.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Software Solution Architect": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::Support Technician Airport Systems": {
+  "verdict": "UNCLEAR",
+  "why": "Title mentions airport systems generically but does not name public airport authorities versus private airlines.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "embross::UI/UX Designer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no words naming buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Global Business Development Manager- Time and Frequency": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers; title only indicates a technical/business-development product focus.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Senior Manager FP&A": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no description of buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Senior Manager System Consultant OSA": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text naming buyers or customer segments for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Associate Mgr., Internal Audit": {
+  "verdict": "UNCLEAR",
+  "why": "Internal audit role with no customer-facing language at all.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Senior SAP Applications Specialist - Finance": {
+  "verdict": "UNCLEAR",
+  "why": "Internal IT/finance systems role with no mention of external buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Sr Manager Finance": {
+  "verdict": "UNCLEAR",
+  "why": "Internal finance role with no description of customers served.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "adtran::Manager, Accounting": {
+  "verdict": "UNCLEAR",
+  "why": "Internal accounting role with no mention of buyers or customers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "clinically-ai::Clinical AI Implementation Lead": {
+  "verdict": "UNCLEAR",
+  "why": "Describes implementation for 'enterprise behavioral health and healthcare customers' without naming any public-sector buyers like CCBHCs, counties, or state programs.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "16aec77a0c1dee5a"
+ },
+ "clinically-ai::Head of Product": {
+  "verdict": "UNCLEAR",
+  "why": "Product leadership role described in terms of clinicians, compliance teams, and administrators generally, with no mention of government or county buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "3482607eea83f737"
+ },
+ "clinically-ai::Security and Compliance Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Internal compliance and IT security role (SOC2, HIPAA, Google Workspace) with no mention of any buyer segment.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "47165268aecbc38c"
+ },
+ "clinically-ai::Director of Operations": {
+  "verdict": "UNCLEAR",
+  "why": "Internal operations role covering cross-departmental processes and compliance coordination, naming no specific customer or buyer segment.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "45c036547fe284d7"
+ },
+ "clinically-ai::Full-Stack Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role building the general platform for clinicians and administrators, with no mention of public-sector or government buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "7fea46755ffc7abe"
+ },
+ "clinically-ai::Senior Full-Stack Engineer": {
+  "verdict": "UNCLEAR",
+  "why": "Engineering role focused on behavioral health platform features generally, with no naming of public-sector or county/state buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "ff89d8c8b349c6c3"
+ },
+ "invoicecloud::Customer Success Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Describes generic client-relationship duties with no mention of which vertical or buyer type this CSM serves.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "13ce0c3f989228e6"
+ },
+ "invoicecloud::Sales Development Representative": {
+  "verdict": "UNCLEAR",
+  "why": "Generic SDR prospecting role with no named vertical, buyer type, or government/commercial customer named.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "367d8e7d6d286c57"
+ },
+ "invoicecloud::Director, Market Lead Utilities": {
+  "verdict": "MIXED",
+  "why": "The role explicitly owns the utilities market, which the role's own description ties to local government and county tax offices alongside insurance carriers as the market it wins.",
+  "quote": "InvoiceCloud is the leader in digital billing and payments for utilities, local government, county tax offices, and insurance carriers",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "b60e5aaf375f2e88"
+ },
+ "invoicecloud::Director, Market Lead - Insurance": {
+  "verdict": "B2B",
+  "why": "The role owns strategy specifically and solely for the P&C Insurance market and enterprise clients, naming no government buyer for this job.",
+  "quote": "This role owns InvoiceCloud's strategy for the Insurance market and serves as its market-facing authority",
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "b26376384fc03b23"
+ },
+ "invoicecloud::Product & Engineering Operations Director": {
+  "verdict": "UNCLEAR",
+  "why": "Internal engineering operations role reporting to the CTO with no mention of any customer base or buyer type.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "2b22d7bb6564bd43"
+ },
+ "invoicecloud::Senior Manager, Contracts": {
+  "verdict": "UNCLEAR",
+  "why": "Legal contracts role mentions public-sector contracts only as one of several agreement types among vendor, partner, and SaaS agreements, not naming a specific buyer focus for this job.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "9038f926ac61d5b4"
+ },
+ "mango-languages::Mango Live Coach for French (part-time)": {
+  "verdict": "UNCLEAR",
+  "why": "This role describes coaching working professionals and their families with no mention of government, library, school, or district buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "7c609c0955c59fd9"
+ },
+ "mango-languages::Corporate Counsel, Commercial Contracts": {
+  "verdict": "UNCLEAR",
+  "why": "The legal role describes general commercial contracting, RFPs, and corporate matters without naming any specific buyer segment tied to this job's own work; the organizational description is company-wide boilerplate.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "a1211b709daa9479"
+ },
+ "mango-languages::Mango Live Russian Language Coach - Contract (Part-time)": {
+  "verdict": "UNCLEAR",
+  "why": "This role describes coaching working professionals and their families with no mention of government, library, school, or district buyers.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "d3924a0627cccb09"
+ },
+ "routeware::Fulfilment Support Tech": {
+  "verdict": "UNCLEAR",
+  "why": "Describes hardware fulfillment and field service work generically for 'customer locations' and 'commercial trucks' without naming municipal or private buyers specifically for this role.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "c1536020a36aaa9e"
+ },
+ "routeware::Manager, SMB Private Hauler Sales": {
+  "verdict": "UNCLEAR",
+  "why": "B2B not shown by the role's own words, so unclear: The role explicitly targets small private hauler operators, naming private businesses as the buyers for this specific sales team.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": "122f6867158e4062"
+ },
+ "routeware::Product Manager": {
+  "verdict": "UNCLEAR",
+  "why": "No ad text or posting page content is available to determine which buyers this product role serves.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "wastequip::Installer 1": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting text beyond a generic title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "wastequip::Customer Service Specialist": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting text beyond a generic title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "wastequip::Department Supervisor": {
+  "verdict": "UNCLEAR",
+  "why": "No ad or posting text beyond a generic title and location, no buyer named.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "brickfield-education-labs::Read the Moodle Developer Job Description": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no mention of buyers or customers served.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
+  "ad_sha": ""
+ },
+ "brickfield-education-labs::Senior Moodle Developer": {
+  "verdict": "UNCLEAR",
+  "why": "Only a title is available with no mention of buyers or customers served.",
+  "quote": null,
+  "on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26",
   "ad_sha": ""
  }
 }

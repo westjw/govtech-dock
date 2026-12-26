@@ -20249,21 +20249,6 @@
    "source": "ats"
   },
   {
-   "id": "civilgrid::Senior/Staff Product Manager::b1467278",
-   "opening_id": "civilgrid::Senior/Staff Product Manager",
-   "company": "CivilGrid",
-   "company_id": "civilgrid",
-   "title": "Senior/Staff Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Boston",
-   "url": "https://jobs.ashbyhq.com/civilgrid/a7d6ada4-b618-4ce4-8b59-e0db79ff38ec",
-   "first_seen": "2026-10-30",
-   "source": "ats"
-  },
-  {
    "id": "civilgrid::Senior/Staff Security Engineer::bed53bc4",
    "opening_id": "civilgrid::Senior/Staff Security Engineer",
    "company": "CivilGrid",
@@ -48176,118 +48161,6 @@
    "source": "ats"
   },
   {
-   "id": "gatekeeper-systems::Field Service Technician::858c521d",
-   "opening_id": "gatekeeper-systems::Field Service Technician",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Field Service Technician",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Field-Service-Technician-250508.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Field Service Technician \u2013 Travel Required::17689447",
-   "opening_id": "gatekeeper-systems::Field Service Technician \u2013 Travel Required",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Field Service Technician \u2013 Travel Required",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Field-Service-Technician-Travel-Required-260811.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Product Assembler / Shipper & Receiver::89e6331a",
-   "opening_id": "gatekeeper-systems::Product Assembler / Shipper & Receiver",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Product Assembler / Shipper & Receiver",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Product-Assembler-Shipper-Receiver-251021.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Senior QA Test Engineer::3b2501e2",
-   "opening_id": "gatekeeper-systems::Senior QA Test Engineer",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Senior QA Test Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2025/02/Senior-QA-Test-Engineer-Job-Description-01-25.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Software Engineer::dea2c2b5",
-   "opening_id": "gatekeeper-systems::Software Engineer",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Software-Engineer.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Software Test Engineer::690a58cb",
-   "opening_id": "gatekeeper-systems::Software Test Engineer",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Software Test Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Software-Test-Engineer.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gatekeeper-systems::Technical Project Manager::6932dcc3",
-   "opening_id": "gatekeeper-systems::Technical Project Manager",
-   "company": "Gatekeeper Systems",
-   "company_id": "gatekeeper-systems",
-   "title": "Technical Project Manager",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Technical-Project-Manager.pdf",
-   "first_seen": "2026-12-16",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "ge-vernova::Assistant Commissioning Engineer::391bdd14",
    "opening_id": "ge-vernova::Assistant Commissioning Engineer",
    "company": "GE Vernova",
@@ -71405,21 +71278,6 @@
    "source": "ats"
   },
   {
-   "id": "invoicecloud::Director, Market Lead Utilities::ff7dd42a",
-   "opening_id": "invoicecloud::Director, Market Lead Utilities",
-   "company": "InvoiceCloud",
-   "company_id": "invoicecloud",
-   "title": "Director, Market Lead Utilities",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "US-Remote",
-   "url": "http://invoicecloud.net/careers/open-positions?gh_jid=8040047003",
-   "first_seen": "2026-10-22",
-   "source": "ats"
-  },
-  {
    "id": "invoicecloud::Principal AI Engineer::49394699",
    "opening_id": "invoicecloud::Principal AI Engineer",
    "company": "InvoiceCloud",
@@ -75539,86 +75397,6 @@
    "source": "ats"
   },
   {
-   "id": "kofile::Digital Imaging Technician::a21ec3cb",
-   "opening_id": "kofile::Digital Imaging Technician",
-   "company": "Kofile",
-   "company_id": "kofile",
-   "title": "Digital Imaging Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Willow Grove, PA",
-   "url": "https://kofile.com/careers/",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "kofile::Document Preservation Specialist::5d87439f",
-   "opening_id": "kofile::Document Preservation Specialist",
-   "company": "Kofile",
-   "company_id": "kofile",
-   "title": "Document Preservation Specialist",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Greensboro, NC",
-   "url": "https://kofile.com/careers/",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "kofile::Production Technician::2ef4c0a5",
-   "opening_id": "kofile::Production Technician",
-   "company": "Kofile",
-   "company_id": "kofile",
-   "title": "Production Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Washington, MO",
-   "url": "https://kofile.com/careers/",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "kofile::Scanning Systems Specialist::5d6eed48",
-   "opening_id": "kofile::Scanning Systems Specialist",
-   "company": "Kofile",
-   "company_id": "kofile",
-   "title": "Scanning Systems Specialist",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Dallas, TX",
-   "url": "https://kofile.com/careers/",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "kofile::Supervisor, Imaging::5d6eed48",
-   "opening_id": "kofile::Supervisor, Imaging",
-   "company": "Kofile",
-   "company_id": "kofile",
-   "title": "Supervisor, Imaging",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Dallas, TX",
-   "url": "https://kofile.com/careers/",
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "korterra::National Account Executive::8b98e3ee",
    "opening_id": "korterra::National Account Executive",
    "company": "KorTerra",
@@ -76768,6 +76546,22 @@
    "source": "ats"
   },
   {
+   "id": "laserfiche::Account Executive (Direct Sales)::a618ae25",
+   "opening_id": "laserfiche::Account Executive (Direct Sales)",
+   "company": "Laserfiche",
+   "company_id": "laserfiche",
+   "title": "Account Executive (Direct Sales)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Remote States, United States",
+   "url": "https://jobs.laserfiche.com/Jobs/Details/oOrcAfwL",
+   "first_seen": "2026-12-26",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "laserfiche::Account Payable Analyst::34a3d7b3",
    "opening_id": "laserfiche::Account Payable Analyst",
    "company": "Laserfiche",
@@ -76795,6 +76589,22 @@
    "is_us": true,
    "location": "Long Beach, United States",
    "url": "https://jobs.laserfiche.com/Jobs/Details/oiRQAfwj",
+   "first_seen": "2026-12-26",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "laserfiche::Channel Sales Manager::3f150335",
+   "opening_id": "laserfiche::Channel Sales Manager",
+   "company": "Laserfiche",
+   "company_id": "laserfiche",
+   "title": "Channel Sales Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Dublin, Ireland",
+   "url": "https://jobs.laserfiche.com/Jobs/Details/oTz3AfwP",
    "first_seen": "2026-12-26",
    "source": "ats",
    "read_by": "page-reader"
@@ -78068,36 +77878,6 @@
    "source": "ats"
   },
   {
-   "id": "luminator-technology-group::Field Service Technician - Chicago Metro::44eab7bb",
-   "opening_id": "luminator-technology-group::Field Service Technician - Chicago Metro",
-   "company": "Luminator Technology Group",
-   "company_id": "luminator-technology-group",
-   "title": "Field Service Technician - Chicago Metro",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "",
-   "url": "https://luminatortechnologygroup.applytojob.com/apply/jTdwJ8uHc5/Field-Service-Technician-Chicago-Metro",
-   "first_seen": "2026-11-07",
-   "source": "ats"
-  },
-  {
-   "id": "luminator-technology-group::Field Service Technician - D.C.::e8776cee",
-   "opening_id": "luminator-technology-group::Field Service Technician - D.C.",
-   "company": "Luminator Technology Group",
-   "company_id": "luminator-technology-group",
-   "title": "Field Service Technician - D.C.",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://luminatortechnologygroup.applytojob.com/apply/D1fZtVGxCD/Field-Service-Technician-DC",
-   "first_seen": "2026-10-08",
-   "source": "ats"
-  },
-  {
    "id": "luminator-technology-group::Field Service Technician, Site Lead - Chicago Metro::41880c9f",
    "opening_id": "luminator-technology-group::Field Service Technician, Site Lead - Chicago Metro",
    "company": "Luminator Technology Group",
@@ -78110,21 +77890,6 @@
    "location": "",
    "url": "https://luminatortechnologygroup.applytojob.com/apply/uz8dVduyv3/Field-Service-Technician-Site-Lead-Chicago-Metro",
    "first_seen": "2026-11-13",
-   "source": "ats"
-  },
-  {
-   "id": "luminator-technology-group::Hardware Product Manager::a6041f38",
-   "opening_id": "luminator-technology-group::Hardware Product Manager",
-   "company": "Luminator Technology Group",
-   "company_id": "luminator-technology-group",
-   "title": "Hardware Product Manager",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://luminatortechnologygroup.applytojob.com/apply/iQOQQN0Dmx/Hardware-Product-Manager",
-   "first_seen": "2026-08-23",
    "source": "ats"
   },
   {
@@ -93263,86 +93028,6 @@
    "url": "https://jobs.smartrecruiters.com/nearmap/744000141564789",
    "first_seen": "2026-11-28",
    "source": "ats"
-  },
-  {
-   "id": "nec-software-solutions::Bid Support & Frameworks Executive::08eb6a83",
-   "opening_id": "nec-software-solutions::Bid Support & Frameworks Executive",
-   "company": "NEC Software Solutions",
-   "company_id": "nec-software-solutions",
-   "title": "Bid Support & Frameworks Executive",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.necsws.com/careers/",
-   "first_seen": "2026-12-19",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "nec-software-solutions::Customer Success Manager - Housing::e98a49ce",
-   "opening_id": "nec-software-solutions::Customer Success Manager - Housing",
-   "company": "NEC Software Solutions",
-   "company_id": "nec-software-solutions",
-   "title": "Customer Success Manager - Housing",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Remote, United Kingdom",
-   "url": "https://jobs.smartrecruiters.com/NECSWS/744000167656771-customer-success-manager-housing",
-   "first_seen": "2026-12-19",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "nec-software-solutions::Oracle Database and Application Support::08eb6a83",
-   "opening_id": "nec-software-solutions::Oracle Database and Application Support",
-   "company": "NEC Software Solutions",
-   "company_id": "nec-software-solutions",
-   "title": "Oracle Database and Application Support",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.necsws.com/careers/",
-   "first_seen": "2026-12-19",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "nec-software-solutions::Revenues Support Consultant (Council Tax and NDR)::08eb6a83",
-   "opening_id": "nec-software-solutions::Revenues Support Consultant (Council Tax and NDR)",
-   "company": "NEC Software Solutions",
-   "company_id": "nec-software-solutions",
-   "title": "Revenues Support Consultant (Council Tax and NDR)",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.necsws.com/careers/",
-   "first_seen": "2026-12-19",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "nec-software-solutions::Strategic Partnership Manager::08eb6a83",
-   "opening_id": "nec-software-solutions::Strategic Partnership Manager",
-   "company": "NEC Software Solutions",
-   "company_id": "nec-software-solutions",
-   "title": "Strategic Partnership Manager",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.necsws.com/careers/",
-   "first_seen": "2026-12-19",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "nelnet-campus-commerce::Account Manager - BenefitED::e476d7ec",
@@ -168558,6 +168243,14 @@
  ],
  "let_in": [
   {
+   "id": "civilgrid::Senior/Staff Product Manager::b1467278",
+   "opening_id": "civilgrid::Senior/Staff Product Manager",
+   "company_id": "civilgrid",
+   "title": "Senior/Staff Product Manager",
+   "url": "https://jobs.ashbyhq.com/civilgrid/a7d6ada4-b618-4ce4-8b59-e0db79ff38ec",
+   "first_seen": "2026-10-30"
+  },
+  {
    "id": "code-four::Graphic Designer::b5fc8a8d",
    "opening_id": "code-four::Graphic Designer",
    "company_id": "code-four",
@@ -168604,6 +168297,174 @@
    "title": "Solution Architect 1 - HCM",
    "url": "https://careers.frontlineeducation.com/jobs/18582123-solution-architect-1-hcm",
    "first_seen": "2026-12-17"
+  },
+  {
+   "id": "gatekeeper-systems::Field Service Technician \u2013 Travel Required::17689447",
+   "opening_id": "gatekeeper-systems::Field Service Technician \u2013 Travel Required",
+   "company_id": "gatekeeper-systems",
+   "title": "Field Service Technician \u2013 Travel Required",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Field-Service-Technician-Travel-Required-260811.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Field Service Technician::858c521d",
+   "opening_id": "gatekeeper-systems::Field Service Technician",
+   "company_id": "gatekeeper-systems",
+   "title": "Field Service Technician",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Field-Service-Technician-250508.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Product Assembler / Shipper & Receiver::89e6331a",
+   "opening_id": "gatekeeper-systems::Product Assembler / Shipper & Receiver",
+   "company_id": "gatekeeper-systems",
+   "title": "Product Assembler / Shipper & Receiver",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/10/Product-Assembler-Shipper-Receiver-251021.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Senior QA Test Engineer::3b2501e2",
+   "opening_id": "gatekeeper-systems::Senior QA Test Engineer",
+   "company_id": "gatekeeper-systems",
+   "title": "Senior QA Test Engineer",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2025/02/Senior-QA-Test-Engineer-Job-Description-01-25.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Software Engineer::dea2c2b5",
+   "opening_id": "gatekeeper-systems::Software Engineer",
+   "company_id": "gatekeeper-systems",
+   "title": "Software Engineer",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Software-Engineer.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Software Test Engineer::690a58cb",
+   "opening_id": "gatekeeper-systems::Software Test Engineer",
+   "company_id": "gatekeeper-systems",
+   "title": "Software Test Engineer",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Software-Test-Engineer.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "gatekeeper-systems::Technical Project Manager::6932dcc3",
+   "opening_id": "gatekeeper-systems::Technical Project Manager",
+   "company_id": "gatekeeper-systems",
+   "title": "Technical Project Manager",
+   "url": "https://www.gatekeeper-systems.com/wp-content/uploads/2026/04/Technical-Project-Manager.pdf",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "invoicecloud::Director, Market Lead Utilities::ff7dd42a",
+   "opening_id": "invoicecloud::Director, Market Lead Utilities",
+   "company_id": "invoicecloud",
+   "title": "Director, Market Lead Utilities",
+   "url": "http://invoicecloud.net/careers/open-positions?gh_jid=8040047003",
+   "first_seen": "2026-10-22"
+  },
+  {
+   "id": "kofile::Digital Imaging Technician::a21ec3cb",
+   "opening_id": "kofile::Digital Imaging Technician",
+   "company_id": "kofile",
+   "title": "Digital Imaging Technician",
+   "url": "https://kofile.com/careers/",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "kofile::Document Preservation Specialist::5d87439f",
+   "opening_id": "kofile::Document Preservation Specialist",
+   "company_id": "kofile",
+   "title": "Document Preservation Specialist",
+   "url": "https://kofile.com/careers/",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "kofile::Production Technician::2ef4c0a5",
+   "opening_id": "kofile::Production Technician",
+   "company_id": "kofile",
+   "title": "Production Technician",
+   "url": "https://kofile.com/careers/",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "kofile::Scanning Systems Specialist::5d6eed48",
+   "opening_id": "kofile::Scanning Systems Specialist",
+   "company_id": "kofile",
+   "title": "Scanning Systems Specialist",
+   "url": "https://kofile.com/careers/",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "kofile::Supervisor, Imaging::5d6eed48",
+   "opening_id": "kofile::Supervisor, Imaging",
+   "company_id": "kofile",
+   "title": "Supervisor, Imaging",
+   "url": "https://kofile.com/careers/",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "luminator-technology-group::Field Service Technician - Chicago Metro::44eab7bb",
+   "opening_id": "luminator-technology-group::Field Service Technician - Chicago Metro",
+   "company_id": "luminator-technology-group",
+   "title": "Field Service Technician - Chicago Metro",
+   "url": "https://luminatortechnologygroup.applytojob.com/apply/jTdwJ8uHc5/Field-Service-Technician-Chicago-Metro",
+   "first_seen": "2026-11-07"
+  },
+  {
+   "id": "luminator-technology-group::Field Service Technician - D.C.::e8776cee",
+   "opening_id": "luminator-technology-group::Field Service Technician - D.C.",
+   "company_id": "luminator-technology-group",
+   "title": "Field Service Technician - D.C.",
+   "url": "https://luminatortechnologygroup.applytojob.com/apply/D1fZtVGxCD/Field-Service-Technician-DC",
+   "first_seen": "2026-10-08"
+  },
+  {
+   "id": "luminator-technology-group::Hardware Product Manager::a6041f38",
+   "opening_id": "luminator-technology-group::Hardware Product Manager",
+   "company_id": "luminator-technology-group",
+   "title": "Hardware Product Manager",
+   "url": "https://luminatortechnologygroup.applytojob.com/apply/iQOQQN0Dmx/Hardware-Product-Manager",
+   "first_seen": "2026-08-23"
+  },
+  {
+   "id": "nec-software-solutions::Bid Support & Frameworks Executive::08eb6a83",
+   "opening_id": "nec-software-solutions::Bid Support & Frameworks Executive",
+   "company_id": "nec-software-solutions",
+   "title": "Bid Support & Frameworks Executive",
+   "url": "https://www.necsws.com/careers/",
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "nec-software-solutions::Customer Success Manager - Housing::e98a49ce",
+   "opening_id": "nec-software-solutions::Customer Success Manager - Housing",
+   "company_id": "nec-software-solutions",
+   "title": "Customer Success Manager - Housing",
+   "url": "https://jobs.smartrecruiters.com/NECSWS/744000167656771-customer-success-manager-housing",
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "nec-software-solutions::Oracle Database and Application Support::08eb6a83",
+   "opening_id": "nec-software-solutions::Oracle Database and Application Support",
+   "company_id": "nec-software-solutions",
+   "title": "Oracle Database and Application Support",
+   "url": "https://www.necsws.com/careers/",
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "nec-software-solutions::Revenues Support Consultant (Council Tax and NDR)::08eb6a83",
+   "opening_id": "nec-software-solutions::Revenues Support Consultant (Council Tax and NDR)",
+   "company_id": "nec-software-solutions",
+   "title": "Revenues Support Consultant (Council Tax and NDR)",
+   "url": "https://www.necsws.com/careers/",
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "nec-software-solutions::Strategic Partnership Manager::08eb6a83",
+   "opening_id": "nec-software-solutions::Strategic Partnership Manager",
+   "company_id": "nec-software-solutions",
+   "title": "Strategic Partnership Manager",
+   "url": "https://www.necsws.com/careers/",
+   "first_seen": "2026-12-19"
   }
  ]
 }

@@ -6318,8 +6318,8 @@
    "state": null,
    "approx_count": null,
    "companies": 145,
-   "hiring": 35,
-   "open_roles": 175
+   "hiring": 34,
+   "open_roles": 173
   },
   {
    "tag": "GMIS International 2026",
@@ -6678,8 +6678,8 @@
    "state": null,
    "approx_count": 43,
    "companies": 23,
-   "hiring": 12,
-   "open_roles": 103
+   "hiring": 11,
+   "open_roles": 101
   },
   {
    "tag": "NRPA 2026",
@@ -9711,15 +9711,15 @@
  "manual_postings": 5,
  "manual_already_fetched": 0,
  "totals": {
-  "postings": 3099,
-  "quota_carrying_postings": 717,
-  "openings": 2703,
-  "quota_carrying": 594,
-  "us": 1710,
-  "non_us": 379,
+  "postings": 3096,
+  "quota_carrying_postings": 714,
+  "openings": 2701,
+  "quota_carrying": 592,
+  "us": 1709,
+  "non_us": 377,
   "families": {
    "engineering": 509,
-   "gtm": 926,
+   "gtm": 924,
    "ops": 62,
    "cs": 199,
    "field": 244,
@@ -9734,7 +9734,7 @@
    "Public Safety": 439,
    "Public Works": 187,
    "Transit & Parking": 355,
-   "General Gov": 722,
+   "General Gov": 720,
    "Housing & Community Dev": 35,
    "Courts & Justice": 25,
    "Parks & Rec": 32,
@@ -9751,7 +9751,7 @@
    "text": 950
   },
   "jd_read_postings": 2504,
-  "jd_unread_postings": 595
+  "jd_unread_postings": 592
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -17504,7 +17504,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 15,
+   "unread_waiting": 14,
    "unlisted": {
     "abroad": 9
    },
@@ -29144,7 +29144,6 @@
     "kind": "listings",
     "on": "2026-12-26"
    },
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -34328,7 +34327,7 @@
    "source": "PWX 2026; TRB 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 8,
+   "unread_waiting": 7,
    "phase_unlisted": 8
   },
   {
@@ -40144,18 +40143,16 @@
     "IIMC 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 2,
-   "open_postings": 3,
-   "quota_roles": 2,
-   "quota_postings": 3,
-   "families": {
-    "gtm": 2
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 9,
+   "offtopic_dropped": 12,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -40173,9 +40170,11 @@
     "kind": "listings",
     "on": "2026-12-26"
    },
-   "seller_debut": true,
-   "unread_waiting": 9,
-   "phase_unlisted": 9
+   "unread_waiting": 11,
+   "unlisted": {
+    "abroad": 1
+   },
+   "phase_unlisted": 11
   },
   {
    "id": "traction-rec",
@@ -51757,7 +51756,6 @@
     "kind": "listings",
     "on": "2026-12-21"
    },
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -52656,7 +52654,7 @@
    "source": "APTA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 18,
+   "unread_waiting": 15,
    "unlisted": {
     "abroad": 4
    },
@@ -149437,7 +149435,6 @@
     "kind": "listings",
     "on": "2026-12-26"
    },
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -243636,102 +243633,6 @@
    "jd_chars": 4487
   },
   {
-   "id": "laserfiche::Account Executive (Direct Sales)::371eabb9",
-   "opening_id": "laserfiche::Account Executive (Direct Sales)",
-   "company": "Laserfiche",
-   "company_id": "laserfiche",
-   "title": "Account Executive (Direct Sales)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Dublin, Ireland",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.laserfiche.com/Jobs/Details/oDK3AfwK",
-   "sector": "General Gov",
-   "category": "Finance & ERP",
-   "also": null,
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "laserfiche::Channel Sales Manager::3f150335",
-   "opening_id": "laserfiche::Channel Sales Manager",
-   "company": "Laserfiche",
-   "company_id": "laserfiche",
-   "title": "Channel Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Dublin, Ireland",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.laserfiche.com/Jobs/Details/oTz3AfwP",
-   "sector": "General Gov",
-   "category": "Finance & ERP",
-   "also": null,
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "laserfiche::Account Executive (Direct Sales)::a618ae25",
-   "opening_id": "laserfiche::Account Executive (Direct Sales)",
-   "company": "Laserfiche",
-   "company_id": "laserfiche",
-   "title": "Account Executive (Direct Sales)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote States, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.laserfiche.com/Jobs/Details/oOrcAfwL",
-   "sector": "General Gov",
-   "category": "Finance & ERP",
-   "also": null,
-   "first_seen": "2026-12-26",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
    "id": "traction-rec::Account Executive, Parks and Recreation (Public Sector) (Hybrid or Remote)::3cbd3b74",
    "opening_id": "traction-rec::Account Executive, Parks and Recreation (Public Sector) (Hybrid or Remote)",
    "company": "Traction Rec",
@@ -314689,5 +314590,9 @@
   "page read": 220,
   "blocked": 180,
   "unchecked": 122
+ },
+ "redrawn": {
+  "at": "2026-12-26T13:57:58Z",
+  "inputs": "b525293a1b3f58c2dcd737d6e5cac38a30daf77a87bd479d564116a168af03bc"
  }
 }
