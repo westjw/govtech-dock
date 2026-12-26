@@ -289,9 +289,10 @@ the last 14 days (the main branch's, as that copy last fetched it from GitHub, b
 the refusals the board's own records show, however old, and it leaves all those sites alone. It
 sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the
 crawler), nor to Rippling's or Gusto's hosted boards (<code>ats.rippling.com</code>,
-<code>jobs.gusto.com</code>). It is stricter in one place: a site where the weekly conference scrub
-found <code>robots.txt</code> closing the address it asked for, or answering with an error, a hand run
-leaves alone entirely. A hand run's own refusals do not reach the ledger. Programs run by hand on
+<code>jobs.gusto.com</code>). It is stricter than that in places: a hand run also leaves alone, however
+old the record, a site where the weekly conference scrub found <code>robots.txt</code> closing the
+address it asked for or answering with an error, and a site the board's records show answering it a
+429 even once, a 202 to its link check, a bot wall or a captcha. A hand run's own refusals do not reach the ledger. Programs run by hand on
 one machine share the refusals they meet: a site one of them was refused is asked by none of the others
 for 20 hours. The project's slash commands, which a person may run in a Claude Code session, tell that
 session to read sites and job boards only through these same programs, never with its own fetch

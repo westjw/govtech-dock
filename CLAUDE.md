@@ -1005,13 +1005,15 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
     --ff-only`), and
     from the board's records whatever their age (`scripts/refusal_records.py`
     `board_refusals`: board.json unreadable refusals, refusing hiring notes,
-    link_health, the scrub's tries whatever their rest (a try filed "robots" -
-    a path Disallow or a robots.txt error - refuses its host here, stricter
-    than the crawler's own reading, and /crawler says so), the profile reader's
-    pages, the
-    logo log, the supplier check, the Blocked boards queue where its note says
+    link_health, the scrub's tries whatever their rest, the profile reader's
+    pages, the logo log, the supplier check, the Blocked boards queue where its note says
     a refusal, blocked_sources), records that will not read failing closed
-    (`RefusalsUnread`); and off GitHub `ats.mac_refused` refuses Workday's
+    (`RefusalsUnread`) - stricter than the crawler's own reading in several
+    places, as /crawler says (2026-12-26, round 7's page-5): a scrub try filed
+    "robots" (a path Disallow or a robots.txt error) or "http_429", a link
+    check's 202 or single 429 (`LINK_REFUSED_STATUSES`), a Blocked boards note
+    saying "captcha" or "HTTP 429", a logo-log bot wall, each refuses its host
+    here whatever its age; and off GitHub `ats.mac_refused` refuses Workday's
     job-board hosts (*.myworkdayjobs.com, *.myworkdaysite.com) while
     `workday_snapshot.PAUSED` holds, and ats.rippling.com and jobs.gusto.com.
     HAND RUNS ON ONE MACHINE SHARE ONE FILE (2026-12-26): off GitHub, with no

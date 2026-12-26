@@ -141957,9 +141957,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
             ("It sends nothing to Workday's job-board hosts (that read is paused until Cloudflare authorizes the "
              "crawler), nor to Rippling's or Gusto's hosted boards (ats.rippling.com, jobs.gusto.com)",
              "a hand run asks no Workday, Rippling or Gusto host (ats.mac_refused)"),
-            ("It is stricter in one place: a site where the weekly conference scrub found robots.txt closing the "
-             "address it asked for, or answering with an error, a hand run leaves alone entirely",
-             "a scrub try filed 'robots' refuses its host on a hand run (refusal_records.SCRUB_TURNED)"),
+            ("It is stricter than that in places: a hand run also leaves alone, however old the record, a site "
+             "where the weekly conference scrub found robots.txt closing the address it asked for or answering "
+             "with an error, and a site the board's records show answering it a 429 even once, a 202 to its link "
+             "check, a bot wall or a captcha",
+             "the board's records a hand run honours, stricter than the crawler's own reading "
+             "(refusal_records.SCRUB_TURNED, LINK_REFUSED_STATUSES, _BLOCKED_REFUSAL, _LOGO_REFUSED; round 7's "
+             "page-5: the page said 'in one place')"),
             ("A hand run's own refusals do not reach the ledger", "a hand run's refusals reach no ledger"),
             ("Programs run by hand on one machine share the refusals they meet: a site one of them was refused "
              "is asked by none of the others for 20 hours", "hand-runs share ats.HAND_RUN_REFUSALS"),
@@ -142020,6 +142024,8 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     for bad in (r"robots\.txt first", r"\bMac\b", r"owner's machine", r"another way round", r"solves challenges",
                 # (2026-12-26: an unrecognised challenge is drawn like a page; Crawl-delay is not read)
                 r"It never solves a challenge", r"longer where a site has asked for it",
+                # (2026-12-26, round 7's page-5: a hand run is stricter in several places, not one)
+                r"stricter in one place",
                 # (2026-12-26: the speculation-rules gap is narrowed to one case, and WebRTC and the other
                 # unrouted calls are closed - the old sentences said less than the code now does)
                 r"One kind of request is known to go out without passing the filter",
@@ -142074,6 +142080,13 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
     if "robots" not in refusal_records.SCRUB_TURNED:
         errors += fail("refusal_records.SCRUB_TURNED no longer holds 'robots', but /crawler says a hand run leaves "
                        "alone a site where the conference scrub found robots.txt closing an address")
+    # (and the other records the page says a hand run honours, stricter than the crawler's own reading)
+    if "http_429" not in refusal_records.SCRUB_TURNED or not {202, 429} <= set(refusal_records.LINK_REFUSED_STATUSES) \
+            or not refusal_records._BLOCKED_REFUSAL.search("a captcha at the door") \
+            or not refusal_records._LOGO_REFUSED.search("bot wall"):
+        errors += fail("refusal_records no longer refuses a host on a scrub try's 429, a link check's 202 or 429, a "
+                       "Blocked boards note's captcha or a logo log's bot wall, but /crawler says a hand run leaves "
+                       "such a site alone: re-word the page with the code")
     if ats._GATE_PAUSES != {"app.jobvite.com": 30.0}:
         errors += fail(f"ats._GATE_PAUSES is {ats._GATE_PAUSES}, but /crawler names one longer pace, 30 seconds on "
                        f"Jobvite's feed host")
@@ -142238,6 +142251,11 @@ def check_the_crawler_page_says_what_the_crawler_does() -> int:
         if need not in readme:
             errors += fail(f"README.md does not say {why} ({need!r}), as /crawler does")
     for bad in ("the sites any workflow was refused in the last 20 hours", "itself answering 401/403/429",
+                # (2026-12-26, round 7: page-3, a challenge outside robots.challenge's set is read as a page;
+                # page-6, no Crawl-delay is read and only a 429 or Jobvite's host lengthens the pace; desk F4,
+                # the page belt and the Companies list are work lists that still link a website)
+                "bot challenge anywhere", "longer where a site has asked",
+                "The desk lists no site that refused the crawler",
                 "Pull first, so the ledger is the latest",
                 "when the wait ends exactly one request asks again and no other goes before its answer",
                 "A page is rendered in a headless browser only when", "It paces each host and honours"):

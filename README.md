@@ -84,15 +84,18 @@ public page is `functions/crawler.js`, served at `/crawler`):
   longer than five minutes) refusing; a 5xx, any other answer or none keeps
   the host out until a later ask is answered otherwise.
 - It paces its plain requests to each host (one process's requests to a host
-  start at least half a second apart, longer where a site has asked; Workday's
-  tenants share one pace) and honours a 429's `Retry-After`
+  start at least half a second apart, longer where a site's 429 has asked for
+  it and 30 seconds apart on Jobvite's feed host; Workday's tenants share one
+  pace; no `Crawl-delay` line is read) and honours a 429's `Retry-After`
   (15 seconds where it names none, up to five minutes); when the wait ends one
   request asks again and the others wait for its answer, at most half a
   minute. The hold is shared by the job's later steps, not by other jobs.
 - A refusal (a 401/403, a 429 again after its wait, a `Retry-After` longer
-  than five minutes, `robots.txt` answering 403, a challenge or a 429 again, a
-  bot challenge anywhere) leaves that host alone at once for the rest of the
-  GitHub Actions job: its steps share one list (`GOVTECH_DOCK_REFUSED_HOSTS`).
+  than five minutes, `robots.txt` answering 403, a challenge or a 429 again,
+  or a challenge or CAPTCHA it recognises at any status - `robots.challenge`:
+  Cloudflare's, SiteGround's, AWS WAF's, or a known vendor's challenge page;
+  one it does not recognise is read like any other page) leaves that host
+  alone at once for the rest of the GitHub Actions job: its steps share one list (`GOVTECH_DOCK_REFUSED_HOSTS`).
   Before the workflow commits, `scripts/refusals_ledger.py --merge` folds the
   list's hosts and fixed reasons into the public ledger
   `data/refusals/<workflow>.json`; each crawling GitHub Actions job takes
@@ -120,9 +123,9 @@ public page is `functions/crawler.js`, served at `/crawler`):
   GitHub's runners; a board it refuses reads Unknown. Its read from the
   owner's Mac is **paused** (since 2026-12-25) until Cloudflare authorizes the
   crawler.
-- The desk lists no site that refused the crawler for a person to work on:
-  its capture extension's work lists and its Scrub tab leave such sites out,
-  and Blocked boards shows their websites without a link. Add board will not
+- The desk's capture extension's work lists and its Scrub tab leave a site
+  that refused the crawler out, and Blocked boards shows such sites' websites
+  without a link. Add board will not
   wire a board from one, and a capture from one (or for a company whose site
   refused the crawler, or one that names no page) is refused, nothing
   written. Where the crawler's record of refused sites cannot be read, those
