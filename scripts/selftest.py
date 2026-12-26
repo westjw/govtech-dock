@@ -27276,6 +27276,391 @@ const $ = () => VIEW;
     return errors
 
 
+def check_a_note_from_a_refused_site_is_neither_taken_nor_applied() -> int:
+    """A TASK NOTE IS NO WAY ROUND A REFUSAL (2026-12-26, "comply with
+    cloudflare"). The capture extension's task notes - "their board is at
+    this address", "nothing here", a founding year, a website, where they
+    post - are what a person read off a page in their own browser, and
+    scripts/apply_task_notes.py writes them onto the map. A review found
+    admin.act_task_note took a note from any page, or from none, asking
+    nothing of the refusal records, and apply_task_notes applied every
+    kind - the "nothing here" manual check too - asking nothing either: a
+    note read off a site that refused the crawler landed as if the crawler
+    had read it.
+
+    Driven on a sandbox, every fetcher stubbed (nothing leaves this
+    machine): a company whose own website the link check saw answer 403, a
+    company in Blocked boards, a company on Rippling with a clean website, a
+    clean company, and a host this process holds refused. FAILS if
+    act_task_note takes a note of any kind taken on a page on a refused
+    host, recording an address on one or a board on a refused platform, for
+    a company held at company level or by its own website, or naming no
+    http(s) page; if such a refusal writes task_notes.json or the journal,
+    or does not say DESK_SKIPPED (or that it names no web page); if it
+    refuses a clean note - the Rippling company's, from its own clean site,
+    included: its board's platform is not its own site; or if
+    apply_task_notes, run with --write over notes staged before the
+    endpoint asked, applies one it holds back (companies.json and
+    manual.json as they were, the note still pending, its reason printed),
+    asks find_ats of one, wires a board on a refused platform that a clean
+    page names, or leaves a clean note unapplied."""
+    import add_company
+    import admin as _admin
+    import apply_task_notes as atn
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block=None):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "",
+                "ats": ats_block or {"type": "unknown", "ref": None},
+                "hiring": {"status": "Unknown", "roles": [], "note": "", "checked": today}}
+    files = {"companies.json": [co("zn-linkcheck"), co("zn-blocked"),
+                                co("zn-rippling", {"type": "rippling", "ref": "zn-rippling"}), co("zn-clean")],
+             "board.json": {"organizations": [{"id": "zn-rippling",
+                                               "board_url": "https://ats.rippling.com/zn-rippling/jobs"}],
+                            "postings": []},
+             "task_notes.json": [],
+             "discovery_log.json": {"zn-blocked": {"on": today, "found": False, "retry_soon": True,
+                                                   "failed_runs": 1, "note": "blocked at the door (HTTP 403)"}},
+             "link_health.json": {"checked_on": today, "links": {"zn-linkcheck": [
+                 {"kind": "unread", "status": 403, "url": "https://zn-linkcheck.com/"}]}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    asked: list = []
+    # (what a page names, as find_ats would say: a clean board, and a Rippling board named by a clean page)
+    names = {"https://boards.greenhouse.io/znclean": {"type": "greenhouse", "ref": "znclean"},
+             "https://zn-clean.com/jobs": {"type": "rippling", "ref": "zn-clean"}}
+    keep = (ats.refused_host, add_company.find_ats, add_company.verify, sys.argv)
+    try:
+        ats.refused_host = lambda u: ("HTTP 403 (selftest)" if ats.refusal_key(u) == "zn-process.com"
+                                      else keep[0](u))
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)),
+                                                        (names.get(url), None, ["nothing named"]))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        with _sandbox_admin(files) as tmp:
+            def on_disk():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("companies.json", "task_notes.json", "manual.json", "admin_journal.jsonl")}
+            # 1. THE ENDPOINT: refused, said plainly, nothing written
+            for what, kind, cid, value, page, says in (
+                    ("a 'nothing here' taken on a page on a refused host", "nothing", "zn-clean", "",
+                     "https://www.zn-process.com/careers", _admin.DESK_SKIPPED),
+                    ("a board on a refused host", "board", "zn-clean", "https://www.zn-process.com/jobs",
+                     "https://zn-clean.com/careers", _admin.DESK_SKIPPED),
+                    ("a board on Rippling", "board", "zn-clean", "https://ats.rippling.com/zn-clean/jobs",
+                     "https://zn-clean.com/careers", _admin.DESK_SKIPPED),
+                    ("a website on a refused host", "website", "zn-clean", "https://www.zn-process.com",
+                     "https://zn-clean.com/", _admin.DESK_SKIPPED),
+                    ("a founding year for a company in Blocked boards", "founded", "zn-blocked", "2014",
+                     "https://zn-elsewhere.com/about", _admin.DESK_SKIPPED),
+                    ("a 'nothing here' for a company whose own website refused the link check", "nothing",
+                     "zn-linkcheck", "", "https://www.linkedin.com/company/zn-linkcheck/jobs/", _admin.DESK_SKIPPED),
+                    ("where a company whose own website refused posts", "posts-at", "zn-linkcheck",
+                     "https://www.linkedin.com/company/zn-linkcheck/jobs/",
+                     "https://www.linkedin.com/company/zn-linkcheck/jobs/", _admin.DESK_SKIPPED),
+                    ("a note naming no page", "founded", "zn-clean", "2011", None, "names no web page"),
+                    ("a note whose page is blank", "founded", "zn-clean", "2011", "  ", "names no web page"),
+                    ("a note whose page is no web address", "nothing", "zn-clean", "", "zn-clean.com/careers",
+                     "names no web page"),
+                    ("a note whose page is not text", "nothing", "zn-clean", "", 42, "names no web page")):
+                before = on_disk()
+                body = dict({"kind": kind, "company_id": cid, "value": value},
+                            **({"page_url": page} if page is not None else {}))
+                r, exc = _cfr_raised(lambda: _admin.act_task_note(body))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or says not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                    errors += fail(f"act_task_note of {what}: {r} - it is refused, says {says!r}, and writes "
+                                   f"nothing (task_notes.json and the journal as they were)")
+            for what, kind, cid, value, page in (
+                    ("a founding year for the company on Rippling, from its own clean site", "founded",
+                     "zn-rippling", "2011", "https://zn-rippling.com/about"),
+                    ("a clean board", "board", "zn-clean", "https://boards.greenhouse.io/znclean",
+                     "https://zn-clean.com/careers"),
+                    ("a clean 'nothing here'", "nothing", "zn-clean", "", "https://zn-clean.com/careers")):
+                r = _admin.act_task_note({"kind": kind, "company_id": cid, "value": value, "page_url": page})
+                if r.get("error") or not r.get("ok"):
+                    errors += fail(f"act_task_note refused {what}: {r}")
+            took = json.loads((tmp / "task_notes.json").read_text())
+            if [(n.get("company_id"), n.get("kind"), n.get("saw")) for n in took] != [
+                    ("zn-rippling", "founded", "https://zn-rippling.com/about"),
+                    ("zn-clean", "board", "https://zn-clean.com/careers"),
+                    ("zn-clean", "nothing", "https://zn-clean.com/careers")]:
+                errors += fail(f"task_notes.json holds {[(n.get('company_id'), n.get('kind')) for n in took]}: "
+                               f"the three clean notes, each with the page it was taken on")
+            if asked:
+                errors += fail(f"taking a note asked {asked}: the endpoint stages, it reads nothing")
+            # 2. APPLY_TASK_NOTES --write: notes staged before the endpoint asked (written here by hand)
+            # are asked again; the clean ones land
+            staged = [{"company_id": "zn-linkcheck", "kind": "nothing", "value": None,
+                       "saw": "https://www.linkedin.com/company/zn-linkcheck/jobs/"},
+                      {"company_id": "zn-blocked", "kind": "board", "value": "https://boards.greenhouse.io/znblocked",
+                       "saw": "https://zn-elsewhere.com/careers"},
+                      {"company_id": "zn-clean", "kind": "website", "value": "https://www.zn-process.com",
+                       "saw": "https://zn-clean.com/"},
+                      {"company_id": "zn-rippling", "kind": "website", "value": "https://zn-rippling-new.com",
+                       "saw": None},
+                      {"company_id": "zn-clean", "kind": "board", "value": "https://zn-clean.com/jobs",
+                       "saw": "https://zn-clean.com/careers"}]
+            for i, n in enumerate(staged):
+                n.update(at=f"{today}T09:0{i}:00-05:00", by="capture-extension", applied=False)
+            (tmp / "task_notes.json").write_text(json.dumps(took + staged))
+            was = {x["id"]: x for x in json.loads((tmp / "companies.json").read_text())}
+            asked.clear()
+            sys.argv = ["apply_task_notes.py", "--write"]
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc, exc = _cfr_raised(atn.main)
+            said = out.getvalue()
+            now = {x["id"]: x for x in json.loads((tmp / "companies.json").read_text())}
+            notes = json.loads((tmp / "task_notes.json").read_text())
+            checks = json.loads((tmp / "manual.json").read_text()).get("checks") or {}
+            if exc is not None or rc != 0:
+                errors += fail(f"apply_task_notes --write raised {exc!r} or answered {rc}: {said[-300:]}")
+            if [bool(n.get("applied")) for n in notes] != [True] * 3 + [False] * 5:
+                marked = [(n["company_id"], n["kind"], bool(n.get("applied"))) for n in notes]
+                errors += fail(f"apply_task_notes marked {marked} applied: the three clean notes, and none "
+                               f"of the five it holds back")
+            for cid in ("zn-linkcheck", "zn-blocked"):
+                if now.get(cid) != was.get(cid):
+                    errors += fail(f"apply_task_notes changed {cid}'s record from a note it holds back: "
+                                   f"{was.get(cid)} -> {now.get(cid)}")
+            got = now.get("zn-clean") or {}
+            if got.get("website") != "https://zn-clean.com" or got.get("ats") != {"type": "greenhouse", "ref": "znclean"} \
+                    or not got.get("ats_note") or (now.get("zn-rippling") or {}).get("year_founded") != 2011 \
+                    or (now.get("zn-rippling") or {}).get("website") != "https://zn-rippling.com":
+                errors += fail(f"apply_task_notes left zn-clean as {got} and zn-rippling as {now.get('zn-rippling')}: "
+                               f"the clean board, 'nothing here' and founding year land, the website on a refused "
+                               f"host, the note naming no page and the Rippling board a page names do not")
+            if set(checks) != {"zn-clean"}:
+                errors += fail(f"manual.json checks {sorted(checks)}: a 'nothing here' held back is no manual check")
+            if asked != [("find_ats", "https://boards.greenhouse.io/znclean"), ("find_ats", "https://zn-clean.com/jobs")]:
+                errors += fail(f"apply_task_notes asked {asked}: only the clean board notes' pages are read")
+            pend = [ln for ln in said.splitlines() if "PENDING" in ln]
+            if len(pend) != 5 or said.count(_admin.DESK_SKIPPED) < 4 or "names no web page" not in said \
+                    or "the board that page names" not in said:
+                errors += fail(f"apply_task_notes printed {pend}: five notes pending, each with why "
+                               f"({_admin.DESK_SKIPPED!r}, the note naming no page, the board a page names)")
+    finally:
+        ats.refused_host, add_company.find_ats, add_company.verify, sys.argv = keep
+    return errors
+
+
+def check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds() -> int:
+    """THE PAGE BELT IS NO WAY ROUND THE SCRUB TAB'S HOLD (2026-12-26, "comply
+    with cloudflare"). The Scrub tab holds back a company the desk holds -
+    its board, its place in Blocked boards, any address on file on a host
+    that refused the crawler (admin.scrub_split, of_row) - but a review
+    found the page belt's jobs box still said "on the Scrub tab, due now",
+    linked the refused careers page and offered "Move to the top of
+    Scrub", its checklist linked the Scrub queue, and act_scrub answered
+    "is on the scrub list" of a company no list shows. And capture and Add
+    board asked the company only at company level, so a company whose own
+    website the link check saw refuse took a capture from LinkedIn and was
+    wired to a new board, while one held only because its board is on
+    Rippling could not be moved to a clean board at all.
+
+    Driven on a sandbox, every fetcher stubbed (nothing leaves this
+    machine): a company whose own website refused the link check, with its
+    careers page on that site; a company on Rippling; a company on
+    Greenhouse whose own website refused; and a clean careers page. FAILS
+    if the held company's jobs box links its careers page, calls it on the
+    Scrub tab, or gives no address or reason; if its checklist offers the
+    Scrub queue or says the sweep is due, or any item's green, `cadence` or
+    the loss test (reds) differs from what it is with the hold left out; if
+    the Rippling board is linked, or the Greenhouse company's clean board
+    loses its link; if the clean page is not linked and on the Scrub tab;
+    if act_scrub sends a held company or writes for it, or refuses the
+    clean one; if capture or Add board takes the company whose own website
+    refused (nothing written, nothing asked), or refuses the Rippling
+    company a clean page or a clean board; or if pbJobs (admin.html, run
+    under node) draws a link, "Move to the top of Scrub" or "Submit to
+    workflow" for a held company, or no link and no Scrub button for the
+    clean one."""
+    import add_company
+    import verify_boards
+    import admin as _admin
+    import page_belt as pb
+    errors = 0
+    today = dt.date.today().isoformat()
+
+    def co(cid, ats_block, note_=""):
+        return {"id": cid, "name": cid.title(), "sector": "Public Works", "category": "Water",
+                "website": f"https://{cid}.com", "description": "", "ats": ats_block,
+                "hiring": {"status": "Unknown", "roles": [], "note": note_, "checked": today}}
+    cos = [co("zb-linkcheck", {"type": "html", "ref": "https://zb-linkcheck.com/careers"}, "page scan found no listings"),
+           co("zb-rippling", {"type": "rippling", "ref": "zb-rippling"}),
+           co("zb-greenhouse", {"type": "greenhouse", "ref": "zbgreenhouse"}),
+           co("zb-clean", {"type": "html", "ref": "https://zb-clean.com/careers"}, "page scan found no listings")]
+    board = {"organizations": [{"id": "zb-linkcheck", "enumerable": False}, {"id": "zb-clean", "enumerable": False},
+                               {"id": "zb-rippling", "board_url": "https://ats.rippling.com/zb-rippling/jobs"},
+                               {"id": "zb-greenhouse", "board_url": "https://job-boards.greenhouse.io/zbgreenhouse"}],
+             "postings": []}
+    files = {"companies.json": cos, "board.json": board, "scrub.json": {}, "discovery_log.json": {},
+             "link_health.json": {"checked_on": today, "links": {
+                 cid: [{"kind": "unread", "status": 403, "url": f"https://{cid}.com/"}]
+                 for cid in ("zb-linkcheck", "zb-greenhouse")}},
+             "manual.json": {"checks": {}, "postings": []}, "admin_dismissed.json": {}, "news.json": {},
+             "schema.json": json.loads((ROOT / "data" / "schema.json").read_text())}
+    asked: list = []
+    keep = (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
+            _admin.outward_url, pb.held_back)
+    jobs: dict = {}
+    try:
+        add_company.find_ats = lambda url, paths=None: (asked.append(("find_ats", url)), (None, None, []))[1]
+        add_company.verify = lambda block: (asked.append(("verify", block.get("type"))), (True, "3 posting(s)"))[1]
+        verify_boards.board_says = lambda kind, ref: (asked.append(("board_says", kind)), {"name": None})[1]
+        ats.fetch_html_titles = lambda url: (asked.append(("titles", url)), [])[1]
+        _admin.outward_url = lambda raw: ((raw or "").strip() or None, None)
+        with _sandbox_admin(files) as tmp:
+            def on_disk():
+                return {p.name: p.read_bytes() for p in tmp.iterdir()
+                        if p.name in ("companies.json", "scrub.json", "manual.json", "admin_journal.jsonl")}
+            cs, bd = _admin.read_companies(), _admin.read("board.json", {})
+
+            def belt():
+                ctx = pb.context(cs, bd)
+                return ({c["id"]: pb.jobs_box(c, ctx) for c in cs},
+                        {c["id"]: {i["key"]: (i["green"], bool(i.get("cadence")), i["queue"], i["state"], i["detail"])
+                                   for i in pb.checklist(c, ctx)} for c in cs},
+                        {c["id"]: pb.reds(c, ctx) for c in cs})
+            jobs, items, reds = belt()
+            pb.held_back = lambda c, ctx: ""                   # (the hold left out: what the belt said before)
+            _jobs0, items0, reds0 = belt()
+            pb.held_back = keep[5]
+            # 1. THE JOBS BOX AND THE CHECKLIST
+            j = jobs["zb-linkcheck"]
+            if j["url"] or j["address"] != "https://zb-linkcheck.com/careers" or "refused the crawler" not in j["held"] \
+                    or not j["held_back"] or j["on_scrub"] or not j["scrub_held"]:
+                errors += fail(f"the jobs box of a company the Scrub tab holds back says {j}: no link, the address "
+                               f"as text, why, and not on the Scrub tab")
+            board_item = items["zb-linkcheck"]["board"]
+            if board_item[2] or "held back" not in board_item[3] or "sweep due" in board_item[3] \
+                    or not board_item[4].startswith("held back from the Scrub tab: "):
+                errors += fail(f"the checklist's board item for a company the Scrub tab holds back is {board_item}: "
+                               f"no Scrub queue, no sweep due, and why it is held back")
+            if jobs["zb-rippling"]["url"] or "Rippling" not in jobs["zb-rippling"]["held"] \
+                    or not jobs["zb-rippling"]["held_back"]:
+                errors += fail(f"the jobs box links a board on Rippling: {jobs['zb-rippling']}")
+            j = jobs["zb-greenhouse"]
+            if j["url"] != "https://job-boards.greenhouse.io/zbgreenhouse" or j["held"] or not j["held_back"] \
+                    or j["on_scrub"] or j["scrub_held"]:
+                errors += fail(f"the jobs box of a company held only by its own website says {j}: its board, which "
+                               f"refused nothing, keeps its link, and Submit to workflow is held back")
+            j = jobs["zb-clean"]
+            if j["url"] != "https://zb-clean.com/careers" or j["held"] or j["held_back"] or not j["on_scrub"] \
+                    or j["scrub_held"] or items["zb-clean"]["board"][2] != "scrub":
+                errors += fail(f"the jobs box of a clean careers page says {j} (board item "
+                               f"{items['zb-clean']['board']}): linked, and on the Scrub tab")
+            for cid in items:
+                if reds[cid] != reds0[cid] or {k: v[:2] for k, v in items[cid].items()} != \
+                        {k: v[:2] for k, v in items0[cid].items()}:
+                    errors += fail(f"{cid}: the hold changed what the checklist counts - reds {reds0[cid]} -> "
+                                   f"{reds[cid]}: the loss test reads what it read")
+            # 2. SUBMIT TO WORKFLOW (act_scrub): no held company is sent
+            for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse"):
+                before = on_disk()
+                r, exc = _cfr_raised(lambda: pb.act_scrub({"id": cid, "by": "owner"}))
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "held back from the Scrub tab" not in (r.get("error") or "") \
+                        or "Nothing was written" not in (r.get("error") or "") or on_disk() != before:
+                    errors += fail(f"act_scrub of {cid}, which the Scrub tab holds back: {r} - refused, said, "
+                                   f"nothing written")
+            r = pb.act_scrub({"id": "zb-clean", "by": "owner"})
+            if r.get("error") or "zb-clean" not in _admin.read("scrub.json", {}):
+                errors += fail(f"act_scrub refused a clean careers page: {r}")
+            # 3. CAPTURE AND ADD BOARD: the company's own addresses, not its board's platform
+            job = {"title": "Account Executive", "location": "Austin, TX"}
+            for what, call in (
+                    ("a capture from LinkedIn for a company whose own website refused", lambda: _admin.act_capture({
+                        "company_id": "zb-linkcheck", "by": "owner",
+                        "page_url": "https://www.linkedin.com/company/zb-linkcheck/jobs/",
+                        "jobs": [dict(job, url="https://www.linkedin.com/jobs/view/1")]})),
+                    ("an empty-handed report for a company on Greenhouse whose own website refused",
+                     lambda: _admin.act_capture({"company_id": "zb-greenhouse", "by": "owner", "found": False,
+                                                 "page_url": "https://job-boards.greenhouse.io/zbgreenhouse",
+                                                 "jobs": []})),
+                    ("Add board of a clean board for a company whose own website refused", lambda: pb.act_board({
+                        "id": "zb-linkcheck", "url": "https://boards.greenhouse.io/zblinkcheck", "by": "owner"})),
+                    ("Add board wired anyway for a company whose own website refused", lambda: pb.act_board({
+                        "id": "zb-linkcheck", "url": "https://zb-other.com/jobs", "force": True, "by": "owner"}))):
+                before = on_disk()
+                r, exc = _cfr_raised(call)
+                r = r or {"error": f"raised {exc!r}"}
+                if not r.get("refused") or "mismatch" in r or _admin.DESK_SKIPPED not in (r.get("error") or "") \
+                        or "own address is held" not in (r.get("error") or "") or on_disk() != before or asked:
+                    errors += fail(f"{what}: {r}; asked {asked} - refused before anything is asked, says why, "
+                                   f"and writes nothing")
+                asked.clear()
+            r = _admin.act_capture({"company_id": "zb-rippling", "by": "owner",
+                                    "page_url": "https://www.linkedin.com/company/zb-rippling/jobs/",
+                                    "jobs": [dict(job, url="https://www.linkedin.com/jobs/view/2")]})
+            if r.get("error") or r.get("added") != 1:
+                errors += fail(f"a capture from a clean page for a company held only by its board's platform "
+                               f"(Rippling) was refused: {r}")
+            r, exc = _cfr_raised(lambda: pb.act_board({"id": "zb-rippling", "url": "https://boards.greenhouse.io/zbrippling",
+                                                       "by": "owner"}))
+            rec = next((x for x in _admin.read_companies() if x["id"] == "zb-rippling"), {})
+            if exc is not None or (r or {}).get("outcome") != "wired" or rec.get("ats", {}).get("type") != "greenhouse":
+                errors += fail(f"Add board could not move a company on Rippling onto a clean board: {r or exc!r}")
+    finally:
+        (add_company.find_ats, add_company.verify, verify_boards.board_says, ats.fetch_html_titles,
+         _admin.outward_url, pb.held_back) = keep
+    # 4. THE JOBS BOX, DRAWN BY admin.html's pbJobs UNDER NODE
+    if not shutil.which("node"):
+        note("node is not installed: the page belt's jobs box was not drawn by admin.html's own script")
+        return errors
+    src = (ROOT / "admin.html").read_text()
+    el_line = re.search(r"^const el = \(t, cls, txt\) => \{.*?\};$", src, re.M | re.S)
+    i = src.find("function pbJobs(r) {")
+    k = src.find("\n}\n", i) if i >= 0 else -1
+    if not el_line or k < 0:
+        return errors + fail("admin.html no longer defines el or pbJobs as this check reads them")
+    js = r"""
+const mk = tag => ({tagName: String(tag).toUpperCase(), className: '', children: [], style: {}, dataset: {},
+  attrs: {}, _t: '', parent: null,
+  appendChild(c) { this.children.push(c); c.parent = this; return c; },
+  append(...cs) { cs.forEach(c => this.appendChild(typeof c === 'string' ? document.createTextNode(c) : c)); },
+  setAttribute(k, v) { this.attrs[k] = String(v); },
+  get textContent() { return this._t + this.children.map(c => c.textContent).join(''); },
+  set textContent(v) { this._t = String(v); this.children = []; }});
+const document = {createElement: mk, createTextNode: s => ({nodeType: 3, textContent: String(s), children: []})};
+const walk = (n, f) => f(n).concat(...(n.children || []).map(c => walk(c, f)));
+const pbDo = async () => ({}), pbWireAnyway = () => {}, pbExplain = () => mk('div');
+""" + el_line.group(0) + "\n" + src[i:k + 3] + "\nconst IN = " + json.dumps(
+        [{"id": cid, "jobs": jobs.get(cid) or {}}
+         for cid in ("zb-linkcheck", "zb-rippling", "zb-greenhouse", "zb-clean")]) + r""";
+console.log(JSON.stringify(IN.map(x => { const n = pbJobs({jobs: x.jobs, company: {id: x.id, name: x.id}});
+  return {id: x.id, links: walk(n, m => m.tagName === 'A' ? [String(m.href)] : []),
+          buttons: walk(n, m => m.tagName === 'BUTTON' ? [m.textContent] : []), text: n.textContent}; })));
+"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return errors + fail(f"admin.html's pbJobs did not run under node: {r.stderr.strip()[-400:]}")
+    drawn = {d["id"]: d for d in json.loads(r.stdout.strip().splitlines()[-1])}
+    scrub_buttons = {"Move to the top of Scrub", "Submit to workflow", "Sent to the Scrub tab"}
+    for cid in ("zb-linkcheck", "zb-rippling"):
+        d = drawn[cid]
+        if d["links"] or set(d["buttons"]) & scrub_buttons or "not linked" not in d["text"] \
+                or "on the Scrub tab," in d["text"]:
+            errors += fail(f"pbJobs drew {cid}, which the desk holds, with links {d['links']} and buttons "
+                           f"{d['buttons']}: no link, no Scrub button, and a line saying it is not linked")
+    if "zb-linkcheck.com/careers" not in drawn["zb-linkcheck"]["text"]:
+        errors += fail("pbJobs does not show a held company's careers page as text")
+    d = drawn["zb-greenhouse"]
+    if d["links"] != ["https://job-boards.greenhouse.io/zbgreenhouse"] or set(d["buttons"]) & scrub_buttons \
+            or "not sent to the Scrub tab" not in d["text"]:
+        errors += fail(f"pbJobs drew a company held by its own website as links {d['links']}, buttons "
+                       f"{d['buttons']}: its clean board linked, no Scrub button, and why")
+    d = drawn["zb-clean"]
+    if d["links"] != ["https://zb-clean.com/careers"] or "Move to the top of Scrub" not in d["buttons"] \
+            or "on the Scrub tab," not in d["text"]:
+        errors += fail(f"pbJobs drew a clean careers page as links {d['links']}, buttons {d['buttons']}")
+    return errors
+
+
 def check_records_that_will_not_read_hold_the_desk() -> int:
     """RECORDS THAT WILL NOT READ HOLD THE DESK, AND ANSWER NO 500 (2026-12-26,
     "comply with cloudflare"). Off GitHub ats.refused_host raises
@@ -27292,13 +27677,16 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
     board found, the extension's worklists and the Scrub tab offer no row
     with an address, and the Scrub tab's `held` line says the record would
     not read; act_capture, Add board (wired anyway too), Check a website,
-    Check a board, a submission's inspection, an identity ruling's read and
-    the Ask box's probe each say DESK_UNREAD and write nothing; the board
-    probe after a website is saved is skipped, the website kept; accepting
-    a found board is held (desk_refusal of its block). Through the real
-    handler on loopback no route answers 500, and an action the crawler's
-    gate stops after desk_refusal (the POST net) answers 400 with refused:
-    true and says nothing was written. FAILS if any of these raises, answers
+    Check a board, a submission's inspection, an identity ruling's read,
+    the Ask box's probe, a task note (a "nothing here" too) and Submit to
+    workflow (act_scrub) each say DESK_UNREAD and write nothing, and
+    apply_task_notes applies no note (2026-12-26); the board probe after a
+    website is saved is skipped, the website kept; accepting a found board
+    is held (desk_refusal of its block). Through the real handler on
+    loopback no route answers 500, and an action the crawler's gate stops
+    after desk_refusal (the POST net) answers 400 with refused: true and
+    says nothing MORE was sent and nothing was written (a request made
+    before it may have gone out). FAILS if any of these raises, answers
     500, writes, offers a row it could not check, or sends anything,
     robots.txt included."""
     import http.server
@@ -27307,6 +27695,7 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
     import add_company
     import verify_boards
     import admin as _admin
+    import apply_task_notes as atn
     import page_belt as pb
     errors = 0
     today = dt.date.today().isoformat()
@@ -27399,7 +27788,13 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                             {"url": f"https://zr-sub.{_CFR}"})),
                         ("an identity ruling's read", lambda: _admin.act_identity_ruling(
                             {"id": "zr-clean", "verdict": "same", "by": "owner"})),
-                        ("the Ask box's probe", lambda: _admin._ask_probe(f"https://{clean}/careers"))):
+                        ("the Ask box's probe", lambda: _admin._ask_probe(f"https://{clean}/careers")),
+                        ("a task note", lambda: _admin.act_task_note({
+                            "kind": "founded", "company_id": "zr-clean", "value": "2014",
+                            "page_url": f"https://{clean}/about"})),
+                        ("a 'nothing here' task note", lambda: _admin.act_task_note({
+                            "kind": "nothing", "company_id": "zr-sent", "page_url": f"https://{sent}/careers"})),
+                        ("Submit to workflow", lambda: pb.act_scrub({"id": "zr-clean", "by": "owner"}))):
                     r = quiet(what, call)
                     if _admin.DESK_UNREAD not in (r.get("error") or "") or "mismatch" in r:
                         errors += fail(f"{what}: {r} - it says {_admin.DESK_UNREAD!r}, and offers nothing "
@@ -27407,6 +27802,12 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                 if on_disk() != before:
                     errors += fail(f"a refused desk action wrote "
                                    f"{sorted(k for k in set(on_disk()) | set(before) if on_disk().get(k) != before.get(k))}")
+                got = quiet("apply_task_notes", lambda: atn.apply_one(
+                    {"kind": "nothing", "company_id": "zr-clean", "saw": f"https://{clean}/careers",
+                     "at": f"{today}T09:00:00-05:00"}, dict(companies[0])))
+                if not isinstance(got, tuple) or got[0] is not False or _admin.DESK_UNREAD not in str(got[1]):
+                    errors += fail(f"apply_task_notes applied a note it could not check ({got}): it is left "
+                                   f"pending, and says {_admin.DESK_UNREAD!r}")
                 held = quiet("accepting a found board",
                              lambda: _admin.desk_refusal("zr-clean", block={"type": "greenhouse", "ref": "zrclean"}))
                 if not str(held or "").startswith(_admin.DESK_UNREAD_WHY):
@@ -27452,6 +27853,9 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                                               "jobs": [dict(job)], "by": "owner"}, 400),
                             ("/api/page-board", {"id": "zr-clean", "url": "https://boards.greenhouse.io/zrc",
                                                  "by": "owner"}, 400),
+                            ("/api/task-note", {"kind": "founded", "company_id": "zr-clean", "value": "2014",
+                                                "page_url": f"https://{clean}/about"}, 400),
+                            ("/api/page-scrub", {"id": "zr-clean", "by": "owner"}, 400),
                             ("/api/verify-website", {"id": "zr-clean", "url": f"https://{clean}"}, 400)):
                         code, r = ask(path, body)
                         if code != want or (want == 400 and not r.get("refused")):
@@ -27466,8 +27870,11 @@ def check_records_that_will_not_read_hold_the_desk() -> int:
                                                         or (r.get("counts") or {}).get("boards")):
                             errors += fail(f"the badges count rows that could not be checked: {r.get('counts')}")
                         elif path == "/api/verify-website" and ("nothing was written" not in (r.get("error") or "")
-                                                                or _admin.DESK_UNREAD not in (r.get("error") or "")):
-                            errors += fail(f"the POST net's answer does not say why it stopped or that nothing was "
+                                                                or _admin.DESK_UNREAD not in (r.get("error") or "")
+                                                                or "Nothing more was sent" not in (r.get("error") or "")
+                                                                or "Nothing was sent" in (r.get("error") or "")):
+                            errors += fail(f"the POST net's answer does not say why it stopped, that nothing more "
+                                           f"was sent (a request before it may have been) and that nothing was "
                                            f"written: {r}")
                     if on_disk() != before:
                         errors += fail("a request through the handler wrote while the records would not read")
@@ -94966,19 +95373,26 @@ def check_task_notes_land_honestly() -> int:
              card as "where they post".
     nothing  set a note nothing read; the worklist re-offered the company.
     And the endpoint accepted 2027-2099, which the founded action refuses.
+    (Every note names the page it was taken on, as the endpoint has required
+    since 2026-12-26, and is asked of a record that holds no refusal: a note
+    from a refused site is check_a_note_from_a_refused_site_is_neither_taken_nor_applied's.)
     """
     import admin as _admin
     import apply_task_notes as atn
     errors = 0
 
+    class _NoRefusal:                                   # (an admin._DeskRefusals that holds none)
+        def why(self, *a, **kw):
+            return ""
+    clear, saw = _NoRefusal(), "https://acme.test/careers"
     c = {"id": "acme", "name": "Acme", "ats": {"type": "greenhouse", "ref": "acme"},
          "year_founded": None}
-    ok, _ = atn.apply_one({"kind": "founded", "value": "1999"}, c)
+    ok, _ = atn.apply_one({"kind": "founded", "value": "1999", "saw": saw}, c, clear)
     if not ok or c["year_founded"] != 1999 or isinstance(c["year_founded"], str):
         print(f"  FAIL: a founded note landed as {c['year_founded']!r}; the map "
               f"holds years as integers")
         errors += 1
-    ok, _ = atn.apply_one({"kind": "founded", "value": "2099"}, c)
+    ok, _ = atn.apply_one({"kind": "founded", "value": "2099", "saw": saw}, c, clear)
     if ok:
         print("  FAIL: a founding year in the future was applied")
         errors += 1
@@ -94996,33 +95410,33 @@ def check_task_notes_land_honestly() -> int:
         atn.add_company.find_ats = lambda url, paths=None: (
             None, None, ["no careers page or ATS marker found"])
         c2 = {"id": "b", "name": "B", "ats": {"type": "unknown", "ref": None}}
-        ok, why = atn.apply_one({"kind": "board", "value": "https://b.test/careers"}, c2)
+        ok, why = atn.apply_one({"kind": "board", "value": "https://b.test/careers", "saw": saw}, c2, clear)
         if ok or (c2["ats"] or {}).get("type") == "html":
             print("  FAIL: an address find_ats could not read was filed as an "
                   "html board - the public card would link a page nobody read")
             errors += 1
         atn.add_company.find_ats = lambda url, paths=None: (
             {"type": "html", "ref": url}, url, [])
-        ok, why = atn.apply_one({"kind": "board", "value": "https://acme.test/careers"}, c)
+        ok, why = atn.apply_one({"kind": "board", "value": "https://acme.test/careers", "saw": saw}, c, clear)
         if ok or c["ats"]["type"] != "greenhouse":
             print("  FAIL: a page scan replaced a structured greenhouse board")
             errors += 1
     finally:
         atn.add_company.find_ats = keep
 
-    ok, why = atn.apply_one({"kind": "posts-at",
-                             "value": "https://www.linkedin.com/company/acme"}, c)
+    ok, why = atn.apply_one({"kind": "posts-at", "saw": saw,
+                             "value": "https://www.linkedin.com/company/acme"}, c, clear)
     if ok:
         print("  FAIL: a LinkedIn brochure page was recorded as where they post")
         errors += 1
-    ok, why = atn.apply_one({"kind": "posts-at",
-                             "value": "https://www.linkedin.com/company/acme/jobs"}, c)
+    ok, why = atn.apply_one({"kind": "posts-at", "saw": saw,
+                             "value": "https://www.linkedin.com/company/acme/jobs"}, c, clear)
     if not ok or (c.get("posts_at") or {}).get("where") != "linkedin":
         print(f"  FAIL: a LinkedIn jobs page did not land as posts_at/linkedin ({why})")
         errors += 1
 
     n = {"kind": "nothing", "at": "2026-09-02T10:00:00-04:00", "saw": "https://x"}
-    ok, _ = atn.apply_one(n, c)
+    ok, _ = atn.apply_one(n, c, clear)
     chk = n.get("_check") or {}
     if not ok or chk.get("found") is not False or chk.get("checked_on") != "2026-09-02":
         print("  FAIL: a 'nothing here' note does not become a manual check, so "
@@ -95030,12 +95444,12 @@ def check_task_notes_land_honestly() -> int:
         errors += 1
 
     with _sandbox_admin({"companies.json": [_ACME], "task_notes.json": []}):
-        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "2099"})
+        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "2099", "page_url": saw})
         if "error" not in r:
             print("  FAIL: the task-note endpoint accepts 2099 as a founding year, "
                   "which validate() and the founded action both refuse")
             errors += 1
-        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "1999"})
+        r = _admin.act_task_note({"kind": "founded", "company_id": "acme", "value": "1999", "page_url": saw})
         if "error" in r:
             print(f"  FAIL: the task-note endpoint refused 1999: {r['error']}")
             errors += 1
@@ -149315,6 +149729,8 @@ def main() -> int:
     errors += check_the_desk_asks_nothing_of_a_site_that_refused_the_crawler()
     errors += check_the_desk_sends_no_person_to_a_site_that_refused_the_crawler()
     errors += check_the_scrub_and_blocked_tabs_send_no_person_to_a_refused_site()
+    errors += check_a_note_from_a_refused_site_is_neither_taken_nor_applied()
+    errors += check_the_page_belt_sends_no_person_to_a_company_the_scrub_tab_holds()
     errors += check_records_that_will_not_read_hold_the_desk()
     errors += check_a_no_web_rival_run_briefs_only_companies_with_an_edge_to_judge()
     errors += check_the_second_reader_never_sees_the_first_answer()
