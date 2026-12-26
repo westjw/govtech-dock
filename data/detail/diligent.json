@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "How a state government agency modernized internal audit and improved efficiency with Diligent",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "What 2026 shareholder voting trends mean for boards in 2027",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "2026 wrapped: A year of Diligent innovations for compliance leaders",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "IN-DEPTH: Parting ways with 'say on pay'",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Who owns the decision to accept third-party risk ?",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "The ultimate guide to Diligent Elevate 2027: Everything you need to know",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Directors to Nvidia's board: No CEO should be above the rules",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Investors Back U.S. Directors at a Record 94.5% as Proposed Regulatory Changes Raise the Stakes for Board Accountability",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The best events for publicly elected boards to attend this year",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Don\u2019t miss celebrating these seasonal events for public boards",

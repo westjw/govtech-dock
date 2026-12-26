@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2025-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Populus Joins IPS Group",
@@ -35,6 +36,16 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.populus.ai/blog/populus-brings-mobility-management-united-kingdom"
+  },
+  {
+   "date": "2025-02-26",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Join us for conversations about the future of mobility",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.populus.ai/resources/webinars"
   },
   {
    "date": "2025-02-11",

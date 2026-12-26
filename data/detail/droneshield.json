@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Intelic and partners demonstrate breakthrough in mobile defence interoperability",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-20",
    "headline": "DroneShield Accelerates Counter-Drone Operational Readiness with Launch of RfUpdate Kit",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Delivers Counter-UAS Capability to U.S. Air Forces Central",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Opinion: \u201cI sensed a feeling of abandonment on my trip to Ukraine\u201d",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "DroneShield Appoints Non-Executive Director",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "DroneShield Expands RfRecon for Dismounted, Vehicle and Expeditionary Operations",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Why the Guard Needs Counter-UAS Capabilities",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-11-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Counter-Drone Capability Isn\u2019t Determined by Technology Alone",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "The Enemy Gets a Vote: Why Australia\u2019s Counter-Drone Framework Must Keep Pace with Emerging Threats",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-11-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Ports Present a Uniquely Rich Target for Unauthorized Drones",

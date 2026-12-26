@@ -3090,6 +3090,38 @@
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
  },
+ "https://cloudpermit.com/open-positions/configuration-specialist": {
+  "ids": [
+   "cloudpermit::Configuration Specialist::2d3c5a79"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://cloudpermit.com/open-positions/product-manager-usa": {
+  "ids": [
+   "cloudpermit::Product Manager::ced8ca29"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://cloudpermit.com/open-positions/sales-development-representative": {
+  "ids": [
+   "cloudpermit::Sales Development Representative::68275083"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://cloudpermit.com/open-positions/software-support-specialist-usa": {
+  "ids": [
+   "cloudpermit::Software Support Specialist::9313430a"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
  "https://collectivedata.com/careers/#collective-data::DevOps Engineer II::e534b59e": {
   "ids": [
    "collective-data::DevOps Engineer II::e534b59e"
@@ -4201,6 +4233,14 @@
   "pay_text": "Partner contributors shipping consistent UI without needing a design review on every PR.\nPayment & Timeline\nBase salary of 125,000\u2013145,000 USD. The annual salary range for this full-time position is $125,000 - $155,000. Exygy\u2019s compensation is benchmarked",
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
+ },
+ "https://fairtiq.applytojob.com/apply/F1gvHvTePO/Backend-Engineer": {
+  "ids": [
+   "fairtiq::Backend Engineer::f3fa98f8"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
  },
  "https://fairtiq.applytojob.com/apply/JpemLfsiJS/Android-Engineer": {
   "ids": [
@@ -5434,6 +5474,14 @@
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
  },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Business-Analyst-Requirement-Validation-%28RV%29-IN-99999/1461243600/": {
+  "ids": [
+   "gainwell-technologies::Advisor Business Analyst - Requirement Validation (RV)::247f3649"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $86,800.00 - $124,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
  "https://jobs.gainwelltechnologies.com/job/Any-city-Advisor-Data-Analyst-TX-99999/1452555100/": {
   "ids": [
    "gainwell-technologies::Advisor Data Analyst::c84dd61a"
@@ -5874,6 +5922,22 @@
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
  },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Analyst-Advisor-TX-99999/1461218900/": {
+  "ids": [
+   "gainwell-technologies::Data Analyst - Advisor::0a3b6fc8"
+  ],
+  "pay_text": "Qualified candidates may be contacted as positions become available.\n#LI-REMOTE\n#LI-GG1\nThe pay range for this position is $86,800 - $124,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Analyst-Principal-TX-99999/1461221300/": {
+  "ids": [
+   "gainwell-technologies::Data Analyst - Principal::276e63c3"
+  ],
+  "pay_text": "Qualified candidates may be contacted as positions become available.\n#LI-REMOTE\n#LI-GG1\nThe pay range for this position is $108,500 - $155,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
  "https://jobs.gainwelltechnologies.com/job/Any-city-Data-Architect-%28Medicaid-Healthcare%29-TX-99999/1457986100/": {
   "ids": [
    "gainwell-technologies::Data Architect (Medicaid / Healthcare)::6218c745"
@@ -5953,6 +6017,14 @@
   "pay_text": "pipeline purposes, and we welcome applications on an ongoing basis.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $35,000 - $50,000 per year, however, the base pay offered",
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-ETL-Data-Analyst-Senior-TX-99999/1461233000/": {
+  "ids": [
+   "gainwell-technologies::ETL Data Analyst - Senior::8b3b2e70"
+  ],
+  "pay_text": "Qualified candidates may be contacted as positions become available.\n#LI-REMOTE\n#LI-GG1\nThe pay range for this position is $69,400 - 99,200 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
  },
  "https://jobs.gainwelltechnologies.com/job/Any-city-Early-Career-Business-Analyst-NY-99999/1455777800/": {
   "ids": [
@@ -6353,6 +6425,933 @@
   "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
   "read_on": "2026-12-24",
   "tried": "2026-12-24"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Medical-Claims-Recovery-Specialist-%28Subrogation%29-Hybrid-Phoenix%2C-AZ-AZ-99999/1400339600/": {
+  "ids": [
+   "gainwell-technologies::Medical Claims Recovery Specialist (Subrogation) - Hybrid - Phoenix, AZ::7dd426c5"
+  ],
+  "pay_text": "pipelining. We will accept applications on an ongoing basis.\n#LI-HYBRID #LI-JA1 #LI-CM1\nThe pay range for this position is $30,500.00 - $43,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Medical-Claims-Resolution-Analyst-Remote-US-MT-99999/1399526100/": {
+  "ids": [
+   "gainwell-technologies::Medical Claims Resolution Analyst - Remote US::d9d117b5"
+  ],
+  "pay_text": " for pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $35,000 - $50,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Medical-Director%2C-State-Utilization-Management-%28Remote%29-KY-99999/1450605700/": {
+  "ids": [
+   "gainwell-technologies::Medical Director, State Utilization Management (Remote)::b1c835a5"
+  ],
+  "tried": "2026-12-26",
+  "why": "gone"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-NCPDP-Application-Designer-LA-99999/1447178400/": {
+  "ids": [
+   "gainwell-technologies::NCPDP Application Designer::414d4d40"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $68,000.00 - $97,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-NCPDP-Application-Designer-TX-99999/1447177900/": {
+  "ids": [
+   "gainwell-technologies::NCPDP Application Designer::524f7e4c"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $41,400.00 - $59,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Nurse-Reviewer-Appeals-and-Hearing-OH-99999/1448520900/": {
+  "ids": [
+   "gainwell-technologies::Nurse Reviewer Appeals and Hearing::4e6024b7"
+  ],
+  "pay_text": "testimony\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Outreach-&-Education-Supervisor-West-Sacramento%2C-CA-%28Hybrid%29-CA-99999/1461055400/": {
+  "ids": [
+   "gainwell-technologies::Outreach & Education Supervisor- West Sacramento, CA (Hybrid)::dd1c06e2"
+  ],
+  "pay_text": "needs require.\nThe deadline to submit applications for this posting is January 11, 2026\nThe pay range for this position is $54,500.00 - $77,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-PBM-Clinical-Account-Manager-CT-99999/1459936700/": {
+  "ids": [
+   "gainwell-technologies::PBM Clinical Account Manager::a5f5e49f"
+  ],
+  "pay_text": "Act (HIPAA).\nThe deadline to submit applications for this posting is January 29, 2027.\nThe pay range for this position is $122,200.00 - $174,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Pediatrician-Medical-Review-%28Part-Time%2C-Hybrid%29-California-CA-99999/1423490300/": {
+  "ids": [
+   "gainwell-technologies::Pediatrician - Medical Review (Part-Time, Hybrid) - California::49c4e846"
+  ],
+  "pay_text": "in Sacramento.\nApplications for this posting will be accepted until January 30, 2027.\nThe pay range for this position is $121,700.00 - $173,800.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacist%2C-Advisor-NJ-99999/1448501600/": {
+  "ids": [
+   "gainwell-technologies::Pharmacist, Advisor::bfbaa3aa"
+  ],
+  "pay_text": "Time Zone\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $90,900 - $129,900 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacist%2C-Principal-LA-99999/1431141400/": {
+  "ids": [
+   "gainwell-technologies::Pharmacist, Principal::00d91675"
+  ],
+  "pay_text": "organization and problem resolution skills.\nWill receive applications until February 27,2027.\nThe pay range for this position is $106,300.00 - $162,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Pharmacy-Technician-Call-Center-Remote-US-IL-99999/1446611300/": {
+  "ids": [
+   "gainwell-technologies::Pharmacy Technician Call Center - Remote US::bf3f3c37"
+  ],
+  "pay_text": "talent in anticipation of filling this position in the near future.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $41,600 - $47,900 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal%2C-Program-Management-NJ-99999/1440958900/": {
+  "ids": [
+   "gainwell-technologies::Principal, Program Management::9e7eb768"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $96,500.00 - $137,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Application-Architect-GA-99999/1454303900/": {
+  "ids": [
+   "gainwell-technologies::Principal Application Architect::b1faf5c7"
+  ],
+  "pay_text": "Deadline to submit applications for this posting is December 28, 2026\n#LI-GD1\n#LI-REMOTE\nThe pay range for this position is $118,800.00 - $169,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Business-Analyst-Claims-Configuration-QNXT-MT-99999/1460463500/": {
+  "ids": [
+   "gainwell-technologies::Principal Business Analyst - Claims Configuration QNXT::c20f154a"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $101,400.00 - $144,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Data-Architect-OK-99999/1456847800/": {
+  "ids": [
+   "gainwell-technologies::Principal Data Architect::42fb2dd6"
+  ],
+  "pay_text": "Deadline to submit applications for this posting is January 3, 2027\n#LI-GD1\n#LI-REMOTE\nThe pay range for this position is $111,000.00 - $158,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Medicaid-Pharmacy-Strategist%2C-PDL%2C-Pricing-&-Contracting-IL-99999/1443375500/": {
+  "ids": [
+   "gainwell-technologies::Principal Medicaid Pharmacy Strategist, PDL, Pricing & Contracting::f9db56ab"
+  ],
+  "pay_text": "(U.S. only)\nTravel: Up to 10%\nApplications will be accepted through December 28, 2026.\nThe pay range for this position is $113,700.00 - $162,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Project-Manager-MT-99999/1455758600/": {
+  "ids": [
+   "gainwell-technologies::Principal Project Manager::bb8246c8"
+  ],
+  "pay_text": "week of orientation\nThe deadline to submit applications for this posting is 1/30/2027\nThe pay range for this position is $108,500.00 - $155,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Principal-Solution-Delivery-&-Business-Architect%2C-Medicaid-Provider-NJ-99999/1443519300/": {
+  "ids": [
+   "gainwell-technologies::Principal Solution Delivery & Business Architect, Medicaid Provider::42b0e398"
+  ],
+  "pay_text": "Applications for this position will be accepted until 12/30/2026.\n#LI-REMOTE\n#LI-LM1\nThe pay range for this position is $130,000 - $180,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-&-Utilization-Management-Specialist-Reno%2C-Nevada-Remote-NV-99999/1459233600/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization & Utilization Management Specialist-Reno, Nevada- Remote::da54b634"
+  ],
+  "pay_text": "environment.\nThe deadline to submit applications for this posting is January 16, 2026\nThe pay range for this position is $29,100.00 - $41,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Pharmacist-Oregon-Medicaid-%28Remote%29-MD-99999/1440152600/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization Pharmacist - Oregon Medicaid (Remote)::68336cef"
+  ],
+  "pay_text": "high-speed internet connection required\nWill receive applications until January 4, 2027.\nThe pay range for this position is $90,900.00 - $129,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Pharmacy-Technician-Remote-US-OR-99999/1461195100/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization Pharmacy Technician - Remote US::95606146"
+  ],
+  "pay_text": "reviewing applications and coordinating screening calls and interviews.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $38,400.00 - $54,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Specialist-Remote-US-WI-99999/1458057300/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization Specialist - Remote US::d0ebb0ce"
+  ],
+  "pay_text": "during screening call, interviews and the week(s) of training.\n#LI-REMOTE\n#LI-JT1\n#LI-CM1\nThe pay range for this position is $30,500.00 - $43,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Utilization-Review-Specialist-Clinical-Reviewer-NV-99999/1458743400/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization Utilization Review Specialist- Clinical Reviewer::a8f43d24"
+  ],
+  "pay_text": "cost-effectiveness.\nThe deadline to submit applications for this posting is January 30, 2027.\nThe pay range for this position is $64,800.00 - $92,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Prior-Authorization-Utilization-Review-Specialist-Clinical-Reviewer-NV-99999/1458749800/": {
+  "ids": [
+   "gainwell-technologies::Prior Authorization Utilization Review Specialist- Clinical Reviewer::e4e3fff5"
+  ],
+  "pay_text": "cost-effectiveness.\n\u2022 The deadline to submit applications for this posting is January 30, 2027.\nThe pay range for this position is $64,800.00 - $92,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Product-Management-%28NCPDP-&-Pharmacy-Technology%29-TX-99999/1452160700/": {
+  "ids": [
+   "gainwell-technologies::Product Management (NCPDP & Pharmacy Technology)::6141f220"
+  ],
+  "pay_text": "orientation\nThe deadline to submit applications for this posting is January 8, 2026.\nThe pay range for this position is $86,800.00 - $124,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Professional%2C-Programmer-Analyst-TX-99999/1452158100/": {
+  "ids": [
+   "gainwell-technologies::Professional, Programmer Analyst::e0d9517d"
+  ],
+  "pay_text": " orientation\nThe Deadline to submit applications for this posting is January 1, 2027\nThe pay range for this position is $58,200.00 - $83,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Professional-Business-Analyst-Claims-Configuration-%28QNXT%29-MT-99999/1451640500/": {
+  "ids": [
+   "gainwell-technologies::Professional Business Analyst - Claims Configuration (QNXT)::f84944a4"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $55,600 - $79,400 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Professional-Business-Analyst-VT-99999/1460451100/": {
+  "ids": [
+   "gainwell-technologies::Professional Business Analyst::a767fadd"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $55,600.00 - $79,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Professional-Customer-Support-Lead-CA-99999/1460508100/": {
+  "ids": [
+   "gainwell-technologies::Professional Customer Support Lead::f769f048"
+  ],
+  "pay_text": "policies.\nWork environment\nRemote Position with semi-occasional in office requirements\nThe pay range for this position is $56,300 - $80,400 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Professional-Trainer-CA-99999/1460649700/": {
+  "ids": [
+   "gainwell-technologies::Professional Trainer::a3a37f29"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Proposal-Writer-FL-99999/1398777400/": {
+  "ids": [
+   "gainwell-technologies::Proposal Writer::afa302dd"
+  ],
+  "pay_text": "evening and weekend work\nThis posting will accept applications until December 11, 2026.\nThe pay range for this position is $90,000.00 - $110,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Domain-Lead-Principal-Application-Architect-TX-99999/1432055900/": {
+  "ids": [
+   "gainwell-technologies::Provider / Domain Lead Principal Application Architect::587a615c"
+  ],
+  "pay_text": " posting is intended for pipelining. We will accept applications on an ongoing basis\nThe pay range for this position is $118,000 - $169,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Analyst-AR-%28Remote%29-AR-99999/1447747100/": {
+  "ids": [
+   "gainwell-technologies::Provider Enrollment Analyst - AR (Remote)::012c5692"
+  ],
+  "pay_text": "pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE #LI-JA1 #LI-CM1\nThe pay range for this position is $40,900.00 - $58,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Analyst-Remote-CA-CA-99999/1446606200/": {
+  "ids": [
+   "gainwell-technologies::Provider Enrollment Analyst - Remote CA::62eb1786"
+  ],
+  "pay_text": "building a candidate pipeline for current and future hiring needs.\n#LI-REMOTE\n#LI-MA1\nThe pay range for this position is $37,500 - $53,500 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Specialist-Nevada-Remote-NV-99999/1409788400/": {
+  "ids": [
+   "gainwell-technologies::Provider Enrollment Specialist - Nevada / Remote::50b4bd24"
+  ],
+  "pay_text": " posting is intended for pipelining. We will accept applications on an ongoing basis\nThe pay range for this position is $37,500.00 - $53,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Specialist-Remote-US-TX-99999/1370190100/": {
+  "ids": [
+   "gainwell-technologies::Provider Enrollment Specialist - Remote US::d0710482"
+  ],
+  "pay_text": " for pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $33,280 - $37,440 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Enrollment-Team-Lead-Nevada-Remote-NV-99999/1460447400/": {
+  "ids": [
+   "gainwell-technologies::Provider Enrollment Team Lead- Nevada / Remote::17356fe9"
+  ],
+  "pay_text": "business hours.\nThe deadline to submit applications for this posting is January 11, 2027\nThe pay range for this position is $43,800.00 - $62,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Central-California-CA-99999/1433750800/": {
+  "ids": [
+   "gainwell-technologies::Provider Field Representative - Remote Central California::2a703948"
+  ],
+  "pay_text": "candidates for current and future opportunities in Central California.\n#LI-REMOTE\n#LI-MA1\nThe pay range for this position is $70,000 - $75,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Missouri-MO-99999/1403871900/": {
+  "ids": [
+   "gainwell-technologies::Provider Field Representative - Remote Missouri::cf099f58"
+  ],
+  "pay_text": " for pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE\n#LI-JT!\nThe pay range for this position is $40,000 - $60,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Field-Representative-Remote-Southern-California-CA-99999/1433747900/": {
+  "ids": [
+   "gainwell-technologies::Provider Field Representative - Remote Southern California::187c323f"
+  ],
+  "pay_text": "Southern California. We will accept applications on an ongoing basis.\n#LI-REMOTE\n#LI-MA1\nThe pay range for this position is $70,000 - $75,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Relations-Associate-Manager-Remote-US-TX-99999/1454410400/": {
+  "ids": [
+   "gainwell-technologies::Provider Relations Associate Manager - Remote US::94858001"
+  ],
+  "pay_text": "pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE #LI-JA1 #LI-CM1\nThe pay range for this position is $60,600.00 - $86,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Relations-Representative-Hybrid-Williston%2C-VT-VT-99999/1442563800/": {
+  "ids": [
+   "gainwell-technologies::Provider Relations Representative Hybrid Williston, VT::8eda2f5c"
+  ],
+  "pay_text": "#LI-HYBID\n#LI-LS2\n\u201cThe deadline to submit applications for this posting is 01/12/2027.\u201d\nThe pay range for this position is $43,800.00 - $62,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Provider-Revalidation-Field-Representative-Remote-Northern-Louisiana-LA-99999/1401039500/": {
+  "ids": [
+   "gainwell-technologies::Provider Revalidation Field Representative - Remote Northern Louisiana::94010901"
+  ],
+  "pay_text": " for pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE\n#LI-PP1\nThe pay range for this position is $35,000 - $50,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Quality-Improvement-Specialist-OH-99999/1431749400/": {
+  "ids": [
+   "gainwell-technologies::Quality Improvement Specialist::c7950896"
+  ],
+  "pay_text": "Sigma\n#LI-PDSA\nThe deadline to submit applications for this posting is December 30, 2026\nThe pay range for this position is $51,900.00 - $74,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Recruiter%2C-Customer-Experience-PA-99999/1459172200/": {
+  "ids": [
+   "gainwell-technologies::Recruiter, Customer Experience::f6922ebc"
+  ],
+  "pay_text": "strategies.\nThe deadline to submit applications for this posting is December 30, 2026.\nThe pay range for this position is $55,300.00 - $60,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Remote-Call-Center-Representative-%28US%29-TX-99999/1439448700/": {
+  "ids": [
+   "gainwell-technologies::Remote Call Center Representative (US)::726d6a03"
+  ],
+  "pay_text": "pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE #LI-JA1 #LI-CM1\nThe pay range for this position is $23,700.00 - $33,800.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-SSRSSSIS-Reporting-Business-Analyst-MS-99999/1442089900/": {
+  "ids": [
+   "gainwell-technologies::SSRS/SSIS Reporting Business Analyst::5719cb60"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $51,900.00 - $74,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-SaS-Developer-FL-99999/1459318300/": {
+  "ids": [
+   "gainwell-technologies::SaS Developer::28b081c4"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AI-Engineer-NC-99999/1442667000/": {
+  "ids": [
+   "gainwell-technologies::Senior AI Engineer::fbf172c8"
+  ],
+  "pay_text": "orientation\nThe deadline to submit applications for this posting is January 1, 2027.\nThe pay range for this position is $117,800.00 - $168,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-AWS-Cloud-Solutions%C2%A0Engineer-TX-99999/1456008900/": {
+  "ids": [
+   "gainwell-technologies::Senior AWS Cloud Solutions Engineer::9e02fefc"
+  ],
+  "pay_text": "Deadline to submit applications for this posting is January 24, 2027\n#LI-GD1\n#LI-REMOTE\nThe pay range for this position is $95,100.00 - $135,800.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Application-DevOps-Engineer-TN-99999/1459725900/": {
+  "ids": [
+   "gainwell-technologies::Senior Application DevOps Engineer::dd579253"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Application-Developer-WA-99999/1460542800/": {
+  "ids": [
+   "gainwell-technologies::Senior Application Developer::73be0f06"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $77,900.00 - $111,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Batch-Developer-%28CUnixLinux%29-TX-99999/1450980600/": {
+  "ids": [
+   "gainwell-technologies::Senior Batch Developer (C/Unix/Linux)::0b6399ff"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $68,000.00 - $97,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Batch-Developer-%28LINUXCSQL%29-NC-99999/1418594900/": {
+  "ids": [
+   "gainwell-technologies::Senior Batch Developer (LINUX/C/SQL)::692ca990"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is April 30, 2027\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-%28Medicaid-Managed-Care%29-Wisconsin-TX-99999/1451176700/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst (Medicaid Managed Care) - Wisconsin::798d2523"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-%28Pharmacy-Claims-&-NCPDP%29-TX-99999/1452127900/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst (Pharmacy Claims & NCPDP)::60157b32"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $64,900.00 - $92,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Claims-Configuration-%28QNXT%29-MT-99999/1451644300/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Claims Configuration (QNXT)::d8ae7c20"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400 - $99,200 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Hybrid-Onsite-Puerto-Rico-PR-00000/1457742700/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Hybrid / Onsite Puerto Rico::fe3a4c0b"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $55,600.00 - $79,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Long-Term-Care-Encounters-TX-99999/1461134900/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Long-Term Care Encounters::5638496b"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-Claims-WV-99999/1451633200/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Pharmacy Claims::3f99394e"
+  ],
+  "pay_text": "#LI-HC1\n#LI-Pharmacy Payer Process / Claims Processing\n#LI-NCPDP\n#LI-Prior Authorization\nThe pay range for this position is $64,900.00 - $92,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-PR-00000/1460850500/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Pharmacy::8aa3bcd6"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Pharmacy-TX-99999/1457683200/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Pharmacy::9ed36d69"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $64,900.00 - $92,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Provider-Domain-SME-TX-99999/1454949000/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - Provider Domain SME::9a1d6499"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-Provider-TX-99999/1458099600/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst Provider::e862ea5e"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-TX-99999/1455326000/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst::1af2b759"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400 - $99,200 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Analyst-WFA-&-Drug-Rebate-ME-99999/1460843700/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Analyst - WFA & Drug Rebate::7275a9eb"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-System-Analyst-TX-99999/1432056000/": {
+  "ids": [
+   "gainwell-technologies::Senior Business System Analyst::23635100"
+  ],
+  "pay_text": " posting is intended for pipelining. We will accept applications on an ongoing basis\nThe pay range for this position is $95,000 - $135,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Business-Systems-Analyst-TX-99999/1457811500/": {
+  "ids": [
+   "gainwell-technologies::Senior Business Systems Analyst::0340ec1b"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-C-LanguageASP_Net-Programmer-Analyst-IN-99999/1458047700/": {
+  "ids": [
+   "gainwell-technologies::Senior C Language/ASP.Net Programmer Analyst::2ace59da"
+  ],
+  "pay_text": "orientation.\nThe Deadline to submit applications for this posting is February 26, 2027.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CProC-Developer-%28Provider-Systems%29-TX-99999/1451384100/": {
+  "ids": [
+   "gainwell-technologies::Senior C/Pro*C Developer (Provider Systems)::8a699934"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $68,000.00 - $97,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-OR-99999/1458533400/": {
+  "ids": [
+   "gainwell-technologies::Senior C/Unix Developer::73b566ab"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $77,900.00 - $111,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-OR-99999/1458536600/": {
+  "ids": [
+   "gainwell-technologies::Senior C/Unix Developer::5f4e96ed"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $77,900.00 - $111,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-TX-99999/1450184300/": {
+  "ids": [
+   "gainwell-technologies::Senior C/Unix Developer::bcfbe449"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $68,000.00 - $97,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-CUnix-Developer-TX-99999/1450188100/": {
+  "ids": [
+   "gainwell-technologies::Senior C/Unix Developer::8b7f97a6"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $85,000.00 - $121,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Cloud-Application-Support-Engineer-DE-99999/1444769500/": {
+  "ids": [
+   "gainwell-technologies::Senior Cloud Application Support Engineer::a51f51dd"
+  ],
+  "pay_text": " orientation\nThe Deadline to submit applications for this posting is March 26, 2027.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Configuration-Management-AR-99999/1443185500/": {
+  "ids": [
+   "gainwell-technologies::Senior Configuration Management::4dd1a247"
+  ],
+  "pay_text": "orientation.\nThe Deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $85,000.00 - $121,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Data-Mining-&-Payment-Integrity-Analyst-TX-99999/1357001600/": {
+  "ids": [
+   "gainwell-technologies::Senior Data Mining & Payment Integrity Analyst::46b954d9"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-DevOps-Engineer-%28Configuration-&-Release-Management%29-CA-99999/1443589900/": {
+  "ids": [
+   "gainwell-technologies::Senior DevOps Engineer (Configuration & Release Management)::3cbf203f"
+  ],
+  "pay_text": "orientation.\nThe Deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $85,000.00 - $121,400.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Director%2C-Engineering-Contact-Center-Platforms-and-Conversational-AI-TX-99999/1458413800/": {
+  "ids": [
+   "gainwell-technologies::Senior Director, Engineering - Contact Center Platforms and Conversational AI::649469b7"
+  ],
+  "pay_text": "enterprise.\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $157,900.00 - $225,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Financial-Business-Analyst-MMIS-TX-99999/1456763300/": {
+  "ids": [
+   "gainwell-technologies::Senior Financial Business Analyst - MMIS::a892b832"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400 - $99,200 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Full-Stack-Engineer-%28_NET%2C-React%2C-Cloud%29-TX-99999/1434764400/": {
+  "ids": [
+   "gainwell-technologies::Senior Full Stack Engineer (.NET, React, Cloud)::0d85c70c"
+  ],
+  "pay_text": "orientation\nThe deadline to submit applications for this posting is December 30, 2026\nThe pay range for this position is $76,100.00 - $108,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager%2C-Application-Delivery-TX-99999/1452998800/": {
+  "ids": [
+   "gainwell-technologies::Senior Manager, Application Delivery::ea8b1297"
+  ],
+  "pay_text": " orientation\nThe Deadline to submit applications for this posting is January 3, 2027\nThe pay range for this position is $113,900.00 - $162,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager%2C-Clinical-Pharmacy-MO-99999/1455306200/": {
+  "ids": [
+   "gainwell-technologies::Senior Manager, Clinical Pharmacy::fb38c6b5"
+  ],
+  "pay_text": "posting is intended for pipelining. We will accept applications on an ongoing basis.\nThe pay range for this position is $174,600 - $215,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager-Healthcare-Service-Delivery-CA-USRemote-US-CA-99999/1461134300/": {
+  "ids": [
+   "gainwell-technologies::Senior Manager - Healthcare Service Delivery - CA-US/Remote-US::72d97ee8"
+  ],
+  "pay_text": "work in a team environment\n- Willingness to travel\nWhat you should expect in this role\nThe pay range for this position is $121,000 - $226,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Manager-Service-Delivery-AR-99999/1458343500/": {
+  "ids": [
+   "gainwell-technologies::Senior Manager Service Delivery::5f3922bc"
+  ],
+  "pay_text": "posting is intended for pipelining. We will accept applications on an ongoing basis.\nThe pay range for this position is $101,300.00 - $144,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Medicaid-Pharmacy-Systems-Developer-NJ-99999/1435854000/": {
+  "ids": [
+   "gainwell-technologies::Senior Medicaid Pharmacy Systems Developer::6bb70006"
+  ],
+  "pay_text": "orientation\nThe deadline to submit applications for this posting is April 30, 2027\n#LI-REMOTE\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Network-Security-Engineer-TX-99999/1455268600/": {
+  "ids": [
+   "gainwell-technologies::Senior Network Security Engineer::8c7c2129"
+  ],
+  "pay_text": "rotation.\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $76,100.00 - $108,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Network-Security-Engineer-TX-99999/1455502900/": {
+  "ids": [
+   "gainwell-technologies::Senior Network Security Engineer::38125cff"
+  ],
+  "pay_text": "rotation.\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $76,100.00 - $108,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Principal%2C-Incident-Response-TX-99999/1461008200/": {
+  "ids": [
+   "gainwell-technologies::Senior Principal, Incident Response::dc9f5bee"
+  ],
+  "pay_text": "needs require.\nThe deadline to submit applications for this posting is January 5, 2027.\nThe pay range for this position is $142,100.00 - $203,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-OK-99999/1459718400/": {
+  "ids": [
+   "gainwell-technologies::Senior Professional Business Analyst::3781d20c"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $64,900.00 - $92,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-Provider%2B-TX-99999/1458120600/": {
+  "ids": [
+   "gainwell-technologies::Senior Professional Business Analyst - Provider+::4f072b6c"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Business-Analyst-TX-99999/1460836300/": {
+  "ids": [
+   "gainwell-technologies::Senior Professional Business Analyst::90cfc67e"
+  ],
+  "pay_text": "What you should expect in this role\nOpportunities to travel through your work (0-10%)\nThe pay range for this position is $69,400 - $128,900 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Programmer-Analyst-NJ-99999/1459487800/": {
+  "ids": [
+   "gainwell-technologies::Senior Professional Programmer Analyst::eafb4898"
+  ],
+  "pay_text": "Deadline to submit applications for this posting is January 24, 2027\n#LI-GD1\n#LI-REMOTE\nThe pay range for this position is $77,900.00 - $111,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Professional-Quality-Assurance-Remote-US-TX-99999/1455165400/": {
+  "ids": [
+   "gainwell-technologies::Senior Professional Quality Assurance - Remote US::f53e6f63"
+  ],
+  "pay_text": "to build a pool of qualified candidates for future opportunities.\n#LI-REMOTE\n#LI-JT1\nThe pay range for this position is $63,000- $90,000 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Project-Manager-NC-99999/1460362000/": {
+  "ids": [
+   "gainwell-technologies::Senior Project Manager::3adfbf2a"
+  ],
+  "pay_text": "week of orientation\nThe deadline to submit applications for this posting is 1/30/2027\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Provider-Enrollment-Analyst-Nevada-Remote-NV-99999/1458474200/": {
+  "ids": [
+   "gainwell-technologies::Senior Provider Enrollment Analyst - Nevada / Remote::2d4e8591"
+  ],
+  "pay_text": "intended for pipelining. We will accept applications on an ongoing basis.\n#LI-REMOTE\nThe pay range for this position is $43,800.00 - $62,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-QA-Analyst-%28Drug-Rebate%29-LA-99999/1440269600/": {
+  "ids": [
+   "gainwell-technologies::Senior QA Analyst (Drug Rebate)::df116397"
+  ],
+  "pay_text": "process.\nThe deadline to submit applications for this posting is January 28, 2027\n#LI-HC1\nThe pay range for this position is $58,900.00 - $84,100.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Software-Engineer-UT-99999/1455664600/": {
+  "ids": [
+   "gainwell-technologies::Senior Software Engineer::63a8984c"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is April 30, 2027\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Systems-Analyst-Provider%2B-TX-99999/1459262800/": {
+  "ids": [
+   "gainwell-technologies::Senior Systems Analyst - Provider+::0c726ab2"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $69,400.00 - $99,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-Test-Engineer-SQL-Python-CA-99999/1457822900/": {
+  "ids": [
+   "gainwell-technologies::Senior Test Engineer - SQL / Python::52d0e11e"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NET-C-Application-Developer-KS-99999/1460771200/": {
+  "ids": [
+   "gainwell-technologies::Senior .NET C# Application Developer::914d094a"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $90,900.00 - $129,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Senior-_NETC-Application-Programmer-TX-99999/1449319300/": {
+  "ids": [
+   "gainwell-technologies::Senior .NET/C# Application Programmer::146e8d30"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Service-Representative-Remote-US-WI-99999/1456803300/": {
+  "ids": [
+   "gainwell-technologies::Service Representative - Remote US::1fde20fb"
+  ],
+  "pay_text": "during screening call, interviews and the week(s) of training.\n#LI-REMOTE\n#LI-JT1\n#LI-CM1\nThe pay range for this position is $45,000.00 - $64,300.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Software-Engineering-Manager-KS-99999/1455589200/": {
+  "ids": [
+   "gainwell-technologies::Software Engineering Manager::01382ae0"
+  ],
+  "pay_text": "orientation.\nThe Deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $97,800.00 - $139,700.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Solutions-Architect-TX-99999/1447416700/": {
+  "ids": [
+   "gainwell-technologies::Solutions Architect::33376f91"
+  ],
+  "pay_text": "deadline to submit applications for this posting is November 30, 2026.\n#LI-LM1\n#LI-REMOTE\nThe pay range for this position is $103,300.00 - $147,600.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Sr_-Batch-Developer-%28LinuxCSQL%29-GA-99999/1456896000/": {
+  "ids": [
+   "gainwell-technologies::Sr. Batch Developer (Linux/C/SQL)::2b1c3500"
+  ],
+  "pay_text": " orientation\nThe deadline to submit applications for this posting is April 30, 2027.\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Subrogation-Case-Specialist-%28Hybrid-Dublin%2C-OH%29-OH-99999/1451580900/": {
+  "ids": [
+   "gainwell-technologies::Subrogation Case Specialist (Hybrid - Dublin, OH)::0db8fdc6"
+  ],
+  "pay_text": "pipelining. We will accept applications on an ongoing basis.\n#LI-HYBRID #LI-JA1 #LI-CM1\nThe pay range for this position is $35,000.00 - $50,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Supervisor-Customer-Support-CA-99999/1460495800/": {
+  "ids": [
+   "gainwell-technologies::Supervisor Customer Support::61c2cad4"
+  ],
+  "pay_text": "Office Suite, and other similar computer programs.\nWhat you should expect in this role\nThe pay range for this position is $48,400 - $69,200 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-T-MMIS-Application-Designer-VT-99999/1446717700/": {
+  "ids": [
+   "gainwell-technologies::T-MMIS Application Designer::3554ea00"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $72,800.00 - $104,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-TFAL-Managed-Care-Batch-Developer-TX-99999/1457892600/": {
+  "ids": [
+   "gainwell-technologies::TFAL Managed Care Batch Developer::5ded24c8"
+  ],
+  "pay_text": "orientation\nThe deadline to submit applications for this posting is February 26, 2027.\nThe pay range for this position is $90,900.00 - $129,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-TSQL-Developer-CO-99999/1415891700/": {
+  "ids": [
+   "gainwell-technologies::TSQL Developer::d760b9c6"
+  ],
+  "pay_text": "of orientation\nThe deadline to submit applications for this posting is March 26, 2027\nThe pay range for this position is $58,200.00 - $83,200.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Tax-Director-IL-99999/1447809600/": {
+  "ids": [
+   "gainwell-technologies::Tax Director::ea65d70d"
+  ],
+  "pay_text": "travel possible.\nThe deadline to submit applications for this posting is January 1, 2027.\nThe pay range for this position is $130,600.00 - $186,500.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Technical-Project-Manager-WI-99999/1460171600/": {
+  "ids": [
+   "gainwell-technologies::Technical Project Manager::8c169553"
+  ],
+  "pay_text": "week of orientation\nThe deadline to submit applications for this posting is 1/30/2027\nThe pay range for this position is $86,800.00 - $124,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Testing-Engineer-Lead-AZ-99999/1456620900/": {
+  "ids": [
+   "gainwell-technologies::Testing Engineer Lead::d63aebfc"
+  ],
+  "pay_text": " AI tools, virtual backgrounds/filters, or visual enhancements during the interview.\nThe pay range for this position is $90,900.00 - $129,900.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://jobs.gainwelltechnologies.com/job/Any-city-Vice-President%2C-Provider-Solutions-DDI-Business-Architecture-TX-99999/1433348600/": {
+  "ids": [
+   "gainwell-technologies::Vice President, Provider Solutions DDI Business Architecture::97c9bded"
+  ],
+  "pay_text": "annually.\nThe deadline to submit applications for this posting is December 31, 2026.\nThe pay range for this position is $200,000.00 - $250,000.00 per year, however, the base pay offered",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
  },
  "https://jobs.jobvite.com/gigamon/job/o6czAfwb": {
   "ids": [
@@ -10125,6 +11124,70 @@
   "tried": "2026-12-24",
   "why": "no_ad"
  },
+ "https://www.careersingovernment.com/job/4811024/associate-energy-specialist-quantitative-analytics-reporting/": {
+  "ids": [
+   "careers-in-government::Associate Energy Specialist (Quantitative Analytics & Reporting)::cd1b140f"
+  ],
+  "pay_text": "build analytical dashboards, and monitor energy market and regulatory changes.\nThe salary range for this classification is: $97,646.64-$119,137.20 This salary range includes an approximate",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811025/energy-specialist-i-ii-climate-smart-energy-department/": {
+  "ids": [
+   "careers-in-government::Energy Specialist I/II (Climate Smart) - Energy Department::98df5f59"
+  ],
+  "pay_text": "(1) full-time Energy Specialist I/II in the Climate Smart San Jos\u00e9 division.\nThe salary range for this classification is: $111,405.84-$147,725.76 This salary range includes an approximate",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811026/senior-quality-assurance-qa-engineer-enterprise-supervising-technology-analyst/": {
+  "ids": [
+   "careers-in-government::Senior Quality Assurance (QA) Engineer (Enterprise Supervising Technology Analyst)::072dd64d"
+  ],
+  "pay_text": "one of the largest cities in the nation, the City manages a large set of services and assets and operates on a budget of $5.5 billion, with approximately 7,000 \n\u2026\nreceive an approximate five percent (5%) ongoing non-pensionable compensation pay.\nSalary Range (including the 5% NPWI): $152,552.40 - $185,880.24\nThe ESTA classification is represented",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811027/environmental-health-division-manager-i-ii/": {
+  "ids": [
+   "careers-in-government::Environmental Health Division Manager I/II::3464a6ec"
+  ],
+  "pay_text": "OFFER\nThe County of Ventura offers an attractive compensation and benefits package. Aside from our salary of approximately $110,925.27 to $170,451.03 an employee within this position will\n\u2026\n5% for completion of a graduate's degree.\nBilingual Incentive - Proficiency levels by exam are $.69 per hour (Level I), $1.00 per hour (Level II), or $1.32 per hour (Level Ill).\nFlexible Workweek/Telework\n\u2026\n your 401(k) contributions.\nHealth Insurance Full-time regular employees receive an annual flexible credit allowance of up to $27,956.50 to help offset the cost of medical insurance for themselves and their eligible dependents.\nEmployee only - $487.15 per biweekly pay period\nEmployee plus one dependent - $875.98 per biweekly pay period\nEmployee plus family - $1,075.25 per biweekly pay period.\nFlexible \n\u2026\nfor managing an entire major division of the Agency.\nPayroll Titles and Approximate Salaries:\nManager - RMA Services I: $4,266.36 - $5,972.90 Biweekly\nManager - RMA Services II: $4,682.26 - $6,555.81 Biweekly\nNOTE: If appointed at the",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811030/facilities-planning-manager/": {
+  "ids": [
+   "careers-in-government::Facilities Planning Manager::4b56e127"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811031/contracts-funds-administrator/": {
+  "ids": [
+   "careers-in-government::Contracts/Funds Administrator::dae2db17"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811032/deputy-director-of-c-cag-unclassified-open/": {
+  "ids": [
+   "careers-in-government::Deputy Director of C/CAG - Unclassified (Open)::dfbbb7e6"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
+ "https://www.careersingovernment.com/job/4811033/stationary-engineer-i-departmental-promotional-only/": {
+  "ids": [
+   "careers-in-government::Stationary Engineer I (Departmental Promotional Only)::45aa0d6b"
+  ],
+  "pay_text": "",
+  "read_on": "2026-12-26",
+  "tried": "2026-12-26"
+ },
  "https://www.clever.com/24-7-premium-support": {
   "ids": [
    "clever::Premium support::4441675c"
@@ -10329,6 +11392,13 @@
    "epermithub::Senior Technical Consultant/Solution Architect::72726587"
   ],
   "tried": "2026-12-24",
+  "why": "no_ad"
+ },
+ "https://www.epermithub.com/careers/#epermithub::Senior Technical Consultant/Solution Architect::abc2eef0": {
+  "ids": [
+   "epermithub::Senior Technical Consultant/Solution Architect::abc2eef0"
+  ],
+  "tried": "2026-12-26",
   "why": "no_ad"
  },
  "https://www.eplansoft.com/careers#e-plansoft::Account Executive::33276a8d": {

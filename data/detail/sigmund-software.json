@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Kiosk Check-In Improves Efficiency at the Front Door of Treatment",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Sigmund Software Announces AI-Driven Partnership with Alsos Behavioral Health",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Research Partnership Could Spur Breakthrough in Addiction Treatment",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Data Will Elevate the Treatment Field to Its Rightful Status",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-09-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Virtual IOP Offers a Win-Win for Patients and Provider",
@@ -47,45 +52,55 @@
   },
   {
    "date": "2026-08-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Survey Shows Progress on Drug Use, Persistent Gap in Treatment",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/survey-shows-progress-on-drug-use-persistent-gap-in-treatment/"
   },
   {
    "date": "2026-08-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Stopping the Revenue Bleed: How Technology Prevents the Insurance Denials Crippling Behavioral Health Facilities",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/stopping-the-revenue-bleed-how-technology-prevents-the-insurance-denials-crippling-behavioral-health-facilities/"
   },
   {
    "date": "2026-07-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beyond the Patchwork: Why Sigmund AURA is the Definitive EHR for CCBHCs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/beyond-the-patchwork-why-sigmund-aura-is-the-definitive-ehr-for-ccbhcs/"
   },
   {
    "date": "2026-07-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Caron Foresees Groundbreaking Predictive Value in AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/caron-foresees-groundbreaking-predictive-value-in-ai/"
   },
   {
    "date": "2026-07-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Providers Are Increasingly Asked to Show Capability in Co-Occurring Disorders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sigmundsoftware.com/blog/treatment-providers-and-the-government-agencies-that-oversee-them-are-being-asked-to-shed-siloed-approaches-to-care-and-acknowledge-patients-complex-needs-in-their-programming/"

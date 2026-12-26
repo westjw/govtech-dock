@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-23",
    "headline": "2026 TRM Wrapped: Expanding Investigative Capacity",
@@ -56,6 +57,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "TRM Labs Gives Institutions Risk-Based Visibility Into Native USDC on the Canton Network",
@@ -65,6 +67,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "TRM Labs Introduces Ardence for Cyber Defense",

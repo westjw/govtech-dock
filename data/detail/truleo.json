@@ -1,6 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-08-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "The Case Backlog Problem Is Becoming Solvable",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resources.truleo.co/blog/the-case-backlog-problem-is-becoming-solvable?hsLang=en"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "TRULEO Now Connects Directly to Evidence.com",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://resources.truleo.co/blog/truleo-now-connects-directly-to-evidence.com?hsLang=en"
+  },
+  {
    "date": "2026-06-04",
    "date_source": "near-h1",
    "first_seen": "2026-09-05",

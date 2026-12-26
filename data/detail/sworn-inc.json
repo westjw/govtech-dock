@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "From Awareness to Action: What Workforce Wellness Means for Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://sworn.ai/blog/from-awareness-to-action-for-leaders/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "From Awareness to Action: Staying Well Over a Long Public Safety Career",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://sworn.ai/blog/from-awareness-to-action-for-officers/"

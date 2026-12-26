@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Forensic readiness for incident response: Closing the investigative gap before it opens",
@@ -92,6 +93,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Clearing the path to justice: Public sector digital investigations report",

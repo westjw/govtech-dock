@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-21",
    "headline": "Enlite Feature Update | Q4 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q4-2026/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "NG9-1-1 in Canada: Is Your Dispatch Centre Ready for March 2027?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/ng911-canada-deadline-dispatch-checklist/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q2 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q2-2026/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Beyond Words: Why Plain Text Is Not the Whole Story in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/mission-critical-transcription-beyond-words/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Command and Control: How Radio Dispatch Consoles Elevate Your Security Communications",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/dispatch-consoles-security-communications/"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q1 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q1-2026/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "InterTalk Deploys P25 Cloud-Hosted Dispatch for MACC 911",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/intertalk-deploys-p25-cloud-hosted-dispatch-for-macc-911/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "How Radio Dispatch Consoles Unite Analog, Digital, and Cloud Technologies In 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/how-radio-dispatch-consoles-unite-analog-digital-and-cloud-technologies-in-2026/"
@@ -77,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q4 2025",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-highlight-q4-2025/"
@@ -86,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Celebrate International Control Room Week with InterTalk",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/celebrate-international-control-room-week-with-intertalk/"
@@ -95,6 +105,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q3 2025",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q3-2025/"
@@ -104,6 +115,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "InterTalk & Logic Wireless Partner for ANZ Dispatch",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/intertalk-logic-wireless-partner-for-anz-dispatch/"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "White Rabbit 101: What it is and why it matters",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Bistatic and multistatic radar: Synchronizing distributed sensing",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-22",
    "headline": "GNSS disruption in power utilities: How resilient timing keeps the grid synchronized",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Building resilient timing architectures for live and mobile broadcast",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Oscilloquartz expands OSAinside\u2122 Series OSA 5400 TimeCard\u2122 with advanced server-integrated timing capabilities",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Oscilloquartz and Iridium expand resilient positioning and navigation capabilities with new PNT service integration",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "When one second changes the outcome: What Michigan-Western Michigan teaches us about broadcast timing",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Resilient timing for modern defense platforms: Manned and unmanned",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Oscilloquartz expands US aerospace, defense and government presence to address rising demand for resilient PNT",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-08-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-22",
    "headline": "Where does official time come from?",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-08-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Cesium clocks 101: magnetic vs. optical pumping",

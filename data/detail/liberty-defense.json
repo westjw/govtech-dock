@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-22",
    "headline": "Corrections Staff Screening: The Arithmetic That Rations an X-Ray Scanner at the Staff Entrance",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What a Metal Detector Can\u2019t See: Non-Metallic Threat Detection at the Security Checkpoint",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-05",
    "headline": "Liberty Defense Announces Results of Annual General Meeting of Shareholders",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-16",
    "headline": "Liberty Defense Announces New Board Member",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-15",
    "headline": "Liberty Defense Announces New Chairman to its Board of Directors",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-06",
    "headline": "Liberty Defense Adds HEXWAVE Customers in Courts and Corrections Following Entry into Commercial Loss Prevention",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Liberty Defense and Wadsworth Solutions Announce Sale of HEXWAVE\u2122 Systems to Cleveland Hopkins International Airport",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Liberty Defense Expands U.S. Distribution Footprint with New Agreement with VMI Security for HEXWAVE\u2122",
@@ -95,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Liberty Defense Announces Leadership Change",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://libertydefense.com/news/liberty-defense-announces-leadership-change/"
@@ -104,6 +113,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Liberty Announces Closing of Shares for Debt",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://libertydefense.com/news/liberty-announces-closing-of-shares-for-debt/"

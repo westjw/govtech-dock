@@ -11,45 +11,55 @@
   },
   {
    "date": "2026-05-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Deleteme Europe Ltd, Owner of deleteme.com and CyberDeleteme.com, to Participate at VivaTech Paris",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.deleteme.com/resources/deleteme-europe-ltd-vivatech-paris-2026-press-release"
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Webloc Surveillance Technology and Its Emerging Links to Cyprus",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.deleteme.com/resources/webloc-surveilance-technology-and-its-emerging-links-to-cyprus"
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Enhance Your Clients Security with deleteme.com",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.deleteme.com/resources/enhance-your-clients-security-with-deleteme-com"
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "deleteme.com to Sponsor Financial Innovation Forum 2024: Payments & Regtech",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.deleteme.com/resources/deleteme-com-to-sponsor-financial-innovation-forum-2024-payments-regtech"
   },
   {
    "date": "2025-10-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Deleteme.com Unveils New AI-Powered Cyber Portal for Ultimate Online Privacy and Business Protection",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://blog.deleteme.com/resources/deleteme-com-unveils-new-ai-powered-cyber-portal-for-ultimate-online-privacy-and-business-protection"

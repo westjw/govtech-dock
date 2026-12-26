@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Why New York Towns Are Approving LOSAP for Volunteer Firefighters",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-05-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "NERIS Onboarding Guide for Fire Departments: Step-by-Step Setup",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-04-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "NERIS After Go-Live: What Fire Departments Learned from the First Official Webinar",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2025-06-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Navigating the Fire Chief's Journey: Lessons for New Fire Chiefs from the 100 Day Plan",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2025-06-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "From Pen and Paper to Biometrics: The Evolution of Fire Department Attendance Tracking",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-03-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "GIS Mapping for Fire Departments: How It Enhances Situational Awareness",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-02-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Leveraging Big Data for Fire Incident Management: How Fire Departments Use Data to Respond Faster",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-02-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "The Role of Mobile Apps in Modern Firefighting Operations",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-01-30",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Alpine Software and SFFMA: Shaping the Future of Texas Fire Departments",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-01-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "On-Prem vs. Cloud Servers: What's Best for Your Fire Department?",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2025-01-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Data Ownership in Fire Departments: Who Really Owns Your Records?",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2025-01-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Getting the Best Fire RMS? Start With These Questions to Ask Vendors",

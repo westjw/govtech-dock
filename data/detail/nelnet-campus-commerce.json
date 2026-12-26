@@ -29,27 +29,33 @@
   },
   {
    "date": "2026-05-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce Named Top Higher Education Payment Solutions Provider by Education Technology Insights",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-is-top-higher-education-payment-solutions-provider/"
   },
   {
    "date": "2026-04-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Nelnet Campus Commerce to Be Featured on Now We Know! with Steve Guttenberg \u2013 Airing April 18 on CNBC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/nelnet-campus-commerce-to-be-featured-on-now-we-know-with-steve-guttenberg-airing-april-18-on-cnbc/"
   },
   {
    "date": "2026-03-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "University of Louisiana System Announces Unified Payment and Operational Partnership with Nelnet Campus Commerce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campuscommerce.com/news/university-of-louisiana-system-announces-unified-payment-and-operational-partnership-with-nelnet-campus-commerce/"

@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Higher education in 2026: between promise and practice",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/higher-education-in-2026-between-promise-and-practice/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "From relevance to impact: The association opportunity in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/from-relevance-to-impact-the-association-opportunity-in-2027/"
@@ -14,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "K-12 in 2026: A year of recalibration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/k-12-in-2026-a-year-of-recalibration/"
@@ -23,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What 2026 taught us about corporate learning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/what-2026-taught-us-about-corporate-learning/"
@@ -32,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Why content portability shouldn\u2019t dictate learning design",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/lms-content-portability/"
@@ -50,6 +64,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why trust is a shared value",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/why-trust-is-a-shared-value/"
@@ -95,18 +110,10 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Why now is the time to uncomplicate learning content creation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/native-lms-authoring/"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "LMS security vulnerabilities: how to identify and mitigate them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/lms-security-vulnerabilities/"
   }
  ],
  "profile": {

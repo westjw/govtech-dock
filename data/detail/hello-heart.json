@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Making Heart Health Visible: Cardiologist Dr. Bernardo Perez-Villa on Prevention, Trust and Safe AI",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "What Happens to Your Heart Health Between Doctor Visits: A Conversation With Cardiologist Dr. Bernardo Perez-Villa",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "How an Ohio school benefits program turned heart health engagement into measurable savings",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-09-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Heart Failure Care Shouldn't Wait for the Hospital",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-09-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "The Alarm You Can't Hear",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "What an AI Heart Health Coach Can, and Can't, Do for You",
@@ -59,12 +65,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Separates a Healthcare AI Feature From a True AI Platform?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.helloheart.com/post/what-separates-an-ai-healthcare-feature-from-an-ai-healthcare-company"
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Real Advantage in Cardiovascular AI Is the Data Behind It",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Data Governance Questions HR Should Ask Any AI Health Vendor",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Preventing a Heart Crisis vs. Reacting to One: Why Early Action Matters",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to prepare your heart health information for a doctor\u2019s appointment",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Everyday Heart-Healthy Habits, Backed by Your Own Data",

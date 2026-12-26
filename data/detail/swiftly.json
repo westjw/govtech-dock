@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/durham-region-transit-case-study"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "How KC Streetcar replaced its CAD/AVL system with Swiftly in twelve weeks, just in time for the World Cup",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/kc-streetcar-case-study"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Know who to coach, who to celebrate, and when it\u2019s the schedule",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/operator-reports-coaching-on-time-performance"
@@ -32,33 +35,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Introducing the industry\u2019s most trusted AI-powered CAD/AVL solution",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.goswift.ly/blog/introducing-swiftly-cad-avl"
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Oulu Public Transport Authority improves on-time performance and delivers more efficient service with Swiftly",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/oulu-improves-on-time-performance"
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Swiftly names Will Anderson CEO as Jonny Simkin moves to CSO",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "names",
    "url": "https://www.goswift.ly/blog/ceo-transition-october-2026"
   },
   {
    "date": "2026-10-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Simplify NTD reporting: Start with data you can trust",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/simplify-ntd-reporting"
@@ -68,6 +78,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Empowering operators to run reliable service with Onboard App",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/onboard-app-reliable-service"
@@ -77,6 +88,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Ghost buses are everywhere. Meet the benchmark haunting them back.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/eta-completeness-benchmark"
@@ -85,7 +97,8 @@
    "date": "2026-09-23",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "significantly reduce trips that fall through the cracks",
+   "headline": "Resolving data issues proactively with a Transit Data Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/tools-to-improve-transit-data"
@@ -94,7 +107,8 @@
    "date": "2026-09-23",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
-   "headline": "Empowering customer service with instant answers and unlimited access",
+   "headline": "Combining anecdotes with data for a complete picture of transit operations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/combining-anecdotes-with-data-for-a-complete-picture-of-transit-operations"

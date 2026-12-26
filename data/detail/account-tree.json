@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Nobody Ever Won a Game With a Cleaner Box Score",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-11-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "She Opened With Her Own Money",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "We Digitized the Form and Threw Away the Envelope",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "What a Defensible Approval Workflow Actually Looks Like",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "What GASB 84 Really Changed About Student Activity Fund Management",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Fund Audit Findings \u2014 The Quiet Evolution of the Workaround",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-03-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Fund Audit Findings \u2014 System Problems, Not People Problems",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-03-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Fund Audit Findings \u2014 Student Activity Fund Systems That Work",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-03-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Activity Funds: Everyone\u2019s Problem \u2014 and Opportunity",

@@ -11,36 +11,44 @@
   },
   {
    "date": "2026-08-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "vialytics Spotlight: Infrastructure Perspectives with USI Consultants",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vialytics.com/blog/vialytics-spotlight-infrastructure-perspectives-with-usi-consultants"
   },
   {
    "date": "2026-08-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "vialytics Spotlight: Infrastructure Perspectives with Colliers Engineering & Design",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vialytics.com/blog/vialytics-spotlight-infrastructure-perspectives-with-colliers-engineering-design"
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Cities Can Detect Damaged Lane Markings and Prioritize Repainting More Efficiently",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vialytics.com/blog/how-cities-can-detect-damaged-lane-markings-and-prioritize-repainting-more-efficiently"
   },
   {
    "date": "2026-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "vialytics Appoints Dominik Kenzler as Chief Product and Technology Officer",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.vialytics.com/blog/vialytics-appoints-dominik-kenzler-as-chief-product-and-technology-officer"
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-03-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "Keeping Municipal Road Data Secure in the United States",

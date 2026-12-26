@@ -23,6 +23,7 @@
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "What the Denver Airport incident tells us about perimeter security",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.puretechsystems.com/news/what-the-denver-airport-incident-tells-us-about-perimeter-security"
@@ -32,6 +33,7 @@
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "PureTech Systems Featured in Wall Street Journal Coverage on Autonomous Border and Critical Infrastructure Protection",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.puretechsystems.com/news/puretech-systems-featured-in-wall-street-journal-coverage-on-ai-driven-border-security"
@@ -41,6 +43,7 @@
    "date_source": "reader",
    "first_seen": "2026-12-18",
    "headline": "The Autonomy Software Powering National Security Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.puretechsystems.com/news/the-autonomy-software-driving-cbp-certified-border-surveillance"

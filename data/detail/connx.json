@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-10-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "GDRTA Selects ConnXAI to Deliver Unified Customer Communications Platform Powered by ConnXAI Maestro\u2122",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "ConnX to Integrate Intel Edge AI Technology Into MaestroIQ\u2122 Platform",
@@ -20,18 +22,22 @@
   },
   {
    "date": "2026-08-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX Awarded Wisconsin Statewide Contract",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded Wisconsin Statewide Contract",
    "url": "https://connxai.com/news/connx-awarded-wisconsin-statewide-contract"
   },
   {
    "date": "2026-08-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX Awarded Commonwealth of Pennsylvania Contract for PBX, On-Premises VoIP and Related Communications Services",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded Commonwealth of Pennsylvania Contract",
    "url": "https://connxai.com/news/connx-awarded-copa-contract"
@@ -41,15 +47,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnXAI Launches Powerhouse Advisory Coalition to Accelerate AI-Powered Infrastructure Innovation",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://connxai.com/news/connxai-launches-powerhouse-advisory-coalition"
   },
   {
    "date": "2024-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX Accelerates Momentum: Cisco Recognizes Industry Leader",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://connxai.com/news/connx-accelerates-momentum-cisco-recognizes-industry-leader"
@@ -65,9 +74,11 @@
   },
   {
    "date": "2024-09-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX to Transform SEPTA\u2019s Communications with Modern Cloud-Based Solutions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://connxai.com/news/connx-to-transform-septa-communications-with-modern-cloud-based-solutions"
@@ -83,6 +94,7 @@
   },
   {
    "date": "2023-07-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ConnX Wins 2023 INTERNET TELEPHONY NaaS Product of the Year Award",

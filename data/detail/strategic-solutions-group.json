@@ -23,6 +23,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Disease Surveillance Software Infographic - SSG, LLC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ssg-llc.com/resources/casetivity-revolutionizing-disease-surveillance-for-public-health-infographic/"
@@ -32,6 +33,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Low-Code Platform Infographic for Public Health Departments - SSG, LLC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ssg-llc.com/resources/benefits-of-low-code-application-platforms-for-public-health-departments-infographic/"
@@ -41,12 +43,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "State Immunization Registries Infographic - SSG, LLC",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ssg-llc.com/resources/a-comprehensive-guide-to-state-immunization-registries-infographic/"
   },
   {
    "date": "2024-08-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Immunization Tracking Infographic: Transform Vaccine Management - SSG, LLC",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2024-08-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Casetivity-IIS is the Ideal Replacement for WIR Infographic - SSG, LLC",

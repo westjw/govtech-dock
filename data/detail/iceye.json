@@ -28,6 +28,16 @@
    "url": "https://www.iceye.com/blog/beyond-the-echo-low-latency-sar-applied-in-practice?hsLang=en"
   },
   {
+   "date": "2026-12-16",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "All the latest press releases, news, media assets and more",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "releases",
+   "url": "https://www.iceye.com/newsroom/press-releases?hsLang=en"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-19",
@@ -98,15 +108,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iceye.com/newsroom/press-releases/civil-security-hub-poland-adds-iceye-flood-and-wildfire-monitoring?hsLang=en"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-12-19",
-   "headline": "Hurricane Dorian: How today\u2019s tech would have changed everything",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.iceye.com/blog/hurricane-dorian-how-todays-tech-would-have-changed-everything"
   }
  ],
  "profile": {

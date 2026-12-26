@@ -32119,5 +32119,169 @@
   ],
   "read_on": "2026-12-25",
   "by": "agent:role-review-ci-2026-12-25"
+ },
+ "gatekeeper-systems": {
+  "does": "Sells intelligent video surveillance, AI stop-arm analytics, mobile data collectors, and cloud-based fleet safety/management platforms to school districts, public transit agencies, and school bus contractors across the US and Canada.",
+  "buyers_why": "Customer testimonials are overwhelmingly from public school district transportation departments, public transit agencies (Toronto Transit Commission), and regional school divisions. Homepage explicitly frames the business as serving public transit and Smart City/public safety ecosystems.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Gatekeeper almost certainly sells to school district transportation departments and public transit agencies, since these are the company's core, near-exclusive customer base shown across its pages.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Transit Solutions For Bus And Rail",
+   "public transit and smart cities"
+  ],
+  "gov_markers": [
+   "school district",
+   "transportation department",
+   "transit commission",
+   "public transit",
+   "school bus",
+   "regional division",
+   "county schools",
+   "public safety"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.gatekeeper-systems.com/",
+    "quote": "a leader in video and data solutions for school buses, public transit and smart cities, reports its audited financial results for the fourth quarter and"
+   },
+   {
+    "url": "https://www.gatekeeper-systems.com/markets/transit/",
+    "quote": "Increase the safety, security and efficiency of your transit system with Gatekeeper's video and data solutions."
+   }
+  ],
+  "read_on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
+ },
+ "kofile": {
+  "does": "Sells records preservation, digitization, archival storage products (binders, boxes, plat cabinets, shelving), and the Kleio AI-enhanced document intelligence platform to state and local government agencies including county clerks, courts, assessors, municipal leaders, and public safety.",
+  "buyers_why": "Pages repeatedly state Kofile works exclusively with government agencies, naming clerks, courts, assessors, town administrators, city managers, and public safety as customers. No commercial or consumer buyer segment is mentioned anywhere on the pages.",
+  "generic_title_rule": "A generic title like Account Executive at Kofile would be a state/local government-facing seat, since the company states it works exclusively with government agencies and lists no commercial customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "state and local governments",
+   "government agencies",
+   "clerks, courts, assessors, town administrators & city managers, law enforcement"
+  ],
+  "gov_markers": [
+   "clerk",
+   "court",
+   "assessor",
+   "municipal",
+   "town administrator",
+   "city manager",
+   "public safety",
+   "county",
+   "government records"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://kofile.com/",
+    "quote": "We work with state and local governments to preserve every record and ensure every word is easy to find and access."
+   },
+   {
+    "url": "http://kofile.com/who-we-serve/",
+    "quote": "We work with clerks, courts, assessors, town administrators and city managers, and law enforcement and public safety agencies"
+   },
+   {
+    "url": "http://kofile.com/solutions/",
+    "quote": "Kofile works exclusively with government agencies, bringing decades of experience navigating mandates, compliance, and public-service operations."
+   }
+  ],
+  "read_on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
+ },
+ "laserfiche": {
+  "does": "Enterprise content management, document management, and low-code workflow/process automation software, licensed across industries including government, education, financial services, healthcare and manufacturing.",
+  "buyers_why": "The homepage and solutions pages show government and education as named verticals (serve citizens faster, invest in student success, City of Acworth GA customer story) alongside equally prominent commercial verticals like financial services, healthcare, and supply chain/manufacturing, with dedicated solution pages and customer stories for banks, credit unions and insurers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Laserfiche is not inherently government-focused; it could sell into any of the company's named verticals (government, education, financial services, healthcare, manufacturing) unless paired with a buyer-specific qualifier such as 'Public Sector' or 'Government'.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Serve citizens faster"
+  ],
+  "gov_markers": [
+   "citizens",
+   "public sector",
+   "government",
+   "city of",
+   "constituents",
+   "administrators, teachers, students and parents"
+  ],
+  "non_gov_markers": [
+   "banks and credit unions",
+   "financial services",
+   "insurance",
+   "supply chain",
+   "manufacturing",
+   "patient care",
+   "customers"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.laserfiche.com/",
+    "quote": "Control costs, increase efficiency and empower constituents."
+   },
+   {
+    "url": "https://www.laserfiche.com/solutions/",
+    "quote": "Prioritize client services Serve citizens faster Increase patient care Cut costs, ship faster."
+   },
+   {
+    "url": "https://www.laserfiche.com/solutions/financial-services/",
+    "quote": "Streamline operations, reduce costs and build stronger relationships with customers for financial growth."
+   }
+  ],
+  "read_on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
+ },
+ "nec-software-solutions": {
+  "does": "Sells public-sector software and managed services (housing management, revenues and benefits, case management, policing/public safety systems, health screening and spend analytics) mainly to UK local authorities, housing providers, police forces and NHS trusts/health boards.",
+  "buyers_why": "All pages describe UK local government, housing providers, police forces, and NHS/health board customers (e.g. Birmingham City Council, West Mercia Police, Humberside Fire and Rescue, East Cheshire NHS Trust, NHS Wales). No commercial/private-sector customer base is mentioned; this is UK public sector, not US state/local/education, but the buyer type is government-first.",
+  "generic_title_rule": "A generic title like 'Account Executive' here would sit within a UK public-sector sales structure (Local Government, Central Government, Healthcare, Public Safety, Housing hubs) selling to councils, police, NHS and housing bodies, not to US SLED entities.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local Government hub",
+   "Central Government hub",
+   "Public Safety hub",
+   "Housing hub",
+   "Healthcare hub"
+  ],
+  "gov_markers": [
+   "local authorities",
+   "councils",
+   "police",
+   "housing providers",
+   "public safety",
+   "NHS Trust",
+   "NHS Wales",
+   "fire and rescue"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "Central Government hub"
+  ],
+  "sources": [
+   {
+    "url": "https://www.necsws.com/",
+    "quote": "Our software and services help local authorities to cut through complexity and deliver seamlessly at scale, getting the right support to the right people efficiently."
+   },
+   {
+    "url": "https://www.necsws.com/case-studies/healthcare/screening/optomize-booking-portal-nhs-east-cheshire/",
+    "quote": "In 2013, the Trust implemented NEC\u2019s OptoMize solution, a comprehensive platform that combines advanced imaging workflows, pathway automation, and programme oversight."
+   },
+   {
+    "url": "https://www.necsws.com/case-studies/healthcare/healthcare/unlocking-a-new-approach-to-value-based-procurement/",
+    "quote": "NHS Wales already uses NEC AdviseInc\u2019s spend analytics and benchmarking capabilities to support procurement decision-making."
+   }
+  ],
+  "read_on": "2026-12-26",
+  "by": "agent:role-review-ci-2026-12-26"
  }
 }

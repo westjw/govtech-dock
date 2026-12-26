@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "Brain Injury Rehabilitation: What to Expect",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Does Frontal Lobe Damage Change Personality and Behavior?",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "What Is the Rancho Los Amigos Scale?",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "20 Questions To Ask Your Oncologist: A Caregiver\u2019s Guide",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Fall Risk Assessment: When And Why To Schedule One",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "How To Find Elder Care Services Near Me",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "The Patient Bill Of Rights Explained For Caregivers",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Dementia And Being Mean To Family: What Helps And What Does Not",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "10 Signs Death Is Near In Dementia: A Caregiver\u2019s Guide",

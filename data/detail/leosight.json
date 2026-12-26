@@ -1,6 +1,16 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Digital Systems, Manual Processes: Where Public Safety Work Still Slips",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.leosight.com/blog/police-government-workflow-handoffs"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -10,10 +20,21 @@
    "url": "https://www.leosight.com/newsroom/leosight-skydio-integrate-autonomous-drone-intelligence"
   },
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "After the Call Clears, Who Follows Up?",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.leosight.com/blog/after-the-call-clears-who-follows-up"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "36 Hours to Get on the Same Channel: Mutual Aid Without Shared Radios",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/mutual-aid-communication-without-shared-radios"
@@ -23,6 +44,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "From Serving in Law Enforcement to Helping Shape Its Future",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/shaping-the-future-of-public-safety-technology"
@@ -47,9 +69,11 @@
   },
   {
    "date": "2026-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Hidden Risk of Unsecured Communication in Public Safety",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/hidden-risk-of-unsecured-communication-public-safety"
@@ -65,6 +89,7 @@
   },
   {
    "date": "2026-06-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LeoSight and CRG Bring Responder-Ready Building Intelligence to Improve Critical Incident Response",
@@ -74,9 +99,11 @@
   },
   {
    "date": "2026-06-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "LeoSight Integrates with AirData UAV to Advance Drone and DFR Operations for Unified Command in Public Safety",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Integrates with",
    "url": "https://www.leosight.com/newsroom/leosight-integrates-with-airdata-uav"
@@ -89,24 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/first-10-minutes-decide-everything-bz43"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why Communication is Still a Challenge in Critical Moments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.leosight.com/blog/communication-isnt-the-problem-in-public-safety-alignment-is"
-  },
-  {
-   "date": "2026-05-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Fire & Tornado Season Is Here: How Emergency Agencies Coordinate Response in Real Time",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.leosight.com/blog/fire-tornado-agencies-coordinate-reponse-in-real-time"
   }
  ],
  "profile": {

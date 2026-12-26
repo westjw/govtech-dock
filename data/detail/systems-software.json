@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why HCTC 2026 Starts a Day Early",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ssivt.com/blog/why-hctc-2026-starts-a-day-early"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What good looks like, years after go-live",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ssivt.com/blog/what-good-looks-like-years-after-go-live"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Harris Ecosystem Effect: What Salt Lake City Picked",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ssivt.com/blog/harris-ecosystem-effect-salt-lake-city"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Salt Lake City Selects Systems & Software to Modernize Utility Operations",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://ssivt.com/blog/salt-lake-city-selects-enquesta-to-modernize-utility-operations"

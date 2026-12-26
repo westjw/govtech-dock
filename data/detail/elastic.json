@@ -65,6 +65,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Google Cloud Private Service Connect for Elastic Cloud Serverless is now generally available",

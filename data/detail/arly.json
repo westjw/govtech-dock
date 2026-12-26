@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Can You Switch Camp Registration Software Before Summer? How to Know When to Move (and When to Wait)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/switch-camp-registration-software-before-summer"
   },
   {
    "date": "2026-06-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Arly Wins Top AI Innovation Award Among Industry Giants",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/arly-wins-top-ai-innovation-award"
   },
   {
    "date": "2026-05-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "10 Must-Have Features for K-12 Youth Program Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/youth-program-management-software-features"
@@ -32,15 +38,18 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Your Program's Biggest Operational Risk Is Walking Out the Door Every Day",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/your-programs-biggest-operational-risk-is-walking-out-the-door-every-day"
   },
   {
    "date": "2026-04-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Arly Redefines Youth Program Management With AI at Its Core",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/arly-redefines-youth-program-management-with-ai-at-its-core"
@@ -50,33 +59,40 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "If Your Software is Creating Work Instead of Eliminating It, Read This",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/is-software-creating-more-work"
   },
   {
    "date": "2026-02-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "6 Steps to AI Readiness for Youth Programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/ai-embedded-throughout-to-power-smarter-programs"
   },
   {
    "date": "2025-07-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Federal Funds are Flowing - But is Your Afterschool Program Operationally Ready?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/federal-funds-are-flowing-but-is-your-afterschool-program-operationally-ready"
   },
   {
    "date": "2025-07-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Make It Easy: 5 Ways to Streamline Afterschool Program Registration",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.arly.com/blog/make-it-easy-5-ways-to-streamline-afterschool-program-registration"

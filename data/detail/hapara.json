@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-09-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "\u201cThe best product we\u2019ve used\u201d: Why Holdrege Public Schools switched to H\u0101para",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hapara.com/blog/holdrege-public-schools-switch-to-hapara/"
@@ -74,36 +76,44 @@
   },
   {
    "date": "2025-05-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Empowering educators: How Valley View Community School District 365-U onboards teachers with H\u0101para",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hapara.com/blog/hapara-onboarding-valley-view-community-school-district-365-u/"
   },
   {
    "date": "2025-04-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Transforming learning at T\u0101maki College with H\u0101para",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hapara.com/blog/transforming-learning-at-tamaki-college/"
   },
   {
    "date": "2025-04-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Appleton Area School District uses H\u0101para for real-time learning visibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hapara.com/blog/how-appleton-area-school-district-uses-hapara/"
   },
   {
    "date": "2025-03-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Pasadena Unified relies on H\u0101para for classroom management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://hapara.com/blog/pasadena-unified-relies-on-hapara-for-classroom-management/"

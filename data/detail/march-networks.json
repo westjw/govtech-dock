@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "VIVOTEK and March Networks\u2019 award-winning integration extends video-based business intelligence across Asia",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/vivotek-and-march-networks-award-winning-integration-extends-video-based-business-intelligence-across-asia/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "March Networks and VIVOTEK Bring Connected Video Security to Canadian Transit at CUTA 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/march-networks-and-vivotek-bring-connected-video-security-to-canadian-transit-at-cuta-2026/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "VIVOTEK and March Networks Showcase Connected Intelligence at ISC East 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/vivotek-and-march-networks-showcase-connected-intelligence-at-isc-east-2026/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Behind the Lens \u2013 October 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/behind-the-lens-september-2026-2/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "PHP vulnerabilities CVE-2026-109618 and CVE-2026-109619",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/php-vulnerabilities/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "VIVOTEK and March Networks Bring AI Video Intelligence to Security Canada Central",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/vivotek-and-march-networks-bring-ai-video-intelligence-to-security-canada-central/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "Jim Hamilton Named a 2026 SIA 25 on the RISE Honoree",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/jim-hamilton-named-a-2026-sia-25-on-the-rise-honoree/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "Behind the Lens \u2013 September 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.marchnetworks.com/news/behind-the-lens-september-2026/"

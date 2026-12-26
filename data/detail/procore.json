@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-22",
+   "date_source": "card-date",
+   "first_seen": "2026-12-26",
+   "headline": "Reclaiming the craft: Giving the trades their time back",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/reclaiming-the-craft-giving-trades-time-back"
+  },
+  {
    "date": "2026-12-11",
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Your capital plan shouldn't start from a blank spreadsheet every year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/capital-plan-blank-spreadsheet"
@@ -14,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Your portfolio dashboard is only as good as the data under it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/portfolio-dashboard-good-data"
@@ -23,6 +35,7 @@
    "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "Capital Management FAQs: What owners ask about Capital Planning and Funding Sources",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/capital-management-faqs"
@@ -32,6 +45,7 @@
    "date_source": "time",
    "first_seen": "2026-12-11",
    "headline": "Plan it, fund it, trace it: A walkthrough of Capital Management in Procore",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/capital-management-walkthrough"
@@ -41,6 +55,7 @@
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Procore AI Skills: Put your company's best practices to work consistently on every project",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/procore-ai-skills-put-your-companys-best-practices-to-work-consistently-on-every-project"
@@ -50,6 +65,7 @@
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Introducing the Construction AI Benchmark v1.0: How AI actually performs on real construction work",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/introducing-the-construction-ai-benchmark-v1-0-how-ai-actually-performs-on-real-construction-work"
@@ -59,6 +75,7 @@
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Magpie 3.0 is here. Meet the reasoning engine behind Procore AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/magpie-3-0-is-here-meet-the-reasoning-engine-behind-procore-ai"
@@ -68,6 +85,7 @@
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Building what\u2019s next for the trades",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/building-whats-next-for-trades"
@@ -77,6 +95,7 @@
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "10 takeaways for the trades from Groundbreak 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/takeaways-trades-groundbreak-2026"
@@ -86,6 +105,7 @@
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Owned and rented equipment in one view",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/owned-rented-equipment-one-view"
@@ -95,18 +115,10 @@
    "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "Half of young people say AI would make construction more appealing, but 41% don\u2019t know the industry uses it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/press/half-of-young-people-say-ai-would-make-construction-more-appealing-but-41-dont-know-the-industry-uses-it"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "time",
-   "first_seen": "2026-11-11",
-   "headline": "Helping General and Specialty Contractors get more done: What\u2019s new at Groundbreak 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/helping-general-and-specialty-contractors-get-more-done-whats-new-at-groundbreak-2026"
   }
  ],
  "profile": {

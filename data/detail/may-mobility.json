@@ -47,6 +47,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "May Mobility to Host Investor Day on November 12 as Company Advances Toward Nasdaq Listing",
@@ -65,6 +66,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Forterra and May Mobility Advance to Phase III of DIU\u2019s ROADS Challenge, Bringing Autonomous Rides to Soldiers on Military Bases",

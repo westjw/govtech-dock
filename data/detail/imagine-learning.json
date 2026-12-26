@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "What Happens After Students Press Play?",
@@ -101,6 +102,7 @@
   },
   {
    "date": "2026-05-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Rethinking Screen Time in the Classroom",

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "AI, GIS, and Public Safety: A Practical Introduction for 9\u20111\u20111 Professionals",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://datamarkgis.com/insights/ai-gis-and-public-safety-a-practical-introduction-for-9-1-1-professionals/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Honoring the Voices Behind the Lifeline: National Public Safety Telecommunicator\u2019s Week & Our 9\u20111\u20111 Center of the Year",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://datamarkgis.com/insights/honoring-the-voices-behind-the-lifeline-national-public-safety-telecommunicators-week-our-9-1-1-center-of-the-year/"
@@ -41,6 +43,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Your GIS data could save a life. Here\u2019s how to make sure it performs when seconds matter most",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://datamarkgis.com/insights/your-gis-data-could-save-a-life-heres-how-to-make-sure-it-performs-when-seconds-matter-most/"
@@ -50,6 +53,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Funding Indoor Mapping for Safer Campuses",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://datamarkgis.com/insights/funding-indoor-mapping-for-safer-campuses/"
@@ -59,12 +63,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Are you ready for an indoor mapping solution? Here\u2019s what to know before you start",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://datamarkgis.com/insights/are-you-ready-for-an-indoor-mapping-solution-heres-what-to-know-before-you-start/"
   },
   {
    "date": "2025-01-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Navigating NENA Standards: An Overview of the GIS Standards for NG9-1-1",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2024-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "NG9-1-1 For Everyone: Supporting Your Journey Through GIS",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2024-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Choosing An Indoor Mapping Solution: What First Responders Need To Know",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2024-08-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What\u2019s Next: FCC Takes Steps To Advance NG911 Capabilities",

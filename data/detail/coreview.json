@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How to Enable and Manage SharePoint Item-Level Permissions: Native Methods, Automation, and Decision Matrix",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "How to Use Microsoft Graph: Reasons, Methods and Best Practices",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Five Microsoft 365 Attack Vectors and How to Reduce Their Impact",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How to Configure an M365 Baseline to Support EU AI Act Compliance",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Surprising things I\u2019ve learned when moving into the Microsoft security sector",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "3 Ways to Create Custom Permission Levels in SharePoint",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Building business case urgency for cyber uplift projects",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-10-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Microsoft 365 security stories from the field: lessons in tenant governance",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-10-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How to Set Up Microsoft 365 Configuration Monitoring",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How to Back Up and Restore Entra ID Configurations: Methods and Best Practices",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-09-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "The New AI Threats Facing Microsoft 365 Tenants: What Security Teams Need to Watch",

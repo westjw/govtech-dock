@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "Fillmore, CA Upgrades Enterprise Asset Management with PSD Citywide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.psdcitywide.com/announcements/fillmore-ca-enterprise-asset-management/"
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "PSD Citywide Expands Leadership Team with New Vice President of Services and Chief Revenue Officer",

@@ -4,7 +4,8 @@
    "date": "2026-10-12",
    "date_source": "feed",
    "first_seen": "2026-12-19",
-   "headline": "TIBA Parking Systems North America Appoints Jordan Schware",
+   "headline": "TIBA Parking Systems North America Appoints Jordan Schwareas Vice President, Global Sales Strategy",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Appoints",
    "url": "https://www.tibaparking.com/news/tiba-parking-appoints-jordan-schware-1"
@@ -14,9 +15,20 @@
    "date_source": "feed",
    "first_seen": "2026-12-19",
    "headline": "A Milestone Achievement at Houston Airport System",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tibaparking.com/news/milestone-achievement-houston-airport-system-1"
+  },
+  {
+   "date": "2026-10-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "TIBA Parking Systems Expands Strategic Partnership with Precision Technology Solutions Across the Northeast",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tibaparking.com/news/tiba-expands-partnership-with-precision-technology-solutions"
   }
  ],
  "profile": {

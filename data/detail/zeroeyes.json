@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "ZeroEyes Earns U.S. Department of Labor's Highest Honor for Veteran Employment",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2025-09-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What It\u2019s Like to Survive an Active School Shooter Attack",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2025-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "ZeroEyes Gun Detection Models For Security Cameras",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2025-09-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "2024-25 Gun Violence Report: State of School Safety & Actionable Steps",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2025-07-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Outdoor Event Safety: How to Prepare Your Team",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2025-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Was April 2025 a Warning Sign for U.S. Mass Shootings?",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2025-05-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Second Watch: The Veterans Behind the Mission at ZeroEyes",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2025-04-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Metal Detectors vs. AI Gun Detection: Modern Solutions for School Security",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2025-03-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Secure Your Outdoor Events in 2025: The Ultimate Guide & Webinar",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2025-02-26",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Top 10 Questions About AI-Driven Security Response",

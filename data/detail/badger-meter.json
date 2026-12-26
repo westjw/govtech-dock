@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Why the ModMAG M2000 Electromagnetic Flow Meter Is Ideal for CDU Applications",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/cdu-flow-measurement/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Keeping Data Centers Cool, Efficient and Resilient with Smarter Flow Monitoring",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/keeping-data-centers-cool/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Badger Meter Acquires 37South, Further Expanding Global Operations to Australia",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://www.badgermeter.com/newsroom/37south/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "5 Ways Flow Measurement Reduces Energy Costs in HVAC Systems",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/reduce-hvac-energy-costs/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Badger Meter Introduces OneNetwork\u2122 Software Platform for Water and Wastewater Utilities at WEFTEC 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://www.badgermeter.com/newsroom/introducing-onenetwork/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Why Monitoring Cooling Media Quality Is Critical for Liquid\u2011Cooled Data Centers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/cooling-media-quality/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Wastewater Treatment\u2019s Fourth Purification Stage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/fourth-stage-purification/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Organics Monitoring for Sustainable Dairy Wastewater Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/dairy-organics-monitoring/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "PFAS in Industrial Wastewater: Monitoring the Hidden Threat",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.badgermeter.com/blog/industrial-wastewater-pfas/"

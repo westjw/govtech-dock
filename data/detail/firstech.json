@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2025-07-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Don't Let Disaster Stop Your Cash Flow",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2025-03-26",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Fast-Track Innovation: How Reselling AR Solutions Helps Financial Institutions Compete and Win",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2025-03-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How Integrated Receivables Solutions Improve Cash Flow",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2025-03-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Revolutionize Your AR: How Integrated Receivables Solutions Help You Scale",
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Five Steps to Building a Business Case for AR Automation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firstechpayments.com/blog/five-steps-to-building-a-business-case-for-ar-automation?hsLang=en"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "AR Leaders: 3 Trends Shaping 2025 and How to Stay Ahead",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firstechpayments.com/blog/ar-leaders-3-trends-shaping-2025-and-how-to-stay-ahead?hsLang=en"
@@ -59,12 +65,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Navigating Trade Uncertainty: A Guide for AR Leaders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://firstechpayments.com/blog/ivr-payment-processing-0?hsLang=en"
   },
   {
    "date": "2024-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Payment Processing Solutions for Utility Providers",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2024-07-17",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "What Is a Virtual Point-of-Sale Terminal (VPOS)?",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2024-05-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Text to Pay Mobile Payment Solutions",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2024-05-20",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Understanding Cashless Payment Solutions",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2024-04-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "What Is Remittance Processing?",

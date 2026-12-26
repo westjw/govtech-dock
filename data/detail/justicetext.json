@@ -32,6 +32,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "JusticeText rolls out AI-powered bodycam transcription for Kentucky public defenders",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "rolls out",
    "url": "https://justicetext.com/blog/kentucky-dpa"
@@ -41,6 +42,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Public Defender Services of Lane County brings on JusticeText for more efficient discovery review",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://justicetext.com/blog/lane-county"
@@ -104,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "JusticeText named a Justice Innovation Prize Finalist by Dream.org",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://justicetext.com/blog/justice-innovation-prize"

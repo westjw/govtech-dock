@@ -14,6 +14,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "Ekin Smart City Technology Announces $25M U.S. Expansion, Transition to U.S.-Based Manufacturing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ekin.com/press/ekin-smart-city-technology-announces-25m-u-s-expansion-transition-to-u-s--based-manufacturing"
@@ -41,6 +42,7 @@
    "date_source": "near-h1",
    "first_seen": "2026-09-05",
    "headline": "5 Ways Ekin Maestro Simplifies Real-time Policing",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ekin.com/press/5-ways-ekin-maestro-simplifies-real-time-policing"
@@ -80,6 +82,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ekin.com/press/ekin-at-its-world-congress-2025.html"
+  },
+  {
+   "date": "2025-08-28",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Ekin Showcases Smart City Solutions at Thailand Roadshow, Bangkok",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ekin.com/press/ekin-showcases-smart-city-solutions-at-thailand-roadshow-bangkok.html"
+  },
+  {
+   "date": "2025-06-11",
+   "date_source": "card-date",
+   "first_seen": "2026-12-25",
+   "headline": "Ekin Patrol G2 Showcased in Sarajevo Canton Police Interceptor Vehicles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ekin.com/press/ekin-patrol-g2-sarajevo-canton-police.html"
+  },
+  {
+   "date": "2025-05-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-25",
+   "headline": "Ekin at European Police Congress 2025: Driving the Future of Public Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ekin.com/press/ekin-at-european-police-congress-2025.html"
   }
  ],
  "profile": {

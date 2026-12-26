@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "DIFC's Private Right of Action: Why Financial Firms Need to Prove Control Over Who Accesses Client Files",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/difc-data-protection-private-right-of-action-client-file-access"
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "CUI handoffs to subcontractors: where the CMMC audit trail breaks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/cui-subcontractor-handoff-audit-trail"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Japan's 2026 APPI Amendment: What the New Transfer and Surcharge Rules Mean for File Access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/japan-appi-cross-border-file-access"
@@ -32,69 +38,84 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "MyWorkDrive Version 7.4 Released to Preview",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Version 7",
    "url": "https://www.myworkdrive.com/news/myworkdrive-version-7-4-released-to-preview"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Post-Quantum Cryptography: What the 2030 Deadline Means for Remote File Access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/post-quantum-cryptography-file-access"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Saudi PDPL and In-Kingdom Data Storage: What the Amendments Mean for Remote File Access",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/saudi-pdpl-in-kingdom-storage-remote-file-access"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Creating an Audited Share for AI Agent Access: Admin Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/audited-share-ai-agent-access"
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How to Edit Office Documents in Amazon S3 and S3-Compatible Storage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/edit-office-documents-s3"
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Using MyWorkDrive as a WOPI Host for Existing Storage",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/wopi-host-existing-storage"
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Denmark: Cut Cloud Dependence, Keep the File Server",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/denmark-file-access-cloud-dependence"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Israel: The File Access Log Amendment 13 Requires",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/israel-amendment-13-file-access-log"
@@ -104,6 +125,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Microsoft 365 Outage: How to Keep File Access Running",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/news/microsoft-365-outage-file-access"

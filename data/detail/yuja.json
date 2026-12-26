@@ -1,10 +1,21 @@
 {
  "news": [
   {
+   "date": "2026-12-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Idaho Virtual Academy Selects YuJa Verity to Strengthen Secure Online Assessments",
+   "headline_source": "article",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.yuja.com/blog/news/idaho-virtual-academy-yuja-verity/"
+  },
+  {
    "date": "2026-12-23",
    "date_source": "index-text",
    "first_seen": "2026-12-23",
    "headline": "The Teachers\u2019 Institute Chooses YuJa Lumina to Streamline Content Accessibility Workflows",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Chooses",
    "url": "https://www.yuja.com/blog/news/the-teachers-institute-yuja-lumina/"
@@ -23,6 +34,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "San Jacinto College Chooses YuJa Panorama to Strengthen Accessibility of Course Content",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Chooses",
    "url": "https://www.yuja.com/blog/news/san-jacinto-college-yuja-panorama/"
@@ -32,6 +44,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Rosalind Franklin University Adopts YuJa Panorama to Advance LMS Accessibility",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.yuja.com/blog/news/rosalind-franklin-university-yuja-panorama/"
@@ -56,6 +69,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "og:published",
    "first_seen": "2026-12-15",
    "headline": "YuJa Structural Remediation v26.9.0 Release \u2013 A new PDF Table Editor, and Heading Tagging in Word and PowerPoint files",
@@ -77,6 +91,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Grambling State University Selects YuJa Panorama to Uphold LMS Accessibility Standards",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/grambling-state-university-yuja-panorama/"
@@ -95,18 +110,10 @@
    "date_source": "index-text",
    "first_seen": "2026-12-12",
    "headline": "El Camino College Chooses YuJa Panorama to Uphold LMS Accessibility Standards",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Chooses",
    "url": "https://www.yuja.com/blog/news/el-camino-college-yuja-panorama/"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "index-text",
-   "first_seen": "2026-12-09",
-   "headline": "Western Piedmont Community College Selects YuJa Panorama to Enhance Accessibility for Learners",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.yuja.com/blog/news/western-piedmont-community-college-yuja-panorama/"
   }
  ],
  "profile": {

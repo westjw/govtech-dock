@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "2026 in Review: Our 10 Key Figures on Active Travel, Tourism & Natural Sites Management",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Trail Counters: How Virginia DCR Protects Its Preserves",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Counting Trail Users to Keep 35 Miles of Trail in Good Shape",
@@ -38,6 +41,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Hammersmith Bridge (London): Integrating Pedestrian and Bike Counter Data Analysis into the Management of a Protected Landmark",
@@ -47,6 +51,7 @@
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Trondheim: How CITIX-AI Speed Data Allowed to Understand Usage Conflict and Take the Right Decisions",
@@ -56,6 +61,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Quanteo, the Parent Company of Eco-Counter, Acquires Belgian Company Telraam",
@@ -65,6 +71,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How Oslo Turned Bicycle Count Data Into Proof for Its Cycling Ambitions",
@@ -74,6 +81,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "European Mobility Week 2026: A 4% increase in bicycle ridership!",
@@ -83,6 +91,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Reliable comparisons: Eco-Visio automatically factors in school breaks and holidays",
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-08-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Visitor-counting Data Safeguards Endangered Marine Life at Shui Hau Wan",
@@ -101,6 +111,7 @@
   },
   {
    "date": "2026-08-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How can you turn count data analysis into sound decisions?",

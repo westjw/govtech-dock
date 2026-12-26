@@ -2,9 +2,11 @@
  "news": [
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "Release: Faster Answers, Less Manual Work: Collective Data Launches Collective Intelligence Suite",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://collectivedata.com/news/collective-intelligence-suite/"
@@ -14,24 +16,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Use a Vehicle Equivalency Analysis to Make Smarter Fleet Staffing Decisions",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/vehicle-equivalency-analysis/"
   },
   {
    "date": "2026-04-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Release: Collective Data Awarded Statewide Virginia Contract for Fleet and Asset Management Solutions",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "Awarded Statewide Virginia Contract",
    "url": "https://collectivedata.com/articles/news-release-collective-data-awarded-statewide-virginia-contract-for-fleet-and-asset-management-solutions/"
   },
   {
    "date": "2026-04-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Release: Collective Data Unveils Embedded AI Capabilities at NAFA 2026",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://collectivedata.com/articles/news-release-collective-data-unveils-embedded-ai-capabilities-at-nafa-2026/"
@@ -41,6 +48,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Cohesive Platform for Fleet and Asset Management: How Integration Boosts Productivity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/integration-powers-productivity/"
@@ -50,6 +58,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Fleet Data in Action: Real Strategies to Control Costs and Boost Efficiency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/fleet-data-strategies-to-control-costs/"
@@ -59,6 +68,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Configurability Matters: Real-World Ways Agencies Adapt Collective Data to Their Needs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/why-configurability-matters-real-world-ways-agencies-adapt-collective-data-to-their-needs/"
@@ -68,6 +78,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Spreadsheets to Smart Systems: Why Corrections Facilities Are Going Digital",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/from-spreadsheets-to-smart-systems-why-corrections-facilities-are-going-digital/"
@@ -77,6 +88,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Signs Your Fleet Management Process Needs an Upgrade",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/signs-fleet-management-needs-upgraded/"
@@ -86,6 +98,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Digital Chain of Custody: How Modern Asset Tracking Strengthens Accountability",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/blog/asset-tracking-accountability/"
@@ -95,6 +108,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "See Collective Data + Real Time Networks at IACP 2025!",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/iacp-2025/"
@@ -104,6 +118,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Procurement Contracts Simplify Buying Asset Management Software",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://collectivedata.com/articles/how-procurement-contracts-simplify-buying-asset-management-software/"

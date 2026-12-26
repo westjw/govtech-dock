@@ -2,18 +2,22 @@
  "news": [
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Laserfiche Names Garrett Boss as CIO to Lead Enterprise IT, Security, and Business Transformation",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as CIO",
    "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-hires-garrett-boss-as-chief-information-officer/"
   },
   {
    "date": "2026-08-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Laserfiche Launches Advanced Enterprise Security to Deliver Multi-Region Disaster Recovery and GovRAMP-Ready Compliance for Highly Regulated Industries",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.laserfiche.com/resources/press-center/press/enterprise-security-launch/"
@@ -29,15 +33,18 @@
   },
   {
    "date": "2026-07-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "ChannelVision Magazine Honors Laserfiche with 2026 Visionary Spotlight Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.laserfiche.com/resources/press-center/press/2026-visionary-spotlight-award/"
   },
   {
    "date": "2026-06-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Info-Tech Research Group Recognizes Laserfiche as a Champion in the 2026 Enterprise Content Management \u2013 Enterprise Emotional Footprint Report",
@@ -47,15 +54,18 @@
   },
   {
    "date": "2026-06-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Laserfiche Launches on AWS Marketplace, Bringing Intelligent Content Management to the Enterprise",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-aws-marketplace-launch/"
   },
   {
    "date": "2026-05-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Laserfiche Big Data Lab Opens at Hofstra University to Foster Future Tech Leaders",
@@ -64,10 +74,23 @@
    "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-big-data-lab-hofstra/"
   },
   {
+   "date": "2026-05-05",
+   "date_printed": true,
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "Laserfiche Recognized as a Leader in 2026 Gartner\u00ae Magic Quadrant\u2122 for Document Management",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-named-leader-2026-gartner-magic-quadrant-ai-document-management/"
+  },
+  {
    "date": "2026-04-28",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Laserfiche Introduces AI Agents: The Future of Intelligent Content Management",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introduces",
    "url": "https://www.laserfiche.com/resources/press-center/press/laserfiche-introduces-ai-agents/"
@@ -86,6 +109,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Connect with the Laserfiche community",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.laserfiche.com/resources/champion/"

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "The Data Center Site Selection Checklist: What to Verify...",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-12",
    "headline": "Data Center Site Selection Starts With Power. Here\u2019s...",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Geospatial Analytics for Government: How It Works",
@@ -47,6 +50,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "From PDF to Platform: What Cox Roofing Learned by...",
@@ -68,12 +72,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From 2D to 3D\u2014Now Without Leaving Xactimate",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eagleview.com/blog/from-2d-to-3d-now-without-leaving-xactimate/"
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "De 2D a 3D: ahora sin salir de Xactimate",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "De la 2D \u00e0 la 3D, maintenant sans quitter Xactimate",
@@ -92,6 +99,7 @@
   },
   {
    "date": "2026-08-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Od 2D do 3D \u2014 teraz bez konieczno\u015bci opuszczania programu Xactimate",
@@ -104,6 +112,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Top 3 Developer Use Cases for Property Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eagleview.com/blog/top-3-developer-use-cases-for-property-data/"

@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-15",
    "headline": "Don't Get Swindled by Kris Kringle: Online Holiday Shopping Safety Tips",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/online-holiday-shopping-safety-tips"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "What We See in the 2026 El Ni\u00f1o Data",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/el-nino-data-2026"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "What Should Government Look for in NIMS-Compatible Incident Management Software?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/nims-incident-management-software"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Thanksgiving Safety Tips for the Holidays",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/thanksgiving-safety-tips"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "How Government Agencies Can Manage Mutual Aid Requests During an Emergency",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/government-mutual-aid-requests"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-28",
    "headline": "NIMS vs. ICS: Understanding the Difference for Government Emergency Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/nims-vs-ics-difference-emergency-management"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-28",
    "headline": "Field Notes from Chapel Hill and Durham: Three Days with UNC and Duke",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/field-notes-chapel-hill-durham"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-20",
    "headline": "NIMS and the EOC: How Emergency Operations Centers Support Incident Management",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/nims-eoc-incident-management"
@@ -77,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-13",
    "headline": "NIMS Resource Management: How Government Agencies Track Personnel, Equipment, and Other Resources",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/nims-resource-management-government-agencies"
@@ -91,22 +100,24 @@
    "url": "https://www.veoci.com/blog/nims-government-practical-guide-incident-coordination"
   },
   {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Practitioner's Profile: Chuck Chapman's Journey from Service to Emergency Management Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.veoci.com/blog/practitioners-profile-chuck-chapman-emergency-management"
+   "date": "2026-09-28",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Veoci Launches Vantage: Unified Operational Resilience Platform Brings Business Continuity, Crisis Management, and Mass Notification Together",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.veoci.com/press/vantage-operational-resilience-platform"
   },
   {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Security Is the Part of Veoci You Shouldn't Have to Think About",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.veoci.com/blog/veoci-security"
+   "date": "2026-09-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Veoci Releases Capstone ITDR: Disaster Recovery for Higher Education",
+   "headline_source": "article",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.veoci.com/press/capstone-itdr-disaster-recovery-higher-education"
   }
  ],
  "profile": {

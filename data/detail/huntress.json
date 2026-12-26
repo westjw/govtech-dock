@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "When the Plan Becomes Real: An MSP's Incident Response Playbook",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "From a Fake Australian Retail Ad to a Russian Spy Ring: Tracking Cybercrime Across APAC",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "Global Kerberos SPN in Server 2028: krbdsvc Explained",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How Cybercrime Became 2026\u2019s Business of the Year",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "Mo\u2019s Statement to the United Nations Global Dialogue on AI Governance",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Rapid Response Rewind: 2026 Incident Recap | Huntress",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "A TerminalFix Lure to Hands-on-Keyboard Intrusion",

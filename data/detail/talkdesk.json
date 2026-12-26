@@ -2,108 +2,132 @@
  "news": [
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Best CCaaS providers for enterprise CX teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/best-ccaas-providers/"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
-   "headline": "Talkdesk crosses $100M AI ARR for CXA! Read the blog.",
+   "headline": "How Talkdesk crossed $100M AI ARR 12 months after CXA announcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/talkdesk-crossed-100m-ai-arr-12-months-cxa-announcement/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "What if your data told you what matters?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/ai-contact-center-analytics-talkdesk-insights/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "Talkdesk brings advanced customer experience analytics to everyone through AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/news-and-press/press-releases/talkdesk-insights/"
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Rethinking public service in the age of agentic AI",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/rethinking-public-service-agentic-ai/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-04",
    "headline": "Your chatbot isn't helping, it's hiding. Here's what actually showing up looks like.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/agentic-chat-multimodal-ai-customer-support-agentic-commerce/"
   },
   {
    "date": "2026-12-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "What healthcare payers want from AI, and where they are drawing the line.",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/what-healthcare-payers-want-from-ai/"
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Retail is moving fast on AI. What about orchestration?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/ai-orchestration-retail-cx/"
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Where AI belongs in patient support programs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/where-ai-belongs-patient-support-programs/"
   },
   {
    "date": "2026-11-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
    "headline": "Conversational AI in financial services: How it works across banking",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/blog/conversational-ai-financial-services/"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "Talkdesk breaks bottlenecks in specialty care with Life Sciences Experience Cloud",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.talkdesk.com/news-and-press/press-releases/life-sciences-experience-cloud/"
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "The prescription starts the journey: Introducing Life Sciences Experience Cloud",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.talkdesk.com/blog/introducing-talkdesk-life-sciences-experience-cloud/"

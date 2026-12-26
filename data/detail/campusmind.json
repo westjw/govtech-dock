@@ -47,9 +47,11 @@
   },
   {
    "date": "2026-10-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "How to Review a Campus AI Vendor: HECVAT, FERPA, VPAT, SOC 2 and More",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://campusmind.ai/blog/hecvat-ferpa-vpat-ai-vendor-evaluation"

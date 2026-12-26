@@ -86,6 +86,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Data Axle named a leader in The Forrester Wave\u2122 for B2B Marketing and Sales Data Providers, Q1 2026",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/thought-leadership/"
@@ -95,6 +96,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Trusted by analysts, loved by users, awarded by industry",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/recognition/"
@@ -104,6 +106,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How a smart home tech company exceeded ROAS goals by 37%",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/case-studies/"

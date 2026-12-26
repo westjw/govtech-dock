@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "What Is GIS-Based Plan Review? A Guide for Local Governments",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Turning Plans Into Places",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-10-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Turning Plans into Places: A Conversation with Avolve CEO Becky Tamashasky",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "It\u2019s Our People Who Make Us: Josh Csapo",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "What Actually Makes AI Useful in Government?",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "It\u2019s Our People Who Make Us: From Customer to Customer Success Manager",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-06-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Avolve Inspire 2026: Elevating Plan Review with AI and Collaboration",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-06-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Modernizing Permit Intake for the Accela Citizen Portal with GovPath\u2019s GWiz and Avolve\u2019s DigEplan",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-05-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "How AI Reduces Plan Review Delays in Local Government",
@@ -83,15 +92,18 @@
   },
   {
    "date": "2026-04-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "5 Signs Your Plan Review Process Needs an Upgrade",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://blog.avolvesoftware.com/blog/5-signs-your-plan-review-process-needs-an-upgrade"
   },
   {
    "date": "2026-01-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Avolve Chose Microsoft and Azure AI for Government Plan Review",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2025-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "do more with less",

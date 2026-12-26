@@ -5,51 +5,62 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Proposition 2: What California School Districts Need to Know About Five-Year Facilities Master Plan",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/proposition-2-facilities-master-plan"
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "AB 1838: New Wage-and-Hour Disclosure Requirements",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/ab-1838-disclosure-requirements"
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Quiet Is Not Cold: Building Trust as a Leader When You\u2019re Naturally Private",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/quiet-is-not-cold"
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Speed Without Scramble: Managing Suspect Low Bids a Different Way",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/suspect-low-bids"
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "New Bidder Disclosures Start January 1",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/california-bidder-disclosures-2027"
   },
   {
    "date": "2026-10-13",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "Saying No Without Becoming the Villain",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/saying-no-at-work"
@@ -59,24 +70,29 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "3 Little Known Secrets About CA Public Construction Bonds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/california-public-works-bonds"
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "How to Survive the Board Meeting When You'd Rather Be Anywhere Else",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/howtosurvivetheboardmeeting"
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "The PO Myth: Why \u201cSimpler\u201d Public Works Can Cost You More",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/public-works-contracts"
@@ -92,18 +108,22 @@
   },
   {
    "date": "2026-09-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Budget Nobody Remembers (and the One They Never Forget)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/school-budget-presentation"
   },
   {
    "date": "2026-08-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "E\u2011Procurement for Public Agencies: What to Look For and Why It Matters",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.colbitech.com/post/e-procurement-for-public-agencies"

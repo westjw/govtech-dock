@@ -5,6 +5,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Known-offender identification for hospitals: eight questions to ask before you buy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/hospital-known-offender-identification-questions/"
@@ -14,6 +15,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Facial recognition rules in November 2026: New York City, Morgantown, Mobile and the UK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/facial-recognition-rules-november-2026/"
@@ -23,6 +25,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "A face match is a lead, not probable cause: what New Jersey\u2019s A5423 would require",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/new-jersey-a5423-face-match-probable-cause/"
@@ -32,6 +35,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Facial recognition for retail loss prevention: questions to ask before you buy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/retail-facial-recognition-questions-to-ask/"
@@ -41,6 +45,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Airport badge-holder vetting: what the rules require and where they fall short",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/airport-badge-holder-vetting/"
@@ -50,6 +55,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "December 2026 facial recognition rules watch: Muncie, New Jersey, New York and the UK",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/11/facial-recognition-rules-watch-december-2026/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Alternatives to open-web face search: what to ask before you buy",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/10/open-web-face-search-alternatives/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Five questions a council should put in writing before it approves public-safety technology",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/10/council-questions-public-safety-technology/"
@@ -77,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "What the Apple Photos ruling says about keeping a face template",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/10/apple-photos-bipa-ruling-face-templates/"
@@ -92,6 +101,7 @@
   },
   {
    "date": "2026-10-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Known-offender identification at the bank branch: what it is and what it is not",
@@ -104,6 +114,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Biometrica Systems now operates as Safience",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/10/biometrica-systems-now-operates-as-safience/"

@@ -104,6 +104,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What are the 5 R\u2019s of Waste Management \u2014 Refuse, Reduce, Reuse, Repurpose, Recycle",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.rts.com/blog/the-5-rs-refuse-reduce-reuse-repurpose-recycle/"

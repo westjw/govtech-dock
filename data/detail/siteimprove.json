@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Shift left for success: How to embed accessibility into your workflow",
@@ -29,6 +30,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-22",
    "headline": "How to build an SEO dashboard: What to include, with examples",
@@ -38,6 +40,7 @@
   },
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-24",
    "headline": "The European Accessibility Act for e-commerce: Scope, requirements and how to build for them",
@@ -47,6 +50,7 @@
   },
   {
    "date": "2026-12-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-22",
    "headline": "SEO and CRM integration: How to connect organic search to pipeline",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "AI SEO tools: What they do well, where they fail, and what to check",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Government website ADA compliance: What Title II requires and how to meet it",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-21",
    "headline": "SEO competitor analysis reports: What to include and how to present them",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Mobile app accessibility: How to find and fix issues early",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Agentic SEO: What AI agents should run, and what stays human",
@@ -104,6 +113,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Siteimprove Named a Leader in IDC MarketScape for AI Discoverability Applications for Midsize Organizations",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.siteimprove.com/press/siteimprove-idc-marketscape-ai-discoverability-leader/"

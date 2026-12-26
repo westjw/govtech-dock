@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-24",
    "headline": "5 Questions to Ask Before Choosing a Microsoft 365 Backup Solution",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "When Cloud Apps Go Down, How Do Employees Access Email and Files?",
@@ -29,6 +31,7 @@
   },
   {
    "date": "2026-11-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Microsoft 365 Backup Costs: How Enterprises Can Control Storage Growth and 5-Year TCO",
@@ -47,6 +50,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Google Vault vs. Google Workspace Backup: Why Enterprises Need Both",
@@ -56,6 +60,7 @@
   },
   {
    "date": "2026-10-21",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Microsoft 365 Data Protection has an Endpoint Problem",
@@ -65,6 +70,7 @@
   },
   {
    "date": "2026-10-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Data Recovery Statistics 2026: Recovery Windows and Retention Requirements",
@@ -83,6 +89,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "CrashPlan Expands SMB Data Protection Portfolio with Server and Google Workspace Backup",
@@ -92,6 +99,7 @@
   },
   {
    "date": "2026-09-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "10 Best Enterprise Backup Solutions for User Data in 2026",
@@ -101,6 +109,7 @@
   },
   {
    "date": "2026-09-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Google Workspace Backup for Small Business: What CrashPlan Offers",

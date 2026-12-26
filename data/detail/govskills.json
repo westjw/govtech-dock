@@ -47,9 +47,11 @@
   },
   {
    "date": "2026-05-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The top 5 job boards for local government careers",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govskills.io/blog/the-top-5-job-boards-for-local-government-careers"
@@ -74,9 +76,11 @@
   },
   {
    "date": "2026-03-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "5 ways to make your government job sound like an opportunity",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://govskills.io/blog/5-ways-to-make-your-government-job-sound-like-an-opportunity"

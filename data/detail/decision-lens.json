@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-09-29",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Trust to Impact: Where Mission Meets the American Public",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2025-11-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "From Insight to Outcome: Powering Modern Decision Intelligence",
@@ -32,12 +34,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "The Next Era of Decision Science",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.decisionlens.com/blog/the-next-era-of-decision-science"
   },
   {
    "date": "2025-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Government Is Changing. Decision Intelligence Is How We Stay Ahead.",

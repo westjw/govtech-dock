@@ -50,6 +50,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "San Joaquin County Mosquito and Vector Control District Launches 24/7 Voice AI for Resident Service Requests",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "County Mosquito and Vector Control District Launches",
    "url": "https://www.effigov.com/news/san-joaquin-mvcd-launch-2026"
@@ -68,6 +69,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Sumter County Shares One Year of Voice AI Results at Stanford Local Government Institute",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.effigov.com/news/sumter-county-stanford-lgsi-2026"

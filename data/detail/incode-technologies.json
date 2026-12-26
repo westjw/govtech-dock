@@ -5,42 +5,51 @@
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Who Is Liable When an AI Agent Goes Rogue?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/press/who-is-liable-when-an-ai-agent-goes-rogue/"
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Introducing Incode Agent Detection. Detect AI agents in real time and interact with them confidently",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://incode.com/newsroom/introducing-incode-agent-detection/"
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Incode welcomes Jonathan Calkins as Vice President of Product Marketing",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "as Vice President",
    "url": "https://incode.com/newsroom/incode-welcomes-jonathan-calkins-as-vice-president-of-product-marketing/"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "Incode named a Resilient Trust\u2122 Leader in The Prism Project's 2026 Flagship Prism Report",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/newsroom/incode-named-a-resilient-trust-leader-in-the-prism-projects-2026-flagship-prism-report/"
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Your vendor's VPAT is a pinky promise. The DoJ rule expects more",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/your-vendors-vpat-is-a-pinky-promise-the-doj-rule-expects-more/"
@@ -50,24 +59,29 @@
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode Joins Anti-Scam Alliance Chapters in Mexico and Brazil",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/press/biometric-update-incode-gasa-mexico-brazil/"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Incode joins the Global Anti-Scam Alliance in Mexico and Brazil",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "joins the",
    "url": "https://incode.com/newsroom/incode-global-anti-scam-alliance/"
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "What to ask an age assurance vendor before you sign",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/what-to-ask-an-age-assurance-vendor-before-you-sign/"
@@ -77,15 +91,18 @@
    "date_source": "time",
    "first_seen": "2026-12-15",
    "headline": "Incode and Vyanams Strategies Publish Age Assurance Procurement Guide",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/press/incode-and-vyanams-strategies-publish-age-assurance-procurement-guide/"
   },
   {
    "date": "2026-12-07",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "EUDI Wallet and AMLR requirements for customer verification in 2027",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/eudi-wallet-and-amlr-requirements-for-customer-verification-in-2027/"
@@ -95,15 +112,18 @@
    "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/press/incode-and-purdue-lab-to-build-deepfake-detection-benchmark/"
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Incode Know Your Agent ties every AI agent to a verified person",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/how-incode-know-your-agent-ties-every-ai-agent-to-a-verified-person/"

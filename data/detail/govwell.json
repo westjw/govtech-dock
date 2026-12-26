@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "25 hours a month back for one planning team",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/case-study-planning-and-zoning"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "80% fewer walk-ins, with zero drop in service quality",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/case-study-community-assistant"
@@ -59,6 +61,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Announcing Our $25M Series A",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "$25M Series",
    "url": "https://www.govwell.com/resources/govwell-series-a"
@@ -104,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Hands-on support cut planning turnaround by 33%",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.govwell.com/resources/case-study-deployment"

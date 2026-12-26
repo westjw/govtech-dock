@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "OATI\u2019s Threads of Connectivity episode is shortlisted for a Lens Award",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/news/threads-of-connectivity-lens-award-shortlist/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Sasan Mokhtari opens OATI\u2019s first Executive Summit: \u201cThey are turning [the] power grid upside down\u201d",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/ec26-executive-summit-sasan-mokhtari-grid-upside-down/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Start with the problem, not the AI: California ISO and Brookfield on where AI earns its keep",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/ec26-ai-for-energy-california-iso-brookfield/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "\u2018One set of people paying the bills\u2019: Tri-State\u2019s Lisa Tiffin on running the grid as one",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/ec26-one-grid-tri-state-lisa-tiffin/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Electric cooperatives detail first steps of DERMS implementation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/news/renewable-energy-world-cooperatives-derms-first-steps/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Flying home for the holidays? Look for OATI at O\u2019Hare and Hartsfield-Jackson",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/news/oati-airport-campaign-ohare-atlanta/"
@@ -59,6 +65,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Build it or flex around it: utility leaders on affordability in the load growth era",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/build-it-or-flex-around-it-utility-leaders-on-affordability-in-the-load-growth-era/"
@@ -68,6 +75,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "Fourteen years without an outage: Colusa\u2019s Ken Ahmann on what tribal energy ownership teaches the grid",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/ec26-keynote-ken-ahmann-colusa-tribal-energy/"
@@ -77,6 +85,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "SPP and MISO execs on large loads, interconnection and the seams between them",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/ec26-market-movements-spp-miso-large-loads-seams/"
@@ -86,6 +95,7 @@
    "date_source": "index-text",
    "first_seen": "2026-12-19",
    "headline": "What we heard at DTECH Northeast 2026: affordability, flexibility and AI a utility can defend",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/insights/dtech-northeast-2026-takeaways/"
@@ -104,6 +114,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "UAMPS and Basin Electric win the OATI AI Use Case Challenge",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oati.com/news/ai-use-case-challenge-winners/?cta=home_now_ai_use_case_winners"

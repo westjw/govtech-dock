@@ -74,6 +74,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "My Advice to Banks on AI: Matt Waxman of Precisely",
@@ -83,18 +84,22 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "New Precisely capabilities address common AI development hurdles",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.precisely.com/news/new-precisely-capabilities-address-common-ai-development-hurdles/"
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Precisely Is Turning Legacy Enterprise Data Into Fuel For AI Agents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.precisely.com/news/precisely-is-turning-legacy-enterprise-data-into-fuel-for-ai-agents/"

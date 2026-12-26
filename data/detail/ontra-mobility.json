@@ -4,16 +4,18 @@
    "date": "2026-12-18",
    "date_source": "card-date",
    "first_seen": "2026-12-19",
-   "headline": "Modal Mobility Asset Acquisition",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "Ontra Mobility Completes Asset Acquisition of Modal Mobility",
+   "headline_source": "article",
+   "kind": "funding",
+   "kind_rule": "Acquisition of",
    "url": "https://www.ontramobility.com/press/modal-mobility-asset-acquisition"
   },
   {
    "date": "2026-10-20",
    "date_source": "card-date",
    "first_seen": "2026-10-21",
-   "headline": "Transit Tech Lab Proof of Concept Results",
+   "headline": "Ontra Mobility Shares Transit Tech Lab Proof of Concept Results with MTA LIRR and NYC Transit",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/press/ontra-transit-tech-lab-proof-of-concept-results"
@@ -22,7 +24,8 @@
    "date": "2026-10-17",
    "date_source": "card-date",
    "first_seen": "2026-10-20",
-   "headline": "Ontra Mobility\u2019s BE100 Category Win",
+   "headline": "Ontra Mobility Wins Transport & Mobility Category at 2026 BE100 Pitch Competition",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/press/ontra-wins-be100-2026-transport-mobility"
@@ -31,9 +34,10 @@
    "date": "2026-10-07",
    "date_source": "card-date",
    "first_seen": "2026-10-15",
-   "headline": "2026 BE100 Finalist Ontra Mobility was one of 100 companies chosen from 1,414 applications to pitch at Blue Earth Summit in London. Read More",
-   "kind": "press",
-   "kind_rule": null,
+   "headline": "Ontra Mobility Selected for the 2026 BE100",
+   "headline_source": "article",
+   "kind": "contract",
+   "kind_rule": "Selected for",
    "url": "https://www.ontramobility.com/press/ontra-selected-for-be100-2026"
   },
   {
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Ontra Mobility Selected for Transit Tech Lab to Advance Transit Planning Innovation in New York",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/press/ontra-selected-for-transit-tech-lab"
@@ -49,25 +54,19 @@
    "date": "2026-05-10",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Building Ontra Mobility\u2019s Planning Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ontramobility.com/press/building-the-ontra-planning-platform"
-  },
-  {
-   "date": "2026-05-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
    "headline": "Building Demand Models for Practical Transit Planning",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/blog/planning-platform-demand-modeling"
   },
   {
    "date": "2026-05-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Why transit planning needs a connected system",
+   "headline": "Explaining the Impact of Better Transit Plans",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/blog/planning-platform-analysis"
@@ -76,16 +75,28 @@
    "date": "2026-05-10",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
-   "headline": "Building Our Planning Platform",
+   "headline": "Building Ontra Mobility\u2019s Planning Platform",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ontramobility.com/blog/building-the-ontra-planning-platform"
+  },
+  {
+   "date": "2026-05-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "Making Optimization Practical for Everyday Transit Planning",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ontramobility.com/blog/planning-platform-optimization"
   },
   {
    "date": "2025-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Ontra Mobility partners with the City of Fresno",
+   "headline_source": "article",
    "kind": "contract",
    "kind_rule": "partners with the City",
    "url": "https://www.ontramobility.com/press/ontra-fresno-partnership"
@@ -94,18 +105,20 @@
    "date": "2025-11-11",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
-   "headline": "Introducing Ridership Predictions Ontra Mobility unveils AI-powered ridership predictions to help agencies plan better service with confidence. Read More",
-   "kind": "product",
-   "kind_rule": "Introducing",
+   "headline": "Rethinking Ridership: Making Everyday Modeling and Optimization Possible",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
    "url": "https://www.ontramobility.com/blog/ridership-predictions"
   },
   {
    "date": "2025-11-05",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
-   "headline": "Launching Longwood Commutes With the Longwood Collective, Ontra Mobility launched a trip planning app for Longwood Medical Area employees and students, with real-time arrivals for the LMA Shuttle, MBT",
+   "headline": "Ontra Mobility and Longwood Collective Launch Commuter App",
+   "headline_source": "article",
    "kind": "product",
-   "kind_rule": "launched",
+   "kind_rule": "Launch",
    "url": "https://www.ontramobility.com/press/longwood-commutes"
   }
  ],

@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "NEOGOV report finds increasingly competitive public sector job market",
@@ -65,6 +66,7 @@
   },
   {
    "date": "2026-10-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "NEOGOV partners with HireRight to streamline background screening in public sector hiring workflows",

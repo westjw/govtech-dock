@@ -11,6 +11,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "The Right Lesson Plan Format for Primary and Secondary Schools",
@@ -20,6 +21,7 @@
   },
   {
    "date": "2026-10-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Free AI Checker for Teachers",
@@ -38,6 +40,7 @@
   },
   {
    "date": "2026-09-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Print It, Project It, or Skip the Screen: How Brisk Fits Any Classroom",
@@ -47,6 +50,7 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "\u200b\u200bAI Agents Will Transform Work. They'll Set Back Learning.",
@@ -56,33 +60,40 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Brisk in New White Paper on AI's Instructional Impact",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.briskteaching.com/post/brisk-whitepaper-measuring-ai-instructional-impact"
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "60 Get-to-Know-You Questions for Students (For Every Grade)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.briskteaching.com/post/get-to-know-you-questions-for-students"
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "30 Fun First-Day-of-School Activities [2026 Edition]",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.briskteaching.com/post/fun-first-day-of-school-activities-for-the-classroom"
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Icebreaker & First-Day Questions",
@@ -92,6 +103,7 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "\u200d Michelle Cummings is the chief academic officer (CAO) at Brisk Teaching . She is author of The First-Year Teacher\u2019s Survival Guide, 5th Edition published by Jossey-Bass. Michelle served as the CAO a",
@@ -101,6 +113,7 @@
   },
   {
    "date": "2026-09-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "How to Use AI to Create Engaging Activities for Your Students",

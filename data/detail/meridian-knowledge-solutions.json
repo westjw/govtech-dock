@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "Why FedRAMP 20x Class C Matters for Federal LMS Security",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "LMS Strategy Isn\u2019t an IT Decision Alone",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
    "headline": "Why Training Teams Regret \u201cGood Enough\u201d LMS Decisions",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "LMS Buying for Regulated Industries Is Different",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How to Spot LMS Vendor Red Flags Early",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Feature Checklists vs. Operational Reality in LMS Selection",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "The Cost of Choosing the Wrong LMS for Regulated Organizations",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "What Best LMS Lists Get Wrong for Regulated Buyers",

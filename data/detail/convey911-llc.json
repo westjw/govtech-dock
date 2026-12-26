@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-05-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Fast Translation: Essential Guide for Emergency Services",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-05-13",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Emergency Comms: Critical Systems for Public Safety",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-05-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Satellite Texting iPhone: Emergency Communication Guide",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-05-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Satellite Text Messaging iPhone: Emergency Communications",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-05-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "911 Dispatch Call: Process, Protocols & Best Practices",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-05-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How to Communicate a Message in Emergency Situations",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-05-08",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Translation Programmes: Essential Guide for 2026",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-05-07",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Translation Programme: Essential Guide for Emergency Services",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-05-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "iPhone Satellite Texting: Emergency Communication Guide",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-05-05",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Text Languages in Emergency Communication Systems",

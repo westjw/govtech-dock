@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "On Tour with Novotx",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://novotx.com/resources/events/"

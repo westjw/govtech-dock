@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-23",
    "headline": "What is the average employee retention rate by industry?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/employee-retention-rate/"
@@ -14,6 +15,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-21",
    "headline": "How to calculate employee turnover rate: Formula and examples",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/how-to-calculate-employee-turnover-rate/"
@@ -23,6 +25,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Why is employee engagement important to your business?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/why-is-employee-engagement-important/"
@@ -32,6 +35,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Modern pay and employee retention: Why on-demand pay is essential",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/on-demand-pay-employee-retention/"
@@ -41,6 +45,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "What is pay frequency? Types and how to choose",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/what-is-pay-frequency/"
@@ -50,6 +55,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Unlock more for your employees this holiday",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/unlock-more-for-your-employees-this-holiday/"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Your simple guide to improving employee engagement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/how-to-improve-employee-engagement/"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "What is employee engagement and why does it matter for your business?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/what-is-employee-engagement/"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "On-Demand Pay, now built into Workday",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/on-demand-pay-now-built-into-workday/"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "What is a pay period? How to explain different types to your workforce",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dailypay.com/resource-center/blog/what-is-a-pay-period/"

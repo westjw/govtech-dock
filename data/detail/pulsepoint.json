@@ -14,6 +14,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-15",
    "headline": "Franklin County, Illinois Wins 2026 PulsePoint AED Contest",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/franklin-county-illinois-wins-2026-pulsepoint-aed-contest"
@@ -23,6 +24,7 @@
    "date_source": "index-text",
    "first_seen": "2026-11-05",
    "headline": "SaveStation Installed at Kincaid Nordic Stadium",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/savestation-installed-at-kincaid-nordic-stadium"
@@ -32,6 +34,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "RapidSOS and the PulsePoint Foundation Partner to Connect 911 Directly to the Nation's Registry of Life-Saving Emergency Resources",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/rapidsos-and-the-pulsepoint-foundation-partner-to-connect-911-directly-to-the-nations-registry-of-life-saving-emergency-resources"
@@ -41,6 +44,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "RapidSOS adds NEAR Registry integration, empowering telecommunicators to guide callers to nearby AEDs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/rapidsos-adds-near-registry-integration-empowering-telecommunicators-to-inform-callers-of-nearby-aeds"
@@ -50,6 +54,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "PulsePoint Foundation Announces Integration with Genasys Protect to Expand Community Emergency Alerting",
+   "headline_source": "article",
    "kind": "product",
    "kind_rule": "Integration with",
    "url": "https://www.pulsepoint.org/news/pulsepoint-foundation-announces-integration-with-genasys-protect-to-expand-community-emergency-alerting"
@@ -59,6 +64,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "PulsePoint Foundation and Critical Response Group Announce Integration Bringing Nationwide CRG Incident Plans to PulsePoint Professional Responders",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/pulsepoint-foundation-and-critical-response-group-announce-integration-bringing-nationwide-crg-incident-plans-to-pulsepoint-professional-responders"
@@ -68,6 +74,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Alachua County\u2019s bystander CPR rates save lives, study finds",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/alachua-countys-bystander-cpr-rates-save-lives-study-finds"
@@ -77,6 +84,7 @@
    "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "PulsePoint and ZOLL Accelerate Growth of National Emergency AED Registry, Helping More Communities Locate and Use Devices When Seconds Count",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pulsepoint.org/news/pulsepoint-and-zoll-accelerate-growth-of-national-emergency-aed-registry-helping-more-communities-locate-and-use-devices-when-seconds-count"

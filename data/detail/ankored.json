@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-03",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "5 Must Have Youth Sports Safety Policies",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-01",
    "headline": "What Concussion Training Do Youth Sports Coaches Need?",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "How to Recruit Volunteers for Youth Sports Teams and Keep Them Coming Back",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-23",
    "headline": "How Long to Keep Youth Sports Waivers and Compliance Records",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-16",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-16",
    "headline": "How National Background Checks Differ from County Checks",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-12",
    "headline": "Why Does Player Age Verification Matter in Youth Sports",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Arkansas and Mississippi Join Ankored's State Partner Network",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-06",
    "headline": "How to Create a Background Check Policy for Your Youth Sports Program",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-11-05",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "How to Avoid the Most Common Youth Sports Compliance Issues",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-11-04",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-04",
    "headline": "How to Get Every Coach Through Required Training Before the Season Starts",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-11-02",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-03",
    "headline": "Ankored Adds Rick Ehrman as Senior Vice President of Corp & Business Development",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-29",
    "headline": "How to Run a Youth Sports Organization: A Guide for Administrators",

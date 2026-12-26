@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-22",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-22",
    "headline": "EP 138 \u2014 IonQ's Craig Miller On Why Quantum Is Out Of The Lab And The DIB Can't Wait",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-18",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Signal & Noise: The NemesIIS Incident",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Agentic AI and Cybersecurity: Understanding the Risks of AI Agents",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-17",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "EP 137 \u2014 Blue Ops' Barry Hinckley On Why Uncrewed Surface Vessels Need The Boat Right First",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-16",
    "headline": "Human-Agent Trust Exploitation: The Risks of Blindly Trusting AI",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-12-15",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-15",
    "headline": "EP 136 \u2014 RAM Aerospace\u2019s Gregg Robison On Starting Small And Proving It In Flight To Earn Trust",
@@ -74,6 +80,7 @@
   },
   {
    "date": "2026-12-11",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "Year-End Special: Every Layer Earned Its Keep",
@@ -83,6 +90,7 @@
   },
   {
    "date": "2026-12-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-11",
    "headline": "EP 135 \u2014 2nd Order Effects' Matt King On Why Civilian Standards Help Military Drones Adapt Faster",
@@ -92,6 +100,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "EP 134 \u2014 Varda\u2019s Delian Asparouhov On Why Commercial Focus Builds Stronger Defense Capabilities",
@@ -101,6 +110,7 @@
   },
   {
    "date": "2026-12-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "RADICL Launches RAID Team to Combat Advanced Cyberthreats",

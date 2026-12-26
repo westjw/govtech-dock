@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Texas Public Information Act: Deadlines, Exceptions, and Charges",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Florida Public Records Law: Response Times, Exemptions, and Fees",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "California Public Records Act: Deadlines, Exemptions, and Fees",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "FOIA Software for Government Agencies",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Police Records Redaction Software",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "The Real Cost of FOIA Is Staff Time: Where the Hours Actually Go",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Legacy FOIA Software Tracks Requests. It Doesn't Do the Work.",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-09-23",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "How GovGuard Cuts FOIA Review Time",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "FOIA Response Deadlines by State: All 50 States and Federal FOIA",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "Illinois FOIA Exemptions Explained: What Section 7 Lets You Redact",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-09-21",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-19",
    "headline": "How to Redact Body Camera Footage for Records Requests",

@@ -5,6 +5,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Building Links That Communicate Intelligence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/building-links"
@@ -14,6 +15,7 @@
    "date_source": "card-date",
    "first_seen": "2026-11-18",
    "headline": "OSINT Best Practices: Public Information, Real Responsibility",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/public-information-responsibility"
@@ -23,6 +25,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-20",
    "headline": "OSINT Live 2026 Recapped",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/osint-live-2026-recap"
@@ -32,6 +35,7 @@
    "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Safeguarding Financial Crime Investigations: Why Governed OSINT Is a Control Imperative",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/safeguarding-financial-crime-investigations"
@@ -41,6 +45,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-10",
    "headline": "Skopenow Partners with Esri to Integrate Grid with ArcGIS",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/skopenow-partners-esri"
@@ -50,6 +55,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-09",
    "headline": "The New Front Line: Why Data Centers Are Becoming a Top Security Target",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/data-centers-security-target"
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How Organized Retail Crime Moves Stolen Goods",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/retail-crime-stolen-goods"
@@ -68,6 +75,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Making OSINT Faster, More Consistent, and More Actionable",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/making-osint-faster"
@@ -77,6 +85,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Choosing the Best OSINT Platform for Your Organizational Needs",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/choosing-best-osint-platform"
@@ -86,6 +95,7 @@
    "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Tackling Investment Scams With OSINT",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skopenow.com/news/tackling-investment-scams"

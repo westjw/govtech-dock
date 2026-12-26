@@ -2,27 +2,33 @@
  "news": [
   {
    "date": "2026-12-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Don\u2019t Let Damage Prevention Work Fall Through the Cracks",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://irthsolutions.com/blog/dont-let-damage-prevention-work-fall-through-the-cracks-blog-irth?hsLang=en"
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "BAAJA Is Law: Is Your Stakeholder Engagement Record Ready?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://irthsolutions.com/blog/baaja-stakeholder-engagement-record-readiness?hsLang=en"
   },
   {
    "date": "2026-11-25",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Irth Has Entered a Definitive Agreement to Acquire Mipela GeoSolutions",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Agreement to Acquire",
    "url": "https://irthsolutions.com/blog/irth-signs-agreement-to-acquire-mipela-in-australia?hsLang=en"
@@ -56,9 +62,11 @@
   },
   {
    "date": "2026-10-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-19",
    "headline": "Irth Acquires NetBenefit Software, Adding Socioeconomic Impact Capabilities for Stakeholder & Land Management",
+   "headline_source": "article",
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://irthsolutions.com/blog/irth-acquires-netbenefit-software?hsLang=en"

@@ -64,6 +64,16 @@
    "url": "https://www.filevine.com/blog/advanced-legal-retrieval-improving-vector-keyword-search/"
   },
   {
+   "date": "2026-09-09",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-25",
+   "headline": "How to Prevent AI Hallucinations in Legal Research and Drafting",
+   "headline_source": "article",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.filevine.com/blog/how-to-prevent-ai-hallucinations-in-legal-research-and-drafting/"
+  },
+  {
    "date": "2026-09-01",
    "date_source": "index-text",
    "first_seen": "2026-10-24",
@@ -98,15 +108,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.filevine.com/news/filevine-disrupts-legal-research-duopoly-with-ai-built-to-verify-exact-legal-passages-not-just-cases/"
-  },
-  {
-   "date": "2026-06-02",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Filevine Launches LOIS Console: AI that Runs the Firm",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.filevine.com/news/filevine-launches-lois-console-ai-that-runs-the-firm/"
   }
  ],
  "profile": {

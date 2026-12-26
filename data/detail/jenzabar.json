@@ -5,12 +5,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Higher Education\u2019s Big 4, Part 1: The Financial Tightrope",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jenzabar.com/blog/higher-educations-big-four-part-one-the-financial-tightrope"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "evaluate how well prospective technology providers operate under pressure",
@@ -23,6 +25,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "To Trust or Not to Trust, That Is the Student\u2019s Question",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jenzabar.com/blog/to-trust-or-not-to-trust-that-is-the-students-question"
@@ -32,6 +35,7 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "How CTOs Can Combat Talent Loss in Higher Education",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jenzabar.com/blog/how-ctos-can-combat-talent-loss-in-higher-education"
@@ -41,12 +45,14 @@
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "SaaS Partnership: The Critical Foundation of Long-Term SaaS Success",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jenzabar.com/blog/saas-partnership-the-critical-foundation-of-long-term-saas-success"
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "The good news is that there are opportunities to excel",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-10",
    "headline": "their website and social platforms crawled by LLMs",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-10",
    "headline": "unforeseen gaps like how vendors perform during disruptions or downtime",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-10",
    "headline": "A successful SaaS partnership is built upon an understanding of shared responsibility",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Higher Education\u2019s Big 4, Part 4: It\u2019s All About the Return",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Workforce Pell Playbook, Pt. 2: Outcomes Define Viability",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Higher Education\u2019s Big 4, Part 3: Keeping Up With Expectations",

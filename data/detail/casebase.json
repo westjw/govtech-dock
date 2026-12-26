@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-11",
    "headline": "Why Probation Leaders Should Adopt AI Now.",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-10-29",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-30",
    "headline": "CJIS Cybersecurity in the Age of AI",
@@ -20,45 +22,55 @@
   },
   {
    "date": "2026-09-08",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "AI: Chatbots vs Agents",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/chatbots-vs-ai-agents"
   },
   {
    "date": "2026-08-03",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Use AI to Write Your Probation Case Notes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/how-to-use-ai-for-case-notes"
   },
   {
    "date": "2026-06-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Will AI Take Away My Officers Critical Thinking Skills?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/will-ai-take-away-my-officers-critical-thinking-skills"
   },
   {
    "date": "2026-06-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Effective AI Policy for Probation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/how-to-use-ai-safely-in-probation"
   },
   {
    "date": "2026-06-04",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "How to Actually Use AI in Probation",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebase.co/blog/ai-in-probation"

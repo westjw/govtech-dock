@@ -20,6 +20,7 @@
   },
   {
    "date": "2026-12-09",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Simplifying Deathcare Payments with PlotBox Pay and Automated Payments",
@@ -86,6 +87,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Your Enterprise Month-End Close Still Takes Two Weeks (And What It's Costing You)",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/why-your-enterprise-month-end-close-still-takes-two-weeks-and-what-its-costing-you"
@@ -95,6 +97,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why \u201cOff the Shelf\u201d Software Doesn\u2019t Kill Differentiation, it enables it",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/why-off-the-shelf-software-doesnt-kill-differentiation-it-enables-it"
@@ -104,6 +107,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Living with Skeletons: Dr. Hannah Gould on the Secret Life of Ashes",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/dr-hannah-gould-on-the-secret-life-of-ashes"

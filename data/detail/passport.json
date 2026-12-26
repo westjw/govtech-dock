@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-14",
    "headline": "Our 2026 Case Study Roundup: 10 Cities Doing Parking Compliance Right",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The People Behind the Partnership",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-11-23",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Smarter Compliance at the Curb: What Tampa and St. Pete Are Learning About LPR, AI, and Digital Enforcement",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-12",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Passport Named Legacy Modernization Platform of the Year in 2026 GovTech Breakthrough Awards",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-10",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Built from the Sidewalk Up: Why the Best Parking Enforcement Tools Start with Understanding the People Who Use Them",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-11-06",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Artesia, CA partners with Passport to bring its entire curb onto one platform",
@@ -56,6 +62,7 @@
   },
   {
    "date": "2026-10-20",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "How Front-Line Enforcement Is Changing: What We Heard at Our Pacific Northwest Regional Webinar",
@@ -65,6 +72,7 @@
   },
   {
    "date": "2026-10-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Arrive completes acquisition of Passport, delivering the City OS needed for autonomous mobility",
@@ -74,6 +82,7 @@
   },
   {
    "date": "2026-09-30",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "From Data to Decisions: 4 Takeaways from Our Midwest Regional Webinar",
@@ -83,6 +92,7 @@
   },
   {
    "date": "2026-09-28",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Passport Helps Host Cities Keep Parking and Curb Operations Moving During FIFA World Cup 2026",
@@ -92,6 +102,7 @@
   },
   {
    "date": "2026-09-16",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Buying vs. Building: The Right Path Forward for Parking Technology",
@@ -101,6 +112,7 @@
   },
   {
    "date": "2026-08-31",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Providence picks Passport to replace its legacy enforcement and permitting systems",

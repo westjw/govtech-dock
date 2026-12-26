@@ -14,6 +14,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-13",
    "headline": "MONTCLAIR PARKING CAMERAS: WHY THE TOWN SET ASIDE $50,000",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/montclair-parking-cameras-why-the-town-set-aside-50000"
@@ -23,30 +24,36 @@
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "SafetySticks popping up in towns across NJ",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/safetysticks-popping-up-in-towns-across-nj"
   },
   {
    "date": "2026-08-24",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Municipal Parking Services Names Robert H. Samson President to Advance Intelligent Infrastructure Growth",
+   "headline_source": "article",
    "kind": "leadership",
    "kind_rule": "Names",
    "url": "https://municipalparkingservices.com/press/municipal-parking-services-names-robert-h-samson-president-to-advance-intelligent-infrastructure-growth"
   },
   {
    "date": "2026-07-27",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "East Lansing City Council Approves Usage of Automated Cameras to Boost Parking Enforcement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/east-lansing-city-council-approves-usage-of-automated-cameras-to-boost-parking-enforcement"
   },
   {
    "date": "2026-06-19",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Boonton joins other NJ towns using SafetySticks tech to monitor parking",
@@ -56,12 +63,22 @@
   },
   {
    "date": "2026-06-01",
+   "date_printed": true,
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Albuquerque deploys automated 'safety sticks' for parking enforcement",
    "kind": "contract",
    "kind_rule": "deploys",
    "url": "https://municipalparkingservices.com/press/koat-action-news-albuquerque-deploys-automated-safety-sticks-for-parking-enforcement"
+  },
+  {
+   "date": "2026-05-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-25",
+   "headline": "JERSEY CITY TO LAUNCH CAMERA-ASSISTED PARKING ENFORCEMENT PILOT PROGRAM TO BRING SAFETY BACK TO CITY STREETS",
+   "kind": "product",
+   "kind_rule": "LAUNCH",
+   "url": "https://municipalparkingservices.com/press/city-of-jersey-city-jersey-city-to-launch-camera-assisted-parking-enforcement-pilot-program-to-bring-safety-back-to-city-streets"
   },
   {
    "date": "2026-05-05",
@@ -86,6 +103,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-10",
    "headline": "MPS: Deployment of SafetyStick\u00ae Devices in Massachusetts Show Decline in Illegal Parking",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/parking-network-mps-deployment-of-safetystick-devices-in-massachusetts-show-decline-in-illegal-parking"
@@ -98,15 +116,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://municipalparkingservices.com/press/gii-smart-parking-systems-global-market-report-2026"
-  },
-  {
-   "date": "2026-03-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "MPS: Rutherford, New Jersey Advances Pedestrian Safety with Expanded SafetyStick\u00ae Deployment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municipalparkingservices.com/press/ipmi-rutherford-new-jersey-advances-pedestrian-safety-with-expanded-safetystick-deployment"
   }
  ],
  "profile": {

@@ -2,6 +2,7 @@
  "news": [
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-24",
    "headline": "How to get airport software without an RFP",
@@ -11,6 +12,7 @@
   },
   {
    "date": "2026-12-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-12-14",
    "headline": "Cooperative Purchasing for US Airports",
@@ -20,6 +22,7 @@
   },
   {
    "date": "2026-12-14",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Why Airport Maps Matter More Than You Think",
@@ -29,6 +32,7 @@
   },
   {
    "date": "2026-11-24",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-11-23",
    "headline": "Maximizing Hangar Revenue with Smarter Lease Tracking",
@@ -38,6 +42,7 @@
   },
   {
    "date": "2026-11-11",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-19",
    "headline": "A Day Without Spreadsheets: Imagining the Fully Digital Airport",
@@ -47,6 +52,7 @@
   },
   {
    "date": "2026-10-19",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "The Human Side of Airport Digitization",
@@ -59,6 +65,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Difference Between Data Collection and Operational Intelligence",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/the-difference-between-data-collection-and-operational-intelligence"
@@ -68,6 +75,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "From Audit Panic to Audit Confidence: Building Continuous Audit Readiness in Airports",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/from-audit-panic-to-audit-confidence-building-continuous-audit-readiness-in-airports"
@@ -77,6 +85,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Why Mobile-First Is Non-Negotiable for Airside Teams",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/why-mobile-first-is-non-negotiable-for-airside-teams"
@@ -86,6 +95,7 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Management of Change (MoC) in Airports: The Most Ignored SMS Requirement",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/management-of-change-moc-in-airports-the-most-ignored-sms-requirement"
@@ -95,12 +105,14 @@
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "What Airport Data Should Actually Be Measured?",
+   "headline_source": "article",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/what-airport-data-should-actually-be-measured"
   },
   {
    "date": "2026-04-06",
+   "date_printed": true,
    "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Building Operational Resilience Beyond Spreadsheets",
