@@ -201,7 +201,7 @@ _TOGETHER_BELOW = re.compile(
 # position, which includes a base salary and commission" (AiDash)
 _TOGETHER_MADE_OF = re.compile(
     r"[^.;$£€\d]{0,50}\bwhich includes (?:an? |both )?(?:base salary|base|salary) and commissions?\b", re.I)
-BEHIND = 280        # characters before a figure these may read (pay_excerpt keeps as many)
+BEHIND = 280        # characters before a figure _TOGETHER_BELOW may read (pay_excerpt keeps its sentence)
 # ...unless the figure itself is called the base: "OTE is $120,000 base plus ..."
 _BASE_NEXT = re.compile(r"\s*\(?base\b", re.I)
 
@@ -573,7 +573,7 @@ def _settled(win: dict, cands: list[dict], abroad: bool) -> dict | None:
 
 # Everything parse() reads around one figure: the label window before it, and
 # the reject/period/on-target window after it (AHEAD is the widest).
-_BEFORE = max(LOOKBACK, BEHIND)
+_BEFORE = LOOKBACK
 _AFTER = max(TAIL, TRAIL_PERIOD + 12, AHEAD)
 
 
@@ -645,7 +645,13 @@ def pay_excerpt(text: str, scale: int = 1) -> str:
             i += step
         return i
 
-    spans = sorted((out_to_space(max(0, a - _BEFORE * scale), -1),
+    def behind(a: int) -> int:
+        # further back only for the one sentence parse() reads there, never for
+        # whatever prose stands before a figure
+        m = _TOGETHER_BELOW.search(hay[max(0, a - BEHIND):a])
+        return min(a - _BEFORE * scale, max(0, a - BEHIND) + m.start()) if m else a - _BEFORE * scale
+
+    spans = sorted((out_to_space(max(0, behind(a)), -1),
                     out_to_space(min(n, b + _AFTER * scale), 1))
                    for a, b in _money_spans(hay))
     merged: list[list[int]] = []

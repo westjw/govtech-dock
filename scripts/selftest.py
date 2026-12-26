@@ -72114,6 +72114,17 @@ def check_a_paylocity_job_links_to_its_own_page_and_keeps_its_id() -> int:
     if len(drawn) != 3 or not b.get("id") or b["id"] == a.get("id"):
         errors += fail("the crawl does not draw two Paylocity jobs under one title in one place as two rows")
 
+    # THE SENTENCE THAT SAYS WHAT THE RANGE UNDER IT IS is kept with the figure, and other
+    # prose as far back is not (salary.pay_excerpt)
+    import salary
+    tail = "Estimated Annual Pay Range $85,000—$170,000 USD"
+    said = ("Below is the annual on-target earnings (OTE) range for full-time employees for this position, comprised of "
+            "base compensation and commissions (if applicable). ")
+    prose = "You will sell records software to county clerks across the whole region and keep an honest forecast. " * 3
+    if salary.parse(salary.pay_excerpt(prose + said + tail)) is not None or prose[:80] in salary.pay_excerpt(prose + said + tail) \
+            or len(salary.pay_excerpt(prose + tail)) > salary.LOOKBACK + len(tail) + 40:
+        errors += fail("a stored pay excerpt loses the sentence that calls the range on-target, or keeps the ad's prose")
+
     # A JOB PUT UP AGAIN: same title, same place, so the same id; another number
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
     try:
