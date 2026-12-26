@@ -144409,12 +144409,14 @@ def check_every_crawling_browser_context_runs_no_worker() -> int:
     through Playwright's route, so robots.txt and the refusals never judged
     them. Every crawling context is given render_fetch.NO_WORKERS before its
     first page (no_workers): Worker, SharedWorker and WebTransport undefined
-    for good in every frame, a worklet's addModule refused.
+    for good in every frame, a worklet's addModule refused - and, since
+    2026-12-26, NO_SPECULATION and NO_UNROUTED with it.
 
     FAILS if a context made in render_fetch, render_floor, discover_js,
     find_site_boards or page_reader is put to use before no_workers; if
     render_fetch's drawing context (sync) or render_floor's (async) is not
-    handed NO_WORKERS when it is made; if NO_WORKERS, run in node over
+    handed NO_WORKERS, NO_SPECULATION and NO_UNROUTED when it is made (before
+    its page opens); if NO_WORKERS, run in node over
     stand-in globals, leaves any of the three constructors defined, lets one
     be put back, lets a worker be made or lets a worklet load a module; or if
     the installed Playwright has no add_init_script. (make_og_cards is not a
@@ -144448,17 +144450,24 @@ def check_every_crawling_browser_context_runs_no_worker() -> int:
             render_fetch.fetch_page("https://acmegov.example.invalid/open")
         except Exception as exc:                  # noqa: BLE001
             errors += fail(f"render_fetch.fetch_page over a plain page raised {exc!r}")
-    if ("context init script", render_fetch.NO_WORKERS) not in log:
-        errors += fail(f"render_fetch's drawing context was given "
-                       f"{[e for e in log if str(e[0]).startswith('context ')]}: no NO_WORKERS")
+    # (and, since 2026-12-26, "comply with cloudflare", NO_SPECULATION and
+    # NO_UNROUTED with it: check_no_page_script_can_add_speculation_rules_or_
+    # reach_round_the_route)
+    scripts = (("NO_WORKERS", render_fetch.NO_WORKERS), ("NO_SPECULATION", render_fetch.NO_SPECULATION),
+               ("NO_UNROUTED", render_fetch.NO_UNROUTED))
+    for label, script in scripts:
+        if ("context init script", script) not in log:
+            errors += fail(f"render_fetch's drawing context was given "
+                           f"{[e[0] for e in log if str(e[0]).startswith('context ')]}: no {label}")
     log = []
     with _refusal_browser({"landed": "https://floor.example.invalid/exhibitors", "status": 200,
                            "text": "Acme Gov\n"}, log, aio=True):
         asyncio.run(rfl.render("https://floor.example.invalid/exhibitors"))
-    given = [i for i, e in enumerate(log) if e == ("context init script", render_fetch.NO_WORKERS)]
     went = [i for i, e in enumerate(log) if e[0] == "goto"]
-    if not given or not went or given[0] > went[0]:
-        errors += fail(f"render_floor's context was not given NO_WORKERS before its page opened: {log[:6]}")
+    for label, script in scripts:
+        given = [i for i, e in enumerate(log) if e == ("context init script", script)]
+        if not given or not went or given[0] > went[0]:
+            errors += fail(f"render_floor's context was not given {label} before its page opened: {log[:6]}")
     try:
         from playwright.sync_api import BrowserContext
         from playwright.async_api import BrowserContext as AsyncContext
@@ -144506,6 +144515,533 @@ setTimeout(() => { out.worklet = g.__got; out.loaded = loaded; console.log(JSON.
         errors += fail(f"NO_WORKERS, run over stand-in globals, left {got}: Worker, SharedWorker and "
                        f"WebTransport undefined and not put back, no worker made, no worklet module "
                        f"loaded")
+    return errors
+
+
+def check_a_documents_speculation_rules_never_reach_the_browser() -> int:
+    """A DOCUMENT'S SPECULATION RULES ARE TAKEN OUT ON THE WAY IN (2026-12-26,
+    the owner's "comply with cloudflare": robots.txt for every request).
+    Measured that day on Playwright 1.62, offline: Chromium sends the
+    prefetches and prerenders a page's speculation rules ask for from the
+    browser itself, round the route - to the page's own host, another host of
+    the site and another site - so robots.txt, a refusal and a 429 hold never
+    judged them. pass_through and pass_through_async hand every document over
+    without its Speculation-Rules header and without its rules
+    (render_fetch.without_speculation_rules), every other byte as it came.
+
+    FAILS if without_speculation_rules keeps a Speculation-Rules header (any
+    case); leaves a rules script in an HTML body - its type in any case,
+    quoted or not, padded, spelt with character references, after a '/', with
+    other attributes about it, a <!-- <script> </script> --> inside it - or
+    changes anything else of the body; leaves a rules type on a script in a
+    comment, another tag's attribute value, a textarea or an unclosed script,
+    or leaves rules in a template or a declarative shadow root; leaves one in
+    an XHTML or SVG body, or a page whose Content-Type came twice, once as
+    HTML; does not read a UTF-16 or ISO-2022-JP body in its own encoding;
+    hands over a body whose ISO-2022-JP escapes, or a UTF-16 reading with no
+    byte-order mark, could hide rules in; touches a JSON, image, script or
+    plain-text body; keeps
+    Content-Length for a body it changed, or drops it, Content-Encoding or
+    another header otherwise; or hands back other objects for a document with
+    nothing to take out. And FAILS if pass_through or pass_through_async, over
+    a stand-in route: hands a document with rules over with them, or by
+    fulfill(response=...) (which sends the answer's own body); hands a plain
+    document over any other way than fulfill(response=...); reads the body of
+    a request that is not a document; or hands over a document whose body
+    could not be read or must be refused."""
+    import render_fetch as rf
+    errors = 0
+    q = rf.QUIET_RULES_TYPE
+    rules = '{"prefetch": [{"source": "list", "urls": ["https://acmegov.example/next"]}]}'
+    page = {"content-type": "text/html; charset=utf-8", "content-length": "999", "x-kept": "1"}
+    # ---- 1. a rules script cut out, start tag to end tag, every other byte kept ----
+    for body, left in (
+            (f"<p>a</p><script type=speculationrules>{rules}</script><p>b</p>", "<p>a</p><p>b</p>"),
+            (f"<SCRIPT async TYPE=' SpeculationRules\t'>{rules}</SCRIPT>b", "b"),
+            (f'<script type="speculation&#x72;ules">{rules}</script>b', "b"),
+            (f"<script/type=&#115;peculationrules>{rules}</script>b", "b"),
+            (f'<script nonce=n type = "speculationrules">{rules}<!-- <script> </script> --></script>b', "b"),
+            (f"<script data-x='<script type=module>' type=speculationrules>{rules}</script>b", "b"),
+            (f"<style>p {{}}</style><title>t</title><script type=speculationrules>{rules}</script>b",
+             "<style>p {}</style><title>t</title>b"),
+            (f"<template><script type=speculationrules>{rules}</script></template>b", "<template></template>b"),
+            (f"<div><template shadowrootmode=closed><script type=speculationrules>{rules}</script></template>"
+             f"</div>", "<div><template shadowrootmode=closed></template></div>")):
+        got = rf.without_speculation_rules(dict(page), body.encode())
+        if got is None or got[1] != left.encode() or "content-length" in got[0] or got[0].get("x-kept") != "1":
+            errors += fail(f"without_speculation_rules made {body[:70]!r}... into {got!r}: wanted {left!r}, "
+                           f"Content-Length dropped and every other header kept")
+    # ---- 2. anywhere else a script start tag stands: its type made inert in place ----
+    for body in (f"<!-- <script type=speculationrules>{rules}</script> -->b",
+                 f'<div title="<script type=speculationrules>{rules}</script>">b</div>',
+                 f"<textarea><script type=speculationrules>{rules}</script></textarea>b",
+                 f"<p>b</p><script type=speculationrules>{rules}",
+                 f"<script>var s = '<script type=speculationrules>';</script>b",
+                 f"<script type=module type=speculationrules>{rules}</script>b"):
+        want = body.replace("type=speculationrules", f"type={q}").encode()
+        got = rf.without_speculation_rules(dict(page), body.encode())
+        if got is None or got[1] != want:
+            errors += fail(f"without_speculation_rules made {body[:70]!r}... into {got!r}: wanted the type "
+                           f"made {q} in place and nothing else changed")
+    # ---- 3. XML, and the encodings whose letters are not one byte each ----
+    xml = (f'<html xmlns="http://www.w3.org/1999/xhtml"><body><script type="speculationrules">{rules}</script>'
+           f'<h:script xmlns:h="http://www.w3.org/1999/xhtml" type="spec&r;">{rules}</h:script>'
+           f'<script type="text/javascript">1</script></body></html>')
+    want = xml.replace('type="speculationrules"', f'type="{q}"').replace('type="spec&r;"', f'type="{q}"')
+    for ctype in ("application/xhtml+xml", "image/svg+xml"):
+        got = rf.without_speculation_rules({"content-type": ctype}, xml.encode())
+        if got is None or got[1] != want.encode():
+            errors += fail(f"without_speculation_rules left a {ctype} body as {got!r}: every rules type "
+                           f"(an entity in one counted as rules) made {q}")
+    text = "<p>\u65e5\u672c</p><script type=speculationrules>" + rules + "</script><p>b</p>"
+    for codec, bom, ctype in (("utf-16-le", b"\xff\xfe", "text/html"), ("utf-16-be", b"\xfe\xff", "text/html"),
+                              ("utf-16-le", b"", "text/html; charset=UTF-16"),
+                              ("iso2022_jp", b"", "text/html; charset=ISO-2022-JP")):
+        got = rf.without_speculation_rules({"content-type": ctype}, bom + text.encode(codec))
+        if got is None or got[1] != bom + "<p>\u65e5\u672c</p><p>b</p>".encode(codec):
+            errors += fail(f"without_speculation_rules did not read a {codec} body ({ctype}"
+                           f"{', with its byte-order mark' if bom else ''}) in its own encoding: {got!r}")
+    hidden = ("<scr\x1b(Bipt type=speculationrules>" + rules + "</script>").encode("latin-1")
+    for ctype, body in (("text/html", hidden),
+                        ("text/html", ("<scr\x1b(I\x1b(Bipt type=speculation\x1b(Brules>" + rules
+                                       + "</script>").encode("latin-1")),
+                        ("application/xhtml+xml", ('<html xmlns="http://www.w3.org/1999/xhtml"><script '
+                                                   'type="speculationrules">' + rules
+                                                   + '</script></html>').encode("utf-16-le"))):
+        if rf.without_speculation_rules({"content-type": ctype}, body) is not None:
+            errors += fail(f"without_speculation_rules handed over a page ({ctype}, {body[:40]!r}) whose "
+                           f"rules ISO-2022-JP escapes, or a UTF-16 reading with no byte-order mark, hide "
+                           f"from a byte-for-byte reading: it must be refused (None)")
+    got = rf.without_speculation_rules({"content-type": "text/plain, text/html"},
+                                       f"<script type=speculationrules>{rules}</script>b".encode())
+    if got is None or got[1] != b"b":
+        errors += fail(f"without_speculation_rules left the rules in a page whose Content-Type came twice, "
+                       f"once as HTML: {got!r}")
+    # ---- 4. what is not to be touched ----
+    for ctype in ("application/json", "image/png", "text/plain", "text/css", "application/javascript"):
+        h, b = {"content-type": ctype, "content-length": "9"}, f"<script type=speculationrules>{rules}</script>".encode()
+        got = rf.without_speculation_rules(h, b)
+        if got is None or got[0] is not h or got[1] is not b:
+            errors += fail(f"without_speculation_rules touched a {ctype} body: {got!r}")
+    h = {"Content-Type": "text/html", "Content-Length": "9"}
+    for b in (b"<p>plain</p><script>var s = 'speculationrules';</script>",
+              b'<script type="speculationrulesx">1</script>', b"\x1b$B$3$s\x1b(B<script>1</script>", b"", None):
+        got = rf.without_speculation_rules(h, b)
+        if got is None or got[0] is not h or got[1] is not b:
+            errors += fail(f"without_speculation_rules changed a document with no rules in it ({b!r}): {got!r}")
+    h = {"Content-Type": "application/json", "SPECULATION-RULES": '"/rules.json"', "Content-Length": "2"}
+    got = rf.without_speculation_rules(h, b"{}")
+    if got is None or got[0] != {"Content-Type": "application/json", "Content-Length": "2"} or got[1] != b"{}":
+        errors += fail(f"without_speculation_rules kept a Speculation-Rules header, or changed the rest: {got!r}")
+    h = {"content-type": "text/html", "content-encoding": "gzip", "content-length": "9"}
+    got = rf.without_speculation_rules(h, f"<script type=speculationrules>{rules}</script>b".encode())
+    if got is None or got[0] != {"content-type": "text/html", "content-encoding": "gzip"} or got[1] != b"b":
+        errors += fail(f"without_speculation_rules, over a gzip page Playwright had unpacked, kept "
+                       f"Content-Length or dropped Content-Encoding: {got!r}")
+
+    # ---- 5. pass_through and pass_through_async, over a stand-in route ----
+    class Answer:
+        def __init__(self, headers, body, aio):
+            self.url, self.status, self.headers = "https://acmegov.example/careers", 200, dict(headers)
+            self.given, self.aio, self.reads = body, aio, 0
+
+        def body(self):
+            self.reads += 1
+
+            def give():
+                if isinstance(self.given, Exception):
+                    raise self.given
+                return self.given
+            if not self.aio:
+                return give()
+
+            async def now():
+                return give()
+            return now()
+
+    class Route:
+        def __init__(self, kind, answer, aio):
+            self.request = types.SimpleNamespace(url=answer.url, resource_type=kind, method="GET", frame=None)
+            self.answer, self.aio, self.log = answer, aio, []
+
+        def _give(self, value):
+            if not self.aio:
+                return value
+
+            async def now():
+                return value
+            return now()
+
+        def fetch(self, url=None, max_redirects=None, **kw):
+            return self._give(self.answer)
+
+        def fulfill(self, response=None, **kw):
+            self.log.append(("fulfill", response, kw))
+            return self._give(None)
+
+        def abort(self, why=None):
+            self.log.append(("abort", why))
+            return self._give(None)
+
+        def continue_(self):
+            self.log.append(("continue",))
+            return self._give(None)
+
+    async def yes(u):
+        return True
+
+    html_rules = f"<p>a</p><script type=speculationrules>{rules}</script><p>b</p>".encode()
+    for aio in (False, True):
+        which = "pass_through_async" if aio else "pass_through"
+        for kind, headers, body, want in (
+                ("document", page, html_rules,
+                 lambda a: [("fulfill", None, {"status": 200, "headers": {"content-type": page["content-type"],
+                                                                          "x-kept": "1"},
+                                                "body": b"<p>a</p><p>b</p>"})]),
+                ("document", page, b"<p>plain</p>", lambda a: [("fulfill", a, {})]),
+                ("document", {"content-type": "application/json", "speculation-rules": '"/r.json"'}, b"{}",
+                 lambda a: [("fulfill", None, {"status": 200, "headers": {"content-type": "application/json"},
+                                                "body": b"{}"})]),
+                ("script", page, html_rules, lambda a: [("fulfill", a, {})] if a.reads == 0 else ["its body read"]),
+                ("document", page, RuntimeError("the page closed"), lambda a: [("abort", "failed")]),
+                ("document", {"content-type": "text/html"}, hidden, lambda a: [("abort", "blockedbyclient")])):
+            answer = Answer(headers, body, aio)
+            route = Route(kind, answer, aio)
+            try:
+                if aio:
+                    asyncio.run(rf.pass_through_async(route, {}, allowed=yes))
+                else:
+                    rf.pass_through(route, {}, allowed=lambda u: True)
+            except Exception as exc:              # noqa: BLE001
+                errors += fail(f"{which} raised {exc!r} over a {kind} answer")
+                continue
+            if route.log != want(answer):
+                errors += fail(f"{which} handed a {kind} answer ({headers}, {body!r:.60}) over as {route.log}: "
+                               f"wanted {want(answer)}")
+    return errors
+
+
+def check_no_page_script_can_add_speculation_rules_or_reach_round_the_route() -> int:
+    """NO SPECULATION RULES FROM A PAGE'S OWN SCRIPTS, NOR WEBRTC OR THE OTHER
+    WAYS ROUND THE ROUTE (2026-12-26, the owner's "comply with cloudflare").
+    Measured that day on Playwright 1.62, offline: a page's script that adds
+    speculation rules (a script given the type by createElement and .type,
+    setAttribute, setAttributeNS, an Attr, a template's clone, a contextual
+    fragment, document.write - a declarative shadow root's included) has
+    Chromium send the prefetches round the route; so did fetchLater, a
+    WebSocketStream, a shared-storage worklet, a FedCM sign-in, an interest
+    group and an ad auction; and WebRTC makes connections no route sees. Every
+    crawling context is given render_fetch.NO_SPECULATION and
+    render_fetch.NO_UNROUTED with NO_WORKERS (no_workers).
+
+    FAILS if no_workers' scripts are not NO_WORKERS, NO_SPECULATION and
+    NO_UNROUTED; if NO_UNROUTED leaves out a name of UNROUTED_NAMES; or if,
+    run in node over stand-in DOM classes: HTMLScriptElement.supports
+    ('speculationrules') is true, or a script can be given that type by the
+    type setter, setAttribute (any case), setAttributeNS, an Attr's value or
+    setAttributeNode, or carried in by appendChild inside a fragment; a
+    document.write - whole, split anywhere inside a script start tag, one
+    with a character reference in its type, or a declarative shadow root -
+    can hand the parser a type that reads as speculationrules, or changes a
+    write with no rules in it; writeln or an object argument gets round it;
+    a name of UNROUTED_NAMES is defined after NO_UNROUTED or can be put back;
+    navigator.credentials or the interest-group and ad-auction calls are
+    left; window.open, or document.open with three arguments, opens a window;
+    or document.open() with none is not the browser's own."""
+    import render_fetch as rf
+    errors = 0
+    if getattr(rf, "CONTEXT_SCRIPTS", None) != (rf.NO_WORKERS, rf.NO_SPECULATION, rf.NO_UNROUTED):
+        errors += fail("render_fetch.no_workers does not give every context NO_WORKERS, NO_SPECULATION and "
+                       "NO_UNROUTED (CONTEXT_SCRIPTS)")
+    left = [n for n in rf.UNROUTED_NAMES if f"'{n}'" not in rf.NO_UNROUTED]
+    if left or not {"RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel",
+                    "RTCIceCandidate"} <= set(rf.UNROUTED_NAMES):
+        errors += fail(f"render_fetch.NO_UNROUTED does not take away {left or 'WebRTC'}")
+    if not shutil.which("node"):
+        note("node is not installed; NO_SPECULATION and NO_UNROUTED were not run")
+        return errors
+    runner = r"""
+const vm = require("vm");
+const standins = `
+class NodeList { constructor(a) { this._a = a; } get length() { return this._a.length; } item(i) { return this._a[i]; } }
+class Node { get nodeType() { return this._t; } get nodeValue() { return this._v === undefined ? null : this._v; }
+  set nodeValue(v) { this._v = String(v); if (this._owner) this._owner._attrs[this._name] = String(v); }
+  get textContent() { return this._v; } set textContent(v) { this.nodeValue = v; }
+  appendChild(n) { (this._kids = this._kids || []).push(n); return n; } }
+class Attr extends Node { constructor(name) { super(); this._t = 2; this._name = name; this._v = ''; }
+  get localName() { return this._name.split(':').pop(); } get value() { return this._v; } set value(v) { this.nodeValue = v; } }
+class Element extends Node { constructor(tag) { super(); this._t = 1; this._tag = tag; this._attrs = {}; this._kids = []; }
+  get localName() { return this._tag; }
+  setAttribute(n, v) { this._attrs[String(n).toLowerCase()] = String(v); }
+  setAttributeNS(ns, n, v) { this._attrs[String(n).split(':').pop()] = String(v); }
+  getAttributeNS(ns, n) { return n in this._attrs ? this._attrs[n] : null; }
+  setAttributeNode(a) { a._owner = this; this._attrs[a._name] = a._v; }
+  remove() { this._removed = true; }
+  querySelectorAll(sel) { const out = []; const walk = e => { for (const k of e._kids || []) {
+    if (k._tag === 'script') out.push(k); walk(k); } }; walk(this); return new NodeList(out); } }
+class HTMLScriptElement extends Element { constructor() { super('script'); }
+  static supports(t) { return ['classic', 'module', 'importmap', 'speculationrules'].includes(t); }
+  get type() { return this.getAttributeNS(null, 'type') || ''; } set type(v) { this.setAttribute('type', v); } }
+class DocumentFragment extends Node { constructor() { super(); this._t = 11; this._kids = []; }
+  querySelectorAll(sel) { return Element.prototype.querySelectorAll.call(this, sel); } }
+class Document extends Node { constructor() { super(); this._t = 9; this.written = []; this._kids = []; }
+  write(...a) { this.written.push(a.join('')); } writeln(...a) { this.written.push(a.join('') + '\\n'); }
+  open(...a) { return 'opened ' + a.length; } close() {}
+  querySelectorAll(sel) { return Element.prototype.querySelectorAll.call(this, sel); } }
+class Navigator { get credentials() { return {}; } joinAdInterestGroup() {} leaveAdInterestGroup() {} runAdAuction() {}
+  createAuctionNonce() {} deprecatedURNToURL() {} sendBeacon() { return true; } }
+globalThis.document = new Document(); globalThis.navigator = new Navigator();
+for (const n of NAMES) globalThis[n] = function () { return 'made ' + n; };
+globalThis.open = function open() { return 'a window'; };
+Object.assign(globalThis, {NodeList, Node, Attr, Element, HTMLScriptElement, DocumentFragment, Document, Navigator});
+`;
+const g = {NAMES}; vm.createContext(g);
+vm.runInContext(standins, g);
+vm.runInContext(SPEC, g);
+vm.runInContext(UNR, g);
+const run = code => { try { return vm.runInContext(code, g); } catch (e) { return 'threw ' + e.name; } };
+const out = {};
+out.supports = run("[HTMLScriptElement.supports('speculationrules'), HTMLScriptElement.supports(' SpeculationRules '),"
+                   + " HTMLScriptElement.supports('module')]");
+out.typed = run(`(() => { const got = [];
+  let s = new HTMLScriptElement(); s.type = ' SpeculationRules '; got.push(s.getAttributeNS(null, 'type'));
+  s = new HTMLScriptElement(); s.setAttribute('TYPE', 'speculationrules'); got.push(s._attrs.type);
+  s = new HTMLScriptElement(); s.setAttributeNS(null, 'x:type', 'speculationrules'); got.push(s._attrs.type);
+  const a = new Attr('type'); a.value = 'speculationrules'; got.push(a._v);
+  s = new HTMLScriptElement(); const b = new Attr('type'); b._v = 'speculationrules'; s.setAttributeNode(b);
+  got.push(s._attrs.type);
+  s = new HTMLScriptElement(); s._attrs.type = 'speculationrules'; const f = new DocumentFragment(); f._kids.push(s);
+  document.appendChild(f); got.push(s._attrs.type);
+  s = new HTMLScriptElement(); s.setAttribute('src', 'speculationrules'); got.push(s._attrs.src);
+  return got; })()`);
+out.writes = {};
+for (const [k, parts] of Object.entries(WRITES)) {
+  g.__parts = parts;
+  out.writes[k] = run("document.written = []; document.open(); for (const p of __parts) document.write(p);"
+                      + " document.written.join('')");
+}
+out.writeln = run("document.written = []; document.open(); document.writeln('<script type=speculationrules>', '{}');"
+                  + " document.written.join('')");
+out.object = run("document.written = []; document.open(); document.write({toString() { return"
+                 + " '<script type=speculationrules>{}</script>'; }}); document.written.join('')");
+out.after = run("NAMES.map(n => typeof globalThis[n])");
+run("for (const n of NAMES) { try { globalThis[n] = function () {}; } catch (e) {}"
+    + " try { delete globalThis[n]; } catch (e) {} try { Object.defineProperty(globalThis, n, {value: 1}); } catch (e) {} }");
+out.back = run("NAMES.map(n => typeof globalThis[n])");
+out.navigator = run("['credentials', 'joinAdInterestGroup', 'leaveAdInterestGroup', 'runAdAuction', 'createAuctionNonce',"
+                    + " 'deprecatedURNToURL', 'sendBeacon'].map(n => typeof navigator[n])");
+out.windows = run("[open('https://acmegov.example/', '_blank'), document.open('u', 'n', 'f'), document.open()]");
+console.log(JSON.stringify(out));
+"""
+    q = rf.QUIET_RULES_TYPE
+    writes = {  # (what a page writes, in its pieces) -> what the parser must be handed, joined
+        "whole": (["<p>a</p><script type=speculationrules>{}</script>"], f"<p>a</p><script type={q}>{{}}</script>"),
+        "dsd": (["<div><template shadowrootmode=closed><script type=\"speculationrules\">{}</script></template></div>"],
+                f"<div><template shadowrootmode=closed><script type=\"{q}\">{{}}</script></template></div>"),
+        "charref": (["<script type='speculation&#114;ules'>{}</script>"], f"<script type='{q}'>{{}}</script>"),
+        "upper-slash": (["<SCRIPT/TYPE=SPECULATIONRULES>{}</SCRIPT>"], f"<SCRIPT/TYPE={q}>{{}}</SCRIPT>"),
+        "split-name": (["<script ty", "pe=speculationrules>{}</script>"], "<script tyx pe=speculationrules>{}</script>"),
+        "split-value": (["<script type=specul", "ationrules>{}</script>"],
+                        "<script type=speculx ationrules>{}</script>"),
+        "split-equals": (["<script type=", "speculationrules>{}</script>"],
+                         "<script type=x speculationrules>{}</script>"),
+        "split-tag-name": (["<scr", "ipt type=\"speculationrules\">{}</script>"], f"<script type=\"{q}\">{{}}</script>"),
+        "split-after-type": (["<script type=\"speculationrules\"", ">{}</script>"], f"<script type=\"{q}\">{{}}</script>"),
+        "split-plain": (["<p>a</p><script>var a = 1;</scr", "ipt><script src=a.js async></script>"],
+                        "<p>a</p><script>var a = 1;</script><script src=a.js async></script>"),
+        "split-src": (["<script type=\"text/javascript\" src=\"", "a.js", "\"></script>"],
+                      "<script type=\"text/javascript\" src=\"a.js\"></script>"),
+    }
+    script = ("const SPEC = " + json.dumps(rf.NO_SPECULATION) + "; const UNR = " + json.dumps(rf.NO_UNROUTED)
+              + "; const NAMES = " + json.dumps(list(rf.UNROUTED_NAMES))
+              + "; const WRITES = " + json.dumps({k: v[0] for k, v in writes.items()}) + ";" + runner)
+    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
+    try:
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return errors + fail(f"NO_SPECULATION and NO_UNROUTED could not be run in node: {r.stderr[-300:]}")
+    if got.get("supports") != [False, False, True]:
+        errors += fail(f"HTMLScriptElement.supports, after NO_SPECULATION, said {got.get('supports')}: "
+                       f"false for speculationrules (any case), the browser's own answer otherwise")
+    if got.get("typed") != [q] * 6 + ["speculationrules"]:
+        errors += fail(f"NO_SPECULATION let a script be given the type speculationrules, or changed another "
+                       f"attribute: {got.get('typed')} (type setter, setAttribute, setAttributeNS, an Attr's value, "
+                       f"setAttributeNode, a fragment appended; then a src left alone)")
+    for k, (parts, want) in writes.items():
+        if got.get("writes", {}).get(k) != want:
+            errors += fail(f"document.write of {parts} handed the parser {got.get('writes', {}).get(k)!r}: "
+                           f"wanted {want!r}")
+    if got.get("writeln") != f"<script type={q}>{{}}\n" or got.get("object") != f"<script type={q}>{{}}</script>":
+        errors += fail(f"writeln, or a write given an object, got round NO_SPECULATION: "
+                       f"{got.get('writeln')!r}, {got.get('object')!r}")
+    gone = ["undefined"] * len(rf.UNROUTED_NAMES)
+    if got.get("after") != gone or got.get("back") != gone:
+        errors += fail(f"NO_UNROUTED left {dict(zip(rf.UNROUTED_NAMES, got.get('after') or []))} defined, or let "
+                       f"them be put back ({got.get('back')}): {', '.join(rf.UNROUTED_NAMES)} undefined for good")
+    if got.get("navigator") != ["undefined"] * 6 + ["function"]:
+        errors += fail(f"NO_UNROUTED left navigator's credentials, interest-group or ad-auction calls "
+                       f"({got.get('navigator')}), or took sendBeacon, which passes the route")
+    if got.get("windows") != [None, None, "opened 0"]:
+        errors += fail(f"window.open or a three-argument document.open opened a window, or document.open() is "
+                       f"not the browser's own, after NO_UNROUTED: {got.get('windows')}")
+    return errors
+
+
+def check_a_real_browser_sends_no_speculation_request_round_the_route() -> int:
+    """NO PREFETCH OR PRERENDER ROUND THE ROUTE, AND NO WEBRTC, IN A REAL
+    BROWSER (2026-12-26, the owner's "comply with cloudflare"). Run where
+    Playwright and its Chromium are installed, and skipped, said out loud,
+    where they are not (the two checks above hold the code there). A context
+    made as the crawlers make theirs (service_workers="block", no_sockets,
+    only_this_page, no_workers; every request through pass_through, answered
+    here), with every name under sink.test sent to a listener on this machine
+    and every other name resolving to nothing, so nothing leaves it. The page
+    has speculation rules inline, in a Speculation-Rules header, in a
+    declarative shadow root, and added by its own script (createElement with
+    .type and textContent, setAttribute, innerHTML, insertAdjacentHTML,
+    document.write), each asking for addresses on its own host and another;
+    and three frames (srcdoc, an empty one its script made, another site's).
+    Measured 2026-12-26 with the code before this change: the listener heard
+    4 connections from the inline rules alone, and 4 from the header alone.
+
+    FAILS if the listener hears any connection, if the browser's own record
+    of the page's requests (CDP) holds an address the route never saw, if a
+    script of the page's, or of its shadow root, still has the type
+    speculationrules, if HTMLScriptElement.supports('speculationrules') is
+    true or RTCPeerConnection, webkitRTCPeerConnection, RTCDataChannel or
+    RTCIceCandidate is defined in the page or any of its frames, or if the
+    page's own script did not run."""
+    import socket
+    import render_fetch as rf
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        note("Playwright is not installed: no real browser was run for the speculation-rules check")
+        return 0
+    errors = 0
+    heard: list = []
+    tcp = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    tcp.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    tcp.bind(("127.0.0.1", 0))
+    tcp.listen(16)
+    tcp.settimeout(0.2)
+    done = threading.Event()
+
+    def listen():
+        while not done.is_set():
+            try:
+                c, _ = tcp.accept()
+            except (socket.timeout, OSError):
+                continue
+            heard.append("a connection")
+            c.close()
+    threading.Thread(target=listen, daemon=True).start()
+    site, other = "https://page.sink.test", "https://other.sink.test"
+    rules = json.dumps({"prefetch": [{"source": "list", "urls": [f"{site}/p", f"{other}/p"]}],
+                        "prerender": [{"source": "list", "urls": [f"{site}/r", f"{other}/r"]}]})
+    tag = "<script type=speculationrules>" + rules + "</" + "script>"
+    said = json.dumps(rules).replace("</", "<\\/")
+    end = "</scr' + 'ipt>"
+    page_html = (
+        "<!doctype html><title>t</title><body><p id=p>x</p>" + tag
+        + f"<div id=d><template shadowrootmode=open>{tag}</template></div>"
+        + f"<script>document.body.dataset.ran = '1'; const R = {said};"
+        + "const a = document.createElement('script'); a.type = 'speculationrules'; a.textContent = R;"
+        + " document.head.append(a);"
+        + "const b = document.createElement('script'); b.setAttribute('type', 'speculationrules');"
+        + " b.textContent = R; document.body.appendChild(b);"
+        + f"document.getElementById('p').innerHTML = '<script type=speculationrules>' + R + '{end}';"
+        + f"document.body.insertAdjacentHTML('beforeend', '<script type=speculationrules>' + R + '{end}');"
+        + f"document.write('<script type=speculationrules>' + R + '{end}');"
+        + "document.body.append(document.createElement('iframe'));</" + "script>"
+        + f"<iframe srcdoc='<p>s</p>'></iframe><iframe src='{other}/frame'></iframe></body>")
+    html_type = {"content-type": "text/html; charset=utf-8"}
+    table = {f"{site}/": (200, {**html_type, "speculation-rules": '"/rules.json"'}, page_html.encode()),
+             f"{site}/rules.json": (200, {"content-type": "application/speculationrules+json"}, rules.encode()),
+             f"{other}/frame": (200, html_type, (tag + "<p>f</p>").encode())}
+
+    class Answer:
+        def __init__(self, url):
+            self.url = url
+            self.status, self.headers, self.given = table.get(url, (404, {"content-type": "text/plain"}, b"no"))
+
+        def body(self):
+            return self.given
+
+    class Route:                                   # the route, its fetch answered from the table
+        def __init__(self, route):
+            self.real, self.request = route, route.request
+
+        def fetch(self, url=None, max_redirects=None, **kw):
+            return Answer(url or self.request.url)
+
+        def fulfill(self, response=None, status=None, headers=None, body=None, **kw):
+            if response is not None:
+                status, headers, body = response.status, response.headers, response.given
+            return self.real.fulfill(status=status or 200, headers=headers or {}, body=body or b"")
+
+        def abort(self, why="failed"):
+            return self.real.abort(why)
+
+        def continue_(self):
+            raise RuntimeError("continue_ would send to the network")
+
+    seen, sent, frames = set(), [], {}
+
+    def handle(route):
+        seen.add(route.request.url)
+        rf.pass_through(Route(route), {}, allowed=lambda u: True)
+    look = ("() => [typeof RTCPeerConnection, typeof webkitRTCPeerConnection, typeof RTCDataChannel,"
+            " typeof RTCIceCandidate, HTMLScriptElement.supports('speculationrules'),"
+            " [...document.querySelectorAll('script'), ...((document.getElementById('d') || {}).shadowRoot"
+            " || document).querySelectorAll('script')].filter(s => s.type.trim().toLowerCase()"
+            " === 'speculationrules').length, document.body ? document.body.dataset.ran || '' : '']")
+    try:
+        with sync_playwright() as p:
+            try:
+                browser = p.chromium.launch(env=rf.browser_env(), args=[
+                    f"--host-resolver-rules=MAP *.sink.test 127.0.0.1:{tcp.getsockname()[1]}, MAP * ~NOTFOUND"])
+            except Exception as exc:              # noqa: BLE001 - no browser installed
+                note(f"Playwright's Chromium could not be launched ({str(exc).splitlines()[0].split(' at ')[0][:80]}"
+                     f"): no real browser was run for the speculation-rules check")
+                return 0
+            try:
+                ctx = browser.new_context(user_agent=rf.UA, service_workers="block")
+                rf.no_sockets(ctx)
+                rf.only_this_page(ctx)
+                rf.no_workers(ctx)
+                pg = ctx.new_page()
+                cdp = ctx.new_cdp_session(pg)
+                cdp.send("Network.enable")
+                cdp.on("Network.requestWillBeSent", lambda e: sent.append(e["request"]["url"]))
+                pg.route("**/*", handle)
+                pg.goto(f"{site}/", wait_until="load", timeout=20000)
+                pg.wait_for_timeout(2500)
+                for i, fr in enumerate(pg.frames):
+                    try:
+                        frames[f"frame {i} ({fr.url[:40]})"] = fr.evaluate(look)
+                    except Exception as exc:      # noqa: BLE001
+                        frames[f"frame {i} ({fr.url[:40]})"] = f"not read: {str(exc)[:80]}"
+            finally:
+                browser.close()
+    finally:
+        time.sleep(0.3)
+        done.set()
+        tcp.close()
+    if heard:
+        errors += fail(f"a real browser's crawling context sent {len(heard)} connection(s) round the route for "
+                       f"a page's speculation rules (inline, header, shadow root or added by its script)")
+    unseen = sorted({u for u in sent if u.startswith(("http:", "https:")) and u not in seen})
+    if unseen:
+        errors += fail(f"the browser's own record holds requests the route never saw: {unseen[:4]}")
+    if len(frames) < 4:
+        errors += fail(f"the page and its three frames were not all read: {sorted(frames)}")
+    for name, got in frames.items():
+        if not isinstance(got, list) or got[:6] != ["undefined"] * 4 + [False, 0] or (
+                name.startswith("frame 0 ") and got[6] != "1"):
+            errors += fail(f"{name}: [RTCPeerConnection, webkitRTCPeerConnection, RTCDataChannel, "
+                           f"RTCIceCandidate, supports('speculationrules'), rules scripts, the page's script "
+                           f"ran] were {got}: wanted 'undefined' four times, false, 0 (and '1' in the page)")
     return errors
 
 
@@ -146433,6 +146969,9 @@ def main() -> int:
     errors += check_a_browser_counts_an_xhr_403_and_a_siteground_202_as_refusals()
     errors += check_every_crawling_browser_blocks_service_workers_sockets_and_other_windows()
     errors += check_every_crawling_browser_context_runs_no_worker()
+    errors += check_a_documents_speculation_rules_never_reach_the_browser()
+    errors += check_no_page_script_can_add_speculation_rules_or_reach_round_the_route()
+    errors += check_a_real_browser_sends_no_speculation_request_round_the_route()
     errors += check_a_browser_drops_a_request_while_its_hosts_one_probe_is_pending()
     errors += check_a_browser_refusal_check_that_raises_is_a_no()
     errors += check_every_redirect_hop_a_browser_takes_is_asked_first()
